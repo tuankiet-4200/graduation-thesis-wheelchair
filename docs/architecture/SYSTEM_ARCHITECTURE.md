@@ -1,0 +1,87 @@
+# SYSTEM_ARCHITECTURE
+
+**DRAFT — Pending Approval**  
+**TASK 01 · Revision 2 · 12/11/2026 · Tuần chính thức 10/17**
+
+## 1. Mục tiêu và căn cứ
+
+Mốc tuần 10 do người dùng xác nhận là chứng minh trên bàn luồng ESP32 #1 → ESP-NOW → ESP32 #2 → UART → STM32F407 → Mock Motor, gồm cả STOP, timeout và phục hồi sau reset. STM32F407 quyết định đầu ra cuối cùng. Nhánh phản hồi STM32 → UART → ESP32 #2 → ESP-NOW → ESP32 #1 cấp quyền gửi báo cáo trong một cửa sổ hữu hạn.
+
+| Nguồn | Cách sử dụng |
+| --- | --- |
+| Yêu cầu TASK 01 ngày 11/11/2026 | Tuần 10/17. Có một STM32F407 và hai ESP32. Firmware thử nghiệm đã build và flash trên cả ba board. Chưa có motor encoder và chưa có bằng chứng UART, ESP-NOW hoặc hệ điều khiển đã tích hợp. Dự kiến tích hợp hai GA12-N20 có encoder trong tuần 11 nếu nhận được linh kiện. |
+| AGENTS.md trong yêu cầu | Quy tắc kỹ thuật, kiểm thử, tiến độ và phân loại bằng chứng. |
+| Bản khảo sát thiết kế 25/10/2026, v1.0 | Đã đọc. Tham chiếu phân quyền STM32, kiến trúc găng/bridge, mục giao thức và mô hình lỗi. Lịch 10 tuần, thông số, sơ đồ nối và các lựa chọn linh kiện trong khảo sát là đề xuất của tài liệu tại thời điểm viết. [Bản khảo sát](https://chatgpt.com/library?file_id=libfile_a1105b3ec3908191862acb7694b7ae6c&account_id=personal) |
+| Phiếu giao nhiệm vụ ĐATN, sheet Cử nhân | Đã đọc bản XLSX được cung cấp. Mục 3.4 và 4 quy định đầu ra và kiểm thử. Mục 3.2 liệt kê công nghệ và linh kiện tham chiếu chính thức. Thời gian trên Phiếu 24/09/2026–13/01/2027. [Phiếu giao nhiệm vụ](https://chatgpt.com/library?file_id=libfile_9c49996af61081918c928e2de9b7d51e&account_id=personal) |
+| PROJECT_STATUS.md | Người dùng cho biết hiện chưa có nội dung. Không tìm thấy file trong workspace hoặc theo tên để đọc trực tiếp. Dùng trạng thái được xác nhận ngày 11/11/2026, gồm tuần 10/17 và build/flash thử nghiệm của ba board. |
+| Quyết định xác nhận trong Revision 2 | Chọn phương án B hai chiều. STM32 cấp grant và giữ quyền chuyển động cuối. Cơ chế lifecycle, timing, pin map, phiên bản SDK, phần cứng thực và wire schema cho hành trình vẫn chờ duyệt/xác minh. |
+
+## 2. Phân quyền và đường dữ liệu
+
+```mermaid
+flowchart LR
+    T["ESP32 #1 · Mock Gesture"] <-->|"ESP-NOW hai chiều"| B["ESP32 #2 · Bridge"]
+    B <-->|"UART hai chiều"| S["STM32F407 · Command Manager và Safety"]
+    S -->|"Quyền chạy và mục tiêu bánh"| M["Mock Motor"]
+```
+
+ESP32 #1 tạo mẫu đầu vào và phản hồi grant. ESP32 #2 chuyển đúng bản tin giữa hai link và báo ID lần boot của bridge. STM32 xác thực quyền theo nguồn, grant, trạng thái và thời hạn. Chỉ lớp điều khiển trên STM32 có quyền gọi motor output. Mock Motor ghi trạng thái enable, hai setpoint chuẩn hóa và mã lý do dừng để quan sát bằng log.
+
+## 3. Module và interfaces đề xuất
+
+Tên dưới đây mô tả ranh giới C và kiểu dữ liệu. Các chữ ký, SDK và pin map sẽ được chốt khi triển khai.
+
+| Nơi chạy | Module | Interface và phụ thuộc |
+| --- | --- | --- |
+| Dùng chung | `protocol_codec` | `encode(message)`, `decode(bytes, len)` → bản tin có kiểu hoặc mã lỗi. Serialize tường minh, kiểm CRC, schema và byte order. C thuần, không gọi HAL/ESP-IDF. |
+| Bridge và STM32 | `uart_framing` | `encode_frame(raw)`, `feed_byte(byte)`, `reset()`. Đóng khung COBS và khôi phục đồng bộ. Trả bản tin raw cho codec. C thuần. |
+| Hai ESP32 | `espnow_link` | `init(peer, channel)`, `send(raw)`, sự kiện RX/TX kết quả và queue overflow. Adapter ESP-IDF, giữ một lần gửi đang chờ callback. Callback chép dữ liệu có giới hạn và trả về. |
+| ESP32 #1 | `gesture_input` | `read_fresh()` → `cmd`, trạng thái enable, arm/stop edges và tính hợp lệ của mẫu. Tuần 10 điều khiển mock bằng giao diện debug đã xác minh. IMU về sau thay nguồn dữ liệu bên trong interface này. |
+| ESP32 #1 | `gesture_tx` | `on_grant(msg)`, `on_stop_edge()`. Quản lý `tx_boot_id`, thứ tự grant, interlock phát hướng, lấy mẫu sau grant, phát REPORT hoặc STOP_REQUEST. Phụ thuộc `gesture_input`, codec, `espnow_link`. |
+| ESP32 #2 | `uart_link` | `poll_rx()`, `try_send(frame)`, sự kiện lỗi/overflow. Driver UART ESP-IDF với buffer hữu hạn. |
+| ESP32 #2 | `bridge` | `on_rf_rx()`, `on_uart_rx()`, `step()`. HELLO, binding theo grant và kiểm cặp type/source/ingress. Chuyển nguyên raw message hợp lệ. STOP có slot ưu tiên. |
+| STM32 | `uart_transport` | RX interrupt đưa byte và marker gap vào ring, đặt cờ lỗi, vòng chính đọc buffer. TX truyền bất đồng bộ, báo START/TC/FAIL có generation. RX cung cấp producer cursor, marker gap, lỗi và thông tin để kiểm tra hết backlog. Dùng STM32 HAL theo bản CubeF4 thực tế. |
+| STM32 | `epoch_provider` | `init_seed()`, `next_epoch()` → mã 64 bit hoặc lỗi. Lấy seed RNG có giới hạn thời gian lúc BOOT, cấp epoch tuần tự trong boot và báo lỗi để khóa đầu ra. Host test tiêm giá trị định trước. |
+| STM32 | `command_manager` | `on_hello(msg)`, `classify(msg, now)`, `issue_grant(now, phase)`, `revoke()`. Giữ binding, bảng grant, watermark và kết quả đủ điều kiện. Tách `grant_engine` C thuần, nhận event TX theo generation và clock tiêm được. |
+| STM32 | `safety_fsm` | `step(inputs, now)` → state, reason, `motion_permit`. Nhận STOP, lệnh đủ điều kiện, ACK cục bộ, deadline và health flags. Một nơi cập nhật trạng thái. |
+| STM32 | `motion_control` | `apply(permit, command)` → setpoint trái/phải hoặc zero/disable. Gọi `motor_output`. Tuần 11 gắn encoder và PI tại đây. |
+| STM32 | `motor_output` | `force_safe()`, `apply(left, right)`. Mock chỉ ghi dữ liệu. Backend thật sở hữu driver/PWM/enable và chạy khi Safety cấp phép. |
+| STM32 | `diagnostics` | `record_event()`, `drain_budgeted()`. Log có timestamp, state, reason, seq và lỗi transport. Dùng đường debug riêng đã xác minh. |
+
+Một nguồn mock có thể trả snapshot rời rạc. Chọn trước quy ước bánh trái/phải ở mức logic với tốc độ chuẩn hóa, dấu dương hướng tiến. Giá trị `u` là độ lớn mock, chưa gán PWM hoặc tốc độ thực.
+
+| Lệnh | Trái | Phải |
+| --- | ---: | ---: |
+| STOP | 0 | 0 |
+| FORWARD | +u | +u |
+| REVERSE | −u | −u |
+| LEFT | 0 | +u |
+| RIGHT | +u | 0 |
+
+## 4. Luồng xử lý và tải
+
+- **ESP32.** Mỗi board dùng một luồng xử lý ứng dụng theo mô hình ESP-IDF. Copy thông điệp từ callback vào queue giới hạn và kiểm peer, frame, tuổi tại task. Overflow tạo sự kiện chẩn đoán. Nếu ứng dụng phải xóa backlog, STOP đã xác thực được xử lý trước và không phục hồi motion từ queue cũ. Kết quả gửi ESP-NOW là thông tin tầng MAC. Bằng chứng thực thi lấy từ STM32. [Espressif ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html)
+- **STM32.** Dùng superloop với RX interrupt và TX bất đồng bộ. Xử lý fault/deadline, đọc RX có budget, ưu tiên STOP, rồi dùng điều kiện RX đã phân loại hết trước khi commit ARM hoặc motion. Xem trình tự và điều kiện nguyên tử trong [Safety](SAFETY_STATE_MACHINE.md). Trên tuần 10 thử vòng xử lý tối đa 5 ms, đo cả khi có tải và log. Với 115200 8N1, khoảng 58 byte có thể đến mỗi 5 ms. Điểm bắt đầu là ring 256 byte và budget đọc tối đa 128 byte/lượt. Kiểm tra hiệu năng với frame dồn và tránh ghi log trong ISR. Khi RX còn backlog hoặc ứng viên chưa đóng, không commit hoặc gia hạn motion. Output đã cấp chỉ tồn tại đến deadline cũ. Lỗi mất byte và backlog kéo dài đi qua fault. Nếu lỗi RX/overrun làm mất byte, chuyển fault và tái đồng bộ theo thiết kế.
+- **UART HAL.** Thử RX interrupt trước. Xác minh đường callback, ownership ring, cách restart RX sau lỗi và thời gian phục vụ trên phiên bản HAL cài thực tế. Cân nhắc DMA/Receive-to-Idle khi kết quả đo cho thấy mất byte hoặc budget không đạt. Cơ chế ranh giới bản tin luôn do COBS. [STMicroelectronics STM32F4 HAL UART](https://github.com/STMicroelectronics/stm32f4xx-hal-driver/blob/master/Src/stm32f4xx_hal_uart.c)
+- **Watchdog.** Đề xuất thử IWDG sau khi có đường đo reset và đầu ra an toàn. Chỉ refresh sau khi vòng chính hoàn thành kiểm tra Safety và cập nhật đầu ra. Xác định timeout theo worst-case đo được. Thử treo độc lập với thử timeout truyền thông. [STMicroelectronics RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf)
+
+## 5. Ranh giới tích hợp theo Phiếu
+
+| Module tiếp theo | Trách nhiệm và interface dự kiến | Phụ thuộc |
+| --- | --- | --- |
+| `gesture_input` thực | MPU6050 qua I2C, hiệu chuẩn trung tính, freshness mẫu và thao tác enable/ARM/STOP. Tách intent người dùng khỏi đọc IMU. | Găng, IMU, thử 3–5 m. |
+| `pc_voice`, `pc_link` | Whisper small đa ngôn ngữ chạy local bằng whisper.cpp, tiếng Việt, Python/Tkinter. Chuẩn hóa hướng và khoảng cách, người dùng xác nhận trước khi gửi qua Wi-Fi/UDP và bridge. Hiển thị tiến độ, log và lý do từ chối. | PC/micro, mạng và thử đồng tồn tại với ESP-NOW. |
+| `command_manager`, `mission_manager` | STM32 chọn một nguồn có quyền. Xác nhận chấp nhận/từ chối và trạng thái hành trình, chống chạy lặp bằng ID. Đổi nguồn qua dừng và thu hồi epoch. Kiểu bản tin hành trình sẽ đặc tả riêng, phân biệt xác nhận người dùng, ACK ứng dụng và callback MAC. | Chính sách xác nhận, sở hữu nguồn và wire schema chờ duyệt. |
+| `motion_control`, `motor_output` | Vi sai, PI riêng cho hai bánh, giữ hướng, đổi chiều có kiểm soát, theo dõi hành trình và góc. Backend thật dùng driver tham chiếu TB6612FNG theo Phiếu sau khi xác minh điện. | Hai encoder AB, driver, nguồn, motor và hiệu chuẩn. |
+| `odometry`, `motion_monitor` | Đo dịch chuyển bằng bánh đo độc lập, dùng các encoder bánh chủ động cho phản hồi tốc độ và so sánh chuyển động. AS5600 là linh kiện nêu trong Phiếu. Xác định vị trí cơ khí, quy đổi, xử lý wrap và tiêu chí bất nhất theo phép đo. | Bánh đo, kết cấu, cảm biến và phương tiện đo độc lập. |
+| `obstacle_monitor`, `safety_fsm`, `diagnostics` | Giám sát trước/sau và tuổi dữ liệu cảm biến, phát hiện fault, khóa đầu ra và log có timestamp. Nếu hai VL53L0X dùng chung I2C, thiết kế đường XSHUT và cấp địa chỉ khi khởi động, rồi thử reset. | Cảm biến, hướng lắp, wiring, ngưỡng theo thời gian/quãng dừng. [ST AN4846](https://www.st.com/resource/en/application_note/an4846-using-multiple-vl53l0x-in-a-single-design-stmicroelectronics.pdf) |
+
+Mock map ở mục 3 chỉ làm bằng chứng plumbing. Hành trình chính thức cần tiến/lùi theo các mức **0,2 / 0,5 / 1 / 2 / 3 / 5 m**, trái/phải **90°** và dừng, có đo quãng đường/góc. Giữ hành trình trong STM32, với quyền chuyển động tiếp tục bị chặn bởi Safety. Chốt giao diện áp dụng từng lệnh cho cử chỉ và giọng nói, kiểu quay, quy tắc xác nhận và ngưỡng nghiệm thu với GVHD. [Requirements Traceability](REVIEW_CHANGELOG.md#requirements-traceability)
+
+## 6. Nguồn kỹ thuật và điều kiện phần cứng
+
+- ST liệt kê RM0090 cho STM32F405/407/415/417 và các biến thể nêu ở bìa. Dùng chương USART, RCC/RNG, IWDG và mục encoder mode của nhóm timer đã chọn. Tra datasheet và sơ đồ đúng board để chốt AF, clock và mức điện. [Danh mục ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f4-series/documentation.html) · [RM0090 PDF](https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf)
+- Kiểm tra biến thể motor, điện áp/dòng khởi động và kẹt, nhiệt driver/module, STBY, nguồn logic/công suất và hành vi reset trước khi chạy. Không dùng mức logic hoặc chân từ sơ đồ minh họa. Mọi thay thế TB6612FNG cần được đối chiếu với Phiếu và xác nhận với GVHD. [Datasheet Toshiba TB6612FNG](https://toshiba.semicon-storage.com/info/datasheet_en_20141001.pdf?did=10660)
+- Chốt hai bản ESP-IDF thực tế và bản CubeF4 trên repo ở M1. Callback ESP-NOW thay đổi theo release. Dùng header đúng tag, không lấy chữ ký callback từ nhánh master để áp dụng mặc định. [Protocol, mục nguồn API](PROTOCOL_DESIGN.md#7-nguồn-api-và-giới-hạn)
+
+**Tài liệu liên quan** · [Protocol](PROTOCOL_DESIGN.md) · [Safety](SAFETY_STATE_MACHINE.md) · [Integration tests](INTEGRATION_TEST_PLAN.md) · [Review changelog](REVIEW_CHANGELOG.md)
