@@ -6,7 +6,7 @@ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use.
 #define rng_handle hrng
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
-const char g_stm32_runtime_build_tag[]="M3.3A_TIMING_V2";
+const char g_stm32_runtime_build_tag[]="M3.3B_NO_MOTION_V1";
 
 static void publish_begin(void)
 {

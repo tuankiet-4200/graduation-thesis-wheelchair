@@ -190,6 +190,7 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
     initialized = true;
     (void)ut_init(&transport, &port, packet_rx, NULL);
+    (void)stm32_app_attach_uart(&transport); /* No-op in isolated diagnostic mode1. */
     g_usart2_status.initialized = 1;
     publish();
 }
@@ -213,6 +214,10 @@ void stm32_uart2_step(uint32_t now_ms)
             ++g_usart2_status.loopback_commands_rejected;
     } else if (command == LB_CANCEL_KEY) lb_cancel(&loopback, &transport);
     else if (command != 0) ++g_usart2_status.loopback_commands_rejected;
+
+    /* Runtime owns this transport's RX and TX events exclusively. Diagnostic
+     * loopback/FI never fabricates a Bridge identity on this path. */
+    if (stm32_app_runtime_uart_step()) { publish(); return; }
 
     bool testing=fault_test.status.state==UFI_RUNNING;
     sync_test_actions();

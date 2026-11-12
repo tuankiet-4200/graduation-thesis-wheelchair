@@ -1,5 +1,9 @@
 # M3.3A — RNG, timebase và Safety Runtime foundation
 
+Sau tích hợp M3.3B, mode0 có guard bổ sung và marker M3.3B_NO_MOTION_V1;
+expected runtime mới ở [README_M3_3B](README_M3_3B.md). Các bảng M3.3A dưới đây
+ghi baseline trước khi attach Grant/UART; diagnostics first-fault vẫn được giữ.
+
 Phạm vi: bring-up RNG, seed epoch, kiểm tra HAL tick và lịch Safety hữu hạn.
 Chưa có Grant Scheduler, RX atomic gate, Bridge readiness, ARM/ACK hoặc motion.
 M1/M2 không sửa. Người dùng đã flash/thử M3.3A: RNG OK, nhưng có DEADLINE,

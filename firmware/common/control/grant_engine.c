@@ -178,6 +178,7 @@ ge_result_t ge_tx_tc(grant_engine_t *g, ge_token_t token, uint32_t now)
     if (r == NULL || r->state != GE_ISSUED || token.epoch != g->epoch || r->phase != g->phase)
         return GE_STALE;
     r->wire_done = true;
+    r->wire_done_at = now;
     return GE_OK;
 }
 

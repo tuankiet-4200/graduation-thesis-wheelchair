@@ -1,5 +1,8 @@
 # M3.3A host tests
 
+Hiện runner có14 ca core: giữ13 ca M3.3A và thêm ca ghép M3.3B foundation/app/UT.
+API platform vẫn chạy cả mode0/mode1; marker hiện tại M3.3B_NO_MOTION_V1.
+
 Từ repo root: `make -C tests/runtime test sanitize` (GCC + Make trên Ubuntu).
 Makefile strict C11/Wall/Wextra/Wpedantic/Wconversion/Wshadow/Werror, ASan/UBSan,
 không cần cài test framework. Output và binary nằm trong `build/` gitignored.

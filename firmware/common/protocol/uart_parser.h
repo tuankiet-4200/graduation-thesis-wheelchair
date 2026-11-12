@@ -27,6 +27,10 @@ typedef struct {
     proto_status_t last_error;
     uint8_t stream_fault;
     proto_uart_stats_t stats;
+    /* Borrowed exact validated raw bytes, valid only on PACKET until the next
+     * feed/restart. No re-encoding; ingress remains the parser's configured one. */
+    uint8_t decoded_raw[PROTO_RAW_MAX];
+    size_t decoded_length;
 } proto_uart_parser_t;
 
 proto_status_t proto_uart_parser_init(proto_uart_parser_t *parser, proto_ingress_t ingress);

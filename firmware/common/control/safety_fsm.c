@@ -174,6 +174,12 @@ void sf_transport_recovered(safety_fsm_t *f, uint32_t now)
 {
     if (f == NULL) return;
     ge_transport_recovered(&f->live.grants);
+    /* Quiescence retires the entire old stream, including TC-completed grants.
+     * Retain the fault latch and Bridge identity, never old neutral/freshness. */
+    if (f->live.grants.epoch != 0) (void)rotate(&f->live);
+    else cm_revoke(&f->live.commands);
+    clear_candidates(f);
+    f->batch_restricted = true;
     ++f->revision;
     sf_tick(f, now);
 }
@@ -187,7 +193,8 @@ ge_result_t sf_offer_grant(safety_fsm_t *f, uint32_t now,
     sf_tick(f, now);
     if (f->batch_open || f->live.state == SF_BOOT || f->live.commands.bridge_id == 0 ||
         f->live.grants.epoch == 0 || !f->live.grants.transport_ok ||
-        (f->active_faults & (SF_FAULT_RNG | SF_FAULT_TIMEBASE | SF_FAULT_TRANSPORT |
+        ((f->active_faults & SF_FAULT_TRANSPORT) != 0 && f->live.state != SF_FAULT_LATCHED) ||
+        (f->active_faults & (SF_FAULT_RNG | SF_FAULT_TIMEBASE |
                              SF_FAULT_RX_STREAM)) != 0) return GE_BUSY;
     phase = f->live.state == SF_WAIT_ARM ? PROTO_ARM_GATE :
             armed(f->live.state) ? PROTO_RUN : PROTO_PROBE;
@@ -256,8 +263,9 @@ static void stop(safety_fsm_t *f, uint32_t now)
     ++f->revision;
 }
 
-sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
-                           proto_ingress_t ingress, uint32_t now)
+static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
+                               proto_ingress_t ingress, uint32_t received_at,
+                               uint32_t now, bool timestamped)
 {
     proto_packet_t p;
     ge_record_t record;
@@ -288,6 +296,12 @@ sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
     check = cm_check(&f->live.commands, &f->live.grants, &p, now, &record);
     if (check != CM_OK) {
         if (check == CM_ORDER) { ++f->order_rejects; return SF_REJECT_ORDER; }
+        ++f->token_rejects;
+        return SF_REJECT_TOKEN;
+    }
+    if (timestamped && ((uint32_t)(now-received_at)>=UINT32_C(0x80000000) ||
+        received_at==record.wire_done_at ||
+        (uint32_t)(received_at-record.wire_done_at)>=UINT32_C(0x80000000))) {
         ++f->token_rejects;
         return SF_REJECT_TOKEN;
     }
@@ -331,6 +345,19 @@ sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
     return SF_STAGED;
 }
 
+sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
+                           proto_ingress_t ingress, uint32_t now)
+{
+    /* Serialized legacy caller supplies ordering; retain M2 same-tick behavior. */
+    return receive_raw(f,raw,length,ingress,now,now,false);
+}
+
+sf_result_t sf_receive_raw_at(safety_fsm_t *f, const uint8_t *raw, size_t length,
+                              proto_ingress_t ingress, uint32_t received_at, uint32_t now)
+{
+    return receive_raw(f,raw,length,ingress,received_at,now,true);
+}
+
 static bool recovery_ready(const safety_fsm_t *f, uint32_t now)
 {
     return f->live.state == SF_FAULT_LATCHED && f->active_faults == 0 &&
@@ -362,6 +389,18 @@ static void blocked(safety_fsm_t *f, uint32_t now)
 {
     if (!f->blocked) { f->blocked = true; f->blocked_at = now; }
     sf_tick(f, now);
+}
+
+sf_result_t sf_discard_rx(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
+{
+    if (f == NULL) return SF_ARGUMENT;
+    sf_tick(f, now);
+    if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
+    if (!cut_clean(cut)) { blocked(f, now); return SF_NOT_CLOSED; }
+    clear_candidates(f);
+    f->batch_open = f->batch_restricted = f->blocked = false;
+    ++f->revision;
+    return SF_RESTRICTED;
 }
 
 static void ordinary(sf_core_t *c, const proto_packet_t *p, uint32_t now,

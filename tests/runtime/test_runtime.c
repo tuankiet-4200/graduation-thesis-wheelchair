@@ -235,6 +235,47 @@ static void deadline_with_drift(void)
     setup(&r,&f); f.time.debug_attached=true; CHECK(start(&r,&f)); advance(&r,&f,7);
     CHECK(r.status.time_faults==RT_TIME_DEADLINE && r.status.first_deadline.debug_attached==1);
 }
+typedef struct { fake_t *clock; uint32_t locked, starts; uint64_t id; } link_io_t;
+static uint32_t link_lock(void *p) { link_io_t *io=p; CHECK(io->locked==0); io->locked=1; return 0; }
+static void link_unlock(void *p,uint32_t k) { CHECK(k==0); ((link_io_t *)p)->locked=0; }
+static uint32_t link_now(void *p) { return ((link_io_t *)p)->clock->time.ms; }
+static ut_port_result_t link_tx(void *p,const uint8_t *b,size_t n,uint64_t id)
+{
+    link_io_t *io=p; CHECK(io->locked==1 && b!=NULL && n==30);
+    ++io->starts; io->id=id; return UT_PORT_OK;
+}
+static ut_port_result_t link_arm(void *p) { CHECK(((link_io_t *)p)->locked==1); return UT_PORT_OK; }
+static ut_port_result_t link_quiesce(void *p) { CHECK(((link_io_t *)p)->locked==0); return UT_PORT_OK; }
+static bool link_pending(void *p) { (void)p; return false; }
+static void attached_uart_foundation(void)
+{
+    runtime_foundation_t r; fake_t f; setup(&r,&f); seed_ready(&r,&f);
+    uart_transport_t u; link_io_t io={.clock=&f};
+    ut_port_t p={&io,link_lock,link_unlock,link_now,link_tx,link_arm,link_quiesce,link_pending};
+    CHECK(ut_init(&u,&p,NULL,NULL)==UT_OK && stm32_app_attach_uart(&u));
+    proto_packet_t hello={.version=1,.type=PROTO_BRIDGE_HELLO,.source=PROTO_BRIDGE};
+    hello.body.hello.bridge_boot_id=UINT64_C(0x1112131415161718);
+    uint8_t wire[PROTO_UART_MAX]; size_t n;
+    CHECK(proto_uart_encode(&hello,wire,sizeof wire,&n)==PROTO_OK);
+    for(size_t i=0;i<n;++i) CHECK(ut_rx_isr(&u,wire[i],3));
+    CHECK(stm32_app_runtime_uart_step());
+    for(unsigned t=4;t<=10;++t) {
+        f.time.ms=t; f.time.cycles=t*16000u;
+        if(t==7) ut_tx_tc_isr(&u,io.id,t);
+        rt_poll(&r); CHECK(stm32_app_runtime_uart_step());
+        CHECK(r.status.motor_disabled==1 && g_stm32_app_status.motor_enabled==0);
+    }
+    CHECK(io.starts==1 && g_stm32_app_status.reserved_grants==1);
+    CHECK(r.status.time_faults==0 && r.status.safety_runs==2 && r.status.max_safety_ms==5);
+    CHECK(g_stm32_grant_status.starts==1 && g_stm32_grant_status.completions==1);
+    CHECK(g_stm32_app_status.active_faults==36 && g_stm32_app_status.armed==0);
+    f.time.ms=17; f.time.cycles=272000; rt_poll(&r);
+    CHECK(r.status.first_deadline.valid==1 && r.status.first_deadline.safety_interval_ms==7);
+    CHECK(r.status.first_deadline.poll_delta_ms==7 && r.status.first_deadline.poll_delta_cycles==112000);
+    CHECK(r.status.active_epoch==0 && r.status.epoch_result==RT_OK && r.status.motor_disabled==1);
+    CHECK(g_stm32_app_status.active_faults==52);
+    puts("TRACE foundation+app+UT: 5ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0");
+}
 static void run(const char *name,void(*test)(void)) { test(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
@@ -252,6 +293,7 @@ int main(void)
     run("5/6/7ms first-deadline snapshot, safe epoch and immutable evidence",first_deadline_boundaries);
     run("poll4->6, raw DWT/HAL wrap and previous Safety sample",quantized_gap_and_dwt_wrap);
     run("snapshot retains simultaneous drift and debugger has no exemption",deadline_with_drift);
+    run("M3.3B attached UART keeps one Safety cadence and first-fault evidence",attached_uart_foundation);
     printf("RESULT: %u runtime tests passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

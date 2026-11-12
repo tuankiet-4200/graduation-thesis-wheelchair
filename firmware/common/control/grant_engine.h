@@ -24,7 +24,7 @@ typedef struct {
     ge_state_t state;
     uint8_t phase;
     bool wire_done;
-    uint32_t created_at, issued_at;
+    uint32_t created_at, issued_at, wire_done_at;
 } ge_record_t;
 typedef enum { GE_START_ACCEPTED, GE_START_BUSY, GE_START_FAILED } ge_start_t;
 

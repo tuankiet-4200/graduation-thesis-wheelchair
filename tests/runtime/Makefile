@@ -2,11 +2,14 @@ CC = gcc
 CORE = ../../firmware/stm32_controller/Core
 COMMON = ../../firmware/common
 CPPFLAGS = -I$(CORE)/Inc -I$(COMMON)/protocol -I$(COMMON)/control
+LINK_SOURCES = ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c
 CFLAGS = -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
 SOURCES = test_runtime.c $(CORE)/Src/runtime_foundation.c $(CORE)/Src/stm32_app.c \
           $(wildcard $(COMMON)/protocol/*.c $(COMMON)/control/*.c)
+SOURCES += $(LINK_SOURCES)
 HEADERS = $(CORE)/Inc/runtime_foundation.h $(CORE)/Inc/stm32_app.h \
           $(wildcard $(COMMON)/protocol/*.h $(COMMON)/control/*.h)
+HEADERS += ../../firmware/stm32_controller/Core/Inc/grant_link.h ../../firmware/stm32_controller/Core/Inc/uart_transport.h
 SANFLAGS = -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
 PLATFORM_SOURCES = test_stm32_runtime.c $(CORE)/Src/stm32_runtime.c $(filter-out test_runtime.c,$(SOURCES))
 PLATFORM_HEADERS = fake_hal/stm32f4xx_hal.h $(CORE)/Inc/stm32_runtime.h

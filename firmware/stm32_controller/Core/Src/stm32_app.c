@@ -3,7 +3,9 @@
 static safety_fsm_t control_context;
 static bool initialized;
 static bool runtime_mode;
+static grant_link_t grant_link;
 volatile stm32_app_status_t g_stm32_app_status;
+volatile gl_status_t g_stm32_grant_status;
 
 static void publish_status(uint32_t now_ms)
 {
@@ -23,6 +25,8 @@ void stm32_app_init(uint32_t now_ms)
 {
     initialized = false;
     runtime_mode = false;
+    grant_link = (grant_link_t){0};
+    g_stm32_grant_status = (gl_status_t){0};
     g_stm32_app_status = (stm32_app_status_t){0};
     g_stm32_app_status.version = 1;
     g_stm32_app_status.control_context_bytes = (uint32_t)sizeof control_context;
@@ -63,7 +67,10 @@ sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now, sf_result_t *boo
 void stm32_app_runtime_tick(uint32_t now, uint32_t additional_faults)
 {
     if (!initialized || !runtime_mode) return;
-    sf_set_faults(&control_context,control_context.active_faults | additional_faults | SF_FAULT_TRANSPORT,now);
+    if (grant_link.initialized) {
+        gl_safety_tick(&grant_link,additional_faults);
+        g_stm32_grant_status=grant_link.status;
+    } else sf_set_faults(&control_context,control_context.active_faults | additional_faults | SF_FAULT_TRANSPORT,now);
     ++g_stm32_app_status.steps;
     publish_status(now);
 }
@@ -71,4 +78,21 @@ void stm32_app_runtime_tick(uint32_t now, uint32_t additional_faults)
 bool stm32_app_uart_tests_allowed(void)
 {
     return initialized && !runtime_mode;
+}
+
+bool stm32_app_attach_uart(uart_transport_t *uart)
+{
+    if (!initialized || !runtime_mode || !gl_init(&grant_link,&control_context,uart)) return false;
+    g_stm32_grant_status=grant_link.status;
+    publish_status(uart->port.now_ms(uart->port.context));
+    return true;
+}
+
+bool stm32_app_runtime_uart_step(void)
+{
+    if (!initialized || !runtime_mode || !grant_link.initialized) return false;
+    gl_poll(&grant_link);
+    g_stm32_grant_status=grant_link.status;
+    publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+    return true;
 }

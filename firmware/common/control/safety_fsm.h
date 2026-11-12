@@ -60,6 +60,13 @@ sf_result_t sf_reset(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now);
 void sf_tick(safety_fsm_t *f, uint32_t now);
 void sf_set_faults(safety_fsm_t *f, uint32_t active_faults, uint32_t now);
 void sf_transport_recovered(safety_fsm_t *f, uint32_t now);
+/* Discard ordinary candidates WITHOUT prepare/commit or any new authority.
+ * Restrictive actions already applied survive. Only closes a clean RX cut;
+ * callers needing motion must use the full atomic prepare/commit contract. */
+sf_result_t sf_discard_rx(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+/* In FAULT_LATCHED, TRANSPORT alone does not forbid recovery PROBE when the
+ * adapter is usable and a real HELLO has bound Bridge. It still forbids motion
+ * and ACK recovery. Caller must separately certify physical UART availability. */
 ge_result_t sf_offer_grant(safety_fsm_t *f, uint32_t now,
                            ge_token_t *token, proto_packet_t *packet);
 ge_result_t sf_tx_start(safety_fsm_t *f, ge_token_t token, uint32_t now, ge_start_t outcome);
@@ -67,6 +74,12 @@ ge_result_t sf_tx_tc(safety_fsm_t *f, ge_token_t token, uint32_t now);
 ge_result_t sf_tx_fail(safety_fsm_t *f, ge_token_t token, uint32_t now);
 sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
                            proto_ingress_t ingress, uint32_t now);
+/* Timestamp-preserving adapter API. REPORT must be strictly AFTER true TC in
+ * HAL-ms: equal-tick ordering is ambiguous and rejected conservatively. TTL and
+ * policy use decision time now; STOP is independent of Grant and age. Legacy
+ * receive_raw retains its serialized same-tick event-order contract. */
+sf_result_t sf_receive_raw_at(safety_fsm_t *f, const uint8_t *raw, size_t length,
+                              proto_ingress_t ingress, uint32_t received_at, uint32_t now);
 /* ACK is a local input LEVEL, not a wire command. Every change/held sample can
  * be injected. An early rising edge is discarded, never queued for later. */
 void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now);

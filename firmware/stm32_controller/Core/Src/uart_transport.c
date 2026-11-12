@@ -286,9 +286,14 @@ void ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
         /* Recheck integrity after parsing: an error ISR may have run meanwhile. */
         key = lock(u);
         bool publish = !u->fault && event == PROTO_UART_PACKET;
+        uint32_t generation = u->rx_generation;
         if (publish) ++u->stats.rx_packets;
         unlock(u, key);
-        if (publish && u->on_packet != NULL) u->on_packet(u->packet_context, &packet);
+        if (publish && u->on_frame != NULL) {
+            ut_frame_t frame = {u->parser.decoded_raw, u->parser.decoded_length,
+                               u->parser.ingress, byte.at_ms, generation};
+            u->on_frame(u->frame_context, &frame);
+        } else if (publish && u->on_packet != NULL) u->on_packet(u->packet_context, &packet);
     }
     key = lock(u);
     if (!u->fault && u->head == u->tail && !u->port.rx_pending(u->port.context)) {
@@ -327,6 +332,10 @@ ut_rx_cut_t ut_rx_cut(uart_transport_t *u)
     cut.parser_partial = u->parser.used != 0;
     cut.discard_partial = u->discard_partial;
     cut.stream_fault = u->fault || u->offline || u->stats.faults_latched != 0;
+    cut.ready = u->ready;
+    cut.offline = u->offline;
+    cut.active_fault = u->fault;
+    cut.recoveries = u->stats.recoveries;
     unlock(u, key);
     return cut;
 }
@@ -356,4 +365,11 @@ ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress)
     if (u == NULL) return UT_ARGUMENT;
     if (!ut_idle(u)) return UT_BUSY;
     return proto_uart_parser_init(&u->parser, ingress) == PROTO_OK ? UT_OK : UT_ARGUMENT;
+}
+
+void ut_set_frame_handler(uart_transport_t *u, ut_frame_fn handler, void *context)
+{
+    if (u == NULL) return;
+    u->on_frame = handler;
+    u->frame_context = context;
 }

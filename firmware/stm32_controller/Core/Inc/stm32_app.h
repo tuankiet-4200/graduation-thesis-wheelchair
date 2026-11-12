@@ -2,6 +2,7 @@
 #define WHEELCHAIR_STM32_APP_H
 
 #include "safety_fsm.h"
+#include "grant_link.h"
 
 /* M3.1: debugger-only RAM observation, written by the main loop. Halt before
  * reading a coherent snapshot, especially the 64-bit fields. This is NOT a
@@ -33,12 +34,18 @@ void stm32_app_init(uint32_t now_ms);
 /* Nonblocking, main-loop only. now_ms is supplied by the existing HAL_GetTick;
  * its use for diagnostics does not qualify it as a verified protocol timebase. */
 void stm32_app_step(uint32_t now_ms);
-/* M3.3A main-only foundation. Always retains TRANSPORT; does not connect RX,
- * offer grants, acknowledge a fault or permit motion. sf_reset preserves M2 TX
+/* Main-only RNG foundation, always retains TRANSPORT. After real UART attach,
+ * M3.3B routes TX history and safe PROBE/RX, and always asserts GUARD. No ACK,
+ * prepare/commit or motion. sf_reset preserves M2 TX
  * generation semantics. boot_result can be NOT_READY because transport stays
  * faulted even when reset/init with valid material returned SF_OK. */
 sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now_ms, sf_result_t *boot_result);
 void stm32_app_runtime_tick(uint32_t now_ms, uint32_t additional_faults);
 bool stm32_app_uart_tests_allowed(void);
+/* M3.3B main-only: one real transport, runtime mode only. No fabricated peer.
+ * Status is observation only; Halt for a coherent multiword snapshot. */
+extern volatile gl_status_t g_stm32_grant_status;
+bool stm32_app_attach_uart(uart_transport_t *uart);
+bool stm32_app_runtime_uart_step(void);
 
 #endif

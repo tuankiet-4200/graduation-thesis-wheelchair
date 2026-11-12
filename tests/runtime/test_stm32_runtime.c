@@ -46,7 +46,7 @@ int main(int argc,char **argv)
     stm32_runtime_init();
     CHECK(g_stm32_runtime_status.initialized==1 && g_stm32_runtime_status.platform_fatal==0);
     CHECK(g_stm32_runtime_status.version==2 && (g_stm32_runtime_status.publish_seq&1u)==0);
-    CHECK(strcmp(g_stm32_runtime_status.build_tag,"M3.3A_TIMING_V2")==0 && barriers==2);
+    CHECK(strcmp(g_stm32_runtime_status.build_tag,"M3.3B_NO_MOTION_V1")==0 && barriers==2);
     if(STM32_UART_DIAGNOSTIC_MODE) {
         CHECK(init_calls==0 && stm32_app_uart_tests_allowed());
         stm32_runtime_init(); step();

@@ -45,7 +45,7 @@ STM32F407 retains final authority over motion permission and motor control.
 | M3.2B — USART2 Adapter | HARDWARE LOOPBACK VERIFIED | Six valid protocol frames verified on STM32 |
 | M3.2C — UART Fault/Recovery | HARDWARE VERIFIED | 13/13 fault tests PASS; peripheral ORE confirmed |
 | M3.3A — RNG & Runtime Foundation | HARDWARE FUNCTIONAL VERIFIED | 4/4 startup tests PASS; UART loopback and CRC regression PASS |
-| M3.3B — Grant Scheduler & UART Integration | NOT STARTED | Pending |
+| M3.3B — Grant Scheduler & UART Integration | SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED | STM32 no-Bridge test PASS; no unauthorized GRANT or motion |
 | M3.3C — Atomic Safety Commit | NOT STARTED | Pending |
 | M4 — ESP32 Bridge | NOT STARTED | Firmware based on Revision 2 pending |
 | M5 — ESP32 Hand | NOT STARTED | Firmware based on Revision 2 pending |
@@ -152,6 +152,27 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Root cause of intermittent deadline delay not yet established.
 - Worst-case timing, interrupt masking latency and stack watermark not verified.
 - Grant Scheduler, RX atomic commit and ESP32 communication not yet integrated.
+
+### M3.3B — STM32 Safe-Start Verification
+
+**Status:** SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED.
+
+**Verified on STM32F407VET6:**
+- Runtime mode 0.
+- Hardware RNG generated a valid nonzero epoch.
+- Safety FSM remained `SF_FAULT_LATCHED`.
+- Fault mask remained `SF_FAULT_TRANSPORT | SF_FAULT_GUARD`.
+- No Bridge HELLO was received.
+- No Grant was offered or transmitted.
+- Motor enable and both setpoints remained zero.
+- No timing faults observed in the test.
+
+**Not yet verified:**
+- PROBE Grant transmitted after a real Bridge HELLO.
+- GRANT/REPORT exchange with ESP32.
+- End-to-end STOP, timeout and re-arm.
+- Worst-case Safety deadline and stack watermark.
+- RX atomic motion commit gate.
 
 ## 5. Not Yet Verified
 

@@ -30,6 +30,7 @@ proto_uart_event_t proto_uart_parser_expire(proto_uart_parser_t *p, uint32_t now
     if (!p->stream_fault && p->state == PROTO_UART_COLLECT && p->used != 0 &&
         (uint32_t)(now_ms - p->last_byte_ms) >= PROTO_UART_GAP_MS) {
         p->used = 0;
+        p->decoded_length = 0;
         p->state = PROTO_UART_DISCARD_UNTIL_ZERO;
         ++p->stats.gap_errors;
         return reject(p, PROTO_ERR_GAP);
@@ -43,6 +44,7 @@ proto_uart_event_t proto_uart_parser_feed(proto_uart_parser_t *p, uint8_t byte,
     proto_uart_event_t gap;
     if (p == NULL) return PROTO_UART_REJECTED;
     if (packet == NULL) return reject(p, PROTO_ERR_ARGUMENT);
+    p->decoded_length = 0;
     if (p->stream_fault) return PROTO_UART_NONE;
     gap = proto_uart_parser_expire(p, rx_ms);
     if (p->state == PROTO_UART_DISCARD_UNTIL_ZERO) {
@@ -50,7 +52,6 @@ proto_uart_event_t proto_uart_parser_feed(proto_uart_parser_t *p, uint8_t byte,
         return gap;
     }
     if (byte == 0) {
-        uint8_t raw[PROTO_RAW_MAX];
         size_t length;
         proto_packet_t decoded;
         proto_status_t status;
@@ -58,12 +59,13 @@ proto_uart_event_t proto_uart_parser_feed(proto_uart_parser_t *p, uint8_t byte,
             ++p->stats.empty_delimiters;
             return PROTO_UART_NONE;
         }
-        status = proto_cobs_decode(p->encoded, p->used, raw, sizeof raw, &length);
+        status = proto_cobs_decode(p->encoded, p->used, p->decoded_raw, sizeof p->decoded_raw, &length);
         p->used = 0; /* Closing delimiter is also the next opening boundary. */
-        if (status == PROTO_OK) status = proto_raw_decode(raw, length, &decoded);
+        if (status == PROTO_OK) status = proto_raw_decode(p->decoded_raw, length, &decoded);
         if (status == PROTO_OK) status = proto_validate_ingress(&decoded, p->ingress);
         if (status != PROTO_OK) return reject(p, status);
         *packet = decoded;
+        p->decoded_length = length;
         p->last_error = PROTO_OK;
         ++p->stats.packets;
         return PROTO_UART_PACKET;
@@ -83,6 +85,7 @@ void proto_uart_parser_stream_error(proto_uart_parser_t *p)
 {
     if (p == NULL) return;
     p->used = 0;
+    p->decoded_length = 0;
     p->state = PROTO_UART_DISCARD_UNTIL_ZERO;
     p->stream_fault = 1;
     ++p->stats.stream_errors;
@@ -94,6 +97,7 @@ void proto_uart_parser_restart(proto_uart_parser_t *p)
     if (p == NULL) return;
     p->used = 0;
     p->last_byte_ms = 0;
+    p->decoded_length = 0;
     p->stream_fault = 0;
     p->state = PROTO_UART_DISCARD_UNTIL_ZERO;
     p->last_error = PROTO_OK;

@@ -100,8 +100,72 @@ static void start_run(uint32_t at)
     CHECK(g_usart2_status.loopback_state==LB_RUNNING && tx_storage!=NULL);
 }
 
-int main(void)
+static void runtime_step(uint32_t at)
 {
+    clock_ms=at;
+    if(at%5u==0) stm32_app_runtime_tick(at,0);
+    stm32_uart2_step(at);
+    CHECK(primask==0 && g_stm32_app_status.state==SF_FAULT_LATCHED);
+    CHECK(g_stm32_app_status.motor_enabled==0 && g_stm32_app_status.armed==0);
+    CHECK(g_stm32_app_status.left_setpoint==0 && g_stm32_app_status.right_setpoint==0);
+    CHECK((g_stm32_app_status.active_faults&36u)==36u);
+}
+static void runtime_packet(proto_packet_t p)
+{
+    uint8_t b[PROTO_UART_MAX]; size_t n;
+    CHECK(proto_uart_encode(&p,b,sizeof b,&n)==PROTO_OK);
+    for(size_t i=0;i<n;++i) receive(b[i]);
+}
+static int runtime_binding(void)
+{
+    stm32_app_init(0);
+    sf_result_t boot;
+    CHECK(stm32_app_runtime_seed(UINT64_C(0x1122334455667788),0,&boot)==SF_OK);
+    CHECK(boot==SF_NOT_READY);
+    uart=(UART_HandleTypeDef){.Instance=USART2,
+        .Init={115200,UART_WORDLENGTH_8B,UART_STOPBITS_1,UART_PARITY_NONE,UART_MODE_TX_RX,UART_HWCONTROL_NONE}};
+    stm32_uart2_init(&uart);
+    for(uint32_t t=0;t<=200;++t) runtime_step(t);
+    CHECK(starts==0 && g_stm32_grant_status.offers==0);
+    proto_packet_t hello={.version=1,.type=PROTO_BRIDGE_HELLO,.source=PROTO_BRIDGE};
+    hello.body.hello.bridge_boot_id=UINT64_C(0x1112131415161718);
+    clock_ms=201; runtime_packet(hello); runtime_step(201);
+    CHECK(g_stm32_grant_status.queued==1 && starts==0);
+    runtime_step(202); CHECK(starts==1 && tx_size==30 && tx_storage!=NULL);
+    uint8_t copy[PROTO_UART_MAX]; size_t n=tx_size; memcpy(copy,tx_storage,n);
+    clock_ms=204;
+    for(size_t i=0;i<n;++i) receive(copy[i]);
+    tc(); runtime_step(205);
+    CHECK(g_stm32_grant_status.completions==1 && g_usart2_status.counters.rx_rejected==1);
+    CHECK(g_stm32_grant_status.rx_hello==1 && g_stm32_grant_status.reports_staged==0);
+    proto_packet_t r={.version=1,.type=PROTO_REPORT,.source=PROTO_GESTURE,
+        .epoch=UINT64_C(0x1122334455667789),.seq=0};
+    r.body.report.tx_boot_id=UINT64_C(0x2122232425262728);
+    clock_ms=206; runtime_packet(r); runtime_step(206);
+    CHECK(g_stm32_grant_status.reports_staged==1 && g_stm32_grant_status.batches_discarded==1);
+    CHECK(g_stm32_grant_status.rx_at_ms==206);
+    proto_packet_t stop={.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE};
+    clock_ms=207; runtime_packet(stop);
+    r.body.report.command_id=PROTO_FORWARD; r.body.report.flags=PROTO_ENABLE_HELD;
+    runtime_packet(r); runtime_step(207);
+    CHECK(g_stm32_grant_status.rx_stop==1 && g_stm32_grant_status.reports_rejected==1);
+    clock_ms=208; uart.ErrorCode=HAL_UART_ERROR_ORE; fake_usart2.SR=USART_SR_ORE;
+    stm32_uart2_irq_begin(); HAL_UART_ErrorCallback(&uart); stm32_uart2_irq_end(); runtime_step(208);
+    CHECK(aborts==1 && resets==1 && g_stm32_grant_status.recovery_sessions==1);
+    CHECK(g_stm32_grant_status.hello_seen==0 && g_stm32_app_status.epoch==UINT64_C(0x112233445566778a));
+    clock_ms=209; runtime_packet(hello);
+    for(uint32_t t=209;t<=224;++t) runtime_step(t);
+    CHECK(starts==2 && g_stm32_grant_status.last_transfer_id==2);
+    HAL_UART_TxCpltCallback(&uart); /* No IRQ token: cannot retire active TX. */
+    CHECK(tx_storage!=NULL); clock_ms=225; tc(); runtime_step(225);
+    CHECK(g_stm32_grant_status.completions==2 && g_stm32_grant_status.guard_violations==0);
+    printf("RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, %lu checks\n",checks);
+    return EXIT_SUCCESS;
+}
+
+int main(int argc,char **argv)
+{
+    if(argc==2 && strcmp(argv[1],"--grant-runtime")==0) return runtime_binding();
     puts("M3.2B HAL binding: actual binding + fake HAL, NOT board/HAL driver execution");
     stm32_app_init(0); safe();
     uart=(UART_HandleTypeDef){.Instance=USART2,

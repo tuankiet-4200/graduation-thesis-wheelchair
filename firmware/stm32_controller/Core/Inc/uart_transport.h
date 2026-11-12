@@ -40,6 +40,10 @@ typedef struct {
 typedef struct {
     uint32_t generation, cursor;
     bool bytes_pending, parser_partial, discard_partial, stream_fault;
+    /* Current operational state, separate from sticky stream_fault history.
+     * recoveries increments ONLY after certified quiescence and RX rearm. */
+    bool ready, offline, active_fault;
+    uint32_t recoveries;
 } ut_rx_cut_t;
 
 /* Port lock/unlock must save/restore interrupt state and provide compiler/CPU
@@ -59,6 +63,14 @@ typedef struct {
     bool (*rx_pending)(void *context);
 } ut_port_t;
 typedef void (*ut_packet_fn)(void *context, const proto_packet_t *packet);
+typedef struct {
+    const uint8_t *raw;
+    size_t length;
+    proto_ingress_t ingress;
+    uint32_t at_ms, rx_generation;
+} ut_frame_t;
+/* Main-only synchronous borrowed frame; never retain its raw pointer. */
+typedef void (*ut_frame_fn)(void *context, const ut_frame_t *frame);
 
 /* Caller-owned storage. Main owns codec/parser/pending TX; ISR owns RX producer
  * and terminal callback publication. All shared access is behind port lock.
@@ -67,6 +79,8 @@ typedef struct {
     ut_port_t port;
     ut_packet_fn on_packet;
     void *packet_context;
+    ut_frame_fn on_frame;
+    void *frame_context;
     proto_uart_parser_t parser;
     ut_rx_byte_t rx[UT_RX_CAPACITY];
     volatile uint32_t head, tail, rx_generation;
@@ -96,6 +110,9 @@ ut_result_t ut_send(uart_transport_t *u, const proto_packet_t *p,
 void ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget);
 bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event);
 ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress);
+/* Main-only before polling, overrides legacy decoded callback when non-NULL.
+ * Does not change ingress or consume any RX bytes. */
+void ut_set_frame_handler(uart_transport_t *u, ut_frame_fn handler, void *context);
 void ut_request_recovery(uart_transport_t *u, uint32_t reason);
 ut_rx_cut_t ut_rx_cut(uart_transport_t *u);
 void ut_snapshot(uart_transport_t *u, ut_stats_t *stats);
