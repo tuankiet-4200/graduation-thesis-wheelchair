@@ -265,6 +265,11 @@ static void rx_timestamp_and_budget(void)
     f.hw_pending=false;
     rx(&u,bytes+10,n-10,9); poll(&u,&f,50,128);
     CHECK(f.packets==1 && u.stats.rx_rejected==0);
+    init(&u,&f); rx(&u,bytes,10,1); f.now=1;
+    ut_poll(&u,0,128); /* Main's captured tick predates a later RX ISR. */
+    CHECK(u.parser.used!=0 && u.stats.rx_rejected==0);
+    poll(&u,&f,10,128); CHECK(u.stats.rx_rejected==0);
+    poll(&u,&f,11,128); CHECK(u.stats.rx_rejected==1);
 }
 
 static void malformed_recovery_and_gaps(void)

@@ -1,5 +1,11 @@
 # M3.2C — USART2 fault injection và bounded recovery
 
+**Firmware từ M3.3A:** image mặc định giữ seed thật và chặn lệnh START UART test.
+Để chạy quy trình M3.2C này, build `STM32_UART_DIAGNOSTIC_MODE=1`, kiểm mode1 /
+SAFE_RNG / epoch0 trước. Xem [README_M3_3A.md](README_M3_3A.md) cho bước build và
+ranh giới isolation. Xác nhận 13/13 của người dùng là evidence baseline; firmware
+với PLL/RNG mới cần được người dùng kiểm lại, không tự suy ra hardware PASS.
+
 M3.2B loopback **đã được người dùng xác nhận trên STM32F407VET6**: 6 frame,
 mask 0x3F, START/TC 6/6, RX 173 byte, không reject/HAL error, vẫn SAFE_RNG.
 Thay đổi M3.2C dưới đây mới được build và kiểm thử host; **chưa flash/chạy trên

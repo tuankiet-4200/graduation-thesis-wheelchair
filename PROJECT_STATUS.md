@@ -44,7 +44,9 @@ STM32F407 retains final authority over motion permission and motor control.
 | M3.2A — USART2 Configuration | BUILD VERIFIED | CubeMX configuration and STM32 build |
 | M3.2B — USART2 Adapter | HARDWARE LOOPBACK VERIFIED | Six valid protocol frames verified on STM32 |
 | M3.2C — UART Fault/Recovery | HARDWARE VERIFIED | 13/13 fault tests PASS; peripheral ORE confirmed |
-| M3.3 — STM32 Safety Runtime | NOT STARTED | RNG, Grant Scheduler and integration pending |
+| M3.3A — RNG & Runtime Foundation | HARDWARE FUNCTIONAL VERIFIED | 4/4 startup tests PASS; UART loopback and CRC regression PASS |
+| M3.3B — Grant Scheduler & UART Integration | NOT STARTED | Pending |
+| M3.3C — Atomic Safety Commit | NOT STARTED | Pending |
 | M4 — ESP32 Bridge | NOT STARTED | Firmware based on Revision 2 pending |
 | M5 — ESP32 Hand | NOT STARTED | Firmware based on Revision 2 pending |
 | M6 — Three-board Integration | NOT STARTED | Communication and safety verification pending |
@@ -130,6 +132,26 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - RX atomic motion-commit gate not yet integrated.
 - STM32 ↔ ESP32 UART not yet tested.
 - No real motor or encoder connected.
+
+### M3.3A — Hardware Verification
+
+**Verification status:** HARDWARE FUNCTIONAL VERIFIED.
+
+- STM32F407VET6 runtime firmware, mode 0.
+- Hardware RNG initialized successfully.
+- Epoch generated successfully and nonzero.
+- Four startup runs generated four different epochs.
+- No missed deadlines or time faults in those four runs.
+- Safety remained unarmed; motor output and setpoints stayed zero.
+- UART diagnostic regression: normal loopback PASS.
+- UART diagnostic regression: CRC fault handling PASS.
+- Runtime mode restored successfully.
+
+**Known limitations:**
+- Earlier firmware runs observed a 7 ms Safety interval and a latched deadline fault.
+- Root cause of intermittent deadline delay not yet established.
+- Worst-case timing, interrupt masking latency and stack watermark not verified.
+- Grant Scheduler, RX atomic commit and ESP32 communication not yet integrated.
 
 ## 5. Not Yet Verified
 

@@ -292,9 +292,12 @@ void ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
     }
     key = lock(u);
     if (!u->fault && u->head == u->tail && !u->port.rx_pending(u->port.context)) {
-        if (proto_uart_parser_expire(&u->parser, now) == PROTO_UART_REJECTED)
+        /* RX ISR can timestamp a byte after the caller captured now. Sample
+         * again under the RX lock; never expire against an older timestamp. */
+        uint32_t idle_now=u->port.now_ms(u->port.context);
+        if (proto_uart_parser_expire(&u->parser, idle_now) == PROTO_UART_REJECTED)
             ++u->stats.rx_rejected;
-        if (u->have_rx_time && (uint32_t)(now - u->last_rx_ms) >= PROTO_UART_GAP_MS)
+        if (u->have_rx_time && (uint32_t)(idle_now - u->last_rx_ms) >= PROTO_UART_GAP_MS)
             u->discard_partial = false;
     }
     unlock(u, key);

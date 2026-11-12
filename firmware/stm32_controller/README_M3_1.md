@@ -1,5 +1,9 @@
 # M3.1 — STM32F407VET6: tích hợp target và safe boot
 
+Từ M3.3A, image mặc định dùng RNG thật và giữ transport fault. Để tái lập đúng
+safe hold SAFE_RNG/epoch0 trong bài M3.1 này, build
+`STM32_UART_DIAGNOSTIC_MODE=1`; xem [README_M3_3A.md](README_M3_3A.md).
+
 Phạm vi: đưa M1/M2 vào **dự án CubeIDE hiện có** `STM32_GPIO_Register`, khởi
 tạo context an toàn và có entry point vòng chính không chặn. Chưa có UART
 transport, RX/TX callback, grant scheduling, RNG provider hoặc motor thật.

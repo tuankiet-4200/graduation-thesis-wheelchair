@@ -2,6 +2,7 @@
 
 static safety_fsm_t control_context;
 static bool initialized;
+static bool runtime_mode;
 volatile stm32_app_status_t g_stm32_app_status;
 
 static void publish_status(uint32_t now_ms)
@@ -21,6 +22,7 @@ static void publish_status(uint32_t now_ms)
 void stm32_app_init(uint32_t now_ms)
 {
     initialized = false;
+    runtime_mode = false;
     g_stm32_app_status = (stm32_app_status_t){0};
     g_stm32_app_status.version = 1;
     g_stm32_app_status.control_context_bytes = (uint32_t)sizeof control_context;
@@ -39,4 +41,34 @@ void stm32_app_step(uint32_t now_ms)
     sf_tick(&control_context, now_ms);
     ++g_stm32_app_status.steps;
     publish_status(now_ms);
+}
+
+sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now, sf_result_t *boot_result)
+{
+    if (!initialized) stm32_app_init(now);
+    runtime_mode=true;
+    /* Remove RNG only for new, checked material. Never remove transport here.
+     * sf_reset keeps the fault mask; set it before reset so a stale RNG fault
+     * cannot invalidate the newly installed seed during sf_boot_complete. */
+    uint32_t retained=control_context.active_faults & ~(uint32_t)SF_FAULT_RNG;
+    sf_set_faults(&control_context,retained | SF_FAULT_TRANSPORT | (seed==0?SF_FAULT_RNG:0u),now);
+    sf_result_t result=sf_reset(&control_context,seed,now);
+    g_stm32_app_status.init_result=result;
+    sf_result_t boot=sf_boot_complete(&control_context,result==SF_OK,now);
+    if (boot_result!=NULL) *boot_result=boot;
+    publish_status(now);
+    return result;
+}
+
+void stm32_app_runtime_tick(uint32_t now, uint32_t additional_faults)
+{
+    if (!initialized || !runtime_mode) return;
+    sf_set_faults(&control_context,control_context.active_faults | additional_faults | SF_FAULT_TRANSPORT,now);
+    ++g_stm32_app_status.steps;
+    publish_status(now);
+}
+
+bool stm32_app_uart_tests_allowed(void)
+{
+    return initialized && !runtime_mode;
 }

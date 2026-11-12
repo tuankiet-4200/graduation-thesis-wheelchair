@@ -1,5 +1,9 @@
 # M3.2B — USART2 adapter và loopback có kiểm soát
 
+**Từ M3.3A:** dùng build `STM32_UART_DIAGNOSTIC_MODE=1` để chạy lại test UART
+SAFE_RNG/epoch0. Image runtime mặc định chặn START loopback/FI. Hướng dẫn chuyển
+build và kiểm trạng thái ở [README_M3_3A.md](README_M3_3A.md).
+
 Mục tiêu: tích hợp UART IT có bộ đệm giới hạn và kiểm tra codec Revision 2 bằng
 loopback PA2 → PA3. Chưa nối transport vào đường cấp quyền M2. `stm32_app.c`
 giữ nguyên `FAULT_LATCHED / SAFE_RNG`, epoch 0, không grant, mock disabled.

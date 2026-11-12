@@ -33,5 +33,12 @@ void stm32_app_init(uint32_t now_ms);
 /* Nonblocking, main-loop only. now_ms is supplied by the existing HAL_GetTick;
  * its use for diagnostics does not qualify it as a verified protocol timebase. */
 void stm32_app_step(uint32_t now_ms);
+/* M3.3A main-only foundation. Always retains TRANSPORT; does not connect RX,
+ * offer grants, acknowledge a fault or permit motion. sf_reset preserves M2 TX
+ * generation semantics. boot_result can be NOT_READY because transport stays
+ * faulted even when reset/init with valid material returned SF_OK. */
+sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now_ms, sf_result_t *boot_result);
+void stm32_app_runtime_tick(uint32_t now_ms, uint32_t additional_faults);
+bool stm32_app_uart_tests_allowed(void);
 
 #endif

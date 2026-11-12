@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "stm32_app.h"
 #include "stm32_uart2.h"
+#include "stm32_runtime.h"
 
 /* USER CODE END Includes */
 
@@ -42,6 +43,8 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
+RNG_HandleTypeDef hrng;
+
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
@@ -80,6 +83,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
+  stm32_app_init(HAL_GetTick()); /* Safe context before PLL/peripheral bring-up. */
 
   /* USER CODE END Init */
 
@@ -109,7 +113,7 @@ int main(void)
 
   /* M3.1 keeps the proven PA5 diagnostic, without blocking the superloop. */
   led_transition_ms = HAL_GetTick();
-  stm32_app_init(led_transition_ms);
+  stm32_runtime_init();
   stm32_uart2_init(&huart2);
   GPIOA->BSRR = (1U << 5);
   led_high = true;
@@ -124,8 +128,11 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     const uint32_t now_ms = HAL_GetTick();
-    stm32_app_step(now_ms);
-    stm32_uart2_step(now_ms);
+    stm32_runtime_step();
+    const uint32_t uart_start_ms = HAL_GetTick();
+    const uint32_t uart_start_cycles = DWT->CYCCNT;
+    stm32_uart2_step(uart_start_ms);
+    stm32_runtime_note_uart(uart_start_ms, uart_start_cycles);
 
     if ((uint32_t)(now_ms - led_transition_ms) >= 500U)
     {
@@ -157,7 +164,12 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = 16;
+  RCC_OscInitStruct.PLL.PLLN = 192;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLQ = 4;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -176,6 +188,32 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+  * @brief RNG Initialization Function
+  * @param None
+  * @retval None
+  */
+void MX_RNG_Init(void)
+{
+
+  /* USER CODE BEGIN RNG_Init 0 */
+
+  /* USER CODE END RNG_Init 0 */
+
+  /* USER CODE BEGIN RNG_Init 1 */
+
+  /* USER CODE END RNG_Init 1 */
+  hrng.Instance = RNG;
+  if (HAL_RNG_Init(&hrng) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN RNG_Init 2 */
+
+  /* USER CODE END RNG_Init 2 */
+
 }
 
 /**
@@ -242,6 +280,7 @@ void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
+  stm32_runtime_fatal();
   __disable_irq();
   while (1)
   {

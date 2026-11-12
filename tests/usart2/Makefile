@@ -40,6 +40,7 @@ test: build/test_uart_transport build/test_stm32_uart2 build/test_uart_faults
 	./build/test_uart_faults --abort-defer
 	./build/test_uart_faults --drop-echo
 	./build/test_uart_faults --stale-probe
+	./build/test_uart_faults --runtime-guard
 sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize build/test_uart_faults_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_transport_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize
@@ -49,3 +50,4 @@ sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize bui
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --abort-defer
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --drop-echo
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --stale-probe
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --runtime-guard

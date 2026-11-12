@@ -201,7 +201,7 @@ void stm32_uart2_step(uint32_t now_ms)
     g_usart2_fault_command=0;
     if(request==UFI_CANCEL_KEY) ufi_stop(&fault_test,&transport,UFI_ERROR_CANCEL);
     else if(request!=0) {
-        if(request<=UFI_KEY_BASE || request>UFI_KEY_BASE+UFI_ORE || loopback.state==LB_RUNNING ||
+        if(!stm32_app_uart_tests_allowed() || request<=UFI_KEY_BASE || request>UFI_KEY_BASE+UFI_ORE || loopback.state==LB_RUNNING ||
            ufi_start(&fault_test,&transport,(ufi_case_t)(request-UFI_KEY_BASE),now_ms)!=UT_OK)
             ++g_usart2_test_diag.commands_rejected;
         else lb_init(&loopback);
@@ -209,7 +209,7 @@ void stm32_uart2_step(uint32_t now_ms)
     uint32_t command = g_usart2_loopback_command;
     g_usart2_loopback_command = 0;
     if (command == LB_START_KEY) {
-        if (fault_test.status.state==UFI_RUNNING || lb_start(&loopback, &transport, now_ms) != UT_OK)
+        if (!stm32_app_uart_tests_allowed() || fault_test.status.state==UFI_RUNNING || lb_start(&loopback, &transport, now_ms) != UT_OK)
             ++g_usart2_status.loopback_commands_rejected;
     } else if (command == LB_CANCEL_KEY) lb_cancel(&loopback, &transport);
     else if (command != 0) ++g_usart2_status.loopback_commands_rejected;

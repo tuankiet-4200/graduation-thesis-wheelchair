@@ -137,6 +137,17 @@ int main(int argc, char **argv)
     uart=(UART_HandleTypeDef){.Instance=USART2,.Init={115200,0,0,0,UART_MODE_TX_RX,0}};
     stm32_app_init(0); stm32_uart2_init(&uart); step();
     if(argc==2) {
+        if(strcmp(argv[1],"--runtime-guard")==0) {
+            sf_result_t boot;
+            CHECK(stm32_app_runtime_seed(UINT64_C(0x8877665511223344),clock_ms,&boot)==SF_OK);
+            g_usart2_fault_command=UFI_KEY_BASE+UFI_ORE; stm32_uart2_step(clock_ms);
+            g_usart2_loopback_command=LB_START_KEY; stm32_uart2_step(clock_ms);
+            CHECK(g_usart2_test_diag.commands_rejected==1 && g_usart2_status.loopback_commands_rejected==1);
+            CHECK(g_usart2_fault_status.state==UFI_IDLE && starts==0 && aborts==0);
+            CHECK((g_stm32_app_status.active_faults&SF_FAULT_TRANSPORT)!=0 && g_stm32_app_status.motor_enabled==0);
+            printf("RESULT: 1 runtime/UART isolation scenario passed, 0 failed, %lu checks\n",checks);
+            return 0;
+        }
         bool no_abort=strcmp(argv[1],"--abort-fail")==0;
         bool no_init=strcmp(argv[1],"--init-fail")==0;
         bool delayed=strcmp(argv[1],"--abort-defer")==0;

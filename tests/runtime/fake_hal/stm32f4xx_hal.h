@@ -1,0 +1,61 @@
+#ifndef RUNTIME_TEST_HAL_H
+#define RUNTIME_TEST_HAL_H
+/* Selected F407 CMSIS bits and HAL signatures for production binding tests.
+ * RAM register model only; does not execute the ST HAL or model analog RNG. */
+#include <stdint.h>
+#include <stddef.h>
+typedef enum { HAL_OK, HAL_ERROR, HAL_BUSY, HAL_TIMEOUT } HAL_StatusTypeDef;
+typedef enum { HAL_RNG_STATE_RESET, HAL_RNG_STATE_READY } HAL_RNG_StateTypeDef;
+typedef struct { volatile uint32_t CR, SR, DR; } RNG_TypeDef;
+typedef struct { RNG_TypeDef *Instance; HAL_RNG_StateTypeDef State; } RNG_HandleTypeDef;
+typedef struct { volatile uint32_t CR, PLLCFGR, CFGR; } RCC_TypeDef;
+typedef struct { volatile uint32_t CTRL, CYCCNT; } DWT_Type;
+typedef struct { volatile uint32_t DHCSR, DEMCR; } CoreDebug_Type;
+typedef struct { volatile uint32_t CTRL, LOAD; } SysTick_Type;
+extern RNG_TypeDef test_rng;
+extern RCC_TypeDef test_rcc;
+extern DWT_Type test_dwt;
+extern CoreDebug_Type test_debug;
+extern SysTick_Type test_systick;
+extern uint32_t SystemCoreClock;
+#define RNG (&test_rng)
+#define RCC (&test_rcc)
+#define DWT (&test_dwt)
+#define CoreDebug (&test_debug)
+#define SysTick (&test_systick)
+#define RCC_CR_PLLON (1u<<24)
+#define RCC_CR_PLLRDY (1u<<25)
+#define RCC_CR_HSIRDY (1u<<1)
+#define RCC_PLLCFGR_PLLM 0x3fu
+#define RCC_PLLCFGR_PLLN 0x7fc0u
+#define RCC_PLLCFGR_PLLN_Pos 6u
+#define RCC_PLLCFGR_PLLP 0x30000u
+#define RCC_PLLCFGR_PLLSRC (1u<<22)
+#define RCC_PLLCFGR_PLLQ (15u<<24)
+#define RCC_PLLCFGR_PLLQ_Pos 24u
+#define RCC_CFGR_SWS 12u
+#define RCC_CFGR_SWS_HSI 0u
+#define RCC_CFGR_HPRE 0xf0u
+#define RCC_CFGR_PPRE1 0x1c00u
+#define RCC_CFGR_PPRE2 0xe000u
+#define SysTick_CTRL_ENABLE_Msk 1u
+#define SysTick_CTRL_TICKINT_Msk 2u
+#define SysTick_CTRL_CLKSOURCE_Msk 4u
+#define DWT_CTRL_CYCCNTENA_Msk 1u
+#define DWT_CTRL_NOCYCCNT_Msk (1u<<25)
+#define CoreDebug_DEMCR_TRCENA_Msk (1u<<24)
+#define CoreDebug_DHCSR_C_DEBUGEN_Msk 1u
+#define HAL_TICK_FREQ_1KHZ 1u
+#define RNG_SR_DRDY 1u
+#define RNG_SR_CECS 2u
+#define RNG_SR_SECS 4u
+#define RNG_SR_CEIS 0x20u
+#define RNG_SR_SEIS 0x40u
+#define __HAL_RNG_DISABLE(h) ((h)->Instance->CR=0)
+uint32_t HAL_GetTick(void);
+uint32_t HAL_GetTickFreq(void);
+HAL_StatusTypeDef HAL_RNG_Init(RNG_HandleTypeDef *h);
+void __DSB(void);
+void __ISB(void);
+void __DMB(void);
+#endif
