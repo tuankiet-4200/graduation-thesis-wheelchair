@@ -71,6 +71,23 @@ typedef struct {
 } ut_frame_t;
 /* Main-only synchronous borrowed frame; never retain its raw pointer. */
 typedef void (*ut_frame_fn)(void *context, const ut_frame_t *frame);
+typedef enum { UT_CLOCK_VALID, UT_CLOCK_RETRY, UT_CLOCK_FAULT } ut_clock_state_t;
+typedef ut_clock_state_t (*ut_commit_clock_fn)(void *context, uint32_t now);
+typedef uint32_t (*ut_cycles_fn)(void *context);
+typedef enum {
+    UT_GATE_OK, UT_GATE_DISABLED, UT_GATE_CONTEXT, UT_GATE_STREAM,
+    UT_GATE_GENERATION, UT_GATE_RX_CHANGED, UT_GATE_NOT_CLOSED, UT_GATE_TX_EVENTS,
+    UT_GATE_CLOCK_RETRY, UT_GATE_CLOCK_FAULT, UT_GATE_DECISION
+} ut_gate_result_t;
+typedef struct {
+    ut_gate_result_t result;
+    uint32_t at_ms, generation, body_cycles, bracket_cycles;
+    bool timing_valid;
+} ut_gate_observation_t;
+/* These callbacks MUST be O(1), no parsing/copying/HAL/logging/waiting. Main
+ * validates M2 then activates its prepared bank while producer IRQs are masked. */
+typedef bool (*ut_commit_validate_fn)(void *, uint32_t now);
+typedef bool (*ut_commit_publish_fn)(void *, uint32_t now);
 
 /* Caller-owned storage. Main owns codec/parser/pending TX; ISR owns RX producer
  * and terminal callback publication. All shared access is behind port lock.
@@ -99,6 +116,8 @@ typedef struct {
     bool recovering, offline;
     uint32_t recovery_at_ms;
     ut_stats_t stats;
+    ut_commit_clock_fn commit_clock;
+    ut_cycles_fn commit_cycles;
 } uart_transport_t;
 
 ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
@@ -115,6 +134,13 @@ ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress);
 void ut_set_frame_handler(uart_transport_t *u, ut_frame_fn handler, void *context);
 void ut_request_recovery(uart_transport_t *u, uint32_t reason);
 ut_rx_cut_t ut_rx_cut(uart_transport_t *u);
+void ut_configure_commit_clock(uart_transport_t *u, ut_commit_clock_fn clock, ut_cycles_fn cycles);
+/* Exactly one attempt. IRQs must be enabled at entry (saved key==0). Final
+ * clock observation is bracketed by sticky RX/error checks. That observation
+ * is the linearization point; arrivals after it belong to the next cut. */
+ut_gate_observation_t ut_commit_gate(uart_transport_t *u, ut_rx_cut_t expected,
+                                    ut_commit_validate_fn validate,
+                                    ut_commit_publish_fn publish, void *context);
 void ut_snapshot(uart_transport_t *u, ut_stats_t *stats);
 bool ut_idle(uart_transport_t *u);
 

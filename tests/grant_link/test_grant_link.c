@@ -16,11 +16,28 @@ typedef struct {
     size_t length;
     uint64_t id;
     uint32_t start_times[64];
+    uart_transport_t *uart;
+    uint32_t commit_clock_calls;
+    bool error_after_commit, error_on_unlock;
 } fake_t;
 typedef struct { safety_fsm_t sf; uart_transport_t uart; grant_link_t link; fake_t io; } sim_t;
 static uint32_t lock(void *p) { fake_t *f=p; CHECK(f->locked==0); f->locked=1; return 0; }
-static void unlock(void *p,uint32_t k) { fake_t *f=p; CHECK(k==0 && f->locked==1); f->locked=0; }
+static void unlock(void *p,uint32_t k)
+{
+    fake_t *f=p; CHECK(k==0 && f->locked==1); f->locked=0;
+    if(f->error_on_unlock) {
+        f->error_on_unlock=false;
+        ut_error_isr(f->uart,8);
+    }
+}
 static uint32_t now(void *p) { return ((fake_t *)p)->now; }
+static ut_clock_state_t commit_clock(void *p,uint32_t at)
+{
+    fake_t *f=p; (void)at; ++f->commit_clock_calls;
+    if(f->error_after_commit && f->commit_clock_calls==2) f->error_on_unlock=true;
+    return UT_CLOCK_VALID;
+}
+static uint32_t cycles(void *p) { return ((fake_t *)p)->now*16000u; }
 static ut_port_result_t tx(void *p,const uint8_t *data,size_t n,uint64_t id)
 {
     fake_t *f=p; CHECK(f->locked==1 && n>0 && n<=PROTO_UART_MAX);
@@ -39,20 +56,22 @@ static ut_port_result_t recover(void *p)
 static bool pending(void *p) { CHECK(((fake_t *)p)->locked==1); return ((fake_t *)p)->pending; }
 static void safe(sim_t *s)
 {
-    CHECK(s->io.locked==0 && s->sf.live.state==SF_FAULT_LATCHED);
+    CHECK(s->io.locked==0 && sf_current(&s->sf)->state==SF_FAULT_LATCHED);
     CHECK((s->sf.active_faults&(SF_FAULT_GUARD|SF_FAULT_TRANSPORT))==36);
     CHECK(!s->sf.motor.output.enabled && s->sf.motor.output.left==0 && s->sf.motor.output.right==0);
-    CHECK(!s->sf.live.commands.have_armed && s->sf.live.commands.armed_at==0);
-    CHECK(s->sf.committed==0 && !s->sf.prepared);
+    CHECK(!sf_current(&s->sf)->commands.have_armed && sf_current(&s->sf)->commands.armed_at==0);
+    CHECK(s->sf.output_inhibited && !s->sf.prepared);
     for(size_t i=0;i<s->sf.motor.count;++i) CHECK(!s->sf.motor.history[i].enabled);
 }
 static void init_at(sim_t *s,uint32_t at)
 {
     memset(s,0,sizeof *s); s->io.now=at;
+    s->io.uart=&s->uart;
     CHECK(sf_init(&s->sf,SEED,at)==SF_OK);
     sf_set_faults(&s->sf,SF_FAULT_TRANSPORT,at);
     ut_port_t p={&s->io,lock,unlock,now,tx,arm,recover,pending};
     CHECK(ut_init(&s->uart,&p,NULL,NULL)==UT_OK);
+    ut_configure_commit_clock(&s->uart,commit_clock,cycles);
     CHECK(gl_init(&s->link,&s->sf,&s->uart)); safe(s);
 }
 static void poll(sim_t *s,uint32_t at) { s->io.now=at; gl_poll(&s->link); safe(s); }
@@ -90,24 +109,24 @@ static void complete(sim_t *s,uint32_t at)
 static void grant(sim_t *s)
 {
     inject(s,hello(BRIDGE),0); poll(s,0); CHECK(s->link.status.queued==1 && s->io.starts==0);
-    CHECK(s->sf.live.grants.created.state==GE_CREATED && !s->sf.live.grants.tx_busy);
-    poll(s,1); CHECK(s->link.status.starts==1 && s->sf.live.grants.tx_busy);
+    CHECK(sf_current(&s->sf)->grants.created.state==GE_CREATED && !sf_current(&s->sf)->grants.tx_busy);
+    poll(s,1); CHECK(s->link.status.starts==1 && sf_current(&s->sf)->grants.tx_busy);
 }
 static void no_peer(void)
 {
     sim_t s; init_at(&s,0);
     for(uint32_t t=0;t<=500;++t) { if(t%5u==0) tick(&s,t); poll(&s,t); }
-    CHECK(s.io.starts==0 && s.link.status.offers==0 && s.sf.live.commands.bridge_id==0);
-    CHECK(!s.sf.live.commands.have_neutral && !s.sf.live.commands.have_watermark);
+    CHECK(s.io.starts==0 && s.link.status.offers==0 && sf_current(&s.sf)->commands.bridge_id==0);
+    CHECK(!sf_current(&s.sf)->commands.have_neutral && !sf_current(&s.sf)->commands.have_watermark);
     puts("TRACE no peer 0..500ms: no HELLO, no GRANT, no freshness, guard+transport remain active");
 }
 static void period_and_tickets(void)
 {
     sim_t s; init_at(&s,0); grant(&s);
-    CHECK(s.link.ticket.application_generation==s.sf.live.grants.in_flight.generation);
+    CHECK(s.link.ticket.application_generation==sf_current(&s.sf)->grants.in_flight.generation);
     CHECK(s.link.ticket.epoch==SEED+1 && s.link.ticket.seq==0 && s.link.ticket.transfer_id==1);
     complete(&s,4); poll(&s,4);
-    CHECK(s.link.status.completions==1 && s.sf.live.grants.issued[0].wire_done);
+    CHECK(s.link.status.completions==1 && sf_current(&s.sf)->grants.issued[0].wire_done);
     poll(&s,20); CHECK(s.link.status.queued==1);
     poll(&s,21); CHECK(s.link.status.queued==2 && s.io.starts==1);
     poll(&s,22); CHECK(s.io.starts==2 && s.io.start_times[1]-s.io.start_times[0]==21);
@@ -122,12 +141,12 @@ static void silent_hand_bounded_table(void)
         if(t%5u==0) tick(&s,t);
         poll(&s,t);
         unsigned issued=0;
-        for(size_t i=0;i<GE_SLOTS;++i) if(s.sf.live.grants.issued[i].state==GE_ISSUED) ++issued;
+        for(size_t i=0;i<GE_SLOTS;++i) if(sf_current(&s.sf)->grants.issued[i].state==GE_ISSUED) ++issued;
         CHECK(issued<=4 && s.link.status.dispatch_errors==0);
     }
-    CHECK(s.io.starts==11 && s.link.status.completions==11 && s.sf.live.grants.reserved==11);
+    CHECK(s.io.starts==11 && s.link.status.completions==11 && sf_current(&s.sf)->grants.reserved==11);
     for(unsigned i=0;i<11;++i) CHECK(s.io.start_times[i]==1u+21u*i);
-    CHECK(s.link.status.reports_staged==0 && !s.sf.live.commands.have_armed && !s.sf.live.commands.have_neutral);
+    CHECK(s.link.status.reports_staged==0 && !sf_current(&s.sf)->commands.have_armed && !sf_current(&s.sf)->commands.have_neutral);
     puts("TRACE HELLO once, silent Hand220ms: 11 PROBE START/TC, <=4 ISSUED, TTL pruning, no armed freshness");
 }
 static void tc_before_report(void)
@@ -140,15 +159,15 @@ static void tc_before_report(void)
     CHECK(s.link.status.completions==1 && s.link.status.reports_staged==1);
     CHECK(s.link.status.rx_at_ms==5 && s.link.status.decision_at_ms==6 && s.link.status.max_rx_age_ms==1);
     CHECK(s.link.status.batches_discarded==1 && !s.sf.batch_open && s.sf.staged_count==0);
-    CHECK(!s.sf.live.commands.have_neutral && !s.sf.live.commands.have_watermark && s.sf.live.commands.tx_id==0);
-    CHECK(s.sf.live.grants.issued[0].state==GE_ISSUED); /* no consumption without gate */
+    CHECK(!sf_current(&s.sf)->commands.have_neutral && !sf_current(&s.sf)->commands.have_watermark && sf_current(&s.sf)->commands.tx_id==0);
+    CHECK(sf_current(&s.sf)->grants.issued[0].state==GE_ISSUED); /* no consumption without gate */
 }
 static void timely_tc_delayed_drain(void)
 {
     sim_t s; init_at(&s,0); grant(&s); complete(&s,4);
     tick(&s,11); /* history processed before current-time 10ms drain timeout */
-    CHECK(s.link.status.completions==1 && s.sf.live.grants.transport_ok);
-    CHECK(s.sf.live.grants.issued[0].wire_done && s.link.status.failures==0);
+    CHECK(s.link.status.completions==1 && sf_current(&s.sf)->grants.transport_ok);
+    CHECK(sf_current(&s.sf)->grants.issued[0].wire_done && s.link.status.failures==0);
 }
 static void report_waiting_before_tc(void)
 {
@@ -156,7 +175,7 @@ static void report_waiting_before_tc(void)
     inject(&s,report(&s,PROTO_STOP,0),2); /* whole REPORT waited in RX before TC4 */
     complete(&s,4); poll(&s,5);
     CHECK(s.link.status.completions==1 && s.link.status.reports_staged==0);
-    CHECK(s.link.status.reports_rejected==1 && s.sf.live.grants.issued[0].wire_done_at==4);
+    CHECK(s.link.status.reports_rejected==1 && sf_current(&s.sf)->grants.issued[0].wire_done_at==4);
     inject(&s,report(&s,PROTO_STOP,0),4); poll(&s,6);
     CHECK(s.link.status.reports_staged==0 && s.link.status.reports_rejected==2);
     inject(&s,report(&s,PROTO_STOP,0),5); poll(&s,7);
@@ -168,9 +187,9 @@ static void busy_and_queue_expiry(void)
     sim_t s; init_at(&s,0); s.io.tx_result=UT_PORT_BUSY;
     inject(&s,hello(BRIDGE),0); poll(&s,0);
     for(uint32_t t=1;t<20;++t) poll(&s,t);
-    CHECK(s.io.starts==0 && s.link.status.starts==0 && !s.sf.live.grants.tx_busy);
+    CHECK(s.io.starts==0 && s.link.status.starts==0 && !sf_current(&s.sf)->grants.tx_busy);
     poll(&s,20);
-    CHECK(s.link.status.failures==1 && s.sf.live.grants.last_terminal.state==GE_CANCELLED);
+    CHECK(s.link.status.failures==1 && sf_current(&s.sf)->grants.last_terminal.state==GE_CANCELLED);
     s.io.tx_result=UT_PORT_OK; poll(&s,21); poll(&s,22);
     CHECK(s.io.starts==1 && s.link.ticket.transfer_id>1 && s.link.ticket.application_generation>1);
 }
@@ -178,14 +197,14 @@ static void tx_failure_and_timeout(void)
 {
     sim_t s; init_at(&s,0); s.io.tx_result=UT_PORT_ERROR;
     inject(&s,hello(BRIDGE),0); poll(&s,0); poll(&s,1);
-    CHECK(s.link.status.failures==1 && s.link.status.starts==0 && s.sf.live.grants.last_terminal.state==GE_SEND_FAILED);
+    CHECK(s.link.status.failures==1 && s.link.status.starts==0 && sf_current(&s.sf)->grants.last_terminal.state==GE_SEND_FAILED);
     poll(&s,2); CHECK(s.uart.stats.recoveries==1 && !s.link.have_hello);
     init_at(&s,0); grant(&s); uint64_t old=s.io.id;
     poll(&s,10); CHECK(s.link.status.failures==0); /* START1, age9 */
     poll(&s,11); CHECK(s.link.status.failures==1 && s.uart.stats.recoveries==1);
     ut_tx_tc_isr(&s.uart,old,12); poll(&s,12);
     CHECK(s.uart.stats.stale_callbacks==1 && s.link.status.completions==0);
-    CHECK(!s.link.have_hello && s.sf.live.grants.epoch==SEED+2);
+    CHECK(!s.link.have_hello && sf_current(&s.sf)->grants.epoch==SEED+2);
 }
 static void stop_priority(void)
 {
@@ -193,8 +212,8 @@ static void stop_priority(void)
         sim_t s; init_at(&s,0); grant(&s); complete(&s,4); poll(&s,4);
         proto_packet_t r=report(&s,PROTO_FORWARD,PROTO_ENABLE_HELD);
         inject(&s,order==0?r:stop(),5); inject(&s,order==0?stop():r,5); poll(&s,5);
-        CHECK(s.link.status.rx_stop==1 && s.sf.staged_count==0 && !s.sf.live.commands.have_armed);
-        CHECK(s.sf.committed==0 && !s.sf.live.commands.have_neutral);
+        CHECK(s.link.status.rx_stop==1 && s.sf.staged_count==0 && !sf_current(&s.sf)->commands.have_armed);
+        CHECK(s.sf.output_inhibited && !sf_current(&s.sf)->commands.have_neutral);
     }
     sim_t s; init_at(&s,0); inject(&s,stop(),0); poll(&s,0);
     CHECK(s.link.status.rx_stop==1 && s.io.starts==0); /* independent of identity/grant */
@@ -239,7 +258,7 @@ static void ttl_and_duplicate(void)
     CHECK(s.link.status.reports_staged==2);
     inject(&s,r,81); poll(&s,81); /* age80 */
     CHECK(s.link.status.reports_rejected==2);
-    CHECK(!s.sf.live.commands.have_watermark && !s.sf.live.commands.have_armed);
+    CHECK(!sf_current(&s.sf)->commands.have_watermark && !sf_current(&s.sf)->commands.have_armed);
 }
 static void stream_recovery(void)
 {
@@ -248,7 +267,7 @@ static void stream_recovery(void)
     for(unsigned i=0;i<256;++i) CHECK(ut_rx_isr(&s.uart,1,5));
     CHECK(!ut_rx_isr(&s.uart,1,5)); poll(&s,5);
     CHECK(s.uart.stats.rx_overflow==1 && s.uart.stats.recoveries==1);
-    CHECK(s.sf.live.grants.epoch==SEED+2 && !s.link.have_hello && !s.sf.batch_open);
+    CHECK(sf_current(&s.sf)->grants.epoch==SEED+2 && !s.link.have_hello && !s.sf.batch_open);
     CHECK(ut_rx_cut(&s.uart).stream_fault && !ut_rx_cut(&s.uart).active_fault);
     inject(&s,old,6); poll(&s,6); CHECK(s.link.status.reports_rejected==1);
     for(uint32_t i=0;i<8;++i) {
@@ -258,7 +277,7 @@ static void stream_recovery(void)
         CHECK(!s.link.mapped && !s.uart.pending_valid && !s.link.have_hello);
     }
     CHECK(s.uart.stats.recoveries==9 && s.link.status.recovery_sessions==9);
-    CHECK(s.sf.live.grants.epoch==SEED+10);
+    CHECK(sf_current(&s.sf)->grants.epoch==SEED+10);
     puts("TRACE overflow + 8 HAL-error cycles: 9 repaired sessions, old REPORT rejected, latch+guard retained");
 }
 static void backlog_and_gap(void)
@@ -298,8 +317,8 @@ static void reset_reseed_time_fault(void)
     CHECK(s.link.ticket.transfer_id>old && s.link.ticket.application_generation>gen);
     CHECK(s.link.ticket.epoch!=SEED+1);
     s.io.now=6; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE); safe(&s);
-    CHECK(s.sf.live.grants.epoch==0 && (s.sf.active_faults&SF_FAULT_TIMEBASE)!=0);
-    poll(&s,7); poll(&s,8); CHECK(s.sf.live.grants.epoch==0 && !s.link.mapped);
+    CHECK(sf_current(&s.sf)->grants.epoch==0 && (s.sf.active_faults&SF_FAULT_TIMEBASE)!=0);
+    poll(&s,7); poll(&s,8); CHECK(sf_current(&s.sf)->grants.epoch==0 && !s.link.mapped);
 }
 static void tick_wrap_and_loopback(void)
 {
@@ -320,8 +339,26 @@ static void invalid_api_and_guard(void)
     CHECK(sf_discard_rx(NULL,(sf_rx_cut_t){0},0)==SF_ARGUMENT);
     /* Even a local ACK level cannot escape the compiled integration faults. */
     sf_ack_input(&s.sf,true,0); poll(&s,0);
-    CHECK(!s.sf.ack_pending && s.sf.live.state==SF_FAULT_LATCHED);
+    CHECK(!s.sf.ack_pending && sf_current(&s.sf)->state==SF_FAULT_LATCHED);
     CHECK(!gl_init(&(grant_link_t){0},NULL,&s.uart));
+}
+static void post_unlock_fault_health(void)
+{
+    sim_t s; init_at(&s,0); s.io.error_after_commit=true;
+    inject(&s,hello(BRIDGE),0); poll(&s,0);
+    CHECK(s.link.status.commit.accepted==1 && s.uart.stats.hal_errors==1);
+    CHECK(s.uart.fault && !s.uart.ready && (s.sf.active_faults&SF_FAULT_RX_STREAM)!=0);
+    CHECK(s.link.status.offers==0 && s.io.starts==0); /* health before offer */
+    s.io.error_after_commit=false;
+    poll(&s,1);
+    ut_rx_cut_t cut=ut_rx_cut(&s.uart);
+    CHECK(cut.ready && !cut.active_fault && cut.stream_fault && cut.recoveries==1);
+    CHECK(s.link.status.recovery_sessions==1 && !s.link.have_hello && !s.link.mapped);
+    CHECK(s.sf.active_faults==36 && sf_current(&s.sf)->state==SF_FAULT_LATCHED);
+    CHECK(!sf_current(&s.sf)->commands.have_neutral && s.link.status.offers==0);
+    inject(&s,hello(BRIDGE),2); poll(&s,2);
+    CHECK(s.link.status.offers==1 && s.link.status.queued==1 && s.io.starts==0);
+    puts("TRACE post-unlock UART fault: health blocks offer; certified repair keeps history/latch and requires fresh HELLO");
 }
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
 int main(void)
@@ -344,6 +381,7 @@ int main(void)
     run("reset/new seed retains generations, time fault invalidates epoch",reset_reseed_time_fault);
     run("tick wrap and electrical GRANT loopback is not peer traffic",tick_wrap_and_loopback);
     run("invalid APIs and local ACK cannot bypass guard",invalid_api_and_guard);
+    run("post-unlock error is propagated before offer, historical faults stay diagnostic",post_unlock_fault_health);
     printf("RESULT: %u grant-link tests passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

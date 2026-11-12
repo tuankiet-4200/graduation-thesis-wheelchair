@@ -9,7 +9,8 @@ static unsigned checks;
 
 static void safe_hold(void)
 {
-    CHECK(g_stm32_app_status.version == 1);
+    CHECK(g_stm32_app_status.version == 2);
+    CHECK(g_stm32_app_status.motor_output_inhibited==1 && g_stm32_app_status.decision_motion_permit==0);
     CHECK(g_stm32_app_status.init_complete == 1);
     CHECK(g_stm32_app_status.init_result == SF_NOT_READY);
     CHECK(g_stm32_app_status.state == SF_FAULT_LATCHED);

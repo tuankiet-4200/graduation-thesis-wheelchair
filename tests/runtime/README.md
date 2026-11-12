@@ -1,7 +1,10 @@
 # M3.3A host tests
 
 Hiện runner có14 ca core: giữ13 ca M3.3A và thêm ca ghép M3.3B foundation/app/UT.
-API platform vẫn chạy cả mode0/mode1; marker hiện tại M3.3B_NO_MOTION_V1.
+API platform vẫn chạy cả mode0/mode1; marker hiện tại M3.3C_ATOMIC_INHIBIT_V1.
+Platform clock-gate tests thực thi code production với fake CMSIS: chưa init,
+config/DWT lỗi và Safety quá5 ms đều FAULT; SCB tick pending chỉ RETRY. Không
+biến lời gọi read-only này thành first-deadline event giả.
 
 Từ repo root: `make -C tests/runtime test sanitize` (GCC + Make trên Ubuntu).
 Makefile strict C11/Wall/Wextra/Wpedantic/Wconversion/Wshadow/Werror, ASan/UBSan,

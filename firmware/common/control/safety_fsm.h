@@ -50,7 +50,33 @@ typedef struct {
     uint32_t ack_basis_at;
     uint32_t wire_rejects, token_rejects, order_rejects, policy_rejects;
     uint32_t committed, rollbacks;
+    /* Atomic integration uses the SAME two cores as alternating banks. Direct
+     * live/trial field inspection is legacy-only; use sf_current[_const]. */
+    uint32_t live_bank, prepared_at, commit_budget_ms, prepared_faults;
+    uint32_t validated_at;
+    bool atomic_commit, commit_validated, finish_pending, output_inhibited;
 } safety_fsm_t;
+
+static inline sf_core_t *sf_current(safety_fsm_t *f)
+{ return f->live_bank==0 ? &f->live : &f->trial; }
+static inline const sf_core_t *sf_current_const(const safety_fsm_t *f)
+{ return f->live_bank==0 ? &f->live : &f->trial; }
+
+typedef enum { SF_COMMIT_VALID, SF_COMMIT_CHANGED, SF_COMMIT_CUT,
+               SF_COMMIT_DEADLINE, SF_COMMIT_CLOCK, SF_COMMIT_MODE } sf_commit_check_t;
+/* Main-only setup. Inhibit is one-way for an initialized context and survives
+ * sf_reset; it changes backend output, never the internal FSM decision. */
+void sf_inhibit_output(safety_fsm_t *f, uint32_t now);
+void sf_enable_atomic_commit(safety_fsm_t *f);
+/* prepare does all loops/copies outside IRQ mask. validate and publish are O(1)
+ * and called under the adapter gate with the same now. Between them ONLY the
+ * adapter's final pending/error check may run; no M2 mutation. publish switches
+ * banks, never copies cores or logs/applies output. finish is outside the gate. */
+sf_commit_check_t sf_commit_validate(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+sf_result_t sf_commit_publish(safety_fsm_t *f, uint32_t now);
+void sf_commit_finish(safety_fsm_t *f, uint32_t now);
+void sf_commit_cancel(safety_fsm_t *f);
+void sf_commit_abort(safety_fsm_t *f, uint32_t now);
 
 sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now);
 sf_result_t sf_boot_complete(safety_fsm_t *f, bool initialized, uint32_t now);

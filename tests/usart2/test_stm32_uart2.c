@@ -109,6 +109,7 @@ static void runtime_step(uint32_t at)
     CHECK(g_stm32_app_status.motor_enabled==0 && g_stm32_app_status.armed==0);
     CHECK(g_stm32_app_status.left_setpoint==0 && g_stm32_app_status.right_setpoint==0);
     CHECK((g_stm32_app_status.active_faults&36u)==36u);
+    CHECK(g_stm32_app_status.motor_output_inhibited==1 && g_stm32_app_status.decision_motion_permit==0);
 }
 static void runtime_packet(proto_packet_t p)
 {

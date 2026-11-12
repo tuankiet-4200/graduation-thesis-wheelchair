@@ -6,7 +6,7 @@ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use.
 #define rng_handle hrng
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
-const char g_stm32_runtime_build_tag[]="M3.3B_NO_MOTION_V1";
+const char g_stm32_runtime_build_tag[]="M3.3C_ATOMIC_INHIBIT_V1";
 
 static void publish_begin(void)
 {
@@ -43,6 +43,25 @@ static rt_clock_t clock_sample(void *context)
         (RCC->CR & RCC_CR_HSIRDY)!=0 &&
         (DWT->CTRL & (DWT_CTRL_CYCCNTENA_Msk|DWT_CTRL_NOCYCCNT_Msk))==DWT_CTRL_CYCCNTENA_Msk;
     return (rt_clock_t){ms,cycles,valid,(CoreDebug->DHCSR & CoreDebug_DHCSR_C_DEBUGEN_Msk)!=0};
+}
+
+ut_clock_state_t stm32_runtime_commit_clock(void *context, uint32_t now_ms)
+{
+    (void)context;
+    if (!platform_initialized || STM32_UART_DIAGNOSTIC_MODE || !runtime.started ||
+        runtime.status.time_faults!=0 ||
+        (uint32_t)(now_ms-runtime.last_safety_tick)>runtime.config.max_safety_interval_ms ||
+        !clock_sample(NULL).valid) return UT_CLOCK_FAULT;
+    /* A tick may pend while PRIMASK is set. Retry, never mistake it for a
+     * timebase failure or authorize using a frozen pre-boundary HAL value. */
+    if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk)!=0) return UT_CLOCK_RETRY;
+    return UT_CLOCK_VALID;
+}
+
+uint32_t stm32_runtime_commit_cycles(void *context)
+{
+    (void)context;
+    return DWT->CYCCNT;
 }
 
 static rt_io_t rng_start(void *context)

@@ -46,7 +46,7 @@ STM32F407 retains final authority over motion permission and motor control.
 | M3.2C — UART Fault/Recovery | HARDWARE VERIFIED | 13/13 fault tests PASS; peripheral ORE confirmed |
 | M3.3A — RNG & Runtime Foundation | HARDWARE FUNCTIONAL VERIFIED | 4/4 startup tests PASS; UART loopback and CRC regression PASS |
 | M3.3B — Grant Scheduler & UART Integration | SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED | STM32 no-Bridge test PASS; no unauthorized GRANT or motion |
-| M3.3C — Atomic Safety Commit | NOT STARTED | Pending |
+| M3.3C — Atomic Safety Commit | SOURCE/HOST VERIFIED + SAFE-START HARDWARE VERIFIED | 27 atomic RX host tests PASS; STM32 runtime safe-start PASS with PA2–PA3 loopback, no unauthorized motion |
 | M4 — ESP32 Bridge | NOT STARTED | Firmware based on Revision 2 pending |
 | M5 — ESP32 Hand | NOT STARTED | Firmware based on Revision 2 pending |
 | M6 — Three-board Integration | NOT STARTED | Communication and safety verification pending |
@@ -174,13 +174,86 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Worst-case Safety deadline and stack watermark.
 - RX atomic motion commit gate.
 
+### M3.3C — Atomic RX Safety Commit & Hardware Safe-Start Verification
+
+**Verification date:** 13/11/2026
+
+**Status:** SOURCE/HOST VERIFIED + SAFE-START HARDWARE VERIFIED.
+
+**Hardware:** STM32F407VET6, USART2 PA2/PA3, no ESP32 peer or motor connected.
+
+**Firmware:** M3.3C Runtime Debug, `STM32_UART_DIAGNOSTIC_MODE=0`, build tag `M3.3C_ATOMIC_INHIBIT_V1`.
+
+**Source/host verification:**
+- Atomic RX commit integration implemented using M2 prepare/validate/publish/finish and UART commit gate.
+- Safety state preparation is performed outside the interrupt-masked critical section.
+- Commit validation checks RX integrity, generation, pending events and timing.
+- Internal Safety FSM decisions remain separate from the physical motor-output inhibit.
+- M1: 17 host tests PASS.
+- M2: 24 host tests PASS.
+- M3.1: 5 host tests PASS.
+- USART2 and runtime regression tests PASS.
+- Grant Link: 18 tests, 36,873 checks PASS.
+- Atomic RX: 27 tests, 9,484 checks PASS.
+- ASan/UBSan host tests PASS.
+- STM32 Runtime/Diagnostic Debug and Release builds PASS according to Codex build report.
+
+**Hardware test A — USART2 RX disconnected:**
+- PA2 and PA3 not connected.
+- UART HAL error callbacks: 50.
+- UART HAL errors: 50.
+- Last HAL error: 4 (`HAL_UART_ERROR_FE`).
+- UART recoveries: 25.
+- RX bytes: 0.
+- Commit attempts: 8.
+- Commit accepted: 4.
+- Commit rejected: 4.
+- Last commit reason: `RC_ACCEPTED`.
+- No Bridge HELLO or unauthorized Grant observed.
+- Safety remained fault-latched and motor outputs remained inhibited.
+
+**Hardware test B — PA2–PA3 loopback:**
+- PA2 TX connected directly to PA3 RX on the STM32 board.
+- No ESP32 or motor connected.
+- UART HAL error callbacks: 0.
+- UART HAL errors: 0.
+- Last HAL error: 0.
+- UART recoveries: 0.
+- RX bytes: 0.
+- Commit attempts: 0.
+- Commit accepted: 0.
+- Bridge HELLO received: 0.
+- Grant offers: 0.
+- Safety state: `SF_FAULT_LATCHED`.
+- Active fault mask: 36 (`SF_FAULT_TRANSPORT | SF_FAULT_GUARD`).
+- Motor enabled: 0.
+- Motor output inhibited: 1.
+- Missed Safety deadlines: 0.
+- Time faults: 0.
+
+**Assessment:**
+- STM32 safe-start invariants PASS.
+- No unauthorized Grant or motion observed.
+- The disappearance of UART framing errors after connecting PA2–PA3 strongly supports the hypothesis that the disconnected RX line caused the earlier errors.
+- The earlier eight commit attempts did not demonstrate unauthorized motion or an atomic-commit failure.
+- The exact source of every earlier commit attempt was not independently reconstructed.
+- PA2–PA3 loopback is a diagnostic setup, not actual STM32–ESP32 communication.
+
+**Remaining limitations:**
+- Positive atomic commit with real ESP32 REPORT not yet verified on hardware.
+- STOP, timeout, replay, fault and recovery across real peer communication not yet verified.
+- ARM critical-section worst-case execution time and IRQ latency not measured.
+- Runtime stack watermark not measured.
+- Previously observed intermittent 7 ms Safety interval remains without a confirmed root cause.
+- No motor, encoder or physical motion test performed.
+
 ## 5. Not Yet Verified
 
 - STM32 ↔ ESP32 Bridge UART communication.
 - ESP-NOW communication between the two ESP32 boards.
 - Full bidirectional Grant/Epoch behavior across three boards.
-- UART overrun, RX overflow, abort/recovery and worst-case interrupt latency on hardware.
-- STM32 RNG initialization and real epoch generation.
+- Worst-case UART interrupt latency, PRIMASK duration and critical-section timing on hardware.
+- Positive RX atomic commit with a real ESP32 peer.
 - ARM/re-arm, STOP, timeout and fault recovery across physical communication links.
 - Physical motor PWM, encoder feedback and PI control.
 - Odometry, commanded distances and 90-degree turns.
@@ -211,17 +284,63 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 7. Next Task
 
-M3.3 — STM32 Grant/Epoch Safety Runtime.
+M4 — ESP32 Bridge UART Bring-up & Protocol Integration.
 
-Integrate RNG, runtime scheduler, RX atomic commit gate,
-timeout handling and Mock Motor safety control.
+Primary objectives:
 
-Then proceed to:
+Configure ESP32 Bridge firmware and UART communication with STM32F407.
 
-**M3.3 — STM32 Grant/Epoch Safety Runtime**, including RNG, scheduler, RX commit gate and fault handling.
+Implement real Bridge HELLO exchange.
 
-ESP32 Bridge preparation may proceed in parallel when dependencies are confirmed.
+Verify STM32 PROBE Grant transmission after valid Bridge HELLO.
 
+Implement safe Grant reception and REPORT handling according to the confirmed M1/M2 protocol.
+
+Verify UART communication timeout, reset and recovery across physical boards.
+
+Preserve STM32 as the final authority for motion permission.
+
+Keep physical motor outputs inhibited during initial integration.
+
+Hardware available:
+
+1 STM32F407VET6 board.
+
+2 ESP32 boards.
+
+No motor/encoder hardware confirmed available.
+
+Required verification:
+
+ESP32 Bridge firmware build and flash.
+
+ESP32 ↔ STM32 UART physical communication.
+
+Valid protocol frames and transaction diagnostics.
+
+Grant/Epoch matching and freshness checks.
+
+Safe behavior under disconnect, timeout and peer reset.
+
+No unauthorized motion or automatic re-arm.
+
+Pending from M3.3:
+
+Positive atomic commit verification with real peer traffic.
+
+Worst-case Safety deadline, critical-section duration and IRQ latency measurement.
+
+Stack watermark measurement.
+
+Root-cause investigation of the earlier intermittent 7 ms Safety interval.
+
+Next integration stages:
+
+M5 — ESP32 Hand and ESP-NOW communication.
+
+M6 — Three-board Grant/Epoch integration and safety verification.
+
+Do not claim end-to-end communication or physical motor control until verified on real hardware.
 ## 8. Evidence Rules
 
 - BUILD VERIFIED means successfully compiled for the actual target.

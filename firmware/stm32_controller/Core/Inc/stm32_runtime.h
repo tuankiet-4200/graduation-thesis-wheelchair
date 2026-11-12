@@ -36,4 +36,7 @@ void stm32_runtime_step(void);
 /* Call once after the UART main-loop service, with its entry sample. No ISR. */
 void stm32_runtime_note_uart(uint32_t start_ms, uint32_t start_cycles);
 void stm32_runtime_fatal(void);
+/* Read-only bounded clock callbacks used by the atomic UART commit gate. */
+ut_clock_state_t stm32_runtime_commit_clock(void *context, uint32_t now_ms);
+uint32_t stm32_runtime_commit_cycles(void *context);
 #endif

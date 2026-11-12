@@ -8,6 +8,7 @@ RCC_TypeDef test_rcc;
 DWT_Type test_dwt;
 CoreDebug_Type test_debug;
 SysTick_Type test_systick;
+SCB_Type test_scb;
 RNG_HandleTypeDef hrng;
 uint32_t SystemCoreClock=16000000;
 static uint32_t tick, init_calls, tick_freq=1;
@@ -39,6 +40,7 @@ int main(int argc,char **argv)
     const char *mode=argc==2?argv[1]:"ok";
     test_rcc=(RCC_TypeDef){RCC_CR_HSIRDY|RCC_CR_PLLON|RCC_CR_PLLRDY,16u|(192u<<6)|(4u<<24),0};
     test_systick=(SysTick_Type){7,15999};
+    CHECK(stm32_runtime_commit_clock(NULL,0)==UT_CLOCK_FAULT);
     stm32_app_init(0);
     if(strcmp(mode,"init-error")==0) init_error=true;
     if(strcmp(mode,"pll-error")==0) test_rcc.PLLCFGR^=RCC_PLLCFGR_PLLSRC;
@@ -46,7 +48,19 @@ int main(int argc,char **argv)
     stm32_runtime_init();
     CHECK(g_stm32_runtime_status.initialized==1 && g_stm32_runtime_status.platform_fatal==0);
     CHECK(g_stm32_runtime_status.version==2 && (g_stm32_runtime_status.publish_seq&1u)==0);
-    CHECK(strcmp(g_stm32_runtime_status.build_tag,"M3.3B_NO_MOTION_V1")==0 && barriers==2);
+    CHECK(strcmp(g_stm32_runtime_status.build_tag,"M3.3C_ATOMIC_INHIBIT_V1")==0 && barriers==2);
+    if (!STM32_UART_DIAGNOSTIC_MODE && strcmp(mode,"ok")==0) {
+        CHECK(stm32_runtime_commit_clock(NULL,0)==UT_CLOCK_VALID);
+        test_scb.ICSR=SCB_ICSR_PENDSTSET_Msk;
+        CHECK(stm32_runtime_commit_clock(NULL,0)==UT_CLOCK_RETRY);
+        test_scb.ICSR=0;
+        CHECK(stm32_runtime_commit_clock(NULL,6)==UT_CLOCK_FAULT);
+        test_dwt.CTRL|=DWT_CTRL_NOCYCCNT_Msk;
+        CHECK(stm32_runtime_commit_clock(NULL,0)==UT_CLOCK_FAULT);
+        test_dwt.CTRL&=~DWT_CTRL_NOCYCCNT_Msk;
+        CHECK(g_stm32_runtime_status.runtime.first_deadline.valid==0 &&
+              g_stm32_runtime_status.runtime.time_faults==0); /* read-only gate probe */
+    }
     if(STM32_UART_DIAGNOSTIC_MODE) {
         CHECK(init_calls==0 && stm32_app_uart_tests_allowed());
         stm32_runtime_init(); step();

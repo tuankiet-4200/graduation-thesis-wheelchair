@@ -1,5 +1,9 @@
 # M3.3B — Grant scheduler và UART, luôn cấm motion
 
+Sau M3.3C, batch đi qua atomic prepare/commit gate với backend inhibit riêng;
+các mô tả stage/discard của B dưới đây là baseline lịch sử. Xem
+[README_M3_3C](README_M3_3C.md) cho source/Expressions hiện tại.
+
 STM32F407VET6/LQFP100, CubeF4 V1.28.3/HAL1.8.5, CubeIDE2.2.0. Giữ USART2
 PA2/PA3 AF7,115200 8N1 IT, HSI SYSCLK16 MHz/PLL RNG48 MHz, SysTick1 ms,
 USART2 priority0, SWD và PA5. Không sửa .ioc, clock, IRQ hoặc motor peripherals.

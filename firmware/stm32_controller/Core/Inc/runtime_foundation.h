@@ -36,6 +36,9 @@ typedef struct {
     uint32_t missed_deadlines, reinit_rejected, words_read;
     sf_state_t state;
     safe_reason_t reason;
+    /* motor_disabled reports zero backend output only (C inhibit semantics),
+     * not unarmed/FSM readiness. Inspect app armed/decision_motion_permit and
+     * grant integration guard separately; this field never grants permission. */
     uint32_t fault_mask, motor_disabled, debug_attached;
     rt_deadline_snapshot_t first_deadline;
 } rt_status_t;

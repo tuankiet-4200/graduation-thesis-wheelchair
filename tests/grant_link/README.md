@@ -4,13 +4,17 @@ Từ repo root: `make -C tests/grant_link test sanitize`.
 GCC strict C11/Werror, fake clock/UART, gọi M1/M2/UT/grant_link thật. Không có
 HAL, board measurement, allocation hoặc production peer simulator.
 
-17 ca có oracle literal: enqueue0/START1/TC4, start tiếp22; một HELLO và Hand
+18 ca có oracle literal: enqueue0/START1/TC4, start tiếp22; một HELLO và Hand
 im tới220 ms tạo11 PROBE theo chuỗi1+21*k trong fixture, tối đa4 ISSUED; TTL
 79/80, drain9/10, BUSY/queue20, STOP cả hai thứ tự, duplicate, wire/token sai,
 raw receive trước/equal/sau TC, overflow +8 error cycles, backlog/gap, binding
 đổi, reset/new seed, callbacks cũ, tick wrap và GRANT loopback bị ingress reject.
-Mỗi bước assert output0, state FAULT_LATCHED, GUARD+TRANSPORT active, no commit,
-no armed freshness. Không tạo ARMED/MOVING trong các test mới.
+Mỗi bước assert output0, state FAULT_LATCHED, GUARD+TRANSPORT active và không có
+armed freshness. Từ C, safe/no-op commit được phép; authority vẫn bị chặn. Dùng
+sf_current để inspect bank authoritative. Không tạo ARMED/MOVING trong runner B.
+
+Audit C bổ sung error ISR ngay trên gate unlock: GL health phải nhận fault trước
+offer, repair giữ sticky counters/latch, và UART ready không thay HELLO mới.
 
 Fake peer chỉ là dữ liệu test. Eligible REPORT bị discard, không consume/bind
 Hand hoặc cập nhật watermark; cross-batch candidate có thể lại staging tới

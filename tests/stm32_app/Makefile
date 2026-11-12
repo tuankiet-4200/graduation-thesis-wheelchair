@@ -1,14 +1,14 @@
 CC = gcc
 CPPFLAGS = -I../../firmware/stm32_controller/Core/Inc \
            -I../../firmware/common/protocol -I../../firmware/common/control
-LINK_SOURCES = ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c
+LINK_SOURCES = ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c
 CFLAGS = -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
 SOURCES = test_stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_app.c \
           $(wildcard ../../firmware/common/protocol/*.c ../../firmware/common/control/*.c)
 SOURCES += $(LINK_SOURCES)
 HEADERS = ../../firmware/stm32_controller/Core/Inc/stm32_app.h \
           $(wildcard ../../firmware/common/protocol/*.h ../../firmware/common/control/*.h)
-HEADERS += ../../firmware/stm32_controller/Core/Inc/grant_link.h ../../firmware/stm32_controller/Core/Inc/uart_transport.h
+HEADERS += ../../firmware/stm32_controller/Core/Inc/rx_commit.h ../../firmware/stm32_controller/Core/Inc/grant_link.h ../../firmware/stm32_controller/Core/Inc/uart_transport.h
 SANFLAGS = -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
 
 .PHONY: all test sanitize

@@ -12,8 +12,7 @@ static void observe(runtime_foundation_t *r)
     r->status.reason=g_stm32_app_status.reason;
     r->status.fault_mask=g_stm32_app_status.active_faults;
     r->status.motor_disabled=g_stm32_app_status.motor_enabled==0 &&
-        g_stm32_app_status.left_setpoint==0 && g_stm32_app_status.right_setpoint==0 &&
-        g_stm32_app_status.armed==0; /* PROBE reservations are not motor permission. */
+        g_stm32_app_status.left_setpoint==0 && g_stm32_app_status.right_setpoint==0;
 }
 
 static void stop_rng(runtime_foundation_t *r)

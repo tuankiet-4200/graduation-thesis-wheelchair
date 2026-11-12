@@ -23,6 +23,7 @@ typedef struct {
     int32_t left_setpoint;
     int32_t right_setpoint;
     uint32_t control_context_bytes;
+    uint32_t motor_output_inhibited, decision_motion_permit;
 } stm32_app_status_t;
 
 extern volatile stm32_app_status_t g_stm32_app_status;
@@ -35,8 +36,9 @@ void stm32_app_init(uint32_t now_ms);
  * its use for diagnostics does not qualify it as a verified protocol timebase. */
 void stm32_app_step(uint32_t now_ms);
 /* Main-only RNG foundation, always retains TRANSPORT. After real UART attach,
- * M3.3B routes TX history and safe PROBE/RX, and always asserts GUARD. No ACK,
- * prepare/commit or motion. sf_reset preserves M2 TX
+ * Runtime routes TX history, PROBE/RX and an atomic M2 commit, always retaining
+ * peer-readiness faults and a separate backend inhibit. No runtime ACK or
+ * permission override. sf_reset preserves M2 TX
  * generation semantics. boot_result can be NOT_READY because transport stays
  * faulted even when reset/init with valid material returned SF_OK. */
 sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now_ms, sf_result_t *boot_result);

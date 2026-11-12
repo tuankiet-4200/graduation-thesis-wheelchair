@@ -12,17 +12,21 @@ typedef struct { volatile uint32_t CR, PLLCFGR, CFGR; } RCC_TypeDef;
 typedef struct { volatile uint32_t CTRL, CYCCNT; } DWT_Type;
 typedef struct { volatile uint32_t DHCSR, DEMCR; } CoreDebug_Type;
 typedef struct { volatile uint32_t CTRL, LOAD; } SysTick_Type;
+typedef struct { volatile uint32_t ICSR; } SCB_Type;
 extern RNG_TypeDef test_rng;
 extern RCC_TypeDef test_rcc;
 extern DWT_Type test_dwt;
 extern CoreDebug_Type test_debug;
 extern SysTick_Type test_systick;
+extern SCB_Type test_scb;
 extern uint32_t SystemCoreClock;
 #define RNG (&test_rng)
 #define RCC (&test_rcc)
 #define DWT (&test_dwt)
 #define CoreDebug (&test_debug)
 #define SysTick (&test_systick)
+#define SCB (&test_scb)
+#define SCB_ICSR_PENDSTSET_Msk (1u<<26)
 #define RCC_CR_PLLON (1u<<24)
 #define RCC_CR_PLLRDY (1u<<25)
 #define RCC_CR_HSIRDY (1u<<1)

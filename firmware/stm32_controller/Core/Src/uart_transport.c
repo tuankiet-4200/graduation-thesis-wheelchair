@@ -340,6 +340,67 @@ ut_rx_cut_t ut_rx_cut(uart_transport_t *u)
     return cut;
 }
 
+void ut_configure_commit_clock(uart_transport_t *u, ut_commit_clock_fn clock, ut_cycles_fn cycles)
+{
+    if (u==NULL) return;
+    u->commit_clock=clock; u->commit_cycles=cycles;
+}
+
+/* Caller holds producer lock. No port-pending read here: gate controls the
+ * ordering of the hardware observations around its clock linearization point. */
+static ut_gate_result_t gate_check(uart_transport_t *u, ut_rx_cut_t e)
+{
+    if (u->fault || u->offline || !u->ready) return UT_GATE_STREAM;
+    if (u->rx_generation!=e.generation || u->stats.recoveries!=e.recoveries)
+        return UT_GATE_GENERATION;
+    if (u->head!=e.cursor || u->head!=u->tail) return UT_GATE_RX_CHANGED;
+    if (u->parser.used!=0 || u->discard_partial || e.bytes_pending ||
+        e.parser_partial || e.discard_partial) return UT_GATE_NOT_CLOSED;
+    if (u->event_head!=u->event_tail) return UT_GATE_TX_EVENTS;
+    return UT_GATE_OK;
+}
+
+ut_gate_observation_t ut_commit_gate(uart_transport_t *u, ut_rx_cut_t expected,
+                                    ut_commit_validate_fn validate,
+                                    ut_commit_publish_fn publish, void *context)
+{
+    ut_gate_observation_t o={.result=UT_GATE_DISABLED};
+    if (u==NULL || validate==NULL || publish==NULL || u->commit_clock==NULL ||
+        u->commit_cycles==NULL) return o;
+    uint32_t outer=u->commit_cycles(u->port.context);
+    uint32_t key=lock(u);
+    uint32_t body=u->commit_cycles(u->port.context);
+    o.generation=u->rx_generation;
+    o.at_ms=u->port.now_ms(u->port.context);
+    o.result=key==0 ? gate_check(u,expected) : UT_GATE_CONTEXT;
+    if (o.result==UT_GATE_OK && u->port.rx_pending(u->port.context)) o.result=UT_GATE_NOT_CLOSED;
+    ut_clock_state_t clock=UT_CLOCK_RETRY;
+    if (o.result==UT_GATE_OK) {
+        clock=u->commit_clock(u->port.context,o.at_ms);
+        if (clock!=UT_CLOCK_VALID)
+            o.result=clock==UT_CLOCK_FAULT ? UT_GATE_CLOCK_FAULT : UT_GATE_CLOCK_RETRY;
+    }
+    if (o.result==UT_GATE_OK && !validate(context,o.at_ms)) o.result=UT_GATE_DECISION;
+    if (o.result==UT_GATE_OK && u->port.rx_pending(u->port.context)) o.result=UT_GATE_NOT_CLOSED;
+    if (o.result==UT_GATE_OK) {
+        /* Final time observation, bracketed by RXNE/error/NVIC checks. UART
+         * flags cannot be cleared by ISR/HAL during the mask (IT only/no DMA).
+         * No ordinary state/output has been activated at this point. */
+        clock=u->commit_clock(u->port.context,o.at_ms);
+        if (clock!=UT_CLOCK_VALID)
+            o.result=clock==UT_CLOCK_FAULT ? UT_GATE_CLOCK_FAULT : UT_GATE_CLOCK_RETRY;
+        else if (u->port.now_ms(u->port.context)!=o.at_ms) o.result=UT_GATE_CLOCK_RETRY;
+        else if (u->port.rx_pending(u->port.context)) o.result=UT_GATE_NOT_CLOSED;
+        else o.result=gate_check(u,expected);
+    }
+    if (o.result==UT_GATE_OK && !publish(context,o.at_ms)) o.result=UT_GATE_DECISION;
+    o.body_cycles=u->commit_cycles(u->port.context)-body;
+    o.timing_valid=clock==UT_CLOCK_VALID;
+    unlock(u,key);
+    o.bracket_cycles=u->commit_cycles(u->port.context)-outer;
+    return o;
+}
+
 void ut_snapshot(uart_transport_t *u, ut_stats_t *stats)
 {
     if (u == NULL || stats == NULL) return;

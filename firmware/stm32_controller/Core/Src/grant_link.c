@@ -20,7 +20,7 @@ static void enforce_guard(grant_link_t *g, uint32_t faults, uint32_t now)
     /* Compiled-in M3.3B barrier, independent of incoming packet contents and
      * mutable diagnostics. UART/HELLO can never clear either permission fault. */
     uint32_t guarded=faults | SF_FAULT_GUARD | SF_FAULT_TRANSPORT;
-    if (g->safety->active_faults!=guarded || g->safety->live.state!=SF_FAULT_LATCHED)
+    if (g->safety->active_faults!=guarded || sf_current(g->safety)->state!=SF_FAULT_LATCHED)
         sf_set_faults(g->safety,guarded,now);
     mock_motor_t *m=&g->safety->motor;
     if (m->output.enabled || m->output.left!=0 || m->output.right!=0) {
@@ -65,7 +65,7 @@ static void drain_events(grant_link_t *g)
 
 static bool mapping_live(const grant_link_t *g)
 {
-    const grant_engine_t *e=&g->safety->live.grants;
+    const grant_engine_t *e=&sf_current(g->safety)->grants;
     if (!g->started)
         return e->created.state==GE_CREATED && ge_token_equal(e->created.token,token(g->ticket));
     if (!e->tx_busy || e->epoch!=g->ticket.epoch) return false;
@@ -98,8 +98,8 @@ static ut_rx_cut_t health(grant_link_t *g, uint32_t extra)
         cut.active_fault=true; cut.ready=false;
     }
     g->generation=cut.generation;
-    if (g->observed_epoch!=g->safety->live.grants.epoch) g->have_hello=false;
-    g->observed_epoch=g->safety->live.grants.epoch;
+    if (g->observed_epoch!=sf_current(g->safety)->grants.epoch) g->have_hello=false;
+    g->observed_epoch=sf_current(g->safety)->grants.epoch;
     if (cut.active_fault || cut.offline || !cut.ready) faults|=SF_FAULT_RX_STREAM;
     enforce_guard(g,faults,now);
     if (g->mapped && !mapping_live(g) && !g->cancellation_requested) {
@@ -129,7 +129,7 @@ static void receive_frame(void *context, const ut_frame_t *frame)
         ++g->status.rx_dropped; return;
     }
     uint32_t now=clock_now(g);
-    sf_result_t result=sf_receive_raw_at(g->safety,frame->raw,frame->length,frame->ingress,frame->at_ms,now);
+    sf_result_t result=rc_receive(&g->commit,frame->raw,frame->length,frame->ingress,frame->at_ms,now);
     g->status.last_rx=result;
     g->status.rx_at_ms=frame->at_ms;
     g->status.decision_at_ms=now;
@@ -140,7 +140,7 @@ static void receive_frame(void *context, const ut_frame_t *frame)
     if (result==SF_OK && frame->raw[1]==PROTO_BRIDGE_HELLO) {
         ++g->status.rx_hello;
         g->have_hello=true;
-        g->observed_epoch=g->safety->live.grants.epoch;
+        g->observed_epoch=sf_current(g->safety)->grants.epoch;
     } else if (result==SF_RESTRICTED && frame->raw[1]==PROTO_STOP_REQUEST) ++g->status.rx_stop;
     else if (frame->length>=PROTO_RAW_MIN && frame->raw[1]==PROTO_REPORT) {
         if (result==SF_STAGED) ++g->status.reports_staged;
@@ -155,9 +155,10 @@ bool gl_init(grant_link_t *g, safety_fsm_t *f, uart_transport_t *u)
         u->parser.ingress!=PROTO_STM32_FROM_BRIDGE_UART) return false;
     *g=(grant_link_t){0};
     g->safety=f; g->uart=u; g->initialized=true;
+    if (!rc_init(&g->commit,f,u,&g->status.commit)) { g->initialized=false; return false; }
     ut_rx_cut_t c=ut_rx_cut(u);
     g->generation=c.generation; g->recoveries=c.recoveries;
-    g->observed_epoch=f->live.grants.epoch;
+    g->observed_epoch=sf_current(f)->grants.epoch;
     ut_set_frame_handler(u,receive_frame,g);
     (void)health(g,0);
     return true;
@@ -191,18 +192,27 @@ void gl_poll(grant_link_t *g)
     sf_rx_cut_t c=safety_cut(cut);
     bool needs_close=g->safety->batch_open || g->safety->blocked || c.bytes_pending ||
         c.parser_partial || c.discard_partial || c.error_pending;
-    sf_result_t closed=needs_close ? sf_discard_rx(g->safety,c,now) : SF_RESTRICTED;
-    if (closed==SF_RESTRICTED && discarded!=0) ++g->status.batches_discarded;
+    sf_result_t closed=SF_OK;
+    if (needs_close) {
+        closed=rc_prepare(&g->commit);
+        if (closed==SF_OK) closed=rc_commit(&g->commit);
+        /* ISR may run immediately on gate unlock. Apply newly published
+         * faults/TX events before diagnostics or any next Grant offer. */
+        drain_events(g);
+        cut=health(g,0);
+        now=clock_now(g);
+    }
+    if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0) ++g->status.batches_discarded;
     if (was_blocked && (uint32_t)(now-blocked_at)>=SF_BACKLOG_MS &&
-        closed==SF_NOT_CLOSED && !cut.active_fault) {
+        closed!=SF_OK && !cut.active_fault) {
         ++g->status.backlog_events;
         ut_request_recovery(g->uart,UT_FAULT_CANCEL);
         enforce_guard(g,g->safety->active_faults | SF_FAULT_RX_STREAM,now);
     }
-    const grant_engine_t *e=&g->safety->live.grants;
+    const grant_engine_t *e=&sf_current(g->safety)->grants;
     /* One accepted ticket at a time: no independent queue or cadence. M2 owns
      * the 20ms creation/start limits and 80ms TTL; no catch-up or retry token. */
-    if (closed==SF_RESTRICTED && g->have_hello && !g->mapped && cut.ready &&
+    if (closed==SF_OK && g->have_hello && !g->mapped && cut.ready &&
         !cut.active_fault && !cut.offline && !e->tx_busy &&
         (!e->have_create || (uint32_t)(now-e->last_create)>=GE_PERIOD_MS) &&
         (!e->have_start || (uint32_t)(now-e->last_start)>=GE_PERIOD_MS)) {
@@ -226,11 +236,14 @@ void gl_poll(grant_link_t *g)
             }
         }
     }
+    g->status.commit.output_inhibited=g->safety->output_inhibited?1u:0u;
+    g->status.commit.state=(uint32_t)sf_current(g->safety)->state;
+    g->status.commit.fault_mask=g->safety->active_faults;
     g->status.no_motion_guard=1;
     g->status.hello_seen=g->have_hello?1u:0u;
     g->status.physical_ready=cut.ready && !cut.active_fault && !cut.offline?1u:0u;
     g->status.rx_generation=cut.generation;
     g->status.ticket_pending=g->mapped?1u:0u;
     g->status.epoch=e->epoch;
-    g->status.bridge_id=g->safety->live.commands.bridge_id;
+    g->status.bridge_id=sf_current(g->safety)->commands.bridge_id;
 }

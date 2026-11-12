@@ -1,5 +1,6 @@
 #include "stm32_uart2.h"
 #include "stm32_app.h"
+#include "stm32_runtime.h"
 
 static uart_transport_t transport;
 static usart2_loopback_t loopback;
@@ -190,6 +191,7 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
     initialized = true;
     (void)ut_init(&transport, &port, packet_rx, NULL);
+    ut_configure_commit_clock(&transport,stm32_runtime_commit_clock,stm32_runtime_commit_cycles);
     (void)stm32_app_attach_uart(&transport); /* No-op in isolated diagnostic mode1. */
     g_usart2_status.initialized = 1;
     publish();

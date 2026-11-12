@@ -239,6 +239,8 @@ typedef struct { fake_t *clock; uint32_t locked, starts; uint64_t id; } link_io_
 static uint32_t link_lock(void *p) { link_io_t *io=p; CHECK(io->locked==0); io->locked=1; return 0; }
 static void link_unlock(void *p,uint32_t k) { CHECK(k==0); ((link_io_t *)p)->locked=0; }
 static uint32_t link_now(void *p) { return ((link_io_t *)p)->clock->time.ms; }
+static ut_clock_state_t link_commit_clock(void *p,uint32_t at) { (void)p; (void)at; return UT_CLOCK_VALID; }
+static uint32_t link_cycles(void *p) { return ((link_io_t *)p)->clock->time.cycles; }
 static ut_port_result_t link_tx(void *p,const uint8_t *b,size_t n,uint64_t id)
 {
     link_io_t *io=p; CHECK(io->locked==1 && b!=NULL && n==30);
@@ -252,7 +254,9 @@ static void attached_uart_foundation(void)
     runtime_foundation_t r; fake_t f; setup(&r,&f); seed_ready(&r,&f);
     uart_transport_t u; link_io_t io={.clock=&f};
     ut_port_t p={&io,link_lock,link_unlock,link_now,link_tx,link_arm,link_quiesce,link_pending};
-    CHECK(ut_init(&u,&p,NULL,NULL)==UT_OK && stm32_app_attach_uart(&u));
+    CHECK(ut_init(&u,&p,NULL,NULL)==UT_OK);
+    ut_configure_commit_clock(&u,link_commit_clock,link_cycles);
+    CHECK(stm32_app_attach_uart(&u));
     proto_packet_t hello={.version=1,.type=PROTO_BRIDGE_HELLO,.source=PROTO_BRIDGE};
     hello.body.hello.bridge_boot_id=UINT64_C(0x1112131415161718);
     uint8_t wire[PROTO_UART_MAX]; size_t n;

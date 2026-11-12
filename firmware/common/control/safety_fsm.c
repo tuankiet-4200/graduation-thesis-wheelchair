@@ -1,8 +1,30 @@
 #include "safety_fsm.h"
 
+#define LIVE(f) ((f)->live_bank==0u ? &(f)->live : &(f)->trial)
+#define TRIAL(f) ((f)->live_bank==0u ? &(f)->trial : &(f)->live)
+
 static bool armed(sf_state_t state)
 {
     return state == SF_ARMED_IDLE || state == SF_MOVING;
+}
+
+static void apply_output(safety_fsm_t *f, uint8_t command, bool permit,
+                         safe_reason_t reason, uint32_t now)
+{
+    mock_motor_apply(&f->motor,command,permit && !f->output_inhibited,reason,now);
+}
+
+void sf_inhibit_output(safety_fsm_t *f, uint32_t now)
+{
+    if (f==NULL) return;
+    f->output_inhibited=true;
+    if (f->motor.output.enabled || f->motor.output.left!=0 || f->motor.output.right!=0)
+        apply_output(f,PROTO_STOP,false,SAFE_GUARD,now);
+}
+
+void sf_enable_atomic_commit(safety_fsm_t *f)
+{
+    if (f!=NULL) f->atomic_commit=true;
 }
 
 static void clear_candidates(safety_fsm_t *f)
@@ -10,6 +32,7 @@ static void clear_candidates(safety_fsm_t *f)
     f->staged_count = 0;
     f->ack_pending = false;
     f->prepared = false;
+    f->commit_validated = false;
 }
 
 static void begin_batch(safety_fsm_t *f)
@@ -17,8 +40,8 @@ static void begin_batch(safety_fsm_t *f)
     if (!f->batch_open) {
         f->batch_open = true;
         f->batch_restricted = false;
-        f->ack_basis_valid = f->live.commands.have_neutral;
-        f->ack_basis_at = f->live.commands.neutral_at;
+        f->ack_basis_valid = LIVE(f)->commands.have_neutral;
+        f->ack_basis_at = LIVE(f)->commands.neutral_at;
     }
 }
 
@@ -34,12 +57,12 @@ static bool rotate(sf_core_t *c)
 
 static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
 {
-    mock_motor_apply(&f->motor, PROTO_STOP, false, reason, now);
-    f->live.command = PROTO_STOP;
-    f->live.state = SF_WAIT_NEUTRAL;
-    f->live.reason = reason;
-    f->live.stop_in_wait = reason == SAFE_STOP;
-    (void)rotate(&f->live);
+    apply_output(f, PROTO_STOP, false, reason, now);
+    LIVE(f)->command = PROTO_STOP;
+    LIVE(f)->state = SF_WAIT_NEUTRAL;
+    LIVE(f)->reason = reason;
+    LIVE(f)->stop_in_wait = reason == SAFE_STOP;
+    (void)rotate(LIVE(f));
     clear_candidates(f);
     f->batch_restricted = true;
     ++f->revision;
@@ -47,17 +70,17 @@ static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now
 
 static void latch(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
 {
-    bool first = f->live.state != SF_FAULT_LATCHED;
-    if (first) f->live.reason = reason;
-    mock_motor_apply(&f->motor, PROTO_STOP, false, f->live.reason, now);
-    f->live.command = PROTO_STOP;
-    f->live.state = SF_FAULT_LATCHED;
+    bool first = LIVE(f)->state != SF_FAULT_LATCHED;
+    if (first) LIVE(f)->reason = reason;
+    apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+    LIVE(f)->command = PROTO_STOP;
+    LIVE(f)->state = SF_FAULT_LATCHED;
     if (first || reason == SAFE_EPOCH || reason == SAFE_RNG || reason == SAFE_TIMEBASE) {
         if (reason == SAFE_RNG || reason == SAFE_TIMEBASE || reason == SAFE_EPOCH) {
-            cm_revoke(&f->live.commands);
-            ge_invalidate(&f->live.grants);
+            cm_revoke(&LIVE(f)->commands);
+            ge_invalidate(&LIVE(f)->grants);
         } else {
-            (void)rotate(&f->live);
+            (void)rotate(LIVE(f));
         }
     }
     clear_candidates(f);
@@ -80,35 +103,35 @@ void sf_tick(safety_fsm_t *f, uint32_t now)
 {
     uint64_t old_revision;
     if (f == NULL) return;
-    switch (f->live.state) {
+    switch (LIVE(f)->state) {
     case SF_BOOT: case SF_WAIT_NEUTRAL: case SF_WAIT_ARM: case SF_ARMED_IDLE:
     case SF_MOVING: case SF_FAULT_LATCHED: break;
     default: latch(f, SAFE_INIT, now); break;
     }
     if (f->active_faults != 0) {
         if ((f->active_faults & (SF_FAULT_RNG | SF_FAULT_TIMEBASE)) != 0 &&
-            f->live.state == SF_FAULT_LATCHED && f->live.grants.epoch != 0) {
-            ge_invalidate(&f->live.grants);
-            cm_revoke(&f->live.commands);
+            LIVE(f)->state == SF_FAULT_LATCHED && LIVE(f)->grants.epoch != 0) {
+            ge_invalidate(&LIVE(f)->grants);
+            cm_revoke(&LIVE(f)->commands);
         }
-        if (f->live.state != SF_FAULT_LATCHED ||
+        if (LIVE(f)->state != SF_FAULT_LATCHED ||
             (f->active_faults & ~f->observed_faults) != 0)
             latch(f, fault_reason(f->active_faults), now);
     }
     f->observed_faults = f->active_faults;
-    old_revision = f->live.grants.revision;
-    if (ge_tick(&f->live.grants, now) == GE_TX_UNCERTAIN)
+    old_revision = LIVE(f)->grants.revision;
+    if (ge_tick(&LIVE(f)->grants, now) == GE_TX_UNCERTAIN)
         latch(f, SAFE_TX_UNCERTAIN, now);
-    if (old_revision != f->live.grants.revision) ++f->revision;
-    if (f->live.state == SF_BOOT) return;
-    if (armed(f->live.state) && (!f->live.commands.have_armed ||
-        (uint32_t)(now - f->live.commands.armed_at) >= SF_LINK_TIMEOUT_MS))
+    if (old_revision != LIVE(f)->grants.revision) ++f->revision;
+    if (LIVE(f)->state == SF_BOOT) return;
+    if (armed(LIVE(f)->state) && (!LIVE(f)->commands.have_armed ||
+        (uint32_t)(now - LIVE(f)->commands.armed_at) >= SF_LINK_TIMEOUT_MS))
         latch(f, SAFE_LINK_TIMEOUT, now);
-    else if (f->live.state == SF_WAIT_ARM && (!f->live.commands.have_neutral ||
-             (uint32_t)(now - f->live.commands.neutral_at) >= SF_LINK_TIMEOUT_MS))
+    else if (LIVE(f)->state == SF_WAIT_ARM && (!LIVE(f)->commands.have_neutral ||
+             (uint32_t)(now - LIVE(f)->commands.neutral_at) >= SF_LINK_TIMEOUT_MS))
         restrict_to_wait(f, SAFE_NEUTRAL_LOST, now);
     if (f->blocked && (uint32_t)(now - f->blocked_at) >= SF_BACKLOG_MS &&
-        f->live.state != SF_FAULT_LATCHED)
+        LIVE(f)->state != SF_FAULT_LATCHED)
         latch(f, SAFE_RX_BACKLOG, now);
 }
 
@@ -116,10 +139,10 @@ sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now)
 {
     if (f == NULL) return SF_ARGUMENT;
     *f = (safety_fsm_t){0};
-    f->live.state = SF_BOOT;
-    f->live.reason = SAFE_BOOT;
+    LIVE(f)->state = SF_BOOT;
+    LIVE(f)->reason = SAFE_BOOT;
     mock_motor_init(&f->motor, now);
-    if (ge_init(&f->live.grants, epoch_seed, 0) != GE_OK) {
+    if (ge_init(&LIVE(f)->grants, epoch_seed, 0) != GE_OK) {
         latch(f, SAFE_RNG, now);
         return SF_NOT_READY;
     }
@@ -131,18 +154,21 @@ sf_result_t sf_reset(safety_fsm_t *f, uint64_t seed, uint32_t now)
     uint64_t generation;
     mock_motor_t motor;
     uint32_t faults;
+    bool inhibit, atomic;
     if (f == NULL) return SF_ARGUMENT;
     /* Publish safe before clearing any other state. */
-    mock_motor_apply(&f->motor, PROTO_STOP, false, SAFE_BOOT, now);
-    generation = f->live.grants.next_generation;
+    apply_output(f, PROTO_STOP, false, SAFE_BOOT, now);
+    generation = LIVE(f)->grants.next_generation;
     motor = f->motor;
     faults = f->active_faults;
+    inhibit=f->output_inhibited; atomic=f->atomic_commit;
     *f = (safety_fsm_t){0};
     f->motor = motor;
+    f->output_inhibited=inhibit; f->atomic_commit=atomic;
     f->active_faults = faults;
-    f->live.state = SF_BOOT;
-    f->live.reason = SAFE_BOOT;
-    if (ge_init(&f->live.grants, seed, generation) != GE_OK) {
+    LIVE(f)->state = SF_BOOT;
+    LIVE(f)->reason = SAFE_BOOT;
+    if (ge_init(&LIVE(f)->grants, seed, generation) != GE_OK) {
         latch(f, seed == 0 ? SAFE_RNG : SAFE_EPOCH, now);
         return SF_NOT_READY;
     }
@@ -153,10 +179,10 @@ sf_result_t sf_boot_complete(safety_fsm_t *f, bool initialized, uint32_t now)
 {
     if (f == NULL) return SF_ARGUMENT;
     sf_tick(f, now);
-    if (f->live.state != SF_BOOT) return SF_NOT_READY;
+    if (LIVE(f)->state != SF_BOOT) return SF_NOT_READY;
     if (!initialized) { latch(f, SAFE_INIT, now); return SF_NOT_READY; }
-    f->live.state = SF_WAIT_NEUTRAL;
-    f->live.reason = SAFE_NONE;
+    LIVE(f)->state = SF_WAIT_NEUTRAL;
+    LIVE(f)->reason = SAFE_NONE;
     f->batch_restricted = false;
     ++f->revision;
     return SF_OK;
@@ -173,11 +199,11 @@ void sf_set_faults(safety_fsm_t *f, uint32_t active_faults, uint32_t now)
 void sf_transport_recovered(safety_fsm_t *f, uint32_t now)
 {
     if (f == NULL) return;
-    ge_transport_recovered(&f->live.grants);
+    ge_transport_recovered(&LIVE(f)->grants);
     /* Quiescence retires the entire old stream, including TC-completed grants.
      * Retain the fault latch and Bridge identity, never old neutral/freshness. */
-    if (f->live.grants.epoch != 0) (void)rotate(&f->live);
-    else cm_revoke(&f->live.commands);
+    if (LIVE(f)->grants.epoch != 0) (void)rotate(LIVE(f));
+    else cm_revoke(&LIVE(f)->commands);
     clear_candidates(f);
     f->batch_restricted = true;
     ++f->revision;
@@ -191,20 +217,20 @@ ge_result_t sf_offer_grant(safety_fsm_t *f, uint32_t now,
     uint8_t phase;
     if (f == NULL || token == NULL || packet == NULL) return GE_ARGUMENT;
     sf_tick(f, now);
-    if (f->batch_open || f->live.state == SF_BOOT || f->live.commands.bridge_id == 0 ||
-        f->live.grants.epoch == 0 || !f->live.grants.transport_ok ||
-        ((f->active_faults & SF_FAULT_TRANSPORT) != 0 && f->live.state != SF_FAULT_LATCHED) ||
+    if (f->batch_open || LIVE(f)->state == SF_BOOT || LIVE(f)->commands.bridge_id == 0 ||
+        LIVE(f)->grants.epoch == 0 || !LIVE(f)->grants.transport_ok ||
+        ((f->active_faults & SF_FAULT_TRANSPORT) != 0 && LIVE(f)->state != SF_FAULT_LATCHED) ||
         (f->active_faults & (SF_FAULT_RNG | SF_FAULT_TIMEBASE |
                              SF_FAULT_RX_STREAM)) != 0) return GE_BUSY;
-    phase = f->live.state == SF_WAIT_ARM ? PROTO_ARM_GATE :
-            armed(f->live.state) ? PROTO_RUN : PROTO_PROBE;
-    (void)ge_set_phase(&f->live.grants, phase);
-    result = ge_offer(&f->live.grants, f->live.commands.bridge_id, now, token, packet);
+    phase = LIVE(f)->state == SF_WAIT_ARM ? PROTO_ARM_GATE :
+            armed(LIVE(f)->state) ? PROTO_RUN : PROTO_PROBE;
+    (void)ge_set_phase(&LIVE(f)->grants, phase);
+    result = ge_offer(&LIVE(f)->grants, LIVE(f)->commands.bridge_id, now, token, packet);
     ++f->revision;
     if (result == GE_SEQUENCE_LIMIT) {
-        if (f->live.state == SF_FAULT_LATCHED) {
-            mock_motor_apply(&f->motor, PROTO_STOP, false, f->live.reason, now);
-            (void)rotate(&f->live);
+        if (LIVE(f)->state == SF_FAULT_LATCHED) {
+            apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+            (void)rotate(LIVE(f));
         } else restrict_to_wait(f, SAFE_SEQUENCE_LIMIT, now);
     } else if (result == GE_EPOCH_LIMIT) latch(f, SAFE_EPOCH, now);
     return result;
@@ -215,7 +241,7 @@ ge_result_t sf_tx_start(safety_fsm_t *f, ge_token_t token, uint32_t now, ge_star
     ge_result_t result;
     if (f == NULL) return GE_ARGUMENT;
     sf_tick(f, now);
-    result = ge_tx_start(&f->live.grants, token, now, outcome);
+    result = ge_tx_start(&LIVE(f)->grants, token, now, outcome);
     ++f->revision;
     if (result == GE_TX_UNCERTAIN) latch(f, SAFE_TX_UNCERTAIN, now);
     return result;
@@ -225,7 +251,7 @@ ge_result_t sf_tx_tc(safety_fsm_t *f, ge_token_t token, uint32_t now)
 {
     ge_result_t result;
     if (f == NULL) return GE_ARGUMENT;
-    result = ge_tx_tc(&f->live.grants, token, now);
+    result = ge_tx_tc(&LIVE(f)->grants, token, now);
     ++f->revision;
     if (result == GE_TX_UNCERTAIN) latch(f, SAFE_TX_UNCERTAIN, now);
     sf_tick(f, now);
@@ -237,7 +263,7 @@ ge_result_t sf_tx_fail(safety_fsm_t *f, ge_token_t token, uint32_t now)
     ge_result_t result;
     if (f == NULL) return GE_ARGUMENT;
     sf_tick(f, now);
-    result = ge_tx_fail(&f->live.grants, token);
+    result = ge_tx_fail(&LIVE(f)->grants, token);
     ++f->revision;
     if (result == GE_TX_UNCERTAIN) latch(f, SAFE_TX_UNCERTAIN, now);
     return result;
@@ -250,16 +276,16 @@ static bool neutral(const proto_packet_t *p)
 
 static void stop(safety_fsm_t *f, uint32_t now)
 {
-    if (f->live.state == SF_FAULT_LATCHED) {
-        mock_motor_apply(&f->motor, PROTO_STOP, false, f->live.reason, now);
-        f->live.commands.have_neutral = false;
+    if (LIVE(f)->state == SF_FAULT_LATCHED) {
+        apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+        LIVE(f)->commands.have_neutral = false;
         clear_candidates(f);
         f->batch_restricted = true;
-    } else if (f->live.state == SF_WAIT_NEUTRAL && f->live.stop_in_wait) {
-        mock_motor_apply(&f->motor, PROTO_STOP, false, SAFE_STOP, now);
+    } else if (LIVE(f)->state == SF_WAIT_NEUTRAL && LIVE(f)->stop_in_wait) {
+        apply_output(f, PROTO_STOP, false, SAFE_STOP, now);
         clear_candidates(f);
         f->batch_restricted = true;
-    } else if (f->live.state != SF_BOOT) restrict_to_wait(f, SAFE_STOP, now);
+    } else if (LIVE(f)->state != SF_BOOT) restrict_to_wait(f, SAFE_STOP, now);
     ++f->revision;
 }
 
@@ -280,20 +306,20 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
         return SF_REJECT_WIRE;
     }
     if (p.type == PROTO_STOP_REQUEST) { stop(f, now); return SF_RESTRICTED; }
-    if (f->live.state == SF_BOOT) return SF_NOT_READY;
+    if (LIVE(f)->state == SF_BOOT) return SF_NOT_READY;
     if (p.type == PROTO_BRIDGE_HELLO) {
-        if (cm_observe_bridge(&f->live.commands, &p) == CM_BRIDGE_CHANGED) {
-            if (armed(f->live.state)) latch(f, SAFE_BRIDGE_RESET, now);
-            else if (f->live.state == SF_FAULT_LATCHED) {
-                mock_motor_apply(&f->motor, PROTO_STOP, false, f->live.reason, now);
-                (void)rotate(&f->live);
+        if (cm_observe_bridge(&LIVE(f)->commands, &p) == CM_BRIDGE_CHANGED) {
+            if (armed(LIVE(f)->state)) latch(f, SAFE_BRIDGE_RESET, now);
+            else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+                apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+                (void)rotate(LIVE(f));
                 clear_candidates(f);
                 f->batch_restricted = true;
             } else restrict_to_wait(f, SAFE_BRIDGE_RESET, now);
         }
         return SF_OK;
     }
-    check = cm_check(&f->live.commands, &f->live.grants, &p, now, &record);
+    check = cm_check(&LIVE(f)->commands, &LIVE(f)->grants, &p, now, &record);
     if (check != CM_OK) {
         if (check == CM_ORDER) { ++f->order_rejects; return SF_REJECT_ORDER; }
         ++f->token_rejects;
@@ -305,21 +331,21 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
         ++f->token_rejects;
         return SF_REJECT_TOKEN;
     }
-    if (cm_source(&f->live.commands, &p, &record) == CM_SOURCE_RESET) {
-        if (armed(f->live.state)) latch(f, SAFE_TX_RESET, now);
-        else if (f->live.state == SF_FAULT_LATCHED) {
-            mock_motor_apply(&f->motor, PROTO_STOP, false, f->live.reason, now);
-            (void)rotate(&f->live);
+    if (cm_source(&LIVE(f)->commands, &p, &record) == CM_SOURCE_RESET) {
+        if (armed(LIVE(f)->state)) latch(f, SAFE_TX_RESET, now);
+        else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+            apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+            (void)rotate(LIVE(f));
             clear_candidates(f);
             f->batch_restricted = true;
         } else restrict_to_wait(f, SAFE_TX_RESET, now);
         return SF_RESTRICTED;
     }
-    if (f->live.state == SF_MOVING && neutral(&p)) {
+    if (LIVE(f)->state == SF_MOVING && neutral(&p)) {
         restrict_to_wait(f, SAFE_NEUTRAL, now);
         return SF_RESTRICTED;
     }
-    if (f->live.state == SF_WAIT_ARM && p.body.report.command_id != PROTO_STOP) {
+    if (LIVE(f)->state == SF_WAIT_ARM && p.body.report.command_id != PROTO_STOP) {
         restrict_to_wait(f, SAFE_NEUTRAL_LOST, now);
         return SF_RESTRICTED;
     }
@@ -332,7 +358,7 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
         }
     /* Prune candidates whose tokens expired between slices. */
     for (size_t i = 0; i < f->staged_count;) {
-        if (cm_check(&f->live.commands, &f->live.grants, &f->staged[i], now, &record) != CM_OK) {
+        if (cm_check(&LIVE(f)->commands, &LIVE(f)->grants, &f->staged[i], now, &record) != CM_OK) {
             for (size_t j = i + 1; j < f->staged_count; ++j) f->staged[j - 1] = f->staged[j];
             --f->staged_count;
         } else ++i;
@@ -360,10 +386,10 @@ sf_result_t sf_receive_raw_at(safety_fsm_t *f, const uint8_t *raw, size_t length
 
 static bool recovery_ready(const safety_fsm_t *f, uint32_t now)
 {
-    return f->live.state == SF_FAULT_LATCHED && f->active_faults == 0 &&
-           f->live.grants.epoch != 0 && f->live.grants.transport_ok &&
-           f->live.commands.have_neutral &&
-           (uint32_t)(now - f->live.commands.neutral_at) < GE_TTL_MS;
+    return LIVE(f)->state == SF_FAULT_LATCHED && f->active_faults == 0 &&
+           LIVE(f)->grants.epoch != 0 && LIVE(f)->grants.transport_ok &&
+           LIVE(f)->commands.have_neutral &&
+           (uint32_t)(now - LIVE(f)->commands.neutral_at) < GE_TTL_MS;
 }
 
 void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now)
@@ -459,39 +485,132 @@ static void ordinary(sf_core_t *c, const proto_packet_t *p, uint32_t now,
     }
 }
 
+static void limit_budget(safety_fsm_t *f, uint32_t at, uint32_t duration, uint32_t now)
+{
+    uint32_t age=now-at;
+    uint32_t remaining=age>=duration ? 0u : duration-age;
+    if (remaining<f->commit_budget_ms) f->commit_budget_ms=remaining;
+}
+
+static void prepare_budget(safety_fsm_t *f, uint32_t now)
+{
+    const sf_core_t *c=LIVE(f), *t=TRIAL(f);
+    f->prepared_at=now;
+    f->prepared_faults=f->active_faults;
+    f->commit_budget_ms=UINT32_C(0x7fffffff);
+    if (c->grants.tx_busy) limit_budget(f,c->grants.tx_started_at,GE_TX_DRAIN_MS,now);
+    if (c->grants.created.state==GE_CREATED)
+        limit_budget(f,c->grants.created.created_at,GE_PERIOD_MS,now);
+    for (size_t i=0;i<GE_SLOTS;++i)
+        if (c->grants.issued[i].state==GE_ISSUED && t->grants.issued[i].state==GE_CONSUMED)
+            limit_budget(f,c->grants.issued[i].issued_at,GE_TTL_MS,now);
+    /* Existing authority's timeout wins even if the trial would refresh it. */
+    if (armed(c->state)) limit_budget(f,c->commands.armed_at,SF_LINK_TIMEOUT_MS,now);
+    if (c->state==SF_WAIT_ARM) limit_budget(f,c->commands.neutral_at,SF_LINK_TIMEOUT_MS,now);
+    if (armed(t->state)) limit_budget(f,t->commands.armed_at,SF_LINK_TIMEOUT_MS,now);
+    if (f->ack_pending && t->state==SF_WAIT_NEUTRAL)
+        limit_budget(f,f->ack_basis_at,GE_TTL_MS,now);
+    if (f->blocked && c->state!=SF_FAULT_LATCHED)
+        limit_budget(f,f->blocked_at,SF_BACKLOG_MS,now);
+}
+
 sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
 {
     if (f == NULL) return SF_ARGUMENT;
     sf_tick(f, now);
     begin_batch(f);
     f->prepared = false;
+    f->commit_validated = false;
     if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
     if (!cut_clean(cut)) { blocked(f, now); return SF_NOT_CLOSED; }
-    f->trial = f->live;
+    *TRIAL(f) = *LIVE(f);
     if (!f->batch_restricted && (f->active_faults == 0 ||
-        (f->live.state == SF_FAULT_LATCHED && f->live.grants.epoch != 0 &&
-         f->live.grants.transport_ok &&
+        (LIVE(f)->state == SF_FAULT_LATCHED && LIVE(f)->grants.epoch != 0 &&
+         LIVE(f)->grants.transport_ok &&
          (f->active_faults & (SF_FAULT_RNG | SF_FAULT_TIMEBASE | SF_FAULT_TRANSPORT |
                               SF_FAULT_RX_STREAM)) == 0))) {
         if (f->ack_pending && recovery_ready(f, now) && f->ack_basis_valid &&
             (uint32_t)(now - f->ack_basis_at) < GE_TTL_MS) {
-            f->trial.state = SF_WAIT_NEUTRAL;
-            f->trial.reason = SAFE_NONE;
-            f->trial.stop_in_wait = false;
-            (void)rotate(&f->trial);
+            TRIAL(f)->state = SF_WAIT_NEUTRAL;
+            TRIAL(f)->reason = SAFE_NONE;
+            TRIAL(f)->stop_in_wait = false;
+            (void)rotate(TRIAL(f));
         }
         for (size_t i = 0; i < f->staged_count; ++i)
-            ordinary(&f->trial, &f->staged[i], now, f->live.state, &f->policy_rejects);
+            ordinary(TRIAL(f), &f->staged[i], now, LIVE(f)->state, &f->policy_rejects);
     }
     f->prepared_cut = cut;
     f->prepared_revision = f->revision;
     f->prepared = true;
+    prepare_budget(f,now);
     return SF_OK;
+}
+
+sf_commit_check_t sf_commit_validate(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
+{
+    if (f==NULL) return SF_COMMIT_MODE;
+    f->commit_validated=false;
+    if (!f->atomic_commit || f->live_bank>1u) return SF_COMMIT_MODE;
+    if (!f->prepared || f->prepared_revision!=f->revision || f->prepared_faults!=f->active_faults)
+        return SF_COMMIT_CHANGED;
+    if (!cut_clean(cut) || cut.cursor!=f->prepared_cut.cursor ||
+        cut.generation!=f->prepared_cut.generation) return SF_COMMIT_CUT;
+    uint32_t delta=now-f->prepared_at;
+    if (delta>=UINT32_C(0x80000000)) return SF_COMMIT_CLOCK;
+    if (delta>=f->commit_budget_ms) return SF_COMMIT_DEADLINE;
+    f->validated_at=now;
+    f->commit_validated=true;
+    return SF_COMMIT_VALID;
+}
+
+sf_result_t sf_commit_publish(safety_fsm_t *f, uint32_t now)
+{
+    if (f==NULL) return SF_ARGUMENT;
+    if (!f->atomic_commit || f->live_bank>1u || !f->prepared || !f->commit_validated ||
+        f->validated_at!=now || f->prepared_revision!=f->revision ||
+        f->prepared_faults!=f->active_faults) return SF_RETRY;
+    f->live_bank^=1u; /* Scalar activation of the SAME two pre-existing banks. */
+    ++f->committed;
+    ++f->revision;
+    clear_candidates(f);
+    f->batch_open=f->batch_restricted=f->blocked=false;
+    f->finish_pending=true;
+    return SF_OK;
+}
+
+void sf_commit_finish(safety_fsm_t *f, uint32_t now)
+{
+    if (f==NULL || !f->finish_pending) return;
+    f->finish_pending=false;
+    const sf_core_t *c=LIVE(f);
+    apply_output(f,c->command,c->state==SF_MOVING,c->reason,now);
+}
+
+void sf_commit_cancel(safety_fsm_t *f)
+{
+    if (f==NULL) return;
+    f->prepared=f->commit_validated=false;
+    ++f->rollbacks;
+}
+
+void sf_commit_abort(safety_fsm_t *f, uint32_t now)
+{
+    if (f==NULL) return;
+    sf_commit_cancel(f);
+    blocked(f,now); /* Includes timeout/fault force-safe, OUTSIDE atomic gate. */
 }
 
 sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
 {
     if (f == NULL) return SF_ARGUMENT;
+    if (f->atomic_commit) {
+        if (sf_commit_validate(f,cut,now)!=SF_COMMIT_VALID) {
+            sf_commit_abort(f,now); return SF_RETRY;
+        }
+        sf_result_t result=sf_commit_publish(f,now);
+        if (result==SF_OK) sf_commit_finish(f,now);
+        return result;
+    }
     sf_tick(f, now);
     if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
     if (!f->prepared || f->prepared_revision != f->revision || !cut_clean(cut) ||
@@ -503,8 +622,8 @@ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
     }
     /* Bounded final timestamp checks; no parsing, allocation, HAL or waiting. */
     for (size_t i = 0; i < GE_SLOTS; ++i) {
-        const ge_record_t *before = &f->live.grants.issued[i];
-        const ge_record_t *after = &f->trial.grants.issued[i];
+        const ge_record_t *before = &LIVE(f)->grants.issued[i];
+        const ge_record_t *after = &TRIAL(f)->grants.issued[i];
         if (before->state == GE_ISSUED && after->state == GE_CONSUMED &&
             (uint32_t)(now - before->issued_at) >= GE_TTL_MS) {
             f->prepared = false;
@@ -513,18 +632,18 @@ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
             return SF_RETRY;
         }
     }
-    if ((armed(f->trial.state) && (!f->trial.commands.have_armed ||
-         (uint32_t)(now - f->trial.commands.armed_at) >= SF_LINK_TIMEOUT_MS)) ||
-        (f->ack_pending && f->trial.state == SF_WAIT_NEUTRAL &&
+    if ((armed(TRIAL(f)->state) && (!TRIAL(f)->commands.have_armed ||
+         (uint32_t)(now - TRIAL(f)->commands.armed_at) >= SF_LINK_TIMEOUT_MS)) ||
+        (f->ack_pending && TRIAL(f)->state == SF_WAIT_NEUTRAL &&
          (uint32_t)(now - f->ack_basis_at) >= GE_TTL_MS)) {
         f->prepared = false;
         ++f->rollbacks;
         blocked(f, now);
         return SF_RETRY;
     }
-    f->live = f->trial;
-    mock_motor_apply(&f->motor, f->live.command, f->live.state == SF_MOVING,
-                     f->live.reason, now);
+    *LIVE(f) = *TRIAL(f);
+    apply_output(f, LIVE(f)->command, LIVE(f)->state == SF_MOVING,
+                     LIVE(f)->reason, now);
     ++f->committed;
     ++f->revision;
     clear_candidates(f);
