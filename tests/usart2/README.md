@@ -1,5 +1,16 @@
 # Host tests M3.2B
 
+M3.2C mở rộng cùng Makefile: `test_uart_faults` chạy 13 debugger case qua binding
+production/fake HAL, thêm guard/repeated run/live-clock deadline và 5 executable
+invocation âm (`--abort-fail`, `--init-fail`, `--abort-defer`, `--drop-echo`,
+`--stale-probe`). Mọi lượt kiểm trạng thái M3.1 SAFE_RNG/epoch0/mock disabled.
+Fake HAL assert abort/reset/init chạy PRIMASK=0, USART2 IRQ bị mask, và chỉ
+unmask khi core đã flush/rearm. Core fake-port test cũng đổi assert quiesce
+sang ngoài lock. Không thực thi driver HAL hoặc đo wire timing thật trên host.
+Lệnh test/sanitize dưới chạy cả M3.2B hồi quy và M3.2C. Xem
+[quy trình M3.2C](../../firmware/stm32_controller/README_M3_2C.md) và
+[kết quả](../../firmware/stm32_controller/RESULTS_M3_2C.md).
+
 Chạy từ repository root trên Ubuntu có GCC và GNU Make:
 
 ```sh

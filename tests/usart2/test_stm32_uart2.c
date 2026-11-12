@@ -35,17 +35,17 @@ void __set_PRIMASK(uint32_t key)
 uint32_t HAL_GetTick(void) { return clock_ms; }
 uint32_t NVIC_GetPendingIRQ(int irq) { CHECK(irq==USART2_IRQn); return pending_irq; }
 void HAL_NVIC_DisableIRQ(int irq) { CHECK(irq==USART2_IRQn); irq_enabled=false; }
-void HAL_NVIC_EnableIRQ(int irq) { CHECK(irq==USART2_IRQn && primask==1); irq_enabled=true; }
-void HAL_NVIC_ClearPendingIRQ(int irq) { CHECK(irq==USART2_IRQn && primask==1); pending_irq=0; }
+void HAL_NVIC_EnableIRQ(int irq) { CHECK(irq==USART2_IRQn); irq_enabled=true; }
+void HAL_NVIC_ClearPendingIRQ(int irq) { CHECK(irq==USART2_IRQn && primask==0); pending_irq=0; }
 void fake_force_reset(void)
 {
-    CHECK(primask==1 && !irq_enabled && rx_storage==NULL && tx_storage==NULL);
+    CHECK(primask==0 && !irq_enabled && rx_storage==NULL && tx_storage==NULL);
     ++resets; fake_usart2.SR=0;
 }
-void fake_release_reset(void) { CHECK(primask==1 && !irq_enabled); }
+void fake_release_reset(void) { CHECK(primask==0 && !irq_enabled); }
 HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *h)
 {
-    CHECK(h==&uart && primask==1 && !irq_enabled && resets>inits);
+    CHECK(h==&uart && primask==0 && !irq_enabled && resets>inits);
     ++inits; h->ErrorCode=HAL_UART_ERROR_NONE; return HAL_OK;
 }
 HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *h,const uint8_t *p,uint16_t n)
@@ -62,7 +62,7 @@ HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *h,uint8_t *p,uint16_t 
 }
 HAL_StatusTypeDef HAL_UART_Abort_IT(UART_HandleTypeDef *h)
 {
-    CHECK(h==&uart && primask==1 && !irq_enabled); ++aborts;
+    CHECK(h==&uart && primask==0 && !irq_enabled); ++aborts;
     if(!defer_abort) {
         tx_storage=NULL; rx_storage=NULL;
         HAL_UART_AbortCpltCallback(h); /* Synchronous no-DMA HAL 1.8.5 path. */

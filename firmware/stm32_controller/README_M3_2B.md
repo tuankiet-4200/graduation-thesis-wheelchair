@@ -15,8 +15,12 @@ Kết quả đã chạy và lệnh build nằm ở [RESULTS_M3_2B.md](RESULTS_M3
 - `.ioc`, `.cproject`, linked `Shared`, linker, startup, clock, MSP, SWD và PA5
   giữ nguyên. CubeIDE tự lấy ba file C mới dưới source entry `Core`; M1/M2 vẫn
   build từ linked folder `Shared`, không sao chép nguồn.
-- `PROJECT_STATUS.md` hiện còn ghi M1 là bước kế tiếp; xác nhận M3.1/M3.2A mới
-  nhất của người dùng được ưu tiên. Không tự cập nhật file status.
+- `PROJECT_STATUS.md` và người dùng đã xác nhận M3.2B hardware loopback PASS.
+  Không tự cập nhật file status.
+
+**Cập nhật M3.2C:** Recovery đã được thu ngắn vùng PRIMASK; xem
+[README_M3_2C.md](README_M3_2C.md)
+cho contract hiện tại và fault tests. RESULTS_M3_2B giữ nguyên evidence lịch sử.
 
 ## API và ownership
 
@@ -73,10 +77,12 @@ callback tùy ý bị bên ngoài gọi giả bên trong IRQ bằng token HAL kh
 Tính đúng phụ thuộc ownership độc quyền, IT không DMA, không callback deferred
 và quiescence trước lần tái sử dụng tiếp theo.
 
-Recovery ở main: disable USART2 IRQ → hủy hardware ID → `HAL_UART_Abort_IT` →
+Recovery ở main (contract đã cập nhật M3.2C): disable USART2 IRQ và hủy hardware
+ID trong khóa ngắn → mở global IRQ → `HAL_UART_Abort_IT` →
 đợi cờ AbortCplt qua các lượt poll nếu cần → reset **riêng USART2** bằng RCC →
-clear NVIC pending → `HAL_UART_Init` dùng nguyên `huart2.Init` → enable IRQ →
-reset ring/parser và rearm RX. HAL 1.8.5 không DMA gọi AbortCplt đồng bộ trước
+clear NVIC pending → `HAL_UART_Init` dùng nguyên `huart2.Init`, UART IRQ vẫn tắt →
+khóa ngắn để reset ring/parser và rearm RX, chỉ khi thành công mới bật UART IRQ.
+HAL 1.8.5 không DMA gọi AbortCplt đồng bộ trước
 khi Abort_IT trả về; không có busy-wait. Reset loại shift register/TC cũ trước
 TX mới. Nếu abort không hoàn tất trong 10 ms hoặc init/rearm thất bại, offline,
 buffer vẫn quarantine. Core có API retry rõ ràng; binding M3.2B chưa có UI retry

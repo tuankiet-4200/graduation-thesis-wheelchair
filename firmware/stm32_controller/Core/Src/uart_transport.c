@@ -177,11 +177,18 @@ static void recover(uart_transport_t *u, uint32_t now)
     /* Even an unrecoverable generation fault must retire accepted tickets.
      * Offline forbids reuse/quiesce, not terminal FAIL publication. */
     if (u->offline) { unlock(u, key); return; }
+    /* HAL abort/init must not run with all interrupts masked. fault/ready and
+     * quarantine already prevent new RX/TX publication; port excludes UART IRQ
+     * until arm_rx below. Other interrupts (including tick) remain serviceable. */
+    unlock(u, key);
     result = u->port.quiesce(u->port.context);
-    if (result == UT_PORT_BUSY && (uint32_t)(now - u->recovery_at_ms) < UT_RECOVERY_DEADLINE_MS) {
+    key = lock(u);
+    /* Tick may have advanced while HAL ran with interrupts enabled. */
+    uint32_t elapsed=u->port.now_ms(u->port.context)-u->recovery_at_ms;
+    if (result == UT_PORT_BUSY && elapsed < UT_RECOVERY_DEADLINE_MS) {
         unlock(u, key); return;
     }
-    if (result != UT_PORT_OK || u->rx_generation == UINT32_MAX) {
+    if (result != UT_PORT_OK || elapsed >= UT_RECOVERY_DEADLINE_MS || u->rx_generation == UINT32_MAX) {
         ++u->stats.recovery_failures;
         u->offline = true;
         unlock(u, key); return;

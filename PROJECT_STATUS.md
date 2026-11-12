@@ -43,7 +43,7 @@ STM32F407 retains final authority over motion permission and motor control.
 | M3.1 — STM32 Target Integration | HARDWARE VERIFIED | Build, flash, LED PA5, debugger safe-state inspection and reset |
 | M3.2A — USART2 Configuration | BUILD VERIFIED | CubeMX configuration and STM32 build |
 | M3.2B — USART2 Adapter | HARDWARE LOOPBACK VERIFIED | Six valid protocol frames verified on STM32 |
-| M3.2C — UART Fault/Recovery | NOT STARTED | Hardware fault injection pending |
+| M3.2C — UART Fault/Recovery | HARDWARE VERIFIED | 13/13 fault tests PASS; peripheral ORE confirmed |
 | M3.3 — STM32 Safety Runtime | NOT STARTED | RNG, Grant Scheduler and integration pending |
 | M4 — ESP32 Bridge | NOT STARTED | Firmware based on Revision 2 pending |
 | M5 — ESP32 Hand | NOT STARTED | Firmware based on Revision 2 pending |
@@ -103,6 +103,34 @@ Safety FSM remained unarmed with Mock Motor disabled.
 
 These results verify normal UART loopback on STM32 hardware. They do not verify communication with ESP32 or worst-case fault timing.
 
+### M3.2C — USART2 Fault Handling & Recovery
+
+**Verification date:** 12/11/2026
+
+**Status:** HARDWARE VERIFIED — Defined fault-injection scenarios.
+
+**Hardware:** STM32F407VET6, USART2 PA2 ↔ PA3 loopback.
+
+**User-confirmed results:**
+- 13/13 fault-injection scenarios PASS.
+- CRC, COBS, length and schema rejection PASS.
+- Truncated frame and missing delimiter recovery PASS.
+- RX ring overflow and stream fault recovery PASS.
+- TX START failure, timeout and active abort PASS.
+- Repeated recovery (8 cycles) PASS.
+- Peripheral UART ORE test PASS.
+- `delta.hal_errors >= 1`.
+- `delta.last_hal_error & 0x8 != 0`.
+- UART returned to ready/online/idle state.
+- No observed safety invariant violations.
+
+**Limitations:**
+- Worst-case interrupt latency and PRIMASK duration not measured.
+- Stack watermark not measured.
+- RX atomic motion-commit gate not yet integrated.
+- STM32 ↔ ESP32 UART not yet tested.
+- No real motor or encoder connected.
+
 ## 5. Not Yet Verified
 
 - STM32 ↔ ESP32 Bridge UART communication.
@@ -140,7 +168,10 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 7. Next Task
 
-**M3.2C — UART fault handling and recovery tests.**
+M3.3 — STM32 Grant/Epoch Safety Runtime.
+
+Integrate RNG, runtime scheduler, RX atomic commit gate,
+timeout handling and Mock Motor safety control.
 
 Then proceed to:
 

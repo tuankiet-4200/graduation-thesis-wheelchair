@@ -43,8 +43,11 @@ typedef struct {
 } ut_rx_cut_t;
 
 /* Port lock/unlock must save/restore interrupt state and provide compiler/CPU
- * memory barriers. Never wait or parse in these hooks. quiesce is nonblocking:
- * OK certifies old TX/RX callbacks and hardware pipeline can no longer act. */
+ * memory barriers. Never wait or parse in these hooks. Main calls quiesce
+ * OUTSIDE this lock, with ready=false/fault=true and active storage quarantined.
+ * Port must exclude its own UART IRQ throughout abort/reset and leave it masked
+ * on return; arm_rx may unmask it only after the core has flushed old RX state.
+ * quiesce is nonblocking: OK certifies old callbacks/pipeline can no longer act. */
 typedef struct {
     void *context;
     uint32_t (*lock)(void *context);

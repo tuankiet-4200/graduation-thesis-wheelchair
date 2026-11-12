@@ -1,15 +1,25 @@
 #include "stm32_uart2.h"
+#include "stm32_app.h"
 
 static uart_transport_t transport;
 static usart2_loopback_t loopback;
+static usart2_fault_test_t fault_test; /* main only */
 static UART_HandleTypeDef *handle;
 static uint8_t rx_byte;
 static volatile uint64_t hardware_tx_id;
 static uint64_t irq_tx_id;
 static volatile bool in_uart_irq, abort_done;
 static bool abort_requested, initialized;
+/* Main publishes flags/64-bit ID under PRIMASK; UART ISR consumes them. */
+static volatile bool test_drop_tc, test_pause_rx_once, test_rx_paused;
+static volatile uint64_t test_late_id;
+static uint64_t applied_action_revision;
+static uint32_t hardware_started_at;
 volatile stm32_uart2_status_t g_usart2_status;
 volatile uint32_t g_usart2_loopback_command;
+volatile uint32_t g_usart2_fault_command;
+volatile ufi_status_t g_usart2_fault_status;
+volatile stm32_uart2_test_diag_t g_usart2_test_diag;
 
 static uint32_t port_lock(void *context)
 {
@@ -33,9 +43,18 @@ static ut_port_result_t port_tx(void *context, const uint8_t *data, size_t n, ui
 {
     (void)context;
     if (n == 0 || n > PROTO_UART_MAX || handle == NULL) return UT_PORT_ERROR;
+    if (ufi_tx_view(&fault_test,id,&data,&n) != UT_PORT_OK) return UT_PORT_ERROR;
+    if (n == 0 || n > PROTO_UART_MAX) return UT_PORT_ERROR;
     hardware_tx_id = id; /* IRQs masked until START state/event are published. */
     HAL_StatusTypeDef status = HAL_UART_Transmit_IT(handle, data, (uint16_t)n);
-    if (status == HAL_OK) return UT_PORT_OK;
+    if (status == HAL_OK) {
+        hardware_started_at=HAL_GetTick();
+        /* Accepted active HAL transfer, deliberately held before first TXE.
+         * Main cancels it on START; other IRQs keep running. Test only. */
+        if ((fault_test.actions & UFI_HOLD_TX_IRQ) != 0 && id==fault_test.fault_ticket.transfer_id)
+            HAL_NVIC_DisableIRQ(USART2_IRQn);
+        return UT_PORT_OK;
+    }
     hardware_tx_id = 0;
     return status == HAL_BUSY ? UT_PORT_BUSY : UT_PORT_ERROR;
 }
@@ -44,6 +63,7 @@ static ut_port_result_t port_rx(void *context)
 {
     (void)context;
     HAL_StatusTypeDef status = HAL_UART_Receive_IT(handle, &rx_byte, 1);
+    if (status == HAL_OK) HAL_NVIC_EnableIRQ(USART2_IRQn);
     return status == HAL_OK ? UT_PORT_OK : status == HAL_BUSY ? UT_PORT_BUSY : UT_PORT_ERROR;
 }
 
@@ -56,27 +76,47 @@ static bool port_pending(void *context)
            NVIC_GetPendingIRQ(USART2_IRQn) != 0 || in_uart_irq;
 }
 
+static ut_port_result_t quiesce_result(ut_port_result_t result, uint32_t start)
+{
+    uint32_t elapsed=HAL_GetTick()-start;
+    g_usart2_test_diag.quiesce_last_ms=elapsed;
+    if(elapsed>g_usart2_test_diag.quiesce_max_ms) g_usart2_test_diag.quiesce_max_ms=elapsed;
+    return result;
+}
+
 static ut_port_result_t port_quiesce(void *context)
 {
     (void)context;
+    uint32_t start=HAL_GetTick();
+    ++g_usart2_test_diag.quiesce_calls;
+    g_usart2_test_diag.quiesce_primask_last=__get_PRIMASK();
+    if (__get_PRIMASK() != 0) {
+        ++g_usart2_test_diag.quiesce_mask_violations;
+        return quiesce_result(UT_PORT_ERROR,start);
+    }
     if (!abort_requested) {
+        uint32_t key = port_lock(NULL);
         HAL_NVIC_DisableIRQ(USART2_IRQn);
         hardware_tx_id = 0;
+        test_drop_tc=test_pause_rx_once=test_rx_paused=false;
+        test_late_id=0;
         abort_done = false;
         abort_requested = true;
-        if (HAL_UART_Abort_IT(handle) != HAL_OK) return UT_PORT_ERROR;
+        port_unlock(NULL, key);
+        if (HAL_UART_Abort_IT(handle) != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
     }
-    if (!abort_done) return UT_PORT_BUSY;
+    if (!abort_done) return quiesce_result(UT_PORT_BUSY,start);
     /* No DMA is allowed by this binding. Abort callback retires HAL buffer
      * ownership; peripheral reset then discards old shift-register/IRQ state.
      * Restore exactly the existing huart2.Init; no clock/pin/priority changes. */
     __HAL_RCC_USART2_FORCE_RESET();
     __HAL_RCC_USART2_RELEASE_RESET();
     HAL_NVIC_ClearPendingIRQ(USART2_IRQn);
-    if (HAL_UART_Init(handle) != HAL_OK) return UT_PORT_ERROR;
+    if (HAL_UART_Init(handle) != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
     abort_requested = false;
-    HAL_NVIC_EnableIRQ(USART2_IRQn);
-    return UT_PORT_OK;
+    /* UART IRQ remains disabled until core flush/restart + successful arm_rx.
+     * Global interrupts were enabled for all HAL abort/reset/init operations. */
+    return quiesce_result(UT_PORT_OK,start);
 }
 
 static void publish(void)
@@ -100,6 +140,38 @@ static void publish(void)
     g_usart2_status.loopback_tx_start = loopback.tx_starts;
     g_usart2_status.loopback_tx_tc = loopback.tx_completes;
     g_usart2_status.loopback_rx_bytes = stats.rx_bytes - loopback.baseline.rx_bytes;
+    g_usart2_fault_status=fault_test.status;
+}
+
+static void packet_rx(void *context, const proto_packet_t *packet)
+{
+    (void)context;
+    if(fault_test.status.state==UFI_RUNNING) ufi_packet(&fault_test,packet);
+    else lb_packet(&loopback,packet);
+}
+
+static void sync_test_actions(void)
+{
+    if(applied_action_revision==fault_test.action_revision) return;
+    uint32_t key=port_lock(NULL);
+    test_drop_tc=(fault_test.actions & UFI_DROP_TC)!=0;
+    test_pause_rx_once=(fault_test.actions & UFI_PAUSE_RX)!=0;
+    test_late_id=(fault_test.actions & UFI_LATE_TC)!=0?fault_test.fault_ticket.transfer_id:0;
+    applied_action_revision=fault_test.action_revision;
+    port_unlock(NULL,key);
+}
+
+static void resume_test_rx(uint32_t now)
+{
+    uint32_t key=port_lock(NULL);
+    /* Actual peripheral ORE test: RE stays on, only RX rearm was suspended.
+     * TXE/TC kept running. Re-enable RX after 5 ms, never forge SR/ErrorCode. */
+    if(test_rx_paused && !transport.fault && !transport.offline &&
+       (uint32_t)(now-hardware_started_at)>=5u) {
+        test_rx_paused=false;
+        if(port_rx(NULL)!=UT_PORT_OK) ut_rx_arm_failed_isr(&transport);
+    }
+    port_unlock(NULL,key);
 }
 
 void stm32_uart2_init(UART_HandleTypeDef *uart)
@@ -113,10 +185,11 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
         uart->Init.Mode != UART_MODE_TX_RX || uart->Init.HwFlowCtl != UART_HWCONTROL_NONE) return;
     handle = uart;
     lb_init(&loopback);
+    ufi_init(&fault_test);
     ut_port_t port = {NULL, port_lock, port_unlock, port_now, port_tx, port_rx, port_quiesce, port_pending};
     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
     initialized = true;
-    (void)ut_init(&transport, &port, lb_packet, &loopback);
+    (void)ut_init(&transport, &port, packet_rx, NULL);
     g_usart2_status.initialized = 1;
     publish();
 }
@@ -124,19 +197,42 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
 void stm32_uart2_step(uint32_t now_ms)
 {
     if (!initialized) return;
+    uint32_t request=g_usart2_fault_command;
+    g_usart2_fault_command=0;
+    if(request==UFI_CANCEL_KEY) ufi_stop(&fault_test,&transport,UFI_ERROR_CANCEL);
+    else if(request!=0) {
+        if(request<=UFI_KEY_BASE || request>UFI_KEY_BASE+UFI_ORE || loopback.state==LB_RUNNING ||
+           ufi_start(&fault_test,&transport,(ufi_case_t)(request-UFI_KEY_BASE),now_ms)!=UT_OK)
+            ++g_usart2_test_diag.commands_rejected;
+        else lb_init(&loopback);
+    }
     uint32_t command = g_usart2_loopback_command;
     g_usart2_loopback_command = 0;
     if (command == LB_START_KEY) {
-        if (lb_start(&loopback, &transport, now_ms) != UT_OK)
+        if (fault_test.status.state==UFI_RUNNING || lb_start(&loopback, &transport, now_ms) != UT_OK)
             ++g_usart2_status.loopback_commands_rejected;
     } else if (command == LB_CANCEL_KEY) lb_cancel(&loopback, &transport);
     else if (command != 0) ++g_usart2_status.loopback_commands_rejected;
 
-    ut_poll(&transport, now_ms, UT_RX_BUDGET);
+    bool testing=fault_test.status.state==UFI_RUNNING;
+    sync_test_actions();
+    resume_test_rx(now_ms);
+    ut_poll(&transport, now_ms, ufi_rx_budget(&fault_test));
     ut_tx_event_t event;
     for (size_t i = 0; i < UT_TX_EVENTS && ut_take_tx_event(&transport, &event); ++i)
-        lb_tx_event(&loopback, &event);
-    lb_step(&loopback, &transport, now_ms);
+        if(testing) ufi_tx_event(&fault_test,&transport,&event,now_ms);
+        else lb_tx_event(&loopback, &event);
+    if(testing) {
+        ++g_usart2_test_diag.safe_checks;
+        if(g_stm32_app_status.state!=SF_FAULT_LATCHED || g_stm32_app_status.reason!=SAFE_RNG ||
+           g_stm32_app_status.epoch!=0 || g_stm32_app_status.reserved_grants!=0 ||
+           g_stm32_app_status.armed!=0 || g_stm32_app_status.motor_enabled!=0 ||
+           g_stm32_app_status.left_setpoint!=0 || g_stm32_app_status.right_setpoint!=0) {
+            ++g_usart2_test_diag.safe_failures;
+            ufi_stop(&fault_test,&transport,UFI_ERROR_SAFE);
+        }
+        ufi_step(&fault_test,&transport,now_ms);
+    } else lb_step(&loopback, &transport, now_ms);
     publish();
 }
 
@@ -154,12 +250,22 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
     if (!initialized || uart != handle || !in_uart_irq) return;
     uint32_t error = uart->ErrorCode;
     if (error != HAL_UART_ERROR_NONE) {
+        ++g_usart2_test_diag.hal_error_callbacks;
+        g_usart2_test_diag.hal_error_mask|=error;
         ut_error_isr(&transport, error);
         HAL_NVIC_DisableIRQ(USART2_IRQn);
         return;
     }
+    if(test_late_id!=0) {
+        ut_tx_tc_isr(&transport,test_late_id,HAL_GetTick());
+        test_late_id=0;
+        ++g_usart2_test_diag.synthetic_late_tc;
+    }
     if (!ut_rx_isr(&transport, rx_byte, HAL_GetTick())) {
         HAL_NVIC_DisableIRQ(USART2_IRQn);
+    } else if(test_pause_rx_once) {
+        test_pause_rx_once=false; test_rx_paused=true;
+        ++g_usart2_test_diag.rx_rearm_pauses;
     } else if (port_rx(NULL) != UT_PORT_OK) {
         ut_rx_arm_failed_isr(&transport);
         HAL_NVIC_DisableIRQ(USART2_IRQn);
@@ -171,13 +277,18 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart)
     if (!initialized || uart != handle) return;
     /* HAL 1.8.5 IT path calls this only from UART_EndTransmit_IT after true TC.
      * No DMA/circular mode or deferred HAL callback is supported. */
-    ut_tx_tc_isr(&transport, in_uart_irq ? irq_tx_id : 0, HAL_GetTick());
+    if(test_drop_tc && in_uart_irq) {
+        test_drop_tc=false;
+        ++g_usart2_test_diag.synthetic_tc_drops;
+    } else ut_tx_tc_isr(&transport, in_uart_irq ? irq_tx_id : 0, HAL_GetTick());
     if (in_uart_irq && irq_tx_id == hardware_tx_id) hardware_tx_id = 0;
 }
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
 {
     if (initialized && uart == handle) {
+        ++g_usart2_test_diag.hal_error_callbacks;
+        g_usart2_test_diag.hal_error_mask|=uart->ErrorCode;
         ut_error_isr(&transport, uart->ErrorCode);
         /* Prevent a persistent peripheral error from starving main recovery.
          * Quiesce/reset restores this IRQ; its priority remains unchanged. */

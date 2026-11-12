@@ -45,7 +45,7 @@ static ut_port_result_t fake_rx(void *ctx)
 }
 static ut_port_result_t fake_quiesce(void *ctx)
 {
-    fake_t *f=ctx; CHECK(f->depth!=0); ++f->quiesces;
+    fake_t *f=ctx; CHECK(f->depth==0); ++f->quiesces;
     if(f->recovery_result==UT_PORT_OK) { f->tx_pointer=NULL; f->tx_length=0; f->hw_pending=false; }
     return f->recovery_result;
 }
