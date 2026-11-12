@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stm32_app.h"
+#include "stm32_uart2.h"
 
 /* USER CODE END Includes */
 
@@ -109,6 +110,7 @@ int main(void)
   /* M3.1 keeps the proven PA5 diagnostic, without blocking the superloop. */
   led_transition_ms = HAL_GetTick();
   stm32_app_init(led_transition_ms);
+  stm32_uart2_init(&huart2);
   GPIOA->BSRR = (1U << 5);
   led_high = true;
 
@@ -123,6 +125,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
     const uint32_t now_ms = HAL_GetTick();
     stm32_app_step(now_ms);
+    stm32_uart2_step(now_ms);
 
     if ((uint32_t)(now_ms - led_transition_ms) >= 500U)
     {

@@ -1,0 +1,108 @@
+#ifndef WHEELCHAIR_UART_TRANSPORT_H
+#define WHEELCHAIR_UART_TRANSPORT_H
+
+#include <stdbool.h>
+#include "uart_parser.h"
+
+#define UT_RX_CAPACITY 256u
+#define UT_TX_EVENTS 4u
+#define UT_RX_BUDGET 128u
+#define UT_TX_DEADLINE_MS UINT32_C(10)
+#define UT_QUEUE_DEADLINE_MS UINT32_C(20)
+#define UT_RECOVERY_DEADLINE_MS UINT32_C(10)
+
+typedef enum { UT_PORT_OK, UT_PORT_BUSY, UT_PORT_ERROR } ut_port_result_t;
+typedef enum { UT_OK, UT_BUSY, UT_ARGUMENT, UT_NOT_READY, UT_CODEC_ERROR } ut_result_t;
+typedef enum { UT_TX_IDLE, UT_TX_ACTIVE, UT_TX_TERMINAL, UT_TX_QUARANTINED } ut_tx_state_t;
+typedef enum { UT_EVENT_START, UT_EVENT_TC, UT_EVENT_FAIL } ut_event_type_t;
+enum {
+    UT_FAULT_RX_HW = 1u, UT_FAULT_RX_OVERFLOW = 2u, UT_FAULT_RX_ARM = 4u,
+    UT_FAULT_TX_START = 8u, UT_FAULT_TX_TIMEOUT = 16u,
+    UT_FAULT_EVENTS = 32u, UT_FAULT_GENERATION = 64u, UT_FAULT_CANCEL = 128u
+};
+typedef struct {
+    uint64_t transfer_id, application_generation, epoch;
+    uint32_t seq;
+} ut_ticket_t;
+typedef struct {
+    ut_event_type_t type;
+    ut_ticket_t ticket;
+    uint32_t at_ms, started_at_ms, reason;
+    bool started;
+} ut_tx_event_t;
+typedef struct { uint32_t at_ms; uint8_t byte; } ut_rx_byte_t;
+typedef struct {
+    uint32_t rx_bytes, rx_packets, rx_rejected, rx_overflow, rx_arm_errors;
+    uint32_t hal_errors, last_hal_error, tx_queued, tx_start, tx_tc, tx_fail;
+    uint32_t tx_busy, stale_callbacks, recoveries, recovery_failures;
+    uint32_t tx_event_overflow, faults_latched, rx_high_water;
+} ut_stats_t;
+typedef struct {
+    uint32_t generation, cursor;
+    bool bytes_pending, parser_partial, discard_partial, stream_fault;
+} ut_rx_cut_t;
+
+/* Port lock/unlock must save/restore interrupt state and provide compiler/CPU
+ * memory barriers. Never wait or parse in these hooks. quiesce is nonblocking:
+ * OK certifies old TX/RX callbacks and hardware pipeline can no longer act. */
+typedef struct {
+    void *context;
+    uint32_t (*lock)(void *context);
+    void (*unlock)(void *context, uint32_t key);
+    uint32_t (*now_ms)(void *context);
+    ut_port_result_t (*start_tx)(void *context, const uint8_t *data, size_t length, uint64_t id);
+    ut_port_result_t (*arm_rx)(void *context);
+    ut_port_result_t (*quiesce)(void *context);
+    bool (*rx_pending)(void *context);
+} ut_port_t;
+typedef void (*ut_packet_fn)(void *context, const proto_packet_t *packet);
+
+/* Caller-owned storage. Main owns codec/parser/pending TX; ISR owns RX producer
+ * and terminal callback publication. All shared access is behind port lock.
+ * volatile cursors/flags aid visibility; they do not replace the lock contract. */
+typedef struct {
+    ut_port_t port;
+    ut_packet_fn on_packet;
+    void *packet_context;
+    proto_uart_parser_t parser;
+    ut_rx_byte_t rx[UT_RX_CAPACITY];
+    volatile uint32_t head, tail, rx_generation;
+    uint32_t last_rx_ms;
+    bool have_rx_time, discard_partial;
+    uint8_t tx[PROTO_UART_MAX], pending[PROTO_UART_MAX];
+    size_t tx_length, pending_length;
+    ut_ticket_t active_ticket, pending_ticket;
+    uint64_t next_transfer_id;
+    uint32_t started_at_ms, queued_at_ms;
+    volatile ut_tx_state_t tx_state;
+    bool pending_valid, tx_failure_reported;
+    ut_tx_event_t events[UT_TX_EVENTS];
+    uint32_t event_head, event_tail;
+    volatile bool ready, fault;
+    bool recovering, offline;
+    uint32_t recovery_at_ms;
+    ut_stats_t stats;
+} uart_transport_t;
+
+ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
+                    ut_packet_fn on_packet, void *packet_context);
+/* Main only; copies/encodes p. application_generation is 0 for loopback, never
+ * a grant permission. M3.3 must supply and route the real engine token itself. */
+ut_result_t ut_send(uart_transport_t *u, const proto_packet_t *p,
+                    uint64_t application_generation, ut_ticket_t *ticket);
+void ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget);
+bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event);
+ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress);
+void ut_request_recovery(uart_transport_t *u, uint32_t reason);
+ut_rx_cut_t ut_rx_cut(uart_transport_t *u);
+void ut_snapshot(uart_transport_t *u, ut_stats_t *stats);
+bool ut_idle(uart_transport_t *u);
+
+/* ISR-only entry points. RX callback rearms HAL only when this returns true.
+ * TX callback must carry the captured transfer ID, not an untagged late event. */
+bool ut_rx_isr(uart_transport_t *u, uint8_t byte, uint32_t at_ms);
+void ut_tx_tc_isr(uart_transport_t *u, uint64_t id, uint32_t at_ms);
+void ut_error_isr(uart_transport_t *u, uint32_t hal_error);
+void ut_rx_arm_failed_isr(uart_transport_t *u);
+
+#endif
