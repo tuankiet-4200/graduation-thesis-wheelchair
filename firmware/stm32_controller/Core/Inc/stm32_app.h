@@ -1,0 +1,37 @@
+#ifndef WHEELCHAIR_STM32_APP_H
+#define WHEELCHAIR_STM32_APP_H
+
+#include "safety_fsm.h"
+
+/* M3.1: debugger-only RAM observation, written by the main loop. Halt before
+ * reading a coherent snapshot, especially the 64-bit fields. This is NOT a
+ * command interface or ISR synchronization; do not write it to control the FSM. */
+typedef struct {
+    uint32_t version;
+    uint32_t init_complete;
+    uint32_t steps;
+    uint32_t last_tick_ms;
+    sf_result_t init_result;
+    sf_state_t state;
+    safe_reason_t reason;
+    uint32_t active_faults;
+    uint64_t epoch;
+    uint32_t reserved_grants;
+    uint32_t armed;
+    uint32_t motor_enabled;
+    int32_t left_setpoint;
+    int32_t right_setpoint;
+    uint32_t control_context_bytes;
+} stm32_app_status_t;
+
+extern volatile stm32_app_status_t g_stm32_app_status;
+
+/* No valid RNG seed or transport exists in M3.1. Initialization deliberately
+ * uses invalid epoch seed 0: M2 returns SF_NOT_READY / FAULT_LATCHED / SAFE_RNG.
+ * No boot_complete, grants, REPORT, ACK or motor hardware calls are made. */
+void stm32_app_init(uint32_t now_ms);
+/* Nonblocking, main-loop only. now_ms is supplied by the existing HAL_GetTick;
+ * its use for diagnostics does not qualify it as a verified protocol timebase. */
+void stm32_app_step(uint32_t now_ms);
+
+#endif

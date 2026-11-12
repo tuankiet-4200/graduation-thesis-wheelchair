@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "stm32_app.h"
 
 /* USER CODE END Includes */
 
@@ -42,6 +43,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static uint32_t led_transition_ms;
+static bool led_high;
 
 /* USER CODE END PV */
 
@@ -100,6 +103,12 @@ int main(void)
   // 3. Cấu hình PA5 là Push-Pull
   GPIOA->OTYPER &= ~(1U << 5);
 
+  /* M3.1 keeps the proven PA5 diagnostic, without blocking the superloop. */
+  led_transition_ms = HAL_GetTick();
+  stm32_app_init(led_transition_ms);
+  GPIOA->BSRR = (1U << 5);
+  led_high = true;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -109,13 +118,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  // PA5 = HIGH
-	    GPIOA->BSRR = (1U << 5);
-	    HAL_Delay(500);
+    const uint32_t now_ms = HAL_GetTick();
+    stm32_app_step(now_ms);
 
-	    // PA5 = LOW
-	    GPIOA->BSRR = (1U << 21);
-	    HAL_Delay(500);
+    if ((uint32_t)(now_ms - led_transition_ms) >= 500U)
+    {
+      led_transition_ms = now_ms;
+      led_high = !led_high;
+      GPIOA->BSRR = led_high ? (1U << 5) : (1U << 21);
+    }
   }
   /* USER CODE END 3 */
 }
