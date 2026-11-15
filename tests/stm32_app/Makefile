@@ -23,3 +23,7 @@ test: build/test_stm32_app
 	./build/test_stm32_app
 sanitize: build/test_stm32_app_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_app_sanitize
+
+HEADERS += ../../firmware/stm32_controller/Core/Inc/work_hooks.h
+
+HEADERS += ../../firmware/stm32_controller/Core/Inc/rx_backlog_trace.h

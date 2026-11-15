@@ -4,6 +4,9 @@ static safety_fsm_t control_context;
 static bool initialized;
 static bool runtime_mode;
 static grant_link_t grant_link;
+/* Native read-only diagnostic view; avoids growing/copying gl_status_t in
+ * every APP_PUBLISH/Safety publication. Never an authorization input. */
+const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
 volatile stm32_app_status_t g_stm32_app_status;
 volatile gl_status_t g_stm32_grant_status;
 
@@ -28,6 +31,9 @@ void stm32_app_init(uint32_t now_ms)
     initialized = false;
     runtime_mode = false;
     grant_link = (grant_link_t){0};
+    /* Explicit volatile publication also retains this native view with linker
+     * --gc-sections. Its contents are observation-only in both modes. */
+    g_stm32_grant_cancel_status=&grant_link.cancel;
     g_stm32_grant_status = (gl_status_t){0};
     g_stm32_app_status = (stm32_app_status_t){0};
     g_stm32_app_status.version = 2;
@@ -95,7 +101,10 @@ bool stm32_app_runtime_uart_step(void)
 {
     if (!initialized || !runtime_mode || !grant_link.initialized) return false;
     gl_poll(&grant_link);
-    g_stm32_grant_status=grant_link.status;
-    publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+    if (work_begin(&grant_link.uart->work,WB_APP_PUBLISH)==WB_ALLOW) {
+        g_stm32_grant_status=grant_link.status;
+        publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+        (void)work_end(&grant_link.uart->work,WB_APP_PUBLISH);
+    }
     return true;
 }

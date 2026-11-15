@@ -4,6 +4,34 @@
 #include "uart_transport.h"
 #include "rx_commit.h"
 
+/* Request callsites, NOT bit-indexed UT recovery episode causes. */
+typedef enum {
+    GL_CANCEL_START_REJECTED=0, GL_CANCEL_GENERATION_MISMATCH,
+    GL_CANCEL_TICKET_NOT_LIVE, GL_CANCEL_RX_BACKLOG, GL_CANCEL_ORIGINS
+} gl_cancel_origin_t;
+typedef struct {
+    uint32_t valid, at_ms, generation, cursor, recoveries;
+} gl_clean_observation_t;
+typedef struct {
+    uint32_t valid, at_ms, origin, timebase_latched, fault_mask;
+    uint32_t mapped, started, cancellation_requested;
+    uint32_t link_generation, link_recoveries, backlog_since_ms;
+    uint32_t event_at_ms; /* START event time; zero for other origins. */
+    ge_result_t start_result; /* Meaningful only for START_REJECTED. */
+    uint64_t safety_epoch;
+    ut_ticket_t ticket;
+    ut_rx_cut_t cut; /* Observed cut before request, not an atomic commit cut. */
+    gl_clean_observation_t last_clean; /* Last pre-GL_POST clean observation. */
+} gl_cancel_snapshot_t;
+typedef struct {
+    uint32_t version, publish_seq;
+    uint32_t count[GL_CANCEL_ORIGINS];
+    uint32_t before_timebase[GL_CANCEL_ORIGINS], after_timebase[GL_CANCEL_ORIGINS];
+    gl_cancel_snapshot_t first;
+    uint32_t clean_before_post, post_defer_after_clean;
+    gl_clean_observation_t last_clean;
+} gl_cancel_status_t;
+
 /* M3.3B observation only. No ACK/ARM/debugger command inputs. */
 typedef struct {
     uint32_t polls, safety_ticks, offers, queued, starts, completions, failures;
@@ -17,6 +45,8 @@ typedef struct {
     ge_token_t last_token;
     uint64_t last_transfer_id, epoch, bridge_id;
     rc_status_t commit;
+    uint32_t yields, work_defers, work_faults;
+    ut_poll_result_t last_ut;
 } gl_status_t;
 
 /* Zero-initialized caller storage, main-only binding, not a second Grant FSM.
@@ -28,9 +58,18 @@ typedef struct {
     ut_ticket_t ticket;
     gl_status_t status;
     uint32_t generation, recoveries;
+    /* Physical RX obstruction, independent of M2 transaction/clock retries. */
+    uint32_t rx_backlog_since;
     uint64_t observed_epoch;
     bool initialized, mapped, started, have_hello, cancellation_requested;
+    bool rx_backlog_active;
+    /* Scheduling position only, never an RX/permission certificate. Resume
+     * only while UT is idle; POST/transaction still take fresh observations. */
+    bool post_pending;
     rx_commit_t commit;
+    /* Separate from gl_status_t: no extra per-poll bulk publication. Main-only
+     * writer; debugger reads an equal-even publish_seq or halts the target. */
+    volatile gl_cancel_status_t cancel;
 } grant_link_t;
 
 bool gl_init(grant_link_t *g, safety_fsm_t *safety, uart_transport_t *uart);

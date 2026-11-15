@@ -1,0 +1,20 @@
+menu "Wheelchair Bridge M4.1 (no Hand, no motor authority)"
+config BRIDGE_BOARD_CONFIRMED
+    bool "Board, target, GPIO header and console separation physically checked"
+    default n
+    help
+        Leave disabled until the actual module and its schematic are known.
+        M4.1 reference adapter is audited against ESP32 / ESP-IDF v5.4.1 APIs.
+config BRIDGE_UART_PORT
+    int "Dedicated HP UART number (-1 unset; UART0 console forbidden)"
+    range -1 2
+    default -1
+config BRIDGE_UART_TX_GPIO
+    int "Bridge TX GPIO (-1 unset)"
+    range -1 48
+    default -1
+config BRIDGE_UART_RX_GPIO
+    int "Bridge RX GPIO (-1 unset)"
+    range -1 48
+    default -1
+endmenu

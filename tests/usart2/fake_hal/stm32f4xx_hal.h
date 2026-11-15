@@ -5,7 +5,15 @@
 #include <stdint.h>
 #include <stddef.h>
 typedef enum { HAL_OK, HAL_ERROR, HAL_BUSY, HAL_TIMEOUT } HAL_StatusTypeDef;
-typedef struct { uint32_t SR; } USART_TypeDef;
+typedef struct { uint32_t SR, CR1, CR3, BRR; } USART_TypeDef; /* no DR */
+#if STM32_UART_PROFILE
+typedef struct { volatile uint32_t CTRL, CYCCNT; } DWT_Type;
+extern DWT_Type profile_dwt;
+extern uint32_t SystemCoreClock;
+#define DWT (&profile_dwt)
+#define DWT_CTRL_CYCCNTENA_Msk 1u
+#define DWT_CTRL_NOCYCCNT_Msk (1u<<25)
+#endif
 typedef struct {
     uint32_t BaudRate, WordLength, StopBits, Parity, Mode, HwFlowCtl;
 } UART_InitTypeDef;

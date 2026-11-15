@@ -47,6 +47,9 @@ bool stm32_app_uart_tests_allowed(void);
 /* M3.3B main-only: one real transport, runtime mode only. No fabricated peer.
  * Status is observation only; Halt for a coherent multiword snapshot. */
 extern volatile gl_status_t g_stm32_grant_status;
+/* Native observation only; counts requests at four GL callsites, not completed
+ * UT recoveries. Halt or read an equal-even publish_seq. Never write through. */
+extern const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
 bool stm32_app_attach_uart(uart_transport_t *uart);
 bool stm32_app_runtime_uart_step(void);
 

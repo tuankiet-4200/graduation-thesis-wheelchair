@@ -1,12 +1,16 @@
 #include "stm32_runtime.h"
+#include "rx_backlog_trace.h"
 #include "main.h"
+#include "uart_profile.h"
 
 static runtime_foundation_t runtime;
 extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use. */
 #define rng_handle hrng
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
-const char g_stm32_runtime_build_tag[]="M3.3C_ATOMIC_INHIBIT_V1";
+const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
+static work_budget_t work_budget;
+volatile wb_status_t g_stm32_work_status;
 
 static void publish_begin(void)
 {
@@ -18,6 +22,88 @@ static void publish_end(void)
 {
     __DMB();
     ++g_stm32_runtime_status.publish_seq; /* even: complete, no IRQ masking */
+}
+
+static void publish_scheduler(void)
+{
+    g_stm32_runtime_status.scheduler.version=2;
+    g_stm32_runtime_status.scheduler.enabled=platform_initialized && !STM32_UART_DIAGNOSTIC_MODE && runtime.started?1u:0u;
+    g_stm32_runtime_status.scheduler.period_ms=runtime.config.period_ms;
+    g_stm32_runtime_status.scheduler.deadline_ms=runtime.config.max_safety_interval_ms;
+    g_stm32_runtime_status.scheduler.control_stamp_ms=runtime.last_safety_tick;
+    g_stm32_runtime_status.scheduler.control_stamp_cycles=runtime.last_safety_cycles;
+    g_stm32_runtime_status.scheduler.checkpoints=runtime.checkpoints;
+    g_stm32_runtime_status.scheduler.service=runtime.service;
+}
+
+static void freeze_first_work(bool first_pending)
+{
+    if (first_pending && runtime.status.first_deadline.valid!=0) {
+        g_stm32_runtime_status.first_deadline_work=g_stm32_runtime_status.work;
+        UP_CALL(up_freeze(runtime.status.first_deadline.now_ms,runtime.status.first_deadline.now_cycles));
+    }
+}
+
+static bool scheduler_context(void)
+{
+    return platform_initialized && !STM32_UART_DIAGNOSTIC_MODE && runtime.started &&
+        __get_IPSR()==0 && __get_PRIMASK()==0;
+}
+
+static bool work_context(void *unused)
+{ (void)unused; return scheduler_context(); }
+
+static rt_time_check_t work_clock(void *unused)
+{
+    (void)unused;
+    rt_time_check_t c=rt_inspect_time(&runtime);
+    bool pending=(SCB->ICSR&SCB_ICSR_PENDSTSET_Msk)!=0;
+    RBT_CALL(rbt_systick_pending(pending));
+    if (pending) c.control_due=true; /* DEFER only. */
+    return c;
+}
+
+static void work_fault(void *unused, wb_reason_t why, wb_phase_t phase)
+{
+    (void)unused; (void)why; (void)phase;
+    if (!scheduler_context()) return;
+    bool first=runtime.status.first_deadline.valid==0;
+    publish_begin();
+    (void)rt_checkpoint(&runtime); /* Preserve genuine deadline/clock evidence. */
+    rt_work_fault(&runtime);
+    freeze_first_work(first);
+    g_stm32_runtime_status.runtime=runtime.status;
+    publish_scheduler(); publish_end();
+}
+
+work_hooks_t stm32_runtime_work_hooks(void)
+{
+    if (!scheduler_context()) return (work_hooks_t){0};
+    if (!work_budget.initialized) {
+        wb_port_t port={NULL,work_clock,work_context,work_fault};
+        (void)wb_init(&work_budget,port,&g_stm32_work_status,true);
+        /* ENGINEERING TARGETS ONLY, not measured maxima or certified WCET.
+         * Experimental admission is permissible solely with the immutable
+         * motor inhibit + GUARD/TRANSPORT barrier installed by this milestone. */
+        static const uint32_t cycles[WB_PHASES]={0,2000,1600,24000,4000,16000,
+            12000,20000,12000,6000,3000,6000,5000,12000,12000};
+        for (unsigned p=1;p<WB_PHASES;++p) {
+            work_budget.policy[p]=(wb_policy_t){cycles[p],WB_ENGINEERING};
+            g_stm32_work_status.phase[p].budget_cycles=cycles[p];
+            g_stm32_work_status.phase[p].kind=WB_ENGINEERING;
+        }
+        work_budget.exit_cycles=1000; work_budget.dispatch_cycles=1000;
+        work_budget.irq_cycles=2000; work_budget.sampling_cycles=1000;
+        work_budget.control_cycles=24000;
+        work_budget.defer_limit_ms=8; /* Two nominal periods, never infinite retry. */
+    }
+    if (!g_stm32_app_status.motor_output_inhibited ||
+        (g_stm32_app_status.active_faults&(SF_FAULT_GUARD|SF_FAULT_TRANSPORT))!=
+        (SF_FAULT_GUARD|SF_FAULT_TRANSPORT)) {
+        work_fault(NULL,WB_CONTEXT,WB_NONE);
+        work_budget.disabled=true; g_stm32_work_status.disabled=1;
+    }
+    return (work_hooks_t){&work_budget,wb_begin,wb_end};
 }
 
 static bool rng_clock_valid(void)
@@ -126,6 +212,7 @@ void stm32_runtime_init(void)
         rt_port_t p={NULL,clock_sample,rng_start,rng_word,rng_stop};
         (void)rt_start(&runtime,&p,rt_default_config()); /* Explicit refusal, no reuse. */
         g_stm32_runtime_status.runtime=runtime.status;
+        publish_scheduler();
         publish_end();
         return;
     }
@@ -139,6 +226,7 @@ void stm32_runtime_init(void)
     if (STM32_UART_DIAGNOSTIC_MODE) {
         publish_diagnostic_mode();
         g_stm32_runtime_status.initialized=1;
+        publish_scheduler();
         publish_end();
         return; /* Legacy stm32_app_init stays SAFE_RNG; no runtime or RNG read. */
     }
@@ -152,15 +240,19 @@ void stm32_runtime_init(void)
     (void)rt_start(&runtime,&p,rt_default_config());
     g_stm32_runtime_status.runtime=runtime.status;
     g_stm32_runtime_status.initialized=1;
+    UP_CALL(up_runtime_ready());
+    publish_scheduler();
     publish_end();
 }
 
 void stm32_runtime_step(void)
 {
     if (!platform_initialized) return;
+    UP_CALL(up_stage(UP_RUNTIME));
     publish_begin();
     if (STM32_UART_DIAGNOSTIC_MODE) {
-        stm32_app_step(HAL_GetTick()); publish_diagnostic_mode(); publish_end(); return;
+        stm32_app_step(HAL_GetTick()); publish_diagnostic_mode(); publish_end();
+        UP_CALL(up_stage(UP_IDLE)); return;
     }
     uint32_t start_cycles=DWT->CYCCNT;
     bool first_pending=runtime.status.first_deadline.valid==0;
@@ -168,13 +260,52 @@ void stm32_runtime_step(void)
     uint32_t poll_cycles=DWT->CYCCNT-start_cycles;
     /* The faulting poll is not the work which caused its own entry gap.
      * Freeze the previous completed poll/UART measurements before replacing. */
-    if (first_pending && runtime.status.first_deadline.valid!=0)
-        g_stm32_runtime_status.first_deadline_work=g_stm32_runtime_status.work;
+    freeze_first_work(first_pending);
     g_stm32_runtime_status.work.last_poll_cycles=poll_cycles;
     if (poll_cycles>g_stm32_runtime_status.work.max_poll_cycles)
         g_stm32_runtime_status.work.max_poll_cycles=poll_cycles;
     g_stm32_runtime_status.runtime=runtime.status;
+    publish_scheduler();
     publish_end();
+    UP_CALL(up_stage(UP_IDLE));
+}
+
+rt_time_check_t stm32_runtime_checkpoint(void)
+{
+    rt_time_check_t c={.fault_bits=RT_TIME_INVALID};
+    if (!scheduler_context()) return c; /* No ISR/masked publisher or M2 call. */
+    bool first_pending=runtime.status.first_deadline.valid==0;
+    publish_begin();
+    c=rt_checkpoint(&runtime);
+    freeze_first_work(first_pending);
+    g_stm32_runtime_status.runtime=runtime.status;
+    publish_scheduler();
+    publish_end();
+    return c;
+}
+
+rt_admission_t stm32_runtime_admit(rt_work_bound_t bound)
+{
+    rt_admission_t a={.time={.fault_bits=RT_TIME_INVALID},.result=RT_ADMIT_FAULT};
+    if (!scheduler_context()) return a;
+    a=rt_admit(&runtime,bound);
+    bool pending=(SCB->ICSR&SCB_ICSR_PENDSTSET_Msk)!=0;
+    bool downgraded=pending && a.result==RT_ADMIT_ALLOW;
+    if (downgraded) a.result=RT_ADMIT_DEFER; /* Same conservative pending-tick rule. */
+    publish_begin();
+    ++g_stm32_runtime_status.scheduler.admission_calls;
+    switch (a.result) {
+    case RT_ADMIT_ALLOW: ++g_stm32_runtime_status.scheduler.allowed; break;
+    case RT_ADMIT_DEFER: ++g_stm32_runtime_status.scheduler.deferred; break;
+    case RT_ADMIT_CONTROL_DUE: ++g_stm32_runtime_status.scheduler.control_due; break;
+    case RT_ADMIT_UNSCHEDULABLE: ++g_stm32_runtime_status.scheduler.unschedulable; break;
+    default: ++g_stm32_runtime_status.scheduler.fault; break;
+    }
+    if (downgraded) ++g_stm32_runtime_status.scheduler.pending_systick_defers;
+    g_stm32_runtime_status.scheduler.last_admission=a;
+    publish_scheduler();
+    publish_end();
+    return a;
 }
 
 void stm32_runtime_note_uart(uint32_t start_ms, uint32_t start_cycles)
@@ -190,6 +321,7 @@ void stm32_runtime_note_uart(uint32_t start_ms, uint32_t start_cycles)
     if (elapsed_cycles>g_stm32_runtime_status.work.max_uart_cycles)
         g_stm32_runtime_status.work.max_uart_cycles=elapsed_cycles;
     publish_end();
+    UP_CALL(up_outer_note(start_ms,start_cycles,elapsed_ms,elapsed_cycles));
 }
 
 void stm32_runtime_fatal(void)

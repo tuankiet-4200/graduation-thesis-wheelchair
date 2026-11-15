@@ -33,7 +33,11 @@ build/test_uart_faults: $(FAULT_SOURCES) $(HEADERS) $(BINDING_HEADERS) Makefile 
 	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(FAULT_SOURCES) -o $@
 build/test_uart_faults_sanitize: $(FAULT_SOURCES) $(HEADERS) $(BINDING_HEADERS) Makefile | build
 	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(FAULT_SOURCES) -o $@
-test: build/test_uart_transport build/test_stm32_uart2 build/test_uart_faults
+test: build/test_uart_transport build/test_stm32_uart2 build/test_uart_faults build/test_stm32_uart2_profile build/test_uart_publication
+	./build/test_stm32_uart2_profile --trace-freeze
+	./build/test_uart_publication
+	./build/test_uart_publication --runtime
+	./build/test_stm32_uart2_profile --grant-runtime
 	./build/test_uart_transport
 	./build/test_stm32_uart2
 	./build/test_stm32_uart2 --grant-runtime
@@ -44,7 +48,11 @@ test: build/test_uart_transport build/test_stm32_uart2 build/test_uart_faults
 	./build/test_uart_faults --drop-echo
 	./build/test_uart_faults --stale-probe
 	./build/test_uart_faults --runtime-guard
-sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize build/test_uart_faults_sanitize
+sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize build/test_uart_faults_sanitize build/test_stm32_uart2_profile_sanitize build/test_uart_publication_sanitize
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --trace-freeze
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize --runtime
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --grant-runtime
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_transport_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize --grant-runtime
@@ -55,3 +63,22 @@ sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize bui
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --drop-echo
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --stale-probe
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --runtime-guard
+
+PROFILE_SOURCES = $(BINDING_SOURCES) $(CORE)/Src/uart_profile.c $(CORE)/Src/rx_backlog_trace.c
+build/test_stm32_uart2_profile: $(PROFILE_SOURCES) $(HEADERS) $(BINDING_HEADERS) $(CORE)/Inc/uart_profile.h Makefile | build
+	$(CC) -DSTM32_UART_PROFILE=1 -DSTM32_RX_BACKLOG_TRACE=1 -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(PROFILE_SOURCES) -o $@
+build/test_stm32_uart2_profile_sanitize: $(PROFILE_SOURCES) $(HEADERS) $(BINDING_HEADERS) $(CORE)/Inc/uart_profile.h Makefile | build
+	$(CC) -DSTM32_UART_PROFILE=1 -DSTM32_RX_BACKLOG_TRACE=1 -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(PROFILE_SOURCES) -o $@
+
+HEADERS += ../../firmware/stm32_controller/Core/Inc/work_hooks.h
+
+# White-box test compiles the binding via include, retaining actual HAL fixture
+# code without adding a target API. Do not also link stm32_uart2.c here.
+PUBLICATION_SOURCES = test_uart_publication.c $(filter-out test_stm32_uart2.c $(CORE)/Src/stm32_uart2.c,$(BINDING_SOURCES))
+PUBLICATION_HEADERS = test_stm32_uart2.c $(CORE)/Src/stm32_uart2.c $(CORE)/Inc/uart_profile.h
+build/test_uart_publication: $(PUBLICATION_SOURCES) $(PUBLICATION_HEADERS) $(HEADERS) $(BINDING_HEADERS) Makefile | build
+	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(PUBLICATION_SOURCES) -o $@
+build/test_uart_publication_sanitize: $(PUBLICATION_SOURCES) $(PUBLICATION_HEADERS) $(HEADERS) $(BINDING_HEADERS) Makefile | build
+	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(PUBLICATION_SOURCES) -o $@
+
+HEADERS += $(CORE)/Inc/rx_backlog_trace.h

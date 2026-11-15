@@ -10,6 +10,10 @@ typedef struct { volatile uint32_t CR, SR, DR; } RNG_TypeDef;
 typedef struct { RNG_TypeDef *Instance; HAL_RNG_StateTypeDef State; } RNG_HandleTypeDef;
 typedef struct { volatile uint32_t CR, PLLCFGR, CFGR; } RCC_TypeDef;
 typedef struct { volatile uint32_t CTRL, CYCCNT; } DWT_Type;
+typedef struct { volatile uint32_t SR, CR1, CR3, BRR; } USART_TypeDef; /* no UART DR */
+extern USART_TypeDef test_usart2;
+#define USART2 (&test_usart2)
+#define USART_SR_FE 2u
 typedef struct { volatile uint32_t DHCSR, DEMCR; } CoreDebug_Type;
 typedef struct { volatile uint32_t CTRL, LOAD; } SysTick_Type;
 typedef struct { volatile uint32_t ICSR; } SCB_Type;
@@ -62,4 +66,6 @@ HAL_StatusTypeDef HAL_RNG_Init(RNG_HandleTypeDef *h);
 void __DSB(void);
 void __ISB(void);
 void __DMB(void);
+uint32_t __get_IPSR(void);
+uint32_t __get_PRIMASK(void);
 #endif

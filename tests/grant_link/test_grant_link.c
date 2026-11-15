@@ -19,6 +19,11 @@ typedef struct {
     uart_transport_t *uart;
     uint32_t commit_clock_calls;
     bool error_after_commit, error_on_unlock;
+    ut_clock_state_t clock_state;
+    /* One-shot test injection after UT's return-cut sample, before GL samples
+     * again. BYTE/FAULT model IRQ events; other kinds are defensive contract
+     * corruption tests, not claims that an ISR owns parser/main state. */
+    unsigned dirty_next_pending, dirty_on_unlock;
 } fake_t;
 typedef struct { safety_fsm_t sf; uart_transport_t uart; grant_link_t link; fake_t io; } sim_t;
 static uint32_t lock(void *p) { fake_t *f=p; CHECK(f->locked==0); f->locked=1; return 0; }
@@ -29,13 +34,26 @@ static void unlock(void *p,uint32_t k)
         f->error_on_unlock=false;
         ut_error_isr(f->uart,8);
     }
+    unsigned dirty=f->dirty_on_unlock; f->dirty_on_unlock=0;
+    switch(dirty) {
+    case 0: break;
+    case 1: CHECK(ut_rx_isr(f->uart,1,f->now)); break;
+    case 2: f->uart->parser.used=1; break;
+    case 3: f->uart->discard_partial=true; break;
+    case 4: ut_error_isr(f->uart,8); break;
+    case 5: f->uart->ready=false; break;
+    case 6: f->uart->offline=true; break;
+    case 7: ++f->uart->rx_generation; break;
+    case 8: ++f->uart->stats.recoveries; break;
+    default: CHECK(false); break;
+    }
 }
 static uint32_t now(void *p) { return ((fake_t *)p)->now; }
 static ut_clock_state_t commit_clock(void *p,uint32_t at)
 {
     fake_t *f=p; (void)at; ++f->commit_clock_calls;
     if(f->error_after_commit && f->commit_clock_calls==2) f->error_on_unlock=true;
-    return UT_CLOCK_VALID;
+    return f->clock_state;
 }
 static uint32_t cycles(void *p) { return ((fake_t *)p)->now*16000u; }
 static ut_port_result_t tx(void *p,const uint8_t *data,size_t n,uint64_t id)
@@ -53,7 +71,12 @@ static ut_port_result_t recover(void *p)
     if (f->recovery_result==UT_PORT_OK) { f->wire=NULL; f->pending=false; }
     return f->recovery_result;
 }
-static bool pending(void *p) { CHECK(((fake_t *)p)->locked==1); return ((fake_t *)p)->pending; }
+static bool pending(void *p)
+{
+    fake_t *f=p; CHECK(f->locked==1);
+    if(f->dirty_next_pending) { f->dirty_on_unlock=f->dirty_next_pending; f->dirty_next_pending=0; }
+    return f->pending;
+}
 static void safe(sim_t *s)
 {
     CHECK(s->io.locked==0 && sf_current(&s->sf)->state==SF_FAULT_LATCHED);
@@ -284,7 +307,8 @@ static void backlog_and_gap(void)
 {
     sim_t s; init_at(&s,0);
     uint8_t b[]={0,2,1}; bytes(&s,b,sizeof b,0); poll(&s,0);
-    CHECK(s.sf.blocked && s.uart.parser.used!=0);
+    CHECK(s.link.rx_backlog_active && s.uart.parser.used!=0);
+    CHECK(!s.sf.prepared && s.link.status.commit.attempts==0 && s.link.status.last_ut==UT_POLL_YIELD);
     poll(&s,9); CHECK(s.uart.parser.stats.gap_errors==0);
     poll(&s,10); CHECK(s.uart.parser.stats.gap_errors==1 && !s.sf.blocked);
     inject(&s,hello(BRIDGE),11); poll(&s,11); CHECK(s.link.have_hello);
@@ -360,6 +384,312 @@ static void post_unlock_fault_health(void)
     CHECK(s.link.status.offers==1 && s.link.status.queued==1 && s.io.starts==0);
     puts("TRACE post-unlock UART fault: health blocks offer; certified repair keeps history/latch and requires fresh HELLO");
 }
+static void time_fault_no_recovery_storm(void)
+{
+    sim_t s; init_at(&s,0);
+    ut_error_isr(&s.uart,4); poll(&s,0); /* One FE, exactly one physical repair. */
+    CHECK(s.uart.stats.hal_errors==1 && s.uart.stats.recoveries==1);
+    s.io.clock_state=UT_CLOCK_FAULT;
+    s.io.now=1; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE);
+    inject(&s,hello(BRIDGE),1); poll(&s,1);
+    CHECK(s.link.status.commit.reason==RC_TIMEBASE && s.sf.blocked);
+    for(uint32_t t=2;t<=40;++t) poll(&s,t); /* No new byte/error/TC. */
+    printf("TRACE one FE + latched TIMEBASE + clean RX: HAL=%u recoveries=%u backlog_requests=%u aborts=%u\n",
+        s.uart.stats.hal_errors,s.uart.stats.recoveries,s.link.status.backlog_events,s.io.aborts);
+    CHECK(s.uart.stats.recoveries==1 && s.link.status.recovery_sessions==1);
+    CHECK(s.link.status.backlog_events==0 && s.io.aborts==1);
+    CHECK(sf_current(&s.sf)->grants.epoch==0 && (s.sf.active_faults&SF_FAULT_TIMEBASE)!=0);
+    CHECK(s.link.status.offers==0 && s.link.status.commit.accepted==0);
+}
+static void clock_retry_is_not_rx_backlog(void)
+{
+    sim_t s; init_at(&s,0); s.io.clock_state=UT_CLOCK_RETRY;
+    inject(&s,hello(BRIDGE),0);
+    for(uint32_t t=0;t<=40;++t) poll(&s,t);
+    CHECK(s.link.status.commit.reason==RC_CLOCK_RETRY && s.sf.blocked);
+    CHECK(s.uart.stats.hal_errors==0 && s.uart.stats.recoveries==0 && s.io.aborts==0);
+    CHECK(s.link.status.backlog_events==0 && s.link.status.offers==0);
+    CHECK((s.sf.active_faults&SF_FAULT_TIMEBASE)==0);
+}
+static void fresh_rx_backlog_after_time_fault(void)
+{
+    for(unsigned wrap=0;wrap<2;++wrap) {
+        uint32_t base=wrap ? UINT32_MAX-104u : 0u;
+        sim_t s; init_at(&s,base); s.io.clock_state=UT_CLOCK_FAULT;
+        s.io.now=base; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE);
+        inject(&s,hello(BRIDGE),base); poll(&s,base);
+        for(uint32_t d=1;d<100;++d) poll(&s,base+d);
+        CHECK(s.uart.stats.recoveries==0);
+        /* New real RX pending must get its own 9/10ms timer, not inherit
+         * the age of M2's unrelated, already-blocked timebase transaction. */
+        s.io.pending=true; poll(&s,base+100u); poll(&s,base+109u);
+        CHECK(s.link.status.backlog_events==0 && !s.uart.fault);
+        poll(&s,base+110u);
+        CHECK(s.link.status.backlog_events==1 && s.uart.fault);
+        poll(&s,base+111u);
+        CHECK(s.uart.stats.recoveries==1 && !s.io.pending);
+        for(uint32_t d=112;d<=160;++d) poll(&s,base+d);
+        CHECK(s.uart.stats.recoveries==1 && s.link.status.backlog_events==1);
+        CHECK(s.uart.stats.hal_errors==0 && s.io.aborts==1);
+    }
+}
+typedef struct {
+    sim_t *s; wb_phase_t active,deny; unsigned closes, dirty_after_ut;
+    bool pending_at_post;
+} work_t;
+static wb_result_t begin_work(void *p, wb_phase_t phase)
+{
+    work_t *w=p; CHECK(w->s->io.locked==0 && w->active==WB_NONE && !w->s->sf.prepared);
+    if (phase==WB_GL_POST && w->pending_at_post) { w->s->io.pending=true; w->pending_at_post=false; }
+    if (phase==w->deny) return WB_DEFER;
+    w->active=phase; return WB_ALLOW;
+}
+static bool end_work(void *p, wb_phase_t phase)
+{
+    work_t *w=p; CHECK(w->s->io.locked==0 && w->active==phase && !w->s->sf.prepared);
+    if (phase==WB_GL_CLOSE) ++w->closes;
+    if (phase==WB_UT_TAIL && w->dirty_after_ut) {
+        w->s->io.dirty_next_pending=w->dirty_after_ut; w->dirty_after_ut=0;
+    }
+    w->active=WB_NONE; return true;
+}
+static void sliced_stop_report_orders(void)
+{
+    for (unsigned order=0;order<2;++order) {
+        sim_t s; init_at(&s,0); work_t w={.s=&s};
+        ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+        inject(&s,hello(BRIDGE),0);
+        for (unsigned i=0;i<3;++i) {
+            poll(&s,0); CHECK(s.link.status.last_ut==UT_POLL_YIELD);
+            CHECK(s.link.status.commit.attempts==0 && s.link.status.offers==0);
+        }
+        poll(&s,0); CHECK(s.link.status.rx_hello==1 && s.link.status.offers==1);
+        poll(&s,0); complete(&s,1); poll(&s,1);
+        uint32_t commits=s.link.status.commit.attempts;
+        proto_packet_t r=report(&s,PROTO_STOP,0);
+        inject(&s,order==0?r:stop(),2); inject(&s,order==0?stop():r,2);
+        for (unsigned i=0;i<20 && s.uart.head!=s.uart.tail;++i) {
+            poll(&s,2);
+            if (s.link.status.last_ut==UT_POLL_YIELD) CHECK(s.link.status.commit.attempts==commits);
+            CHECK(!sf_current(&s.sf)->commands.have_watermark && !s.sf.prepared);
+        }
+        CHECK(s.uart.head==s.uart.tail && s.link.status.rx_stop==1);
+        CHECK(!sf_current(&s.sf)->commands.have_neutral && s.sf.staged_count==0);
+        CHECK(s.uart.slice.max_bytes<=8 && s.uart.slice.last_frames<=1 && w.active==WB_NONE);
+        safe(&s);
+    }
+}
+static void sliced_transaction_and_backlog(void)
+{
+    sim_t s; init_at(&s,0); work_t w={.s=&s,.deny=WB_GL_CLOSE};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    inject(&s,hello(BRIDGE),0);
+    for (unsigned i=0;i<8;++i) poll(&s,0);
+    CHECK(s.sf.batch_open && !s.sf.prepared && s.link.status.commit.attempts==0 && s.link.status.offers==0);
+    w.deny=WB_NONE; poll(&s,0);
+    CHECK(w.closes==1 && s.link.status.commit.attempts==1 && s.link.status.offers==1);
+    /* Let TX complete before exercising idle partial-frame expiry. */
+    poll(&s,1); complete(&s,2); poll(&s,2);
+    const uint8_t partial[]={2,1}; bytes(&s,partial,sizeof partial,5);
+    poll(&s,5); CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==5);
+    for (uint32_t t=6;t<=14;++t) { poll(&s,t); CHECK(s.link.rx_backlog_since==5 && s.link.status.backlog_events==0); }
+    poll(&s,15); CHECK(s.uart.parser.stats.gap_errors==1 && s.uart.stats.recoveries==0);
+    s.io.pending=true; poll(&s,20); poll(&s,29);
+    CHECK(s.link.status.backlog_events==0 && s.link.rx_backlog_since==20);
+    poll(&s,30); CHECK(s.link.status.backlog_events==1 && s.uart.fault);
+    poll(&s,31); CHECK(s.uart.stats.recoveries==1 && !s.link.have_hello);
+    tick(&s,32); s.io.now=32; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE);
+    for (uint32_t t=33;t<100;++t) poll(&s,t);
+    CHECK(s.uart.stats.recoveries==1 && s.link.status.backlog_events==1);
+    CHECK(sf_current(&s.sf)->grants.epoch==0);
+}
+
+static void cancel_origins(void)
+{
+    for (unsigned after=0;after<2;++after) {
+        for (unsigned origin=0;origin<GL_CANCEL_ORIGINS;++origin) {
+            sim_t s; init_at(&s,0);
+            uint32_t at=2;
+            if (origin==GL_CANCEL_START_REJECTED) {
+                inject(&s,hello(BRIDGE),0); poll(&s,0);
+                s.io.now=1; (void)ut_poll(&s.uart,1,0); /* START queued, not yet routed to M2. */
+                CHECK(s.io.starts==1 && !s.link.started);
+                if (!after) {
+                    CHECK(sf_reset(&s.sf,SEED+100u,2)==SF_OK);
+                    CHECK(sf_boot_complete(&s.sf,true,2)==SF_NOT_READY);
+                }
+                s.io.now=at; gl_safety_tick(&s.link,after?SF_FAULT_TIMEBASE:0);
+                /* Existing policy also cancels the now-dead mapping; neither
+                 * request is hidden/coalesced by the diagnostics. */
+                CHECK(s.link.cancel.count[GL_CANCEL_TICKET_NOT_LIVE]==1);
+            } else if (origin==GL_CANCEL_TICKET_NOT_LIVE) {
+                grant(&s);
+                if (!after) {
+                    CHECK(sf_reset(&s.sf,SEED+100u,2)==SF_OK);
+                    CHECK(sf_boot_complete(&s.sf,true,2)==SF_NOT_READY);
+                }
+                s.io.now=at; gl_safety_tick(&s.link,after?SF_FAULT_TIMEBASE:0);
+            } else {
+                if (after) { s.io.now=1; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE); }
+                if (origin==GL_CANCEL_GENERATION_MISMATCH) {
+                    /* Actual producer cursor-wrap path, without recovery cert. */
+                    s.uart.head=s.uart.tail=UINT32_MAX;
+                    CHECK(ut_rx_isr(&s.uart,0,at));
+                    s.io.now=at; gl_safety_tick(&s.link,0);
+                } else {
+                    at=12; s.io.pending=true;
+                    poll(&s,2); poll(&s,11);
+                    CHECK(s.link.cancel.count[GL_CANCEL_RX_BACKLOG]==0);
+                    poll(&s,at);
+                }
+            }
+            safe(&s);
+            CHECK(s.link.cancel.version==2 && (s.link.cancel.publish_seq&1u)==0);
+            CHECK(s.link.cancel.count[origin]==1);
+            gl_cancel_snapshot_t first=s.link.cancel.first;
+            CHECK(first.valid && first.at_ms==at && first.origin==origin);
+            CHECK(first.timebase_latched==after && ((first.fault_mask&SF_FAULT_TIMEBASE)!=0)==(after!=0));
+            CHECK(first.cut.recoveries==0 && first.link_recoveries==0);
+            CHECK(first.link_generation==1 && first.cut.generation==
+                  (origin==GL_CANCEL_GENERATION_MISMATCH?2u:1u));
+            if (origin==GL_CANCEL_START_REJECTED || origin==GL_CANCEL_TICKET_NOT_LIVE) {
+                CHECK(first.mapped && first.started && !first.cancellation_requested);
+                CHECK(first.ticket.transfer_id==1 && first.ticket.epoch==SEED+1);
+                CHECK(first.ticket.application_generation==1 && first.ticket.seq==0);
+            }
+            if (origin==GL_CANCEL_START_REJECTED) CHECK(first.start_result!=GE_OK && first.event_at_ms==1);
+            if (origin==GL_CANCEL_RX_BACKLOG) CHECK(first.backlog_since_ms==2 && first.cut.bytes_pending);
+            if (after) CHECK(first.safety_epoch==0);
+            for (unsigned i=0;i<GL_CANCEL_ORIGINS;++i) {
+                uint32_t expected=i==origin || (origin==GL_CANCEL_START_REJECTED && i==GL_CANCEL_TICKET_NOT_LIVE)?1u:0u;
+                CHECK(s.link.cancel.count[i]==expected);
+                CHECK(s.link.cancel.before_timebase[i]==(after?0u:expected));
+                CHECK(s.link.cancel.after_timebase[i]==(after?expected:0u));
+            }
+            poll(&s,at+1u); poll(&s,at+2u);
+            CHECK(s.uart.stats.recoveries==1 && s.uart.slice.recovery_causes[7]==1);
+            CHECK(s.link.cancel.count[origin]==1); /* Requests != recovery episodes. */
+            /* A distinct new physical obstruction after TIMEBASE is still
+             * counted and recovered, but cannot overwrite first evidence. */
+            s.io.now=at+3u; gl_safety_tick(&s.link,SF_FAULT_TIMEBASE);
+            s.io.pending=true; poll(&s,at+4u); poll(&s,at+14u); poll(&s,at+15u);
+            gl_cancel_snapshot_t retained=s.link.cancel.first;
+            CHECK(memcmp(&retained,&first,sizeof first)==0);
+            CHECK(s.link.cancel.after_timebase[GL_CANCEL_RX_BACKLOG]>=1);
+            CHECK(s.uart.stats.recoveries==2 && s.uart.slice.recovery_causes[7]==2);
+            CHECK(sf_current(&s.sf)->grants.epoch==0);
+        }
+    }
+    puts("TRACE CANCEL origins0..3 before/after TIMEBASE; START rejection can request two CANCELs for one recovery; immutable first snapshot");
+}
+
+static void two_completed_hellos(sim_t *s)
+{
+    init_at(s,0); grant(s); complete(s,4); poll(s,4);
+    inject(s,hello(BRIDGE),100); poll(s,100); poll(s,101);
+    complete(s,104); poll(s,104);
+    CHECK(s->uart.head==58 && !s->link.mapped && s->link.started);
+}
+static void clean_done_before_deferred_post(void)
+{
+    sim_t s; two_completed_hellos(&s);
+    work_t w={.s=&s,.deny=WB_GL_POST};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    uint32_t accepted=s.link.status.commit.accepted, offers=s.link.status.offers;
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=245;++t) {
+        poll(&s,t); CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.rx_backlog_since==243);
+    }
+    uint32_t clean=s.link.cancel.clean_before_post;
+    poll(&s,246);
+    CHECK(s.link.status.last_ut==UT_POLL_DONE && !s.link.rx_backlog_active);
+    CHECK(s.link.cancel.clean_before_post==clean+1u && s.link.cancel.post_defer_after_clean==1);
+    CHECK(s.link.cancel.last_clean.valid && s.link.cancel.last_clean.at_ms==246);
+    CHECK(s.link.cancel.last_clean.cursor==87 && s.link.cancel.last_clean.generation==1);
+    CHECK(s.sf.batch_open && s.sf.blocked && s.sf.blocked_at==243 && !s.sf.prepared);
+    CHECK(s.link.status.commit.accepted==accepted && s.link.status.offers==offers);
+    /* Clean observation is bookkeeping only; POST/transaction stayed deferred. */
+    s.io.pending=true; poll(&s,252); poll(&s,253);
+    CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==252);
+    CHECK(s.link.cancel.count[3]==0 && s.uart.stats.recoveries==0);
+    poll(&s,261); CHECK(s.link.cancel.count[3]==0);
+    poll(&s,262); CHECK(s.link.cancel.count[3]==1 && s.uart.fault);
+    gl_cancel_snapshot_t first=s.link.cancel.first;
+    CHECK(first.at_ms==262 && first.backlog_since_ms==252);
+    CHECK(first.last_clean.valid && first.last_clean.at_ms==246 && first.last_clean.cursor==87);
+    poll(&s,263); CHECK(s.uart.stats.recoveries==1);
+    gl_cancel_snapshot_t retained=s.link.cancel.first;
+    CHECK(memcmp(&first,&retained,sizeof first)==0);
+    CHECK((s.link.cancel.publish_seq&1u)==0);
+    puts("TRACE clean DONE246 + POST defer -> pending252: CANCEL253 absent, CANCEL262 present; M2 blocked_at243 retained");
+}
+static void continuous_obstruction_not_progress(void)
+{
+    sim_t s; two_completed_hellos(&s);
+    work_t w={.s=&s,.deny=WB_RX_FRAME};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    uint32_t clean=s.link.cancel.clean_before_post;
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=253;++t) {
+        poll(&s,t);
+        CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.rx_backlog_since==243);
+        if(t<253) CHECK(s.link.cancel.count[3]==0);
+    }
+    CHECK(s.uart.tail==86 && s.uart.head==87 && s.uart.parser.used==27);
+    CHECK(s.link.cancel.count[3]==1 && s.link.cancel.first.at_ms==253);
+    CHECK(s.link.cancel.first.backlog_since_ms==243 && s.link.cancel.first.cut.parser_partial);
+    CHECK(s.link.cancel.clean_before_post==clean && s.link.cancel.post_defer_after_clean==0);
+    CHECK(s.uart.stats.hal_errors==0 && s.uart.stats.rx_overflow==0);
+    poll(&s,254); CHECK(s.uart.stats.recoveries==1);
+    for(uint32_t t=255;t<=300;++t) poll(&s,t);
+    CHECK(s.link.cancel.count[3]==1 && s.uart.stats.recoveries==1);
+    /* Invalid-frame rejection and ongoing byte progress are not clean cuts. */
+    init_at(&s,0); w=(work_t){.s=&s,.deny=WB_GL_TX};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    const uint8_t bad[]={0,5,1,0,2,1}; bytes(&s,bad,sizeof bad,243);
+    for(uint32_t t=243;t<=253;++t) {
+        if(t>243) { const uint8_t b=1; bytes(&s,&b,1,t); }
+        poll(&s,t); CHECK(s.link.rx_backlog_since==243);
+    }
+    CHECK(s.uart.stats.rx_rejected==1 && s.link.cancel.count[3]==1);
+    CHECK(s.link.cancel.first.at_ms==253 && s.link.cancel.clean_before_post==0);
+    puts("TRACE continuous243..253: byte progress, YIELD and invalid traffic cannot restart absolute10ms timer");
+}
+static void done_requires_fresh_clean_evidence(void)
+{
+    for(unsigned dirty=1;dirty<=8;++dirty) {
+        sim_t s; two_completed_hellos(&s);
+        work_t w={.s=&s,.deny=WB_GL_POST};
+        ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+        inject(&s,hello(BRIDGE),243);
+        for(uint32_t t=243;t<=245;++t) poll(&s,t);
+        uint32_t clean=s.link.cancel.clean_before_post;
+        w.dirty_after_ut=dirty; poll(&s,246);
+        CHECK(s.link.status.last_ut==UT_POLL_DONE); /* Old snapshot precedes injection. */
+        CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==243);
+        CHECK(s.link.cancel.clean_before_post==clean && s.link.cancel.post_defer_after_clean==0);
+        CHECK(s.link.cancel.last_clean.at_ms==104);
+    }
+    /* Data arriving after the new clean observation still blocks commit/offer. */
+    sim_t s; two_completed_hellos(&s); work_t w={.s=&s,.deny=WB_GL_POST};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=245;++t) poll(&s,t);
+    uint32_t accepted=s.link.status.commit.accepted, offers=s.link.status.offers;
+    w.deny=WB_NONE; w.pending_at_post=true; poll(&s,246);
+    CHECK(s.link.cancel.last_clean.at_ms==246 && s.link.rx_backlog_since==246);
+    CHECK(s.link.rx_backlog_active && s.link.status.commit.accepted==accepted && s.link.status.offers==offers);
+    CHECK(s.link.cancel.post_defer_after_clean==0 && !s.sf.prepared);
+    /* A certified healthy recovery may retain historical stream_fault. */
+    s.io.pending=false; ut_error_isr(&s.uart,8); poll(&s,247);
+    ut_rx_cut_t c=ut_rx_cut(&s.uart);
+    CHECK(c.stream_fault && c.ready && !c.active_fault);
+    poll(&s,248);
+    CHECK(s.link.cancel.last_clean.at_ms==248 && s.link.cancel.last_clean.recoveries==1);
+    CHECK(s.link.cancel.last_clean.generation==s.link.generation);
+    puts("TRACE stale DONE rejected for byte/partial/discard/fault/not-ready/offline/generation/certificate; post-observation RX still blocks authority");
+}
+
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
@@ -382,6 +712,15 @@ int main(void)
     run("tick wrap and electrical GRANT loopback is not peer traffic",tick_wrap_and_loopback);
     run("invalid APIs and local ACK cannot bypass guard",invalid_api_and_guard);
     run("post-unlock error is propagated before offer, historical faults stay diagnostic",post_unlock_fault_health);
+    run("one FE plus latched time fault cannot repeat clean-RX HAL recovery",time_fault_no_recovery_storm);
+    run("clock retry with clean RX is not transport backlog",clock_retry_is_not_rx_backlog);
+    run("new RX pending gets its own9/10ms timer after time fault, including wrap",fresh_rx_backlog_after_time_fault);
+    run("sliced HELLO and STOP/REPORT orders never commit an unfinished cut",sliced_stop_report_orders);
+    run("transaction defer, partial expiry, retained backlog timer and one recovery",sliced_transaction_and_backlog);
+    run("four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot",cancel_origins);
+    run("clean DONE246 is retained before POST defer; new252 episode expires262",clean_done_before_deferred_post);
+    run("continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline",continuous_obstruction_not_progress);
+    run("DONE needs fresh clean evidence; arrivals afterward cannot bypass commit",done_requires_fresh_clean_evidence);
     printf("RESULT: %u grant-link tests passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

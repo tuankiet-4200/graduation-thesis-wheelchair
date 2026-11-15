@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include "uart_parser.h"
+#include "work_hooks.h"
 
 #define UT_RX_CAPACITY 256u
 #define UT_TX_EVENTS 4u
@@ -18,8 +19,16 @@ typedef enum { UT_EVENT_START, UT_EVENT_TC, UT_EVENT_FAIL } ut_event_type_t;
 enum {
     UT_FAULT_RX_HW = 1u, UT_FAULT_RX_OVERFLOW = 2u, UT_FAULT_RX_ARM = 4u,
     UT_FAULT_TX_START = 8u, UT_FAULT_TX_TIMEOUT = 16u,
-    UT_FAULT_EVENTS = 32u, UT_FAULT_GENERATION = 64u, UT_FAULT_CANCEL = 128u
+    UT_FAULT_EVENTS = 32u, UT_FAULT_GENERATION = 64u, UT_FAULT_CANCEL = 128u,
+    UT_FAULT_BUDGET = 256u
 };
+typedef enum { UT_POLL_DONE, UT_POLL_YIELD, UT_POLL_FAULT } ut_poll_result_t;
+typedef struct {
+    uint32_t slices, yields, defers, faults, bytes, frames;
+    uint32_t last_bytes, last_frames, max_bytes;
+    uint32_t start_failures, queue_timeouts, active_timeouts, late_tc_timeouts;
+    uint32_t recovery_causes[9]; /* bit-indexed NEW recovery episodes */
+} ut_slice_status_t;
 typedef struct {
     uint64_t transfer_id, application_generation, epoch;
     uint32_t seq;
@@ -116,8 +125,11 @@ typedef struct {
     bool recovering, offline;
     uint32_t recovery_at_ms;
     ut_stats_t stats;
+    uint32_t active_fault_reasons;
     ut_commit_clock_fn commit_clock;
     ut_cycles_fn commit_cycles;
+    work_hooks_t work;
+    ut_slice_status_t slice;
 } uart_transport_t;
 
 ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
@@ -126,7 +138,10 @@ ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
  * a grant permission. M3.3 must supply and route the real engine token itself. */
 ut_result_t ut_send(uart_transport_t *u, const proto_packet_t *p,
                     uint64_t application_generation, ut_ticket_t *ticket);
-void ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget);
+ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget);
+/* Startup-only; engine/hook context must outlive this transport. NULL pair
+ * selects legacy diagnostic behavior; target runtime always installs a pair. */
+void ut_set_work_hooks(uart_transport_t *u, work_hooks_t hooks);
 bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event);
 ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress);
 /* Main-only before polling, overrides legacy decoded callback when non-NULL.

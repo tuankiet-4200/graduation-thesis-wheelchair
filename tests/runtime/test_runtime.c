@@ -9,12 +9,27 @@ typedef struct {
     rt_clock_t time;
     rt_io_t init, read;
     uint32_t words[3], init_calls, read_calls, stop_calls;
+    uint32_t read_delay_ms, expect_runs;
+    runtime_foundation_t *owner;
+    uint32_t service_delay_ms, seen_runs;
 } fake_t;
-static rt_clock_t clock_read(void *p) { return ((fake_t *)p)->time; }
+static rt_clock_t clock_read(void *p)
+{
+    fake_t *f=p;
+    if (f->owner!=NULL && f->owner->status.safety_runs!=f->seen_runs) {
+        f->seen_runs=f->owner->status.safety_runs;
+        f->time.ms+=f->service_delay_ms;
+        f->time.cycles+=f->service_delay_ms*16000u;
+    }
+    return f->time;
+}
 static rt_io_t rng_init(void *p) { fake_t *f=p; ++f->init_calls; return f->init; }
 static rt_io_t rng_read(void *p,uint32_t *word)
 {
     fake_t *f=p; uint32_t index=f->read_calls++;
+    if (f->owner!=NULL) CHECK(f->owner->status.safety_runs==f->expect_runs);
+    f->time.ms+=f->read_delay_ms;
+    f->time.cycles+=f->read_delay_ms*16000u;
     if(f->read==RT_IO_OK) { CHECK(index<3); *word=f->words[index]; }
     return f->read;
 }
@@ -55,10 +70,12 @@ static void cadence(void)
 {
     runtime_foundation_t r; fake_t f; setup(&r,&f); seed_ready(&r,&f);
     for(unsigned i=3;i<10000;++i) advance(&r,&f,1);
-    CHECK(r.status.safety_runs==2000 && r.status.max_safety_ms==5 && r.status.max_step_ms==1);
+    CHECK(r.status.safety_runs==2500 && r.status.max_safety_ms==4 && r.status.max_step_ms==1);
     CHECK(r.status.elapsed_ms==10000 && r.status.time_faults==0 && f.read_calls==3);
     CHECK(r.status.motor_disabled==1);
-    puts("TRACE seed=8877665511223344 active_epoch=8877665511223345, transport retained, 2000 scheduled ticks in 10000 simulated ms");
+    CHECK(r.service.starts==2500 && r.service.last_interval_ms==4);
+    CHECK(r.service.max_interval_cycles==64000 && r.service.over_max_cycles==0);
+    puts("TRACE seed=8877665511223344 active_epoch=8877665511223345, transport retained, 2500 scheduled ticks in 10000 simulated ms");
 }
 static void rng_errors(void)
 {
@@ -105,7 +122,7 @@ static void wraps_regression(void)
     runtime_foundation_t r; fake_t f; setup(&r,&f);
     f.time.ms=UINT32_MAX-2u; f.time.cycles=UINT32_MAX-20000u;
     CHECK(start(&r,&f)); for(unsigned i=0;i<12;++i) advance(&r,&f,1);
-    CHECK(r.status.time_faults==0 && r.status.epoch_result==RT_OK && r.status.safety_runs==2);
+    CHECK(r.status.time_faults==0 && r.status.epoch_result==RT_OK && r.status.safety_runs==3);
     --f.time.ms; rt_poll(&r); safe();
     CHECK((r.status.time_faults&RT_TIME_REGRESSION)!=0 && r.status.active_epoch==0);
     CHECK((r.status.fault_mask&SF_FAULT_TIMEBASE)!=0);
@@ -152,7 +169,7 @@ static void config_debug_invalid(void)
     runtime_foundation_t r; fake_t f; setup(&r,&f); rt_port_t p=port(&f); rt_config_t c=rt_default_config();
     CHECK(!rt_start(NULL,&p,c) && !rt_start(&r,NULL,c));
     c.period_ms=0; CHECK(!rt_start(&r,&p,c));
-    c=rt_default_config(); c.max_safety_interval_ms=4; CHECK(!rt_start(&r,&p,c));
+    c=rt_default_config(); c.max_safety_interval_ms=3; CHECK(!rt_start(&r,&p,c));
     rt_poll(NULL); rt_poll(&r); CHECK(f.init_calls==0);
     f.time.valid=false; CHECK(!start(&r,&f)); safe();
     CHECK(r.status.rng_init==RT_CLOCK_ERROR && f.init_calls==0 && (r.status.time_faults&RT_TIME_INVALID)!=0);
@@ -168,6 +185,58 @@ static void configurable_period(void)
     CHECK(rt_start(&r,&p,c));
     for(unsigned i=0;i<12;++i) advance(&r,&f,1);
     CHECK(r.status.safety_runs==6 && r.status.max_safety_ms==2 && r.status.time_faults==0);
+}
+static void rng_safety_priority(void)
+{
+    runtime_foundation_t r; fake_t f; setup(&r,&f);
+    f.read=RT_IO_BUSY; CHECK(start(&r,&f));
+    f.owner=&r; f.expect_runs=1; f.read_delay_ms=2;
+    f.time.ms=4; f.time.cycles=64000; rt_poll(&r);
+    /* The callback itself asserts that due Safety ran BEFORE housekeeping. */
+    CHECK(f.read_calls==1 && r.service.entry_ms==4 && f.time.ms==6);
+    CHECK(r.status.safety_runs==1 && r.status.time_faults==0);
+    f.expect_runs=2; f.read_delay_ms=6;
+    f.time.ms=8; f.time.cycles=128000; rt_poll(&r);
+    CHECK(r.status.safety_runs==3 && r.service.entry_ms==14);
+    CHECK(r.status.first_deadline.last_safety_tick_ms==8 && r.status.first_deadline.now_ms==14);
+    CHECK(r.status.first_deadline.safety_interval_ms==6 && r.status.missed_deadlines==1);
+    CHECK(r.status.time_faults==RT_TIME_DEADLINE && r.status.active_epoch==0);
+    CHECK(r.status.epoch_result==RT_CLOCK_ERROR && r.service.over_max_cycles==1);
+    safe();
+    /* A callback crossing the release, but not maximum, is serviced before
+     * rt_poll returns to the UART caller. No periodic work at a false stamp. */
+    setup(&r,&f); f.read=RT_IO_BUSY; CHECK(start(&r,&f));
+    f.time.ms=3; f.time.cycles=48000; f.read_delay_ms=1; rt_poll(&r);
+    CHECK(r.status.safety_runs==1 && r.last_safety_tick==4 && r.service.entry_cycles==64000);
+    CHECK(r.status.time_faults==0);
+    safe();
+    /* Synthetic 4ms service costs can defer every RNG read. The expired
+     * startup attempt must still fail closed instead of staying PENDING. */
+    setup(&r,&f); f.read=RT_IO_BUSY; CHECK(start(&r,&f));
+    f.owner=&r; f.service_delay_ms=4;
+    f.time.ms=4; f.time.cycles=64000; rt_poll(&r); rt_poll(&r);
+    CHECK(f.read_calls==0 && r.status.epoch_result==RT_RNG_TIMEOUT);
+    CHECK(r.status.active_epoch==0 && r.status.time_faults==0);
+    safe();
+}
+static void service_timing_observation(void)
+{
+    runtime_foundation_t r; fake_t f; setup(&r,&f); seed_ready(&r,&f);
+    advance(&r,&f,1); /* first periodic service at HAL4 / DWT64000 */
+    CHECK(r.service.starts==1 && r.service.last_interval_cycles==0);
+    f.time.ms=9; f.time.cycles=144001; rt_poll(&r);
+    CHECK(r.service.last_interval_ms==5 && r.service.last_interval_cycles==80001);
+    CHECK(r.service.over_max_cycles==1 && r.status.time_faults==0 && r.status.missed_deadlines==0);
+    f.time.ms=15; f.time.cycles=240001; rt_poll(&r);
+    CHECK(r.service.last_interval_ms==6 && r.service.max_interval_cycles==96000);
+    CHECK(r.service.over_max_cycles==2 && r.status.time_faults==RT_TIME_DEADLINE);
+    safe();
+    setup(&r,&f); f.read=RT_IO_BUSY;
+    f.time.ms=UINT32_MAX-5u; f.time.cycles=UINT32_MAX-90000u;
+    CHECK(start(&r,&f)); advance(&r,&f,4); advance(&r,&f,4);
+    CHECK(r.service.starts==2 && r.service.last_interval_ms==4 && r.service.last_interval_cycles==64000);
+    CHECK(r.service.max_interval_cycles==64000 && r.status.time_faults==0);
+    safe();
 }
 static void first_deadline_boundaries(void)
 {
@@ -187,7 +256,7 @@ static void first_deadline_boundaries(void)
             CHECK(first.last_safety_tick_ms==0 && first.last_safety_cycles==0);
             CHECK(first.poll_delta_ms==interval-3u && first.poll_delta_cycles==(interval-3u)*16000u);
             CHECK(first.safety_delta_cycles==interval*16000u && first.now_cycles==interval*16000u);
-            CHECK(first.period_ms==5 && first.deadline_ms==5 && first.poll_number==4);
+            CHECK(first.period_ms==4 && first.deadline_ms==5 && first.poll_number==4);
             CHECK(first.safety_runs_before==0 && first.words_read==3 && first.debug_attached==1);
             CHECK(r.status.missed_deadlines==1 && r.status.time_faults==16);
             CHECK(r.status.epoch_result==RT_OK && r.status.active_epoch==0 && r.status.fault_mask==20);
@@ -204,23 +273,23 @@ static void first_deadline_boundaries(void)
 static void quantized_gap_and_dwt_wrap(void)
 {
     runtime_foundation_t r; fake_t f; setup(&r,&f); seed_ready(&r,&f);
-    advance(&r,&f,1); /* last poll at4, no Safety service at tick5 */
+    f.time.cycles=62400; rt_poll(&r); /* poll at HAL3, before cadence4 */
     f.time.ms=6; f.time.cycles=6u*16000u; rt_poll(&r); safe();
-    CHECK(r.status.first_deadline.safety_interval_ms==6 && r.status.first_deadline.poll_delta_ms==2);
-    CHECK(r.status.first_deadline.poll_delta_cycles==32000 && r.status.max_safety_ms==6);
+    CHECK(r.status.first_deadline.safety_interval_ms==6 && r.status.first_deadline.poll_delta_ms==3);
+    CHECK(r.status.first_deadline.poll_delta_cycles==33600 && r.status.max_safety_ms==6);
     /* Raw modulo timestamp oracle across both tick and cycle wraps. */
     setup(&r,&f); f.time.ms=UINT32_MAX-2u; f.time.cycles=UINT32_MAX-100u;
-    CHECK(start(&r,&f)); advance(&r,&f,4); advance(&r,&f,3);
+    CHECK(start(&r,&f)); advance(&r,&f,3); advance(&r,&f,4);
     rt_deadline_snapshot_t first=r.status.first_deadline;
     CHECK(first.now_ms==4 && first.last_safety_tick_ms==UINT32_MAX-2u);
-    CHECK(first.safety_interval_ms==7 && first.poll_delta_ms==3);
+    CHECK(first.safety_interval_ms==7 && first.poll_delta_ms==4);
     CHECK(first.now_cycles==111899 && first.last_safety_cycles==UINT32_MAX-100u);
-    CHECK(first.poll_delta_cycles==48000 && first.safety_delta_cycles==112000);
+    CHECK(first.poll_delta_cycles==64000 && first.safety_delta_cycles==112000);
     /* A later deadline must refer to the previous scheduled sample, not boot. */
-    setup(&r,&f); seed_ready(&r,&f); advance(&r,&f,2); advance(&r,&f,4); advance(&r,&f,2);
-    CHECK(r.status.first_deadline.last_safety_tick_ms==5 && r.status.first_deadline.now_ms==11);
-    CHECK(r.status.first_deadline.safety_interval_ms==6 && r.status.first_deadline.poll_delta_ms==2);
-    CHECK(r.status.first_deadline.safety_runs_before==1 && r.status.first_deadline.last_safety_cycles==80000);
+    setup(&r,&f); seed_ready(&r,&f); advance(&r,&f,1); advance(&r,&f,3); advance(&r,&f,3);
+    CHECK(r.status.first_deadline.last_safety_tick_ms==4 && r.status.first_deadline.now_ms==10);
+    CHECK(r.status.first_deadline.safety_interval_ms==6 && r.status.first_deadline.poll_delta_ms==3);
+    CHECK(r.status.first_deadline.safety_runs_before==1 && r.status.first_deadline.last_safety_cycles==64000);
 }
 static void deadline_with_drift(void)
 {
@@ -270,21 +339,21 @@ static void attached_uart_foundation(void)
         CHECK(r.status.motor_disabled==1 && g_stm32_app_status.motor_enabled==0);
     }
     CHECK(io.starts==1 && g_stm32_app_status.reserved_grants==1);
-    CHECK(r.status.time_faults==0 && r.status.safety_runs==2 && r.status.max_safety_ms==5);
+    CHECK(r.status.time_faults==0 && r.status.safety_runs==2 && r.status.max_safety_ms==4);
     CHECK(g_stm32_grant_status.starts==1 && g_stm32_grant_status.completions==1);
     CHECK(g_stm32_app_status.active_faults==36 && g_stm32_app_status.armed==0);
-    f.time.ms=17; f.time.cycles=272000; rt_poll(&r);
+    f.time.ms=15; f.time.cycles=240000; rt_poll(&r);
     CHECK(r.status.first_deadline.valid==1 && r.status.first_deadline.safety_interval_ms==7);
-    CHECK(r.status.first_deadline.poll_delta_ms==7 && r.status.first_deadline.poll_delta_cycles==112000);
+    CHECK(r.status.first_deadline.poll_delta_ms==5 && r.status.first_deadline.poll_delta_cycles==80000);
     CHECK(r.status.active_epoch==0 && r.status.epoch_result==RT_OK && r.status.motor_disabled==1);
     CHECK(g_stm32_app_status.active_faults==52);
-    puts("TRACE foundation+app+UT: 5ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0");
+    puts("TRACE foundation+app+UT: 4ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0");
 }
 static void run(const char *name,void(*test)(void)) { test(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
     puts("M3.3A fake RNG and HAL-ms/core-cycle clock; no hardware measurements");
-    run("RNG discard/continuous test, seed contract, bounded 5ms cadence",cadence);
+    run("RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence",cadence);
     run("RNG init/read failures and no automatic retry",rng_errors);
     run("RNG deadline 9/10ms, no late data acceptance",rng_timeout);
     run("zero epoch and repeated adjacent RNG words",invalid_material);
@@ -294,8 +363,10 @@ int main(void)
     run("reinitialization refused, reset requires fresh words, transport retained",reset_reinit);
     run("invalid configuration/clock and debugger-labelled diagnostics",config_debug_invalid);
     run("configurable period and lateness limit",configurable_period);
+    run("due Safety before RNG; post-housekeeping release/deadline check",rng_safety_priority);
+    run("periodic dispatch HAL/DWT intervals, quantization and wrap",service_timing_observation);
     run("5/6/7ms first-deadline snapshot, safe epoch and immutable evidence",first_deadline_boundaries);
-    run("poll4->6, raw DWT/HAL wrap and previous Safety sample",quantized_gap_and_dwt_wrap);
+    run("poll3.9->6, raw DWT/HAL wrap and previous Safety sample",quantized_gap_and_dwt_wrap);
     run("snapshot retains simultaneous drift and debugger has no exemption",deadline_with_drift);
     run("M3.3B attached UART keeps one Safety cadence and first-fault evidence",attached_uart_foundation);
     printf("RESULT: %u runtime tests passed, 0 failed, %u checks\n",tests,checks);

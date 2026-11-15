@@ -19,3 +19,7 @@ test: build/test_rx_commit
 	./build/test_rx_commit
 sanitize: build/test_rx_commit_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_rx_commit_sanitize
+
+HEADERS += ../../firmware/stm32_controller/Core/Inc/work_hooks.h
+
+HEADERS += ../../firmware/stm32_controller/Core/Inc/rx_backlog_trace.h

@@ -1,5 +1,7 @@
 #include "stm32_uart2.h"
 #include "stm32_app.h"
+#include "uart_profile.h"
+#include "rx_backlog_trace.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +12,10 @@ static unsigned long checks;
 } } while (0)
 
 USART_TypeDef fake_usart2;
+#if STM32_UART_PROFILE
+DWT_Type profile_dwt={.CTRL=1};
+uint32_t SystemCoreClock=16000000;
+#endif
 static UART_HandleTypeDef uart;
 static uint32_t clock_ms, primask, pending_irq, starts, arms, aborts, resets, inits;
 static bool irq_enabled=true, inject_at_unlock, defer_abort;
@@ -126,6 +132,10 @@ static int runtime_binding(void)
     uart=(UART_HandleTypeDef){.Instance=USART2,
         .Init={115200,UART_WORDLENGTH_8B,UART_STOPBITS_1,UART_PARITY_NONE,UART_MODE_TX_RX,UART_HWCONTROL_NONE}};
     stm32_uart2_init(&uart);
+    CHECK(g_usart2_status.publications==1 && g_usart2_status.published_at_ms==0);
+    CHECK(g_usart2_status.native_counters!=NULL && g_usart2_status.native_slice!=NULL);
+    ut_stats_t boot_counters=g_usart2_status.counters;
+    ut_slice_status_t boot_slice=g_usart2_status.slice;
     for(uint32_t t=0;t<=200;++t) runtime_step(t);
     CHECK(starts==0 && g_stm32_grant_status.offers==0);
     proto_packet_t hello={.version=1,.type=PROTO_BRIDGE_HELLO,.source=PROTO_BRIDGE};
@@ -137,7 +147,7 @@ static int runtime_binding(void)
     clock_ms=204;
     for(size_t i=0;i<n;++i) receive(copy[i]);
     tc(); runtime_step(205);
-    CHECK(g_stm32_grant_status.completions==1 && g_usart2_status.counters.rx_rejected==1);
+    CHECK(g_stm32_grant_status.completions==1 && g_usart2_status.native_counters->rx_rejected==1);
     CHECK(g_stm32_grant_status.rx_hello==1 && g_stm32_grant_status.reports_staged==0);
     proto_packet_t r={.version=1,.type=PROTO_REPORT,.source=PROTO_GESTURE,
         .epoch=UINT64_C(0x1122334455667789),.seq=0};
@@ -151,7 +161,24 @@ static int runtime_binding(void)
     runtime_packet(r); runtime_step(207);
     CHECK(g_stm32_grant_status.rx_stop==1 && g_stm32_grant_status.reports_rejected==1);
     clock_ms=208; uart.ErrorCode=HAL_UART_ERROR_ORE; fake_usart2.SR=USART_SR_ORE;
+#if STM32_UART_PROFILE
+    fake_usart2.SR|=USART_SR_FE; fake_usart2.CR1=0x123; fake_usart2.CR3=0x456; fake_usart2.BRR=0x8b;
+#endif
     stm32_uart2_irq_begin(); HAL_UART_ErrorCallback(&uart); stm32_uart2_irq_end(); runtime_step(208);
+#if STM32_UART_PROFILE
+    CHECK(g_uart_profile.first_hello.at.seen && g_uart_profile.first_hello.at.ms==201);
+    CHECK(g_uart_profile.first_hello.bridge_id==hello.body.hello.bridge_boot_id);
+    CHECK(g_uart_profile.first_fe.at.seen && g_uart_profile.first_fe.at.ms==208);
+    CHECK(g_uart_profile.first_fe.sr==(USART_SR_ORE|USART_SR_FE));
+    CHECK(g_uart_profile.first_fe.cr1==0x123 && g_uart_profile.first_fe.cr3==0x456 && g_uart_profile.first_fe.brr==0x8b);
+    CHECK(g_uart_profile.first_fe.recoveries==0 && fake_usart2.SR==0);
+    CHECK(g_uart_profile.first_recovery.event.enter.ms==208 && g_uart_profile.first_recovery.event.exit.ms==208);
+    CHECK(g_uart_profile.first_recovery.recoveries_after==1 && g_uart_profile.first_recovery.quiesce_calls==1);
+    CHECK(g_uart_profile.first_recovery.rearm.exit.seen && g_uart_profile.first_rx_ready.seen);
+    up_uart_t profile=g_uart_profile.bank[g_uart_profile.last_index];
+    CHECK(profile.ut_path==2 && profile.span_calls[UP_UT]==1 && profile.span_calls[UP_GL]==1);
+    CHECK(profile.span_calls[UP_PUBLISH]==0 && profile.span_calls[UP_HAL_ABORT]==1 && profile.span_calls[UP_HAL_INIT]==1);
+#endif
     CHECK(aborts==1 && resets==1 && g_stm32_grant_status.recovery_sessions==1);
     CHECK(g_stm32_grant_status.hello_seen==0 && g_stm32_app_status.epoch==UINT64_C(0x112233445566778a));
     clock_ms=209; runtime_packet(hello);
@@ -160,12 +187,58 @@ static int runtime_binding(void)
     HAL_UART_TxCpltCallback(&uart); /* No IRQ token: cannot retire active TX. */
     CHECK(tx_storage!=NULL); clock_ms=225; tc(); runtime_step(225);
     CHECK(g_stm32_grant_status.completions==2 && g_stm32_grant_status.guard_violations==0);
+    CHECK(g_usart2_status.publications==1 && g_usart2_status.published_at_ms==0);
+    ut_stats_t copied_counters=g_usart2_status.counters;
+    ut_slice_status_t copied_slice=g_usart2_status.slice;
+    CHECK(memcmp(&boot_counters,&copied_counters,sizeof boot_counters)==0);
+    CHECK(memcmp(&boot_slice,&copied_slice,sizeof boot_slice)==0);
+    CHECK(g_usart2_status.native_counters->rx_bytes>0 && g_usart2_status.native_counters->tx_start==2);
+    CHECK(g_usart2_status.native_counters->tx_tc==2 && g_usart2_status.native_counters->recoveries==1);
+    CHECK(g_usart2_status.native_slice->slices>0 && g_usart2_status.native_slice->frames>0 &&
+        g_usart2_status.native_slice->recovery_causes[0]==1);
     printf("RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, %lu checks\n",checks);
     return EXIT_SUCCESS;
 }
 
+#if STM32_RX_BACKLOG_TRACE
+static wb_result_t trace_allow(void *p,wb_phase_t phase) { (void)p; (void)phase; return WB_ALLOW; }
+static bool trace_end(void *p,wb_phase_t phase) { (void)p; (void)phase; return true; }
+static int trace_binding(void)
+{
+    rbt_reset(); /* Same early, unbound reset as main, before runtime seed. */
+    CHECK(g_stm32_rx_trace.enabled==0 && g_stm32_rx_trace.count==0);
+    clock_ms=44; stm32_app_init(44); sf_result_t boot;
+    CHECK(stm32_app_runtime_seed(UINT64_C(0x1122334455667788),44,&boot)==SF_OK);
+    uart=(UART_HandleTypeDef){.Instance=USART2,
+        .Init={115200,UART_WORDLENGTH_8B,UART_STOPBITS_1,UART_PARITY_NONE,UART_MODE_TX_RX,UART_HWCONTROL_NONE}};
+    stm32_uart2_init(&uart);
+    CHECK(g_stm32_rx_trace.enabled==0); /* UART init alone must not bind trace. */
+    g_stm32_rx_trace.records[RBT_CAPACITY-1u].serial=789; /* Late-clear canary. */
+    stm32_uart2_set_work_hooks((work_hooks_t){NULL,trace_allow,trace_end});
+    CHECK(g_stm32_rx_trace.records[RBT_CAPACITY-1u].serial==789);
+    CHECK(g_stm32_rx_trace.enabled==1 && g_stm32_rx_trace.frozen==0);
+    clock_ms=46; receive(0); receive(2); receive(1);
+    fake_usart2.SR=USART_SR_RXNE; fake_usart2.CR1=0x123; fake_usart2.CR3=0x456; fake_usart2.BRR=0x8b;
+    pending_irq=1;
+    stm32_uart2_step(46); clock_ms=53; stm32_uart2_step(53);
+    clock_ms=57; stm32_uart2_step(57);
+    CHECK(g_stm32_rx_trace.frozen==1 && (g_stm32_rx_trace.publish_seq&1u)==0);
+    CHECK(g_stm32_rx_trace.cancel.check_at_ms==57 && g_stm32_rx_trace.cancel.backlog_since_ms==46);
+    CHECK(g_stm32_rx_trace.cancel.hardware.sr==USART_SR_RXNE);
+    CHECK(g_stm32_rx_trace.cancel.hardware.cr1==0x123 && g_stm32_rx_trace.cancel.hardware.cr3==0x456);
+    CHECK(g_stm32_rx_trace.cancel.hardware.brr==0x8b && g_stm32_rx_trace.cancel.hardware.nvic_pending==1);
+    CHECK(fake_usart2.SR==USART_SR_RXNE && pending_irq==1); /* No flag/DR consumption. */
+    CHECK(g_stm32_app_status.motor_enabled==0 && g_stm32_app_status.motor_output_inhibited==1);
+    printf("RESULT: actual UART trace binding/register capture PASS, %lu checks (fake HAL, no DR field)\n",checks);
+    return EXIT_SUCCESS;
+}
+#endif
+
 int main(int argc,char **argv)
 {
+#if STM32_RX_BACKLOG_TRACE
+    if(argc==2 && strcmp(argv[1],"--trace-freeze")==0) return trace_binding();
+#endif
     if(argc==2 && strcmp(argv[1],"--grant-runtime")==0) return runtime_binding();
     puts("M3.2B HAL binding: actual binding + fake HAL, NOT board/HAL driver execution");
     stm32_app_init(0); safe();

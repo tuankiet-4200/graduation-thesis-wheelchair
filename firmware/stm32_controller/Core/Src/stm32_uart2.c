@@ -1,6 +1,8 @@
 #include "stm32_uart2.h"
 #include "stm32_app.h"
 #include "stm32_runtime.h"
+#include "uart_profile.h"
+#include "rx_backlog_trace.h"
 
 static uart_transport_t transport;
 static usart2_loopback_t loopback;
@@ -11,6 +13,10 @@ static volatile uint64_t hardware_tx_id;
 static uint64_t irq_tx_id;
 static volatile bool in_uart_irq, abort_done;
 static bool abort_requested, initialized;
+/* Main-only. Every entry point that can mutate loopback/fault_test marks this
+ * before calling it. ISR callbacks only mutate the separate test flags/diag.
+ * Mode1 still publishes the entire test snapshot on every step. */
+static bool test_diagnostics_dirty = true;
 /* Main publishes flags/64-bit ID under PRIMASK; UART ISR consumes them. */
 static volatile bool test_drop_tc, test_pause_rx_once, test_rx_paused;
 static volatile uint64_t test_late_id;
@@ -44,6 +50,7 @@ static ut_port_result_t port_tx(void *context, const uint8_t *data, size_t n, ui
 {
     (void)context;
     if (n == 0 || n > PROTO_UART_MAX || handle == NULL) return UT_PORT_ERROR;
+    if (fault_test.status.state==UFI_RUNNING) test_diagnostics_dirty=true;
     if (ufi_tx_view(&fault_test,id,&data,&n) != UT_PORT_OK) return UT_PORT_ERROR;
     if (n == 0 || n > PROTO_UART_MAX) return UT_PORT_ERROR;
     hardware_tx_id = id; /* IRQs masked until START state/event are published. */
@@ -63,7 +70,9 @@ static ut_port_result_t port_tx(void *context, const uint8_t *data, size_t n, ui
 static ut_port_result_t port_rx(void *context)
 {
     (void)context;
+    UP_CALL(up_arm_begin());
     HAL_StatusTypeDef status = HAL_UART_Receive_IT(handle, &rx_byte, 1);
+    UP_CALL(up_arm_end((uint32_t)status));
     if (status == HAL_OK) HAL_NVIC_EnableIRQ(USART2_IRQn);
     return status == HAL_OK ? UT_PORT_OK : status == HAL_BUSY ? UT_PORT_BUSY : UT_PORT_ERROR;
 }
@@ -82,12 +91,14 @@ static ut_port_result_t quiesce_result(ut_port_result_t result, uint32_t start)
     uint32_t elapsed=HAL_GetTick()-start;
     g_usart2_test_diag.quiesce_last_ms=elapsed;
     if(elapsed>g_usart2_test_diag.quiesce_max_ms) g_usart2_test_diag.quiesce_max_ms=elapsed;
+    UP_CALL(up_quiesce_end((uint32_t)result));
     return result;
 }
 
 static ut_port_result_t port_quiesce(void *context)
 {
     (void)context;
+    UP_CALL(up_span_begin(UP_QUIESCE));
     uint32_t start=HAL_GetTick();
     ++g_usart2_test_diag.quiesce_calls;
     g_usart2_test_diag.quiesce_primask_last=__get_PRIMASK();
@@ -104,7 +115,14 @@ static ut_port_result_t port_quiesce(void *context)
         abort_done = false;
         abort_requested = true;
         port_unlock(NULL, key);
+#if STM32_UART_PROFILE
+        up_span_begin(UP_HAL_ABORT);
+        HAL_StatusTypeDef aborted=HAL_UART_Abort_IT(handle);
+        (void)up_span_end(UP_HAL_ABORT);
+        if (aborted != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
+#else
         if (HAL_UART_Abort_IT(handle) != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
+#endif
     }
     if (!abort_done) return quiesce_result(UT_PORT_BUSY,start);
     /* No DMA is allowed by this binding. Abort callback retires HAL buffer
@@ -113,7 +131,14 @@ static ut_port_result_t port_quiesce(void *context)
     __HAL_RCC_USART2_FORCE_RESET();
     __HAL_RCC_USART2_RELEASE_RESET();
     HAL_NVIC_ClearPendingIRQ(USART2_IRQn);
+#if STM32_UART_PROFILE
+    up_span_begin(UP_HAL_INIT);
+    HAL_StatusTypeDef restored=HAL_UART_Init(handle);
+    (void)up_span_end(UP_HAL_INIT);
+    if (restored != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
+#else
     if (HAL_UART_Init(handle) != HAL_OK) return quiesce_result(UT_PORT_ERROR,start);
+#endif
     abort_requested = false;
     /* UART IRQ remains disabled until core flush/restart + successful arm_rx.
      * Global interrupts were enabled for all HAL abort/reset/init operations. */
@@ -122,6 +147,7 @@ static ut_port_result_t port_quiesce(void *context)
 
 static void publish(void)
 {
+    UP_CALL(up_span_begin(UP_PUBLISH));
     ut_stats_t stats;
     ut_rx_cut_t cut = ut_rx_cut(&transport);
     ut_snapshot(&transport, &stats);
@@ -134,19 +160,29 @@ static void publish(void)
     g_usart2_status.parser_discard_partial = cut.discard_partial ? 1u : 0u;
     g_usart2_status.tx_state = transport.tx_state;
     g_usart2_status.counters = stats;
-    g_usart2_status.loopback_state = loopback.state;
-    g_usart2_status.loopback_error = loopback.error;
-    g_usart2_status.loopback_verified = loopback.verified;
-    g_usart2_status.loopback_mask = loopback.verified_mask;
-    g_usart2_status.loopback_tx_start = loopback.tx_starts;
-    g_usart2_status.loopback_tx_tc = loopback.tx_completes;
+    g_usart2_status.slice = transport.slice;
+    if (test_diagnostics_dirty || stm32_app_uart_tests_allowed()) {
+        g_usart2_status.loopback_state = loopback.state;
+        g_usart2_status.loopback_error = loopback.error;
+        g_usart2_status.loopback_verified = loopback.verified;
+        g_usart2_status.loopback_mask = loopback.verified_mask;
+        g_usart2_status.loopback_tx_start = loopback.tx_starts;
+        g_usart2_status.loopback_tx_tc = loopback.tx_completes;
+        g_usart2_fault_status=fault_test.status;
+        test_diagnostics_dirty=false;
+    }
+    /* This legacy loopback field also counts runtime RX while LB is idle. */
     g_usart2_status.loopback_rx_bytes = stats.rx_bytes - loopback.baseline.rx_bytes;
-    g_usart2_fault_status=fault_test.status;
+    ++g_usart2_status.publications;
+    g_usart2_status.published_at_ms=HAL_GetTick();
+    UP_CALL((void)up_span_end(UP_PUBLISH));
 }
 
 static void packet_rx(void *context, const proto_packet_t *packet)
 {
     (void)context;
+    if (fault_test.status.state==UFI_RUNNING || loopback.state==LB_RUNNING)
+        test_diagnostics_dirty=true;
     if(fault_test.status.state==UFI_RUNNING) ufi_packet(&fault_test,packet);
     else lb_packet(&loopback,packet);
 }
@@ -184,24 +220,59 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
         uart->Init.BaudRate != 115200 || uart->Init.WordLength != UART_WORDLENGTH_8B ||
         uart->Init.StopBits != UART_STOPBITS_1 || uart->Init.Parity != UART_PARITY_NONE ||
         uart->Init.Mode != UART_MODE_TX_RX || uart->Init.HwFlowCtl != UART_HWCONTROL_NONE) return;
+    UP_CALL(up_adapter_begin());
     handle = uart;
     lb_init(&loopback);
     ufi_init(&fault_test);
+    test_diagnostics_dirty=true;
     ut_port_t port = {NULL, port_lock, port_unlock, port_now, port_tx, port_rx, port_quiesce, port_pending};
     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
     initialized = true;
     (void)ut_init(&transport, &port, packet_rx, NULL);
+    g_usart2_status.native_counters=&transport.stats;
+    g_usart2_status.native_slice=&transport.slice;
     ut_configure_commit_clock(&transport,stm32_runtime_commit_clock,stm32_runtime_commit_cycles);
     (void)stm32_app_attach_uart(&transport); /* No-op in isolated diagnostic mode1. */
     g_usart2_status.initialized = 1;
     publish();
+    UP_CALL(up_adapter_end());
+}
+
+#if STM32_RX_BACKLOG_TRACE
+static rbt_stamp_t trace_stamp(void *context)
+{
+    (void)context;
+    rbt_stamp_t s={.cycles=DWT->CYCCNT,.ms=HAL_GetTick()};
+    s.cycles_valid=(DWT->CTRL&(DWT_CTRL_CYCCNTENA_Msk|DWT_CTRL_NOCYCCNT_Msk))==DWT_CTRL_CYCCNTENA_Msk;
+    return s;
+}
+static void trace_hardware(void *context, rbt_hardware_t *out)
+{
+    UART_HandleTypeDef *uart=context;
+    out->sr=uart->Instance->SR; /* NEVER read DR; HAL remains sole byte consumer. */
+    out->cr1=uart->Instance->CR1; out->cr3=uart->Instance->CR3; out->brr=uart->Instance->BRR;
+    out->nvic_pending=NVIC_GetPendingIRQ(USART2_IRQn); out->valid=1;
+}
+#endif
+
+void stm32_uart2_set_work_hooks(work_hooks_t hooks)
+{
+    if (initialized) ut_set_work_hooks(&transport,hooks);
+    /* Binding only: main reset trace storage before starting Runtime/Safety. */
+    RBT_CALL(if (initialized && !STM32_UART_DIAGNOSTIC_MODE && hooks.begin!=NULL && hooks.end!=NULL)
+        rbt_init(&transport,hooks.context,(rbt_port_t){handle,trace_stamp,trace_hardware}));
 }
 
 void stm32_uart2_step(uint32_t now_ms)
 {
     if (!initialized) return;
+    UP_CALL(up_uart_begin());
+    if (work_begin(&transport.work,WB_UART_ADMIN)!=WB_ALLOW) {
+        UP_CALL(up_uart_end()); return;
+    }
     uint32_t request=g_usart2_fault_command;
     g_usart2_fault_command=0;
+    if (request!=0) test_diagnostics_dirty=true;
     if(request==UFI_CANCEL_KEY) ufi_stop(&fault_test,&transport,UFI_ERROR_CANCEL);
     else if(request!=0) {
         if(!stm32_app_uart_tests_allowed() || request<=UFI_KEY_BASE || request>UFI_KEY_BASE+UFI_ORE || loopback.state==LB_RUNNING ||
@@ -211,6 +282,7 @@ void stm32_uart2_step(uint32_t now_ms)
     }
     uint32_t command = g_usart2_loopback_command;
     g_usart2_loopback_command = 0;
+    if (command!=0) test_diagnostics_dirty=true;
     if (command == LB_START_KEY) {
         if (!stm32_app_uart_tests_allowed() || fault_test.status.state==UFI_RUNNING || lb_start(&loopback, &transport, now_ms) != UT_OK)
             ++g_usart2_status.loopback_commands_rejected;
@@ -219,8 +291,17 @@ void stm32_uart2_step(uint32_t now_ms)
 
     /* Runtime owns this transport's RX and TX events exclusively. Diagnostic
      * loopback/FI never fabricates a Bridge identity on this path. */
-    if (stm32_app_runtime_uart_step()) { publish(); return; }
+    if (!work_end(&transport.work,WB_UART_ADMIN)) { UP_CALL(up_uart_end()); return; }
+    if (stm32_app_runtime_uart_step()) {
+        /* Runtime UART snapshots are initialization-only. Observe native
+         * counters/slice after debugger Suspend; never spend control budget
+         * copying debugger-only state here. Mode1 still publishes below. */
+        UP_CALL(up_uart_end()); return;
+    }
 
+    /* Covers ufi/lb step, TX events and safe-check stop, including transitions
+     * to PASS/FAIL. This fallback is the isolated diagnostic path. */
+    test_diagnostics_dirty=true;
     bool testing=fault_test.status.state==UFI_RUNNING;
     sync_test_actions();
     resume_test_rx(now_ms);
@@ -241,16 +322,18 @@ void stm32_uart2_step(uint32_t now_ms)
         ufi_step(&fault_test,&transport,now_ms);
     } else lb_step(&loopback, &transport, now_ms);
     publish();
+    UP_CALL(up_uart_end());
 }
 
 void stm32_uart2_irq_begin(void)
 {
+    UP_CALL(up_irq_begin(transport.stats.recoveries));
     if (!initialized) return;
     in_uart_irq = true;
     irq_tx_id = hardware_tx_id;
 }
 
-void stm32_uart2_irq_end(void) { in_uart_irq = false; }
+void stm32_uart2_irq_end(void) { in_uart_irq = false; UP_CALL(up_irq_end()); }
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
 {

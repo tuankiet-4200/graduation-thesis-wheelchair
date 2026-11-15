@@ -21,9 +21,11 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "uart_profile.h"
 #include "stm32_app.h"
 #include "stm32_uart2.h"
 #include "stm32_runtime.h"
+#include "rx_backlog_trace.h"
 
 /* USER CODE END Includes */
 
@@ -49,6 +51,7 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 static uint32_t led_transition_ms;
+static work_hooks_t runtime_work;
 static bool led_high;
 
 /* USER CODE END PV */
@@ -113,8 +116,12 @@ int main(void)
 
   /* M3.1 keeps the proven PA5 diagnostic, without blocking the superloop. */
   led_transition_ms = HAL_GetTick();
+  /* Trace RAM clearing precedes Runtime/Safety/RNG time anchors. */
+  RBT_CALL(rbt_reset());
   stm32_runtime_init();
   stm32_uart2_init(&huart2);
+  runtime_work = stm32_runtime_work_hooks();
+  stm32_uart2_set_work_hooks(runtime_work);
   GPIOA->BSRR = (1U << 5);
   led_high = true;
 
@@ -132,14 +139,19 @@ int main(void)
     const uint32_t uart_start_ms = HAL_GetTick();
     const uint32_t uart_start_cycles = DWT->CYCCNT;
     stm32_uart2_step(uart_start_ms);
-    stm32_runtime_note_uart(uart_start_ms, uart_start_cycles);
-
-    if ((uint32_t)(now_ms - led_transition_ms) >= 500U)
+    if (work_begin(&runtime_work, WB_MAIN_AUX) == WB_ALLOW)
     {
-      led_transition_ms = now_ms;
-      led_high = !led_high;
-      GPIOA->BSRR = led_high ? (1U << 5) : (1U << 21);
+      stm32_runtime_note_uart(uart_start_ms, uart_start_cycles);
+
+      if ((uint32_t)(now_ms - led_transition_ms) >= 500U)
+      {
+        led_transition_ms = now_ms;
+        led_high = !led_high;
+        GPIOA->BSRR = led_high ? (1U << 5) : (1U << 21);
+      }
+      (void)work_end(&runtime_work, WB_MAIN_AUX);
     }
+    if (!STM32_UART_DIAGNOSTIC_MODE) stm32_runtime_step(); /* Post-worker Safety checkpoint. */
   }
   /* USER CODE END 3 */
 }
@@ -225,6 +237,7 @@ static void MX_USART2_UART_Init(void)
 {
 
   /* USER CODE BEGIN USART2_Init 0 */
+  UP_CALL(up_hw_init_begin());
 
   /* USER CODE END USART2_Init 0 */
 
@@ -244,6 +257,7 @@ static void MX_USART2_UART_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN USART2_Init 2 */
+  UP_CALL(up_hw_init_end());
 
   /* USER CODE END USART2_Init 2 */
 

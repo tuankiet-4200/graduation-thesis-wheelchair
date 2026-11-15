@@ -1118,6 +1118,38 @@ static void invalid_arguments(void)
     mock_motor_apply(NULL, 0, false, SAFE_NONE, 0);
 }
 
+static void cadence4_and5_timestamp_semantics(void)
+{
+    for (uint32_t cadence=4;cadence<=5;++cadence) {
+        for (unsigned wrap=0;wrap<2;++wrap) {
+            uint32_t origin=wrap ? UINT32_MAX-50u : 0u;
+            sim_t s; init(&s,origin); arm(&s);
+            test_grant_t g=move(&s);
+            uint32_t anchor=s.f.live.commands.armed_at;
+            CHECK(anchor==g.start);
+            for (uint32_t age=cadence;age<200;age+=cadence) {
+                at(&s,anchor+age);
+                CHECK(s.f.live.state==SF_MOVING && s.f.live.commands.armed_at==anchor);
+            }
+            at(&s,anchor+199u); CHECK(s.f.motor.output.enabled);
+            at(&s,anchor+200u);
+            CHECK(s.f.live.state==SF_FAULT_LATCHED && s.f.live.reason==SAFE_LINK_TIMEOUT);
+            CHECK(!s.f.motor.output.enabled);
+            for (uint32_t ttl=79;ttl<=80;++ttl) {
+                init(&s,origin); arm(&s); g=next_grant(&s);
+                for (uint32_t age=cadence;age<ttl;age+=cadence) at(&s,g.start+age);
+                at(&s,g.start+ttl);
+                CHECK(send(&s,report(g,TX_ID,PROTO_FORWARD,PROTO_ENABLE_HELD))==
+                      (ttl==79 ? SF_STAGED : SF_REJECT_TOKEN));
+                close_batch(&s);
+                CHECK(s.f.motor.output.enabled==(ttl==79));
+                CHECK(s.f.live.commands.armed_at==(ttl==79 ? g.start : origin+20u));
+            }
+        }
+    }
+    puts("TRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched");
+}
+
 static void run(const char *name, void (*fn)(void))
 {
     fn(); ++tests; printf("PASS %s\n", name);
@@ -1150,6 +1182,7 @@ int main(void)
     run("UT-07/10/11 unarmed/fault binding changes and active E-stop probe", unarmed_and_fault_binding_changes);
     run("UT-06/09/12 conflicting token contents and generation exhaustion", staged_conflicts_and_generation_exhaustion);
     run("invalid API arguments", invalid_arguments);
+    run("cadence4/5 preserve real-time TTL/freshness/timeout across wrap",cadence4_and5_timestamp_semantics);
     printf("RESULT: %u tests passed, 0 failed, %lu checks\n", tests, checks);
     return EXIT_SUCCESS;
 }
