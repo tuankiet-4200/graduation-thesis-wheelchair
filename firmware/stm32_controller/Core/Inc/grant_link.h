@@ -10,6 +10,8 @@ typedef enum {
     GL_CANCEL_TICKET_NOT_LIVE, GL_CANCEL_RX_BACKLOG, GL_CANCEL_ORIGINS
 } gl_cancel_origin_t;
 typedef struct {
+    /* Bookkeeping registration time, not an atomic permission timestamp.
+     * Identity/cursor may describe UT's earlier certified final cut. */
     uint32_t valid, at_ms, generation, cursor, recoveries;
 } gl_clean_observation_t;
 typedef struct {
@@ -21,7 +23,7 @@ typedef struct {
     uint64_t safety_epoch;
     ut_ticket_t ticket;
     ut_rx_cut_t cut; /* Observed cut before request, not an atomic commit cut. */
-    gl_clean_observation_t last_clean; /* Last pre-GL_POST clean observation. */
+    gl_clean_observation_t last_clean; /* Last pre-POST physical episode boundary. */
 } gl_cancel_snapshot_t;
 typedef struct {
     uint32_t version, publish_seq;

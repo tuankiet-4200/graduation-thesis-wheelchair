@@ -144,11 +144,16 @@ static void done_irq_B(void)
     ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
     slices(&s); w.dirty_after_ut=1; poll(&s,50);
     CHECK(s.link.status.last_ut==UT_POLL_DONE && s.uart.head==30 && s.uart.tail==29);
-    CHECK(g_stm32_rx_trace.clean_observations>0 && g_stm32_rx_trace.gl_fresh_rejected==1);
-    CHECK(g_stm32_rx_trace.exits[RBT_EXIT_DONE]==1 && s.link.cancel.last_clean.at_ms==44);
-    CHECK(event_seen(RBT_GL_FRESH,RBT_GL_ENTRY) && event_seen(RBT_GL_DEFER,RBT_GL_POST));
-    w.deny=WB_GL_TX; poll(&s,53); poll(&s,57); frozen(&s,57,46);
-    puts("TRACE B IRQ: exact UT final cut clean50 survives in trace; RX before GL fresh sample -> rejection, not a motion permission");
+    /* D1 now retires old46 using UT's certified boundary50, then arms the
+     * new window50. D2's TAIL-YIELD case above intentionally stays unchanged. */
+    CHECK(s.link.cancel.last_clean.at_ms==50 && s.link.rx_backlog_since==50);
+    CHECK(g_stm32_rx_trace.previous_clean.valid && g_stm32_rx_trace.previous_clean.at.ms==50);
+    CHECK(g_stm32_rx_trace.previous_clean.rx.head==29 && g_stm32_rx_trace.previous_clean.rx.tail==29);
+    CHECK(event_seen(RBT_GL_DEFER,RBT_GL_POST));
+    w.deny=WB_RX_BYTE; poll(&s,53); poll(&s,57);
+    CHECK(!g_stm32_rx_trace.frozen && s.link.cancel.count[3]==0);
+    poll(&s,60); frozen(&s,60,50);
+    puts("TRACE D1 IRQ: certified final clean50 retires46, IRQ starts50, no CANCEL57; CANCEL60; fresh authority still rejected");
 }
 static void peripheral_pending(void)
 {

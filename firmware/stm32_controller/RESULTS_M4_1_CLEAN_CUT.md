@@ -1,5 +1,9 @@
 # M4.1 — Fix missed clean-cut backlog episode
 
+Historical report: phần fresh-only bookkeeping bên dưới đã được bổ sung bởi
+[D1 UT-certified final-cut patch](RESULTS_M4_1_D1_CLEAN_CUT.md). Fresh-cut checks
+cho commit/offer vẫn giữ nguyên; không dùng mô tả cũ để suy ra permission.
+
 SOURCE/HOST/TARGET BUILD VERIFIED. Chưa flash hoặc kiểm thử STM32 bản này.
 
 Đầu vào hardware từ người dùng: HELLO144, Safety missed0/over_max0, Work faults0,

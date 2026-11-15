@@ -297,6 +297,13 @@ static wb_result_t admit(uart_transport_t *u, wb_phase_t phase)
 
 ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
 {
+    return ut_poll_with_final_cut(u,now,rx_budget,NULL);
+}
+
+ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+                                      size_t rx_budget, ut_rx_cut_t *final_cut)
+{
+    if (final_cut!=NULL) *final_cut=(ut_rx_cut_t){0};
     if (u==NULL) return UT_POLL_FAULT;
     UP_CALL(up_span_begin(UP_UT));
     bool sliced=u->work.begin!=NULL || u->work.end!=NULL;
@@ -393,6 +400,9 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
     if (!work_end(&u->work,WB_UT_TAIL)) budget_fault(u,false);
     RBT_CALL(rbt_expect_cut(u,RBT_UT_FINAL));
     ut_rx_cut_t cut=ut_rx_cut(u);
+    /* Keep this exact locked sample, not a second cut after unlock. Caller
+     * storage is main-owned; an IRQ after the sample cannot rewrite it. */
+    if (final_cut!=NULL) *final_cut=cut;
     ut_poll_result_t result=cut.active_fault || cut.offline?UT_POLL_FAULT:
         cut.bytes_pending || cut.parser_partial || cut.discard_partial?UT_POLL_YIELD:UT_POLL_DONE;
     return slice_exit(u,result,result==UT_POLL_FAULT?RBT_EXIT_FAULT:

@@ -139,6 +139,14 @@ ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
 ut_result_t ut_send(uart_transport_t *u, const proto_packet_t *p,
                     uint64_t application_generation, ut_ticket_t *ticket);
 ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget);
+/* Main-only variant: copies the ordinary FINAL locked observation to caller
+ * storage. Zero (ready=false) on ALL early exits, including recovered DONE.
+ * On DONE a clean final_cut certifies a past RX episode boundary ONLY. IRQs
+ * may already have produced new data/faults when this returns. Never use it
+ * for commit/offer permission; those paths must sample and validate afresh.
+ * No certificate for callback clean points followed by TAIL YIELD (D2). */
+ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now_ms,
+                                      size_t rx_budget, ut_rx_cut_t *final_cut);
 /* Startup-only; engine/hook context must outlive this transport. NULL pair
  * selects legacy diagnostic behavior; target runtime always installs a pair. */
 void ut_set_work_hooks(uart_transport_t *u, work_hooks_t hooks);

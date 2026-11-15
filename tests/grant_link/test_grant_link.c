@@ -45,6 +45,7 @@ static void unlock(void *p,uint32_t k)
     case 6: f->uart->offline=true; break;
     case 7: ++f->uart->rx_generation; break;
     case 8: ++f->uart->stats.recoveries; break;
+    case 9: f->pending=true; break; /* RXNE/NVIC pending before ISR delivery. */
     default: CHECK(false); break;
     }
 }
@@ -435,7 +436,7 @@ static void fresh_rx_backlog_after_time_fault(void)
 }
 typedef struct {
     sim_t *s; wb_phase_t active,deny; unsigned closes, dirty_after_ut;
-    bool pending_at_post;
+    bool pending_at_post, byte_before_final;
 } work_t;
 static wb_result_t begin_work(void *p, wb_phase_t phase)
 {
@@ -450,6 +451,10 @@ static bool end_work(void *p, wb_phase_t phase)
     if (phase==WB_GL_CLOSE) ++w->closes;
     if (phase==WB_UT_TAIL && w->dirty_after_ut) {
         w->s->io.dirty_next_pending=w->dirty_after_ut; w->dirty_after_ut=0;
+    }
+    if (phase==WB_UT_TAIL && w->byte_before_final) {
+        w->byte_before_final=false;
+        CHECK(ut_rx_isr(&w->s->uart,1,w->s->io.now));
     }
     w->active=WB_NONE; return true;
 }
@@ -655,6 +660,78 @@ static void continuous_obstruction_not_progress(void)
     CHECK(s.link.cancel.first.at_ms==253 && s.link.cancel.clean_before_post==0);
     puts("TRACE continuous243..253: byte progress, YIELD and invalid traffic cannot restart absolute10ms timer");
 }
+static void final_clean_followed_by_irq_case(bool defer_post)
+{
+    sim_t s; two_completed_hellos(&s);
+    work_t w={.s=&s,.deny=defer_post?WB_GL_POST:WB_NONE};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=245;++t) poll(&s,t);
+    uint32_t accepted=s.link.status.commit.accepted, offers=s.link.status.offers;
+    /* pending() schedules a real RX ISR on unlock of UT's FINAL cut, after
+     * the clean snapshot but before GL can take its next cut. */
+    w.dirty_after_ut=1; poll(&s,246);
+    CHECK(s.link.status.last_ut==UT_POLL_DONE && s.uart.head==88 && s.uart.tail==87);
+    printf("D1 observed after clean246/IRQ: active=%u since=%u last_clean=%u\n",
+           s.link.rx_backlog_active?1u:0u,s.link.rx_backlog_since,s.link.cancel.last_clean.at_ms);
+    CHECK(s.link.status.commit.accepted==accepted && s.link.status.offers==offers && !s.sf.prepared);
+    CHECK(s.sf.batch_open && s.sf.blocked && s.sf.blocked_at==243);
+    /* Keep the NEW byte queued by denying RX_BYTE, then allow POST. The old
+     * implementation wrongly cancels at253, using the OLD start243. */
+    w.deny=WB_RX_BYTE;
+    poll(&s,252); poll(&s,253);
+    printf("D1 observed at253: cancels=%u since=%u\n",s.link.cancel.count[3],s.link.rx_backlog_since);
+    CHECK(s.link.cancel.count[3]==0);
+    CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==246);
+    CHECK(s.link.cancel.last_clean.at_ms==246 && s.link.cancel.last_clean.cursor==87);
+    CHECK(s.link.cancel.post_defer_after_clean==(defer_post?1u:0u));
+    CHECK(s.link.status.commit.accepted==accepted && s.link.status.offers==offers && !s.sf.prepared);
+    poll(&s,255); CHECK(s.link.cancel.count[3]==0);
+    poll(&s,256); CHECK(s.link.cancel.count[3]==1);
+    CHECK(s.link.cancel.first.at_ms==256 && s.link.cancel.first.backlog_since_ms==246);
+    CHECK(s.link.cancel.first.cut.cursor==88 && s.link.cancel.first.cut.bytes_pending);
+    CHECK(s.link.cancel.first.last_clean.cursor==87);
+    poll(&s,257); CHECK(s.uart.stats.recoveries==1);
+    puts("TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256");
+}
+static void final_clean_followed_by_irq(void)
+{
+    final_clean_followed_by_irq_case(false);
+    final_clean_followed_by_irq_case(true);
+}
+static void byte_before_final_still_continuous(void)
+{
+    sim_t s; two_completed_hellos(&s);
+    work_t w={.s=&s,.deny=WB_GL_POST};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=245;++t) poll(&s,t);
+    uint32_t clean=s.link.cancel.clean_before_post;
+    w.byte_before_final=true; poll(&s,246);
+    CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.rx_backlog_since==243);
+    CHECK(s.link.cancel.clean_before_post==clean && s.link.cancel.last_clean.at_ms==104);
+    w.deny=WB_RX_BYTE; poll(&s,252); poll(&s,253);
+    CHECK(s.link.cancel.first.valid && s.link.cancel.first.at_ms==253);
+    CHECK(s.link.cancel.first.backlog_since_ms==243);
+    puts("TRACE byte BEFORE final cut: nonclean YIELD cannot retire243, CANCEL253 remains effective (D2 not changed)");
+}
+static void peripheral_pending_after_final(void)
+{
+    sim_t s; two_completed_hellos(&s);
+    work_t w={.s=&s,.deny=WB_GL_POST};
+    ut_set_work_hooks(&s.uart,(work_hooks_t){&w,begin_work,end_work});
+    inject(&s,hello(BRIDGE),243);
+    for(uint32_t t=243;t<=245;++t) poll(&s,t);
+    uint32_t accepted=s.link.status.commit.accepted, offers=s.link.status.offers;
+    w.dirty_after_ut=9; poll(&s,246);
+    CHECK(s.link.status.last_ut==UT_POLL_DONE && s.uart.head==87 && s.uart.tail==87);
+    CHECK(s.link.rx_backlog_since==246 && s.link.cancel.last_clean.cursor==87);
+    poll(&s,253); CHECK(s.link.cancel.count[3]==0);
+    poll(&s,256); CHECK(s.link.cancel.first.at_ms==256);
+    CHECK(s.link.cancel.first.cut.bytes_pending && s.link.cancel.first.backlog_since_ms==246);
+    CHECK(s.link.status.commit.accepted==accepted && s.link.status.offers==offers && !s.sf.prepared);
+    puts("TRACE peripheral pending AFTER final cut: new246 timer despite unchanged cursor; no stale-cut authority");
+}
 static void done_requires_fresh_clean_evidence(void)
 {
     for(unsigned dirty=1;dirty<=8;++dirty) {
@@ -666,9 +743,14 @@ static void done_requires_fresh_clean_evidence(void)
         uint32_t clean=s.link.cancel.clean_before_post;
         w.dirty_after_ut=dirty; poll(&s,246);
         CHECK(s.link.status.last_ut==UT_POLL_DONE); /* Old snapshot precedes injection. */
-        CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==243);
-        CHECK(s.link.cancel.clean_before_post==clean && s.link.cancel.post_defer_after_clean==0);
-        CHECK(s.link.cancel.last_clean.at_ms==104);
+        /* Byte/partial/discard after a certified boundary start a new episode;
+         * none authorizes commit. Fault or changed ownership rejects it. */
+        bool boundary=dirty<=3;
+        CHECK(s.link.rx_backlog_active && s.link.rx_backlog_since==(boundary?246u:243u));
+        CHECK(s.link.cancel.clean_before_post==clean+(boundary?1u:0u));
+        CHECK(s.link.cancel.post_defer_after_clean==(boundary?1u:0u));
+        CHECK(s.link.cancel.last_clean.at_ms==(boundary?246u:104u));
+        CHECK(s.sf.blocked && s.sf.batch_open && !s.sf.prepared);
     }
     /* Data arriving after the new clean observation still blocks commit/offer. */
     sim_t s; two_completed_hellos(&s); work_t w={.s=&s,.deny=WB_GL_POST};
@@ -687,7 +769,7 @@ static void done_requires_fresh_clean_evidence(void)
     poll(&s,248);
     CHECK(s.link.cancel.last_clean.at_ms==248 && s.link.cancel.last_clean.recoveries==1);
     CHECK(s.link.cancel.last_clean.generation==s.link.generation);
-    puts("TRACE stale DONE rejected for byte/partial/discard/fault/not-ready/offline/generation/certificate; post-observation RX still blocks authority");
+    puts("TRACE final clean only retires physical episodes; current fault/ownership rejected; fresh RX always blocks authority");
 }
 
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
@@ -720,7 +802,10 @@ int main(void)
     run("four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot",cancel_origins);
     run("clean DONE246 is retained before POST defer; new252 episode expires262",clean_done_before_deferred_post);
     run("continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline",continuous_obstruction_not_progress);
-    run("DONE needs fresh clean evidence; arrivals afterward cannot bypass commit",done_requires_fresh_clean_evidence);
+    run("D1 final clean then IRQ starts a new backlog episode; never permission",final_clean_followed_by_irq);
+    run("byte before final cut keeps old continuous backlog deadline",byte_before_final_still_continuous);
+    run("peripheral pending after final clean starts new timer without authority",peripheral_pending_after_final);
+    run("certified boundary vs fresh authority; fault/generation/recovery checks",done_requires_fresh_clean_evidence);
     printf("RESULT: %u grant-link tests passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

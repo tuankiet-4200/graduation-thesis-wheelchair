@@ -169,31 +169,47 @@ static void observe_rx_backlog(grant_link_t *g, ut_rx_cut_t cut, uint32_t now)
     }
 }
 
-static bool observe_clean_before_post(grant_link_t *g)
+static bool clean_rx_cut(ut_rx_cut_t cut)
 {
-    /* DONE is a hint to sample, never proof by itself. Callback lifetime has
-     * ended. Take a fresh producer-locked cut, including peripheral pending.
-     * A new/unreconciled generation or recovery is not a clean certificate. */
+    return cut.ready && !cut.offline && !cut.active_fault && !cut.bytes_pending &&
+        !cut.parser_partial && !cut.discard_partial;
+}
+
+static bool observe_clean_before_post(grant_link_t *g, ut_rx_cut_t final_cut)
+{
+    /* UT's final locked sample can prove an OLD episode ended even if an IRQ
+     * arrives before this fresh sample. Both observations must belong to the
+     * reconciled generation/recovery; current faults are never acknowledged
+     * by this bookkeeping. DONE alone (e.g. recovery) is not a certificate. */
     RBT_CALL(rbt_expect_cut(g->uart,RBT_GL_FRESH));
     ut_rx_cut_t cut=ut_rx_cut(g->uart);
-    if (!cut.ready || cut.offline || cut.active_fault || cut.bytes_pending ||
-        cut.parser_partial || cut.discard_partial || cut.generation!=g->generation ||
+    if (!cut.ready || cut.offline || cut.active_fault || cut.generation!=g->generation ||
         cut.recoveries!=g->recoveries) {
         RBT_CALL(rbt_gl_fresh_result(g->uart,false));
         return false;
     }
-    /* Only retire the physical episode observed here. RX after this sample is
-     * a new obstruction; downstream health/prepare/gate still sample afresh.
-     * Never clear M2 blocked/batch/faults or derive permission from this cut. */
+    bool certified=clean_rx_cut(final_cut) && final_cut.generation==cut.generation &&
+        final_cut.recoveries==cut.recoveries;
+    bool fresh_clean=clean_rx_cut(cut);
+    RBT_CALL(rbt_gl_fresh_result(g->uart,fresh_clean));
+    if (!certified && !fresh_clean) return false;
+    ut_rx_cut_t boundary=certified?final_cut:cut;
+    uint32_t now=clock_now(g);
+    /* Retire ONLY the physical episode. A dirty current cut starts its own
+     * timer immediately, even if POST admission defers. M2 blocked/batch,
+     * faults and all fresh health/prepare/gate/offer checks stay untouched. */
     g->rx_backlog_active=false;
+    if (!fresh_clean) {
+        RBT_CALL(rbt_closed(g->uart));
+        observe_rx_backlog(g,cut,now);
+    }
     volatile gl_cancel_status_t *d=&g->cancel;
     ++d->publish_seq;
     atomic_thread_fence(memory_order_release);
     ++d->clean_before_post;
-    d->last_clean=(gl_clean_observation_t){1,clock_now(g),cut.generation,cut.cursor,cut.recoveries};
+    d->last_clean=(gl_clean_observation_t){1,now,boundary.generation,boundary.cursor,boundary.recoveries};
     atomic_thread_fence(memory_order_release);
     ++d->publish_seq;
-    RBT_CALL(rbt_gl_fresh_result(g->uart,true));
     return true;
 }
 
@@ -309,7 +325,7 @@ void gl_poll(grant_link_t *g)
 {
     if (g==NULL || !g->initialized) return;
     bool clean_observed=false;
-    ut_rx_cut_t cut;
+    ut_rx_cut_t cut, final_cut;
     uint32_t now;
     UP_CALL(up_span_begin(UP_GL));
     ++g->status.polls;
@@ -327,7 +343,7 @@ void gl_poll(grant_link_t *g)
     observe_rx_backlog(g,cut,now); /* Retain episode; let M1 expire idle partials first. */
     note_obstruction(g,cut,now);
     if (!finish(g,WB_GL_PRE)) goto done;
-    g->status.last_ut=ut_poll(g->uart,clock_now(g),UT_RX_BUDGET);
+    g->status.last_ut=ut_poll_with_final_cut(g->uart,clock_now(g),UT_RX_BUDGET,&final_cut);
     if (g->status.last_ut!=UT_POLL_DONE) {
         ++g->status.yields;
         RBT_CALL(rbt_stage(g->uart,RBT_GL_RECONCILE));
@@ -343,7 +359,7 @@ void gl_poll(grant_link_t *g)
         }
         goto done; /* NEVER prepare, commit or offer on an unfinished cut. */
     }
-    clean_observed=observe_clean_before_post(g);
+    clean_observed=observe_clean_before_post(g,final_cut);
 post:
     RBT_CALL(rbt_stage(g->uart,RBT_GL_POST));
     /* Classify from current main-owned M2 state, never from an old cut, TX

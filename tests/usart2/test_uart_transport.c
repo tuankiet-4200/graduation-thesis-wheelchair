@@ -538,10 +538,47 @@ static void sliced_malformed_fairness(void)
     CHECK(u.stats.recoveries==0 && u.slice.last_frames==0);
 }
 
+static void final_cut_output_lifetime(void)
+{
+    uart_transport_t u; fake_t f; init(&u,&f);
+    ut_rx_cut_t cut={.ready=true,.generation=99,.cursor=123};
+    CHECK(ut_poll_with_final_cut(NULL,0,128,&cut)==UT_POLL_FAULT);
+    CHECK(!cut.ready && cut.generation==0 && cut.cursor==0);
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_DONE);
+    CHECK(cut.ready && cut.generation==1 && cut.recoveries==0 && !cut.bytes_pending);
+    /* Result storage belongs to this call, no retained cut from an earlier
+     * DONE may leak through service/tail defer, fault or recovered DONE. */
+    slices_t s={.u=&u,.f=&f,.limit=128,.deny=WB_UT_SERVICE};
+    ut_set_work_hooks(&u,(work_hooks_t){&s,slice_begin,slice_end});
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_YIELD && !cut.ready);
+    CHECK(cut.generation==0 && cut.recoveries==0);
+    s.deny=WB_UT_TAIL;
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_YIELD && !cut.ready);
+    s.deny=WB_NONE; ut_error_isr(&u,4);
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_DONE && !cut.ready);
+    CHECK(u.stats.recoveries==1 && u.rx_generation==2 && cut.recoveries==0);
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_DONE);
+    CHECK(cut.ready && cut.generation==2 && cut.recoveries==1 && cut.stream_fault);
+    ut_rx_cut_t saved=cut;
+    const uint8_t partial[]={0,2,1}; rx(&u,partial,sizeof partial,0);
+    CHECK(!cut.bytes_pending && cut.cursor==saved.cursor); /* Value, not live view. */
+    s.deny=WB_RX_BYTE;
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_YIELD && !cut.ready);
+    s.deny=WB_NONE;
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_YIELD);
+    CHECK(cut.ready && cut.parser_partial && cut.cursor==3); /* DONE alone required too. */
+    ut_error_isr(&u,4); s.deny=WB_RECOVERY;
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_YIELD && !cut.ready);
+    s.deny=WB_NONE; f.recovery_result=UT_PORT_ERROR;
+    CHECK(ut_poll_with_final_cut(&u,0,128,&cut)==UT_POLL_FAULT && !cut.ready);
+    CHECK(ut_poll_with_final_cut(NULL,0,128,NULL)==UT_POLL_FAULT);
+}
+
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
     puts("M3.2B transport: deterministic fake port, no board connected");
+    run("D1 final-cut output lifetime, early exits, recovery and historical identity",final_cut_output_lifetime);
     run("TX queue/START/TC/stable buffer/late callback",tx_lifecycle_and_storage);
     run("HAL BUSY/queue age/start failure",busy_queue_and_start_failure);
     run("drain 9/10, abort quarantine/offline/recovery/old ID",timeout_abort_and_stale_generation);
