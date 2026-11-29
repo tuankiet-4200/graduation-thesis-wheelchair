@@ -772,6 +772,57 @@ static void done_requires_fresh_clean_evidence(void)
     puts("TRACE final clean only retires physical episodes; current fault/ownership rejected; fresh RX always blocks authority");
 }
 
+static wb_result_t rx_policy_allow(void *p,wb_phase_t phase)
+{ (void)phase; CHECK(((fake_t *)p)->locked==0); return WB_ALLOW; }
+static bool rx_policy_end(void *p,wb_phase_t phase)
+{ (void)phase; CHECK(((fake_t *)p)->locked==0); return true; }
+static void rx_policy_same(sim_t *a,sim_t *b)
+{
+    const sf_core_t *ca=sf_current(&a->sf),*cb=sf_current(&b->sf);
+#define SAME(field) CHECK(a->field==b->field)
+    SAME(uart.head); SAME(uart.tail); SAME(uart.parser.used); SAME(uart.rx_generation);
+    SAME(uart.tx_state); SAME(uart.active_ticket.transfer_id);
+    SAME(link.status.rx_hello); SAME(link.status.rx_stop); SAME(link.status.reports_staged);
+    SAME(link.status.reports_rejected); SAME(link.status.offers); SAME(link.status.completions);
+    SAME(link.status.commit.accepted); SAME(link.status.commit.rejected);
+    SAME(link.status.recovery_sessions); SAME(sf.active_faults); SAME(sf.staged_count);
+#undef SAME
+    CHECK(ca->state==cb->state && ca->command==cb->command && ca->reason==cb->reason);
+    CHECK(ca->grants.epoch==cb->grants.epoch && ca->grants.reserved==cb->grants.reserved);
+    CHECK(ca->commands.bridge_id==cb->commands.bridge_id && ca->commands.tx_id==cb->commands.tx_id);
+    CHECK(ca->commands.have_armed==cb->commands.have_armed && ca->commands.armed_at==cb->commands.armed_at);
+    CHECK(ca->commands.have_watermark==cb->commands.have_watermark && ca->commands.watermark==cb->commands.watermark);
+    CHECK(memcmp(&a->uart.stats,&b->uart.stats,sizeof a->uart.stats)==0);
+    CHECK(memcmp(&a->uart.slice,&b->uart.slice,sizeof a->uart.slice)==0);
+    CHECK(b->uart.work.begin==NULL && b->uart.work.end==NULL);
+    CHECK(b->uart.slice.last_bytes<=8 && b->uart.slice.last_frames<=1);
+    safe(a); safe(b);
+}
+static void explicit_rx_policy_m2_equivalence(void)
+{
+    for(unsigned stop_first=0;stop_first<2;++stop_first) {
+        sim_t a,b; init_at(&a,0); init_at(&b,0);
+        ut_set_work_hooks(&a.uart,(work_hooks_t){&a.io,rx_policy_allow,rx_policy_end});
+        CHECK(ut_set_rx_policy(&b.uart,UT_RX_BOUNDED)==UT_OK);
+        inject(&a,hello(BRIDGE),0); inject(&b,hello(BRIDGE),0);
+        for(uint32_t at=0;at<=4;++at) { poll(&a,at); poll(&b,at); rx_policy_same(&a,&b); }
+        CHECK(a.io.starts==1 && b.io.starts==1); complete(&a,7); complete(&b,7);
+        poll(&a,7); poll(&b,7); rx_policy_same(&a,&b);
+        proto_packet_t r=report(&a,PROTO_STOP,0);
+        if(stop_first) { inject(&a,stop(),8); inject(&b,stop(),8); }
+        inject(&a,r,8); inject(&b,r,8);
+        if(!stop_first) { inject(&a,stop(),8); inject(&b,stop(),8); }
+        for(uint32_t at=8;at<=14;++at) { poll(&a,at); poll(&b,at); rx_policy_same(&a,&b); }
+        CHECK(a.link.status.rx_stop==1 && b.link.status.rx_stop==1);
+        ut_error_isr(&a.uart,4); ut_error_isr(&b.uart,4);
+        poll(&a,15); poll(&b,15); rx_policy_same(&a,&b);
+        CHECK(a.uart.stats.recoveries==1 && b.uart.rx_policy==UT_RX_BOUNDED);
+        inject(&a,hello(BRIDGE+1),16); inject(&b,hello(BRIDGE+1),16);
+        for(uint32_t at=16;at<=19;++at) { poll(&a,at); poll(&b,at); rx_policy_same(&a,&b); }
+        gl_safety_tick(&a.link,SF_FAULT_TIMEBASE); gl_safety_tick(&b.link,SF_FAULT_TIMEBASE);
+        rx_policy_same(&a,&b); CHECK(sf_current(&b.sf)->grants.epoch==0);
+    }
+}
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
@@ -806,6 +857,7 @@ int main(void)
     run("byte before final cut keeps old continuous backlog deadline",byte_before_final_still_continuous);
     run("peripheral pending after final clean starts new timer without authority",peripheral_pending_after_final);
     run("certified boundary vs fresh authority; fault/generation/recovery checks",done_requires_fresh_clean_evidence);
+    run("explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2",explicit_rx_policy_m2_equivalence);
     printf("RESULT: %u grant-link tests passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

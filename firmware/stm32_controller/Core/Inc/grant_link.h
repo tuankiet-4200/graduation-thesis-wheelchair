@@ -1,6 +1,7 @@
 #ifndef WHEELCHAIR_GRANT_LINK_H
 #define WHEELCHAIR_GRANT_LINK_H
 #include "safety_fsm.h"
+#include "runtime_profile.h"
 #include "uart_transport.h"
 #include "rx_commit.h"
 
@@ -67,7 +68,7 @@ typedef struct {
     bool rx_backlog_active;
     /* Scheduling position only, never an RX/permission certificate. Resume
      * only while UT is idle; POST/transaction still take fresh observations. */
-    bool post_pending;
+    bool post_pending, close_pending;
     rx_commit_t commit;
     /* Separate from gl_status_t: no extra per-poll bulk publication. Main-only
      * writer; debugger reads an equal-even publish_seq or halts the target. */
@@ -80,5 +81,11 @@ bool gl_init(grant_link_t *g, safety_fsm_t *safety, uart_transport_t *uart);
 void gl_safety_tick(grant_link_t *g, uint32_t additional_faults);
 /* One bounded UART service, called from the existing UART main-loop entry.
  * Atomic prepare/commit gate; no ACK input or peer-readiness override. */
+#if STM32_DEMO_RUNTIME
+/* One bounded UT slice; checkpoint only AFTER callbacks and BEFORE preparing.
+ * Fresh health/gate are mandatory. No WB admission or continuation hints. */
+void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void));
+#else
 void gl_poll(grant_link_t *g);
+#endif
 #endif

@@ -1,5 +1,6 @@
 #include "bridge_core.h"
 #include "grant_link.h"
+#include "hand_policy.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -139,12 +140,59 @@ static void resets_and_disconnect(void)
     puts("TRACE injected bootID/epoch resets, disconnect/silence/reconnect: no Hand, no authority or re-arm");
 }
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
+static const uint8_t rf_peer[6]={2,1,2,3,4,5}; /* Fake wire only, no target configuration. */
+static void rf_step(sim_t *s,hand_policy_t *h,uint32_t at)
+{
+    step(s,at);
+    proto_packet_t p; uint8_t raw[34]; size_t n;
+    if (br_take_grant(&s->bridge,at,&p)) {
+        CHECK(proto_raw_encode(&p,raw,sizeof raw,&n)==PROTO_OK);
+        CHECK(hp_grant(h,rf_peer,raw,n,at,at));
+    }
+    hp_poll(h,at); hp_sample(h,(hp_input_t){.valid=true,.command=PROTO_STOP},at);
+    hp_token_t token;
+    if (hp_take(h,at,&p,&token)) {
+        CHECK(proto_raw_encode(&p,raw,sizeof raw,&n)==PROTO_OK);
+        bool forwarded=br_rf_receive(&s->bridge,rf_peer,raw,n,at,at);
+        if (!forwarded) {
+            /* A new neutral can race the UART STOP already in flight. It
+             * must not overtake STOP; the following PROBE will get a new sample. */
+            CHECK(p.type==PROTO_REPORT && s->bridge.forward_blocked);
+            CHECK(s->bridge.stop_len!=0 || (s->bridge.tx_active && s->bridge.active_type==PROTO_STOP_REQUEST));
+        }
+        hp_sent(h,token,true); hp_complete(h,token,true);
+    }
+    safe(s);
+}
+static void production_neutral_path(void)
+{
+    sim_t s; init(&s); hand_policy_t h={0};
+    CHECK(br_forward_enable(&s.bridge,rf_peer)); CHECK(hp_init(&h,42,rf_peer));
+    for(uint32_t t=0;t<=300;++t) rf_step(&s,&h,t);
+    CHECK(s.bridge.status.rf_grants>=10 && s.bridge.status.report_completed>=10);
+    /* Actual target barrier deliberately prevents ordinary neutral binding.
+     * Received/staged/atomic != authorization. Never clear TRANSPORT to pass. */
+    CHECK(sf_current(&s.sf)->commands.tx_id==0 && !sf_current(&s.sf)->commands.have_neutral);
+    CHECK(s.gl.status.reports_staged>=10 && s.gl.status.commit.accepted>=10);
+    CHECK(h.status.locked && !h.arm_sent && h.status.epoch==sf_current(&s.sf)->grants.epoch);
+    uint64_t old_epoch=h.status.epoch;
+    hp_stop(&h);
+    for(uint32_t t=301;t<=420;++t) rf_step(&s,&h,t);
+    CHECK(s.gl.status.rx_stop==1 && s.bridge.status.stop_completed==1);
+    CHECK(h.status.epoch==old_epoch && h.status.locked && h.status.blocked);
+    CHECK(s.bridge.status.report_completed>=15); /* Same-epoch PROBE still progresses after STOP. */
+    printf("TRACE M4.2B fake RF/real STM32: grants=%lu reports=%lu atomic=%lu STOP=%lu boundTX=%llu motor=0 inhibit=1\n",
+        (unsigned long)s.bridge.status.rf_grants,(unsigned long)s.bridge.status.report_completed,
+        (unsigned long)s.gl.status.commit.accepted,(unsigned long)s.gl.status.rx_stop,
+        (unsigned long long)sf_current(&s.sf)->commands.tx_id);
+}
 int main(void)
 {
     puts("M4.1 Bridge + actual STM32 M1/M2/M3.3C code, deterministic fake UART/clock only");
     run("HELLO crosses parser/RC/atomic gate before real-code PROBE",actual_path);
     run("HELLO classification does not bypass atomic closure",no_bypass_gate);
     run("both board resets and link loss remain inhibited",resets_and_disconnect);
+    run("Hand neutral REPORT and STOP cross real STM32 atomic gate; output stays inhibited",production_neutral_path);
     printf("RESULT: %u bridge/STM32 host scenarios passed, 0 failed, %u checks\n",tests,checks);
     return 0;
 }

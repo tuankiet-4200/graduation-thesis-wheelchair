@@ -1,5 +1,6 @@
 #include "uart_transport.h"
 #include "usart2_loopback.h"
+#include "cobs.h"
 #include "../protocol/reference_vectors.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -574,6 +575,186 @@ static void final_cut_output_lifetime(void)
     CHECK(ut_poll_with_final_cut(NULL,0,128,NULL)==UT_POLL_FAULT);
 }
 
+static wb_result_t policy_allow(void *p,wb_phase_t phase)
+{ (void)phase; CHECK(((fake_t *)p)->depth==0); return WB_ALLOW; }
+static bool policy_end(void *p,wb_phase_t phase)
+{ (void)phase; CHECK(((fake_t *)p)->depth==0); return true; }
+static void bounded_init(uart_transport_t *u,fake_t *f)
+{ init(u,f); CHECK(ut_set_rx_policy(u,UT_RX_BOUNDED)==UT_OK); }
+static ut_poll_result_t bounded_poll(uart_transport_t *u,fake_t *f,size_t budget)
+{
+    ut_poll_result_t r=ut_poll(u,f->now,budget);
+    CHECK(f->depth==0 && u->slice.last_bytes<=UT_RX_SLICE_BYTES);
+    CHECK(u->slice.last_frames<=1 && (uint32_t)(u->head-u->tail)<=UT_RX_CAPACITY);
+    return r;
+}
+static void explicit_policy_selection(void)
+{
+    for(unsigned mode=0;mode<4;++mode) {
+        uart_transport_t u; fake_t f; uint8_t b[80]; memset(b,1,sizeof b);
+        init(&u,&f); CHECK(u.rx_policy==UT_RX_COMPAT);
+        if(mode&1u) CHECK(ut_set_rx_policy(&u,UT_RX_BOUNDED)==UT_OK);
+        if(mode&2u) ut_set_work_hooks(&u,(work_hooks_t){&f,policy_allow,policy_end});
+        rx(&u,b,sizeof b,0); poll(&u,&f,0,SIZE_MAX);
+        CHECK(u.slice.last_bytes==(mode==0?80u:8u));
+        if(mode==3) {
+            ut_set_work_hooks(&u,(work_hooks_t){0}); poll(&u,&f,0,128);
+            CHECK(u.slice.last_bytes==8 && u.rx_policy==UT_RX_BOUNDED);
+        }
+    }
+    uart_transport_t u; fake_t f; bounded_init(&u,&f);
+    CHECK(ut_set_rx_policy(NULL,UT_RX_BOUNDED)==UT_ARGUMENT);
+    CHECK(ut_set_rx_policy(&u,(ut_rx_policy_t)-1)==UT_ARGUMENT && u.rx_policy==UT_RX_BOUNDED);
+    CHECK(ut_set_rx_policy(&u,(ut_rx_policy_t)2)==UT_ARGUMENT && u.rx_policy==UT_RX_BOUNDED);
+    uint8_t b[PROTO_UART_MAX]; size_t n=hello_wire(b,11); rx(&u,b,n,0);
+    CHECK(bounded_poll(&u,&f,0)==UT_POLL_YIELD && u.tail==0);
+    CHECK(bounded_poll(&u,&f,3)==UT_POLL_YIELD && u.tail==3);
+    /* Explicit slices must not turn an incomplete work-hook pair into ALLOW. */
+    ut_set_work_hooks(&u,(work_hooks_t){&f,NULL,policy_end});
+    CHECK(bounded_poll(&u,&f,128)==UT_POLL_FAULT && u.tail==3);
+    CHECK((u.stats.faults_latched&UT_FAULT_BUDGET)!=0);
+}
+typedef struct {
+    uart_transport_t *u; fake_t *f;
+    unsigned count;
+    uint32_t at[5],generation[5];
+    uint8_t raw[5][PROTO_RAW_MAX]; size_t length[5];
+} policy_frames_t;
+static void policy_frame(void *p,const ut_frame_t *frame)
+{
+    policy_frames_t *s=p; CHECK(s->count<5 && s->f->depth==0);
+    CHECK(frame->raw==s->u->parser.decoded_raw && frame->length<=PROTO_RAW_MAX);
+    CHECK(frame->ingress==PROTO_STM32_FROM_BRIDGE_UART);
+    proto_packet_t decoded; CHECK(proto_raw_decode(frame->raw,frame->length,&decoded)==PROTO_OK);
+    unsigned i=s->count++; memcpy(s->raw[i],frame->raw,frame->length);
+    s->length[i]=frame->length; s->at[i]=frame->at_ms; s->generation[i]=frame->rx_generation;
+}
+static void explicit_and_advanced_equivalence(void)
+{
+    uart_transport_t a,b; fake_t fa,fb; init(&a,&fa); bounded_init(&b,&fb);
+    ut_set_work_hooks(&a,(work_hooks_t){&fa,policy_allow,policy_end});
+    policy_frames_t ca={.u=&a,.f=&fa},cb={.u=&b,.f=&fb};
+    ut_set_frame_handler(&a,policy_frame,&ca); ut_set_frame_handler(&b,policy_frame,&cb);
+    const size_t indices[]={0,2,3,4,5};
+    for(size_t i=0;i<COUNT(indices);++i) {
+        uint8_t wire[PROTO_UART_MAX]; size_t n=unhex(reference_vectors[indices[i]].uart,wire,sizeof wire);
+        uint32_t at=UINT32_MAX-3u+(uint32_t)i;
+        rx(&a,wire,n,at); rx(&b,wire,n,at);
+    }
+    fa.now=fb.now=1;
+    for(unsigned i=0;i<30 && cb.count<5;++i) {
+        CHECK(ut_poll(&a,fa.now,128)==bounded_poll(&b,&fb,128));
+        CHECK(a.head==b.head && a.tail==b.tail && a.parser.used==b.parser.used);
+        CHECK(a.rx_generation==b.rx_generation && ca.count==cb.count);
+        CHECK(memcmp(&a.stats,&b.stats,sizeof a.stats)==0);
+        CHECK(memcmp(&a.slice,&b.slice,sizeof a.slice)==0);
+    }
+    CHECK(cb.count==5 && b.head==b.tail && !b.fault);
+    for(size_t i=0;i<COUNT(indices);++i) {
+        uint8_t raw[PROTO_RAW_MAX]; size_t n=unhex(reference_vectors[indices[i]].raw,raw,sizeof raw);
+        CHECK(ca.length[i]==n && cb.length[i]==n);
+        CHECK(memcmp(ca.raw[i],raw,n)==0 && memcmp(cb.raw[i],raw,n)==0);
+        CHECK(ca.at[i]==cb.at[i] && cb.at[i]==UINT32_MAX-3u+(uint32_t)i);
+        CHECK(ca.generation[i]==1 && cb.generation[i]==1);
+    }
+}
+static void closing_candidate_boundary(void)
+{
+    uart_transport_t u; fake_t f; uint8_t b[PROTO_UART_MAX]; bounded_init(&u,&f);
+    size_t n=hello_wire(b,11); rx(&u,b,n,0);
+    /* Drain all but closing delimiter with smaller caller budgets. */
+    for(unsigned i=0;i<10 && u.tail<n-1u;++i) {
+        size_t left=n-1u-u.tail; if(left>8u) left=8u;
+        CHECK(bounded_poll(&u,&f,left)==UT_POLL_YIELD);
+    }
+    CHECK(u.tail==n-1u && f.packets==0);
+    rx(&u,b,n,0);
+    CHECK(bounded_poll(&u,&f,128)==UT_POLL_YIELD);
+    CHECK(u.slice.last_bytes==1 && u.slice.last_frames==1 && f.packets==1 && u.tail==n);
+    CHECK(u.parser.used==0 && u.head-u.tail==n); /* Next frame not touched. */
+    for(unsigned i=0;i<8 && u.head!=u.tail;++i) (void)bounded_poll(&u,&f,128);
+    CHECK(f.packets==2 && ut_idle(&u));
+    bounded_init(&u,&f); const uint8_t bad[]={0,0xff,0};
+    rx(&u,bad,sizeof bad,0); rx(&u,b,n,0);
+    CHECK(bounded_poll(&u,&f,128)==UT_POLL_YIELD && u.tail==3);
+    CHECK(u.stats.rx_rejected==1 && f.packets==0 && u.slice.last_frames==0);
+}
+static void bounded_malformed_and_gaps(void)
+{
+    for(unsigned mode=0;mode<8;++mode) {
+        uart_transport_t u; fake_t f; uint8_t good[PROTO_UART_MAX],bad[64]; bounded_init(&u,&f);
+        size_t n=unhex(reference_vectors[0].uart,good,sizeof good),length=n; memcpy(bad,good,n);
+        if(mode==0) bad[n-2]^=1;
+        if(mode==1) length=10;
+        if(mode==2) { bad[0]=0; memset(bad+1,1,36); bad[37]=0; length=38; }
+        if(mode==3) bad[1]=0xff;
+        if(mode==4) { memmove(bad+6,bad+5,n-5); bad[5]=0x55; length=n+1; }
+        if(mode>=5) {
+            uint8_t raw[PROTO_RAW_MAX]; size_t rn=unhex(reference_vectors[mode==7?2:0].raw,raw,sizeof raw);
+            if(mode==5) memset(raw+16,0,8); /* HELLO boot ID zero, CRC still valid. */
+            if(mode==6) raw[3]=9; /* Length/schema contradiction, valid CRC. */
+            if(mode==7) raw[24]=0xff; /* Invalid REPORT command, valid CRC. */
+            uint16_t crc; CHECK(proto_crc16(raw,rn-2u,&crc)==PROTO_OK);
+            raw[rn-2u]=(uint8_t)crc; raw[rn-1u]=(uint8_t)(crc>>8);
+            bad[0]=0; size_t encoded;
+            CHECK(proto_cobs_encode(raw,rn,bad+1,sizeof bad-2u,&encoded)==PROTO_OK);
+            bad[encoded+1u]=0; length=encoded+2u;
+        }
+        rx(&u,bad,length,0); rx(&u,good,n,1); f.now=1;
+        for(unsigned i=0;i<32 && u.head!=u.tail;++i) (void)bounded_poll(&u,&f,128);
+        CHECK(u.head==u.tail && f.packets==1 && u.stats.rx_rejected>=1 && !u.fault);
+    }
+    uart_transport_t u; fake_t f; uint8_t b[PROTO_UART_MAX]; bounded_init(&u,&f);
+    size_t n=hello_wire(b,11); rx(&u,b,8,UINT32_MAX-4u); f.now=UINT32_MAX-4u;
+    CHECK(bounded_poll(&u,&f,128)==UT_POLL_YIELD);
+    f.now=4; (void)bounded_poll(&u,&f,128); CHECK(u.parser.used!=0 && u.stats.rx_rejected==0);
+    f.now=5; CHECK(bounded_poll(&u,&f,128)==UT_POLL_DONE && u.stats.rx_rejected==1);
+    rx(&u,b,n,6); f.now=6;
+    for(unsigned i=0;i<8 && u.head!=u.tail;++i) (void)bounded_poll(&u,&f,128);
+    CHECK(f.packets==1 && !u.fault);
+}
+static void bounded_malformed_fairness(void)
+{
+    uart_transport_t u; fake_t f; bounded_init(&u,&f);
+    const uint8_t invalid[]={0,2,1,0,0,2,1,0};
+    for(unsigned i=0;i<100;++i) {
+        rx(&u,invalid,sizeof invalid,0);
+        CHECK(bounded_poll(&u,&f,128)==UT_POLL_YIELD && u.slice.last_bytes==4);
+        CHECK(bounded_poll(&u,&f,128)==UT_POLL_DONE && u.slice.last_bytes==4);
+        CHECK(u.head==u.tail && u.stats.rx_overflow==0);
+    }
+    CHECK(u.slice.bytes==800 && u.stats.rx_rejected==200 && f.packets==0);
+    CHECK(u.stats.recoveries==0 && u.work.begin==NULL && u.work.end==NULL);
+}
+static void bounded_faults_tx_and_generation(void)
+{
+    for(unsigned mode=0;mode<3;++mode) {
+        uart_transport_t u; fake_t f; bounded_init(&u,&f);
+        ut_ticket_t old=enqueue(&u,0); (void)bounded_poll(&u,&f,0);
+        CHECK(u.tx_state==UT_TX_ACTIVE); drain(&u);
+        if(mode<2) ut_error_isr(&u,mode==0?4u:8u);
+        else {
+            for(unsigned i=0;i<UT_RX_CAPACITY;++i) CHECK(ut_rx_isr(&u,1,0));
+            CHECK(!ut_rx_isr(&u,1,0) && u.stats.rx_overflow==1);
+        }
+        ut_rx_cut_t stale=ut_rx_cut(&u); ut_tx_tc_isr(&u,old.transfer_id,1);
+        f.now=1; CHECK(bounded_poll(&u,&f,128)==UT_POLL_DONE);
+        CHECK(u.stats.recoveries==1 && u.rx_generation!=stale.generation && u.head==u.tail);
+        CHECK(u.stats.tx_fail==1 && u.stats.tx_tc==0 && f.tx_pointer==NULL);
+        CHECK(u.rx_policy==UT_RX_BOUNDED && u.work.begin==NULL && u.work.end==NULL); drain(&u);
+        ut_ticket_t next=enqueue(&u,0); f.now=2; (void)bounded_poll(&u,&f,0);
+        CHECK(next.transfer_id>old.transfer_id && u.tx_state==UT_TX_ACTIVE);
+        ut_tx_tc_isr(&u,old.transfer_id,3); CHECK(u.tx_state==UT_TX_ACTIVE && u.stats.tx_tc==0);
+        ut_tx_tc_isr(&u,next.transfer_id,3); CHECK(u.tx_state==UT_TX_TERMINAL);
+        drain(&u); f.now=3; (void)bounded_poll(&u,&f,0); CHECK(ut_idle(&u));
+    }
+    uart_transport_t u; fake_t f; bounded_init(&u,&f);
+    u.head=u.tail=UINT32_MAX-1u; const uint8_t zeros[]={0,0}; rx(&u,zeros,2,0);
+    CHECK(u.rx_generation==2 && bounded_poll(&u,&f,128)==UT_POLL_DONE && u.tail==0);
+    (void)enqueue(&u,0); (void)bounded_poll(&u,&f,0); drain(&u);
+    f.now=10; (void)ut_poll(&u,0,0); /* BOUNDED refreshes an old caller tick. */
+    CHECK(u.slice.active_timeouts==1 && u.stats.tx_fail==1 && u.slice.recovery_causes[4]==1);
+}
 static void run(const char *name,void (*fn)(void)) { fn(); ++tests; printf("PASS %s\n",name); }
 int main(void)
 {
@@ -595,6 +776,13 @@ int main(void)
     run("RX across slices, ingress wrap, one delimiter and borrowed callback lifetime",slicing_partial_and_lifetime);
     run("defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery",slicing_no_dequeue_and_tx_quarantine);
     run("continuous malformed traffic progress with bounded slices",sliced_malformed_fairness);
+    puts("D1 explicit RX policy regressions (count bounds, not WCET)");
+    run("COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy",explicit_policy_selection);
+    run("explicit no-hooks and advanced hooks have identical slices and R2 callbacks",explicit_and_advanced_equivalence);
+    run("one closing candidate stops a slice, including rejected COBS",closing_candidate_boundary);
+    run("bounded CRC/COBS/length/truncation/gap wrap and resynchronization",bounded_malformed_and_gaps);
+    run("no-hook bounded malformed traffic progresses without overflow or recovery",bounded_malformed_fairness);
+    run("bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock",bounded_faults_tx_and_generation);
     printf("RESULT: %u tests passed, 0 failed, %lu checks\n",tests,checks);
     return EXIT_SUCCESS;
 }

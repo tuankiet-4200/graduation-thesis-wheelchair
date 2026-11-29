@@ -1,4 +1,5 @@
 #include "stm32_uart2.h"
+#include "prefault_trace.h"
 #include "stm32_app.h"
 #include "stm32_runtime.h"
 #include "uart_profile.h"
@@ -20,7 +21,9 @@ static bool test_diagnostics_dirty = true;
 /* Main publishes flags/64-bit ID under PRIMASK; UART ISR consumes them. */
 static volatile bool test_drop_tc, test_pause_rx_once, test_rx_paused;
 static volatile uint64_t test_late_id;
+#if !STM32_DEMO_RUNTIME
 static uint64_t applied_action_revision;
+#endif
 static uint32_t hardware_started_at;
 volatile stm32_uart2_status_t g_usart2_status;
 volatile uint32_t g_usart2_loopback_command;
@@ -187,6 +190,7 @@ static void packet_rx(void *context, const proto_packet_t *packet)
     else lb_packet(&loopback,packet);
 }
 
+#if !STM32_DEMO_RUNTIME
 static void sync_test_actions(void)
 {
     if(applied_action_revision==fault_test.action_revision) return;
@@ -211,6 +215,8 @@ static void resume_test_rx(uint32_t now)
     port_unlock(NULL,key);
 }
 
+#endif
+
 void stm32_uart2_init(UART_HandleTypeDef *uart)
 {
     /* One init after HAL/Cube init per MCU reset. Re-init of a live port would
@@ -228,7 +234,18 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
     ut_port_t port = {NULL, port_lock, port_unlock, port_now, port_tx, port_rx, port_quiesce, port_pending};
     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
     initialized = true;
+#if STM32_DEMO_RUNTIME
+    ut_result_t init=ut_init(&transport, &port, packet_rx, NULL);
+    if (init==UT_ARGUMENT || ut_set_rx_policy(&transport,UT_RX_BOUNDED)!=UT_OK) {
+        HAL_NVIC_DisableIRQ(USART2_IRQn);
+        initialized=false;
+        stm32_runtime_fatal();
+        return;
+    }
+    /* A recoverable RX-arm failure stays faulted, bounded, and inhibited. */
+#else
     (void)ut_init(&transport, &port, packet_rx, NULL);
+#endif
     g_usart2_status.native_counters=&transport.stats;
     g_usart2_status.native_slice=&transport.slice;
     ut_configure_commit_clock(&transport,stm32_runtime_commit_clock,stm32_runtime_commit_cycles);
@@ -266,7 +283,15 @@ void stm32_uart2_set_work_hooks(work_hooks_t hooks)
 void stm32_uart2_step(uint32_t now_ms)
 {
     if (!initialized) return;
+#if STM32_DEMO_RUNTIME
+    (void)now_ms;
+    (void)stm32_app_runtime_uart_step();
+#else
     UP_CALL(up_uart_begin());
+    PFT_CALL(pft_state(&transport,PFT_UART,0,NULL));
+    if (stm32_app_runtime_uart_continue()) {
+        UP_CALL(up_uart_end()); return;
+    }
     if (work_begin(&transport.work,WB_UART_ADMIN)!=WB_ALLOW) {
         UP_CALL(up_uart_end()); return;
     }
@@ -323,6 +348,7 @@ void stm32_uart2_step(uint32_t now_ms)
     } else lb_step(&loopback, &transport, now_ms);
     publish();
     UP_CALL(up_uart_end());
+#endif
 }
 
 void stm32_uart2_irq_begin(void)

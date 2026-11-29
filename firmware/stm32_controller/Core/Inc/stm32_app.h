@@ -52,5 +52,10 @@ extern volatile gl_status_t g_stm32_grant_status;
 extern const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
 bool stm32_app_attach_uart(uart_transport_t *uart);
 bool stm32_app_runtime_uart_step(void);
+/* Main-only early retry before UART_ADMIN, for idle pending CLOSE/closure POST.
+ * Returns true if the runtime worker was attempted; no cached permission. */
+#if !STM32_DEMO_RUNTIME
+bool stm32_app_runtime_uart_continue(void);
+#endif
 
 #endif

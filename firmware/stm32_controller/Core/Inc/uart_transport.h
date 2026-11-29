@@ -8,6 +8,7 @@
 #define UT_RX_CAPACITY 256u
 #define UT_TX_EVENTS 4u
 #define UT_RX_BUDGET 128u
+#define UT_RX_SLICE_BYTES 8u
 #define UT_TX_DEADLINE_MS UINT32_C(10)
 #define UT_QUEUE_DEADLINE_MS UINT32_C(20)
 #define UT_RECOVERY_DEADLINE_MS UINT32_C(10)
@@ -23,6 +24,9 @@ enum {
     UT_FAULT_BUDGET = 256u
 };
 typedef enum { UT_POLL_DONE, UT_POLL_YIELD, UT_POLL_FAULT } ut_poll_result_t;
+/* COMPAT preserves existing callers: hooks imply bounded RX, no hooks retain
+ * the legacy batch. BOUNDED selects slices independently of work admission. */
+typedef enum { UT_RX_COMPAT, UT_RX_BOUNDED } ut_rx_policy_t;
 typedef struct {
     uint32_t slices, yields, defers, faults, bytes, frames;
     uint32_t last_bytes, last_frames, max_bytes;
@@ -130,6 +134,7 @@ typedef struct {
     ut_cycles_fn commit_cycles;
     work_hooks_t work;
     ut_slice_status_t slice;
+    ut_rx_policy_t rx_policy; /* Main-only startup configuration, default COMPAT. */
 } uart_transport_t;
 
 ut_result_t ut_init(uart_transport_t *u, const ut_port_t *port,
@@ -147,8 +152,14 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget)
  * No certificate for callback clean points followed by TAIL YIELD (D2). */
 ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now_ms,
                                       size_t rx_budget, ut_rx_cut_t *final_cut);
-/* Startup-only; engine/hook context must outlive this transport. NULL pair
- * selects legacy diagnostic behavior; target runtime always installs a pair. */
+/* Main-only after ut_init, before polling. BOUNDED caps caller budget at8 and
+ * stops after one nonempty closing candidate (valid OR rejected). Parser/callback
+ * remain synchronous. This is a count bound, NOT a time/WCET guarantee.
+ * Changing work hooks never clears this policy. Invalid arguments change nothing. */
+ut_result_t ut_set_rx_policy(uart_transport_t *u, ut_rx_policy_t policy);
+/* Startup-only; engine/hook context must outlive this transport. A nonempty
+ * pair always enables bounded RX, independently of rx_policy. A NULL pair
+ * disables admission only; explicit BOUNDED still slices. */
 void ut_set_work_hooks(uart_transport_t *u, work_hooks_t hooks);
 bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event);
 ut_result_t ut_set_ingress(uart_transport_t *u, proto_ingress_t ingress);

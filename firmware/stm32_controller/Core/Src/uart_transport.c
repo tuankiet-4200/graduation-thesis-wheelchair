@@ -1,6 +1,7 @@
 #include "uart_transport.h"
 #include "uart_profile.h"
 #include "rx_backlog_trace.h"
+#include "prefault_trace.h"
 #include <string.h>
 
 static uint32_t lock(uart_transport_t *u) { return u->port.lock(u->port.context); }
@@ -263,6 +264,13 @@ static void start_pending(uart_transport_t *u)
     unlock(u, key);
 }
 
+ut_result_t ut_set_rx_policy(uart_transport_t *u, ut_rx_policy_t policy)
+{
+    if (u==NULL || (policy!=UT_RX_COMPAT && policy!=UT_RX_BOUNDED)) return UT_ARGUMENT;
+    u->rx_policy=policy;
+    return UT_OK;
+}
+
 void ut_set_work_hooks(uart_transport_t *u, work_hooks_t hooks)
 {
     if (u!=NULL) u->work=hooks;
@@ -278,6 +286,7 @@ static void budget_fault(uart_transport_t *u, bool terminal)
 
 static ut_poll_result_t slice_exit(uart_transport_t *u, ut_poll_result_t result, rbt_exit_t reason)
 {
+    PFT_CALL(pft_state(u,result==UT_POLL_DONE?PFT_DONE:result==UT_POLL_YIELD?PFT_YIELD:PFT_UT_FAULT,0,NULL));
     RBT_CALL(rbt_exit(u,result==UT_POLL_FAULT?RBT_EXIT_FAULT:reason,result));
     (void)reason;
     if (result==UT_POLL_YIELD) ++u->slice.yields;
@@ -306,10 +315,10 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
     if (final_cut!=NULL) *final_cut=(ut_rx_cut_t){0};
     if (u==NULL) return UT_POLL_FAULT;
     UP_CALL(up_span_begin(UP_UT));
-    bool sliced=u->work.begin!=NULL || u->work.end!=NULL;
+    bool sliced=u->rx_policy==UT_RX_BOUNDED || u->work.begin!=NULL || u->work.end!=NULL;
     ++u->slice.slices; u->slice.last_bytes=u->slice.last_frames=0;
     if (rx_budget>UT_RX_BUDGET) rx_budget=UT_RX_BUDGET;
-    if (sliced && rx_budget>8u) rx_budget=8u;
+    if (sliced && rx_budget>UT_RX_SLICE_BYTES) rx_budget=UT_RX_SLICE_BYTES;
     wb_result_t admission=admit(u,WB_UT_SERVICE);
     if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,RBT_EXIT_SERVICE_DEFER);
     uint32_t key=lock(u);
@@ -335,7 +344,9 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
         admission=admit(u,WB_RECOVERY);
         if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,RBT_EXIT_RECOVERY_DEFER);
         UP_CALL(up_recovery_begin(u->stats.recoveries,u->stats.faults_latched));
+        PFT_CALL(pft_state(u,PFT_REC_BEGIN,0,NULL));
         recover(u,now);
+        PFT_CALL(pft_state(u,PFT_REC_END,0,NULL));
         UP_CALL(up_recovery_end(u->stats.recoveries,u->offline?1u:0u));
         if (!work_end(&u->work,WB_RECOVERY)) budget_fault(u,true);
         return slice_exit(u,u->fault?UT_POLL_FAULT:UT_POLL_DONE,u->fault?RBT_EXIT_FAULT:RBT_EXIT_RECOVERED);

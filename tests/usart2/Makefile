@@ -37,6 +37,7 @@ test: build/test_uart_transport build/test_stm32_uart2 build/test_uart_faults bu
 	./build/test_stm32_uart2_profile --trace-freeze
 	./build/test_uart_publication
 	./build/test_uart_publication --runtime
+	./build/test_uart_publication --close
 	./build/test_stm32_uart2_profile --grant-runtime
 	./build/test_uart_transport
 	./build/test_stm32_uart2
@@ -52,6 +53,7 @@ sanitize: build/test_uart_transport_sanitize build/test_stm32_uart2_sanitize bui
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --trace-freeze
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize --runtime
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize --close
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --grant-runtime
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_transport_sanitize
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize
@@ -82,3 +84,16 @@ build/test_uart_publication_sanitize: $(PUBLICATION_SOURCES) $(PUBLICATION_HEADE
 	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(PUBLICATION_SOURCES) -o $@
 
 HEADERS += $(CORE)/Inc/rx_backlog_trace.h
+
+POST_SOURCES = test_post_continuation.c $(filter-out test_uart_publication.c,$(PUBLICATION_SOURCES)) $(CORE)/Src/work_budget.c
+build/test_post_continuation: $(POST_SOURCES) $(PUBLICATION_HEADERS) $(HEADERS) $(BINDING_HEADERS) $(CORE)/Inc/work_budget.h Makefile | build
+	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(POST_SOURCES) -o $@
+build/test_post_continuation_sanitize: $(POST_SOURCES) $(PUBLICATION_HEADERS) $(HEADERS) $(BINDING_HEADERS) $(CORE)/Inc/work_budget.h Makefile | build
+	$(CC) -Ifake_hal $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(POST_SOURCES) -o $@
+.PHONY: post-test post-sanitize
+post-test: build/test_post_continuation
+	for mode in gap activity irq-idle irq-post stop error generation epoch starvation; do ./build/test_post_continuation $$mode || exit 1; done
+post-sanitize: build/test_post_continuation_sanitize
+	for mode in gap activity irq-idle irq-post stop error generation epoch starvation; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_continuation_sanitize $$mode || exit 1; done
+test: post-test
+sanitize: post-sanitize

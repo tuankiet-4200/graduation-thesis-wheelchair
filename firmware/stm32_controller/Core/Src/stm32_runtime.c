@@ -2,14 +2,23 @@
 #include "rx_backlog_trace.h"
 #include "main.h"
 #include "uart_profile.h"
+#include "prefault_trace.h"
+#if STM32_PREFAULT_TRACE
+static uint32_t trace_cycles(void *unused) { (void)unused; return DWT->CYCCNT; }
+static uint32_t trace_ms(void *unused) { (void)unused; return HAL_GetTick(); }
+#endif
 
 static runtime_foundation_t runtime;
 extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use. */
 #define rng_handle hrng
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
+#if STM32_DEMO_RUNTIME
+const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_COMM_D2_INHIBITED_V1";
+#else
 const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
 static work_budget_t work_budget;
+#endif
 volatile wb_status_t g_stm32_work_status;
 
 static void publish_begin(void)
@@ -50,6 +59,7 @@ static bool scheduler_context(void)
         __get_IPSR()==0 && __get_PRIMASK()==0;
 }
 
+#if !STM32_DEMO_RUNTIME
 static bool work_context(void *unused)
 { (void)unused; return scheduler_context(); }
 
@@ -58,6 +68,7 @@ static rt_time_check_t work_clock(void *unused)
     (void)unused;
     rt_time_check_t c=rt_inspect_time(&runtime);
     bool pending=(SCB->ICSR&SCB_ICSR_PENDSTSET_Msk)!=0;
+    PFT_CALL(pft_systick(pending)); /* Cache exact pending flag used below. */
     RBT_CALL(rbt_systick_pending(pending));
     if (pending) c.control_due=true; /* DEFER only. */
     return c;
@@ -106,6 +117,8 @@ work_hooks_t stm32_runtime_work_hooks(void)
     return (work_hooks_t){&work_budget,wb_begin,wb_end};
 }
 
+#endif
+
 static bool rng_clock_valid(void)
 {
     uint32_t pll=RCC->PLLCFGR;
@@ -141,6 +154,11 @@ ut_clock_state_t stm32_runtime_commit_clock(void *context, uint32_t now_ms)
     /* A tick may pend while PRIMASK is set. Retry, never mistake it for a
      * timebase failure or authorize using a frozen pre-boundary HAL value. */
     if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk)!=0) return UT_CLOCK_RETRY;
+#if STM32_DEMO_RUNTIME
+    /* No prepared bank may publish across a due periodic Safety service.
+     * Gate returns RETRY; main dispatches Safety after abort, outside PRIMASK. */
+    if ((uint32_t)(now_ms-runtime.last_safety_tick)>=runtime.config.period_ms) return UT_CLOCK_RETRY;
+#endif
     return UT_CLOCK_VALID;
 }
 
@@ -217,6 +235,10 @@ void stm32_runtime_init(void)
         return;
     }
     platform_initialized=true;
+#if STM32_PREFAULT_TRACE
+    if (!STM32_UART_DIAGNOSTIC_MODE)
+        PFT_INIT(((pft_port_t){trace_cycles,trace_ms,NULL})); /* Before Runtime anchors. */
+#endif
     publish_begin();
     g_stm32_runtime_status.version=2;
     g_stm32_runtime_status.build_tag=g_stm32_runtime_build_tag;

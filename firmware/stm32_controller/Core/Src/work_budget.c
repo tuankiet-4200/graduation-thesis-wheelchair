@@ -1,5 +1,6 @@
 #include "work_budget.h"
 #include "rx_backlog_trace.h"
+#include "prefault_trace.h"
 #include <stdatomic.h>
 
 static void publish_begin(volatile wb_status_t *s)
@@ -40,6 +41,7 @@ static void fail(work_budget_t *b, wb_phase_t p, wb_reason_t why,
         s->first_fault.valid=1;
     }
     publish_end(s);
+    PFT_CALL(pft_freeze(b,p,why,c)); /* Before Runtime/Safety fault callback. */
     b->port.fault(b->port.context,why,p);
 }
 
@@ -91,6 +93,11 @@ wb_result_t wb_begin(void *context, wb_phase_t p)
         b->active=p; b->start_cycles=c.at.cycles; s->active=(uint32_t)p;
     }
     publish_end(s);
+#if STM32_PREFAULT_TRACE
+    if (p==WB_GL_CLOSE || (defer && p!=WB_APP_PUBLISH && p!=WB_MAIN_AUX)) {
+        PFT_CALL(pft_admission(b,p,defer?WB_DEFER:WB_ALLOW,c));
+    }
+#endif
     RBT_CALL(rbt_admission(b,p,defer?WB_DEFER:WB_ALLOW,c.at.ms,c.at.cycles,
         c.safety_age_cycles,(uint32_t)required,s->remaining_cycles,c.control_due));
     return defer?WB_DEFER:WB_ALLOW;

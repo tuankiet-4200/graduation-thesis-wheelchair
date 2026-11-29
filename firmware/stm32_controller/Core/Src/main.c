@@ -26,6 +26,7 @@
 #include "stm32_uart2.h"
 #include "stm32_runtime.h"
 #include "rx_backlog_trace.h"
+#include "demo_runtime.h"
 
 /* USER CODE END Includes */
 
@@ -51,7 +52,9 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 static uint32_t led_transition_ms;
+#if !STM32_DEMO_RUNTIME
 static work_hooks_t runtime_work;
+#endif
 static bool led_high;
 
 /* USER CODE END PV */
@@ -118,10 +121,14 @@ int main(void)
   led_transition_ms = HAL_GetTick();
   /* Trace RAM clearing precedes Runtime/Safety/RNG time anchors. */
   RBT_CALL(rbt_reset());
+#if STM32_DEMO_RUNTIME
+  demo_runtime_init(&huart2);
+#else
   stm32_runtime_init();
   stm32_uart2_init(&huart2);
   runtime_work = stm32_runtime_work_hooks();
   stm32_uart2_set_work_hooks(runtime_work);
+#endif
   GPIOA->BSRR = (1U << 5);
   led_high = true;
 
@@ -135,6 +142,13 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     const uint32_t now_ms = HAL_GetTick();
+#if STM32_DEMO_RUNTIME
+    demo_runtime_step();
+    if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
+      led_transition_ms=now_ms; led_high=!led_high;
+      GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);
+    }
+#else
     stm32_runtime_step();
     const uint32_t uart_start_ms = HAL_GetTick();
     const uint32_t uart_start_cycles = DWT->CYCCNT;
@@ -152,6 +166,7 @@ int main(void)
       (void)work_end(&runtime_work, WB_MAIN_AUX);
     }
     if (!STM32_UART_DIAGNOSTIC_MODE) stm32_runtime_step(); /* Post-worker Safety checkpoint. */
+#endif
   }
   /* USER CODE END 3 */
 }

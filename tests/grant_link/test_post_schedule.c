@@ -5,6 +5,12 @@
 #undef main
 #include "work_budget.h"
 #include "rx_backlog_trace.h"
+#include "prefault_trace.h"
+#if STM32_PREFAULT_TRACE
+static uint32_t trace_test_ms,trace_test_cycles;
+static uint32_t trace_cycles(void *unused) { (void)unused; return trace_test_cycles; }
+static uint32_t trace_ms(void *unused) { (void)unused; return trace_test_ms; }
+#endif
 
 typedef struct {
     sim_t *sim;
@@ -25,6 +31,9 @@ static void post_advance(post_budget_t *p,uint32_t cycles)
 {
     p->cycles+=cycles;
     p->sim->io.now=p->cycles/16000u;
+#if STM32_PREFAULT_TRACE
+    trace_test_ms=p->sim->io.now; trace_test_cycles=p->cycles;
+#endif
 }
 static rt_time_check_t post_inspect(void *context)
 {
@@ -62,6 +71,8 @@ static void post_setup(sim_t *s,post_budget_t *p,uint32_t at)
     RBT_CALL(rbt_reset());
     init_at(s,at); memset(p,0,sizeof *p); p->sim=s;
     p->origin=p->cycles=at*16000u;
+    post_advance(p,0);
+    PFT_INIT(((pft_port_t){trace_cycles,trace_ms,NULL}));
     CHECK(wb_init(&p->budget,(wb_port_t){p,post_inspect,post_context,post_fault},&p->status,true));
     static const uint32_t policy[WB_PHASES]={0,2000,1600,24000,4000,16000,
         12000,20000,12000,6000,3000,6000,5000,12000,12000};
@@ -144,7 +155,7 @@ static void stop_and_peripheral_pending(void)
     sim_t s; post_budget_t p; post_prime(&s,&p);
     uint32_t slices=s.uart.slice.slices;
     inject(&s,stop(),0); gl_poll(&s.link);
-    CHECK(s.uart.slice.slices==slices+1u && !s.link.post_pending);
+    CHECK(s.uart.slice.slices==slices+1u && s.link.post_pending);
     CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.status.commit.attempts==0);
     for(unsigned i=0;i<4 && s.uart.head!=s.uart.tail;++i) gl_poll(&s.link);
     CHECK(s.link.status.rx_stop==1 && sf_current(&s.sf)->command==PROTO_STOP);
@@ -152,7 +163,7 @@ static void stop_and_peripheral_pending(void)
     CHECK(s.sf.staged_count==0 && !sf_current(&s.sf)->commands.have_armed); safe(&s);
     post_prime(&s,&p); slices=s.uart.slice.slices; s.io.pending=true;
     gl_poll(&s.link);
-    CHECK(s.uart.slice.slices==slices+1u && !s.link.post_pending);
+    CHECK(s.uart.slice.slices==slices+1u && s.link.post_pending);
     CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.rx_backlog_active);
     CHECK(s.link.status.commit.attempts==0 && s.link.status.offers==0);
     CHECK(p.status.phase[WB_GL_POST].waiting); /* No timer refresh on progress. */
@@ -299,6 +310,98 @@ static void unfinished_close_stays_mandatory(void)
     CHECK(p.status.disabled && (s.sf.active_faults&SF_FAULT_TIMEBASE)!=0);
     CHECK(sf_current(&s.sf)->grants.epoch==0 && !s.sf.prepared); safe(&s);
 }
+static void close_prefix_liveness(void)
+{
+    sim_t s; post_budget_t p; post_prime(&s,&p); p.tick_phase=WB_GL_CLOSE;
+    gl_poll(&s.link); /* Establish CLOSE DEFER without preparing any bank. */
+    CHECK(p.status.phase[WB_GL_CLOSE].waiting && !s.sf.prepared);
+    p.tick_phase=WB_NONE;
+    p.costs[WB_GL_PRE]=12000; p.costs[WB_UT_SERVICE]=2000;
+    p.costs[WB_UT_TAIL]=4000; p.costs[WB_GL_POST]=12000;
+    p.costs[WB_GL_CLOSE]=8000;
+    /* At entry age20000 CLOSE fits. Replaying PRE/UT/POST reaches50000,
+     * where its unchanged25000 reservation does not fit. */
+    uint32_t pre=p.status.phase[WB_GL_PRE].completed, slices=s.uart.slice.slices;
+    post_release(&p,4,20000);
+    CHECK(p.status.phase[WB_GL_CLOSE].completed==1);
+    CHECK(p.status.phase[WB_GL_PRE].completed==pre && s.uart.slice.slices==slices);
+    CHECK(s.link.status.commit.accepted==1 && !s.sf.prepared);
+    CHECK(!p.status.phase[WB_GL_CLOSE].waiting && p.faults==0);
+    safe(&s);
+}
+static void close_prime(sim_t *s,post_budget_t *p)
+{
+    post_prime(s,p); p->tick_phase=WB_GL_CLOSE; gl_poll(&s->link);
+    CHECK(s->link.close_pending && p->status.phase[WB_GL_CLOSE].waiting);
+    CHECK(!s->sf.prepared && s->link.status.commit.attempts==0);
+    p->tick_phase=WB_NONE;
+}
+static void close_rx_and_irq(void)
+{
+    for(unsigned mode=0;mode<3;++mode) {
+        sim_t s; post_budget_t p; close_prime(&s,&p);
+        uint32_t slices=s.uart.slice.slices;
+        if(mode==0) inject(&s,stop(),0);
+        else if(mode==1) s.io.pending=true;
+        else s.io.dirty_next_pending=1; /* IRQ after idle's sample. */
+        gl_poll(&s.link);
+        CHECK(s.link.status.commit.attempts==0 && s.link.status.offers==0);
+        CHECK(!s.sf.prepared && s.link.close_pending);
+        CHECK(s.uart.slice.slices==slices+(mode==2?0u:1u));
+        if(mode==0) {
+            for(unsigned i=0;i<4 && s.uart.head!=s.uart.tail;++i) gl_poll(&s.link);
+            CHECK(s.link.status.rx_stop==1 && s.sf.staged_count==0);
+        }
+        else if(mode==1) s.io.pending=false;
+        else { const uint8_t delimiter=0; bytes(&s,&delimiter,1,0); }
+        for(unsigned i=0;i<3 && s.link.close_pending;++i) gl_poll(&s.link);
+        CHECK(!s.link.close_pending && s.link.status.commit.accepted==1);
+        CHECK(p.faults==0); safe(&s);
+    }
+}
+static void close_fault_generation_recovery(void)
+{
+    for(unsigned mode=0;mode<5;++mode) {
+        sim_t s; post_budget_t p; close_prime(&s,&p);
+        if(mode==0) ut_error_isr(&s.uart,4);
+        else if(mode==1) ++s.uart.rx_generation;
+        else if(mode==2) ut_request_recovery(&s.uart,UT_FAULT_CANCEL);
+        else if(mode==3) s.io.dirty_next_pending=4; /* Fault IRQ after idle sample. */
+        else s.io.dirty_next_pending=7; /* Generation changes after idle sample. */
+        gl_poll(&s.link);
+        printf("TRACE CLOSE invalidation mode=%u attempts=%u accepted=%u offers=%u recoveries=%u\n",
+            mode,s.link.status.commit.attempts,s.link.status.commit.accepted,s.link.status.offers,s.uart.stats.recoveries);
+        CHECK(s.link.status.offers==0 && s.sf.staged_count==0);
+        CHECK(!s.sf.prepared && (s.link.close_pending==(mode==3)));
+        if(mode==0 || mode==2) {
+            /* Normal path may close the NEW empty recovery batch. This is
+             * fresh reconciliation, never a commit of pre-recovery data. */
+            CHECK(s.link.status.commit.accepted==1);
+            CHECK(s.uart.stats.recoveries==1 && s.link.status.recovery_sessions==1);
+            CHECK(!s.link.have_hello && !p.status.phase[WB_GL_CLOSE].waiting);
+        }
+        else CHECK(s.link.status.commit.attempts==0);
+        if(mode==1 || mode==4) CHECK(s.link.cancel.count[GL_CANCEL_GENERATION_MISMATCH]==1 && s.uart.fault);
+        if(mode==3) {
+            CHECK(s.uart.fault && !s.uart.ready);
+            gl_poll(&s.link); /* Certified recovery retires the interrupted intent. */
+            CHECK(!s.link.close_pending && s.uart.stats.recoveries==1 && !s.link.have_hello);
+        }
+        CHECK(p.faults==0); safe(&s);
+    }
+}
+static void close_pending_tx_priority(void)
+{
+    sim_t s; post_budget_t p; close_prime(&s,&p);
+    /* Use the existing single UT slot to model work queued before continuation.
+     * No RX permission is inferred from this synthetic adapter-only ticket. */
+    ut_ticket_t ticket; proto_packet_t packet=hello(BRIDGE);
+    CHECK(ut_send(&s.uart,&packet,7,&ticket)==UT_OK);
+    uint32_t slices=s.uart.slice.slices;
+    gl_poll(&s.link);
+    CHECK(s.io.starts==1 && s.uart.slice.slices==slices+1u);
+    CHECK(!s.sf.prepared && p.faults==0); safe(&s);
+}
 static void either_closure_flag_is_required(void)
 {
     for(unsigned blocked_only=0;blocked_only<2;++blocked_only) {
@@ -343,8 +446,128 @@ static void maintenance_elapsed_checks_remain(void)
     CHECK((s.sf.active_faults&SF_FAULT_TIMEBASE)!=0 && sf_current(&s.sf)->grants.epoch==0);
     safe(&s);
 }
-int main(void)
+static void v2_rx_slices(void)
 {
+    sim_t s; post_budget_t p; close_prime(&s,&p);
+    uint32_t since=p.status.phase[WB_GL_CLOSE].deferred_at;
+    uint32_t post=p.status.phase[WB_GL_POST].completed;
+    inject(&s,hello(BRIDGE),0); p.post_tick=true;
+    gl_poll(&s.link); /* Still needs RX slices; no permission to close. */
+    CHECK(s.link.close_pending && s.uart.head!=s.uart.tail);
+    CHECK(p.status.phase[WB_GL_CLOSE].waiting && p.status.phase[WB_GL_CLOSE].deferred_at==since);
+    for(unsigned i=0;i<4 && s.uart.head!=s.uart.tail;++i) gl_poll(&s.link);
+    CHECK(s.link.status.rx_hello==2 && s.link.status.commit.accepted==1);
+    CHECK(p.status.phase[WB_GL_POST].completed==post); /* Bypass optional repeated prefix, not admission. */
+    CHECK(!s.link.close_pending && !p.status.phase[WB_GL_CLOSE].waiting);
+    CHECK(p.faults==0); safe(&s);
+}
+static void v2_pre_defer(void)
+{
+    sim_t s; post_budget_t p; close_prime(&s,&p);
+    const uint8_t delimiter=0; bytes(&s,&delimiter,1,0);
+    p.tick_phase=WB_GL_PRE; gl_poll(&s.link);
+    CHECK(s.link.close_pending && s.uart.head!=s.uart.tail);
+    CHECK(p.status.phase[WB_GL_CLOSE].waiting && p.status.phase[WB_GL_CLOSE].deferred_at==0);
+    CHECK(s.link.status.commit.attempts==0);
+    p.tick_phase=WB_NONE; p.post_tick=true; gl_poll(&s.link);
+    CHECK(s.link.status.commit.accepted==1 && !s.link.close_pending && p.faults==0); safe(&s);
+}
+static void v2_terminal_service(void)
+{
+    sim_t s; post_budget_t p; close_prime(&s,&p);
+    ut_ticket_t ticket; proto_packet_t packet=hello(BRIDGE);
+    CHECK(ut_send(&s.uart,&packet,7,&ticket)==UT_OK);
+    p.tick_phase=WB_GL_CLOSE; gl_poll(&s.link);
+    CHECK(s.uart.tx_state==UT_TX_ACTIVE && s.link.close_pending);
+    complete(&s,1); post_advance(&p,16000); gl_safety_tick(&s.link,0);
+    CHECK(s.uart.tx_state==UT_TX_TERMINAL && s.uart.event_head==s.uart.event_tail);
+    uint32_t slices=s.uart.slice.slices;
+    p.tick_phase=WB_NONE; p.post_tick=true; gl_poll(&s.link);
+    CHECK(s.uart.slice.slices==slices+1 && s.uart.tx_state==UT_TX_IDLE);
+    CHECK(s.link.status.commit.accepted==1 && !s.link.close_pending && p.faults==0); safe(&s);
+}
+static void v2_delayed_retry_17ms(void)
+{
+    sim_t s; post_budget_t p; post_setup(&s,&p,2728); p.post_tick=true;
+    inject(&s,hello(BRIDGE),2728);
+    for(unsigned i=0;i<4;++i) gl_poll(&s.link);
+    CHECK(s.link.post_pending);
+    p.post_tick=false; p.tick_phase=WB_GL_CLOSE; gl_poll(&s.link);
+    CHECK(s.link.close_pending && p.status.phase[WB_GL_CLOSE].deferred_at==2728);
+    /* No CLOSE call until2745: threshold is checked on retry, not a timer ISR. */
+    p.tick_phase=WB_NONE;
+    post_release(&p,2743,44411); /* 2ms into this dispatch sample => HAL2745. */
+    CHECK(p.status.first_fault.phase==WB_GL_CLOSE && p.status.first_fault.reason==WB_STARVATION);
+    CHECK(p.status.first_fault.at_ms==2745 && p.status.disabled && p.faults==1);
+    CHECK(p.status.phase[WB_GL_CLOSE].deferred_at==2728 && sf_current(&s.sf)->grants.epoch==0);
+    printf("TRACE delayed CLOSE: since=%u detected=%u age_cycles=%u reason=%u disabled=%u\n",
+        p.status.phase[WB_GL_CLOSE].deferred_at,p.status.first_fault.at_ms,
+        p.status.first_fault.safety_age_cycles,p.status.first_fault.reason,p.status.disabled);
+    safe(&s);
+}
+static void v2_gate_retry(void)
+{
+    sim_t s; post_budget_t p; close_prime(&s,&p);
+    s.io.clock_state=UT_CLOCK_RETRY; p.post_tick=true;
+    gl_poll(&s.link);
+    CHECK(s.link.close_pending && s.link.status.commit.attempts==1 && s.link.status.commit.accepted==0);
+    CHECK(s.link.status.commit.reason==RC_CLOCK_RETRY && !s.sf.prepared && !s.link.status.offers);
+    uint32_t post=p.status.phase[WB_GL_POST].completed;
+    s.io.clock_state=UT_CLOCK_VALID; gl_poll(&s.link);
+    CHECK(s.link.status.commit.accepted==1 && !s.link.close_pending);
+    CHECK(p.status.phase[WB_GL_POST].completed==post && !s.sf.prepared && p.faults==0);
+    safe(&s);
+}
+static void post_intent_lifecycle(void)
+{
+    sim_t s; post_budget_t p; post_prime(&s,&p);
+    uint32_t since=p.status.phase[WB_GL_POST].deferred_at;
+    inject(&s,hello(BRIDGE),0); p.tick_phase=WB_GL_PRE;
+    gl_poll(&s.link);
+    CHECK(s.link.post_pending && p.status.phase[WB_GL_POST].waiting);
+    CHECK(p.status.phase[WB_GL_POST].deferred_at==since && !s.sf.prepared);
+    p.tick_phase=WB_NONE;
+    for(unsigned i=0;i<3;++i) {
+        gl_poll(&s.link);
+        CHECK(s.link.status.last_ut==UT_POLL_YIELD && s.link.post_pending);
+        CHECK(p.status.phase[WB_GL_POST].deferred_at==since);
+    }
+    gl_poll(&s.link);
+    CHECK(s.link.status.commit.accepted==1 && !s.link.post_pending);
+    CHECK(!p.status.phase[WB_GL_POST].waiting && !s.sf.prepared); safe(&s);
+    /* Real recovery invalidates the hint, but must not retire waiting merely
+     * by certificate. Delay the NEW POST to observe the preserved origin. */
+    post_prime(&s,&p); since=p.status.phase[WB_GL_POST].deferred_at;
+    ut_error_isr(&s.uart,4); p.post_tick=true; gl_poll(&s.link);
+    CHECK(s.uart.stats.recoveries==1 && p.status.phase[WB_GL_POST].waiting);
+    /* POST deferred before health could reconcile the certificate. Runtime's
+     * next scheduled Safety service also performs that reconciliation. */
+    post_advance(&p,64000); p.origin=p.cycles;
+    gl_safety_tick(&s.link,0);
+    printf("TRACE POST recovery certificate: recoveries=%u sessions=%u ut=%u faults=%u phase=%u reason=%u\n",
+        s.uart.stats.recoveries,s.link.status.recovery_sessions,(unsigned)s.link.status.last_ut,
+        p.faults,p.status.first_fault.phase,p.status.first_fault.reason);
+    CHECK(s.uart.stats.recoveries==1 && s.link.status.recovery_sessions==1);
+    CHECK(!s.link.post_pending);
+    CHECK(p.status.phase[WB_GL_POST].waiting && p.status.phase[WB_GL_POST].deferred_at==since);
+    CHECK(s.link.status.offers==0 && s.sf.staged_count==0 && !s.sf.prepared); safe(&s);
+}
+int main(int argc,char **argv)
+{
+    if(argc==2 && strcmp(argv[1],"--post-intent")==0) {
+        post_intent_lifecycle(); puts("PASS POST intention lifecycle"); return 0;
+    }
+    if(argc==2) {
+        if(strcmp(argv[1],"--v2-rx")==0) v2_rx_slices();
+        else if(strcmp(argv[1],"--v2-pre")==0) v2_pre_defer();
+        else if(strcmp(argv[1],"--v2-tx")==0) v2_terminal_service();
+        else if(strcmp(argv[1],"--v2-delay")==0) v2_delayed_retry_17ms();
+        else CHECK(false);
+#if STM32_PREFAULT_TRACE
+        CHECK(g_prefault_trace.enabled && g_prefault_trace.samples!=0);
+#endif
+        puts("PASS selected CLOSE V2 regression"); return 0;
+    }
     run("deferred GL_POST gets an early opportunity instead of replaying PRE+UT",prefix_liveness);
     run("unchanged17000 reservation, exact boundary, control due and pending tick",admission_reasons);
     run("idle continuation closes HELLO batch through existing atomic gate",idle_continuation);
@@ -357,9 +580,19 @@ int main(void)
     run("maintenance-to-closure starts an independent8ms wait",maintenance_to_closure);
     run("closed transaction can enter maintenance without a stale closure wait",closure_to_maintenance);
     run("POST ALLOW cannot relabel an unfinished CLOSE as maintenance",unfinished_close_stays_mandatory);
+    run("deferred CLOSE gets the fresh window before repeating PRE/UT/POST",close_prefix_liveness);
+    run("pending CLOSE yields to new STOP/RXNE and IRQ after idle observation",close_rx_and_irq);
+    run("pending CLOSE revalidates errors, recovery and generation",close_fault_generation_recovery);
+    run("pending CLOSE never bypasses queued transport TX service",close_pending_tx_priority);
     run("either batch_open or blocked requires closure POST",either_closure_flag_is_required);
     run("partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait",closure_progress_retains_wait);
     run("maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch",maintenance_elapsed_checks_remain);
+    run("V2 retains CLOSE through new RX slices and bypasses repeated POST",v2_rx_slices);
+    run("V2 retains CLOSE through GL_PRE DEFER",v2_pre_defer);
+    run("V2 gives CLOSE priority after mandatory terminal TX service",v2_terminal_service);
+    run("V2 keeps delayed-retry starvation fail-closed",v2_delayed_retry_17ms);
+    run("V2 rebuilds a fresh trial after atomic clock RETRY",v2_gate_retry);
+    run("POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin",post_intent_lifecycle);
     printf("RESULT: %u GL_POST scheduling tests passed, 0 failed, %u checks (trace=%u, synthetic costs, NOT WCET)\n",
         tests,checks,(unsigned)STM32_RX_BACKLOG_TRACE);
     return 0;

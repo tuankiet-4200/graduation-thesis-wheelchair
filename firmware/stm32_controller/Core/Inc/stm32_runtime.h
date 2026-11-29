@@ -45,7 +45,9 @@ extern volatile stm32_runtime_status_t g_stm32_runtime_status;
 extern const char g_stm32_runtime_build_tag[];
 extern volatile wb_status_t g_stm32_work_status;
 /* Explicit motor-inhibited M4.1 experiment; NO phase has verified WCET. */
+#if !STM32_DEMO_RUNTIME
 work_hooks_t stm32_runtime_work_hooks(void);
+#endif
 void stm32_runtime_init(void);
 void stm32_runtime_step(void);
 /* P2 foundations only: NOT wired into main/UART. Main + IRQs enabled only,

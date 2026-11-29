@@ -1,4 +1,7 @@
 #include "stm32_app.h"
+#if STM32_DEMO_RUNTIME
+#include "stm32_runtime.h"
+#endif
 
 static safety_fsm_t control_context;
 static bool initialized;
@@ -100,11 +103,31 @@ bool stm32_app_attach_uart(uart_transport_t *uart)
 bool stm32_app_runtime_uart_step(void)
 {
     if (!initialized || !runtime_mode || !grant_link.initialized) return false;
+#if STM32_DEMO_RUNTIME
+    gl_demo_poll(&grant_link,stm32_runtime_step);
+    g_stm32_grant_status=grant_link.status;
+    publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+#else
     gl_poll(&grant_link);
     if (work_begin(&grant_link.uart->work,WB_APP_PUBLISH)==WB_ALLOW) {
         g_stm32_grant_status=grant_link.status;
         publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
         (void)work_end(&grant_link.uart->work,WB_APP_PUBLISH);
     }
+#endif
     return true;
 }
+
+#if !STM32_DEMO_RUNTIME
+bool stm32_app_runtime_uart_continue(void)
+{
+    if (!initialized || !runtime_mode || !grant_link.initialized) return false;
+    bool closure_post=grant_link.post_pending &&
+        (control_context.batch_open || control_context.blocked);
+    if ((!grant_link.close_pending && !closure_post) || !ut_idle(grant_link.uart)) return false;
+    /* CLOSE keeps precedence inside gl_poll. Pending closure POST also gets
+     * the idle window before ADMIN. Recheck idle and fresh health there;
+     * an intervening IRQ falls back to normal RX/fault/TX service. */
+    return stm32_app_runtime_uart_step();
+}
+#endif

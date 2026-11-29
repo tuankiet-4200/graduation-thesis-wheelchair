@@ -1,4 +1,8 @@
 #include "grant_link.h"
+#include "prefault_trace.h"
+#define PFT_GL(g,event,cut) PFT_CALL(pft_state((g)->uart,event,PFT_GL_VALID| \
+    ((g)->close_pending?PFT_INTENT:0u)|((g)->safety->batch_open?PFT_BATCH:0u)| \
+    ((g)->safety->blocked?PFT_BLOCKED:0u),cut))
 #include "uart_profile.h"
 #include "rx_backlog_trace.h"
 #include <stdatomic.h>
@@ -45,6 +49,7 @@ static void request_cancel(grant_link_t *g, gl_cancel_origin_t origin,
     atomic_thread_fence(memory_order_release);
     ++d->publish_seq;
     /* Diagnostics do not coalesce, suppress or otherwise change this request. */
+    PFT_CALL(pft_cancel(g->uart,cut,(uint32_t)origin,g->rx_backlog_since));
     ut_request_recovery(g->uart,UT_FAULT_CANCEL);
 }
 
@@ -123,13 +128,19 @@ static ut_rx_cut_t health(grant_link_t *g, uint32_t extra)
         g->recoveries=cut.recoveries;
         g->have_hello=false;
         g->rx_backlog_active=false; /* Certified flush retires the old RX episode. */
+        g->close_pending=false; /* Recovery discarded the old RX transaction. */
+        g->post_pending=false; /* Drop its hint, not the outstanding WB wait. */
+        PFT_GL(g,PFT_INVALIDATE,&cut);
         faults&=~(uint32_t)SF_FAULT_RX_STREAM;
         ++g->status.recovery_sessions;
     } else if (cut.generation!=g->generation) {
         /* Cursor wrap is not a certificate of TX quiescence. Fail closed and
          * establish an explicit recovered session before accepting more RX. */
         request_cancel(g,GL_CANCEL_GENERATION_MISMATCH,&cut,GE_OK,0);
+        g->close_pending=false;
+        g->post_pending=false;
         cut.active_fault=true; cut.ready=false;
+        PFT_GL(g,PFT_INVALIDATE,&cut);
     }
     g->generation=cut.generation;
     if (g->observed_epoch!=sf_current(g->safety)->grants.epoch) g->have_hello=false;
@@ -271,6 +282,31 @@ void gl_safety_tick(grant_link_t *g, uint32_t additional_faults)
     sf_tick(g->safety,clock_now(g));
 }
 
+static void offer_packet(grant_link_t *g, uint32_t now)
+{
+    proto_packet_t packet;
+    ge_token_t offered;
+    ge_result_t result=sf_offer_grant(g->safety,now,&offered,&packet);
+    g->status.last_offer=result;
+    if (result==GE_OK) {
+        ++g->status.offers;
+        g->status.last_token=offered;
+        ut_result_t sent=ut_send(g->uart,&packet,offered.generation,&g->ticket);
+        if (sent==UT_OK) {
+            g->mapped=true; g->started=false; g->cancellation_requested=false;
+            ++g->status.queued;
+            g->status.last_transfer_id=g->ticket.transfer_id;
+        } else {
+            if (sent==UT_BUSY) ++g->status.busy;
+            else ++g->status.dispatch_errors;
+            /* No accepted UT ticket exists: terminate the reserved token. */
+            (void)sf_tx_start(g->safety,offered,now,GE_START_FAILED);
+        }
+    }
+    g->status.ticket_pending=g->mapped?1u:0u;
+}
+
+#if !STM32_DEMO_RUNTIME
 static wb_result_t admit_result(grant_link_t *g, wb_phase_t p)
 {
     wb_result_t r=work_begin(&g->uart->work,p);
@@ -285,6 +321,8 @@ static bool finish(grant_link_t *g, wb_phase_t p)
     if (work_end(&g->uart->work,p)) return true;
     ++g->status.work_faults; return false;
 }
+#endif
+
 static void backlog(grant_link_t *g, ut_rx_cut_t cut, uint32_t now)
 {
     observe_rx_backlog(g,cut,now);
@@ -321,21 +359,39 @@ static void publish_observation(grant_link_t *g, ut_rx_cut_t cut)
     g->status.bridge_id=sf_current(g->safety)->commands.bridge_id;
 }
 
+#if !STM32_DEMO_RUNTIME
 void gl_poll(grant_link_t *g)
 {
     if (g==NULL || !g->initialized) return;
     bool clean_observed=false;
     ut_rx_cut_t cut, final_cut;
     uint32_t now;
+    sf_result_t closed=SF_OK;
     UP_CALL(up_span_begin(UP_GL));
     ++g->status.polls;
     RBT_CALL(rbt_stage(g->uart,RBT_GL_ENTRY));
+    /* Scheduling hint only. No prepared bank/cut survives yield. New RX,
+     * pending TX events, active TX, error or recovery require normal service. */
+    if (g->close_pending && (g->safety->batch_open || g->safety->blocked) && ut_idle(g->uart)) {
+        PFT_GL(g,PFT_EARLY,NULL);
+        g->post_pending=false;
+        goto close;
+    }
+#if STM32_PREFAULT_TRACE
+    if (g->close_pending) { PFT_GL(g,PFT_SKIP,NULL); }
+    if (g->close_pending && !g->safety->batch_open && !g->safety->blocked) {
+        PFT_GL(g,PFT_INVALIDATE,NULL);
+    }
+#endif
+    if (!g->safety->batch_open && !g->safety->blocked) g->close_pending=false;
     /* Give a deferred POST an early admission opportunity. Replaying PRE/UT
      * can consume the same window on every release. Never skip RX, terminal
      * TX, queued TX, or recovery work: idle is sampled under the UT lock.
      * This hint carries no old cut/raw pointer/prepared bank across polls. */
     if (g->post_pending && ut_idle(g->uart)) goto post;
-    g->post_pending=false;
+    /* Non-idle RX/TX must be serviced, but does not retire an outstanding
+     * closure POST intention. No RX cut/trial bank survives this hint. */
+    if (!g->safety->batch_open && !g->safety->blocked) g->post_pending=false;
     if (!admit(g,WB_GL_PRE)) goto done;
     drain_events(g);
     cut=health(g,0);
@@ -360,6 +416,11 @@ void gl_poll(grant_link_t *g)
         goto done; /* NEVER prepare, commit or offer on an unfinished cut. */
     }
     clean_observed=observe_clean_before_post(g,final_cut);
+    /* Mandatory transport service won over the early hint. Once it returns
+     * DONE, retry the still-open closure before replaying POST. The unit below
+     * takes a NEW health/cut and the unchanged atomic gate; final_cut is never
+     * used as permission. ALLOW can still be refused on fresh RX/error state. */
+    if (g->close_pending && (g->safety->batch_open || g->safety->blocked)) goto close;
 post:
     RBT_CALL(rbt_stage(g->uart,RBT_GL_POST));
     /* Classify from current main-owned M2 state, never from an old cut, TX
@@ -387,12 +448,25 @@ post:
     bool needs_close=g->safety->batch_open || g->safety->blocked;
     if (!finish(g,post_phase)) goto done;
     if (dirty) { ++g->status.yields; goto done; }
-    size_t discarded=g->safety->staged_count;
-    sf_result_t closed=SF_OK;
     if (needs_close) {
+close:
+        PFT_GL(g,PFT_CLOSE_TRY,NULL);
         RBT_CALL(rbt_stage(g->uart,RBT_GL_CLOSE));
-        if (!admit(g,WB_GL_CLOSE)) goto done;
-        drain_events(g); (void)health(g,0);
+        wb_result_t closure=admit_result(g,WB_GL_CLOSE);
+        /* ALLOW is an execution opportunity, not proof of successful closure:
+         * a fresh cut/atomic gate can still reject an intervening IRQ. */
+        g->close_pending=closure!=WB_FAULT;
+        if (closure!=WB_ALLOW) goto done;
+        drain_events(g); cut=health(g,0); now=clock_now(g);
+        /* idle was merely a hint. IRQ/error/generation/TX changes after that
+         * observation must not prepare or offer from a stale clean boundary. */
+        note_obstruction(g,cut,now); backlog(g,cut,now);
+        if (!clean_rx_cut(cut)) {
+            publish_observation(g,cut);
+            if (!finish(g,WB_GL_CLOSE)) g->close_pending=false;
+            goto done;
+        }
+        size_t discarded=g->safety->staged_count;
         UP_CALL(up_span_begin(UP_PREPARE));
         closed=rc_prepare(&g->commit);
         UP_CALL((void)up_span_end(UP_PREPARE));
@@ -407,7 +481,9 @@ post:
         if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0) ++g->status.batches_discarded;
         backlog(g,cut,now);
         publish_observation(g,cut);
-        if (!finish(g,WB_GL_CLOSE)) goto done;
+        if (closed==SF_OK) { g->close_pending=false; g->post_pending=false; }
+        PFT_GL(g,closed==SF_OK?PFT_CLOSE_DONE:PFT_RETRY,&cut);
+        if (!finish(g,WB_GL_CLOSE)) { g->close_pending=false; goto done; }
     }
     const grant_engine_t *e=&sf_current(g->safety)->grants;
     /* One accepted ticket at a time: no independent queue or cadence. M2 owns
@@ -423,28 +499,57 @@ post:
         if (cut.bytes_pending || cut.parser_partial || cut.discard_partial || cut.active_fault || cut.offline || !cut.ready) {
             (void)finish(g,WB_GL_TX); goto done;
         }
-        proto_packet_t packet;
-        ge_token_t offered;
-        ge_result_t result=sf_offer_grant(g->safety,now,&offered,&packet);
-        g->status.last_offer=result;
-        if (result==GE_OK) {
-            ++g->status.offers;
-            g->status.last_token=offered;
-            ut_result_t sent=ut_send(g->uart,&packet,offered.generation,&g->ticket);
-            if (sent==UT_OK) {
-                g->mapped=true; g->started=false; g->cancellation_requested=false;
-                ++g->status.queued;
-                g->status.last_transfer_id=g->ticket.transfer_id;
-            } else {
-                if (sent==UT_BUSY) ++g->status.busy;
-                else ++g->status.dispatch_errors;
-                /* No accepted UT ticket exists: terminate the reserved token. */
-                (void)sf_tx_start(g->safety,offered,now,GE_START_FAILED);
-            }
-        }
-        g->status.ticket_pending=g->mapped?1u:0u;
+        offer_packet(g,now);
         if (!finish(g,WB_GL_TX)) goto done;
     }
 done:
     UP_CALL((void)up_span_end(UP_GL));
 }
+#else
+void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
+{
+    if (g==NULL || !g->initialized) return;
+    /* Fail closed for misbinding. Demo never installs an admission shim. */
+    if (checkpoint==NULL || g->uart->rx_policy!=UT_RX_BOUNDED ||
+        g->uart->work.begin!=NULL || g->uart->work.end!=NULL) {
+        enforce_guard(g,g->safety->active_faults | SF_FAULT_TIMEBASE,clock_now(g));
+        ++g->status.dispatch_errors;
+        return;
+    }
+    ++g->status.polls;
+    drain_events(g);
+    ut_rx_cut_t cut=health(g,0), final_cut;
+    uint32_t now=clock_now(g);
+    observe_rx_backlog(g,cut,now);
+    note_obstruction(g,cut,now);
+    g->status.last_ut=ut_poll_with_final_cut(g->uart,now,UT_RX_SLICE_BYTES,&final_cut);
+    /* Recoveries and terminal TX must reconcile even on unfinished RX. */
+    drain_events(g); (void)health(g,0);
+    if (g->status.last_ut==UT_POLL_DONE) (void)observe_clean_before_post(g,final_cut);
+    else ++g->status.yields;
+    checkpoint(); /* No borrowed frame or prepared bank exists here. */
+    drain_events(g); cut=health(g,0); now=clock_now(g);
+    note_obstruction(g,cut,now); backlog(g,cut,now);
+    publish_observation(g,cut);
+    if (g->status.last_ut!=UT_POLL_DONE || !clean_rx_cut(cut)) return;
+    sf_result_t closed=SF_OK;
+    if (g->safety->batch_open || g->safety->blocked) {
+        size_t discarded=g->safety->staged_count;
+        closed=rc_prepare(&g->commit);
+        if (closed==SF_OK) closed=rc_commit(&g->commit);
+        /* No checkpoint/yield between prepare and finish/abort. */
+        drain_events(g); cut=health(g,0); now=clock_now(g);
+        if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0)
+            ++g->status.batches_discarded;
+        backlog(g,cut,now); publish_observation(g,cut);
+    }
+    const grant_engine_t *e=&sf_current(g->safety)->grants;
+    if (closed==SF_OK && clean_rx_cut(cut) && g->have_hello && !g->mapped && !e->tx_busy &&
+        (!e->have_create || (uint32_t)(now-e->last_create)>=GE_PERIOD_MS) &&
+        (!e->have_start || (uint32_t)(now-e->last_start)>=GE_PERIOD_MS)) {
+        /* Recheck after all closure/reconciliation work, never use final_cut. */
+        cut=health(g,0); now=clock_now(g);
+        if (clean_rx_cut(cut)) offer_packet(g,now);
+    }
+}
+#endif

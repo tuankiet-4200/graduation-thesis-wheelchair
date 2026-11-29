@@ -120,8 +120,45 @@ static void diagnostic_publication(void)
     g_usart2_fault_command=UFI_CANCEL_KEY; step(10); equivalent();
     CHECK(fault_test.status.state==UFI_FAIL && fault_test.status.error==UFI_ERROR_CANCEL);
 }
+static unsigned close_admin_calls,close_attempts;
+static bool deny_admin;
+static wb_result_t close_work(void *ctx,wb_phase_t phase)
+{
+    (void)ctx;
+    if(phase==WB_UART_ADMIN) { ++close_admin_calls; return deny_admin?WB_DEFER:WB_ALLOW; }
+    if(phase==WB_GL_CLOSE) { ++close_attempts; return deny_admin?WB_ALLOW:WB_DEFER; }
+    return WB_ALLOW;
+}
+static bool close_end(void *ctx,wb_phase_t phase) { (void)ctx; (void)phase; return true; }
+static void close_before_admin(void)
+{
+    stm32_app_init(0); sf_result_t boot;
+    CHECK(stm32_app_runtime_seed(UINT64_C(0x1122334455667788),0,&boot)==SF_OK);
+    uart=(UART_HandleTypeDef){.Instance=USART2,
+        .Init={115200,UART_WORDLENGTH_8B,UART_STOPBITS_1,UART_PARITY_NONE,UART_MODE_TX_RX,UART_HWCONTROL_NONE}};
+    stm32_uart2_init(&uart);
+    stm32_uart2_set_work_hooks((work_hooks_t){NULL,close_work,close_end});
+    proto_packet_t hello={.version=1,.type=PROTO_BRIDGE_HELLO,.source=PROTO_BRIDGE};
+    hello.body.hello.bridge_boot_id=UINT64_C(0x1112131415161718);
+    runtime_packet(hello);
+    for(unsigned i=0;i<4;++i) stm32_uart2_step(0);
+    CHECK(close_attempts>0 && g_stm32_grant_status.commit.attempts==0);
+    CHECK(transport.head==transport.tail && !transport.fault);
+    unsigned admin_before=close_admin_calls;
+    deny_admin=true; clock_ms=4; stm32_app_runtime_tick(4,0);
+    stm32_uart2_step(4);
+    CHECK(close_admin_calls==admin_before);
+    CHECK(g_stm32_grant_status.commit.accepted==1 && close_attempts>1);
+    CHECK(g_stm32_app_status.motor_output_inhibited==1 && g_stm32_app_status.motor_enabled==0);
+    CHECK(primask==0 && g_usart2_status.publications==1);
+}
 int main(int argc,char **argv)
 {
+    if(argc==2 && strcmp(argv[1],"--close")==0) {
+        close_before_admin();
+        printf("RESULT: actual UART CLOSE continuation before ADMIN PASS, %lu checks (fake HAL)\n",checks);
+        return 0;
+    }
     bool runtime=argc==2 && strcmp(argv[1],"--runtime")==0;
     if (runtime) runtime_publication(); else diagnostic_publication();
     printf("RESULT: UART publication %s passed, 0 failed, %lu checks\n",
