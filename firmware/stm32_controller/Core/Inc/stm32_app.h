@@ -35,10 +35,13 @@ void stm32_app_init(uint32_t now_ms);
 /* Nonblocking, main-loop only. now_ms is supplied by the existing HAL_GetTick;
  * its use for diagnostics does not qualify it as a verified protocol timebase. */
 void stm32_app_step(uint32_t now_ms);
-/* Main-only RNG foundation, always retains TRANSPORT. After real UART attach,
+/* Main-only RNG foundation. Advanced retains TRANSPORT; Demo retains session
+ * GUARD until validated health/HELLO, without fabricating a physical TX fault.
+ * After real UART attach,
  * Runtime routes TX history, PROBE/RX and an atomic M2 commit, always retaining
- * peer-readiness faults and a separate backend inhibit. No runtime ACK or
- * permission override. sf_reset preserves M2 TX
+ * a separate backend inhibit. Advanced keeps peer-readiness faults; Demo can
+ * deliver explicit mock ACK levels through the API below, never automatically.
+ * sf_reset preserves M2 TX
  * generation semantics. boot_result can be NOT_READY because transport stays
  * faulted even when reset/init with valid material returned SF_OK. */
 sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now_ms, sf_result_t *boot_result);
@@ -52,6 +55,12 @@ extern volatile gl_status_t g_stm32_grant_status;
 extern const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
 bool stm32_app_attach_uart(uart_transport_t *uart);
 bool stm32_app_runtime_uart_step(void);
+#if STM32_DEMO_RUNTIME
+/* Host/mock local LEVEL only. No firmware/ISR/wire/debugger-command caller.
+ * true = input delivered; M2 alone decides ACK validity at fresh atomic commit.
+ * Never queued or synthesized by HELLO, neutral, readiness or elapsed time. */
+bool stm32_app_demo_ack_input(bool held);
+#endif
 /* Main-only early retry before UART_ADMIN, for idle pending CLOSE/closure POST.
  * Returns true if the runtime worker was attempted; no cached permission. */
 #if !STM32_DEMO_RUNTIME

@@ -14,7 +14,7 @@ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use.
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
 #if STM32_DEMO_RUNTIME
-const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_COMM_D2_INHIBITED_V1";
+const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_RECOVERY_MOCK_D3_2_V1";
 #else
 const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
 static work_budget_t work_budget;

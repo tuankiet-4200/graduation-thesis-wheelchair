@@ -14,9 +14,9 @@ SCB_Type test_scb;
 RNG_HandleTypeDef hrng;
 uint32_t SystemCoreClock=16000000;
 static UART_HandleTypeDef uart;
-static uint32_t tick,mask,irq_pending,starts,tx_started;
+static uint32_t tick,mask,irq_pending,starts,tx_started,ipsr;
 static unsigned checks;
-static bool irq_enabled=true,inject_unlock,rng_available;
+static bool irq_enabled=true,inject_unlock,rng_available,logical_mode,hold_abort;
 static uint8_t *rx_storage;
 static const uint8_t *tx_storage;
 static size_t tx_length;
@@ -32,7 +32,7 @@ uint32_t HAL_GetTick(void)
     return tick;
 }
 uint32_t HAL_GetTickFreq(void) { return 1; }
-uint32_t __get_IPSR(void) { return 0; }
+uint32_t __get_IPSR(void) { return ipsr; }
 uint32_t __get_PRIMASK(void) { return mask; }
 void __disable_irq(void) { mask=1; }
 void __set_PRIMASK(uint32_t n)
@@ -66,18 +66,20 @@ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *h,const uint8_t *p,ui
     CHECK(n>=3 && p[0]==0 && p[n-1u]==0);
     CHECK(proto_cobs_decode(p+1,n-2u,raw,sizeof raw,&rn)==PROTO_OK);
     CHECK(proto_raw_decode(raw,rn,&last_grant)==PROTO_OK && last_grant.type==PROTO_GRANT);
-    CHECK(last_grant.body.grant.phase==PROTO_PROBE); return HAL_OK;
+    CHECK(last_grant.body.grant.phase<=PROTO_RUN); return HAL_OK;
 }
 HAL_StatusTypeDef HAL_UART_Abort_IT(UART_HandleTypeDef *h)
 {
     CHECK(h==&uart && !mask && !irq_enabled); rx_storage=NULL; tx_storage=NULL;
-    HAL_UART_AbortCpltCallback(h); return HAL_OK;
+    if(!hold_abort) HAL_UART_AbortCpltCallback(h);
+    return HAL_OK;
 }
 static void safe(void)
 {
     CHECK(!mask && g_stm32_app_status.motor_enabled==0 && g_stm32_app_status.motor_output_inhibited==1);
     CHECK(g_stm32_app_status.left_setpoint==0 && g_stm32_app_status.right_setpoint==0);
-    CHECK(g_stm32_app_status.decision_motion_permit==0 && g_stm32_app_status.armed==0);
+    if(!logical_mode)
+        CHECK(g_stm32_app_status.decision_motion_permit==0 && g_stm32_app_status.armed==0);
     CHECK(g_stm32_work_status.enabled==0 && g_stm32_work_status.faults==0 && g_stm32_work_status.disabled==0);
 }
 static void at(uint32_t t) { tick=t; test_dwt.CYCCNT=t*16000u; }
@@ -147,10 +149,207 @@ static void session(void)
     advance_to(5); complete(); CHECK(g_stm32_grant_status.completions==1);
     at(6);
 }
+
+/* D3.2 uses the real Demo binding, UART callbacks, M2 and atomic gate.
+ * Inputs are explicit test events; no target command register/auto-ACK exists. */
+static void state_is(sf_state_t state)
+{
+    if(g_stm32_app_status.state!=state)
+        fprintf(stderr,"STATE mismatch at=%u expected=%s actual=%s reason=%u faults=%u\n",
+            tick,sf_state_name(state),sf_state_name(g_stm32_app_status.state),
+            (unsigned)g_stm32_app_status.reason,g_stm32_app_status.active_faults);
+    CHECK(g_stm32_app_status.state==state); safe();
+    printf("STATE t=%u %s faults=%u inhibited=%u enable=%u left=%d right=%d\n",
+        tick,sf_state_name(state),g_stm32_app_status.active_faults,
+        g_stm32_app_status.motor_output_inhibited,g_stm32_app_status.motor_enabled,
+        (int)g_stm32_app_status.left_setpoint,(int)g_stm32_app_status.right_setpoint);
+}
+static void reply(uint8_t command,uint8_t flags)
+{
+    proto_packet_t p=report(UINT64_C(0x2122232425262728));
+    p.body.report.command_id=command; p.body.report.flags=flags;
+    send_packet(p); service(8);
+}
+static void wait_grant(uint8_t phase)
+{
+    uint32_t before=starts;
+    send_packet(hello(UINT64_C(0x1112131415161718))); service(5);
+    unsigned bound=0;
+    while(starts==before && bound++<100u) { advance_to(tick+1u); service(4); }
+    CHECK(starts>before && last_grant.body.grant.phase==phase);
+    bound=0;
+    while(tx_storage && bound++<10u) advance_to(tick+1u);
+    CHECK(tx_storage==NULL && g_stm32_grant_status.last_tx==GE_OK);
+    advance_to(tick+1u); /* Timestamped REPORT must be strictly after TC. */
+}
+static void ack(bool held)
+{
+    CHECK(stm32_app_demo_ack_input(held)); service(3);
+}
+static void valid_ack(void)
+{
+    ack(false); ack(true); state_is(SF_WAIT_NEUTRAL);
+    CHECK(g_stm32_app_status.active_faults==0 && !g_stm32_app_status.armed);
+}
+static void arm_after_ack(void)
+{
+    wait_grant(PROTO_PROBE); reply(PROTO_STOP,0); state_is(SF_WAIT_ARM);
+    wait_grant(PROTO_ARM_GATE); reply(PROTO_STOP,PROTO_ARM_EDGE); state_is(SF_ARMED_IDLE);
+    CHECK(g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
+    wait_grant(PROTO_RUN); reply(PROTO_FORWARD,PROTO_ENABLE_HELD); state_is(SF_MOVING);
+    CHECK(g_stm32_app_status.decision_motion_permit==1); /* Output still inhibited. */
+}
+static void uart_fault(uint32_t error)
+{
+    uint64_t old=g_stm32_app_status.epoch;
+    uint32_t recoveries=g_usart2_status.native_counters->recoveries;
+    uart.ErrorCode=error; HAL_UART_ErrorCallback(&uart); step();
+    CHECK(g_usart2_status.native_counters->recoveries==recoveries+1u);
+    CHECK(g_stm32_app_status.epoch!=old && g_stm32_app_status.epoch!=0);
+    state_is(SF_FAULT_LATCHED);
+    CHECK((g_stm32_app_status.active_faults&SF_FAULT_GUARD)!=0);
+}
+static void recover_neutral(void)
+{
+    wait_grant(PROTO_PROBE); reply(PROTO_STOP,0);
+    state_is(SF_FAULT_LATCHED); CHECK(g_stm32_app_status.active_faults==0);
+}
+static void recovery_case(const char *mode)
+{
+    if(!strcmp(mode,"recover-rng")) {
+        boot(false); advance_to(10); ack(true);
+        send_packet(hello(99)); service(5);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_RNG);
+        CHECK(g_stm32_app_status.epoch==0 && starts==0); state_is(SF_FAULT_LATCHED); return;
+    }
+    session(); state_is(SF_FAULT_LATCHED);
+    CHECK(g_stm32_app_status.reason==SAFE_GUARD && g_stm32_app_status.active_faults==0);
+    CHECK(g_usart2_status.native_counters->hal_errors==0 && g_stm32_grant_status.failures==0);
+    if(!strcmp(mode,"recover-early")) {
+        mask=1; CHECK(!stm32_app_demo_ack_input(true)); mask=0;
+        ipsr=16; CHECK(!stm32_app_demo_ack_input(true)); ipsr=0;
+        ack(true); state_is(SF_FAULT_LATCHED);
+        reply(PROTO_STOP,0); ack(true); state_is(SF_FAULT_LATCHED);
+        valid_ack(); arm_after_ack(); return;
+    }
+    reply(PROTO_STOP,0); state_is(SF_FAULT_LATCHED);
+    if(!strcmp(mode,"recover-stale-ack")) {
+        advance_to(tx_started+80u); ack(false); ack(true);
+        state_is(SF_FAULT_LATCHED);
+        recover_neutral(); ack(true); state_is(SF_FAULT_LATCHED);
+        valid_ack(); arm_after_ack(); return;
+    }
+    if(!strcmp(mode,"recover-ack-stop")) {
+        CHECK(stm32_app_demo_ack_input(true)); /* Candidate, no commit yet. */
+        send_packet((proto_packet_t){.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE});
+        service(8); state_is(SF_FAULT_LATCHED);
+        recover_neutral(); ack(true); state_is(SF_FAULT_LATCHED);
+        valid_ack(); arm_after_ack(); return;
+    }
+    if(!strcmp(mode,"recover-ack-recovery")) {
+        CHECK(stm32_app_demo_ack_input(true)); /* Valid candidate, not published. */
+        uart_fault(HAL_UART_ERROR_FE); /* New generation must cancel old ACK. */
+        recover_neutral(); ack(true); state_is(SF_FAULT_LATCHED);
+        valid_ack(); arm_after_ack(); return;
+    }
+    valid_ack();
+    if(!strcmp(mode,"recover-held-direction")) {
+        wait_grant(PROTO_PROBE); reply(PROTO_FORWARD,PROTO_ENABLE_HELD);
+        state_is(SF_WAIT_NEUTRAL);
+        wait_grant(PROTO_PROBE); reply(PROTO_STOP,0); state_is(SF_WAIT_ARM);
+        wait_grant(PROTO_ARM_GATE); reply(PROTO_FORWARD,PROTO_ENABLE_HELD);
+        state_is(SF_WAIT_NEUTRAL); /* Held direction never substitutes for ARM. */
+        arm_after_ack(); return;
+    }
+    arm_after_ack();
+    if(!strcmp(mode,"recover-run")) return;
+    if(!strcmp(mode,"recover-estop")) {
+        stm32_app_runtime_tick(tick,SF_FAULT_ESTOP); state_is(SF_FAULT_LATCHED);
+        uart_fault(HAL_UART_ERROR_FE);
+        wait_grant(PROTO_PROBE); reply(PROTO_STOP,0); ack(false); ack(true);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_ESTOP);
+        state_is(SF_FAULT_LATCHED); return;
+    }
+    if(!strcmp(mode,"recover-uncertified")) {
+        uint32_t before=starts;
+        for(unsigned i=0;starts==before && i<30u;++i) advance_to(tick+1u);
+        CHECK(tx_storage!=NULL); hold_abort=true;
+        uint32_t recovered=g_usart2_status.native_counters->recoveries;
+        uart.ErrorCode=HAL_UART_ERROR_FE; HAL_UART_ErrorCallback(&uart); step();
+        CHECK(g_usart2_status.native_counters->recoveries==recovered);
+        CHECK((g_stm32_app_status.active_faults&(SF_FAULT_RX_STREAM|SF_FAULT_TRANSPORT))==
+              (SF_FAULT_RX_STREAM|SF_FAULT_TRANSPORT));
+        ack(false); ack(true); state_is(SF_FAULT_LATCHED);
+        HAL_UART_AbortCpltCallback(&uart); hold_abort=false; step();
+        CHECK(g_usart2_status.native_counters->recoveries==recovered+1u);
+        CHECK((g_stm32_app_status.active_faults&(SF_FAULT_RX_STREAM|SF_FAULT_TRANSPORT))==0);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_GUARD);
+        recover_neutral(); ack(true); state_is(SF_FAULT_LATCHED);
+        valid_ack(); arm_after_ack(); return;
+    }
+    if(!strcmp(mode,"recover-timeout")) {
+        uint32_t issued=tx_started;
+        advance_to(issued+199u); state_is(SF_MOVING);
+        /* The periodic dispatcher is 4ms. M2's exact 199/200 predicate is
+         * covered by tests/control; integration must stop by the next service. */
+        advance_to(issued+204u); state_is(SF_FAULT_LATCHED);
+        CHECK(g_stm32_app_status.reason==SAFE_LINK_TIMEOUT);
+        recover_neutral(); state_is(SF_FAULT_LATCHED); valid_ack(); arm_after_ack(); return;
+    }
+    if(!strcmp(mode,"recover-critical-clock") || !strcmp(mode,"recover-critical-deadline")) {
+        if(!strcmp(mode,"recover-critical-clock")) { test_rcc.CFGR=4; advance_to(tick+1u); }
+        else { at(tick+6u); step(); }
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
+        test_rcc.CFGR=0; ack(false); ack(true);
+        send_packet(hello(99)); service(5); CHECK(g_stm32_app_status.epoch==0);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
+        CHECK(g_stm32_runtime_status.runtime.time_faults!=0);
+        state_is(SF_FAULT_LATCHED); return;
+    }
+    if(!strcmp(mode,"recover-stop-first") || !strcmp(mode,"recover-report-first")) {
+        wait_grant(PROTO_RUN);
+        proto_packet_t r=report(UINT64_C(0x2122232425262728));
+        r.body.report.command_id=PROTO_FORWARD; r.body.report.flags=PROTO_ENABLE_HELD;
+        proto_packet_t stop={.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE};
+        if(!strcmp(mode,"recover-stop-first")) send_packet(stop);
+        send_packet(r);
+        if(!strcmp(mode,"recover-report-first")) send_packet(stop);
+        service(10); state_is(SF_WAIT_NEUTRAL);
+        CHECK(!g_stm32_app_status.armed && g_stm32_app_status.active_faults==0); return;
+    }
+    CHECK(!strcmp(mode,"recover-cycles") || !strcmp(mode,"recover-tx"));
+    for(unsigned cycle=0;cycle<3u;++cycle) {
+        proto_packet_t old=report(UINT64_C(0x2122232425262728));
+        old.body.report.command_id=PROTO_FORWARD; old.body.report.flags=PROTO_ENABLE_HELD;
+        if(!strcmp(mode,"recover-tx")) {
+            uint32_t before=starts;
+            for(unsigned i=0;starts==before && i<30u;++i) advance_to(tick+1u);
+            CHECK(tx_storage!=NULL);
+        }
+        uart_fault(cycle==1u?HAL_UART_ERROR_ORE:HAL_UART_ERROR_FE);
+        if(!strcmp(mode,"recover-tx")) {
+            CHECK(g_stm32_grant_status.failures>0);
+            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
+            CHECK(g_usart2_status.native_counters->stale_callbacks>0);
+        }
+        uint32_t staged=g_stm32_grant_status.reports_staged;
+        send_packet(old); service(8); CHECK(g_stm32_grant_status.reports_staged==staged);
+        ack(true); state_is(SF_FAULT_LATCHED); /* Old held ACK cannot auto-recover. */
+        recover_neutral(); ack(true); state_is(SF_FAULT_LATCHED); valid_ack();
+        if(cycle==0) {
+            wait_grant(PROTO_PROBE); reply(PROTO_STOP,0); state_is(SF_WAIT_ARM);
+            uart_fault(HAL_UART_ERROR_FE); /* Fault during re-arm. */
+            recover_neutral(); valid_ack();
+        }
+        arm_after_ack();
+    }
+}
 int main(int argc,char **argv)
 {
     CHECK(argc==2); const char *mode=argv[1];
-    if(!strcmp(mode,"rng-timeout")) {
+    logical_mode=strncmp(mode,"recover-",8)==0;
+    if(logical_mode) recovery_case(mode);
+    else if(!strcmp(mode,"rng-timeout")) {
         boot(false); advance_to(10); CHECK(g_stm32_runtime_status.runtime.epoch_result==RT_RNG_TIMEOUT);
         CHECK(g_stm32_app_status.epoch==0 && starts==0);
     } else if(!strcmp(mode,"cadence")) {
@@ -174,11 +373,11 @@ int main(int argc,char **argv)
         proto_packet_t stop={.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE};
         if(!strcmp(mode,"progression")) {
             send_packet(r); service(4); CHECK(g_stm32_grant_status.reports_staged==1);
-            /* Same-batch duplicate is rejected before closure. Under the
-             * integration guard ordinary reports are discarded, not consumed. */
-            send_packet(r); send_packet(r); service(8); CHECK(g_stm32_grant_status.reports_rejected==1);
+            /* D3.2 consumes the first neutral after verified session health.
+             * Both replays must now fail, including the cross-batch replay. */
+            send_packet(r); send_packet(r); service(8); CHECK(g_stm32_grant_status.reports_rejected==2);
             advance_to(199); CHECK(g_stm32_grant_status.offers>1 && g_stm32_app_status.motor_enabled==0);
-            send_packet(r); service(4); CHECK(g_stm32_grant_status.reports_rejected==2);
+            send_packet(r); service(4); CHECK(g_stm32_grant_status.reports_rejected==3);
             advance_to(206); CHECK(g_stm32_runtime_status.runtime.time_faults==0);
         } else if(!strcmp(mode,"stop-first") || !strcmp(mode,"report-first")) {
             if(!strcmp(mode,"stop-first")) send_packet(stop);
@@ -221,8 +420,9 @@ int main(int argc,char **argv)
             send_packet(r); service(4);
             advance_to(24); service(2); CHECK(tx_storage!=NULL); at(25); complete(); at(26);
             proto_packet_t fresh=report(UINT64_C(0x4142434445464748)); send_packet(fresh); service(4);
-            /* No source was ever authorized/bound while GUARD+TRANSPORT latch.
-             * A previously unknown Hand ID cannot imply a detected reset. */
+            /* The neutral bound the first Hand. Its replacement revokes the
+             * old session, but never unlocks motion without local ACK/re-arm. */
+            CHECK(g_stm32_app_status.epoch!=r.epoch);
             CHECK(last_grant.body.grant.phase==PROTO_PROBE && !g_stm32_app_status.armed);
             fresh.body.report.command_id=PROTO_FORWARD; fresh.body.report.flags=PROTO_ENABLE_HELD;
             send_packet(fresh); service(4); safe();

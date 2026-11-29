@@ -55,10 +55,18 @@ static void request_cancel(grant_link_t *g, gl_cancel_origin_t origin,
 
 static void enforce_guard(grant_link_t *g, uint32_t faults, uint32_t now)
 {
+#if STM32_DEMO_RUNTIME
+    /* D3.2: permission health is distinct from the immutable output inhibit.
+     * Only health() retires owned session/transport conditions. */
+    uint32_t guarded=faults;
+    if (!g->safety->output_inhibited) guarded|=SF_FAULT_GUARD;
+    if (g->safety->active_faults!=guarded)
+#else
     /* Compiled-in M3.3B barrier, independent of incoming packet contents and
      * mutable diagnostics. UART/HELLO can never clear either permission fault. */
     uint32_t guarded=faults | SF_FAULT_GUARD | SF_FAULT_TRANSPORT;
     if (g->safety->active_faults!=guarded || sf_current(g->safety)->state!=SF_FAULT_LATCHED)
+#endif
         sf_set_faults(g->safety,guarded,now);
     mock_motor_t *m=&g->safety->motor;
     if (m->output.enabled || m->output.left!=0 || m->output.right!=0) {
@@ -132,6 +140,12 @@ static ut_rx_cut_t health(grant_link_t *g, uint32_t extra)
         g->post_pending=false; /* Drop its hint, not the outstanding WB wait. */
         PFT_GL(g,PFT_INVALIDATE,&cut);
         faults&=~(uint32_t)SF_FAULT_RX_STREAM;
+#if STM32_DEMO_RUNTIME
+        /* Quiescence/rearm, not ready/HELLO, repairs uncertain physical TX.
+         * Session GUARD remains until a new validated HELLO and clean cut. */
+        faults&=~(uint32_t)SF_FAULT_TRANSPORT;
+        g->demo_session_ready=false;
+#endif
         ++g->status.recovery_sessions;
     } else if (cut.generation!=g->generation) {
         /* Cursor wrap is not a certificate of TX quiescence. Fail closed and
@@ -146,6 +160,20 @@ static ut_rx_cut_t health(grant_link_t *g, uint32_t extra)
     if (g->observed_epoch!=sf_current(g->safety)->grants.epoch) g->have_hello=false;
     g->observed_epoch=sf_current(g->safety)->grants.epoch;
     if (cut.active_fault || cut.offline || !cut.ready) faults|=SF_FAULT_RX_STREAM;
+#if STM32_DEMO_RUNTIME
+    const grant_engine_t *engine=&sf_current(g->safety)->grants;
+    if (cut.active_fault || cut.offline || !cut.ready || !engine->transport_ok)
+        g->demo_session_ready=false;
+    if (!engine->transport_ok) faults|=SF_FAULT_TRANSPORT;
+    if (!g->demo_session_ready || engine->epoch==0 || !g->safety->output_inhibited)
+        faults|=SF_FAULT_GUARD;
+    else if (cut.ready && !cut.active_fault && !cut.offline &&
+             !cut.bytes_pending && !cut.parser_partial && !cut.discard_partial &&
+             engine->transport_ok)
+        faults&=~(uint32_t)SF_FAULT_GUARD;
+    /* Ordinary partial RX never reasserts session GUARD after it was cleared.
+     * ESTOP/RNG/TIMEBASE and all unrelated conditions remain untouched. */
+#endif
     enforce_guard(g,faults,now);
     if (g->mapped && !mapping_live(g) && !g->cancellation_requested) {
         request_cancel(g,GL_CANCEL_TICKET_NOT_LIVE,&cut,GE_OK,0);
@@ -245,6 +273,9 @@ static void receive_frame(void *context, const ut_frame_t *frame)
         UP_CALL(up_hello(sf_current(g->safety)->commands.bridge_id));
         ++g->status.rx_hello;
         g->have_hello=true;
+#if STM32_DEMO_RUNTIME
+        g->demo_session_ready=true;
+#endif
         g->observed_epoch=sf_current(g->safety)->grants.epoch;
     } else if (result==SF_RESTRICTED && frame->raw[1]==PROTO_STOP_REQUEST) ++g->status.rx_stop;
     else if (frame->length>=PROTO_RAW_MIN && frame->raw[1]==PROTO_REPORT) {
@@ -506,6 +537,19 @@ done:
     UP_CALL((void)up_span_end(UP_GL));
 }
 #else
+bool gl_demo_ack_input(grant_link_t *g, bool held)
+{
+    if (g==NULL || !g->initialized || g->commit.pending || g->safety->prepared)
+        return false;
+    drain_events(g);
+    (void)health(g,0);
+    /* Synchronous local LEVEL, never a queued ACK. M2 rejects early/held/stale
+     * edges. Subsequent STOP/fault/generation changes cancel the candidate;
+     * only the existing fresh atomic closure can publish recovery. */
+    sf_ack_input(g->safety,held,clock_now(g));
+    return true;
+}
+
 void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
 {
     if (g==NULL || !g->initialized) return;

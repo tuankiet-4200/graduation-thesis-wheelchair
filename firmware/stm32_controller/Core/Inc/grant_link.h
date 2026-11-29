@@ -65,6 +65,11 @@ typedef struct {
     uint32_t rx_backlog_since;
     uint64_t observed_epoch;
     bool initialized, mapped, started, have_hello, cancellation_requested;
+#if STM32_DEMO_RUNTIME
+    /* Physical session evidence; normal M2 STOP/ACK epoch rotation must not
+     * manufacture a new external fault. Recovery requires a new HELLO. */
+    bool demo_session_ready;
+#endif
     bool rx_backlog_active;
     /* Scheduling position only, never an RX/permission certificate. Resume
      * only while UT is idle; POST/transaction still take fresh observations. */
@@ -82,6 +87,9 @@ void gl_safety_tick(grant_link_t *g, uint32_t additional_faults);
 /* One bounded UART service, called from the existing UART main-loop entry.
  * Atomic prepare/commit gate; no ACK input or peer-readiness override. */
 #if STM32_DEMO_RUNTIME
+/* Explicit synchronous mock/local input only; caller must own the main loop.
+ * true means level delivered, not recovery accepted. No automatic caller. */
+bool gl_demo_ack_input(grant_link_t *g, bool held);
 /* One bounded UT slice; checkpoint only AFTER callbacks and BEFORE preparing.
  * Fresh health/gate are mandatory. No WB admission or continuation hints. */
 void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void));

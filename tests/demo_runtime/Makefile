@@ -15,6 +15,10 @@ build/test_demo: $(SOURCES) $(HEADERS) Makefile | build
 build/test_demo_sanitize: $(SOURCES) $(HEADERS) Makefile | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(SOURCES) -o $@
 MODES = progression stop-first report-first malformed fe ore overflow backlog disconnect bridge-reset hand-reset deadline clock rng-timeout gate-race reinit tx-timeout cadence
+MODES += recover-run recover-early recover-stale-ack recover-ack-stop recover-timeout recover-stop-first recover-report-first recover-cycles recover-tx recover-critical-clock recover-critical-deadline recover-rng
+MODES += recover-estop recover-uncertified
+MODES += recover-held-direction
+MODES += recover-ack-recovery
 test: build/test_demo
 	python3 check_profile.py
 	for mode in $(MODES); do ./build/test_demo $$mode || exit 1; done

@@ -1,6 +1,7 @@
 #include "stm32_app.h"
 #if STM32_DEMO_RUNTIME
 #include "stm32_runtime.h"
+#include "main.h"
 #endif
 
 static safety_fsm_t control_context;
@@ -44,7 +45,11 @@ void stm32_app_init(uint32_t now_ms)
     /* Zero is an explicit invalid seed, never a fabricated runtime epoch. */
     g_stm32_app_status.init_result = sf_init(&control_context, 0, now_ms);
     sf_inhibit_output(&control_context,now_ms);
+#if STM32_DEMO_RUNTIME
+    sf_set_faults(&control_context, SF_FAULT_RNG | SF_FAULT_GUARD, now_ms);
+#else
     sf_set_faults(&control_context, SF_FAULT_RNG | SF_FAULT_TRANSPORT, now_ms);
+#endif
     initialized = true;
     publish_status(now_ms);
     /* Integration initialization completed, NOT a claim that BOOT is ready. */
@@ -67,7 +72,13 @@ sf_result_t stm32_app_runtime_seed(uint64_t seed, uint32_t now, sf_result_t *boo
      * sf_reset keeps the fault mask; set it before reset so a stale RNG fault
      * cannot invalidate the newly installed seed during sf_boot_complete. */
     uint32_t retained=control_context.active_faults & ~(uint32_t)SF_FAULT_RNG;
+#if STM32_DEMO_RUNTIME
+    /* Startup is session-not-ready, not a fabricated physical TX failure.
+     * Retain any real transport/critical fault already observed. */
+    sf_set_faults(&control_context,retained | SF_FAULT_GUARD | (seed==0?SF_FAULT_RNG:0u),now);
+#else
     sf_set_faults(&control_context,retained | SF_FAULT_TRANSPORT | (seed==0?SF_FAULT_RNG:0u),now);
+#endif
     sf_result_t result=sf_reset(&control_context,seed,now);
     g_stm32_app_status.init_result=result;
     sf_result_t boot=sf_boot_complete(&control_context,result==SF_OK,now);
@@ -82,7 +93,14 @@ void stm32_app_runtime_tick(uint32_t now, uint32_t additional_faults)
     if (grant_link.initialized) {
         gl_safety_tick(&grant_link,additional_faults);
         g_stm32_grant_status=grant_link.status;
-    } else sf_set_faults(&control_context,control_context.active_faults | additional_faults | SF_FAULT_TRANSPORT,now);
+    } else {
+#if STM32_DEMO_RUNTIME
+        uint32_t unavailable=SF_FAULT_GUARD;
+#else
+        uint32_t unavailable=SF_FAULT_TRANSPORT;
+#endif
+        sf_set_faults(&control_context,control_context.active_faults | additional_faults | unavailable,now);
+    }
     ++g_stm32_app_status.steps;
     publish_status(now);
 }
@@ -117,6 +135,19 @@ bool stm32_app_runtime_uart_step(void)
 #endif
     return true;
 }
+
+#if STM32_DEMO_RUNTIME
+bool stm32_app_demo_ack_input(bool held)
+{
+    if (!initialized || !runtime_mode || !grant_link.initialized ||
+        __get_IPSR()!=0 || __get_PRIMASK()!=0) return false;
+    stm32_runtime_step(); /* Actual due Safety/clock faults win over local ACK. */
+    bool delivered=gl_demo_ack_input(&grant_link,held);
+    g_stm32_grant_status=grant_link.status;
+    publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+    return delivered;
+}
+#endif
 
 #if !STM32_DEMO_RUNTIME
 bool stm32_app_runtime_uart_continue(void)
