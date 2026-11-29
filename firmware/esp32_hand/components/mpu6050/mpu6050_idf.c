@@ -5,6 +5,64 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+#include "hand_gesture.h"
+#include "esp_timer.h"
+static hand_gesture_t gesture;
+static bool calibration_started;
+static uint32_t gesture_logged_ms;
+static hg_state_t gesture_logged_state=HG_INVALID;
+static uint32_t gesture_ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
+static void gesture_setup(void)
+{
+    hg_config_t c=hg_default_config();
+    c.enter_deg=(float)CONFIG_HAND_GESTURE_ENTER_DEG;
+    c.neutral_deg=(float)CONFIG_HAND_GESTURE_NEUTRAL_DEG;
+    c.dwell_ms=CONFIG_HAND_GESTURE_DWELL_MS;
+    c.forward_axis=CONFIG_HAND_GESTURE_FORWARD_AXIS;
+    c.cal_settle_ms=CONFIG_HAND_GESTURE_CAL_SETTLE_MS;
+    c.cal_window_ms=CONFIG_HAND_GESTURE_CAL_WINDOW_MS;
+    c.cal_deadline_ms=CONFIG_HAND_GESTURE_CAL_DEADLINE_MS;
+    c.cal_spread_deg=(float)CONFIG_HAND_GESTURE_CAL_SPREAD_DEG;
+    c.cal_rms_deg=(float)CONFIG_HAND_GESTURE_CAL_RMS_DEG;
+    c.cal_mean_gyro_dps=(float)CONFIG_HAND_GESTURE_CAL_MEAN_GYRO_DPS;
+    c.cal_gyro_excursion_deg=(float)CONFIG_HAND_GESTURE_CAL_GYRO_EXCURSION_DEG;
+#ifdef CONFIG_HAND_GESTURE_FORWARD_POSITIVE
+    c.forward_sign=1;
+#else
+    c.forward_sign=-1;
+#endif
+#ifdef CONFIG_HAND_GESTURE_LEFT_POSITIVE
+    c.left_sign=1;
+#else
+    c.left_sign=-1;
+#endif
+#ifdef CONFIG_HAND_GESTURE_MAPPING_VERIFIED
+    c.mapping_verified=true;
+#endif
+    if(!hg_init(&gesture,c)) ESP_LOGE("gesture","invalid config; classifier stays INVALID, RF unchanged");
+}
+static void gesture_log(bool force)
+{
+    uint32_t now=gesture_ms(),age=now-gesture_logged_ms;
+    if(force || age>=500u || (gesture.state!=gesture_logged_state && age>=200u)) {
+        ESP_LOGI("gesture","LOG_ONLY pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f",
+            (double)gesture.pitch_deg,(double)gesture.roll_deg,hg_state_name(gesture.state),
+            hg_reason_name(gesture.reason),(unsigned)gesture.calibrated,(unsigned)gesture.need_neutral,
+            gesture.config.mapping_verified?"VERIFIED":"UNVERIFIED",
+            (double)gesture.reference_pitch_deg,(double)gesture.reference_roll_deg,
+            (unsigned)gesture.calibrating,(unsigned long)gesture.cal_count,
+            (unsigned long)gesture.cal_restarts,
+            (unsigned long)gesture.cal_rejects[HG_CAL_GYRO],
+            (unsigned long)gesture.cal_rejects[HG_CAL_ACCEL_VARIATION],
+            (unsigned long)gesture.cal_rejects[HG_CAL_INVALID_ACCEL],
+            (unsigned long)gesture.cal_rejects[HG_CAL_OTHER],
+            (double)gesture.cal_spread_deg,(double)gesture.cal_rms_deg,
+            (double)gesture.cal_mean_gyro_dps,(double)gesture.cal_gyro_excursion_deg);
+        gesture_logged_ms=now; gesture_logged_state=gesture.state;
+    }
+}
+#endif
 #if !CONFIG_IDF_TARGET_ESP32 || ESP_IDF_VERSION != ESP_IDF_VERSION_VAL(5,4,1)
 #error "Audit MPU6050 I2C binding for a different ESP-IDF or chip"
 #endif
@@ -77,24 +135,58 @@ static void imu_task(void *unused)
     mpu6050_t imu={0};
     TickType_t previous=xTaskGetTickCount(),logged=previous;
     uint32_t samples=0;
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+    gesture_setup();
+#endif
     for(;;) {
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+        hg_poll(&gesture,gesture_ms());
+#endif
         if(!imu.ready) {
-            if(!discover(&imu)) { vTaskDelay(pdMS_TO_TICKS(1000)); continue; }
+            if(!discover(&imu)) {
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+                hg_invalidate(&gesture,HG_IO); gesture_log(true);
+#endif
+                vTaskDelay(pdMS_TO_TICKS(1000)); continue;
+            }
             vTaskDelay(pdMS_TO_TICKS(100)); /* Conservative wake/PLL settling. */
             previous=xTaskGetTickCount(); logged=previous;
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+            if(!calibration_started && gesture.initialized) {
+                calibration_started=hg_begin_calibration(&gesture,gesture_ms());
+                ESP_LOGI("gesture","LOG_ONLY neutral: settle=%lums stable_window=%lums deadline=%lums; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart",
+                         (unsigned long)gesture.config.cal_settle_ms,
+                         (unsigned long)gesture.config.cal_window_ms,
+                         (unsigned long)gesture.config.cal_deadline_ms);
+            }
+#endif
         }
         TickType_t now=xTaskGetTickCount();
         bool log_due=(TickType_t)(now-logged)>=pdMS_TO_TICKS(500);
         mpu_result_t result=log_due?mpu6050_check(&imu):MPU_OK;
         mpu_sample_t sample={0};
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+        uint32_t acquired_ms=gesture_ms();
+#endif
         if(result==MPU_OK) result=mpu6050_read(&imu,&sample);
         if(result!=MPU_OK) {
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+            hg_invalidate(&gesture,HG_IO); gesture_log(true);
+#endif
             ESP_LOGW(TAG,"read/check=%u reg=0x%02x value=0x%02x io=%s; sample invalid, retry in 1s",
                      (unsigned)result,(unsigned)imu.last_register,(unsigned)imu.last_value,
                      esp_err_to_name(imu.last_io_error));
             imu.ready=false; vTaskDelay(pdMS_TO_TICKS(1000)); continue;
         }
         ++samples;
+#ifdef CONFIG_HAND_GESTURE_ENABLED
+        hg_sample_t input={.valid=sample.valid};
+        for(unsigned i=0;i<3;++i) {
+            input.accel_g[i]=sample.accel_g[i]; input.gyro_dps[i]=sample.gyro_dps[i];
+        }
+        (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
+        gesture_log(false);
+#endif
         if(log_due) {
             ESP_LOGI(TAG,"addr=0x%02x ax=%.2fg ay=%.2fg az=%.2fg gx=%.1fdps gy=%.1fdps gz=%.1fdps samples=%lu",
                 (unsigned)imu.address,(double)sample.accel_g[0],(double)sample.accel_g[1],

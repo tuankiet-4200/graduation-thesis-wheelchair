@@ -1,0 +1,61 @@
+menu "D4.1B Hand gestures (LOG ONLY)"
+config HAND_GESTURE_ENABLED
+    bool "Log accelerometer tilt and gesture, never transmit commands"
+    depends on HAND_MPU6050_ENABLED
+    default n
+if HAND_GESTURE_ENABLED
+config HAND_GESTURE_ENTER_DEG
+    int "Direction entry angle (degrees)"
+    range 11 45
+    default 20
+config HAND_GESTURE_NEUTRAL_DEG
+    int "Neutral / direction exit angle (less than entry)"
+    range 1 20
+    default 10
+config HAND_GESTURE_DWELL_MS
+    int "Stable candidate dwell (ms)"
+    range 100 500
+    default 120
+config HAND_GESTURE_CAL_SETTLE_MS
+    int "Calibration settling (ms, samples still validated)"
+    range 0 1000
+    default 200
+config HAND_GESTURE_CAL_WINDOW_MS
+    int "Stable pose window (ms, also requires 50 samples)"
+    range 1000 1500
+    default 1000
+config HAND_GESTURE_CAL_DEADLINE_MS
+    int "Entire explicit calibration attempt (ms, includes settling)"
+    range 1500 5000
+    default 3000
+config HAND_GESTURE_CAL_SPREAD_DEG
+    int "Maximum unit-gravity component-box spread (chord-equivalent deg)"
+    range 1 15
+    default 6
+config HAND_GESTURE_CAL_RMS_DEG
+    int "Maximum unit-gravity RMS spread (chord-equivalent deg)"
+    range 1 5
+    default 2
+config HAND_GESTURE_CAL_MEAN_GYRO_DPS
+    int "Maximum window-mean gyro vector norm (dps)"
+    range 1 10
+    default 5
+config HAND_GESTURE_CAL_GYRO_EXCURSION_DEG
+    int "Maximum window-local gyro integral excursion (deg)"
+    range 1 15
+    default 8
+config HAND_GESTURE_MAPPING_VERIFIED
+    bool "Axes/signs have been established on the actual mounting"
+    default n
+config HAND_GESTURE_FORWARD_AXIS
+    int "Forward/back axis: 0=relative pitch, 1=relative roll"
+    range 0 1
+    default 0
+config HAND_GESTURE_FORWARD_POSITIVE
+    bool "Positive configured forward/back axis means FORWARD"
+    default y
+config HAND_GESTURE_LEFT_POSITIVE
+    bool "Positive other axis means LEFT"
+    default y
+endif
+endmenu
