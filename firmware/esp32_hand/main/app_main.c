@@ -9,6 +9,9 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
+#ifdef CONFIG_HAND_MPU6050_ENABLED
+#include "mpu6050.h"
+#endif
 #ifdef CONFIG_RF_POLICY_ENABLED
 static hand_policy_t hand;
 volatile hp_status_t g_hand_status;
@@ -57,8 +60,8 @@ static void policy_main(uint64_t id)
             else (void)hp_grant(&hand,e.peer,e.raw,e.length,e.at_ms,ms());
         }
         if (!rl_healthy() && !hand.status.fault) hp_fault(&hand);
-        /* Only freshly acquired neutral mock exists in this target. No GPIO,
-         * IMU, ARM edge, debugger motion command or periodic bench REPORT. */
+        /* Fresh neutral mock only. IMU bring-up logs have no input/motion path,
+         * ARM edge, debugger motion command or periodic bench REPORT. */
         hp_sample(&hand,(hp_input_t){.valid=true,.command=PROTO_STOP},ms());
         proto_packet_t p;
         if (rl_idle() && hp_take(&hand,ms(),&p,&active)) hp_sent(&hand,active,rl_send(&p,ms()));
@@ -79,6 +82,9 @@ void app_main(void)
     bootloader_random_enable();
     for (unsigned i=0;i<4 && id==0;++i) esp_fill_random(&id,sizeof id);
     bootloader_random_disable();
+#ifdef CONFIG_HAND_MPU6050_ENABLED
+    mpu6050_bringup_start(); /* Separate task, after entropy; never a RF callback. */
+#endif
     if (id==0) { ESP_LOGE("hand_m42a","RF HOLD: nonzero boot ID unavailable"); return; }
 #ifdef CONFIG_RF_POLICY_ENABLED
     ESP_LOGI("hand_m42b","boot=%016llx NEUTRAL MOCK ONLY",(unsigned long long)id);

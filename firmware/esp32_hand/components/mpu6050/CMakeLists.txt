@@ -1,0 +1,6 @@
+set(srcs "mpu6050.c")
+if(CONFIG_HAND_MPU6050_ENABLED)
+    list(APPEND srcs "mpu6050_idf.c")
+endif()
+idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+                       PRIV_REQUIRES esp_driver_i2c)
