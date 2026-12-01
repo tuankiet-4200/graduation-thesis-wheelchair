@@ -20,7 +20,7 @@ public final class NativeTest {
         String text=NativeWhisper.transcribe(args[0], pcm, 1);
         VoiceCore parser=new VoiceCore(Files.newInputStream(Path.of(args[2])));
         VoiceCore.Command command=parser.parse(text);
-        if (command.intent != VoiceCore.Intent.FORWARD || command.distanceMm != 500) throw new AssertionError(text);
+        if (command.intent != VoiceCore.Intent.FORWARD || !command.continuous) throw new AssertionError(text);
         System.out.println("Linux JNI transcription PASS: " + text + " elapsed_s=" + (System.nanoTime()-started)/1e9);
         try { NativeWhisper.transcribe(args[0], pcm, 0); throw new AssertionError("stale request accepted"); }
         catch (IllegalStateException expected) { }

@@ -74,7 +74,11 @@ def acquire(args, session):
 
 
 def main():
-    p = argparse.ArgumentParser(description="English voice control — LOCAL MOCK ONLY")
+    p = argparse.ArgumentParser(
+        description="English direction voice — LOCAL MOCK ONLY",
+        epilog="Say Forward, Backward, Turn left, Turn right or Stop. "
+               "Forward/Backward request continuous motion; turns target 90 degrees. "
+               "Movement requires confirmation; no firmware authorization is issued.")
     modes = p.add_mutually_exclusive_group(required=True)
     modes.add_argument("--text")
     modes.add_argument("--wav", type=Path)

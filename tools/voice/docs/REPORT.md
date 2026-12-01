@@ -1,5 +1,9 @@
 # Báo cáo English voice — 16/11/2026
 
+> **LỊCH SỬ:** schema khoảng cách và số đo bên dưới thuộc prototype cũ.
+> Thiết kế hiện tại: [V2–V3](V2_V3.md), tiến/lùi continuous, quay 90°.
+> Giữ nguyên kết quả cũ; không dùng chúng để kết luận grammar mới đã PASS.
+
 ## Kết quả chính
 
 Đã triển khai subsystem local/mock cho text, WAV và giao diện microphone

@@ -11,7 +11,7 @@ class ParserTests(unittest.TestCase):
         self.parser = Parser()
 
     def test_entire_shared_grammar(self):
-        self.assertEqual(len(self.parser.commands), 70)
+        self.assertEqual(len(self.parser.commands), 5)
         for phrase, expected in self.parser.commands.items():
             with self.subTest(phrase=phrase):
                 self.assertEqual(self.parser.parse(phrase), expected)
@@ -20,11 +20,11 @@ class ParserTests(unittest.TestCase):
 
     def test_required_examples(self):
         for text, expected in [
-            ("Move forward half a meter.", Command(Intent.FORWARD, 500)),
-            ("Go backward two meters.", Command(Intent.BACKWARD, 2000)),
-            ("Turn left ninety degrees.", Command(Intent.TURN_LEFT, angle_deg=90)),
-            ("Turn right ninety degrees.", Command(Intent.TURN_RIGHT, angle_deg=90)),
-            ("Stop the wheelchair.", Command(Intent.STOP)),
+            ("Forward.", Command(Intent.FORWARD, continuous=True)),
+            ("Backward.", Command(Intent.BACKWARD, continuous=True)),
+            ("Turn left.", Command(Intent.TURN_LEFT, angle_deg=90)),
+            ("Turn right.", Command(Intent.TURN_RIGHT, angle_deg=90)),
+            ("Stop.", Command(Intent.STOP)),
         ]:
             self.assertEqual(self.parser.parse(text), expected)
 
@@ -59,12 +59,42 @@ class ParserTests(unittest.TestCase):
             self.assertEqual(s.sink.events, [])
 
     def test_schema_revalidates(self):
-        for c in [Command("FORWARD", 500), Command(Intent.FORWARD, 0),
-                  Command(Intent.FORWARD, 500.0), Command(Intent.FORWARD, True),
-                  Command(Intent.STOP, 500), Command(Intent.TURN_LEFT, 500, 90),
-                  Command(Intent.TURN_RIGHT, angle_deg=89), Command(Intent.BACKWARD, 4000)]:
-            with self.assertRaises(ValueError):
+        for c in [Command("FORWARD", True), Command(Intent.FORWARD),
+                  Command(Intent.FORWARD, 1), Command(Intent.FORWARD, "true"),
+                  Command(Intent.STOP, True), Command(Intent.TURN_LEFT, True, 90),
+                  Command(Intent.TURN_RIGHT, angle_deg=89), Command(Intent.BACKWARD, True, 90),
+                  Command(Intent.TURN_LEFT, angle_deg=True)]:
+            with self.subTest(command=c), self.assertRaises(ValueError):
                 c.validate()
+        with self.assertRaises(TypeError):
+            Command(Intent.FORWARD, distance_mm=500)
+
+    def test_every_legacy_phrase_is_rejected(self):
+        # Covers all distance spellings formerly accepted, independent of new grammar.
+        forms = ("0.2 meters", "zero point two meters", "point two meters",
+                 "0.5 meters", "zero point five meters", "point five meters", "half a meter",
+                 "1 meter", "one meter", "a meter", "2 meters", "two meters",
+                 "3 meters", "three meters", "5 meters", "five meters")
+        for direction in ("forward", "backward"):
+            for verb in ("move", "go"):
+                for form in forms:
+                    with self.assertRaises(ValueError):
+                        self.parser.parse(f"{verb} {direction} {form}")
+        for phrase in ("turn left 90 degrees", "turn right ninety degrees", "stop the wheelchair"):
+            with self.assertRaises(ValueError):
+                self.parser.parse(phrase)
+
+    def test_all_five_command_objects(self):
+        expected = {
+            "forward": {"intent": "FORWARD", "continuous": True},
+            "backward": {"intent": "BACKWARD", "continuous": True},
+            "turn left": {"intent": "TURN_LEFT", "angle_deg": 90},
+            "turn right": {"intent": "TURN_RIGHT", "angle_deg": 90},
+            "stop": {"intent": "STOP"},
+        }
+        for phrase, command in expected.items():
+            self.assertEqual(self.parser.parse(phrase).as_dict(), command)
+
 
 
 class SessionTests(unittest.TestCase):
@@ -73,7 +103,7 @@ class SessionTests(unittest.TestCase):
         self.s = Session(clock=lambda: self.now)
 
     def pending(self):
-        self.s.recognize("move forward half a meter")
+        self.s.recognize("forward")
         self.assertEqual(self.s.state, "PENDING_CONFIRMATION")
         self.assertEqual(self.s.sink.events, [])
         return self.s.pending_id
@@ -82,7 +112,7 @@ class SessionTests(unittest.TestCase):
         token = self.pending()
         self.assertTrue(self.s.confirm(token))
         self.assertFalse(self.s.confirm(token))
-        self.assertEqual(self.s.sink.events, [{"kind": "MOCK_ONLY", "intent": "FORWARD", "distance_mm": 500}])
+        self.assertEqual(self.s.sink.events, [{"kind": "MOCK_ONLY", "intent": "FORWARD", "continuous": True}])
         self.assertEqual(self.s.history[-6:], ["RECOGNIZED", "PARSED", "VALIDATED", "PENDING_CONFIRMATION", "CONFIRMED", "MOCK_OUTPUT"])
 
     def test_timeout_boundary(self):
@@ -110,7 +140,7 @@ class SessionTests(unittest.TestCase):
 
     def test_stale_confirmation_rejects_new_pending(self):
         token = self.pending()
-        self.s.recognize("go backward two meters")
+        self.s.recognize("backward")
         self.assertFalse(self.s.confirm(token))
         self.assertFalse(self.s.confirm(self.s.pending_id))
         self.assertEqual(self.s.sink.events, [])
@@ -126,6 +156,22 @@ class SessionTests(unittest.TestCase):
         self.s.recognize("Stop.")
         self.assertIsNone(self.s.pending)
         self.assertEqual(self.s.sink.events[-1]["intent"], "STOP")
+
+    def test_each_movement_requires_confirmation_and_stop_revokes_it(self):
+        for phrase in ("forward", "backward", "turn left", "turn right"):
+            s = Session()
+            command = s.recognize(phrase)
+            self.assertEqual(s.state, "PENDING_CONFIRMATION")
+            self.assertEqual(s.sink.events, [])
+            token = s.pending_id
+            self.assertTrue(s.confirm(token))
+            self.assertFalse(s.confirm(token))
+            self.assertEqual(s.sink.events, [{"kind": "MOCK_ONLY", **command.as_dict()}])
+            s.recognize(phrase)
+            token = s.pending_id
+            s.recognize("Stop.")
+            self.assertFalse(s.confirm(token))
+            self.assertEqual(s.sink.events[-1], {"kind": "MOCK_ONLY", "intent": "STOP"})
 
     def test_failure_clears_pending(self):
         token = self.pending()

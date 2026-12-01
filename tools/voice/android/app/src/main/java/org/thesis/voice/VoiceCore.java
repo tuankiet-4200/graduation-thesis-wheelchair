@@ -11,30 +11,31 @@ public final class VoiceCore {
 
     public static final class Command {
         public final Intent intent;
-        public final int distanceMm, angleDeg; // 0 = absent, never sent on wire
-        public Command(Intent intent, int distance, int angle) {
-            this.intent = intent; distanceMm = distance; angleDeg = angle;
+        public final boolean continuous;
+        public final int angleDeg; // 0 = absent, never sent on wire
+        public Command(Intent intent, boolean continuous, int angle) {
+            this.intent = intent; this.continuous = continuous; angleDeg = angle;
             validate();
         }
         public void validate() {
             if (intent == null) throw new IllegalArgumentException("unknown intent");
             switch (intent) {
                 case FORWARD: case BACKWARD:
-                    if (!Arrays.asList(200, 500, 1000, 2000, 3000, 5000).contains(distanceMm) || angleDeg != 0)
-                        throw new IllegalArgumentException("invalid distance");
+                    if (!continuous || angleDeg != 0)
+                        throw new IllegalArgumentException("continuous=true required");
                     break;
                 case TURN_LEFT: case TURN_RIGHT:
-                    if (angleDeg != 90 || distanceMm != 0) throw new IllegalArgumentException("invalid angle");
+                    if (angleDeg != 90 || continuous) throw new IllegalArgumentException("invalid angle");
                     break;
                 case STOP:
-                    if (angleDeg != 0 || distanceMm != 0) throw new IllegalArgumentException("STOP parameters");
+                    if (angleDeg != 0 || continuous) throw new IllegalArgumentException("STOP parameters");
                     break;
             }
         }
         public String json() {
             validate();
             return "{\"intent\":\"" + intent + "\"" +
-                (distanceMm == 0 ? "" : ",\"distance_mm\":" + distanceMm) +
+                (continuous ? ",\"continuous\":true" : "") +
                 (angleDeg == 0 ? "" : ",\"angle_deg\":" + angleDeg) + "}";
         }
     }
@@ -59,7 +60,8 @@ public final class VoiceCore {
                 String[] fields = line.split("\t", -1);
                 if (fields.length != 4 || !fields[0].equals(normalize(fields[0])))
                     throw new IOException("invalid grammar row");
-                Command command = new Command(Intent.valueOf(fields[1]), Integer.parseInt(fields[2]), Integer.parseInt(fields[3]));
+                if (!fields[2].equals("0") && !fields[2].equals("1")) throw new IOException("invalid continuous flag");
+                Command command = new Command(Intent.valueOf(fields[1]), fields[2].equals("1"), Integer.parseInt(fields[3]));
                 if (grammar.put(fields[0], command) != null) throw new IOException("duplicate phrase");
             }
         }
@@ -112,6 +114,6 @@ public final class VoiceCore {
             if (outputs.size() == 20) outputs.remove(0);
             outputs.add("MOCK_ONLY " + command.json()); set("MOCK_OUTPUT");
         }
-        public void stop() { cancel(); output(new Command(Intent.STOP, 0, 0)); }
+        public void stop() { cancel(); output(new Command(Intent.STOP, false, 0)); }
     }
 }

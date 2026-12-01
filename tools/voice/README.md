@@ -1,6 +1,8 @@
 # English voice control — LOCAL MOCK ONLY
 
-Mục tiêu hiện tại được xác nhận ngày 01/12/2026 là **tiếng Anh**.
+Thiết kế hiện tại được xác nhận ngày 01/12/2026: **English only**, tiến/lùi liên tục,
+quay trái/phải cố định 90°. Đây là thay đổi thiết kế lâu dài của người dùng,
+đang chờ trình GVHD phê duyệt; không phải chế độ demo tạm thời.
 Các file trong `docs/results/` là output kiểm thử cục bộ, không được commit;
 những đường dẫn evidence trong báo cáo lịch sử chỉ mở được nếu artifact còn
 trên máy. Mã test, manifest và hướng dẫn tái tạo được giữ trong Git.
@@ -20,34 +22,37 @@ Chạy từ thư mục gốc repository, Python >=3.10; không cần pip/virtual
 
 ```bash
 PYTHONPATH=tools/voice python3 -m unittest discover -s tools/voice/tests -v
-PYTHONPATH=tools/voice python3 -m voice_control --text "Move forward half a meter."
+PYTHONPATH=tools/voice python3 -m voice_control --text "Forward."
 ```
 
 Khi thấy `PENDING_CONFIRMATION`, gõ `/confirm 1` rồi Enter trong 10s.
 `/cancel`, EOF hoặc Ctrl-C hủy; `/stop` xuất STOP local và hủy pending.
 Không có tùy chọn auto-confirm. Mỗi invocation xử lý một utterance.
 
-Ví dụ hỗ trợ:
+Chỉ hỗ trợ đúng năm câu (không cần đọc góc khi quay):
 
-```text
-Move forward zero point two meters.
-Move forward half a meter.
-Go backward one meter.
-Go backward two meters.
-Move forward three meters.
-Move forward five meters.
-Turn left ninety degrees.
-Turn right 90 degrees.
-Stop.
-Stop the wheelchair.
-```
+| Câu nói | Application object sau validation |
+|---|---|
+| `Forward` | `{"intent":"FORWARD","continuous":true}` |
+| `Backward` | `{"intent":"BACKWARD","continuous":true}` |
+| `Turn left` | `{"intent":"TURN_LEFT","angle_deg":90}` |
+| `Turn right` | `{"intent":"TURN_RIGHT","angle_deg":90}` |
+| `Stop` | `{"intent":"STOP"}` |
 
-Xem toàn bộ 70 câu trong [grammar.tsv](shared/grammar.tsv). Chỉ chấp nhận
-`move/go forward/backward` + tham số; `turn left/right` + `90/ninety degrees`;
-`stop` hoặc `stop the wheelchair`. Khoảng cách chỉ 200/500/1000/2000/3000/5000 mm.
-Case, khoảng trắng và một dấu `.`/`!` cuối câu được chuẩn hóa. Không sửa từ,
-không bỏ từ thừa, không chấp nhận `please`, câu hỏi hay nhiều lệnh.
-Thay grammar phải review và chạy cả Python/Java tests.
+Forward/Backward không có `distance_mm`. `continuous=true` chỉ mô tả yêu cầu;
+không cấp quyền chạy vô hạn. Khi tích hợp, STOP, hết hạn authorization/heartbeat
+hoặc control freshness, vật cản/fault và STM32 thu hồi quyền phải dừng chuyển động.
+Host chưa triển khai heartbeat, lease hay safety integration. Confirmation không
+phải STM32 Grant. Object trên không phải wire protocol.
+
+[generate_grammar.py](scripts/generate_grammar.py) là nguồn grammar;
+chạy script để tái tạo [grammar.tsv](shared/grammar.tsv), rồi chạy Python/Java tests.
+Case, khoảng trắng và một dấu `.`/`!` cuối câu được chuẩn hóa. Không bỏ từ,
+không fuzzy matching. Mọi câu khoảng cách cũ (`Move forward five meters`,
+`Go backward two meters`), câu kèm góc (`Turn left 90 degrees`), câu ghép,
+phủ định, câu hỏi và từ thừa đều bị từ chối. `Stop the wheelchair` cũng không
+thuộc giao diện năm câu mới. STOP nhận hợp lệ hủy pending và emit ngay không
+cần confirmation; `/stop` vẫn dùng được khi ASR đang chờ.
 
 ## Cài whisper.cpp trên Ubuntu
 
@@ -95,7 +100,8 @@ EOF/Ctrl-C đều hủy. Lỗi permission/device hoặc timeout ASR 60s đi vào
 Không dùng đầu vào pipe đóng sớm cho thử WAV: EOF chủ động hủy phiên.
 File micro tạm bị xóa khi kết thúc; không phát audio ra loa.
 
-Nếu tiny.en hay nhận sai, có thể thử base.en (đã có phép so sánh trong report):
+Chỉ khi có task riêng cho phép tải/so sánh thêm model, có thể thử base.en
+(báo cáo lịch sử có so sánh trên grammar cũ):
 
 ```bash
 (cd "$VOICE_WHISPER" && bash models/download-ggml-model.sh base.en)
@@ -110,8 +116,14 @@ Sau đó thay `--model` bằng `.../models/ggml-base.en.bin`; không nới parse
 - [Thiết kế/audit](docs/DESIGN.md), [nghiên cứu](docs/RESEARCH.md).
 - [Android build và manual tests](docs/ANDROID.md).
 - [Dataset và quy trình benchmark](docs/BENCHMARK.md).
-- [Kết quả thực tế, giới hạn và bước tiếp](docs/REPORT.md).
+- [V2–V3, kiểm chứng và quy trình microphone thủ công](docs/V2_V3.md).
+- [Báo cáo lịch sử 16/11/2026 — schema khoảng cách cũ](docs/REPORT.md).
 
-Việc tích hợp tương lai cần đặc tả riêng mission ID/ACK, TTL, authority,
+Microphone desktop đã functional PASS theo xác nhận người dùng: cả năm lệnh
+được xử lý thành công ít nhất một lần, tổng ASR đúng 7/14 lượt thử nhỏ. Codex
+không tự tái hiện microphone; phiên công cụ trước bị `Operation not permitted`.
+Xem phạm vi bằng chứng, giới hạn ASR và quy trình terminal desktop trong V2_V3.md.
+
+Việc tích hợp tương lai cần đặc tả riêng request/session ID, ACK, TTL, authority,
 Grant/Epoch, STOP/fault/rearm và chống replay được duyệt. Không nối mock sink
 trực tiếp sang driver hoặc ánh xạ voice vào Gesture REPORT.

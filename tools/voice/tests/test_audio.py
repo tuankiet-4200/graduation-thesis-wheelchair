@@ -51,9 +51,9 @@ class AudioTests(unittest.TestCase):
     def test_adapter_uses_english_and_structured_output_file(self):
         b = self.fake_backend("assert sys.argv[sys.argv.index('-l')+1] == 'en'\n"
                               "assert '-ng' in sys.argv\n"
-                              "pathlib.Path(sys.argv[sys.argv.index('-of')+1]+'.txt').write_text('Move forward half a meter.')\n")
+                              "pathlib.Path(sys.argv[sys.argv.index('-of')+1]+'.txt').write_text('Forward.')\n")
         result = b.transcribe(self.wav)
-        self.assertEqual(result.text, "Move forward half a meter.")
+        self.assertEqual(result.text, "Forward.")
         self.assertEqual(result.audio_s, 1)
 
     def test_failure_missing_empty_and_large_output(self):
@@ -105,21 +105,45 @@ class CLITests(unittest.TestCase):
                               input=answer, text=True, capture_output=True, timeout=3)
 
     def test_explicit_confirm_mock(self):
-        r = self.run_cli("Move forward half a meter.", "/confirm 1\n")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"distance_mm": 500', r.stdout)
-        self.assertIn('"kind": "MOCK_ONLY"', r.stdout)
+        import json
+        for phrase, command in (
+            ("Forward.", {"intent": "FORWARD", "continuous": True}),
+            ("Backward.", {"intent": "BACKWARD", "continuous": True}),
+            ("Turn left.", {"intent": "TURN_LEFT", "angle_deg": 90}),
+            ("Turn right.", {"intent": "TURN_RIGHT", "angle_deg": 90}),
+        ):
+            r = self.run_cli(phrase, "/confirm 1\n")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout.splitlines()[-1])["outputs"],
+                             [{"kind": "MOCK_ONLY", **command}])
 
     def test_invalid_and_eof_no_output(self):
-        for phrase in ("Move forward half a meter.", "do not move forward one meter"):
+        for phrase in ("Forward.", "do not forward"):
             r = self.run_cli(phrase, "")
             self.assertEqual(r.returncode, 2)
             self.assertIn('"outputs": []', r.stdout)
 
     def test_stop_overrides_pending(self):
-        r = self.run_cli("Go backward two meters.", "/stop\n")
+        r = self.run_cli("Backward.", "/stop\n")
         self.assertEqual(r.returncode, 0)
         self.assertIn('"outputs": [{"kind": "MOCK_ONLY", "intent": "STOP"}]', r.stdout)
+
+    def test_cancel_emits_nothing(self):
+        r = self.run_cli("Turn left.", "/cancel\n")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('"state": "CANCELLED"', r.stdout)
+        self.assertIn('"outputs": []', r.stdout)
+
+    def test_stop_needs_no_confirmation(self):
+        r = self.run_cli("Stop.", "")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn('"outputs": [{"kind": "MOCK_ONLY", "intent": "STOP"}]', r.stdout)
+
+    def test_old_distance_phrase_is_rejected(self):
+        r = self.run_cli("Move forward five meters.", "/confirm 1\n")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('"state": "REJECTED"', r.stdout)
+        self.assertIn('"outputs": []', r.stdout)
 
 
 if __name__ == "__main__":

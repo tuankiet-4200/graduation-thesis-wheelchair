@@ -14,7 +14,7 @@ public final class CoreTest {
             if (row.startsWith("#") || row.isEmpty()) continue;
             String[] f=row.split("\t"); phrases.add(f[0]);
             VoiceCore.Command c=core.parse(" \t" + f[0].toUpperCase(Locale.ROOT) + ".\n");
-            check(c.intent.name().equals(f[1])); check(c.distanceMm==Integer.parseInt(f[2]));
+            check(c.intent.name().equals(f[1])); check(c.continuous==f[2].equals("1"));
             check(c.angleDeg==Integer.parseInt(f[3]));
             check(core.parse(f[0]+"!").json().equals(c.json()));
         }
@@ -30,20 +30,20 @@ public final class CoreTest {
         }
         long[] now={1000};
         VoiceCore.Session s=new VoiceCore.Session(core, () -> now[0]);
-        s.recognize("move forward half a meter"); check(s.outputs.isEmpty());
+        s.recognize("forward"); check(s.outputs.isEmpty());
         check(s.confirm(s.id)); check(!s.confirm(s.id)); check(s.outputs.size()==1);
-        check(s.outputs.get(0).equals("MOCK_ONLY {\"intent\":\"FORWARD\",\"distance_mm\":500}"));
-        s.recognize("go backward two meters"); now[0]+=10000;
+        check(s.outputs.get(0).equals("MOCK_ONLY {\"intent\":\"FORWARD\",\"continuous\":true}"));
+        s.recognize("backward"); now[0]+=10000;
         check(!s.confirm(s.id)); check(s.state.equals("TIMED_OUT"));
-        s.recognize("go backward two meters"); long old=s.id;
-        s.recognize("turn left ninety degrees"); check(!s.confirm(old)); check(!s.confirm(s.id));
-        s.recognize("go backward two meters"); old=s.id; s.stop();
+        s.recognize("backward"); long old=s.id;
+        s.recognize("turn left"); check(!s.confirm(old)); check(!s.confirm(s.id));
+        s.recognize("backward"); old=s.id; s.stop();
         check(!s.confirm(old)); check(s.outputs.get(1).contains("STOP"));
-        s.recognize("go backward two meters"); s.recognize("garbage"); check(!s.confirm(s.id));
-        s.recognize("go backward two meters"); s.cancel(); check(!s.confirm(s.id));
-        s.recognize("go backward two meters"); s.fail("ASR failed"); check(!s.confirm(s.id));
-        s.recognize("stop the wheelchair"); check(s.pending==null); check(s.outputs.size()==3);
-        try { new VoiceCore.Command(VoiceCore.Intent.FORWARD, 4000, 0); throw new AssertionError(); }
+        s.recognize("backward"); s.recognize("garbage"); check(!s.confirm(s.id));
+        s.recognize("backward"); s.cancel(); check(!s.confirm(s.id));
+        s.recognize("backward"); s.fail("ASR failed"); check(!s.confirm(s.id));
+        s.recognize("stop"); check(s.pending==null); check(s.outputs.size()==3);
+        try { new VoiceCore.Command(VoiceCore.Intent.FORWARD, false, 0); throw new AssertionError(); }
         catch (IllegalArgumentException expected) { ++checks; }
         System.out.println("Java core PASS: " + checks + " checks; " + phrases.size() + " shared grammar rows");
     }

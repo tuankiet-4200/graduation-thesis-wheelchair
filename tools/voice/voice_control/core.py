@@ -17,31 +17,32 @@ class Intent(str, Enum):
 
 @dataclass(frozen=True)
 class Command:
+    """Application intent only. continuous=True is not a firmware authorization."""
     intent: Intent
-    distance_mm: int | None = None
+    continuous: bool = False
     angle_deg: int | None = None
 
     def validate(self):
         if not isinstance(self.intent, Intent):
             raise ValueError("unknown intent")
+        if type(self.continuous) is not bool:
+            raise ValueError("continuous must be boolean")
         if self.intent in (Intent.FORWARD, Intent.BACKWARD):
-            if (type(self.distance_mm) is not int or
-                    self.distance_mm not in (200, 500, 1000, 2000, 3000, 5000) or
-                    self.angle_deg is not None):
-                raise ValueError("invalid travel parameters")
+            if not self.continuous or self.angle_deg is not None:
+                raise ValueError("forward/backward require continuous=true and no angle")
         elif self.intent in (Intent.TURN_LEFT, Intent.TURN_RIGHT):
             if (type(self.angle_deg) is not int or self.angle_deg != 90 or
-                    self.distance_mm is not None):
+                    self.continuous):
                 raise ValueError("invalid turn parameters")
-        elif self.distance_mm is not None or self.angle_deg is not None:
+        elif self.continuous or self.angle_deg is not None:
             raise ValueError("STOP cannot have parameters")
         return self
 
     def as_dict(self):
         self.validate()
         result = {"intent": self.intent.value}
-        if self.distance_mm is not None:
-            result["distance_mm"] = self.distance_mm
+        if self.continuous:
+            result["continuous"] = True
         if self.angle_deg is not None:
             result["angle_deg"] = self.angle_deg
         return result
@@ -67,8 +68,10 @@ class Parser:
         for line in Path(grammar).read_text(encoding="ascii").splitlines():
             if not line or line.startswith("#"):
                 continue
-            phrase, intent, distance, angle = line.split("\t")
-            command = Command(Intent(intent), int(distance) or None, int(angle) or None).validate()
+            phrase, intent, continuous, angle = line.split("\t")
+            if continuous not in ("0", "1"):
+                raise ValueError("invalid continuous flag in grammar")
+            command = Command(Intent(intent), continuous == "1", int(angle) or None).validate()
             if phrase != normalize(phrase) or phrase in self.commands:
                 raise ValueError("duplicate or unnormalized grammar entry")
             self.commands[phrase] = command

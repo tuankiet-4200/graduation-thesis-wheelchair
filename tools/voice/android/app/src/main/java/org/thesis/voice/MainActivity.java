@@ -68,7 +68,7 @@ public final class MainActivity extends Activity {
         Button cancel=button(layout, "Cancel");
         cancel.setOnClickListener(v -> { invalidate(); session.cancel(); render(); });
         textInput=new EditText(this);
-        textInput.setSingleLine(true); textInput.setHint("Text demo: Move forward half a meter.");
+        textInput.setSingleLine(true); textInput.setHint("Text demo: Forward.");
         layout.addView(textInput);
         Button parse=button(layout, "Parse text (mock demo)");
         parse.setOnClickListener(v -> {

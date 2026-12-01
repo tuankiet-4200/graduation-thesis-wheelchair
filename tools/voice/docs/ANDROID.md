@@ -69,7 +69,7 @@ adb install -r tools/voice/android/app/build/outputs/apk/debug/app-debug.apk
 
 - Mở Voice Mock. Từ chối quyền mic: thấy lỗi/hướng dẫn, không tự thu lại.
   Cấp quyền rồi **nhấn giữ lại** để ghi; thả để inference, tối đa 8s.
-- Nói `Move forward half a meter.`; kiểm transcript và `distance_mm=500`,
+- Nói `Forward.`; kiểm transcript và `continuous=true`,
   nhấn Confirm trong 10s; chỉ thấy `MOCK_ONLY`.
 - Confirm chỉ khả dụng khi có pending. Đợi >=10s phải TIMED_OUT; nhấn lại
   không sinh lệnh. Cancel và câu mới phải vô hiệu pending cũ.
@@ -97,7 +97,7 @@ JAVA_HOME=/path/to/jdk cmake -S tools/voice/android/app/src/main/cpp \
 cmake --build /tmp/voice-whisper-deps/jni-build --target voice_whisper -j 4
 ```
 
-`android/host-tests/NativeTest.java` dùng WAV synthetic `00.wav`, gọi JNI thật,
+`android/host-tests/NativeTest.java` dùng WAV Forward synthetic `00.wav`, gọi JNI thật,
 kiểm transcript/parse và stale request, silence, length, cancellation.
 Không dùng Android stubs để tuyên bố Activity/AudioRecord build PASS.
 
@@ -105,3 +105,7 @@ Nguồn: [ví dụ Kotlin](https://github.com/ggml-org/whisper.cpp/tree/master/e
 [ví dụ Java](https://github.com/ggml-org/whisper.cpp/tree/master/examples/whisper.android.java),
 [AGP compatibility](https://developer.android.com/build/releases/agp-8-7-0-release-notes),
 [16 KB native alignment và cách kiểm ELF/APK](https://developer.android.com/guide/practices/page-sizes).
+
+V2–V3 chỉ đồng bộ tối thiểu Java command schema, grammar và host tests.
+Forward/Backward cần `continuous=true`, turn cần `angle_deg=90`, STOP không
+tham số. Không thêm tính năng Android; APK/AudioRecord/device vẫn NOT VERIFIED.

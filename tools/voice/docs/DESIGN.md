@@ -1,62 +1,50 @@
-# English voice — thiết kế và audit (16/11/2026)
+# English direction voice — thiết kế V2–V3 (01/12/2026)
 
-## Phạm vi và nguồn sự thật
+Worktree `graduation-thesis-voice`, branch `feature/voice-whisper`, baseline
+`9fbd3de6fb1ac7d2068e6ca5d121ce8524bbb868`. Thiết kế do người dùng thay đổi
+lâu dài, chờ trình GVHD phê duyệt: English only; không dùng khoảng cách cho
+Voice tiến/lùi. Source/tài liệu cũ khôi phục được từ checkpoint trên.
+`PROJECT_STATUS.md` vẫn cũ; không dùng nó để thay đổi baseline R3 do người dùng
+xác nhận `2c3b2ddee89d406104c2c7ec93f2982a2c93f2e0`. Không sửa firmware.
 
-Worktree `/home/kietnt/Projects/graduation-thesis-voice`, nhánh
-`feature/voice-whisper`, HEAD ban đầu `e6c19f28896c07c3653d1c2761dc8fa119ea87ac`,
-working tree sạch. Main ở worktree khác; không sửa firmware/common protocol.
-Đã đọc AGENTS.md, PROJECT_STATUS.md, SYSTEM_ARCHITECTURE.md,
-PROTOCOL_DESIGN.md và header protocol/command_manager hiện có.
+## Schema và parser
 
-PROJECT_STATUS còn ghi M4 chưa bắt đầu; yêu cầu mới xác nhận M4.1 FUNCTIONAL
-PASS / STABILITY PENDING. Kiến trúc cũ dự kiến tiếng Việt/small/UDP; công việc
-này theo yêu cầu mới: **English, tiny.en, local/mock only**. Không sửa các tài
-liệu cũ. Motor inhibit và quyền cuối cùng của STM32 không thay đổi.
+- `Forward` → `FORWARD, continuous=true`.
+- `Backward` → `BACKWARD, continuous=true`.
+- `Turn left` → `TURN_LEFT, angle_deg=90`.
+- `Turn right` → `TURN_RIGHT, angle_deg=90`.
+- `Stop` → `STOP`, không có tham số chuyển động.
 
-Protocol hiện có chỉ có Gesture/Bridge/STM32, REPORT hướng tức thời,
-GRANT/Epoch và STOP_REQUEST; chưa có schema hành trình voice, ID mission,
-ACK hay chính sách đổi nguồn đã duyệt. Object voice là dữ liệu ứng dụng cục bộ,
-không phải packet, không ánh xạ vào REPORT và không cấp quyền motor.
+Python immutable dataclass; bool continuous được kiểm kiểu tường minh. Không có
+field `distance_mm`; API cũ không được tiếp tục dùng ngầm. Java đồng bộ bool
+continuous và góc. Generator → TSV chung → lookup toàn câu; chỉ case/whitespace
+và một dấu chấm/chấm than cuối câu được chuẩn hóa. Không fuzzy/LLM/substrings.
+Từ chối mọi câu khoảng cách cũ, góc tùy chọn, câu ghép/phủ định hoặc từ thừa.
 
-## Quyết định
+## Session, output và an toàn
 
-- Python 3.10+ standard library; subprocess `whisper-cli`, không binding Python
-  bên thứ ba, không PyTorch, không cloud credentials. Ghim whisper.cpp v1.8.2
-  commit `4979e04f5dcaccb36057e059bbaed8a2f5288315`; dependency nằm ngoài repo.
-- Audio PCM signed 16-bit, mono, 16000 Hz; 0.25–8 giây. WAV không đúng format
-  bị từ chối. ALSA `arecord` cho push-to-talk (Enter bắt đầu/kết thúc, tối đa 8s).
-- Parser tra cứu toàn bộ câu từ bảng grammar dùng chung Python/Java. Chỉ
-  chuẩn hóa ASCII case, whitespace và tối đa một dấu chấm/chấm than cuối câu.
-  Không bỏ phủ định, không sửa từ gần đúng, không lấy substring, không dùng LLM.
-- Schema: intent enum; `distance_mm` nguyên thuộc 200/500/1000/2000/3000/5000
-  chỉ cho tiến/lùi; `angle_deg=90` chỉ cho quay; STOP không có tham số.
-- Mỗi transcript mới hủy pending cũ. RECOGNIZED → PARSED → VALIDATED →
-  PENDING_CONFIRMATION → CONFIRMED → MOCK_OUTPUT. Confirm bằng thao tác riêng,
-  gắn ID của pending, hết hạn sau 10s (monotonic); không tự retry/replay.
-  REJECTED/CANCELLED/TIMED_OUT/ERROR không sinh motion. STOP cục bộ hủy pending
-  và kết quả ASR đang chờ; không cần confirm, không phải emergency stop vật lý.
-- Không thể phát hiện mọi hallucination nếu ASR tạo ra đúng một câu hợp lệ.
-  Lọc silence/format và grammar chỉ giảm rủi ro; người dùng vẫn phải xem lệnh
-  và xác nhận. Whisper không xác minh danh tính người nói.
-- Android Java Activity + AudioRecord + JNI whisper.cpp, worker riêng; UI
-  giữ STOP, cancel và confirmation. Generation token bỏ kết quả cũ sau STOP,
-  background hoặc ghi âm mới. Cùng bảng grammar/corpus, không network permission.
+RECOGNIZED → PARSED → VALIDATED → PENDING_CONFIRMATION → CONFIRMED → MOCK_OUTPUT.
+Giữ timeout monotonic 10s, ID pending và xác nhận một lần. Input mới, cancel,
+error hoặc timeout vô hiệu pending cũ. STOP hủy pending và emit local ngay;
+đường `/stop`/UI không chờ ASR xong. Session do UI thread sở hữu; worker ASR
+không tự confirm/dispatch. Output chỉ là dictionary/JSON `MOCK_ONLY`.
 
-## Cấu trúc và trình tự
+Continuous là ngữ nghĩa yêu cầu, không phải quyền chạy vô hạn. Firmware tương
+lai phải dừng khi STOP, authorization/freshness/heartbeat hết hạn, obstacle/fault
+hoặc STM32 thu hồi quyền. Host không có fake heartbeat/lease, không tự tạo
+Grant/Epoch; confirmation không cấp quyền STM32. Không map object Voice vào
+Gesture REPORT, không thêm trường vào packet hiện hữu. Transport, ACK/dedup,
+nguồn có quyền và bounded failure/reconnect vẫn cần contract riêng trên R3.
 
-`voice_control/`: schema/parser, session, audio adapter và CLI.
-`shared/`: bảng câu lệnh và corpus kiểm thử dùng chung.
-`tests/`: host parser/state/adapter tests.
-`android/`: Java/JNI prototype; dependency qua đường dẫn CMake ngoài repo.
-`scripts/`: setup, benchmark; `docs/`: hướng dẫn và bằng chứng.
+## Audio và dependencies
 
-A audit/design → B parser/confirmation/mock/tests → C build whisper/WAV/PTT
-→ D Java/JNI/Android instructions. Kết quả thực tế ghi riêng trong REPORT.md.
+Python >=3.10 stdlib; whisper.cpp CLI v1.8.2 tại commit
+`4979e04f5dcaccb36057e059bbaed8a2f5288315`, tiny.en, `language=en`, CPU.
+WAV PCM16 mono16kHz, 0.25–8s; không tự resample/cắt câu. RMS floor không phải
+VAD và không chứng minh ý định/người nói. Transcript hallucination khớp grammar
+vẫn có thể vào pending: cần người dùng xem lệnh trước confirmation.
 
-## Môi trường và giới hạn audit
-
-Ubuntu 26.04 x86_64, Intel i5-12500H, 16 logical CPU, RAM hệ thống ~6.9 GiB,
-Python 3.14.4, CMake 4.2.3, Ninja và ALSA có sẵn. `arecord -l` trong sandbox
-không thấy soundcard; chưa ghi âm microphone. JDK 21 đi kèm CubeIDE nằm ngoài
-PATH; chưa tìm thấy Android SDK/NDK/Gradle/adb. Redmi chưa rõ SoC/ABI/Android.
-Không suy ra latency Android từ RAM 8 GB hoặc từ benchmark desktop.
+ALSA arecord PTT bằng Enter; worker inference timeout/cancel. Không always-listen.
+Android chỉ đồng bộ interface dùng chung, không mở rộng; host Java PASS không
+đồng nghĩa APK/microphone PASS. Runtime/model/audio/log nằm ngoài Git; hướng dẫn
+kiểm mic desktop và trạng thái xác minh ở [V2_V3.md](V2_V3.md).
