@@ -42,11 +42,14 @@ void app_main(void)
                 (unsigned long)listener.protocol.received,(unsigned long)listener.replies,
                 (unsigned long)listener.protocol.malformed,(unsigned long)listener.protocol.rejected,
                 (unsigned long)listener.restarts,(unsigned long)listener.send_errors);
-            ESP_LOGI("udp_obs","ready=%u channel=%u accepted/duplicate/stale=%lu/%lu/%lu available=%u control_drop=%lu bad_peer/length/channel=%lu/%lu/%lu",
+            ESP_LOGI("udp_obs","ready=%u channel=%u accepted/duplicate/stale=%lu/%lu/%lu available=%u control_drop=%lu bad_peer/length/channel=%lu/%lu/%lu malformed/reorder=%lu/%lu seq=%lu state=%s status=%u",
                 rf.ready,(unsigned)link.channel,(unsigned long)observation.accepted,
                 (unsigned long)observation.duplicate,(unsigned long)observation.stale,observation.available,
                 (unsigned long)rf.control_dropped,(unsigned long)rf.bad_peer,
-                (unsigned long)rf.bad_length,(unsigned long)rf.channel_dropped);
+                (unsigned long)rf.bad_length,(unsigned long)rf.channel_dropped,
+                (unsigned long)observation.malformed,(unsigned long)observation.reordered,
+                (unsigned long)observation.packet.seq,go_state_name(observation.packet.body.observation.state),
+                (unsigned)observation.packet.body.observation.status);
             (void)rf; (void)observation; logged=now;
         }
         /* Bounded UDP batch and latest RF mailbox, yield to Wi-Fi each tick. */

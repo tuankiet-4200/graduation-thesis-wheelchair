@@ -10,7 +10,10 @@ static unsigned checks,locked,connects,rf_init,channel_sets;
 const char *WIFI_EVENT="wifi",*IP_EVENT="ip";
 static esp_event_handler_t wifi_event,ip_event;
 static esp_now_recv_cb_t rf_receive;
-static uint8_t channel=6;
+#ifndef TEST_AP_CHANNEL
+#define TEST_AP_CHANNEL 6
+#endif
+static uint8_t channel=TEST_AP_CHANNEL;
 static uint32_t tick;
 static bool connect_error;
 static const uint8_t peer[6]={2,1,2,3,4,5},local[6]={2,6,7,8,9,10};
@@ -74,21 +77,37 @@ int main(void)
     C(bridge_sta_init()); C(!bridge_sta_init()); C(!bridge_sta_poll(0).online && connects==1);
     C(bridge_udp_observer_init() && rf_init==1);
     got_ip(); bridge_sta_status_t link=bridge_sta_poll(10);
-    C(link.online && link.channel==6 && link.ip && link.generation==1);
+    C(link.online && link.channel==TEST_AP_CHANNEL && link.ip && link.generation==1);
     C(bridge_udp_observer_poll(link.online,link.channel,10).ready);
-    tick=200; inject(1,6,false,false); (void)bridge_udp_observer_poll(true,6,tick);
+    tick=200; inject(1,TEST_AP_CHANNEL,false,false); (void)bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick);
     C(g_bridge_udp_observation_status.accepted==1 && g_bridge_udp_observation_status.available);
+    /* Source/destination allowlist is unchanged even on the AP's channel. */
+    uint8_t raw[PROTO_RAW_MAX+1]={0},src[6],dst[6];
+    memcpy(src,peer,6); memcpy(dst,local,6);
+    wifi_pkt_rx_ctrl_t rx={.channel=TEST_AP_CHANNEL};
+    esp_now_recv_info_t info={src,dst,&rx};
+    src[5]^=1;
+    rf_receive(&info,raw,(int)PROTO_RAW_MIN);
+    C(bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick).bad_peer==1);
+    src[5]^=1; dst[5]^=1;
+    rf_receive(&info,raw,(int)PROTO_RAW_MIN);
+    C(bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick).bad_peer==2);
+    dst[5]^=1;
+    rf_receive(&info,NULL,0);
+    rf_receive(&info,raw,(int)sizeof raw);
+    C(bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick).bad_length==2);
+    C(g_bridge_udp_observation_status.accepted==1);
     /* UDP schema handling interleaved with observation owner; no UART/rl TX
      * implementation is linked into this executable. */
     vudp_t protocol={0}; vudp_peer_t remote={1,2}; char response[513];
     const char *open="{\"v\":1,\"type\":\"OPEN\",\"source\":\"VOICE\",\"session\":\"11111111111111111111111111111111\",\"request\":1}";
     C(vudp_receive(&protocol,open,strlen(open),remote,tick,response,sizeof response)>0);
     C(strstr(response,"INHIBITED"));
-    inject(1,6,false,false); (void)bridge_udp_observer_poll(true,6,tick); C(g_bridge_udp_observation_status.duplicate==1);
-    tick=210; inject(2,6,true,false); (void)bridge_udp_observer_poll(true,6,tick); C(g_bridge_udp_observation_status.malformed==1);
-    inject(2,6,false,true); C(bridge_udp_observer_poll(true,6,tick).control_dropped==1);
-    inject(2,11,false,false); C(bridge_udp_observer_poll(true,6,tick).channel_dropped==1);
-    tick=600; (void)bridge_udp_observer_poll(true,6,tick); C(!g_bridge_udp_observation_status.available);
+    inject(1,TEST_AP_CHANNEL,false,false); (void)bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick); C(g_bridge_udp_observation_status.duplicate==1);
+    tick=210; inject(2,TEST_AP_CHANNEL,true,false); (void)bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick); C(g_bridge_udp_observation_status.malformed==1);
+    inject(2,TEST_AP_CHANNEL,false,true); C(bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick).control_dropped==1);
+    inject(2,TEST_AP_CHANNEL==7?6:7,false,false); C(bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick).channel_dropped==1);
+    tick=600; (void)bridge_udp_observer_poll(true,TEST_AP_CHANNEL,tick); C(!g_bridge_udp_observation_status.available);
     channel=11; link=bridge_sta_poll(601); C(link.channel==11);
     (void)bridge_udp_observer_poll(true,11,tick);
     inject(3,11,false,false); (void)bridge_udp_observer_poll(true,11,tick); C(g_bridge_udp_observation_status.available);
@@ -104,5 +123,5 @@ int main(void)
     ip_event(NULL,IP_EVENT,IP_EVENT_STA_LOST_IP,NULL); C(!bridge_sta_poll(4002).online);
     got_ip(); C(bridge_sta_poll(4003).online);
     C(channel_sets==0 && locked==0);
-    printf("PASS STA/ESP-NOW SDK mocks: %u checks; not RF hardware evidence\n",checks); return 0;
+    printf("PASS STA/ESP-NOW SDK mocks: channel=%u %u checks; not RF hardware evidence\n",(unsigned)TEST_AP_CHANNEL,checks); return 0;
 }

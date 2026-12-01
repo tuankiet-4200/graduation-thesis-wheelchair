@@ -26,16 +26,22 @@ build/host_server: host_server.c $(SOCKET) $(HEADERS) Makefile | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) host_server.c $(SOCKET) -lm -o $@
 build/test_idf: test_idf.c idf_shim.h $(IDF) $(CODEC) $(HEADERS) Makefile | build/stubs
 	$(CC) $(CPPFLAGS) -Ibuild/stubs -include idf_shim.h $(CFLAGS) test_idf.c $(IDF) $(CODEC) -lm -o $@
+build/test_idf_ch7: test_idf.c idf_shim.h $(IDF) $(CODEC) $(HEADERS) Makefile | build/stubs
+	$(CC) $(CPPFLAGS) -Ibuild/stubs -include idf_shim.h -DTEST_AP_CHANNEL=7 $(CFLAGS) test_idf.c $(IDF) $(CODEC) -lm -o $@
 build/test_sanitize: test_protocol.c $(CODEC) $(HEADERS) Makefile | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SAN) test_protocol.c $(CODEC) -lm -o $@
 build/test_idf_sanitize: test_idf.c idf_shim.h $(IDF) $(CODEC) $(HEADERS) Makefile | build/stubs
 	$(CC) $(CPPFLAGS) -Ibuild/stubs -include idf_shim.h $(CFLAGS) $(SAN) test_idf.c $(IDF) $(CODEC) -lm -o $@
+build/test_idf_ch7_sanitize: test_idf.c idf_shim.h $(IDF) $(CODEC) $(HEADERS) Makefile | build/stubs
+	$(CC) $(CPPFLAGS) -Ibuild/stubs -include idf_shim.h -DTEST_AP_CHANNEL=7 $(CFLAGS) $(SAN) test_idf.c $(IDF) $(CODEC) -lm -o $@
 sources:
 	cmake -P check_sources.cmake
-test: sources build/test build/test_idf build/host_server
+test: sources build/test build/test_idf build/test_idf_ch7 build/host_server
 	./build/test
 	./build/test_idf
+	./build/test_idf_ch7
 	PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(VOICE_ROOT)/tools/voice python3 -B test_codec.py ./build/host_server
-sanitize: build/test_sanitize build/test_idf_sanitize
+sanitize: build/test_sanitize build/test_idf_sanitize build/test_idf_ch7_sanitize
 	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_sanitize
 	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_sanitize
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_ch7_sanitize
