@@ -27,5 +27,7 @@ void *esp_netif_create_default_wifi_sta(void);
 esp_err_t esp_event_handler_instance_register(esp_event_base_t,int32_t,esp_event_handler_t,void*,esp_event_handler_instance_t*);
 esp_err_t esp_wifi_set_config(int,const wifi_config_t*);
 esp_err_t esp_wifi_connect(void);
+typedef struct { uint8_t bssid[6]; } wifi_ap_record_t;
+esp_err_t esp_wifi_sta_get_ap_info(wifi_ap_record_t*);
 const char *esp_err_to_name(esp_err_t);
 #endif

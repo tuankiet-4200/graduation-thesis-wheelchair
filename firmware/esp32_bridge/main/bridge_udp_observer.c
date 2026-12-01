@@ -82,6 +82,12 @@ bool bridge_udp_observer_init(void)
     ESP_LOGW("udp_obs","RX_ONLY channel follows AP; Hand must already match; UART_FORWARD=0 APP_TX=0");
     return true;
 }
+void bridge_udp_observer_invalidate(void)
+{
+    portENTER_CRITICAL(&mux); ++generation; linked=false; ap_channel=0; portEXIT_CRITICAL(&mux);
+    memset(&receiver,0,sizeof receiver); memcpy(receiver.peer,peer,6);
+    g_bridge_udp_observation_status=receiver.status;
+}
 bridge_udp_rf_status_t bridge_udp_observer_poll(bool online,uint8_t channel,uint32_t now)
 {
     bool changed;

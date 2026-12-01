@@ -1,5 +1,12 @@
 #include "idf_shim.h"
+#ifdef TEST_AP_STA_PROFILE
+#include "ap_sta.h"
+typedef ap_sta_status_t bridge_sta_status_t;
+static bool bridge_sta_init(void) { return ap_sta_init(CONFIG_BRIDGE_UDP_SSID,CONFIG_BRIDGE_UDP_PASSWORD); }
+#define bridge_sta_poll ap_sta_poll
+#else
 #include "bridge_wifi_sta.h"
+#endif
 #include "bridge_udp_observer.h"
 #include "voice_udp_protocol.h"
 #include <assert.h>
@@ -45,6 +52,8 @@ esp_err_t esp_wifi_set_ps(int x) { C(x==WIFI_PS_NONE); return ESP_OK; }
 esp_err_t esp_wifi_connect(void) { C(!locked); ++connects; return connect_error?ESP_ERR_INVALID_STATE:ESP_OK; }
 esp_err_t esp_wifi_set_channel(uint8_t c,wifi_second_chan_t s) { (void)c; (void)s; ++channel_sets; C(false); return ESP_OK; }
 esp_err_t esp_wifi_get_channel(uint8_t *c,wifi_second_chan_t *s) { *c=channel; *s=WIFI_SECOND_CHAN_NONE; return ESP_OK; }
+esp_err_t esp_wifi_sta_get_ap_info(wifi_ap_record_t *ap)
+{ memset(ap->bssid,0x22,6); return ESP_OK; }
 esp_err_t esp_wifi_get_mac(int iface,uint8_t *out) { C(iface==WIFI_IF_STA); memcpy(out,local,6); return ESP_OK; }
 esp_err_t esp_now_init(void) { ++rf_init; return ESP_OK; }
 esp_err_t esp_now_add_peer(const esp_now_peer_info_t *p) { C(p && p->channel==0 && p->ifidx==WIFI_IF_STA && !p->encrypt && memcmp(p->peer_addr,peer,6)==0); return ESP_OK; }
@@ -111,17 +120,35 @@ int main(void)
     channel=11; link=bridge_sta_poll(601); C(link.channel==11);
     (void)bridge_udp_observer_poll(true,11,tick);
     inject(3,11,false,false); (void)bridge_udp_observer_poll(true,11,tick); C(g_bridge_udp_observation_status.available);
+    uint32_t connected_generation=link.generation;
     inject(4,11,false,false); /* queued pre-disconnect data must not survive */
     wifi_event(NULL,WIFI_EVENT,WIFI_EVENT_STA_DISCONNECTED,NULL);
-    link=bridge_sta_poll(700); C(!link.online && link.generation==2 && connects==1);
+    link=bridge_sta_poll(700); C(!link.online && link.generation==connected_generation+1 && connects==1);
     (void)bridge_udp_observer_poll(false,0,700); C(!g_bridge_udp_observation_status.available);
     (void)bridge_sta_poll(1999); C(connects==1);
     connect_error=true; (void)bridge_sta_poll(2000); C(connects==2);
     (void)bridge_sta_poll(3999); C(connects==2);
     connect_error=false; (void)bridge_sta_poll(4000); C(connects==3);
-    got_ip(); link=bridge_sta_poll(4001); C(link.online && link.channel==11 && link.generation==3);
+    got_ip(); link=bridge_sta_poll(4001); C(link.online && link.channel==11 && link.generation==connected_generation+2);
     ip_event(NULL,IP_EVENT,IP_EVENT_STA_LOST_IP,NULL); C(!bridge_sta_poll(4002).online);
     got_ip(); C(bridge_sta_poll(4003).online);
+#ifdef TEST_AP_STA_PROFILE
+    /* Disconnect+reconnect on the same channel can occur between owner polls.
+     * Explicit generation invalidation must discard the queued old sample. */
+    tick=4100; (void)bridge_udp_observer_poll(true,11,tick);
+    inject(5,11,false,false); (void)bridge_udp_observer_poll(true,11,tick);
+    C(g_bridge_udp_observation_status.available);
+    tick=4101; inject(6,11,false,false);
+    uint32_t before=bridge_sta_poll(tick).generation;
+    wifi_event(NULL,WIFI_EVENT,WIFI_EVENT_STA_DISCONNECTED,NULL); got_ip();
+    link=bridge_sta_poll(tick);
+    C(link.online && link.generation==before+2 && link.channel==11);
+    bridge_udp_observer_invalidate();
+    (void)bridge_udp_observer_poll(link.online,link.channel,tick);
+    C(!g_bridge_udp_observation_status.available && g_bridge_udp_observation_status.accepted==0);
+    tick=4102; inject(7,11,false,false); (void)bridge_udp_observer_poll(true,11,tick);
+    C(g_bridge_udp_observation_status.available && g_bridge_udp_observation_status.accepted==1);
+#endif
     C(channel_sets==0 && locked==0);
     printf("PASS STA/ESP-NOW SDK mocks: channel=%u %u checks; not RF hardware evidence\n",(unsigned)TEST_AP_CHANNEL,checks); return 0;
 }

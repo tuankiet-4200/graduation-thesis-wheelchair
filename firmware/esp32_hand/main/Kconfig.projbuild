@@ -1,0 +1,17 @@
+menu "V5.3.1 Hand AP channel observation (NO-MOTOR)"
+config HAND_AP_STA_OBSERVATION
+    bool "AP-aligned STA + ESP-NOW observation ONLY, no control"
+    depends on RF_OBSERVATION_ENABLED && HAND_MPU6050_ENABLED && HAND_GESTURE_ENABLED && !RF_BENCH_ENABLED
+    default n
+    help
+        Separate entry point, reuses IMU/classifier and RF TX ownership core.
+        No Grant/ARM/REPORT or movement authority. R3 fixed-channel path unchanged.
+if HAND_AP_STA_OBSERVATION
+config HAND_AP_SSID
+    string "2.4 GHz AP SSID (same AP as Bridge; ignored SDKCONFIG only)"
+    default ""
+config HAND_AP_PASSWORD
+    string "AP password (ignored SDKCONFIG only; never commit secrets)"
+    default ""
+endif
+endmenu

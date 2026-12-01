@@ -32,6 +32,13 @@ config BRIDGE_UDP_BRINGUP
     help
         Separate non-executing entry point. Never forwards Voice to STM32.
         R3 profiles and fixed-channel ESP-NOW adapter remain unchanged.
+config BRIDGE_AP_STA_RECOVERY
+    bool "V5.3.1 AP STA channel/reconnect generation invalidation"
+    depends on BRIDGE_UDP_BRINGUP
+    default n
+    help
+        Use shared AP STA manager and invalidate RF freshness on every link
+        generation, even rapid reconnect on the same channel. No control path.
 if BRIDGE_UDP_BRINGUP
 config BRIDGE_UDP_SSID
     string "2.4 GHz AP SSID (local ignored SDKCONFIG only)"

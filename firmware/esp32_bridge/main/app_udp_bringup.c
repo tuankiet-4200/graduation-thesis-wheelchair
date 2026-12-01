@@ -1,5 +1,9 @@
 #include "sdkconfig.h"
+#ifdef CONFIG_BRIDGE_AP_STA_RECOVERY
+#include "ap_sta.h"
+#else
 #include "bridge_wifi_sta.h"
+#endif
 #include "bridge_udp_observer.h"
 #include "voice_udp_listener.h"
 #include "esp_timer.h"
@@ -18,7 +22,13 @@ static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000
 void app_main(void)
 {
     ESP_LOGW("voice_udp","V5.2 INHIBITED UART=OFF STM32_AUTH=NOT_IMPLEMENTED NO-MOTOR; not a motion test");
-    if(!bridge_sta_init()) {
+#ifdef CONFIG_BRIDGE_AP_STA_RECOVERY
+    bool sta_ok=ap_sta_init(CONFIG_BRIDGE_UDP_SSID,CONFIG_BRIDGE_UDP_PASSWORD);
+    ESP_LOGW("voice_udp","V5.3.1 AP generation recovery, AUTHORITY=INHIBITED");
+#else
+    bool sta_ok=bridge_sta_init();
+#endif
+    if(!sta_ok) {
         ESP_LOGE("voice_udp","STA init HOLD; no control fallback or automatic NVS erase");
         for(;;) vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -26,9 +36,19 @@ void app_main(void)
     vudp_listener_init(&listener);
     uint32_t logged=ms()-1000u;
     uint16_t last_port=0;
+#ifdef CONFIG_BRIDGE_AP_STA_RECOVERY
+    uint32_t rf_generation=UINT32_MAX;
+#endif
     for(;;) {
         uint32_t now=ms();
+#ifdef CONFIG_BRIDGE_AP_STA_RECOVERY
+        ap_sta_status_t link=ap_sta_poll(now);
+        if(rf_generation!=link.generation) {
+            bridge_udp_observer_invalidate(); rf_generation=link.generation;
+        }
+#else
         bridge_sta_status_t link=bridge_sta_poll(now);
+#endif
         bridge_udp_rf_status_t rf=bridge_udp_observer_poll(link.online,link.channel,now);
         vudp_listener_poll(&listener,link.online,link.generation,now,CONFIG_BRIDGE_UDP_PORT);
         if(listener.bound_port!=last_port) {
