@@ -7,9 +7,10 @@ Các file trong `docs/results/` là output kiểm thử cục bộ, không đư�
 những đường dẫn evidence trong báo cáo lịch sử chỉ mở được nếu artifact còn
 trên máy. Mã test, manifest và hướng dẫn tái tạo được giữ trong Git.
 
-Subsystem độc lập trong nhánh `feature/voice-whisper`. Không mở serial/socket,
-không gửi ESP32, không thay STM32 Grant/Epoch/Safety FSM hoặc motor inhibit.
-`MOCK_ONLY` nghĩa là ghi object vào bộ nhớ và hiển thị terminal/UI.
+Subsystem độc lập trong nhánh `feature/voice-whisper`. Mặc định MockSink chỉ ghi
+object vào bộ nhớ và hiển thị terminal. V5.1 thêm `--udp` opt-in tới fake Bridge/
+fake STM32, mặc định server loopback; mọi output vẫn `MOCK_ONLY`. Không gửi board
+trong các tests, không sửa firmware/Grant/Epoch/Safety FSM hoặc motor inhibit.
 
 Luồng: WAV/microphone → whisper.cpp (English) → transcript → parser chặt →
 schema validation → xác nhận riêng trong 10s → mock. STOP local không cần
@@ -26,7 +27,8 @@ PYTHONPATH=tools/voice python3 -m voice_control --text "Forward."
 ```
 
 Khi thấy `PENDING_CONFIRMATION`, gõ `/confirm 1` rồi Enter trong 10s.
-`/cancel`, EOF hoặc Ctrl-C hủy; `/stop` xuất STOP local và hủy pending.
+`/cancel`, EOF hoặc Ctrl-C hủy pending; `/stop` gửi STOP tới sink đã chọn.
+Trong UDP active loop, cancel/EOF/Ctrl-C gửi STOP best-effort rồi đóng phiên.
 Không có tùy chọn auto-confirm. Mỗi invocation xử lý một utterance.
 
 Chỉ hỗ trợ đúng năm câu (không cần đọc góc khi quay):
@@ -42,7 +44,7 @@ Chỉ hỗ trợ đúng năm câu (không cần đọc góc khi quay):
 Forward/Backward không có `distance_mm`. `continuous=true` chỉ mô tả yêu cầu;
 không cấp quyền chạy vô hạn. Khi tích hợp, STOP, hết hạn authorization/heartbeat
 hoặc control freshness, vật cản/fault và STM32 thu hồi quyền phải dừng chuyển động.
-Host chưa triển khai heartbeat, lease hay safety integration. Confirmation không
+Host chỉ mô phỏng heartbeat/lease với fake STM32, chưa có safety integration thật. Confirmation không
 phải STM32 Grant. Object trên không phải wire protocol.
 
 [generate_grammar.py](scripts/generate_grammar.py) là nguồn grammar;
@@ -112,6 +114,20 @@ Sau đó thay `--model` bằng `.../models/ggml-base.en.bin`; không nới parse
 đảm bảo thời gian dừng: dùng `/stop` hoặc nút STOP local để bỏ ASR đang chạy.
 
 ## Tài liệu và kiểm chứng
+
+V5.1 xác nhận kiến trúc **PC → Wi-Fi UDP → Bridge**, Hand → ESP-NOW → Bridge;
+STM32 giữ quyền cuối cùng với công tắc HAND/OFF/VOICE. Hiện chỉ mô phỏng bằng
+Python, chưa có ESP32 UDP server hoặc switch wiring.
+
+```bash
+# Terminal 1: boot OFF; --mode mô phỏng thao tác chuyển switch sang VOICE
+PYTHONPATH=tools/voice python3 -m voice_control.fake_bridge --mode VOICE
+# Terminal 2: tự gõ /confirm 1, rồi /stop; active loop KEEP chỉ là mô phỏng
+PYTHONPATH=tools/voice python3 -m voice_control --text "Forward." --udp 127.0.0.1:8765
+```
+
+Xem [V5.1 protocol, mode selector và tests](docs/V5_1.md). Không dùng UDP mode
+này làm transport tới firmware thật hoặc coi ACK là motor execution.
 
 - [Thiết kế/audit](docs/DESIGN.md), [nghiên cứu](docs/RESEARCH.md).
 - [Android build và manual tests](docs/ANDROID.md).

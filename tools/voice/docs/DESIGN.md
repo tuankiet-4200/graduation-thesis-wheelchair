@@ -31,10 +31,14 @@ không tự confirm/dispatch. Output chỉ là dictionary/JSON `MOCK_ONLY`.
 
 Continuous là ngữ nghĩa yêu cầu, không phải quyền chạy vô hạn. Firmware tương
 lai phải dừng khi STOP, authorization/freshness/heartbeat hết hạn, obstacle/fault
-hoặc STM32 thu hồi quyền. Host không có fake heartbeat/lease, không tự tạo
+hoặc STM32 thu hồi quyền. Host chưa triển khai heartbeat/lease của firmware, không tự tạo
 Grant/Epoch; confirmation không cấp quyền STM32. Không map object Voice vào
 Gesture REPORT, không thêm trường vào packet hiện hữu. Transport, ACK/dedup,
 nguồn có quyền và bounded failure/reconnect vẫn cần contract riêng trên R3.
+V5.1 đã thêm [UDP/fake authority mô phỏng](V5_1.md), với HAND/OFF/VOICE;
+đây không phải triển khai heartbeat/Grant/Epoch trong firmware thật. Kiến trúc
+được xác nhận hiện tại là PC Wi-Fi UDP và Hand ESP-NOW cùng đi qua Bridge,
+chỉ nguồn do switch HAND/OFF/VOICE chọn mới có quyền điều khiển.
 
 ## Audio và dependencies
 
