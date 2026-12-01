@@ -1,0 +1,22 @@
+{"id":"forward-200","text":"Move forward zero point two meters.","expected":{"intent":"FORWARD","distance_mm":200}}
+{"id":"forward-500","text":"Move forward half a meter.","expected":{"intent":"FORWARD","distance_mm":500}}
+{"id":"forward-1000","text":"Move forward one meter.","expected":{"intent":"FORWARD","distance_mm":1000}}
+{"id":"forward-2000","text":"Move forward two meters.","expected":{"intent":"FORWARD","distance_mm":2000}}
+{"id":"forward-3000","text":"Move forward three meters.","expected":{"intent":"FORWARD","distance_mm":3000}}
+{"id":"forward-5000","text":"Move forward five meters.","expected":{"intent":"FORWARD","distance_mm":5000}}
+{"id":"backward-200","text":"Go backward zero point two meters.","expected":{"intent":"BACKWARD","distance_mm":200}}
+{"id":"backward-500","text":"Go backward half a meter.","expected":{"intent":"BACKWARD","distance_mm":500}}
+{"id":"backward-1000","text":"Go backward one meter.","expected":{"intent":"BACKWARD","distance_mm":1000}}
+{"id":"backward-2000","text":"Go backward two meters.","expected":{"intent":"BACKWARD","distance_mm":2000}}
+{"id":"backward-3000","text":"Go backward three meters.","expected":{"intent":"BACKWARD","distance_mm":3000}}
+{"id":"backward-5000","text":"Go backward five meters.","expected":{"intent":"BACKWARD","distance_mm":5000}}
+{"id":"left-90","text":"Turn left ninety degrees.","expected":{"intent":"TURN_LEFT","angle_deg":90}}
+{"id":"right-90","text":"Turn right ninety degrees.","expected":{"intent":"TURN_RIGHT","angle_deg":90}}
+{"id":"stop","text":"Stop.","expected":{"intent":"STOP"}}
+{"id":"stop-long","text":"Stop the wheelchair.","expected":{"intent":"STOP"}}
+{"id":"negation","text":"Do not move forward one meter.","expected":null}
+{"id":"distance-invalid","text":"Move forward four meters.","expected":null}
+{"id":"angle-invalid","text":"Turn left forty five degrees.","expected":null}
+{"id":"missing","text":"Move forward.","expected":null}
+{"id":"conflict","text":"Move forward one meter and go backward two meters.","expected":null}
+{"id":"conversation","text":"Thank you for watching.","expected":null}
