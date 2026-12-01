@@ -25,4 +25,32 @@ config BRIDGE_UART_RX_GPIO
     int "Bridge RX GPIO (-1 unset)"
     range -1 48
     default -1
+config BRIDGE_UDP_BRINGUP
+    bool "V5.2 STA + UDP bring-up, INHIBITED, NO UART/control"
+    depends on !BRIDGE_OBSERVATION_ISOLATION && !RF_POLICY_ENABLED && !RF_BENCH_ENABLED
+    default n
+    help
+        Separate non-executing entry point. Never forwards Voice to STM32.
+        R3 profiles and fixed-channel ESP-NOW adapter remain unchanged.
+if BRIDGE_UDP_BRINGUP
+config BRIDGE_UDP_SSID
+    string "2.4 GHz AP SSID (local ignored SDKCONFIG only)"
+    default ""
+config BRIDGE_UDP_PASSWORD
+    string "AP password (local ignored SDKCONFIG only; never commit secrets)"
+    default ""
+config BRIDGE_UDP_PORT
+    int "IPv4 UDP listen port"
+    range 1 65535
+    default 8765
+config BRIDGE_UDP_ESPNOW_RX
+    bool "Enable RX-only Hand observation alongside UDP"
+    default y
+config BRIDGE_UDP_HAND_MAC
+    string "Actual Hand STA MAC (empty keeps ESP-NOW RX in HOLD)"
+    default ""
+    help
+        Hand must already use the connected AP channel. This profile never
+        changes the Hand channel, sends RF control or forwards observations.
+endif
 endmenu
