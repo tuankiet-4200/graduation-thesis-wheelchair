@@ -5,6 +5,12 @@
 #include "freertos/task.h"
 #include "rf_bench.h"
 #include "espnow_link.h"
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+#include "gesture_observation.h"
+#include <string.h>
+static go_receiver_t observation;
+volatile go_rx_status_t g_bridge_observation_status;
+#endif
 
 #if CONFIG_FREERTOS_HZ != 1000
 #error "M4.1 UART owner requires the reviewed 1000Hz RTOS tick configuration"
@@ -17,6 +23,9 @@ typedef struct {
     br_status_t bridge;
 #ifdef CONFIG_RF_POLICY_ENABLED
     rl_status_t rf;
+#endif
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    bool observation_only;go_rx_status_t observation;
 #endif
 } bridge_log_t;
 /* Debugger-readable snapshot, written only by app task; halt at a completed
@@ -35,7 +44,23 @@ static void logger(void *unused)
     (void)unused;
     br_status_t s;
     bridge_log_t snapshot;
+#ifdef CONFIG_RF_POLICY_ENABLED
+    bool timeout_logged=false;
+#endif
     for (;;) if (xQueueReceive(log_queue,&snapshot,portMAX_DELAY)==pdTRUE) {
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        if(snapshot.observation_only) {
+            const go_rx_status_t *o=&snapshot.observation;
+            const proto_packet_t *p=&o->packet;
+            ESP_LOGI("gesture_obs","BRIDGE OBS_ONLY boot=%016llx seq=%lu state=%s status=%u sample_ms=%lu age_ms=%lu accepted=%lu dup/reorder/stale=%lu/%lu/%lu UART_FORWARD=0",
+                (unsigned long long)p->body.observation.hand_boot_id,(unsigned long)p->seq,
+                go_state_name(p->body.observation.state),(unsigned)p->body.observation.status,
+                (unsigned long)p->body.observation.sample_ms,(unsigned long)o->known_age_ms,
+                (unsigned long)o->accepted,(unsigned long)o->duplicate,
+                (unsigned long)o->reordered,(unsigned long)o->stale);
+            continue;
+        }
+#endif
         s=snapshot.bridge;
         ESP_LOGI(TAG,"boot=%016llx online=%lu fault=%u HELLO request/accepted/complete=%lu/%lu/%lu TXerr/timeout=%lu/%lu",
             (unsigned long long)s.boot_id,(unsigned long)s.online,(unsigned)s.fault,
@@ -66,6 +91,14 @@ static void logger(void *unused)
             (unsigned long)snapshot.rf.mac_ok,(unsigned long)snapshot.rf.mac_fail,
             (unsigned long)snapshot.rf.timeouts,(unsigned long)snapshot.rf.overflow,(unsigned long)snapshot.rf.stale,
             (unsigned long)snapshot.rf.bad_peer,(unsigned long)snapshot.rf.bad_length);
+        rl_log_diagnostics("BRIDGE",&snapshot.rf,&timeout_logged);
+#endif
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        ESP_LOGI("gesture_obs","BRIDGE OBS_RX accepted/malformed/stale/duplicate/reorder=%lu/%lu/%lu/%lu/%lu available=%u sessions=%lu UART_FORWARD=0",
+            (unsigned long)snapshot.observation.accepted,(unsigned long)snapshot.observation.malformed,
+            (unsigned long)snapshot.observation.stale,(unsigned long)snapshot.observation.duplicate,
+            (unsigned long)snapshot.observation.reordered,snapshot.observation.available,
+            (unsigned long)snapshot.observation.sessions);
 #endif
     }
 }
@@ -89,6 +122,9 @@ void app_main(void)
 #ifdef CONFIG_RF_POLICY_ENABLED
     uint8_t rf_peer[6];
     if (!rl_init(rf_peer)) { bridge_uart_close(&uart); hold("RF peer/configuration initialization incomplete"); }
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    memcpy(observation.peer,rf_peer,6);
+#endif
 #else
     rf_bench_start(false,id);
 #endif
@@ -117,6 +153,7 @@ void app_main(void)
         for (unsigned i=0;i<RL_EVENTS && rl_event(&event,now_ms());++i)
             if (!event.tx) (void)br_rf_receive(&bridge,event.peer,event.raw,event.length,event.at_ms,now_ms());
         if (!rl_healthy()) br_fault(&bridge,BR_FAULT_RF);
+
 #endif
 #ifdef CONFIG_RF_POLICY_ENABLED
         /* RF handling above may cross a tick; do not age new RF data against
@@ -128,11 +165,29 @@ void app_main(void)
 #else
         br_poll(&bridge,now);
 #endif
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        /* Separate droppable mailbox, after control/STOP events. Never enter
+         * br_rf_receive/report queues or UART with type 0x05 in R3. */
+        bool was_available=observation.status.available;
+        go_poll(&observation,now_ms());
+        if(rl_observation_event(&event,now_ms())) {
+            bool accepted=go_receive(&observation,event.peer,event.raw,event.length,event.at_ms,now_ms());
+            g_bridge_observation_status=observation.status;
+            if(accepted) {
+                bridge_log_t s={.observation_only=true,.observation=observation.status};
+                (void)xQueueOverwrite(log_queue,&s);
+            }
+        } else if(was_available!=observation.status.available)
+            g_bridge_observation_status=observation.status;
+#endif
         g_bridge_status=bridge.status;
         if ((uint32_t)(now-logged)>=1000u || !bridge.status.online) {
             bridge_log_t snapshot={.bridge=bridge.status};
 #ifdef CONFIG_RF_POLICY_ENABLED
             snapshot.rf=g_rf_link_status;
+#endif
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+            snapshot.observation=observation.status;
 #endif
             (void)xQueueOverwrite(log_queue,&snapshot); logged=now;
         }

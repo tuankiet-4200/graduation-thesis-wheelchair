@@ -5,11 +5,31 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+#include "freertos/queue.h"
+#include "mpu_observation.h"
+static StaticQueue_t observation_control;
+static uint8_t observation_storage[sizeof(go_snapshot_t)];
+static QueueHandle_t observation_queue;
+bool mpu6050_observation_read(go_snapshot_t *out)
+{
+    return out && observation_queue && xQueuePeek(observation_queue,out,0)==pdTRUE;
+}
+#endif
 #ifdef CONFIG_HAND_GESTURE_ENABLED
 #include "hand_gesture.h"
 #include "esp_timer.h"
 static hand_gesture_t gesture;
 static bool calibration_started;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+static uint32_t gesture_ms(void);
+static void observation_publish(bool have_sample,uint32_t at)
+{
+    if(!observation_queue) return; /* Optional telemetry must not stop IMU sampling. */
+    go_snapshot_t s=mpu_observation_sample(&gesture,have_sample,at,gesture_ms());
+    (void)xQueueOverwrite(observation_queue,&s);
+}
+#endif
 static uint32_t gesture_logged_ms;
 static hg_state_t gesture_logged_state=HG_INVALID;
 static uint32_t gesture_ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
@@ -125,6 +145,9 @@ static void imu_task(void *unused)
         e=i2c_master_bus_add_device(bus,&device,&devices[i]);
     }
     if(e!=ESP_OK) {
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        observation_publish(false,0);
+#endif
         ESP_LOGE(TAG,"bus setup failed: %s; RF unchanged",esp_err_to_name(e));
         for(unsigned i=0;i<2;++i) if(devices[i]) (void)i2c_master_bus_rm_device(devices[i]);
         if(bus) (void)i2c_del_master_bus(bus);
@@ -146,6 +169,9 @@ static void imu_task(void *unused)
             if(!discover(&imu)) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
                 hg_invalidate(&gesture,HG_IO); gesture_log(true);
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+                observation_publish(false,0);
+#endif
 #endif
                 vTaskDelay(pdMS_TO_TICKS(1000)); continue;
             }
@@ -172,6 +198,9 @@ static void imu_task(void *unused)
         if(result!=MPU_OK) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
             hg_invalidate(&gesture,HG_IO); gesture_log(true);
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+            observation_publish(false,0);
+#endif
 #endif
             ESP_LOGW(TAG,"read/check=%u reg=0x%02x value=0x%02x io=%s; sample invalid, retry in 1s",
                      (unsigned)result,(unsigned)imu.last_register,(unsigned)imu.last_value,
@@ -185,6 +214,9 @@ static void imu_task(void *unused)
             input.accel_g[i]=sample.accel_g[i]; input.gyro_dps[i]=sample.gyro_dps[i];
         }
         (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        observation_publish(true,acquired_ms);
+#endif
         gesture_log(false);
 #endif
         if(log_due) {
@@ -204,6 +236,10 @@ void mpu6050_bringup_start(void)
 {
     if(started) return;
     started=true;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    observation_queue=xQueueCreateStatic(1,sizeof(go_snapshot_t),observation_storage,&observation_control);
+    if(!observation_queue) ESP_LOGW(TAG,"observation mailbox unavailable; IMU and neutral RF continue");
+#endif
     if(xTaskCreateStatic(imu_task,"mpu6050",sizeof task_stack,NULL,1,task_stack,&task_control)==NULL)
         ESP_LOGE(TAG,"task unavailable; RF unchanged");
 }

@@ -23,6 +23,7 @@ static size_t payload_length(uint8_t type)
     case PROTO_REPORT: return 10;
     case PROTO_STOP_REQUEST: return 0;
     case PROTO_BRIDGE_HELLO: return 8;
+    case PROTO_GESTURE_OBSERVATION: return 16;
     default: return PROTO_PAYLOAD_MAX + 1u;
     }
 }
@@ -72,6 +73,30 @@ proto_status_t proto_packet_validate(const proto_packet_t *p)
         if (p->epoch != 0 || p->seq != 0 || p->body.hello.bridge_boot_id == 0)
             return PROTO_ERR_SCHEMA;
         break;
+    case PROTO_GESTURE_OBSERVATION: {
+        uint8_t state = p->body.observation.state;
+        uint8_t flags = p->body.observation.status;
+        uint16_t age = p->body.observation.sample_age_ms;
+        if (p->source != PROTO_GESTURE) return PROTO_ERR_SOURCE;
+        if (p->epoch != 0 || p->body.observation.hand_boot_id == 0 ||
+            state > PROTO_OBS_AMBIGUOUS ||
+            (flags & ~(PROTO_OBS_CALIBRATED | PROTO_OBS_READY)) != 0)
+            return PROTO_ERR_SCHEMA;
+        if ((flags & PROTO_OBS_CALIBRATED) == 0 &&
+            (state != PROTO_OBS_INVALID || (flags & PROTO_OBS_READY) != 0))
+            return PROTO_ERR_SCHEMA;
+        if (state >= PROTO_OBS_FORWARD && state <= PROTO_OBS_RIGHT &&
+            flags != (PROTO_OBS_CALIBRATED | PROTO_OBS_READY))
+            return PROTO_ERR_SCHEMA;
+        if ((state == PROTO_OBS_INVALID || state == PROTO_OBS_AMBIGUOUS) &&
+            (flags & PROTO_OBS_READY) != 0)
+            return PROTO_ERR_SCHEMA;
+        if (age == PROTO_OBS_NO_SAMPLE_AGE) {
+            if (state != PROTO_OBS_INVALID || p->body.observation.sample_ms != 0)
+                return PROTO_ERR_SCHEMA;
+        } else if (age >= PROTO_OBS_SAMPLE_AGE_LIMIT_MS) return PROTO_ERR_SCHEMA;
+        break;
+    }
     default: return PROTO_ERR_TYPE;
     }
     return PROTO_OK;
@@ -89,7 +114,9 @@ proto_status_t proto_validate_ingress(const proto_packet_t *p, proto_ingress_t i
         return (p->type == PROTO_REPORT || p->type == PROTO_STOP_REQUEST)
                ? PROTO_OK : PROTO_ERR_INGRESS;
     case PROTO_STM32_FROM_BRIDGE_UART:
-        return p->type != PROTO_GRANT ? PROTO_OK : PROTO_ERR_INGRESS;
+        /* Keep the legacy control allowlist when the generic codec grows. */
+        return (p->type == PROTO_REPORT || p->type == PROTO_STOP_REQUEST ||
+                p->type == PROTO_BRIDGE_HELLO) ? PROTO_OK : PROTO_ERR_INGRESS;
     default: return PROTO_ERR_ARGUMENT;
     }
 }
@@ -125,6 +152,13 @@ proto_status_t proto_raw_encode(const proto_packet_t *p, uint8_t *output,
         break;
     case PROTO_BRIDGE_HELLO:
         write_le(output + 16, p->body.hello.bridge_boot_id, 8);
+        break;
+    case PROTO_GESTURE_OBSERVATION:
+        write_le(output + 16, p->body.observation.hand_boot_id, 8);
+        write_le(output + 24, p->body.observation.sample_ms, 4);
+        output[28] = p->body.observation.state;
+        output[29] = p->body.observation.status;
+        write_le(output + 30, p->body.observation.sample_age_ms, 2);
         break;
     default: break; /* STOP_REQUEST has no payload. */
     }
@@ -167,6 +201,13 @@ proto_status_t proto_raw_decode(const uint8_t *raw, size_t length, proto_packet_
         break;
     case PROTO_BRIDGE_HELLO:
         decoded.body.hello.bridge_boot_id = read_le(raw + 16, 8);
+        break;
+    case PROTO_GESTURE_OBSERVATION:
+        decoded.body.observation.hand_boot_id = read_le(raw + 16, 8);
+        decoded.body.observation.sample_ms = (uint32_t)read_le(raw + 24, 4);
+        decoded.body.observation.state = raw[28];
+        decoded.body.observation.status = raw[29];
+        decoded.body.observation.sample_age_ms = (uint16_t)read_le(raw + 30, 2);
         break;
     default: break;
     }

@@ -3,6 +3,9 @@
 **DRAFT — Pending Approval**  
 **TASK 01 · Revision 2 · 12/11/2026 · Application protocol v1 đề xuất**
 
+Phần 8 bổ sung codec observation đã được duyệt trong D4.2A-R2; không thay đổi
+wire format, golden vectors hoặc semantics điều khiển của Revision 2.
+
 ## 1. Phương án và lựa chọn
 
 | Phương án | Chi phí triển khai | Khôi phục và kiểm thử |
@@ -98,5 +101,108 @@ Các vector COBS thuần chưa có delimiter gồm input rỗng → `01`, `00` �
 - Xác minh `esp_now_init`, `esp_now_add_peer`, `esp_now_send`, `esp_now_register_recv_cb` và `esp_now_register_send_cb` theo ESP-IDF ESP32. Bật Wi-Fi trước init, cấu hình peer/interface/channel đúng, copy dữ liệu và metadata cần thiết trong callback rồi xử lý ở task. Chỉ một TX đang chờ callback. Giữ slot đến callback tương ứng. Nếu callback mất hoặc adapter không còn xác định được nó thuộc TX nào, khóa phát hướng và phục hồi adapter trước lần gửi mới để callback muộn không được gán nhầm. Tách lỗi trả ngay của `esp_now_send` khỏi status tầng MAC. [Espressif ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html)
 - Header đối chiếu v5.4.1 và v5.5.1 đều có receive callback với `esp_now_recv_info_t`. Send callback v5.4.1 có đối số đầu `const uint8_t *mac_addr`. V5.5.1 là `const esp_now_send_info_t *tx_info` (alias `wifi_tx_info_t`). Đây là mẫu đối chiếu, SDK trên hai board chưa được xác minh. Compile adapter theo đúng header và tag của từng target. [ESP-IDF v5.4.1](https://github.com/espressif/esp-idf/blob/v5.4.1/components/esp_wifi/include/esp_now.h) · [ESP-IDF v5.5.1](https://github.com/espressif/esp-idf/blob/v5.5.1/components/esp_wifi/include/esp_now.h)
 - Tra STM32 UART TC/error/reset và RNG theo RM0090 áp dụng cho STM32F407. Xác nhận đường callback HAL thật sự tương ứng UART TC trong CubeF4 đã cài, kể cả khi dùng DMA sau này. [RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f4xx-reference-manual-stmicroelectronics.pdf) · [Danh mục ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f4-series/documentation.html)
+
+## 8. D4.2A-R2 — GESTURE_OBSERVATION, codec only
+
+Type `0x05` là telemetry quan sát riêng, không phải REPORT, motion command,
+ENABLE_HELD, ARM, RUN, STOP_REQUEST hay ACK. Không cấp/tiêu thụ Grant, không cập
+nhật freshness điều khiển, không clear fault hoặc tác động motor. R2 chỉ có codec
+và host tests: chưa có RF/UART routing, rate limiter, observer session hay driver.
+
+### 8.1. Wire layout đã duyệt
+
+| Offset raw | Byte | Trường | Quy tắc |
+| --- | ---: | --- | --- |
+| 0 | 1 | version | Chính xác `0x01` |
+| 1 | 1 | type | `0x05 GESTURE_OBSERVATION` |
+| 2 | 1 | source | `0x01 Gesture` |
+| 3 | 1 | payload_len | Chính xác 16 |
+| 4 | 8 | epoch | Bắt buộc 0, không mang quyền điều khiển |
+| 12 | 4 | observation_seq | Counter quan sát riêng, dùng trường `seq` hiện có trong API |
+| 16 | 8 | hand_boot_id | Khác 0 |
+| 24 | 4 | sample_ms | Timestamp mẫu theo clock Hand; 0 hợp lệ tại boot/wrap |
+| 28 | 1 | state | Enum quan sát dưới đây |
+| 29 | 1 | status | Flags chất lượng quan sát dưới đây |
+| 30 | 2 | sample_age_ms | Tuổi mẫu đã biết tại nguồn, hoặc sentinel `0xFFFF` |
+| 32 | 2 | crc16 | CRC-16/IBM-3740 trên byte 0–31, lưu little-endian |
+
+Mọi trường nhiều byte little-endian, serialize tường minh; C struct không phải
+wire format. Raw chính xác 34 byte. UART vẫn `00 | COBS(raw) | 00`, tối đa 37 byte;
+không thay các trần payload16/raw34/encoded35/UART37, CRC hoặc implementation COBS.
+
+State wire: `0 INVALID`, `1 NEUTRAL`, `2 FORWARD`, `3 BACKWARD`, `4 LEFT`,
+`5 RIGHT`, `6 AMBIGUOUS`. Không cast từ `hg_state_t` hoặc enum command M1.
+
+Status bit0 `CALIBRATED`, bit1 `OBS_READY`; bit2–7 bắt buộc 0. OBS_READY chỉ là
+chất lượng dữ liệu, tuyệt đối không phải quyền ENABLE_HELD/ARM. Hai bit có thể
+trùng giá trị số với flags REPORT nhưng thuộc type/namespace khác nhau.
+
+| State | Các status hợp lệ |
+| --- | --- |
+| INVALID | 0 hoặc CALIBRATED |
+| NEUTRAL | CALIBRATED hoặc CALIBRATED + OBS_READY |
+| FORWARD/BACKWARD/LEFT/RIGHT | CALIBRATED + OBS_READY |
+| AMBIGUOUS | CALIBRATED |
+
+Không calibrated chỉ được INVALID/OBS_READY=0. INVALID/AMBIGUOUS luôn OBS_READY=0.
+Không có mẫu: chỉ INVALID, sample_ms=0, age=0xFFFF; CALIBRATED có thể bằng 0 hoặc 1
+vì reference đã có không có nghĩa đang có mẫu mới. Mọi trường hợp có mẫu, kể cả
+INVALID, phải age <100ms (0–99). age100..65534 bị loại. age=0xFFFF không được kết
+hợp với timestamp khác 0 hoặc state khác INVALID. Quy tắc R2 này thay thế đề xuất
+R1 cho phép INVALID có tuổi mẫu lớn. Nếu cần báo stale, producer tương lai phải
+đánh dấu không có mẫu quan sát hiện hành, không gửi hướng/neutral cũ như mẫu mới.
+
+Codec chỉ kiểm giá trị wire và schema, không xác minh đồng bộ clock, boot ID là
+thật, chống replay, thứ tự seq hoặc tuổi đầu-cuối. Các cơ chế này thuộc observer
+tương lai và không được dùng làm authorization.
+
+### 8.2. Ingress và compatibility
+
+Generic `proto_packet_validate`, `proto_raw_encode/decode`, `proto_uart_encode`
+nhận type mới. **Cả bốn ingress hiện có đều từ chối observation**, không thêm một
+ingress permissive trong R2. STM32 control ingress dùng allowlist tường minh
+REPORT/STOP_REQUEST/BRIDGE_HELLO thay cho `type != GRANT`; hành vi với bốn type
+cũ không đổi. UART parser control trả INGRESS, không publish packet observation,
+và tiếp tục nhận frame control hợp lệ sau delimiter. Không có thay đổi M2.
+
+Firmware cũ trả TYPE khi gặp 0x05; không hỗ trợ telemetry nhưng không diễn giải
+thành lệnh cũ. Golden vectors mục 6 và tests M1 gốc được giữ nguyên. Trước khi
+phát telemetry thật phải thêm observation-specific ingress và dispatcher riêng;
+không nới allowlist control hoặc đưa telemetry vào rc_receive/Command Manager/FSM.
+
+### 8.3. Golden observation vectors
+
+Fixtures độc lập được tính từ layout bằng Python `struct.pack` và
+`binascii.crc_hqx(..., 0xFFFF)` cùng encoder COBS tham chiếu riêng, không lấy output
+của firmware làm expected. hand_boot_id=0x1122334455667788. FORWARD có seq1,
+sample_ms1000, state2, status3, age10. INVALID_NO_SAMPLE có seq2, state/status0,
+sample_ms0, age0xFFFF. CRC lần lượt 0x314E và 0x9F06.
+
+| Fixture | Raw hex |
+| --- | --- |
+| FORWARD | `01 05 01 10 00 00 00 00 00 00 00 00 01 00 00 00 88 77 66 55 44 33 22 11 E8 03 00 00 02 03 0A 00 4E 31` |
+| INVALID_NO_SAMPLE | `01 05 01 10 00 00 00 00 00 00 00 00 02 00 00 00 88 77 66 55 44 33 22 11 00 00 00 00 00 00 FF FF 06 9F` |
+
+| Fixture | UART hex |
+| --- | --- |
+| FORWARD | `00 05 01 05 01 10 01 01 01 01 01 01 01 02 01 01 01 0B 88 77 66 55 44 33 22 11 E8 03 01 04 02 03 0A 03 4E 31 00` |
+| INVALID_NO_SAMPLE | `00 05 01 05 01 10 01 01 01 01 01 01 01 02 02 01 01 09 88 77 66 55 44 33 22 11 01 01 01 01 01 05 FF FF 06 9F 00` |
+
+Host command: `make -C tests/protocol test sanitize`. Makefile chạy tests M1 gốc
+không sửa cùng executable observation riêng. Không có claim target build, RF/UART
+hardware test hoặc motion safety từ codec tests.
+
+### 8.4. Kết quả host thực chạy R2
+
+Normal và ASan/UBSan đều PASS: M1 gốc 17 tests / 1.344.177 checks; observation
+8 tests / 401.532 checks. Observation gồm truth table 256 state × 256 status,
+age99/100, no-sample sentinel, endian, capacity canaries, golden raw/UART, mọi
+control ingress và phục hồi sau malformed/corrupt/truncated/oversized frame.
+File test_protocol.c, reference_vectors.h, cobs.c và uart_parser.c được đối chiếu
+giữ nguyên byte-for-byte so với checkpoint e0e3aa34150d.
+
+Regression consumers: `make -C tests/<suite> test sanitize` với control, hand,
+bridge, rx_commit đều PASS. Logs tại `/tmp/d4_2a_r2/` là artifact local, không phải
+bằng chứng board. Không sửa M2 hoặc firmware ứng dụng, không build/flash target.
 
 **Tài liệu liên quan** · [Architecture](SYSTEM_ARCHITECTURE.md) · [Safety](SAFETY_STATE_MACHINE.md) · [Integration tests](INTEGRATION_TEST_PLAN.md) · [Review changelog](REVIEW_CHANGELOG.md)

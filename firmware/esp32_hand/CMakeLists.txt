@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../esp32_components/espnow_bench"
-                         "${CMAKE_CURRENT_LIST_DIR}/../esp32_components/espnow_link")
+                         "${CMAKE_CURRENT_LIST_DIR}/../esp32_components/espnow_link"
+                         "${CMAKE_CURRENT_LIST_DIR}/../esp32_components/gesture_observation")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(wheelchair_hand_m4_2a)

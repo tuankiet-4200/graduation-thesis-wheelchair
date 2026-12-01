@@ -32,6 +32,7 @@ typedef struct { uint8_t *src_addr,*des_addr; wifi_pkt_rx_ctrl_t *rx_ctrl; } esp
 typedef struct { uint8_t peer_addr[6],channel; int ifidx; bool encrypt; } esp_now_peer_info_t;
 typedef int esp_now_send_status_t;
 #define ESP_NOW_SEND_SUCCESS 0
+#define ESP_NOW_SEND_FAIL 1
 typedef void (*esp_now_recv_cb_t)(const esp_now_recv_info_t*,const uint8_t*,int);
 typedef void (*esp_now_send_cb_t)(const uint8_t*,esp_now_send_status_t);
 typedef struct { int unused; } StaticQueue_t;
@@ -46,6 +47,8 @@ void fake_unlock(void);
 QueueHandle_t xQueueCreateStatic(unsigned,unsigned,uint8_t*,StaticQueue_t*);
 int xQueueSend(QueueHandle_t,const void*,unsigned);
 int xQueueReceive(QueueHandle_t,void*,unsigned);
+int xQueueOverwrite(QueueHandle_t,const void*);
+unsigned uxQueueMessagesWaiting(QueueHandle_t);
 int64_t esp_timer_get_time(void);
 esp_err_t esp_read_mac(uint8_t*,int);
 esp_err_t nvs_flash_init(void);

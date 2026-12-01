@@ -25,9 +25,20 @@ static uint8_t peer[6], local[6];
 static StaticQueue_t queue_control;
 static uint8_t queue_storage[RL_EVENTS*sizeof(rl_event_t)];
 static QueueHandle_t queue;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+static StaticQueue_t observation_control;
+static uint8_t observation_storage[sizeof(rl_event_t)];
+static QueueHandle_t observations;
+static uint32_t observation_rx;
+#endif
 static portMUX_TYPE mux=portMUX_INITIALIZER_UNLOCKED;
 static bool overflow, bad_callback, waiting;
 static uint32_t cb_ticket, bad_peer, bad_length;
+static rl_owner_t cb_owner;
+static rl_callback_diag_t callback_diag; /* mux protected, Wi-Fi callback writer */
+static uint32_t cb_submit_ms;
+static uint32_t last_poll_ms;
+static bool polled;
 static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
 static void push(const rl_event_t *e)
 {
@@ -46,15 +57,36 @@ static void receive_cb(const esp_now_recv_info_t *info, const uint8_t *raw, int 
         portENTER_CRITICAL(&mux); ++bad_length; portEXIT_CRITICAL(&mux); return;
     }
     rl_event_t e={.length=(size_t)n,.at_ms=ms()};
-    memcpy(e.peer,info->src_addr,6); memcpy(e.raw,raw,(size_t)n); push(&e);
+    memcpy(e.peer,info->src_addr,6); memcpy(e.raw,raw,(size_t)n);
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    if(raw[1]==PROTO_GESTURE_OBSERVATION) {
+        /* Hint selects only a droppable mailbox, never validation/permission. */
+        (void)xQueueOverwrite(observations,&e);
+        portENTER_CRITICAL(&mux);++observation_rx;portEXIT_CRITICAL(&mux);return;
+    }
+#endif
+    push(&e);
 }
 static void sent_cb(const uint8_t *mac, esp_now_send_status_t result)
 {
     rl_event_t e={.tx=true,.success=result==ESP_NOW_SEND_SUCCESS,.at_ms=ms()};
     portENTER_CRITICAL(&mux);
-    if (!waiting || mac==NULL || memcmp(mac,peer,6)!=0) bad_callback=true;
-    e.ticket=cb_ticket; waiting=false;
-    portEXIT_CRITICAL(&mux); push(&e);
+    if (!waiting || mac==NULL || memcmp(mac,peer,6)!=0) {
+        bad_callback=true; ++callback_diag.bad;
+    }
+    e.ticket=cb_ticket;e.owner=cb_owner; waiting=false;
+    ++callback_diag.count;callback_diag.at_ms=e.at_ms;
+    callback_diag.ticket=e.ticket;callback_diag.owner=e.owner;
+    callback_diag.latency_ms=e.at_ms-cb_submit_ms;
+    callback_diag.result=(int32_t)result;
+    portEXIT_CRITICAL(&mux);
+    /* Same queue and zero-wait failure policy as push(); count TX drops apart
+     * from RX overflow. No queue API while holding the mux. */
+    bool queued=xQueueSend(queue,&e,0)==pdTRUE;
+    portENTER_CRITICAL(&mux);
+    if(queued) ++callback_diag.queued;
+    else { ++callback_diag.dropped;overflow=true; }
+    portEXIT_CRITICAL(&mux);
 }
 static bool parse_peer(const char *s)
 {
@@ -85,6 +117,10 @@ bool rl_init(uint8_t out[6])
     }
     queue=xQueueCreateStatic(RL_EVENTS,sizeof(rl_event_t),queue_storage,&queue_control);
     if (queue==NULL) return false;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    observations=xQueueCreateStatic(1,sizeof(rl_event_t),observation_storage,&observation_control);
+    if(observations==NULL) return false;
+#endif
     e=nvs_flash_init(); /* No automatic erase on failure. */
     if (e==ESP_OK) e=esp_netif_init();
     if (e==ESP_OK) e=esp_event_loop_create_default();
@@ -113,11 +149,35 @@ bool rl_init(uint8_t out[6])
 }
 void rl_poll(uint32_t now)
 {
+    uint32_t observed=ms();
+    uint32_t gap=polled?(uint32_t)(observed-last_poll_ms):0;
+    last_poll_ms=observed;polled=true;
+    if(gap>status.diagnostic.max_poll_gap_ms) status.diagnostic.max_poll_gap_ms=gap;
     portENTER_CRITICAL(&mux);
     bool lost=overflow || bad_callback;
     status.overflow=overflow?1u:0u; status.bad_peer=bad_peer; status.bad_length=bad_length;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    status.observation_rx=observation_rx;
+#endif
+    status.diagnostic.callback=callback_diag;
+    bool callback_waiting=waiting;
     portEXIT_CRITICAL(&mux);
+    uint32_t timeouts=tx.timeouts;
     rl_tx_poll(&tx,now);
+    if(tx.timeouts!=timeouts && !status.diagnostic.first_timeout.valid) {
+        rl_timeout_diag_t *f=&status.diagnostic.first_timeout;
+        f->at_ms=now;f->ticket=tx.ticket;f->owner=tx.owner;f->start_ms=tx.at_ms;
+        f->observed_ms=observed;
+        f->submit_ms=status.diagnostic.submit_ms;f->return_ms=status.diagnostic.return_ms;
+        f->poll_gap_ms=gap;f->callback=status.diagnostic.callback;
+        f->callback_waiting=callback_waiting;
+        /* Queue depth is sampled separately, not atomically with callback. */
+        f->queue_depth=queue?(uint32_t)uxQueueMessagesWaiting(queue):0;
+        f->consumed=status.diagnostic.consumed;
+        f->max_event_lag_ms=status.diagnostic.max_event_lag_ms;
+        f->message_type=status.diagnostic.message_type;f->sequence=status.diagnostic.sequence;
+        f->valid=true;
+    }
     if (lost || tx.fault) status.fault=true;
     status.mac_ok=tx.completed; status.mac_fail=tx.mac_fail;
     status.timeouts=tx.timeouts; status.stale=tx.stale;
@@ -130,19 +190,82 @@ bool rl_event(rl_event_t *e, uint32_t now)
     rl_poll(now);
     if (e==NULL || !rl_healthy() || xQueueReceive(queue,e,0)!=pdTRUE) return false;
     if (e->tx) {
-        if (!rl_tx_complete(&tx,e->ticket,e->success)) status.fault=true;
+        ++status.diagnostic.consumed;
+        uint32_t lag=ms()-e->at_ms;
+        if(lag>status.diagnostic.max_event_lag_ms) status.diagnostic.max_event_lag_ms=lag;
+        if(e->owner!=tx.owner) { status.fault=true;tx.fault=true; }
+        else if (!rl_tx_complete(&tx,e->ticket,e->success)) status.fault=true;
     } else ++status.rx;
     rl_poll(now); return rl_healthy();
 }
-bool rl_send(const proto_packet_t *p, uint32_t now)
+static bool send_packet(const proto_packet_t *p,rl_owner_t owner,uint32_t now)
 {
     uint8_t raw[PROTO_RAW_MAX]; size_t n;
     rl_poll(now);
     if (!rl_idle() || proto_raw_encode(p,raw,sizeof raw,&n)!=PROTO_OK || !rl_tx_start(&tx,raw,n,now)) return false;
-    portENTER_CRITICAL(&mux); cb_ticket=tx.ticket; waiting=true; portEXIT_CRITICAL(&mux);
+    tx.owner=owner;
+    uint32_t submit=ms(); /* API entry, not a physical on-air timestamp. */
+    status.diagnostic.submit_ms=submit;status.diagnostic.submit_delay_ms=submit-now;
+    status.diagnostic.message_type=p->type;status.diagnostic.sequence=p->seq;
+    portENTER_CRITICAL(&mux); cb_ticket=tx.ticket;cb_owner=owner;cb_submit_ms=submit; waiting=true; portEXIT_CRITICAL(&mux);
     ++status.sends;
-    if (esp_now_send(peer,tx.raw,tx.length)!=ESP_OK) {
+    esp_err_t result=esp_now_send(peer,tx.raw,tx.length);
+    status.diagnostic.return_ms=ms();
+    status.diagnostic.call_ms=status.diagnostic.return_ms-submit;
+    status.diagnostic.send_result=(int32_t)result;
+    if (result!=ESP_OK) {
         ++status.send_errors; status.fault=true; tx.fault=true;
     }
     g_rf_link_status=status; return !status.fault;
+}
+bool rl_send(const proto_packet_t *p,uint32_t now)
+{
+    return p && p->type!=PROTO_GESTURE_OBSERVATION && send_packet(p,RL_CONTROL,now);
+}
+bool rl_send_observation(const proto_packet_t *p,uint32_t now)
+{
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    return p && p->type==PROTO_GESTURE_OBSERVATION && send_packet(p,RL_OBSERVATION,now);
+#else
+    (void)p;(void)now;return false;
+#endif
+}
+bool rl_observation_event(rl_event_t *e,uint32_t now)
+{
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    rl_poll(now);
+    if(!e || !rl_healthy() || uxQueueMessagesWaiting(queue)!=0) return false;
+    return xQueueReceive(observations,e,0)==pdTRUE;
+#else
+    (void)e;(void)now;return false;
+#endif
+}
+void rl_log_diagnostics(const char *label,const rl_status_t *snapshot,bool *once)
+{
+    if(!snapshot || !once) return;
+    const rl_diag_t *d=&snapshot->diagnostic;
+    const rl_timeout_diag_t *f=&d->first_timeout;
+    (void)label;(void)d;(void)f; /* SDK mocks can compile logging away. */
+    ESP_LOGI("rf_txdiag","%s cb/queued/drop/bad/consumed=%lu/%lu/%lu/%lu/%lu last_ticket=%lu owner=%u cb_ms=%lu cb_latency=%lu cb_result=%ld lag_max=%lu poll_gap_max=%lu submit_delay/call=%lu/%lu api_rc=%ld obs_rx=%lu",
+        label,(unsigned long)d->callback.count,(unsigned long)d->callback.queued,
+        (unsigned long)d->callback.dropped,(unsigned long)d->callback.bad,
+        (unsigned long)d->consumed,(unsigned long)d->callback.ticket,(unsigned)d->callback.owner,
+        (unsigned long)d->callback.at_ms,(unsigned long)d->callback.latency_ms,
+        (long)d->callback.result,
+        (unsigned long)d->max_event_lag_ms,(unsigned long)d->max_poll_gap_ms,
+        (unsigned long)d->submit_delay_ms,(unsigned long)d->call_ms,(long)d->send_result,
+        (unsigned long)snapshot->observation_rx);
+    if(f->valid && !*once) {
+        *once=true;
+        ESP_LOGW("rf_txdiag","%s FIRST_TIMEOUT at/observed=%lu/%lu ticket=%lu owner=%u type/seq=%lu/%lu start/submit/return=%lu/%lu/%lu gap=%lu q=%lu waiting=%u cb_ticket=%lu cb_ms=%lu latency=%lu cb_result=%ld cb/queued/drop/bad/consumed=%lu/%lu/%lu/%lu/%lu lag_max=%lu limit=%u",
+            label,(unsigned long)f->at_ms,(unsigned long)f->observed_ms,(unsigned long)f->ticket,(unsigned)f->owner,
+            (unsigned long)f->message_type,(unsigned long)f->sequence,
+            (unsigned long)f->start_ms,(unsigned long)f->submit_ms,(unsigned long)f->return_ms,
+            (unsigned long)f->poll_gap_ms,(unsigned long)f->queue_depth,f->callback_waiting,
+            (unsigned long)f->callback.ticket,(unsigned long)f->callback.at_ms,
+            (unsigned long)f->callback.latency_ms,(long)f->callback.result,(unsigned long)f->callback.count,
+            (unsigned long)f->callback.queued,(unsigned long)f->callback.dropped,
+            (unsigned long)f->callback.bad,(unsigned long)f->consumed,
+            (unsigned long)f->max_event_lag_ms,(unsigned)RL_TX_MS);
+    }
 }

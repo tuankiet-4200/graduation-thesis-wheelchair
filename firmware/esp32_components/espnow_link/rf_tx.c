@@ -4,7 +4,8 @@ bool rl_tx_start(rl_tx_t *t, const uint8_t *raw, size_t n, uint32_t now)
 {
     if (t==NULL || raw==NULL || n<PROTO_RAW_MIN || n>PROTO_RAW_MAX || t->active || t->fault) return false;
     if (t->ticket==UINT32_MAX) { t->fault=true; return false; }
-    memcpy(t->raw,raw,n); t->length=n; t->at_ms=now; ++t->ticket; t->active=true; return true;
+    memcpy(t->raw,raw,n); t->length=n; t->at_ms=now; ++t->ticket; t->active=true;
+    t->owner=RL_CONTROL; return true;
 }
 void rl_tx_poll(rl_tx_t *t, uint32_t now)
 {

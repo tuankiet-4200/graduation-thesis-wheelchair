@@ -12,10 +12,21 @@
 #ifdef CONFIG_HAND_MPU6050_ENABLED
 #include "mpu6050.h"
 #endif
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+#if !defined(CONFIG_HAND_MPU6050_ENABLED) || !defined(CONFIG_HAND_GESTURE_ENABLED)
+#error "NO-MOTOR observation requires real MPU6050 + D4.1C gesture input"
+#endif
+#include "mpu_observation.h"
+static go_sender_t observation;
+#endif
 #ifdef CONFIG_RF_POLICY_ENABLED
 static hand_policy_t hand;
 volatile hp_status_t g_hand_status;
-typedef struct { hp_status_t hand; rl_status_t link; } snapshot_t;
+typedef struct { hp_status_t hand; rl_status_t link;
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    bool observation_only;proto_packet_t observation;
+#endif
+} snapshot_t;
 static StaticQueue_t log_control;
 static uint8_t log_storage[sizeof(snapshot_t)];
 static QueueHandle_t logs;
@@ -24,8 +35,18 @@ static StackType_t log_stack[4096/sizeof(StackType_t)];
 static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
 static void logger(void *unused)
 {
-    (void)unused; snapshot_t s;
+    (void)unused; snapshot_t s;bool timeout_logged=false;
     for (;;) if (xQueueReceive(logs,&s,portMAX_DELAY)==pdTRUE) {
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        if(s.observation_only) {
+            const proto_packet_t *p=&s.observation;
+            ESP_LOGI("gesture_obs","HAND OBS_ONLY boot=%016llx seq=%lu state=%s status=%u sample_ms=%lu age_ms=%u",
+                (unsigned long long)p->body.observation.hand_boot_id,(unsigned long)p->seq,
+                go_state_name(p->body.observation.state),(unsigned)p->body.observation.status,
+                (unsigned long)p->body.observation.sample_ms,(unsigned)p->body.observation.sample_age_ms);
+            continue;
+        }
+#endif
         ESP_LOGI("hand_m42b","epoch=%016llx bridge=%016llx seq=%lu phase=%u grant/report/stop=%lu/%lu/%lu locked/blocked/fault=%u/%u/%u",
             (unsigned long long)s.hand.epoch,(unsigned long long)s.hand.bridge_id,
             (unsigned long)s.hand.seq,(unsigned)s.hand.phase,(unsigned long)s.hand.grants,
@@ -39,6 +60,7 @@ static void logger(void *unused)
         ESP_LOGI("hand_m42b","RF ready/fault=%u/%u badpeer/len=%lu/%lu stale_callback=%lu",
             s.link.ready,s.link.fault,(unsigned long)s.link.bad_peer,
             (unsigned long)s.link.bad_length,(unsigned long)s.link.stale);
+        rl_log_diagnostics("HAND",&s.link,&timeout_logged);
     }
 }
 static void policy_main(uint64_t id)
@@ -51,12 +73,21 @@ static void policy_main(uint64_t id)
     }
     vTaskPrioritySet(NULL,3);
     hp_token_t active={0};
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+    observation.boot_id=id;
+#endif
     uint32_t logged=ms();
     for (;;) {
         uint32_t now=ms(); hp_poll(&hand,now); rl_poll(now);
         rl_event_t e;
         for (unsigned i=0;i<RL_EVENTS && rl_event(&e,ms());++i) {
-            if (e.tx) hp_complete(&hand,active,e.success);
+            if (e.tx) {
+                if(e.owner==RL_CONTROL) hp_complete(&hand,active,e.success);
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+                else if(e.success) ++observation.completed;
+                else ++observation.failed;
+#endif
+            }
             else (void)hp_grant(&hand,e.peer,e.raw,e.length,e.at_ms,ms());
         }
         if (!rl_healthy() && !hand.status.fault) hp_fault(&hand);
@@ -65,9 +96,24 @@ static void policy_main(uint64_t id)
         hp_sample(&hand,(hp_input_t){.valid=true,.command=PROTO_STOP},ms());
         proto_packet_t p;
         if (rl_idle() && hp_take(&hand,ms(),&p,&active)) hp_sent(&hand,active,rl_send(&p,ms()));
+#ifdef CONFIG_RF_OBSERVATION_ENABLED
+        /* Control selection above always wins. Read latest IMU only with a free
+         * slot; no saved prepared packet/control token across a yield. */
+        if(rl_idle()) {
+            go_snapshot_t input;
+            if(mpu6050_observation_read(&input) && go_prepare(&observation,&input,ms(),&p)) {
+                bool sent=rl_send_observation(&p,ms());
+                go_attempt_end(&observation,ms());
+                if(sent) {
+                    snapshot_t s={.observation_only=true,.observation=p};
+                    (void)xQueueOverwrite(logs,&s);
+                } else ++observation.failed;
+            }
+        }
+#endif
         g_hand_status=hand.status;
         if ((uint32_t)(ms()-logged)>=1000u) {
-            snapshot_t s={hand.status,g_rf_link_status};
+            snapshot_t s={.hand=hand.status,.link=g_rf_link_status};
             (void)xQueueOverwrite(logs,&s); logged=ms();
         }
         vTaskDelay(1);
