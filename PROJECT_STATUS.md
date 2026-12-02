@@ -1,8 +1,16 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 12/11/2026  
+**Last updated:** 02/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** STM32 firmware integration, communication and safety testing.
+**Current focus:** Close V5.3.1 observation-only hardware evidence; prepare M6.1
+STM32 one-motor bench bring-up (audit/plan complete, motor firmware not implemented).
+
+Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
+[M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
+[D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
+Later user-confirmed evidence below supersedes older availability/progress claims
+in historical architecture and milestone reports; their original measurements remain valid
+within their stated scope. The last confirmed schedule above has not been advanced by inference.
 
 ## 1. Project
 
@@ -25,11 +33,24 @@ STM32F407 retains final authority over motion permission and motor control.
 - ST-LINK/V2 debugger.
 - Ubuntu 26.04 development environment.
 - STM32CubeIDE and STM32CubeMX installed.
+- 2 GA12-N20 geared DC motors with encoders, nominal 6 V, approximately 300 RPM.
+- 2 wheels and mechanical mounting hardware.
+- 1 TB6612FNG dual motor driver module.
+- LM2596 DC-DC converter.
+- Temporary 2S1P Li-ion pack, purchased and received.
+
+**Power measurement confirmed 02/12/2026:** approximately 7 V battery voltage;
+6.8 mA through a 1 kΩ resistive load. Light-load measurement only: it does not
+establish maximum discharge/BMS current or motor startup/stall compatibility.
+Motor, encoder, driver and power path have not yet been integrated/tested together.
 
 ### Not yet available or not confirmed
 
-- 2 GA12-N20 motors with encoders: not yet confirmed purchased or received.
-- Motor driver, power supply and independent emergency-stop circuit: final configuration not confirmed.
+- DSN6000AUD module: receipt not confirmed; do not assume available.
+- Cell/BMS specifications, motor startup/stall current, LM2596 loaded output and
+  TB6612FNG module current/thermal capability: not verified.
+- Independent emergency-stop/interlock, current protection, wiring/accessory
+  inventory and final power arrangement: not confirmed.
 - Independent measuring wheel and its sensor: not confirmed.
 - Front/rear obstacle sensors: not confirmed.
 
@@ -47,11 +68,51 @@ STM32F407 retains final authority over motion permission and motor control.
 | M3.3A — RNG & Runtime Foundation | HARDWARE FUNCTIONAL VERIFIED | 4/4 startup tests PASS; UART loopback and CRC regression PASS |
 | M3.3B — Grant Scheduler & UART Integration | SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED | STM32 no-Bridge test PASS; no unauthorized GRANT or motion |
 | M3.3C — Atomic Safety Commit | SOURCE/HOST VERIFIED + SAFE-START HARDWARE VERIFIED | 27 atomic RX host tests PASS; STM32 runtime safe-start PASS with PA2–PA3 loopback, no unauthorized motion |
-| M4 — ESP32 Bridge | NOT STARTED | Firmware based on Revision 2 pending |
-| M5 — ESP32 Hand | NOT STARTED | Firmware based on Revision 2 pending |
-| M6 — Three-board Integration | NOT STARTED | Communication and safety verification pending |
+| M4.1 — STM32/Bridge UART | FUNCTIONAL HARDWARE PASS / STABILITY PENDING | HELLO/GRANT(PROBE) evidence in dated progress review; later D3.2 still records errors/recoveries |
+| M4.2 / D3.2 — Hand/Bridge/STM32 mock integration | SOURCE/HOST/BUILD VERIFIED; LIMITED HARDWARE COMMUNICATION OBSERVED | Three-board snapshot at 234426 ms; inhibited zero mock outputs; full physical ACK/ARM/RUN recovery not verified |
+| M5 / D4.1 — Hand gesture | HARDWARE EVIDENCE RECORDED | MPU6050/calibration and four-way mapping per Hand D4.1 reports; not motion authorization |
+| D4.2A-R3 — Hand observation / Bridge isolation | CONDITIONAL HARDWARE PASS | 60-second observation and Hand-disconnect evidence; no STM32 UART forwarding or motor |
+| V5.2 — PC UDP inhibited profile | HARDWARE PASS, INHIBITED SCOPE | Prior probe evidence; START/KEEP inhibited, STOP local-only |
+| V5.3.1 — Dynamic AP channel + ESP-NOW + UDP | BASIC COEXISTENCE + HAND POWER-DISCONNECT/OBSERVATION RECOVERY HARDWARE PASS | Two real ESP32s on AP channel 4; counter deltas and five probes; UART_FORWARD=0 |
+| Three-board full Grant/Epoch safety integration (old M6 label) | INCOMPLETE | Communication observed; complete physical authorization/recovery and motor output not demonstrated |
+| M6 motor roadmap — M6.1 one / M6.2 two motors / M6.3 model motion | AUDIT/PLAN ONLY; IMPLEMENTATION PENDING | New motor-roadmap naming per 02/12 request; no physical PWM/motor/encoder result |
 
 ## 4. Verified Results
+
+### Latest checkpoints — evidence boundaries, 02/12/2026
+
+- **V5.3.1 built/flashed/tested by user on two real ESP32s:** Hand STA
+  `38:18:2B:2E:E9:D4`, Bridge STA `38:3E:51:CB:11:DC`; common AP `FPT Telecom`,
+  observed BSSID `20:BE:B4:46:11:59`, channel 4; Hand peer channel 0 follows STA,
+  no fixed channel 4/7 peer setting. Bridge UDP port 8765. No Wi-Fi password stored.
+- **Basic RF coexistence hardware PASS:** real Hand observation (`NEUTRAL`,
+  `status=3`) accepted by Bridge. Within the same test interval, UDP rx/reply
+  48/48 → 80/80 and ESP-NOW accepted 1723 → 1852; UDP bad/send errors 0/0.
+  Five PC inhibited-probe sessions PASS. Counter window is not a per-probe raw capture.
+- **Hand power-disconnect / observation recovery hardware PASS:** Bridge stayed
+  running. Before unplug: accepted 5 → 30, available=1, NEUTRAL. Hand USB unplug:
+  accepted stopped at 31, seq stayed 604, available=0. Reconnect: accepted resumed
+  from 35, sequence restarted/increased in a new Hand session, available returned
+  to 1 with fresh observations. No claim about STM32 Grant/Epoch or motor recovery.
+- `UART_FORWARD=0` throughout; START/KEEP `INHIBITED`, STOP `LOCAL_ONLY`.
+  No STM32 motion authorization or physical actuation demonstrated by V5.3.1.
+- **Open RF limitations:** stale increases; available sometimes fluctuates 0/1
+  while accepted increases; long-run stability, AP/router reconnect and phone
+  hotspot unverified. Repeated/malformed-looking monitor output appeared briefly
+  with `--no-reset`, not in the subsequent run without it; unresolved serial/
+  monitor observation, not a confirmed firmware defect.
+- **Earlier D3.2 hardware snapshot:** three-board UART/Grant traffic observed
+  at 234426 ms, zero mock outputs and output inhibit retained. HAL errors 72,
+  recoveries 349, backlog events 313: not error-free communication or complete
+  physical safety recovery. See linked D3.2 evidence for exact counters/scope.
+- **This documentation/audit session:** no RF/STM32 firmware edits, no device
+  access/flash. Host protocol, control, stm32_app and demo_runtime suites PASS
+  normal + ASan/UBSan. Existing STM32 Demo_Comm and Profile_Os built in an isolated
+  copy with 0 errors / 0 warnings; these are mock-runtime builds, not motor builds.
+  M6 pin/power/module proposals and all motor hardware tests remain unverified.
+
+The dated M1–M3 sections below preserve historical measurements, not a claim that
+every old limitation is still the latest communication checkpoint.
 
 ### Baseline
 
@@ -249,8 +310,10 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 5. Not Yet Verified
 
-- STM32 ↔ ESP32 Bridge UART communication.
-- ESP-NOW communication between the two ESP32 boards.
+- Long-duration/error-free STM32 ↔ Bridge UART operation; functional communication
+  has been observed in M4.1/D3.2.
+- Long-duration RF stability, AP/router disconnect/reconnect and phone hotspot;
+  observation ESP-NOW and basic ESP-NOW + UDP coexistence have hardware evidence.
 - Full bidirectional Grant/Epoch behavior across three boards.
 - Worst-case UART interrupt latency, PRIMASK duration and critical-section timing on hardware.
 - Positive RX atomic commit with a real ESP32 peer.
@@ -259,7 +322,8 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Odometry, commanded distances and 90-degree turns.
 - Independent measuring-wheel mismatch detection.
 - Front/rear obstacle monitoring.
-- Vietnamese voice recognition, command confirmation and PC integration.
+- End-to-end Vietnamese voice recognition/command confirmation to authorized
+  STM32 motion. PC UDP inhibited-probe communication is verified in its limited scope.
 - Final integration, measurement and acceptance testing.
 
 ## 6. Technical Decisions
@@ -272,6 +336,9 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - M1/M2 portable C libraries reused across firmware targets.
 - USART2 PA2/PA3 selected and verified through STM32 loopback.
 - Motor output remains disabled during current UART tests.
+- Demo-first M6 sequence: one motor forward/reverse/STOP, then two independent
+  motors, then model motion. The first bench must be local STM32 and separate
+  from ESP32/voice; existing Grant/Epoch and hard output inhibit remain unchanged.
 
 ### Provisional / Awaiting Verification
 
@@ -280,67 +347,34 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - USART2 interrupt priority and final pin-resource allocation.
 - Hardware emergency-stop/interlock implementation.
 - Motor driver suitability and encoder wiring.
+- Proposed M6 TIM4_CH1/PD12 PWMA, TIM4_CH2/PD13 future PWMB, PD0/PD1 AIN1/AIN2,
+  PD2 STBY and PD3/PD4 future BIN1/BIN2: audit proposals only, not approved or wired.
+- Battery → protected/disconnectable LM2596 → VM around 5 V initially, VCC 3.3 V
+  and common GND: proposal pending loaded voltage/current and physical checks.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
 ## 7. Next Task
 
-M4 — ESP32 Bridge UART Bring-up & Protocol Integration.
+**M6.1 — Implement a separate STM32 one-motor bench profile and minimal TB6612FNG
+safe-init/PWM/STOP module**, following the [M6 audit](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md).
 
-Primary objectives:
+First verify the proposed header pins and a real local operator input. Keep VM
+disconnected for output validation; enable motor power only after the power/current/
+protection checks pass. No automatic flash or device-state changes.
 
-Configure ESP32 Bridge firmware and UART communication with STM32F407.
+The audit proposes TIM4 at the existing 16 MHz APB1 clock, without changing SWD,
+USART2 PA2/PA3, LED PA5, SysTick or M1–M4.2 authority semantics. No motor code or
+new pin/timer configuration has been implemented yet. Existing Mock Motor remains
+inhibited; do not release its one-way inhibit to make the bench run.
 
-Implement real Bridge HELLO exchange.
+Remaining physical checks: exact board/module wiring, motor and battery/BMS current
+specifications, LM2596 output under load, default STBY, current protection and a
+manual VM disconnect. DSN6000AUD is not assumed available. Encoder, PI, odometry,
+Bridge motor commands and full three-board authorization remain later work.
 
-Verify STM32 PROBE Grant transmission after valid Bridge HELLO.
+RF stale/availability/serial observations are recorded limitations; this checkpoint
+does not start RF optimization or require it before signal-only M6.1 preparation.
 
-Implement safe Grant reception and REPORT handling according to the confirmed M1/M2 protocol.
-
-Verify UART communication timeout, reset and recovery across physical boards.
-
-Preserve STM32 as the final authority for motion permission.
-
-Keep physical motor outputs inhibited during initial integration.
-
-Hardware available:
-
-1 STM32F407VET6 board.
-
-2 ESP32 boards.
-
-No motor/encoder hardware confirmed available.
-
-Required verification:
-
-ESP32 Bridge firmware build and flash.
-
-ESP32 ↔ STM32 UART physical communication.
-
-Valid protocol frames and transaction diagnostics.
-
-Grant/Epoch matching and freshness checks.
-
-Safe behavior under disconnect, timeout and peer reset.
-
-No unauthorized motion or automatic re-arm.
-
-Pending from M3.3:
-
-Positive atomic commit verification with real peer traffic.
-
-Worst-case Safety deadline, critical-section duration and IRQ latency measurement.
-
-Stack watermark measurement.
-
-Root-cause investigation of the earlier intermittent 7 ms Safety interval.
-
-Next integration stages:
-
-M5 — ESP32 Hand and ESP-NOW communication.
-
-M6 — Three-board Grant/Epoch integration and safety verification.
-
-Do not claim end-to-end communication or physical motor control until verified on real hardware.
 ## 8. Evidence Rules
 
 - BUILD VERIFIED means successfully compiled for the actual target.

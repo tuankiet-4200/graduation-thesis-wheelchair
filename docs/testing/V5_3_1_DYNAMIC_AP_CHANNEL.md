@@ -3,13 +3,83 @@
 01/12/2026, feature/demo-runtime, base98042ed, ESP32 / ESP-IDF5.4.1.
 UART_FORWARD=0, STM32_AUTH=NOT_IMPLEMENTED, NO-MOTOR. Không flash bởi Codex.
 
-## Hardware evidence và mục tiêu
+## Checkpoint hardware — cập nhật 02/12/2026
+
+**BASIC RF COEXISTENCE HARDWARE PASS** và **HAND POWER-DISCONNECT /
+OBSERVATION RECOVERY HARDWARE PASS**, theo kết quả người dùng xác nhận trong
+yêu cầu ngày 02/12/2026. Hai board đã build, flash và thử V5.3.1 thực tế.
+Codex chỉ ghi nhận bằng chứng này, không chạy lại board/monitor/UDP trong phiên
+đóng checkpoint. Không có raw serial capture, thời lượng chính xác hoặc hash
+ELF của lượt hardware được cung cấp; không tự dựng lại các dữ liệu đó.
+
+| Thiết lập đã xác nhận | Giá trị |
+|---|---|
+| Hand STA MAC | `38:18:2B:2E:E9:D4` |
+| Bridge STA MAC | `38:3E:51:CB:11:DC` |
+| AP chung | `FPT Telecom` |
+| BSSID quan sát | `20:BE:B4:46:11:59` |
+| Channel STA thực tế, cả hai board | 4 |
+| Hand ESP-NOW peer channel | 0, theo channel hiện tại của STA |
+| Bridge UDP | port 8765 |
+| Isolation | `UART_FORWARD=0`, không chuyển lệnh tới STM32 |
+
+Không hardcode channel 4 hoặc 7 vào ESP-NOW peer trong profile này. Channel 4
+là số đo của lượt thử, không phải cấu hình bắt buộc. Không lưu mật khẩu Wi-Fi.
+
+### A–C. Alignment, Hand RX và đồng tồn tại UDP
+
+- Hand và Bridge cùng kết nối AP và hoạt động trên channel 4.
+- Bridge nhận observation ESP-NOW thật từ Hand; `accepted` tăng, có trạng thái
+  `NEUTRAL`, `status=3`. Đây là observation, không phải lệnh điều khiển motor.
+- Trong cùng khoảng thử, UDP `rx/reply` tăng **48/48 → 80/80** và ESP-NOW
+  `accepted` tăng **1723 → 1852**. UDP bad packets = 0; send errors = 0.
+- **Năm phiên PC UDP inhibited-probe PASS** theo xác nhận người dùng.
+  Không suy diễn delta UDP 32/32 thành số gói của toàn bộ năm phiên vì không
+  có cửa sổ counter/raw capture đồng bộ cho từng phiên.
+- `UART_FORWARD=0` trong lượt thử.
+
+Kết luận: Bridge nhận ESP-NOW observation đồng thời xử lý PC Wi-Fi UDP trên
+hardware. **Basic coexistence PASS** không tương đương đạt toàn bộ tiêu chí RF
+nghiêm ngặt ở phần kế hoạch bên dưới, không chứng minh ổn định dài hạn, chuyển
+AP/channel khi reconnect, hoặc tích hợp STM32/motor.
+
+### D. Rút nguồn USB Hand rồi cấp lại, Bridge giữ chạy
+
+| Giai đoạn | Bằng chứng người dùng xác nhận |
+|---|---|
+| Trước rút Hand | `accepted` 5 → 30; `available=1`; `NEUTRAL` |
+| Hand mất nguồn | `accepted` dừng ở 31; `seq=604` không đổi; `available=0`; Bridge tiếp tục chạy |
+| Hand được cấp nguồn lại | `accepted` tăng trở lại từ 35; sequence khởi động lại trong session Hand mới rồi tăng; observation mới đưa `available` về 1 |
+| Toàn bộ phép thử | `UART_FORWARD=0` |
+
+Kết luận: **Hand power-disconnect / observation recovery hardware PASS**.
+Đây là power-cycle riêng Hand, không phải thử router/AP mất mạng, Bridge reset,
+khôi phục Grant/Epoch STM32, tự re-arm hoặc phục hồi chuyển động. Không đo chính
+xác thời gian hết freshness hay latency khôi phục từ counter/log này.
+
+### Giới hạn còn mở
+
+- ESP-NOW `stale` tăng theo thời gian; `available` đôi lúc dao động 0/1 dù
+  `accepted` vẫn tăng. Chưa xác định nguyên nhân, không sửa RF trong checkpoint.
+- Chưa hardware-test ổn định dài hạn, AP/router disconnect/reconnect hoặc
+  phone hotspot. Không mở thêm task RF để chặn bước chuẩn bị M6.1.
+- Khi attach `idf_monitor --no-reset` từng thấy một đợt output lặp/trông sai
+  định dạng. Lượt sau không dùng `--no-reset` không thấy lại triệu chứng.
+  Đây là quan sát monitor/serial chưa giải quyết, **chưa xác nhận lỗi firmware**.
+- START/KEEP vẫn `INHIBITED`; STOP vẫn `LOCAL_ONLY`. Chưa chứng minh STM32 cấp
+  quyền chuyển động hoặc motor thật hoạt động qua V5.3.1.
+
+Các kết quả host/build ngày 01/12 bên dưới là bằng chứng riêng, không được nâng
+thành hardware PASS. Phiên đóng checkpoint 02/12 chỉ sửa tài liệu; không sửa RF.
+
+## Hardware evidence ban đầu và mục tiêu — lịch sử 01/12/2026
 
 User xác nhận Hand38:18:2B:2E:E9:D4 đã flash V5.3 channel7, MPU6050/calibration
 PASS. Bridge38:3E:51:CB:11:DC đã init STA/observer/UDP, IP192.168.1.192, nhưng
 router FPT Telecom chuyển sang channel4: ready1/accepted0 do khác channel.
 V5.2 UDP hardware đã PASS8RX/8reply/0malformed. Đây là evidence user cung cấp,
-không phải test V5.3.1 do Codex chạy. V5.3.1 RF/hardware vẫn NOT VERIFIED.
+không phải test V5.3.1 do Codex chạy. Tại ngày 01/12 V5.3.1 RF/hardware còn
+NOT VERIFIED; checkpoint 02/12 ở trên thay thế trạng thái đó trong phạm vi đã nêu.
 
 Mục tiêu: cả hai STA cùng AP2.4GHz, ESP-NOW peer channel0 theo driver/AP, không
 cần đổi router hoặc rebuild chỉ để đổi channel. SSID giống nhau chưa bảo đảm
@@ -181,7 +251,8 @@ idf.py -C "$BRIDGE_APP" -B "$BRIDGE_BUILD" \
 ```
 
 Không STM32 UART/motor. Đưa Bridge lên trước Hand; khi Hand boot giữ glove ổn
-định cho calibration hiện hữu, không đổi classifier. Chưa có hardware V5.3.1 PASS.
+định cho calibration hiện hữu, không đổi classifier. Đây là quy trình tái kiểm;
+hardware PASS hiện tại có phạm vi giới hạn tại checkpoint 02/12 ở đầu tài liệu.
 
 ## Monitor Bridge — terminal mới
 
@@ -210,7 +281,9 @@ idf.py -C "$HAND_APP" -B "$HAND_BUILD" \
 ```
 
 Monitor mặc định reset lúc startup, chỉ chạy trong hardware phase được approval.
-Thêm --no-reset để attach giữ counters (có thể bỏ lỡ boot log). Ctrl+] thoát.
+`--no-reset` có thể giữ counters/bỏ lỡ boot log, nhưng có quan sát serial chưa
+giải quyết ở checkpoint trên; không coi attach này là mặc định đã xác minh.
+Ctrl+] thoát.
 Expected signatures, KHÔNG phải log đã đo:
 
 ```text
@@ -310,7 +383,7 @@ Kết quả đã chạy từ actual repository, tất cả exit0:
 | ELF checks8images | PASS: new-profile isolation, old entry points retained |
 | Original SDKCONFIG hashes /Voice Git | Unchanged /clean at16db48a |
 | diff whitespace /terminal syntax | PASS |
-| V5.3.1 hardware | NOT VERIFIED; chưa flash |
+| V5.3.1 hardware tại checkpoint software 01/12 | Khi đó chưa flash; trạng thái hiện tại xem checkpoint hardware 02/12 ở đầu tài liệu |
 
 Regression builds dùng bản sao SDKCONFIG dưới build/v5_3_1_regression_* để giữ
 nguyên working config và image cũ. Cả hai cấu hình mới có cùng AP credentials,
@@ -328,7 +401,8 @@ SDK BT Kconfig visible-if warning cũ vẫn còn; không nâng cấp SDK/depende
 
 Installed ESP-IDF5.4.1 esp_now.h định nghĩa peer.channel0 dùng current STA/AP
 channel. Host mocks kiểm đúng0 và callback/peer behavior ở4/6/7/11; đây chưa phải
-bằng chứng on-air. Real RF coexistence, AP switching và phone hotspot cần logs.
+bằng chứng on-air. Basic RF coexistence đã được user xác nhận ở checkpoint trên;
+AP switching, phone hotspot và ổn định dài hạn vẫn chưa hardware-verified.
 
 Logs ngoài Git: /tmp/v5_3_1_hand_host.log, /tmp/v5_3_1_bridge_host.log,
 /tmp/v5_3_1_regression/*.log, /tmp/v5_3_1_*_build.log. Host commands dưới đây chỉ
@@ -342,5 +416,6 @@ make -C tests/ap_coexist test sanitize
 make -C tests/voice_udp test sanitize
 ```
 
-No V5.3.1 hardware logs yet; không flash/monitor/real UDP bởi Codex. Chưa chứng
-minh RF coexistence/timing trên board. Không motor/control/safety certification.
+Không có raw V5.3.1 hardware capture được cung cấp trong repo cho checkpoint này;
+bằng chứng user-confirmed được ghi ở đầu tài liệu. Codex không flash/monitor/real
+UDP. Chưa chứng minh worst-case RF timing, motor/control hoặc physical safety.
