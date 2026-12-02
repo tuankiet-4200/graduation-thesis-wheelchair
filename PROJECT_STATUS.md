@@ -1,12 +1,13 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 02/12/2026
+**Last updated:** 03/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** Close V5.3.1 observation-only hardware evidence; prepare M6.1
-STM32 one-motor bench bring-up (audit/plan complete, motor firmware not implemented).
+**Current focus:** Close and commit M6.1 Conditional Hardware PASS for single-motor
+bench functionality; proposed next stage is M6.2 Encoder Bring-up, not implemented.
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
+[M6.1 implementation/bench procedure](docs/testing/M6_1_SINGLE_MOTOR_BENCH.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -42,7 +43,10 @@ STM32F407 retains final authority over motion permission and motor control.
 **Power measurement confirmed 02/12/2026:** approximately 7 V battery voltage;
 6.8 mA through a 1 kΩ resistive load. Light-load measurement only: it does not
 establish maximum discharge/BMS current or motor startup/stall compatibility.
-Motor, encoder, driver and power path have not yet been integrated/tested together.
+On 03/12 the user confirmed one GA12-N20 on TB6612FNG Channel A with nominal5 V
+from LM2596 and VCC3.3 V: forward/reverse movement at20% and automatic pulse stop.
+This is limited bench integration; encoder and motorB remain disconnected,
+dynamic current/rail measurements and overcurrent protection adequacy unverified.
 
 ### Not yet available or not confirmed
 
@@ -75,7 +79,9 @@ Motor, encoder, driver and power path have not yet been integrated/tested togeth
 | V5.2 — PC UDP inhibited profile | HARDWARE PASS, INHIBITED SCOPE | Prior probe evidence; START/KEEP inhibited, STOP local-only |
 | V5.3.1 — Dynamic AP channel + ESP-NOW + UDP | BASIC COEXISTENCE + HAND POWER-DISCONNECT/OBSERVATION RECOVERY HARDWARE PASS | Two real ESP32s on AP channel 4; counter deltas and five probes; UART_FORWARD=0 |
 | Three-board full Grant/Epoch safety integration (old M6 label) | INCOMPLETE | Communication observed; complete physical authorization/recovery and motor output not demonstrated |
-| M6 motor roadmap — M6.1 one / M6.2 two motors / M6.3 model motion | AUDIT/PLAN ONLY; IMPLEMENTATION PENDING | New motor-roadmap naming per 02/12 request; no physical PWM/motor/encoder result |
+| M6.1 — One-motor STM32 bench | CONDITIONAL HARDWARE PASS — single-motor bench functionality | User-confirmed VM-enabled build/flash, logical checks, opposite motor directions at20% and automatic stop after pulses; not full Hardware PASS |
+| M6.2 — Encoder Bring-up | PROPOSED NEXT; NOT IMPLEMENTED | Latest request proposes encoder next; prior audit used M6.2 for two motors, which remains pending |
+| Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No encoder, dual-motor or physical wheelchair motion test |
 
 ## 4. Verified Results
 
@@ -105,11 +111,51 @@ Motor, encoder, driver and power path have not yet been integrated/tested togeth
   at 234426 ms, zero mock outputs and output inhibit retained. HAL errors 72,
   recoveries 349, backlog events 313: not error-free communication or complete
   physical safety recovery. See linked D3.2 evidence for exact counters/scope.
-- **This documentation/audit session:** no RF/STM32 firmware edits, no device
+- **V5.3.1/M6 audit session preceding M6.1 implementation:** no RF/STM32 firmware edits, no device
   access/flash. Host protocol, control, stm32_app and demo_runtime suites PASS
   normal + ASan/UBSan. Existing STM32 Demo_Comm and Profile_Os built in an isolated
   copy with 0 errors / 0 warnings; these are mock-runtime builds, not motor builds.
   M6 pin/power/module proposals and all motor hardware tests remain unverified.
+
+### M6.1 implementation checkpoint, 02/12/2026
+
+- Added isolated `M6_Motor_Bench` with HAL TIM4/PD12 and GPIO map from the audit,
+  all board header positions still **PROPOSED / UNVERIFIED**, as reconfirmed by user.
+  USER button pin/polarity unverified; no USER input assigned.
+- Default `M6_BENCH_ALLOW_VM=0` keeps STBY LOW even during signal-only PWM pulses.
+  Local bench-only SWD mailbox requires explicit ENABLE plus a fresh direction,
+  uses 10% PWM/100 ms max pulse, STOP/disable disarm; reset never auto-runs.
+- M6 host tests normal + ASan/UBSan PASS; protocol/control/stm32_app/demo_runtime
+  regressions PASS. M6/Demo_Comm/Profile_Os target builds PASS with 0 errors/0 warnings
+  in an isolated copy. The old profiles' loadable images match pre-M6 audit builds.
+- Existing `.ioc`, Core, M1–M4.2 runtime/FSM/inhibit and RF firmware unchanged.
+  Bench is not production motion authorization or a complete safety integration.
+- No flash, hardware PASS or motor actuation claim. Before any VM: verify headers,
+  default STBY and power/current/protection checks in the linked M6.1 procedure.
+
+### M6.1 Conditional Hardware PASS checkpoint, 03/12/2026
+
+- **User-confirmed hardware:** STM32F407VET6, TB6612FNG Channel A, GA12-N20;
+  battery2S1P → LM2596 nominal5 V → VM; VCC3.3 V. PD0=AIN1, PD1=AIN2,
+  PD2=STBY with external10kΩ pull-down, PD12=TIM4_CH1/AF2/PWMA. MotorB and
+  encoder not connected; board header index/revision mapping not supplied.
+- VM-enabled `M6_Motor_Bench` build (`M6_BENCH_ALLOW_VM=1`) PASS, 0 errors and
+  warnings; user flashed with VM disconnected. Safe boot/reset logical state,
+  powered idle, ENABLE/FORWARD/REVERSE/STOP logical checks and duplicate rejection PASS.
+- STM32CubeProgrammer CLI v2.23.0 HOTPLUG read/write PASS, `tick_ms` advanced
+  between reads. This proves execution between accesses, not zero transient interruption.
+- No movement observed at10%; user changed `M6_DUTY_PERMILLE`100→200, rebuilt/
+  flashed successfully and observed opposite FORWARD/REVERSE rotation and automatic
+  stopping after each pulse. No confirmed cause for the lack of movement at10%.
+- PWM20kHz, PSC0/ARR799, CCR160 during20%, pulse100ms and ENABLE timeout5000ms
+  are **configured/expected**, not instrumentally measured; maximum duty remains20%.
+  LED external removed by user; do not require or infer current LED observations.
+- **Open:** STOP during active powered pulse, actual waveform/duty/pulse duration,
+  motor current/dynamic voltage, startup/stall and protection adequacy, encoder,
+  dual-motor and production safety integration. No full Hardware PASS claim.
+- Checkpoint runs host regressions/builds only; Codex does not flash/connect SWD
+  or trigger motion. The source implementation and updated tests are included in
+  this M6.1 checkpoint; unrelated IDE metadata/old-profile formatting stay uncommitted.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -318,7 +364,9 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Worst-case UART interrupt latency, PRIMASK duration and critical-section timing on hardware.
 - Positive RX atomic commit with a real ESP32 peer.
 - ARM/re-arm, STOP, timeout and fault recovery across physical communication links.
-- Physical motor PWM, encoder feedback and PI control.
+- Instrumentally measured motor PWM/timing/current/loaded rails and powered
+  active-pulse STOP; one-motor movement/automatic pulse stop observed at20% only.
+- Encoder feedback, dual-motor hardware and PI control.
 - Odometry, commanded distances and 90-degree turns.
 - Independent measuring-wheel mismatch detection.
 - Front/rear obstacle monitoring.
@@ -339,6 +387,8 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Demo-first M6 sequence: one motor forward/reverse/STOP, then two independent
   motors, then model motion. The first bench must be local STM32 and separate
   from ESP32/voice; existing Grant/Epoch and hard output inhibit remain unchanged.
+- Latest user-confirmed M6.1 bench wiring: PD0/PD1 AIN1/AIN2, PD2 STBY with
+  10kΩ pull-down, PD12 TIM4_CH1 AF2 PWMA; no header index or encoder pin mapping inferred.
 
 ### Provisional / Awaiting Verification
 
@@ -347,33 +397,31 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - USART2 interrupt priority and final pin-resource allocation.
 - Hardware emergency-stop/interlock implementation.
 - Motor driver suitability and encoder wiring.
-- Proposed M6 TIM4_CH1/PD12 PWMA, TIM4_CH2/PD13 future PWMB, PD0/PD1 AIN1/AIN2,
-  PD2 STBY and PD3/PD4 future BIN1/BIN2: audit proposals only, not approved or wired.
-- Battery → protected/disconnectable LM2596 → VM around 5 V initially, VCC 3.3 V
-  and common GND: proposal pending loaded voltage/current and physical checks.
+- Future TIM4_CH2/PD13 PWMB and PD3/PD4 BIN1/BIN2: proposed only, motorB disconnected.
+- Nominal5 V LM2596/VCC3.3 V bench has user evidence, but dynamic voltage/current,
+  battery/BMS, startup/stall, current protection and final power/interlock remain unverified.
+- Proposed M6.2 Encoder Bring-up vs prior M6.2 two-motor naming: clarify roadmap
+  sequencing while retaining two-motor/model-motion requirements; no implementation yet.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
 ## 7. Next Task
 
-**M6.1 — Implement a separate STM32 one-motor bench profile and minimal TB6612FNG
-safe-init/PWM/STOP module**, following the [M6 audit](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md).
+**Proposed M6.2 — Encoder Bring-up audit**, before writing encoder firmware:
+identify the exact motor/encoder variant, supply, A/B output type/voltage and
+available STM32 timer/pins. Begin with a separate signal check by turning the
+shaft manually with VM disconnected, only after electrical/pin verification.
+Do not invent encoder GPIOs or reuse TIM4 encoder-mode alongside motor PWM.
 
-First verify the proposed header pins and a real local operator input. Keep VM
-disconnected for output validation; enable motor power only after the power/current/
-protection checks pass. No automatic flash or device-state changes.
+The 02/12 audit called M6.2 two independent motors. The 03/12 request proposes
+encoder as the next milestone; document that sequencing/naming difference rather
+than silently dropping dual-motor and M6.3 model-motion requirements. No M6.2
+implementation, PI or odometry is authorized by this checkpoint task.
 
-The audit proposes TIM4 at the existing 16 MHz APB1 clock, without changing SWD,
-USART2 PA2/PA3, LED PA5, SysTick or M1–M4.2 authority semantics. No motor code or
-new pin/timer configuration has been implemented yet. Existing Mock Motor remains
-inhibited; do not release its one-way inhibit to make the bench run.
-
-Remaining physical checks: exact board/module wiring, motor and battery/BMS current
-specifications, LM2596 output under load, default STBY, current protection and a
-manual VM disconnect. DSN6000AUD is not assumed available. Encoder, PI, odometry,
-Bridge motor commands and full three-board authorization remain later work.
-
-RF stale/availability/serial observations are recorded limitations; this checkpoint
-does not start RF optimization or require it before signal-only M6.1 preparation.
+Keep the M6.1 single-motor checkpoint and existing production runtime/inhibit
+unchanged. Powered active-pulse STOP, waveform and dynamic current/rail measurements,
+protection adequacy and battery/BMS/startup-stall assessment remain open before
+further powered expansion. Conditional bench success does not establish physical safety.
+No automatic flash, SWD write, motor trigger or push.
 
 ## 8. Evidence Rules
 

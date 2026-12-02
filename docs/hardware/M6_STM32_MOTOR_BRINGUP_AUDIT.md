@@ -1,6 +1,13 @@
 # M6 — Audit STM32 / TB6612FNG và kế hoạch bring-up motor
 
 Ngày 02/12/2026 · nhánh `feature/demo-runtime` · base `6b8ce5d`.
+Đây là snapshot audit trước triển khai; implementation/build tiếp theo được ghi
+riêng trong [M6.1 bench](../testing/M6_1_SINGLE_MOTOR_BENCH.md), không nâng các
+expected hardware results bên dưới thành PASS.
+Checkpoint03/12 trong tài liệu M6.1 ghi **Conditional Hardware PASS** cho một
+motor theo user; audit này giữ nguyên căn cứ trước triển khai. Đề xuất kế tiếp
+M6.2 Encoder Bring-up khác tên M6.2 hai motor ở roadmap dưới đây: chưa tự chốt
+lại roadmap và chưa triển khai encoder/hai motor.
 **AUDIT / PLAN ONLY. Chưa triển khai backend motor, chưa đấu dây, chưa flash hoặc
 thử motor trong task này.** Demo-first: M6.1 một motor tiến/lùi/STOP → M6.2 hai
 motor độc lập → M6.3 chuyển động mô hình. Encoder, PI, odometry và điều khiển qua
