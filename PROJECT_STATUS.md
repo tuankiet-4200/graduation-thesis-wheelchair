@@ -2,12 +2,15 @@
 
 **Last updated:** 03/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** Close and commit M6.1 Conditional Hardware PASS for single-motor
-bench functionality; proposed next stage is M6.2 Encoder Bring-up, not implemented.
+**Current focus:** M6.2 encoder bench checkpoint — CONDITIONAL HARDWARE PASS —
+SIMULATED QUADRATURE INPUT, user-operated with VM OFF and real encoder C1/C2
+disconnected. Real encoder electrical/signal/calibration verification remains pending.
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
 [M6.1 implementation/bench procedure](docs/testing/M6_1_SINGLE_MOTOR_BENCH.md),
+[M6.2A encoder audit](docs/hardware/M6_2A_ENCODER_BRINGUP_AUDIT.md),
+[M6.2B VM-OFF encoder bench](docs/testing/M6_2B_ENCODER_BENCH.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -80,8 +83,9 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
 | V5.3.1 — Dynamic AP channel + ESP-NOW + UDP | BASIC COEXISTENCE + HAND POWER-DISCONNECT/OBSERVATION RECOVERY HARDWARE PASS | Two real ESP32s on AP channel 4; counter deltas and five probes; UART_FORWARD=0 |
 | Three-board full Grant/Epoch safety integration (old M6 label) | INCOMPLETE | Communication observed; complete physical authorization/recovery and motor output not demonstrated |
 | M6.1 — One-motor STM32 bench | CONDITIONAL HARDWARE PASS — single-motor bench functionality | User-confirmed VM-enabled build/flash, logical checks, opposite motor directions at20% and automatic stop after pulses; not full Hardware PASS |
-| M6.2 — Encoder Bring-up | PROPOSED NEXT; NOT IMPLEMENTED | Latest request proposes encoder next; prior audit used M6.2 for two motors, which remains pending |
-| Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No encoder, dual-motor or physical wheelchair motion test |
+| M6.2A — Encoder audit | AUDIT COMPLETE; PROPOSED HEADER MAP | TIM2 PA0/PA1 for A; supplier specs distinguished from actual signals/calibration |
+| M6.2B — Motor A encoder VM-OFF | CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT | User-operated PA0/PA1 cycles: final count0→4→0 without reset; real encoder disconnected, VM OFF; not real encoder acceptance |
+| Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No real encoder, dual-motor or physical wheelchair motion test |
 
 ## 4. Verified Results
 
@@ -156,6 +160,62 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
 - Checkpoint runs host regressions/builds only; Codex does not flash/connect SWD
   or trigger motion. The source implementation and updated tests are included in
   this M6.1 checkpoint; unrelated IDE metadata/old-profile formatting stay uncommitted.
+
+### M6.2 encoder bench checkpoint, 03/12/2026
+
+- **CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT**, based on completed
+  user-operated tests, not a real encoder or powered integration PASS. User flashed
+  `M6_Encoder_Bench`, version0x00060201; Codex does not flash or access hardware in
+  this checkpoint task. VM remained OFF, real C1/C2 disconnected and STBY external
+  10kΩ pull-down installed throughout the reported test.
+- Tested-ELF-only symbols: status0x20000160, snapshot0x20000128,
+  snapshot_request0x20000120; resolve symbols again for any other ELF.
+- Initialization: init_state1, raw_count0, position_count0, error0,
+  sample_gap_ms10, position_valid1, motor_disabled1. Two stationary reads gave
+  Δtick1110ms and Δsamples111, observed average10ms/sample; no jitter bound or
+  individual sample timing measurement is established.
+- PA0/PA1 before encoder flash≈0.8–1V; after GPIO_PULLUP firmware≈3.3V.
+  Temporary1kΩ to GND generated sequence11→01→00→10→11: observed final raw/position4.
+  Reverse11→10→00→01→11 without reset: observed final raw/position0. Error0,
+  position_valid1 and motor_disabled1 in both reported tests. Individual edge counts
+  were not observed/measured; final counts support net+4 then−4 only.
+- External encoder pull-ups were unnecessary for this simulated-input test; that
+  does not establish pull-up adequacy with the real encoder. Live SWD status is
+  not atomic, motor_disabled is commanded state, not physical feedback. Real
+  encoder topology/HIGH/transitions/counts per revolution and scope waveforms
+  remain unverified; powered motor/encoder integration is not implemented/tested.
+
+- Added isolated `M6_Encoder_Bench`, TIM2 32bit PA0/PA1 AF1, TI12 x4,
+  PSC0/ARR0xFFFFFFFF, non-inverted inputs, filter0. PA0/PA1 now use provisional
+  GPIO_PULLUP per user request; onboard loading, C1/C2 HIGH/topology/pull-up
+  adequacy remain unverified. TIM2/counter logic and motor isolation unchanged.
+- User reports encoder VCC3.29V; stationary C1/C2 each0.01V both without external
+  pull-up and with10kΩ external pull-up. PA0/PA1 headers are accessible; manual
+  rotation is difficult due to gearbox. These readings do not establish topology,
+  HIGH level or real encoder count functionality. Simulated-input result is above;
+  external STBY10kΩ pull-down remains unchanged. Do not force the gearbox or
+  substitute powered testing; no real encoder hardware PASS.
+- Portable16/32bit modulo delta and int64 position with half-range/overflow
+  rejection;10ms acquisition,100ms software gap guard, errors latch until reset.
+  No1400counts/rev calibration constant, RPM, PI, odometry or powered encoder test.
+- Hard VM-OFF profile: STBY LOW, TIM4 CCR1/CCR2 zero, no movement mailbox or
+  enable/run symbols. Existing M6.1 C/H, Core/.ioc and production runtime unchanged.
+- SWD live/frozen status includes timestamp, error/valid, signed delta/position;
+  dedicated capture request only freezes diagnostics, never motion or zeroing.
+- Host counter and fake-HAL app tests normal +ASan/UBSan PASS; M6.1/protocol/control/
+  stm32_app/demo_runtime regressions PASS. Encoder/Motor/Demo_Comm/Profile_Os builds
+  PASS in an isolated source copy. Simulated hardware evidence is above; real
+  encoder tests remain NOT RUN. See M6.2B report/logs.
+- Pull-up adjustment recheck: encoder host normal+ASan/UBSan60069 counter/490
+  adapter checks, motor regression805 checks per run all PASS. All four profiles
+  rebuilt with0errors/0warnings; Motor/Demo_Comm/Profile_Os loadable binaries
+  byte-identical to pre-adjustment builds. No flash or powered encoder test.
+- User identified Hshop HS2408V: encoder3.3–5V,7pulses/channel/motor-rev, gear50:1;
+  1400counts/output-rev in x4 mode is calculated from supplier, not hardware verified.
+- Checkpoint regression rerun: encoder_count, m6_motor, protocol, control,
+  stm32_app and demo_runtime all PASS normal+ASan/UBSan. Firmware source unchanged
+  from the previously built PULLUP profile; only evidence/status updated this task.
+  Commit includes audit/bench/tests/config, excludes IDE metadata and build outputs.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -400,22 +460,24 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Future TIM4_CH2/PD13 PWMB and PD3/PD4 BIN1/BIN2: proposed only, motorB disconnected.
 - Nominal5 V LM2596/VCC3.3 V bench has user evidence, but dynamic voltage/current,
   battery/BMS, startup/stall, current protection and final power/interlock remain unverified.
-- Proposed M6.2 Encoder Bring-up vs prior M6.2 two-motor naming: clarify roadmap
-  sequencing while retaining two-motor/model-motion requirements; no implementation yet.
+- M6.2 encoder-first sequencing retains the prior two-motor/model-motion requirements;
+  only the VM-OFF encoder bench and simulated-input checkpoint are complete.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
 ## 7. Next Task
 
-**Proposed M6.2 — Encoder Bring-up audit**, before writing encoder firmware:
-identify the exact motor/encoder variant, supply, A/B output type/voltage and
-available STM32 timer/pins. Begin with a separate signal check by turning the
-shaft manually with VM disconnected, only after electrical/pin verification.
-Do not invent encoder GPIOs or reuse TIM4 encoder-mode alongside motor PWM.
+**Real encoder electrical verification, then VM-OFF manual count testing**, only after
+PA0/PA1 onboard-loading and encoder3.3V HIGH/output-topology/pull-up checks
+(headers are accessible per user). Internal pull-up remains provisional. Flash requires
+separate user permission; use the encoder-only ELF and follow the linked M6.2B procedure.
+The simulated-input bench checkpoint is complete; real encoder acceptance is not.
+Read frozen SWD status, test stationary/manual direction/counts per wheel revolution.
+No motor power, RPM, PI or production integration in this verification stage.
 
 The 02/12 audit called M6.2 two independent motors. The 03/12 request proposes
 encoder as the next milestone; document that sequencing/naming difference rather
-than silently dropping dual-motor and M6.3 model-motion requirements. No M6.2
-implementation, PI or odometry is authorized by this checkpoint task.
+than silently dropping dual-motor and M6.3 model-motion requirements. M6.2B now
+implements encoder A only; keep AS5600/I2C for the independent measuring wheel.
 
 Keep the M6.1 single-motor checkpoint and existing production runtime/inhibit
 unchanged. Powered active-pulse STOP, waveform and dynamic current/rail measurements,
