@@ -2,15 +2,16 @@
 
 **Last updated:** 03/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M6.2 encoder bench checkpoint — CONDITIONAL HARDWARE PASS —
-SIMULATED QUADRATURE INPUT, user-operated with VM OFF and real encoder C1/C2
-disconnected. Real encoder electrical/signal/calibration verification remains pending.
+**Current focus:** M6.3A checkpoint — CONDITIONAL HARDWARE PASS — VM-OFF
+SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE, based on reviewed user-operated
+evidence. VM=0; real encoder and powered integration remain unverified.
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
 [M6.1 implementation/bench procedure](docs/testing/M6_1_SINGLE_MOTOR_BENCH.md),
 [M6.2A encoder audit](docs/hardware/M6_2A_ENCODER_BRINGUP_AUDIT.md),
 [M6.2B VM-OFF encoder bench](docs/testing/M6_2B_ENCODER_BENCH.md),
+[M6.3A integrated bench](docs/testing/M6_3A_MOTOR_ENCODER_BENCH.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -85,6 +86,7 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
 | M6.1 — One-motor STM32 bench | CONDITIONAL HARDWARE PASS — single-motor bench functionality | User-confirmed VM-enabled build/flash, logical checks, opposite motor directions at20% and automatic stop after pulses; not full Hardware PASS |
 | M6.2A — Encoder audit | AUDIT COMPLETE; PROPOSED HEADER MAP | TIM2 PA0/PA1 for A; supplier specs distinguished from actual signals/calibration |
 | M6.2B — Motor A encoder VM-OFF | CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT | User-operated PA0/PA1 cycles: final count0→4→0 without reset; real encoder disconnected, VM OFF; not real encoder acceptance |
+| M6.3A — Single motor + encoder bench | CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE | Reviewed boot/stationary/quadrature/held STOP/EXPIRED terminal states and continued counts; VM rời, real C1/C2 rời; no powered/PULSE timing claim |
 | Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No real encoder, dual-motor or physical wheelchair motion test |
 
 ## 4. Verified Results
@@ -216,6 +218,70 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
   stm32_app and demo_runtime all PASS normal+ASan/UBSan. Firmware source unchanged
   from the previously built PULLUP profile; only evidence/status updated this task.
   Commit includes audit/bench/tests/config, excludes IDE metadata and build outputs.
+
+### M6.3A motor/encoder bench implementation, 03/12/2026
+
+- Added separate `M6_Motor_Encoder_Bench` entry/app, default `M6_BENCH_ALLOW_VM=0`.
+  Reuses unchanged M6.1 driver/state machine and M6.2 TIM2 adapter/portable counter;
+  excludes encoder-only app and its continuous motor force-safe from this profile.
+- STOP/expiry serviced first; encoder polling10ms also runs idle/after STOP.
+  Encoder initialization/sample-gap/arithmetic failure disables motor, freezes
+  invalid position and latches fault; no automatic clear/rearm/resume. New ENABLE
+  and fresh direction remain required per pulse,20% cap,100ms,5000ms arm window.
+- New88-byte live/frozen SWD ABI wraps original40-byte motor status; motion input
+  and capture IDs are separate. Counter not reset between pulses/snapshots; no CPR
+  constant, PI, RPM, odometry, dual motor or UART/Grant/Epoch integration.
+- Integrated host tests cover default inhibit and fake-HAL-only output branch,
+  concurrent counting, STOP/timeout/fault/no restart and snapshots; normal and
+  ASan/UBSan PASS. Existing encoder/motor/protocol/control/stm32_app/demo_runtime
+  regressions PASS. Integrated plus four existing profiles build0errors/0warnings;
+  all four old loadable images byte-identical to their pre-integration builds.
+- Real encoder topology/HIGH/transitions/CPR remain unverified. Manual gearbox
+  rotation difficulty does not block firmware implementation; electrical gate is
+  still required before connecting signals or any future powered test. No VM
+  authorization, flash, hardware operation, commit or push in this task. No powered
+  integration, independent E-stop/watchdog or dynamic supply/protection claim.
+- Latest M6.3A name is a one-motor integration subtask, not the earlier roadmap's
+  full model-motion milestone. Preserve two-motor requirements and AS5600/I2C.
+- VM-OFF hardware preparation: working integrated ELF rebuilt0errors/0warnings,
+  symbols resolved from that ELF; no firmware changes. Added offline-tested
+  user-operated HOTPLUG helper and [standalone runbook](docs/testing/M6_3A_VM_OFF_VERIFICATION.md).
+  User performs wiring/flash/tests; motor VM and real C1/C2 remain disconnected.
+  No hardware operation performed by Codex, no VM=1 authorization or new hardware PASS.
+
+### M6.3A VM-OFF hardware checkpoint, 03/12/2026
+
+- **CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE.**
+  User operated tests, VM physically disconnected, real encoder C1/C2 disconnected,
+  external STBY10kΩ installed. Firmware0x00060301, local tested ELF SHA256
+  `0521a5bc72bdecbdbc159aae77a1c92ed234c9c4d272df0b1fcd9019ac8557c4`.
+- Reviewed all13 supplied directories:204 files/92 raw CLI logs,16 frozen captures.
+  JSON agrees with binaries, capture IDs and separate even-sequence readbacks.
+  Exact files/hashes retained in [evidence archive](docs/testing/evidence/M6_3A_VM_OFF/README.md).
+  Flash verification log missing in reviewed evidence; local ELF hash is not a
+  device-flash readback. No flash verification invented.
+- Boot/repeat boot: allow_vm/state/enabled/running/compare0, encoder_error/faults0,
+  valid1, raw/position0, reason2, mailbox stop1/request0. User confirms approximate
+  STBY/PWMA/PWMB0V and PA0/PA1 3.3V; exact individual values not provided.
+- Stationary0→0:268samples/2680ms. Simulated quadrature0→4→0, no reset between
+  directions; individual edges not measured. Separate session after user power
+  cycle; no accumulated position comparison across it. Initial boot-to-stationary
+  continuity is not established by reused snapshot ID1; treat boot as isolated.
+- Held STOP consumes ENABLE0x0101/sequence1 while disabled. Forward terminal
+  ack0x0302/sequence3, reverse0x0503/sequence5, both EXPIRED/disabled/CCR0;
+  position difference0,105samples/1050ms and109/1090ms respectively. No PULSE,
+  CCR160, exact pulse duration or physical movement inferred from terminal views.
+- After requests, no reset: raw/position0→4, ack1283/sequence5/reason2 unchanged,
+  sample_tick190750→402200, samples19075→40220:21145samples/211450ms. Error/fault0,
+  valid1 and VM/state/enable/running/compare0. Observed10ms averages do not bound jitter.
+- Host checkpoint regression normal+ASan/UBSan PASS for integrated, encoder, motor,
+  protocol, control, stm32_app and demo_runtime; helper10 offline tests PASS.
+  Firmware/safety architecture unchanged in this checkpoint; no rebuild, flash,
+  hardware operations or VM=1 authorization by Codex. Prior build evidence retained.
+- Open: real encoder topology/HIGH/transitions/CPR, powered integration, encoder
+  changes during active pulse, integrated PWM/PULSE/duration and active STOP,
+  dynamic supply/protection, independent E-stop/watchdog. Commanded state is not
+  feedback; static levels do not prove transient safety. No M6.3B/C implemented.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -466,10 +532,14 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 7. Next Task
 
-**Real encoder electrical verification, then VM-OFF manual count testing**, only after
+**M6.3A VM-OFF checkpoint complete in its conditional scope.** Next readiness is
+real encoder electrical validation; M6.3B/C are not implemented or authorized by
+this commit. Keep VM=0 and physical VM OFF until a separate powered task is approved.
+
+**Real encoder electrical verification, then VM-OFF count testing**, only after
 PA0/PA1 onboard-loading and encoder3.3V HIGH/output-topology/pull-up checks
 (headers are accessible per user). Internal pull-up remains provisional. Flash requires
-separate user permission; use the encoder-only ELF and follow the linked M6.2B procedure.
+separate user permission; choose the intended bench ELF and follow its linked procedure.
 The simulated-input bench checkpoint is complete; real encoder acceptance is not.
 Read frozen SWD status, test stationary/manual direction/counts per wheel revolution.
 No motor power, RPM, PI or production integration in this verification stage.
