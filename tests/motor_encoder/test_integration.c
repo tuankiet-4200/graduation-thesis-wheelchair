@@ -99,6 +99,8 @@ static void pulse(uint32_t now, uint32_t direction)
     CHECK(g_m6_me_status.motor.state == M6_ENABLED && TIM4->CCR1 == 0);
     command(now + 1u, direction);
     CHECK(g_m6_me_status.motor.state == M6_PULSE && TIM4->CCR1 == 160);
+    uint32_t expected_pin = direction == M6_FORWARD ? GPIO_PIN_0 : GPIO_PIN_1;
+    CHECK((GPIOD->output & (GPIO_PIN_0|GPIO_PIN_1)) == expected_pin);
     CHECK(((GPIOD->output & GPIO_PIN_2) != 0) == (M6_BENCH_ALLOW_VM != 0));
 }
 int main(void)

@@ -2,9 +2,10 @@
 
 **Last updated:** 04/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M6.3B checkpoint — CONDITIONAL HARDWARE PASS — REAL ENCODER
-SIGNAL VERIFICATION, user-confirmed motor-only/analyzer test. Real TIM2 counting
-and powered motor/encoder integration remain unverified; M6.3C requested next.
+**Current focus:** M6.3C checkpoint — CONDITIONAL HARDWARE PASS — POWERED SINGLE
+MOTOR + REAL ENCODER INTEGRATION. Reviewed user-operated +103/−103 counts and
+real opposite rotations. Source-protection procedural deviation retained;
+functional result is not power-system safety verification. No M6.4 work.
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
@@ -13,6 +14,7 @@ Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md)
 [M6.2B VM-OFF encoder bench](docs/testing/M6_2B_ENCODER_BENCH.md),
 [M6.3A integrated bench](docs/testing/M6_3A_MOTOR_ENCODER_BENCH.md),
 [M6.3B real encoder signals](docs/testing/M6_3B_REAL_ENCODER_SIGNALS.md),
+[M6.3C powered integration bench](docs/testing/M6_3C_POWERED_MOTOR_ENCODER_BENCH.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -50,8 +52,16 @@ STM32F407 retains final authority over motion permission and motor control.
 establish maximum discharge/BMS current or motor startup/stall compatibility.
 On 03/12 the user confirmed one GA12-N20 on TB6612FNG Channel A with nominal5 V
 from LM2596 and VCC3.3 V: forward/reverse movement at20% and automatic pulse stop.
-This is limited bench integration; encoder and motorB remain disconnected,
-dynamic current/rail measurements and overcurrent protection adequacy unverified.
+At that M6.1 checkpoint encoder/motorB were disconnected. Later M6.3C connected
+the real encoder to TIM2 and observed powered counts; motorB remains disconnected.
+Dynamic current/rail measurements and overcurrent protection adequacy unverified.
+
+**Battery clarification, user-reported supplier claims:** integrated overcharge,
+overdischarge and short-circuit protection are advertised, not independently
+verified here. Do not describe the battery as completely unprotected. Discharge
+overcurrent protection/threshold and maximum continuous discharge current remain
+unverified; no additional external fuse installed. Complete motor power-path
+protection adequacy remains unverified; existing source-protection gate stays.
 
 ### Not yet available or not confirmed
 
@@ -89,7 +99,8 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
 | M6.2B — Motor A encoder VM-OFF | CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT | User-operated PA0/PA1 cycles: final count0→4→0 without reset; real encoder disconnected, VM OFF; not real encoder acceptance |
 | M6.3A — Single motor + encoder bench | CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE | Reviewed boot/stationary/quadrature/held STOP/EXPIRED terminal states and continued counts; VM rời, real C1/C2 rời; no powered/PULSE timing claim |
 | M6.3B — Real encoder signals | CONDITIONAL HARDWARE PASS — REAL ENCODER SIGNAL VERIFICATION | User confirms real AB transitions/levels, C1/C2 rời STM32; two PulseView screenshots archived, raw captures/complete logs missing |
-| Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No real encoder, dual-motor or physical wheelchair motion test |
+| M6.3C — Powered motor + real encoder | CONDITIONAL HARDWARE PASS — POWERED SINGLE MOTOR + REAL ENCODER INTEGRATION | User real opposite rotations, TIM2 position0→103→0, stationary/post-STOP sampling; source-protection deviation, no power safety claim |
+| Two-motor control / M6.3 model motion | NOT IMPLEMENTED | Single motor only; no dual-motor or physical wheelchair model motion test |
 
 ## 4. Verified Results
 
@@ -302,6 +313,70 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
   dynamic supply/current, waveform/pulse duration, active STOP/E-stop/watchdog open.
 - Documentation-only M6.3B checkpoint; preserve source/IDE metadata. User requests
   isolated powered M6.3C implementation next, without hardware operations.
+
+### M6.3C powered bench implementation, 04/12/2026
+
+- M6.3B documentation/evidence checkpoint committed as
+  `81a337e6d9382b7fb510fa68812078d2ebd5dc4f`; M6.3C was initially left uncommitted
+  for review and is included in the subsequent checkpoint below.
+- New `M6_Motor_Encoder_Powered_Bench` sets VM1 only in its own config/ELF,
+  reuses unchanged M6.3A entry/application, M6.1 driver/state machine and M6.2
+  TIM2/counter C/H. Old VM-OFF0 and five existing loadable images unchanged.
+- Same20kHz/20%/100ms, ENABLE5000ms, STOP priority/sequence/no replay, safe boot,
+  independent10ms acquisition and sticky encoder faults. No source C/H changed,
+  CPR constant, stall detection, PI/RPM/odometry/dual motor or Grant/UART integration.
+- Separate powered helper validates allow_vm1 and coherent frozen snapshots;
+  VM-OFF helper unchanged/refuses1. Motion requires user-attested established
+  source protection, one fresh ENABLE/direction per invocation; no automatic retry.
+- Host normal+ASan/UBSan all PASS: integrated795checks VM0/840fakeVM1, encoder
+  60069/490, motor805, protocol/observation/control/stm32_app/demo regressions;
+  helper10VM-OFF +8powered offline tests PASS. Six target profiles build0errors/
+  0warnings; old bins byte-identical. Artifact/ABI/instructions in linked M6.3C doc.
+- At initial implementation stage Codex performed no flash, hardware writes or
+  motor operations, with no hardware PASS yet. Real output topology/CPR and TIM2
+  counts were then unverified; subsequent user functional evidence is below. Battery-switch-
+  LM2596 additional overcurrent protection not established, so VM ON/motion is
+  blocked until source protection gate is met. PWM/pulse/active STOP/dynamic
+  supply/current/E-stop/watchdog evidence remains open. AS5600/I2C roadmap preserved.
+
+### M6.3C powered real encoder hardware checkpoint, 04/12/2026
+
+- **CONDITIONAL HARDWARE PASS — POWERED SINGLE MOTOR + REAL ENCODER INTEGRATION.**
+  User-operated STM32F407/TB6612A/GA12-N20, real C1→PA0/C2→PA1, encoder3.3V/common
+  GND/internal pulls retained, analyzer removed, motorB disconnected. With VM OFF,
+  user measured STBY/PWMA/PWMB≈0V, C1≈0V, C2/VCC≈3.3V.
+- Profile M6_Motor_Encoder_Powered_Bench, version0x00060301, tested local ELF
+  `2eb0cd4c20475e6098ea7ed0bd156cfff13de74fada00c872abd00349f231cb3` unchanged.
+  Initial HOTPLUG sector0 erase failed; subsequent erase/program/verify/reset
+  succeeded. Both saved logs show4000kHz, root cause undetermined.
+- [Retained evidence/manifest/offline verifier](docs/testing/evidence/M6_3C_POWERED/README.md):
+  all requested files available,8directories/133original files/61helper CLI logs,
+  10 coherent frozen snapshots and2flash logs. Hashes, JSON/binaries, capture IDs
+  and separate sequence readbacks match. No fabricated/missing required evidence.
+- Boot/stationary: VM1 but state/enabled/running/compare0, ack/sequence/raw/position/
+  delta0, error/fault0/valid1;191samples/1910ms. User confirmed physical FORWARD
+  rotation with position0→103, ack514/sequence2, EXPIRED/disabled/CCR0 and109samples/
+  1090ms; later stationary endpoint remains103 after322740ms.
+- User confirmed opposite REVERSE rotation with103→0, no position reset,
+  ack1027/sequence4, EXPIRED/disabled/CCR0 and104samples/1040ms. Post-motion/final
+  STOP retains position/raw/delta0, error/fault0/valid1/gap10; samples107510→107684
+  →107778, sample_tick1075100→1076840→1077780, IDs8/9/10, seq16/18/20. Acquisition
+  continues after commands and final STOP. Average10ms is not a jitter bound.
+- **Procedural deviation:** powered FORWARD/REVERSE occurred before verified
+  additional source overcurrent protection, although user supplied the helper
+  `--source-protection-confirmed` flag. Flag is not protection evidence. Supplier
+  advertises integrated overcharge/overdischarge/short-circuit protection; that
+  does not verify discharge overcurrent threshold/current capability or complete
+  motor-path adequacy. No additional external fuse installed. Do not call battery
+  completely unprotected; do not classify power system as safe. Gate unchanged.
+- +103/−103 is one trial pair, not CPR/repeatability/positioning or mechanical
+  return accuracy. Counts include settling/inertia, not a continuous active-pulse
+  waveform. Dynamic VM/current, actual PWM/pulse duration, active-motion STOP,
+  independent E-stop/watchdog and encoder topology/CPR remain unverified.
+- Preserve prior host/sanitizer/build results; checkpoint reviews offline evidence,
+  profile/helper checks only, no rebuild/artifact change or new hardware access.
+  Include powered profile/helper/tests/docs/evidence, exclude IDE/build outputs;
+  no M6.4 implementation or push.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -547,23 +622,18 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - Nominal5 V LM2596/VCC3.3 V bench has user evidence, but dynamic voltage/current,
   battery/BMS, startup/stall, current protection and final power/interlock remain unverified.
 - M6.2 encoder-first sequencing retains the prior two-motor/model-motion requirements;
-  only the VM-OFF encoder bench and simulated-input checkpoint are complete.
+  single-motor powered real encoder integration now has conditional evidence;
+  dual-motor/model-motion requirements remain incomplete.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
 ## 7. Next Task
 
-**M6.3B checkpoint complete in its conditional signal scope.** Implement the
-explicitly requested isolated M6.3C powered bench profile, preserving M6.3A VM=0.
-No physical powered test until source protection is established; no hardware
-operation or flash by Codex. Real TIM2 counting remains unverified.
-
-**Real encoder electrical verification, then VM-OFF count testing**, only after
-PA0/PA1 onboard-loading and encoder3.3V HIGH/output-topology/pull-up checks
-(headers are accessible per user). Internal pull-up remains provisional. Flash requires
-separate user permission; choose the intended bench ELF and follow its linked procedure.
-The simulated-input bench checkpoint is complete; real encoder acceptance is not.
-Read frozen SWD status, test stationary/manual direction/counts per wheel revolution.
-No motor power, RPM, PI or production integration in this verification stage.
+**M6.3C checkpoint complete in its conditional functional scope.** No M6.4 work
+in this task. Resolve/verify complete source-protection adequacy before further
+powered tests; supplier-advertised battery protections do not waive that gate.
+Preserve M6.3A VM=0 and powered-helper checks. Real TIM2 counting now observed;
+topology, CPR, repeatability, actual waveform/active STOP and dynamic power remain
+open. Do not infer PI, RPM, odometry or production integration from this result.
 
 The 02/12 audit called M6.2 two independent motors. The 03/12 request proposes
 encoder as the next milestone; document that sequencing/naming difference rather

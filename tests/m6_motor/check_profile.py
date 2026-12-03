@@ -28,7 +28,10 @@ cflags = [v.get("value") for tool in bench.findall(".//tool")
           for v in option.findall("listOptionValue")]
 assert [v for v in cflags if v.startswith("M6_BENCH_ALLOW_VM=")] == ["M6_BENCH_ALLOW_VM=1"]
 for name, config in after.items():
-    if name in {"M6_Encoder_Bench", "M6_Motor_Encoder_Bench"}:
+    if name == "M6_Motor_Encoder_Powered_Bench":
+        assert [v.get("value") for v in config.findall(".//listOptionValue")
+                if v.get("value", "").startswith("M6_BENCH_ALLOW_VM=")] == ["M6_BENCH_ALLOW_VM=1"] * 3
+    elif name in {"M6_Encoder_Bench", "M6_Motor_Encoder_Bench"}:
         assert not any(v.get("value", "").startswith("M6_BENCH_ALLOW_VM=") and
                        v.get("value") != "M6_BENCH_ALLOW_VM=0"
                        for v in config.findall(".//listOptionValue")), name
@@ -47,7 +50,7 @@ for src in (project / "Core/Src").glob("*.c"):
     if src.name not in {"system_stm32f4xx.c", "syscalls.c", "sysmem.c"}:
         assert "Src/" + src.name in excluded, src
 for name, config in before.items():
-    if name in {"M6_Motor_Bench", "M6_Encoder_Bench", "M6_Motor_Encoder_Bench"}:
+    if name in {"M6_Motor_Bench", "M6_Encoder_Bench", "M6_Motor_Encoder_Bench", "M6_Motor_Encoder_Powered_Bench"}:
         continue
     assert all(e.get("name") != "M6Bench" for e in config.findall(".//sourceEntries/entry"))
 ioc = "firmware/stm32_controller/STM32_GPIO_Register.ioc"

@@ -22,6 +22,8 @@ build/test_mock_powered_sanitize: $(SOURCES) $(HEADERS) Makefile | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) -DM6_BENCH_ALLOW_VM=1 $(SOURCES) -o $@
 test: build/test_default build/test_mock_powered
 	python3 check_profile.py
+	python3 test_vmoff_tool.py
+	python3 test_powered_tool.py
 	./build/test_default
 	./build/test_mock_powered
 sanitize: build/test_default_sanitize build/test_mock_powered_sanitize

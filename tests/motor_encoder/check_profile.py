@@ -28,7 +28,7 @@ for src in (project / 'Core/Src').glob('*.c'):
     if src.name not in {'system_stm32f4xx.c', 'syscalls.c', 'sysmem.c'}:
         assert 'Src/' + src.name in entries['Core'].get('excluding').split('|'), src
 for name, config in after.items():
-    if name != 'M6_Motor_Encoder_Bench':
+    if name not in {'M6_Motor_Encoder_Bench', 'M6_Motor_Encoder_Powered_Bench'}:
         assert all(e.get('name') != 'M6MotorEncoderBench' for e in config.findall('.//sourceEntries/entry'))
 for rel in ['M6Bench', 'M6EncoderBench', 'Core']:
     for f in (project / rel).rglob('*'):
@@ -43,3 +43,15 @@ main = (project / 'M6MotorEncoderBench/Src/motor_encoder_main.c').read_text()
 for bad in ('HAL_Delay(', 'HAL_UART_Init(', 'stm32_runtime_init(', 'stm32_app_init('):
     assert bad not in app + main
 print('PASS isolated integrated VM=0 profile, original configs/MCU sources/ioc unchanged, no encoder-only isolation loop')
+
+powered = after['M6_Motor_Encoder_Powered_Bench']
+pvalues = [v.get('value', '') for v in powered.findall('.//listOptionValue')]
+assert [v for v in pvalues if v.startswith('M6_BENCH_ALLOW_VM=')] == ['M6_BENCH_ALLOW_VM=1'] * 3
+assert pvalues.count('STM32_M6_MOTOR_ENCODER_POWERED_BENCH=1') == 3
+assert 'STM32_M6_MOTOR_ENCODER_POWERED_BENCH=1' not in values
+pentries = {e.get('name'): e for e in powered.findall('.//sourceEntries/entry')}
+assert {k: e.attrib for k,e in pentries.items()} == {k: e.attrib for k,e in entries.items()}
+for name, config in after.items():
+    if name not in {'M6_Motor_Bench', 'M6_Motor_Encoder_Powered_Bench'}:
+        assert all(v.get('value') != 'M6_BENCH_ALLOW_VM=1' for v in config.findall('.//listOptionValue')), name
+print('PASS explicitly powered VM=1 profile shares existing sources; VM-OFF remains0; other profiles unaffected')
