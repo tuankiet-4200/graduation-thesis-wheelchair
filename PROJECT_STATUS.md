@@ -1,10 +1,10 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 03/12/2026
+**Last updated:** 04/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M6.3A checkpoint — CONDITIONAL HARDWARE PASS — VM-OFF
-SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE, based on reviewed user-operated
-evidence. VM=0; real encoder and powered integration remain unverified.
+**Current focus:** M6.3B checkpoint — CONDITIONAL HARDWARE PASS — REAL ENCODER
+SIGNAL VERIFICATION, user-confirmed motor-only/analyzer test. Real TIM2 counting
+and powered motor/encoder integration remain unverified; M6.3C requested next.
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
@@ -12,6 +12,7 @@ Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md)
 [M6.2A encoder audit](docs/hardware/M6_2A_ENCODER_BRINGUP_AUDIT.md),
 [M6.2B VM-OFF encoder bench](docs/testing/M6_2B_ENCODER_BENCH.md),
 [M6.3A integrated bench](docs/testing/M6_3A_MOTOR_ENCODER_BENCH.md),
+[M6.3B real encoder signals](docs/testing/M6_3B_REAL_ENCODER_SIGNALS.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -87,6 +88,7 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
 | M6.2A — Encoder audit | AUDIT COMPLETE; PROPOSED HEADER MAP | TIM2 PA0/PA1 for A; supplier specs distinguished from actual signals/calibration |
 | M6.2B — Motor A encoder VM-OFF | CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT | User-operated PA0/PA1 cycles: final count0→4→0 without reset; real encoder disconnected, VM OFF; not real encoder acceptance |
 | M6.3A — Single motor + encoder bench | CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE | Reviewed boot/stationary/quadrature/held STOP/EXPIRED terminal states and continued counts; VM rời, real C1/C2 rời; no powered/PULSE timing claim |
+| M6.3B — Real encoder signals | CONDITIONAL HARDWARE PASS — REAL ENCODER SIGNAL VERIFICATION | User confirms real AB transitions/levels, C1/C2 rời STM32; two PulseView screenshots archived, raw captures/complete logs missing |
 | Two-motor control / M6.3 model motion | NOT IMPLEMENTED | No real encoder, dual-motor or physical wheelchair motion test |
 
 ## 4. Verified Results
@@ -282,6 +284,24 @@ dynamic current/rail measurements and overcurrent protection adequacy unverified
   changes during active pulse, integrated PWM/PULSE/duration and active STOP,
   dynamic supply/protection, independent E-stop/watchdog. Commanded state is not
   feedback; static levels do not prove transient safety. No M6.3B/C implemented.
+
+### M6.3B real encoder signal checkpoint, 04/12/2026
+
+- User-operated M6_Motor_Bench VM-enabled test: real motor opposite directions,
+  real C1/C2 transitions on generic8ch analyzer, PulseView1MHz/20Msamples;
+  C1/C2 through1kΩ series to D0/D1, common GND, encoder VCC3.29V, no external
+  pull-ups and STM32 PA0/PA1 disconnected. LOW≈0V, C2 HIGH3.28V, C1 HIGH≈3.3V
+  user-confirmed; static analyzer agrees with multimeter.
+- Reverse C1/C2 sequence10→00→01→11→10;≈190ms encoder activity then stationary,
+  not PWM duration. Prior FORWARD ack0x00000402, DISABLED/EXPIRED/compare0 and
+  HOLD STOP confirmed; complete later FORWARD/REVERSE terminal logs missing.
+- **CONDITIONAL HARDWARE PASS — REAL ENCODER SIGNAL VERIFICATION** only.
+  Two local PulseView screenshots inspected/archived with hashes; raw captures
+  and complete logs unavailable locally in reviewed locations. No phase inversion, topology, CPR or real
+  TIM2 counts claimed. Current battery-switch-LM2596 protection not verified;
+  dynamic supply/current, waveform/pulse duration, active STOP/E-stop/watchdog open.
+- Documentation-only M6.3B checkpoint; preserve source/IDE metadata. User requests
+  isolated powered M6.3C implementation next, without hardware operations.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -532,9 +552,10 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 7. Next Task
 
-**M6.3A VM-OFF checkpoint complete in its conditional scope.** Next readiness is
-real encoder electrical validation; M6.3B/C are not implemented or authorized by
-this commit. Keep VM=0 and physical VM OFF until a separate powered task is approved.
+**M6.3B checkpoint complete in its conditional signal scope.** Implement the
+explicitly requested isolated M6.3C powered bench profile, preserving M6.3A VM=0.
+No physical powered test until source protection is established; no hardware
+operation or flash by Codex. Real TIM2 counting remains unverified.
 
 **Real encoder electrical verification, then VM-OFF count testing**, only after
 PA0/PA1 onboard-loading and encoder3.3V HIGH/output-topology/pull-up checks
