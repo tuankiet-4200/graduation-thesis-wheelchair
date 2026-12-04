@@ -50,7 +50,7 @@ for src in (project / "Core/Src").glob("*.c"):
     if src.name not in {"system_stm32f4xx.c", "syscalls.c", "sysmem.c"}:
         assert "Src/" + src.name in excluded, src
 for name, config in before.items():
-    if name in {"M6_Motor_Bench", "M6_Encoder_Bench", "M6_Motor_Encoder_Bench", "M6_Motor_Encoder_Powered_Bench"}:
+    if name in {"M6_Motor_Bench", "M6_Encoder_Bench", "M6_Motor_Encoder_Bench", "M6_Motor_Encoder_Powered_Bench", "M6_Dual_Motor_Encoder_Bench", "M6_Dual_Motor_Encoder_Powered_Bench"}:
         continue
     assert all(e.get("name") != "M6Bench" for e in config.findall(".//sourceEntries/entry"))
 ioc = "firmware/stm32_controller/STM32_GPIO_Register.ioc"
