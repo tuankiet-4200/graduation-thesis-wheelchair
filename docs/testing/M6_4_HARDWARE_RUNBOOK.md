@@ -1,3 +1,12 @@
+> **Progress update04/12/2026:** M6.4B checkpoint hoàn thành trong scope đã ghi;
+> M6.4C hiện **IN PROGRESS**, powered profile đã flash/verify và boot/stationary
+> với VM physically disconnected. Xem [actual progress](M6_4C_POWERED_DUAL_PROGRESS.md).
+> Các từ “future/not run” bên dưới mô tả thời điểm chuẩn bị runbook; powered
+> motion vẫn chưa thực hiện. Giữ source-protection gate và mọi điều kiện trước
+> thử; revision tài liệu không thực thi hoặc cho phép bỏ qua điều kiện phần cứng.
+> [Current design](../architecture/SYSTEM_ARCHITECTURE.md) dùng dual drive encoders
+> và passive caster; AS5600/independent measuring-wheel plan đã SUPERSEDED.
+
 # M6.4B/C — User-operated dual bench runbook
 
 04/12/2026. **M6.4B reviewed: conditional VM-OFF acceptance; M6.4C not run**.

@@ -2,11 +2,19 @@
 
 **Last updated:** 04/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M6.4B — CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders.
-User-operated VM-OFF evidence reviewed; both real encoder AB inputs disconnected.
-M6.4A implementation plus M6.4B evidence checkpoint; M6.4C not implemented/run.
-M6.3C deviation/source gate preserved; real B signals and dual-source/driver/
-protection checks remain prerequisites before powered dual testing.
+**Current focus:** M6.4C — IN PROGRESS; powered profile flash/verify and
+safe boot/stationary with VM physically disconnected recorded. No M6.4C powered motion.
+**Current design:** dual motor encoders for speed control, wheel odometry and
+Motion Fault Monitor; passive caster. Independent measuring wheel / AS5600 and
+its dedicated I2C/mechanics/discrepancy function are SUPERSEDED.
+M6.4B completed at `fc871e9711a0fcc9b247953cded885fa5541fed0` within its conditional
+VM-OFF simulated-input scope. Source gate and M6.3C deviation remain unchanged.
+
+Current references: [Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md),
+[design decision log](docs/architecture/DESIGN_DECISIONS.md),
+[technical roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md),
+[current hardware/BOM/purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md),
+[requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).
 
 Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
 [M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
@@ -20,6 +28,7 @@ Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md)
 [M6.4A dual bench](docs/testing/M6_4A_DUAL_MOTOR_ENCODER_BENCH.md),
 [M6.4B hardware checkpoint](docs/testing/M6_4B_DUAL_MOTOR_ENCODER_VM_OFF.md),
 [M6.4B/C runbook](docs/testing/M6_4_HARDWARE_RUNBOOK.md),
+[M6.4C progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -32,10 +41,30 @@ within their stated scope. The last confirmed schedule above has not been advanc
 **Confirmed architecture:**
 
 ESP32 Hand ↔ ESP-NOW ↔ ESP32 Bridge ↔ UART ↔ STM32F407.
+PC Voice ↔ Wi-Fi/UDP ↔ Bridge; HAND/VOICE exclusive mode.
 
 STM32F407 retains final authority over motion permission and motor control.
 
 **Protocol:** Bidirectional Grant/Epoch, Task 01 Revision 2.
+
+**Motion architecture (current design; M7–M10 not implemented):** Dual Encoder
+Acquisition → Calibration → Speed Estimation → Dual PI → Differential Drive;
+wheel-based odometry and Motion Fault Monitor use the two drive encoders. The
+monitor reports faults into the existing Safety FSM to STOP/inhibit both outputs;
+no automatic resume. STM32/Grant Engine/Command Manager/Safety/protocol retained.
+Wheel odometry is an estimate, not independent body-motion or slip measurement.
+
+**Voice design retained:** English only, forward/backward continuous, no metre
+parameter; angle-based left/right turn default90°, movement confirmation within10s,
+immediate STOP without confirmation. Existing modules unchanged; complete physical
+Voice-to-motion integration remains unverified.
+
+**Superseded scope:** independent measuring wheel, AS5600/magnet/bracket/contact
+pressure mechanism, dedicated I2C accessories and independent discrepancy detection.
+Passive caster/support wheel remains; I2C for other modules remains. Historical
+AS5600 roadmap references in dated sections/reports are preserved as historical,
+not current purchasing/implementation requirements. Original requirements unchanged.
+
 
 ## 2. Hardware Status
 
@@ -50,7 +79,9 @@ STM32F407 retains final authority over motion permission and motor control.
 - 2 wheels and mechanical mounting hardware.
 - 1 TB6612FNG dual motor driver module.
 - LM2596 DC-DC converter.
-- Temporary 2S1P Li-ion pack, purchased and received.
+- GreatPower 2S1P 2000mAh Li-ion pack, purchased and received.
+- Main power-cut switch installed; USB Logic Analyzer available.
+- Hand MPU6050/GY-521 present per D4.1 hardware evidence; no duplicate purchase.
 
 **Power measurement confirmed 02/12/2026:** approximately 7 V battery voltage;
 6.8 mA through a 1 kΩ resistive load. Light-load measurement only: it does not
@@ -60,7 +91,10 @@ from LM2596 and VCC3.3 V: forward/reverse movement at20% and automatic pulse sto
 At that M6.1 checkpoint encoder/motorB were disconnected. Later M6.3C connected
 the real encoder to TIM2 and observed powered counts. M6.4B later verified
 independent simulated TIM2/TIM3 counts with VM and both real AB inputs disconnected;
-no powered motorB or real B encoder acceptance.
+no powered motorB or real B encoder acceptance. M6.4C motor A/B driver wiring
+is now recorded complete for the test configuration; A encoder connects TIM2,
+B connects Logic Analyzer via1kΩ, not TIM3. VM remains disconnected for the new
+boot/stationary evidence; LM2596≈5V no-load, encoder supply≈3.3V.
 Dynamic current/rail measurements and overcurrent protection adequacy unverified.
 
 **Battery clarification, user-reported supplier claims:** integrated overcharge,
@@ -77,7 +111,9 @@ protection adequacy remains unverified; existing source-protection gate stays.
   TB6612FNG module current/thermal capability: not verified.
 - Independent emergency-stop/interlock, current protection, wiring/accessory
   inventory and final power arrangement: not confirmed.
-- Independent measuring wheel and its sensor: not confirmed.
+- Passive caster/support wheel and completed chassis: inventory/fit unverified.
+- Charger, bulk capacitor and full wiring/connector inventory: unverified; see BOM.
+- Independent measuring wheel/AS5600: removed from current design, not a missing purchase.
 - Front/rear obstacle sensors: not confirmed.
 
 ## 3. Milestone Progress
@@ -109,9 +145,17 @@ protection adequacy remains unverified; existing source-protection gate stays.
 | M6.3C — Powered motor + real encoder | CONDITIONAL HARDWARE PASS — POWERED SINGLE MOTOR + REAL ENCODER INTEGRATION | User real opposite rotations, TIM2 position0→103→0, stationary/post-STOP sampling; source-protection deviation, no power safety claim |
 | M6.4A — Dual motor + dual encoder bench | CODE / HOST / BUILD VERIFIED | Dual TIM4 gate, TIM2 A32bit/TIM3 B16bit, ABI60401; later VM-OFF evidence in M6.4B |
 | M6.4B — Dual VM-OFF bench | CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders | Eight logical command terminal states, independent A/B0→4→0; post-command4/4, final STOP; no real B or dual-power acceptance |
+| M6.4C — Powered dual motor + real encoders | IN PROGRESS | Profile2/VM1 flash/verify, safe boot/stationary with VM disconnected; real B HIGH/dynamic/TIM3 and all powered motion pending |
+| M7.1 /M7.2 /M7.3 /M7.4 | PLANNED — not implemented | Calibration/speed → dual PI → differential drive/wheel odometry → Motion Fault Monitor |
+| M8 /M9 /M10 | PLANNED — not implemented | Front/rear obstacle monitoring → full integration → system validation |
 | Physical dual-motor / model motion | HARDWARE NOT RUN | Chassis incomplete; no wheel polarity/sign normalization, PI, odometry or production integration |
 
 ## 4. Verified Results
+
+Dated checkpoint narratives below retain results, hashes and acceptance from their
+original sessions. Old AS5600/independent-wheel reservations are **SUPERSEDED** by
+DR-2026-12-04 in section6; they do not describe the active design. Earlier statements
+of hardware not connected are historical; use section2 and M6.4C progress for current wiring.
 
 ### Latest checkpoints — evidence boundaries, 02/12/2026
 
@@ -418,6 +462,9 @@ protection adequacy remains unverified; existing source-protection gate stays.
 
 ### M6.4B VM-OFF hardware checkpoint, 04/12/2026
 
+Commit `fc871e9711a0fcc9b247953cded885fa5541fed0`:
+`feat(motor-encoder): checkpoint M6.4B dual VM-off conditional hardware pass`.
+
 - **M6.4B — CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders.**
   [Acceptance matrix/report](docs/testing/M6_4B_DUAL_MOTOR_ENCODER_VM_OFF.md),
   [original evidence/integrity verifier](docs/testing/evidence/M6_4B_VM_OFF/README.md).
@@ -446,6 +493,30 @@ protection adequacy remains unverified; existing source-protection gate stays.
   real dual motion, hardware wrap, PWM/active-STOP timing or dual-power adequacy
   verified. M6.4C requires separate real-B electrical and dual protection assessment;
   existing battery caveats/source gate/M6.3C deviation unchanged. No M6.4C work.
+
+### M6.4C powered dual bench progress, 04/12/2026
+
+- **IN PROGRESS, not complete; no powered motion performed in M6.4C.**
+  Profile M6_Dual_Motor_Encoder_Powered_Bench, profile_id2, allow_vm1, ABI0x60401,
+  ELF SHA256 `2791af7fed88714e27b207b6a8d0458063c0caf56b37493b19be437f269e2a90`.
+- Profile inspection/flash/verification, safe boot/stationary with VM physically
+  disconnected and static electrical verification recorded PASS in that scope.
+  PD2/PD12/PD13≈0V, encoder supply≈3.3V, LM2596≈5V no load. Dual motor driver
+  wiring complete; A encoder TIM2; B real C1/C2 only to Logic Analyzer CH1/CH2
+  via1kΩ, not TIM3. B VCC3.28V, static LOW0.01V both/analyzer LOW; resistance11.7Ω.
+- Existing evidence paths were found/read offline: flash
+  `/tmp/m64-powered-user-flash.AM91x4.log`, boot
+  `/tmp/m64_powered_boot_4aa73a3u`, stationary `/tmp/m64_powered_capture_6eyhbbpl`.
+  [Progress report](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md) records hashes,
+  binary/JSON/even-sequence agreement and evidence retention limits. No source
+  files regenerated, no target access in the documentation task.
+- Frozen IDs1/2, publish_seq2/4, disabled/running0/compares0, positions0/0,
+  valid1 and all faults0; samples1222→1407, sample ticks12220→14070 (10ms average).
+  This is not evidence of real B counting, powered idle or active PWM.
+- Open: B HIGH/dynamic/topology, real B TIM3 integration, source current/protection,
+  powered idle/single-channel/dual combinations/STOP, actual PWM/pulse timing,
+  final verification and M6.4C evidence checkpoint. Gate unchanged; switch installed
+  does not prove adequate current protection. No M7 implementation begun.
 
 The dated M1–M3 sections below preserve historical measurements, not a claim that
 every old limitation is still the latest communication checkpoint.
@@ -656,11 +727,13 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - ARM/re-arm, STOP, timeout and fault recovery across physical communication links.
 - Instrumentally measured motor PWM/timing/current/loaded rails and powered
   active-pulse STOP; one-motor movement/automatic pulse stop observed at20% only.
-- Encoder feedback, dual-motor hardware and PI control.
+- Real dual-encoder integration/CPR calibration, powered dual-motor operation and
+  PI control; earlier real A and simulated dual feedback retain their limited evidence.
 - Odometry, commanded distances and 90-degree turns.
-- Independent measuring-wheel mismatch detection.
+- Motion Fault Monitor and wheel-based odometry; independent measuring-wheel
+  mismatch detection is removed/superseded, not pending implementation.
 - Front/rear obstacle monitoring.
-- End-to-end Vietnamese voice recognition/command confirmation to authorized
+- End-to-end English Voice/command confirmation to authorized
   STM32 motion. PC UDP inhibited-probe communication is verified in its limited scope.
 - Final integration, measurement and acceptance testing.
 
@@ -668,6 +741,12 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ### Confirmed
 
+- DR-2026-12-04 CURRENT: two integrated drive encoders, passive caster, planned
+  wheel odometry/Motion Fault Monitor. Independent measuring wheel/AS5600/dedicated
+  I2C/mechanics/discrepancy function SUPERSEDED. Other I2C functions retained.
+- English continuous/angle Voice semantics and exclusive HAND/VOICE retained.
+- [Design decision log](docs/architecture/DESIGN_DECISIONS.md) and roadmap are current
+  references; historical requirements/checkpoints remain preserved.
 - STM32F407VET6 is the central controller.
 - Two ESP32 boards provide gesture-side and bridge-side communication.
 - Bidirectional Grant/Epoch architecture selected.
@@ -687,7 +766,8 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 - USART2 interrupt priority and final pin-resource allocation.
 - Hardware emergency-stop/interlock implementation.
 - Motor driver suitability and encoder wiring.
-- Future TIM4_CH2/PD13 PWMB and PD3/PD4 BIN1/BIN2: proposed only, motorB disconnected.
+- TIM4_CH2/PD13 PWMB and PD3/PD4 BIN1/BIN2: existing bench mapping/wiring;
+  logical VM-OFF acceptance only, no powered motorB result yet.
 - Nominal5 V LM2596/VCC3.3 V bench has user evidence, but dynamic voltage/current,
   battery/BMS, startup/stall, current protection and final power/interlock remain unverified.
 - M6.2 encoder-first sequencing retains the prior two-motor/model-motion requirements;
@@ -695,31 +775,38 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
   dual-motor/model-motion requirements remain incomplete.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
-## 7. Next Task
+## 7. Current Roadmap and Next Task
 
-**M6.4B conditional VM-OFF checkpoint complete.** Proposed next stage M6.4C:
-first verify real encoder B HIGH/dynamic signals/topology and prepare a documented
-dual-source/driver/protection assessment. Simulated PA6/PA7 counts demonstrate
-used input function; board header numbers/onboard loading and real B calibration
-are not established. M6.4C has not been implemented or performed. No new hardware
-steps performed by Codex in the checkpoint.
+M6.4C remains **IN PROGRESS**. First complete real encoder B electrical
+verification and dual-source/driver/protection assessment; B cannot yet be treated
+as a verified TIM3 input. Keep VM disconnected while those prerequisites remain.
+Then perform gated powered idle, A-only/B-only/both/opposite-direction, independent
+real counts and STOP/final verification, retain evidence and checkpoint M6.4C.
+No hardware operations or firmware work in this documentation revision.
 
-M6.4C powered A-alone/B-alone/both/opposite-direction testing must wait for a
-separate dual-source/driver/protection assessment. Supplier-advertised battery
-protections and prior M6.3C success do not waive this gate. Keep prior procedural
-deviation, missing external fuse/current-limit caveats, and VM-OFF helpers intact.
-No chassis-specific motion, PI/RPM, odometry or runtime integration in M6.4A.
+| Internal milestone (not academic weeks) | Current plan/status |
+|---|---|
+| M6.4C | Powered dual motor + real encoders — IN PROGRESS, no powered motion yet |
+| M7.1 | Encoder calibration & speed estimation — PLANNED; sign/actual CPR/RPM/linear speed/sample interval/validity |
+| M7.2 | Dual PI speed control — PLANNED; separate references/state, saturation/anti-windup, reset integral/STOP/fault |
+| M7.3 | Differential drive & wheel odometry — PLANNED; continuous translation/angle turn, measured diameter/track width,90° calibration |
+| M7.4 | Motion Fault Monitor — PLANNED; grace/persistence/empirical thresholds, fault→existing Safety, inhibit both/no restart |
+| M8 | Front/rear obstacle monitoring — PLANNED; invalid/timeout/threshold/STOP tests |
+| M9 | Full Hand/Voice/Bridge/STM32 integration — PLANNED; exclusive mode and final STM32 authority |
+| M10 | System validation — PLANNED; functional/accuracy/fault/recovery tests, evidence/thesis/demo |
 
-The 02/12 audit called M6.2 two independent motors. The 03/12 request proposes
-encoder as the next milestone; document that sequencing/naming difference rather
-than silently dropping dual-motor and M6.3 model-motion requirements. M6.2B now
-implements encoder A only; keep AS5600/I2C for the independent measuring wheel.
+[Detailed roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md) defines outputs
+and acceptance. 1400CPR is calculated, not calibrated; wheel≈43mm inventory versus
+supplier44mm requires actual measurement. Wheel slip/backlash/deformation and
+geometric errors limit odometry; no independent movement/slip detection remains.
 
-Keep the M6.1 single-motor checkpoint and existing production runtime/inhibit
-unchanged. Powered active-pulse STOP, waveform and dynamic current/rail measurements,
-protection adequacy and battery/BMS/startup-stall assessment remain open before
-further powered expansion. Conditional bench success does not establish physical safety.
-No automatic flash, SWD write, motor trigger or push.
+Demo-first, optimize later; prepare independent modules in host tests where useful
+without treating simulation as hardware PASS. Preserve all M1–M6.4B checkpoints,
+Grant/Epoch/STOP/timeout/safe boot/validation/inhibition and source-protection gate.
+Battery supplier-advertised protections do not establish discharge-current/path
+adequacy. No external fuse installed; switch is not proof of overcurrent protection.
+Keep M6.3C procedural deviation and powered helpers unchanged. No automatic flash,
+SWD write, motor trigger or push. Do not implement M7 before finishing current work.
 
 ## 8. Evidence Rules
 

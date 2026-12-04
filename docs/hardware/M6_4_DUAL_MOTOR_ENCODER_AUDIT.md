@@ -1,3 +1,11 @@
+> **Design revision04/12/2026:** audit M6.4A và addendum M6.4B bên dưới giữ
+> làm lịch sử pin/resource/evidence. Quyết định giữ AS5600/I2C riêng trong audit
+> đã **SUPERSEDED**; không áp dụng cho thiết kế hiện hành. Xem
+> [hardware/BOM](CURRENT_HARDWARE_BOM.md),
+> [design decision](../architecture/DESIGN_DECISIONS.md) và
+> [M6.4C IN PROGRESS](../testing/M6_4C_POWERED_DUAL_PROGRESS.md).
+> Giữ nguyên mapping/nguồn/STOP/source gate; không đổi peripheral hoặc GPIO.
+
 # M6.4 — Dual motor/encoder audit
 
 04/12/2026 · STM32F407VET6 LQFP100 · baseline

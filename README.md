@@ -7,10 +7,20 @@ giọng nói trên STM32F407, tích hợp giám sát và xử lý lỗi.
 
 ## Hardware
 
-- STM32F407: Central controller
-- ESP32 #1: Hand gesture transmitter
-- ESP32 #2: ESP-NOW receiver / UART bridge
-- GA12-N20 encoder motors: Planned, not yet integrated
+- STM32F407VET6: central controller, motion authority cuối cùng.
+- ESP32 Hand ↔ ESP-NOW ↔ ESP32 Bridge ↔ UART ↔ STM32; PC Voice qua Wi-Fi/UDP.
+- Hai GA12-N20 có encoder, TB6612FNG, TIM4 dual PWM, TIM2 encoder A/TIM3 encoder B.
+- Passive caster/support wheel, giám sát vật cản trước/sau trong kiến trúc đích.
+
+Thiết kế hiện hành04/12/2026 sử dụng hai encoder dẫn động cho điều khiển tốc độ,
+ước lượng chuyển động và Motion Fault Monitor. Bỏ bánh đo độc lập, AS5600 và
+nhánh I2C/phụ kiện riêng; giữ I2C cho IMU/cảm biến khác. Wheel odometry không là
+phép đo thân xe độc lập hoặc independent wheel-slip detection.
+
+Giữ Grant/Epoch, Command Manager, Safety FSM, STOP priority, timeout, safe boot,
+motor inhibition và HAND/VOICE exclusive mode. Voice giữ English only, tiến/lùi
+continuous, không tham số mét, quay theo góc mặc định90°, xác nhận chuyển động
+trong10s; STOP ngay không xác nhận. Không thay đổi module/protocol Voice hiện có.
 
 ## Firmware
 
@@ -20,7 +30,24 @@ giọng nói trên STM32F407, tích hợp giám sát và xử lý lỗi.
 
 ## Current Status
 
-See PROJECT_STATUS.md.
+M6.4B hoàn thành với **CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands +
+Independent Simulated Quadrature Encoders**, commit
+`fc871e9711a0fcc9b247953cded885fa5541fed0`.
+M6.4C **IN PROGRESS**: powered profile đã flash/verify, boot/stationary với VM
+rời; encoder B đang nối analyzer, chưa nối TIM3, chưa powered motion M6.4C.
+Nguồn/driver/protection và tín hiệu thật B vẫn là điều kiện trước powered testing.
+M7–M10 PLANNED, chưa triển khai; kết quả bench không phải full model acceptance.
+
+- [Project status và checkpoint](PROJECT_STATUS.md).
+- [Kiến trúc hiện hành](docs/architecture/SYSTEM_ARCHITECTURE.md).
+- [Design decisions / superseded scope](docs/architecture/DESIGN_DECISIONS.md).
+- [Roadmap M6.4C–M10](docs/architecture/IMPLEMENTATION_ROADMAP.md).
+- [Hardware, BOM và purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md).
+- [M6.4C progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
+- [Requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).
+
+Tài liệu Task01 và báo cáo M6 cũ giữ làm lịch sử. Các tham chiếu bánh đo/AS5600
+trong đó đã superseded đối với triển khai hiện hành; yêu cầu gốc/evidence giữ nguyên.
 
 ## Development Tools
 

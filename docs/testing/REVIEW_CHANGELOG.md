@@ -1,3 +1,11 @@
+> **04/12/2026 — Phân loại nguồn:** nội dung Task01 Revision2 bên dưới giữ nguyên
+> làm traceability yêu cầu gốc/lịch sử. Không dùng các dòng bánh đo/AS5600, Voice
+> tiếng Việt/sáu khoảng cách hoặc inventory12/11 làm thiết kế hiện hành.
+> Xem [current design traceability](#current-design-traceability),
+> [design decisions](../architecture/DESIGN_DECISIONS.md),
+> [architecture](../architecture/SYSTEM_ARCHITECTURE.md) và
+> [roadmap](../architecture/IMPLEMENTATION_ROADMAP.md). Không sửa Phiếu gốc.
+
 # REVIEW_CHANGELOG
 
 **DRAFT — Pending Approval**  
@@ -67,3 +75,37 @@ Mã R dưới đây phục vụ truy vết trong repo. Mọi dòng đều còn c
 | Lỗi timing ba board hoặc motor gây nhiễu nguồn/RF/UART | Giữ mốc mock tách biệt. Đo lại timing và fault injection ở cấu hình công suất, trên giá thử với E-stop đã kiểm. |
 
 **Tài liệu liên quan** · [Architecture](SYSTEM_ARCHITECTURE.md) · [Protocol](PROTOCOL_DESIGN.md) · [Safety](SAFETY_STATE_MACHINE.md) · [Integration tests](INTEGRATION_TEST_PLAN.md)
+
+
+## Current design traceability
+
+04/12/2026 — bảng đối chiếu phạm vi kỹ thuật hiện hành với các yêu cầu được dẫn
+lại trong bảng R-01..R-11 phía trên. Không chuyển design change thành kết quả
+nghiệm thu yêu cầu gốc. File XLSX/Phiếu gốc không có trong tracked repository;
+revision này đối chiếu phần dẫn đã lưu, không tuyên bố mở/đọc lại Phiếu bên ngoài.
+
+| Yêu cầu dẫn lại | Kiến trúc/phạm vi hiện hành | Tình trạng và ca thử dự kiến |
+|---|---|---|
+| R-01 communication roles | Giữ STM32 authority, Hand/Bridge, ESP-NOW/UART, PC Wi-Fi/UDP, Grant/Epoch | Giữ evidence M1–M6.4B; full integration M9 còn mở |
+| R-02 model/glove | Mô hình, hai bánh dẫn động + passive caster; Hand IMU hiện hữu | Khung/caster tồn kho chưa xác minh; model validation M10 |
+| R-03 Voice tiếng Việt trong nguồn gốc | English only, giữ module Voice hiện có; xác nhận10s, STOP ngay không xác nhận; exclusive HAND/VOICE | Khác ngôn ngữ so với mô tả gốc; UDP inhibited chưa chứng minh authorized motion; CV-VOICE ở current test plan |
+| R-04 sáu mức mét/90° | Forward/backward continuous, không tham số mét trong Voice; angle turn mặc định90° | Sáu khoảng cách không là Voice scope hiện hành. M7.3/M10 đo ngoài displacement/turn, CV-ODOM; không đổi protocol trong revision này |
+| R-05 speed/PI/encoder | Hai encoder tích hợp, TIM2/TIM3, dual PI, wheel odometry | Real A có conditional evidence; dual simulated VM-OFF M6.4B; M6.4C chưa real-B powered integration; M7.1–M7.3 planned |
+| R-06 measuring-wheel discrepancy | **SUPERSEDED** trong triển khai: passive caster, bỏ AS5600/nhánh riêng; Motion Fault Monitor dựa command/PWM/drive-encoder | Không đáp ứng phép đo độc lập hoặc independent slip detection cũ. M7.4 planned; CV-MOTION kiểm feedback faults, không phải AT05 bánh đo độc lập |
+| R-07 front/rear obstacles | Giữ cả hai phía, validity/timeout→Safety | Inventory/model chưa xác minh; M8 planned, CV-OBSTACLE |
+| R-08/R-09 authority/STOP/faults | Giữ Grant Engine/Command Manager/Safety FSM, validation/timeout/inhibit/no auto-resume | Không suy yếu guard; full-system STOP/recovery và independent interlock còn mở; CV-SAFETY |
+| R-10/R-11 tests/evidence/docs | Giữ calibration/measurement/fault injection/logs và báo cáo | M10 planned; tách host/bench/model; preserve archive và acceptance, không tạo số đo |
+
+Tên MOTOR_NO_RESPONSE/WRONG_DIRECTION/SPEED_DEVIATION/UNEXPECTED_MOTION/
+ENCODER_DATA_FAULT là chức năng dự kiến, chưa enum/implementation. M7.4 dùng
+startup/stopping grace, empirical threshold/persistence; zero counts không đủ
+chẩn đoán kẹt hoặc mất encoder. Wheel odometry chịu slip/geometric/backlash drift.
+[Current validation plan](INTEGRATION_TEST_PLAN.md#current-validation-plan) quy
+định các nhóm thử thay phạm vi cũ; tất cả nhóm mới đều PLANNED, chưa chạy.
+
+Đã đọc/đối chiếu: AGENTS, PROJECT_STATUS, README, architecture/Safety/protocol,
+Voice UDP, Task01 traceability/test plan, báo cáo tiến độ16/11, audit M6/encoder/
+dual, checkpoint M6.3/M6.4B, runbook và Hand D4.1 hardware notes. Nguồn hiện hành
+được định danh trong design log. Không tìm thấy BOM/purchase list riêng trước
+revision này; [CURRENT_HARDWARE_BOM](../hardware/CURRENT_HARDWARE_BOM.md) là nguồn
+hiện hành mới. Các báo cáo M6 lịch sử và toàn bộ archive giữ nguyên.

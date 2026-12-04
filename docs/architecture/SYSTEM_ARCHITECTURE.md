@@ -1,3 +1,125 @@
+# Kiến trúc hệ thống hiện hành
+
+**Cập nhật04/12/2026 — DR-2026-12-04 CURRENT.**
+[Design decisions](DESIGN_DECISIONS.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
+[status/evidence](../../PROJECT_STATUS.md), [hardware/BOM](../hardware/CURRENT_HARDWARE_BOM.md).
+Phần Task01 Revision2 bên dưới là lịch sử; các mô tả bánh đo/AS5600 và Voice
+khác hiện hành tại phần đó đã được thay thế theo bảng đối chiếu thiết kế.
+
+## 1. Phạm vi và thành phần
+
+Mô hình sử dụng hai GA12-N20 có encoder, TB6612FNG, hai bánh dẫn động và passive
+caster/support wheel. Bánh đỡ không đo chuyển động. Loại AS5600, nhánh I2C/phụ
+kiện riêng và independent measuring-wheel discrepancy detection; không thêm
+sensor/MCU để thay phép đo đó. Giữ I2C cho IMU hoặc module khác.
+
+STM32F407 là bộ điều khiển trung tâm, motion authority cuối cùng. Giữ hai ESP32
+Hand/Bridge, ESP-NOW hai chiều, Bridge–STM32 UART, PC Voice qua Wi-Fi/UDP,
+Bidirectional Grant/Epoch, Grant Engine, Command Manager và Safety FSM. STOP,
+communication timeout, safe boot, validation, output inhibition và fault handling
+không thay đổi bởi revision tài liệu.
+
+```mermaid
+flowchart LR
+    H[ESP32 Hand] <-->|ESP-NOW| B[ESP32 Bridge]
+    V[PC Voice] <-->|Wi-Fi / UDP| B
+    B <-->|UART / Grant-Epoch| S[STM32 Command Manager / Safety FSM]
+    S -->|permit + validated command| C[Motion Controller]
+    C -->|wheel speed references| P[Dual PI]
+    P --> D[TB6612FNG / TIM4 PWM]
+    D --> M[GA12-N20 A/B]
+    M --> E[Motor encoders / TIM2-TIM3]
+    E --> Q[Speed Estimation]
+    Q --> P
+    E --> O[Wheel Odometry]
+    E --> F[Motion Fault Monitor]
+    Q --> F
+    C --> F
+    P -->|applied PWM| F
+    F -->|fault| S
+    X[Front/rear Obstacle Monitoring] --> S
+    S -->|STOP / inhibit| D
+```
+
+Sơ đồ là **kiến trúc đích**, không phải tuyên bố mọi module đã triển khai. Chỉ
+một nguồn HAND hoặc VOICE có quyền tại một thời điểm; nguồn lệnh không ghi trực
+tiếp PWM hoặc bypass Safety. Các bench SWD hiện tại tách production authority;
+không dùng local bench command làm bằng chứng end-to-end Grant/Epoch.
+
+## 2. Motion Control Architecture và mức triển khai
+
+| Thành phần | Trách nhiệm | Mức hiện tại |
+|---|---|---|
+| Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF conditional hardware acceptance |
+| Encoder Calibration | CPR thực, dấu motor/encoder, trái/phải sau lắp khung | M7.1 PLANNED |
+| Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1 PLANNED |
+| Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 PLANNED |
+| Differential Drive Controller | Motion intent→wheel references, continuous translation/angle turn | M7.3 PLANNED |
+| Wheel-based Odometry | Ước lượng displacement/yaw từ hai bánh dẫn động | M7.3 PLANNED |
+| Motion Fault Monitor | Đánh giá command/reference/PWM/encoder/time, fault→Safety | M7.4 PLANNED |
+| Safety FSM | Authority/guards, STOP/inhibit/recovery | Hiện có; tích hợp motion backend/monitor đầy đủ vẫn còn mở |
+| Front/rear obstacle monitoring | Validity/timeout/vật cản→Safety | M8 PLANNED |
+
+Luồng đích: Motion Command → Motion Controller → Wheel Speed References → Dual
+PI → TB6612FNG → Motors. Motor encoders → TIM2/TIM3 → Speed Estimation → PI,
+Wheel Odometry và Motion Fault Monitor. Monitor báo Safety FSM để dừng cả hai,
+inhibit/ghi fault; không tự resume. Không xây lại Grant Engine/Command Manager/FSM.
+
+Motion Fault Monitor dùng startup/stopping grace, threshold/persistence từ dữ
+liệu thực; dự kiến MOTOR_NO_RESPONSE, WRONG_DIRECTION, SPEED_DEVIATION,
+UNEXPECTED_MOTION, ENCODER_DATA_FAULT. Đây là tên chức năng, chưa là enum đã có.
+Zero count không chẩn đoán chắc chắn kẹt/mất encoder; không so hai measured speed
+trực tiếp khi hai reference khác nhau. Chi tiết ở roadmap M7.4.
+
+## 3. Motion hardware và nguồn
+
+Giữ mapping hiện có: PD0/PD1 AIN1/2, PD3/PD4 BIN1/2, PD2 shared STBY với10kΩ
+pull-down, PD12/PD13 AF2 TIM4_CH1/2, A PA0/PA1 AF1 TIM2, B PA6/PA7 AF2 TIM3.
+Không đổi GPIO/.ioc/clock. Header index/onboard loading không suy ra từ AF.
+TIM4 cấu hình20kHz PSC0/ARR799 trên bench16MHz, cap20%/100ms; chưa đo waveform.
+
+M6.4C IN PROGRESS: motor A/B nối driver, A encoder nối TIM2, B encoder đang ở
+analyzer series1kΩ, chưa nối TIM3. VM rời trong boot/stationary đã ghi. Nguồn
+GreatPower2S1P2000mAh/LM2596≈5V không tải, switch đã lắp; dual-current/rail/driver/
+protection adequacy vẫn mở. Giữ source gate, battery clarification và deviation
+M6.3C. Switch không tự là overcurrent protection; không có fuse ngoài đã lắp.
+
+## 4. Voice và giới hạn đo chuyển động
+
+Giữ thiết kế Voice English only, forward/backward continuous, không dùng khoảng
+cách mét trong voice command; quay trái/phải theo góc, mặc định90°. Movement
+confirmation trong10s; STOP immediate không xác nhận. HAND/VOICE exclusive mode.
+Không thiết kế lại Voice module hay đổi UDP/Grant wire schema.
+[Voice UDP V5.2](../protocols/VOICE_UDP_V5_2.md) hiện inhibited: network receipt/
+LOCAL_ONLY STOP không chứng minh STM32 authorized motion hoặc full integration.
+UDP v1 hiện chỉ nhận `angle_deg=90`; revision này không thêm variable-angle schema.
+Source PC được tài liệu V5.2 dẫn ở commit16db48ab; repo hiện không có thư mục PC
+`tools/voice`, vì vậy không tuyên bố đã đọc lại implementation PC trong revision này.
+
+Wheel odometry không phải phép đo thân xe độc lập. Slip, đường kính, track width,
+backlash, biến dạng bánh và sai số tích lũy ảnh hưởng estimate. 1400CPR hiện là
+calculated value, bánh≈43mm inventory/44mm supplier chưa là calibration. Cần đo
+ngoài khi đánh giá displacement/90°; không có independent slip detection.
+
+## 5. Nguồn tham chiếu hiện hành và lịch sử
+
+Trạng thái/checkpoint đọc từ PROJECT_STATUS, thiết kế từ phần hiện hành này và
+DESIGN_DECISIONS, kế hoạch từ IMPLEMENTATION_ROADMAP, tồn kho/nguồn từ BOM.
+[Requirements comparison](../testing/REVIEW_CHANGELOG.md#current-design-traceability)
+giữ bảng dẫn yêu cầu gốc và nêu khác biệt chức năng; không sửa yêu cầu gốc.
+[Active validation](../testing/INTEGRATION_TEST_PLAN.md#current-validation-plan)
+thay phạm vi AT02/03/05 cũ khi lập lượt thử mới. Safety và protocol hiện có giữ
+nguyên; M1–M6.4B evidence không được quy đổi thành kết quả M7–M10.
+
+---
+
+## Phụ lục lịch sử — Task01 Revision2, 12/11/2026
+
+Nội dung bên dưới được giữ nguyên để truy vết căn cứ và quyết định tại thời
+điểm12/11. Các từ “hiện tại”, “chờ duyệt”, lịch tuần, inventory và phạm vi bánh
+đo/Voice trong phụ lục chỉ phản ánh thời điểm đó, không phải trạng thái04/12.
+Các link tương đối cũ trong phụ lục được đối chiếu qua danh mục hiện hành phía trên.
+
 # SYSTEM_ARCHITECTURE
 
 **DRAFT — Pending Approval**  

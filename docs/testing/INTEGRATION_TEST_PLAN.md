@@ -1,3 +1,10 @@
+> **04/12/2026 — Kế hoạch Task01 bên dưới là lịch sử.** Giữ nguyên test IDs,
+> yêu cầu, timing và evidence classification tại12/11. Kế hoạch kiểm thử cho thiết
+> kế hiện hành ở [Current validation plan](#current-validation-plan), theo
+> [roadmap](../architecture/IMPLEMENTATION_ROADMAP.md). AT02/03/05 về Voice cũ,
+> sáu quãng đường/bánh đo độc lập không được tự dùng làm active acceptance mới.
+> Actual checkpoint status đọc từ [PROJECT_STATUS](../../PROJECT_STATUS.md).
+
 # INTEGRATION_TEST_PLAN
 
 **DRAFT — Pending Approval**  
@@ -117,3 +124,34 @@ Các phép so sánh timing dùng đồng hồ cùng miền. Với mốc end-to-e
 Mỗi lượt ghi Test ID, ngày, commit/build, cấu hình, đầu vào, expected, actual, đường dẫn log/trace và kết luận theo đúng lượt. Các ngưỡng mock 20/80/200/5 ms và UART gap 10 ms là mục tiêu đề xuất. Chỉ ghi PASS khi thực sự chạy, đạt expected và có bằng chứng. Ghi rõ N/A hoặc blocked theo phần cứng, cùng lỗi mở và lần thử lại. Phạm vi đã đối chiếu Phiếu. Phiếu yêu cầu đo sai số, độ trễ và xử lý lỗi. Các ngưỡng định lượng cụ thể của thiết kế còn chờ phê duyệt và thực nghiệm.
 
 **Tài liệu liên quan** · [Architecture](SYSTEM_ARCHITECTURE.md) · [Protocol](PROTOCOL_DESIGN.md) · [Safety](SAFETY_STATE_MACHINE.md) · [Review changelog](REVIEW_CHANGELOG.md)
+
+
+## Current validation plan
+
+04/12/2026 · thiết kế hai encoder/passive caster; **PLANNED — chưa chạy** đối
+với các nhóm mới dưới đây. Không sửa/kế thừa PASS từ các hàng lịch sử. M6.4B
+conditional simulated VM-OFF và [M6.4C partial progress](M6_4C_POWERED_DUAL_PROGRESS.md)
+giữ nguyên scope; các ca powered tiếp theo vẫn phải đạt source-protection gate.
+
+| Nhóm | Mốc | Kiểm tra và evidence cần có |
+|---|---|---|
+| CV-DUAL | M6.4C | B HIGH/dynamic/topology/compatibility→TIM3; powered idle/A-only/B-only/both/directions/STOP khi điện/nguồn đạt; frozen before/after, waveform nếu đo được, rail/current và giới hạn |
+| CV-CAL | M7.1 | Signed A/B, actual CPR nhiều vòng/hai chiều, trái/phải sau lắp, delta_t/validity/gap/wrap arithmetic; RPM/linear speed đối chiếu đo |
+| CV-PI | M7.2 | Reference/measured/PWM, step response, saturation/anti-windup/integral reset, safe reversal, faults/no restart; threshold từ dữ liệu |
+| CV-ODOM | M7.3 | Đo diameter/track width, continuous forward/backward, left/right90°, thước/mốc góc ngoài hệ thống, sai số/repeatability/sàn; không dùng odometry làm ground truth |
+| CV-MOTION | M7.4 | Command/PWM/encoder/time fault injection có kiểm soát, grace/persistence/transients, different setpoints khi quay, both-stop/inhibit/latch/recovery; không kết luận slip độc lập |
+| CV-OBSTACLE | M8 | Trước/sau, invalid/timeout, vùng phủ và quãng dừng, fault/recovery→Safety; model/pin chưa chốt |
+| CV-VOICE | M9/M10 | English only, continuous/no metre parameter, angle turn default90°, confirmation10s/cancel/expiry, immediate STOP, source exclusivity, không bypass STM32 guards |
+| CV-SAFETY | M9/M10 | Full Hand/Voice/Bridge/STM32, stale/replay/invalid/link loss/reset/STOP/fault/recovery, source switch qua dừng, output inhibit và no auto-resume |
+| CV-SYSTEM | M10 | Functional/speed/turn/motion accuracy, end-to-end latency, controlled faults, datasets/evidence/thesis/demo; host/bench/model phân biệt |
+
+Mọi lượt ghi actual setup/commit/ELF hash, input, reference/actual, timestamps,
+log/capture, PASS/FAIL/NOT RUN và giới hạn. Ngưỡng accuracy/monitor/PI không chốt
+khi chưa đo; không dùng một mẫu encoder đơn lẻ làm fault diagnosis. Main switch
+không chứng minh overcurrent/interlock adequacy. Không chủ động stall dài, không
+hardware fault injection khi chưa có điều kiện nguồn/giá thử phù hợp.
+
+Không còn kế hoạch AS5600/measuring-wheel bench hoặc independent discrepancy
+fixture. M7.4 dựa drive feedback có giới hạn quan sát; không tương đương AT05
+lịch sử. I2C cho IMU/obstacle nếu được chọn vẫn tồn tại. Original requirements
+được giữ trong [traceability](REVIEW_CHANGELOG.md#current-design-traceability).
