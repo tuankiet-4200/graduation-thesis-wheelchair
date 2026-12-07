@@ -270,8 +270,14 @@ Staged source/documentation whitespace checks pass. The full Git whitespace chec
 reports six trailing-space warnings inside original C-A CLI logs; those original
 bytes are deliberately preserved, not normalized or rewritten.
 No firmware source/configuration bytes were changed during final audit. Unrelated
-IDE metadata remains outside the checkpoint. Exact intended committed paths are
-listed in `evidence/M7_1_FINAL/checkpoint_files.txt`.
+IDE metadata remains outside the checkpoint. Exact58 primary checkpoint paths are
+listed in `evidence/M7_1_FINAL/checkpoint_files.txt`; exact follow-up paths are in
+`post_checkpoint_files.txt`. Post-commit validation found a legacy M6 isolation
+checker whose shared-source allowlist omitted the two newly committed speed
+profiles. Only the test allowlist was corrected; all28 normal/sanitized suites
+passed again. `post_checkpoint_regression.json` preserves the later results and
+explanation separately, without overwriting original verification history. No
+firmware/configuration or hardware-tested artifact changed for this correction.
 
 ## Conditional limits and next milestone
 

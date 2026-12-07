@@ -47,3 +47,11 @@ PI, simultaneous loaded/ground movement or human-carrying suitability claimed.
 Original C-A CLI logs retain six Git trailing-space warnings to preserve exact
 evidence bytes. Source/documentation whitespace check passes with those raw logs
 excluded; no original log was normalized.
+
+Post-checkpoint validation exposed one test-only issue: the legacy M6 checker
+iterated the newly committed HEAD profiles without the two speed-profile allowlist
+entries. A follow-up adds only those entries; no firmware/configuration changes.
+All28 suites normal/sanitized passed again against the committed profile set;
+`post_checkpoint_regression.json` retains this later run separately from the
+original `verification.json`. `post_checkpoint_files.txt` lists the exact follow-up
+paths; `checkpoint_files.txt` remains the exact58-path primary checkpoint inventory.
