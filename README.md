@@ -37,11 +37,14 @@ M6.4C **Conditional Hardware PASS**07/12: powered dual bench và real encoder
 feedback theo các phase; A-only trước khi B nối TIM3, sáu tổ hợp sau dùng cả hai
 encoder. Không phải active-motion STOP hoặc full chassis acceptance. Next planned:
 M7.1 Encoder Calibration & Speed Estimation; không triển khai trong checkpoint.
-M7.1A **Conditional Hardware PASS**: single-motor bench, A active STOP và visual
-CPR corroboration; nominal1400 A/B, chưa precision calibration. A RIGHT/B LEFT,
-normalization command/encoder−1/+1 được ghi cho tích hợp sau, không đổi electrical
-semantics. Next planned M7.1B Encoder Speed Estimation; chưa triển khai, chưa
-full vehicle motion/speed-control acceptance.
+M7.1 **Conditional Hardware PASS**, audit08/12/2026: M7.1A retained, M7.1B host/build,
+C-A stationary VM-OFF PASS;12 trial C-B từng motor, active STOP/coasting và final
+stationary được kiểm chứng offline từ evidence.1474 originals/85 snapshots được
+bảo toàn,28 suites normal/sanitized và17 builds PASS;17 ảnh loadable cũ và4 ELF đã
+kiểm thử giữ nguyên. CPR1400/43mm vẫn nominal; chưa độc lập xác minh RPM, power/
+latency, PI hoặc ground motion. Trial bị loại/VM-off mâu thuẫn, initialization và
+post-termination count reversals chưa rõ nguyên nhân được giữ trong report.
+**Next implementation: M7.2 — Dual Motor PI Speed Control**, chưa triển khai.
 
 - [Project status và checkpoint](PROJECT_STATUS.md).
 - [Kiến trúc hiện hành](docs/architecture/SYSTEM_ARCHITECTURE.md).
@@ -49,6 +52,9 @@ full vehicle motion/speed-control acceptance.
 - [Roadmap M6.4C–M10](docs/architecture/IMPLEMENTATION_ROADMAP.md).
 - [Hardware, BOM và purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md).
 - [M7.1A calibration bench](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md).
+- [M7.1B dual-wheel speed estimation](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md).
+- [M7.1C-B powered speed bench /C-A evidence](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md).
+- [M7.1 final audit/checkpoint](docs/testing/M7_1_FINAL_AUDIT.md).
 - [M6.4C checkpoint/evidence](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
 - [M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
 - [Requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).

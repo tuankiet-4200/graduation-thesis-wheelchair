@@ -1,6 +1,6 @@
 # Kiến trúc hệ thống hiện hành
 
-**Cập nhật07/12/2026 — DR-2026-12-04 CURRENT.**
+**Cập nhật08/12/2026 — DR-2026-12-04 CURRENT.**
 [Design decisions](DESIGN_DECISIONS.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [status/evidence](../../PROJECT_STATUS.md), [hardware/BOM](../hardware/CURRENT_HARDWARE_BOM.md).
 Phần Task01 Revision2 bên dưới là lịch sử; các mô tả bánh đo/AS5600 và Voice
@@ -52,7 +52,7 @@ không dùng local bench command làm bằng chứng end-to-end Grant/Epoch.
 |---|---|---|
 | Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF, M6.4C real dual bench conditional evidence theo phase |
 | Encoder Calibration | CPR/sign/wheel convention | M7.1A Conditional Hardware PASS, nominal1400 provisionally corroborated; precision/repeatability pending |
-| Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1B PLANNED, not implemented |
+| Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1B implemented/host/build; M7.1 Conditional Hardware PASS in individual C-B bench scope, no independent RPM accuracy |
 | Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 PLANNED |
 | Differential Drive Controller | Motion intent→wheel references, continuous translation/angle turn | M7.3 PLANNED |
 | Wheel-based Odometry | Ước lượng displacement/yaw từ hai bánh dẫn động | M7.3 PLANNED |
@@ -87,7 +87,9 @@ Nguồn GreatPower2S1P2000mAh/LM2596 nominal5V, separate logic/common GND;3A inl
 fuse gần pin dương, switch,470µF/16V near VM/GND reported installed, source
 confirmation trước powered commands. Dynamic current/sag/thermal/fuse coordination
 và battery threshold chưa đo. Giữ source gate và deviation M6.3C. Terminal STOP
-khi stationary không chứng minh active STOP; M7.1 calibration/speed planned only.
+khi stationary không chứng minh active STOP. Sau đó [M7.1 final audit](../testing/M7_1_FINAL_AUDIT.md)
+đóng Conditional Hardware PASS với12 individual trials, active STOP A/B và coasting;
+không phải chứng nhận timing/power hoặc vehicle motion.
 
 ## 4. Voice và giới hạn đo chuyển động
 
@@ -112,12 +114,16 @@ ngoài khi đánh giá displacement/90°; không có independent slip detection.
 [M7.1A](../testing/M7_1A_ENCODER_CALIBRATION_BENCH.md) đóng Conditional Hardware
 PASS trong individual unloaded bench. A=RIGHT, B=LEFT; A electrical FORWARD là
 wheel vehicle-backward, A REVERSE vehicle-forward; B FORWARD vehicle-forward.
-Command/encoder normalization dự kiến A−1/B+1, không đổi raw electrical semantics.
+Encoder speed normalization hiện A−1/B+1; vehicle command translation là mapping
+dẫn xuất cho tích hợp sau, không đổi raw electrical semantics.
 Derived vehicle forward=(A_REVERSE,B_FORWARD), backward=(A_FORWARD,B_REVERSE),
 pivot-left=(REVERSE,REVERSE), pivot-right=(FORWARD,FORWARD) chưa thử trên mặt đất.
 NominalCPR1400 A/B được giữ tạm cho demo; precision repeats, tốc độ/RPM và temporary
 A nonrotation chưa rõ nguyên nhân vẫn mở. Powered A active STOP có quan sát và
-firmware total-run478ms, không phải STOP processing latency. M7.1B chưa triển khai.
+firmware total-run478ms, không phải STOP processing latency. M7.1B hiện đã triển khai;
+M7.1C accepted active STOP A/B có total-run830/819ms, vẫn không là latency.
+M7.1 Conditional Hardware PASS chỉ trong individual unloaded bench scope; nominal
+CPR/diameter và độc lập RPM accuracy/PI/ground-motion limits được giữ.
 
 ## 5. Nguồn tham chiếu hiện hành và lịch sử
 

@@ -1,16 +1,19 @@
 # Roadmap triển khai hiện hành
 
-07/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
+08/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
 [trạng thái/evidence](../../PROJECT_STATUS.md) · [BOM](../hardware/CURRENT_HARDWARE_BOM.md).
 
 Các mốc dưới đây là mốc kỹ thuật nội bộ, không phải số tuần học thuật. M1–M6.4B
 giữ nguyên checkpoint và giới hạn đã ghi. M6.4B hoàn thành trong phạm vi conditional
 VM-OFF simulated inputs; M6.4C **Conditional Hardware PASS** theo phase bench.
-**M7.1 IN PROGRESS:** [M7.1A bench](../testing/M7_1A_ENCODER_CALIBRATION_BENCH.md)
-**Conditional Hardware PASS**: individual unloaded bench, A active STOP, approximate
-visual CPR corroboration. Nominal1400 A/B provisionally retained, no precision
-calibration. Next planned **M7.1B — Encoder Speed Estimation**, not implemented.
-Speed/control M7 và M8–M10 chưa triển khai.
+**M7.1 Conditional Hardware PASS**, [final audit08/12](../testing/M7_1_FINAL_AUDIT.md):
+M7.1A conditional calibration retained; B portable speed host/build verified;
+C-A stationary VM-OFF PASS;12 accepted individual C-B trials, active STOP/coasting
+and final stationary audited. Nominal1400CPR/43mm, no independent RPM accuracy.
+1474 originals/85 coherent snapshots preserved;28 host suites and17 profiles PASS,
+17 old loadable images/4 tested ELF identities unchanged. Excluded/ambiguous and
+initialization observations retained. **Next implementation M7.2 Dual Motor PI**;
+no PI, simultaneous loaded-wheel operation or ground-motion acceptance here.
 
 Chiến lược: chức năng chính → tích hợp phần cứng → kiểm thử có evidence → sửa lỗi
 chức năng/an toàn → tối ưu khi mô hình ổn định. Có thể chuẩn bị các module độc
@@ -19,7 +22,7 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 | Mốc | Đầu ra chính | Điều kiện trước khi kết thúc mốc |
 |---|---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS | Tám tổ hợp qua nhiều phase, sáu phase commands cuối có real dual encoders; terminal STOP, limits/evidence trong checkpoint |
-| M7.1 | Encoder calibration & speed estimation | Dấu/CPR thực, thời gian mẫu, tốc độ và validity A/B có dữ liệu |
+| M7.1 | Conditional Hardware PASS — encoder calibration/speed bench |12 individual C-B trials, STOP/coasting/final stationary; nominal CPR, external accuracy and power/latency limits retained |
 | M7.2 | Dual PI speed control | Tuning từng bánh, saturation/anti-windup, STOP/fault/reversal có kiểm thử |
 | M7.3 | Differential drive & wheel odometry | Kích thước thực, mapping trái/phải, continuous translation/quay90° và sai số đo ngoài |
 | M7.4 | Motion Fault Monitor | Grace/persistence/threshold thực nghiệm, fault→Safety/inhibit và recovery có kiểm thử |
@@ -55,16 +58,19 @@ này đi cùng những lượt hiệu chuẩn/thử nghiệm tiếp theo, không
 - Tính signed RPM và wheel linear speed từ delta, CPR, delta_t và đường kính
   thực. Ghi jitter/độ phân giải ở tốc độ thấp, không dùng tick cấu hình thay đo.
 
-M7.1A đóng trong scope conditional bench, không đóng toàn bộ speed-validation.
+M7.1 đóng Conditional Hardware PASS trong individual bench scope; independent
+quantitative speed accuracy/precision calibration vẫn mở.
 Mounted A=RIGHT/B=LEFT; command/encoder normalization A−1/B+1 cho tích hợp sau.
 Vehicle forward=(A_REVERSE,B_FORWARD), backward=(A_FORWARD,B_REVERSE), pivot-left=
 (REVERSE,REVERSE), pivot-right=(FORWARD,FORWARD) là mapping dẫn xuất, chưa thử trên
-mặt đất; không thay low-level electrical commands. M7.1B sẽ xây signed speed/RPM
-và kiểm sampling/measurement, không có code trong checkpoint này.
-
-Đầu ra tiếp theo: tốc độ A/B, signed wheel position, validity và evidence speed.
-Giữ các sai số calibration, nonrotation chưa rõ nguyên nhân, source/STOP gates;
-không suy ra PI/ground-motion acceptance từ nominalCPR hoặc một trial4s.
+mặt đất; không thay low-level electrical commands. M7.1B đã triển khai signed
+RPM/mps từ cửa sổ configurable 100 ms, timestamp thực, validity/freshness và named
+RIGHT/A, LEFT/B. VM-OFF observer70102 giữ nguyên; powered profile70103 gọi engine
+M7.1A, chạy từng motor≤20%/4000ms trong lease5000ms, STOP/fault ưu tiên. Final audit
+xác nhận12 accepted trials và estimator/coasting behavior; không coi đây là độ chính
+xác RPM độc lập. M7.2 dùng valid/fresh feedback và giữ mọi source/STOP/fault gates;
+không suy ra PI hoặc ground-motion acceptance từ checkpoint này.100ms window vẫn
+provisional; small post-termination count reversals/reset causes remain unresolved.
 
 ## M7.2 — Dual PI Speed Control
 

@@ -1,12 +1,20 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 07/12/2026
+**Last updated:** 08/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M7.1A — Conditional Hardware PASS: individual unloaded encoder
-calibration bench, motor A active STOP and approximate visual CPR corroboration.
-Nominal A/B CPR1400 provisionally retained; mounted wheel mapping A RIGHT/B LEFT,
-command/measurement signs−1/+1 documented. No precision calibration or ground-motion
-acceptance. Next planned M7.1B — Encoder Speed Estimation, not implemented.
+**Current focus:** M7.1 — **Conditional Hardware PASS**, final offline audit and
+checkpoint08/12/2026. Individual unloaded encoder-derived speed bench functionality;
+not independent RPM accuracy or vehicle acceptance. M7.1A conditional checkpoint
+retained; M7.1B HOST/BUILD VERIFIED; C-A stationary VM-OFF PASS; C-B12 accepted
+single-wheel trials and Final STOP/Stationary audit PASS within documented limits.
+1474 new originals from46 directories +powered flash log preserved;85 coherent
+snapshots and12 accepted complete traces verified; excluded/ambiguous data retained.
+All28 host suites normal/sanitized PASS;17 profiles build0 errors/warnings and all17
+loadable images match prior baseline. Four hardware-tested ELF identities retained.
+CPR1400/43mm remain nominal; independent RPM, power/current/sag/thermal and STOP
+latency are open. Reinitialization causes and small post-termination count reversals
+remain unresolved. **Next implementation: M7.2 Dual Motor PI Speed Control**, not
+implemented here. No physical operation/flash/command or push in final audit.
 Previous accepted M6.4C checkpoint `a91bf3434a2f7b660902b1b94e584a5b48a686e4` retained.
 **Current design:** dual motor encoders for speed control, wheel odometry and
 Motion Fault Monitor; passive caster. Independent measuring wheel / AS5600 and
@@ -35,6 +43,9 @@ Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md)
 [M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md),
 [M6.4C powered checkpoint](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md),
 [M7.1A calibration bench](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md),
+[M7.1B speed estimation](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md),
+[M7.1C-B powered speed bench and C-A evidence](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md),
+[M7.1 final audit/checkpoint](docs/testing/M7_1_FINAL_AUDIT.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -53,7 +64,7 @@ STM32F407 retains final authority over motion permission and motor control.
 
 **Protocol:** Bidirectional Grant/Epoch, Task 01 Revision 2.
 
-**Motion architecture (current design; M7.1A bench conditionally hardware verified, speed/control M7 and M8–M10 not implemented):** Dual Encoder
+**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS in individual bench scope; PI/control and M8–M10 not implemented):** Dual Encoder
 Acquisition → Calibration → Speed Estimation → Dual PI → Differential Drive;
 wheel-based odometry and Motion Fault Monitor use the two drive encoders. The
 monitor reports faults into the existing Safety FSM to STOP/inhibit both outputs;
@@ -158,7 +169,7 @@ protection adequacy remains unverified; existing source-protection gate stays.
 | M6.4A — Dual motor + dual encoder bench | CODE / HOST / BUILD VERIFIED | Dual TIM4 gate, TIM2 A32bit/TIM3 B16bit, ABI60401; later VM-OFF evidence in M6.4B |
 | M6.4B — Dual VM-OFF bench | CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders | Eight logical command terminal states, independent A/B0→4→0; post-command4/4, final STOP; no real B or dual-power acceptance |
 | M6.4C — Powered dual motor + real encoders | Conditional Hardware PASS | Eight electrical combinations across phases; A-only before B TIM3, six later combinations both real encoders; signed wraps/terminal STOP, not active-motion STOP or full model acceptance |
-| M7.1 — Encoder calibration & speed estimation | IN PROGRESS — M7.1A Conditional Hardware PASS | Nominal1400 provisionally corroborated by visual angle/count trials, A active STOP, wheel signs documented; precision CPR/RPM pending, next planned M7.1B |
+| M7.1 — Encoder calibration & speed estimation | CONDITIONAL HARDWARE PASS | M7.1A retained; B host/build; C-A stationary PASS;12 accepted individual C-B trials, active STOP/coasting and final stationary audit PASS; independent RPM/precision CPR and power/latency limits remain |
 | M7.2 /M7.3 /M7.4 | PLANNED — not implemented | Dual PI → differential drive/wheel odometry → Motion Fault Monitor |
 | M8 /M9 /M10 | PLANNED — not implemented | Front/rear obstacle monitoring → full integration → system validation |
 | Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; PI/odometry/production integration remain open |
@@ -906,20 +917,119 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
   motion and complete physical safety/production integration remain incomplete.
 - Mission commands, PC command acknowledgements and safety arbitration.
 
+### M7.1B speed implementation/verification, 07/12/2026
+
+- Baseline `08074c24169aeff5c94ed966697debe69db75fd9`, branch `feature/demo-runtime`.
+  [Design/API/tests/ABI/M7.1C plan](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md),
+  [verification record](docs/testing/evidence/M7_1B_SPEED/verification.json).
+- Portable `EncoderSpeed` uses validated signed cumulative position, timestamps,
+  validity/error/faults. 128 bounded endpoints; nearest earlier endpoint at least
+  configured 100 ms old, actual elapsed interval, float RPM/mps and exact int64
+  displacement. Nominal 1400 CPR / 43 mm; RIGHT/A sign−1, LEFT/B+1, applied once.
+- Duplicate/out-of-order time, bad samples, gaps, stale data and arithmetic errors
+  invalidate; no valid-zero substitution, no bridging old history. Fresh full
+  window required after a new baseline. Continuous stationary samples yield valid zero.
+  STOP has no estimator shortcut; no stall/stop proof from zero counts.
+- `M7_Encoder_Speed_Observation_Bench`: VM0 only, no motor command mailbox, both
+  outputs always disabled/STBY LOW/CCR1=CCR2=0. Reuses TIM2/TIM3 raw acquisition,
+  10 ms polling and existing >100 ms raw gap/fault latches; ABI 0x00070102, 240-byte frozen
+  snapshots with named raw/normalized diagnostics. Offline ELF/decoder tool only.
+- All 27 host suites PASS normal and ASan/UBSan. New core 15468 checks, fake-HAL
+  bench 9072 checks per target, 8 offline decoder tests; M7.1A 3573/3805 checks and 18
+  helper tests retained. AP/voice sandbox LSan/socket restrictions resolved by
+  unchanged host-test retries outside sandbox; new encoder profile allowlist fixed.
+- All 16 isolated target profiles build, 0 errors/warnings. All 15 old loadable
+  images equal clean M7.1A baseline. Tested VM-OFF/powered M7.1A ELF hashes remain
+  `4885306f13098297d79699985fc413bb0d34a78124a2c759a7f0488ccaa097c6` /
+  `cde963a9d78edfc757f72179d27fa43a39380f3bc97c5fded7ca83aa17439892`.
+- Unrelated IDE metadata retained as found. No commit/push, flash/reset/halt,
+  hardware/probe access or motor commands. **No speed hardware PASS.** 100 ms window,
+  float/quantization, actual timing and RPM accuracy require M7.1C evidence; PI,
+  odometry, Motion Fault Monitor and vehicle-level motion remain unimplemented.
+
+### M7.1C-A evidence and M7.1C-B implementation, 07/12/2026
+
+- [C-A archived originals/audit](docs/testing/evidence/M7_1C_A_STATIONARY/audit.json):
+  nine original files hash-verified, two240-byte frozen binary/JSON frames match;
+  IDs1/2, sequence2/4, ABI70102/profile1/VM0/init1, commanded disabled/CCR0,
+  A/B raw position/delta0, no errors, valid/fresh zero RPM/mps,100ms window/age2ms.
+  Samples13350→13597 and timestamps133500→135970ms:10ms average from firmware.
+  Real encoders retained per user; no direct GPIO measurements. Flash log is
+  archived; tested ELF SHA attribution uses user confirmation/preserved artifact,
+  not a fabricated MCU flash hash readback. Simulated quadrature speed test
+  **NOT PERFORMED**, proposed skip under demo-first; moving RPM not validated.
+- [C-B bench/procedure](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md): separate
+  `M7_Dual_Wheel_Speed_Powered_Bench`, ABI70103/profile3/allow_vm1; unchanged
+  M7.1A engine +M7.1B estimator, no new motor-control implementation. Explicit
+  individual A/B directions,≤20%,≤4000ms, unchanged5000ms lease, STOP priority,
+  timeout/fault disable, no automatic restart/BOTH/PI/vehicle-level commands.
+- Frozen336-byte snapshots expose full motor/raw/speed states. One bounded
+  RAM trace232×144 bytes +64-byte header,20ms observation and500ms after termination;
+  immutable on completion until another explicit run, no auto movements. CLI
+  captures are serialized, phase/timestamps retained; they cannot guarantee100ms
+  response capture. Historical CLI timings are not CPU-interruption/STOP-latency
+  measurements. Coast counts/speeds are retained, no STOP-forced zero.
+- All28 host suites PASS normal/ASan+UBSan; new fake-HAL bench5198 checks per
+  target and15 helper tests. All17 profiles build0 errors/warnings; all16 old
+  loadable images equal M7.1B baseline. Three tested ELFs (M7.1A off/powered and
+  C-A VM-OFF) are byte-identical. Existing source/profile isolation checks retained.
+- No commit/push, new flash/reset/halt, probe access or motor commands. Unrelated
+  IDE bytes unchanged. CODE/HOST/BUILD only for C-B; source-protection gate,
+  M6.3C deviation, installed-fuse limitations, dynamic current/VM sag/thermal,
+  STOP latency, CPR/diameter and external-reference RPM checks remain open.
+
+### M7.1 final audit/checkpoint,08/12/2026
+
+- **M7.1 Conditional Hardware PASS**, individual unloaded encoder/calibration/speed
+  bench functionality. [Final report](docs/testing/M7_1_FINAL_AUDIT.md),
+  [archive/results/verifier](docs/testing/evidence/M7_1_FINAL/README.md).
+- Preserved1474 originals from46 directories +one powered flash log, exact bytes/
+  SHA/provenance;85 frozen binary/JSON snapshots,13 complete traces (12 accepted,
+  one ambiguous),496 saved uploads/193 RAM writes audited offline. Existing C-A
+  nine-file archive remains; missing old `/tmp` sources recovered from prior
+  preserved copies. No original source removed or historical manifest overwritten.
+- Accepted matrix: four100ms pulses (+93/−85/+124/−128 counts), two500ms runs,
+  four4000ms runs and two Active STOP trials. Long-run500–3500ms/151-record means
+  A_FORWARD−40.842004, A_REVERSE+39.982025, B_FORWARD+43.146641,
+  B_REVERSE−42.899716RPM; descriptive encoder statistics, not independent accuracy.
+- Active STOP A/B total RUNNING830/819ms of3000ms, termination2,2170/2181ms before
+  deadline. Both compares0 from termination; net coast counts+60/+75, estimator
+  sustained valid zero280/260ms later. No recorded restart/fault/drop. These are
+  not STOP processing latency or independently measured stopping times.
+- Final STOP tick1301369 and stationary ticks1306515/1309411: A868/B873 stable,
+  both valid/fresh zero speed, disabled/compares0/no faults. CaptureΔ2896ms versus
+  raw sampleΔ2900ms/290 samples distinguished. STOP bit retains prior request ACK.
+- Two reportedly VM-off accidental attempts retained: second trace0→94 accounts
+  for accepted A100 baseline94, but physical cause/VM condition unresolved; first
+  trace overwritten. Extra tape-interference4000 attempt excluded. Empty generation0/
+  count0 trace not PASS. Separate S1/S2/S3 provenance groups show initialization
+  boundaries, causes unknown. Small opposite count/speed observations after outputs
+  disable are retained without asserting backlash/noise cause. Reported phone video
+  lacks reliable revolution/frame measurement and is not among archived evidence.
+- All28 host suites normal and ASan/UBSan PASS (powered5198, speed15468+9072 checks;
+  15/8 helper cases). All17 isolated builds0 errors/warnings; all17 loadable images
+  equal prior clean M7.1C-B baseline; four tested ELFs and powered BIN preserved.
+  No firmware source/configuration change in final audit; unrelated IDE excluded.
+- CPR1400/diameter43mm nominal, independent RPM accuracy, dynamic power/thermal,
+  STOP latency, missing per-run visual confirmations, no C-A manual dynamic test,
+  no PI/simultaneous loaded/ground-motion or human-carrying suitability evidence.
+  Source-protection gate, battery clarification and M6.3C deviation remain unchanged.
+  No new hardware/SWD acquisition, flash/reset/halt, motor command or push.
+
 ## 7. Current Roadmap and Next Task
 
-**Next planned: M7.1B — Encoder Speed Estimation.** M7.1A closed as Conditional
-Hardware PASS in individual unloaded bench/approximate corroboration scope.
-Use proposed nominal A/B1400CPR with wheel measurement/command normalization
-A−1/B+1 for later demo integration; validate signed speed/RPM, sampling and
-measurement behavior before closed-loop PI. No M7.1B or PI implementation here.
+**Next implementation: M7.2 — Dual Motor PI Speed Control.** M7.1 is closed as
+Conditional Hardware PASS within the final report's bench scope. Plan independent
+PI per wheel, signed normalized valid/fresh feedback, output saturation, anti-windup,
+safe integrator reset, STOP/fault priority and bounded bench tests before vehicle
+integration. No M7.2 implementation or new hardware operation in this checkpoint.
 Retain precision calibration uncertainty, discrepant/contaminated trial records,
 unresolved nonrotation observation and source/STOP/fault/inhibit requirements.
 
 | Internal milestone (not academic weeks) | Current plan/status |
 |---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS, phased bench scope |
-| M7.1 | IN PROGRESS: M7.1A Conditional Hardware PASS; M7.1B speed estimation planned, precision CPR/RPM pending |
+| M7.1 | CONDITIONAL HARDWARE PASS:12 individual C-B trials, active STOP/coasting/final stationary audited; independent accuracy and stated limitations remain |
 | M7.2 | Dual PI speed control — PLANNED; separate references/state, saturation/anti-windup, reset integral/STOP/fault |
 | M7.3 | Differential drive & wheel odometry — PLANNED; continuous translation/angle turn, measured diameter/track width,90° calibration |
 | M7.4 | Motion Fault Monitor — PLANNED; grace/persistence/empirical thresholds, fault→existing Safety, inhibit both/no restart |
@@ -940,7 +1050,7 @@ Battery supplier-advertised protections do not establish discharge-current/path
 adequacy. Installed3A fuse/switch/capacitor are reported, but coordination/dynamic
 protection suitability remain unverified.
 Keep M6.3C procedural deviation and powered helpers unchanged. No automatic flash,
-SWD write, motor trigger or push. M7.1B is planned only after this checkpoint.
+SWD write, motor trigger or push. Future physical operations require separate authorization; M7.2 is planned only.
 
 ## 8. Evidence Rules
 

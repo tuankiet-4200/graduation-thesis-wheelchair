@@ -25,7 +25,7 @@ for vm,name in enumerate(names):
         if f.name not in {'system_stm32f4xx.c','syscalls.c','sysmem.c'}:
             assert 'Src/'+f.name in entries['Core'].get('excluding').split('|')
 for name,c in new.items():
-    if name not in names:
+    if name not in names + ['M7_Dual_Wheel_Speed_Powered_Bench']:
         assert not any(e.get('name') == 'M7CalibrationBench' for e in c.findall('.//sourceEntries/entry'))
 for folder in ['Core','M6Bench','M6EncoderBench','M6DualBench','M6MotorEncoderBench']:
     for f in (project/folder).rglob('*'):

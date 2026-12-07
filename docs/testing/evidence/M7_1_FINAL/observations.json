@@ -1,0 +1,40 @@
+{
+  "audit_date": "2026-12-08",
+  "operator_reported": {
+    "physical_static_checks": "STBY, both PWM and direction outputs approximately0V; logic\u22483.3V, VM\u22485V; acceptable reported, no numerical instrument logs",
+    "first_two_100ms_attempts": "VM reportedly unintentionally disabled; retained as ambiguous, not stationary VM-OFF PASS",
+    "excluded_4000ms_attempt": "Adhesive tape reportedly mechanically interfered; unique extra A_FORWARD4000 source qlram7fb excluded. Logs do not independently prove tape interference.",
+    "video": "Phone video reported for accepted A_FORWARD4000; movement approximately video2.0\u20136.5s. No reliable independent revolution/frame count; no video file found in supplied acquisition directories, not archived.",
+    "visual_scope": "Physical visual observations were not separately confirmed for every accepted run"
+  },
+  "limitations": [
+    "CPR1400 nominal, approximate corroboration rather than precise independent calibration",
+    "Independent quantitative RPM accuracy not established",
+    "No archived phone video or reliable video-based revolution/RPM measurement",
+    "Dynamic current, VM sag, thermal behavior and complete protection adequacy not comprehensively measured",
+    "Exact STOP processing latency not measured",
+    "Sustained valid zero is an estimator observation, not independently measured physical stopping time",
+    "Initialization/reset causes unknown; provenance groups cannot be merged into globally unique generations",
+    "Excluded, missing and ambiguous attempts retained",
+    "Visual observations not separately confirmed for every accepted run",
+    "C-A manual dynamic quadrature speed testing NOT PERFORMED",
+    "No PI, simultaneous loaded-wheel operation or ground-motion validation",
+    "Encoder-derived motion is not an independent redundant measurement",
+    "No evidence establishes suitability for a human-carrying wheelchair",
+    "Small post-termination opposite count steps/speed sign changes exist; cause not established, no backlash/noise diagnosis asserted"
+  ],
+  "power_context": "Supplier advertises integrated charge/discharge/short-circuit protection; overcurrent threshold/continuous discharge/path adequacy remain unverified. Existing3A fuse/main switch/capacitor and source gate/deviation retained.",
+  "future_motion_mapping": {
+    "forward": [
+      "A_REVERSE",
+      "B_FORWARD"
+    ],
+    "backward": [
+      "A_FORWARD",
+      "B_REVERSE"
+    ],
+    "pivot_left": "BOTH_NN",
+    "pivot_right": "BOTH_PP",
+    "scope": "Derived vehicle convention only; M7.1C tests individual motors, powered speed bench rejects BOTH; no ground movement acceptance"
+  }
+}
