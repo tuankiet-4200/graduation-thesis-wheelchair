@@ -1,6 +1,6 @@
 # Kiến trúc hệ thống hiện hành
 
-**Cập nhật04/12/2026 — DR-2026-12-04 CURRENT.**
+**Cập nhật07/12/2026 — DR-2026-12-04 CURRENT.**
 [Design decisions](DESIGN_DECISIONS.md), [roadmap](IMPLEMENTATION_ROADMAP.md),
 [status/evidence](../../PROJECT_STATUS.md), [hardware/BOM](../hardware/CURRENT_HARDWARE_BOM.md).
 Phần Task01 Revision2 bên dưới là lịch sử; các mô tả bánh đo/AS5600 và Voice
@@ -50,7 +50,7 @@ không dùng local bench command làm bằng chứng end-to-end Grant/Epoch.
 
 | Thành phần | Trách nhiệm | Mức hiện tại |
 |---|---|---|
-| Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF conditional hardware acceptance |
+| Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF, M6.4C real dual bench conditional evidence theo phase |
 | Encoder Calibration | CPR thực, dấu motor/encoder, trái/phải sau lắp khung | M7.1 PLANNED |
 | Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1 PLANNED |
 | Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 PLANNED |
@@ -78,11 +78,14 @@ pull-down, PD12/PD13 AF2 TIM4_CH1/2, A PA0/PA1 AF1 TIM2, B PA6/PA7 AF2 TIM3.
 Không đổi GPIO/.ioc/clock. Header index/onboard loading không suy ra từ AF.
 TIM4 cấu hình20kHz PSC0/ARR799 trên bench16MHz, cap20%/100ms; chưa đo waveform.
 
-M6.4C IN PROGRESS: motor A/B nối driver, A encoder nối TIM2, B encoder đang ở
-analyzer series1kΩ, chưa nối TIM3. VM rời trong boot/stationary đã ghi. Nguồn
-GreatPower2S1P2000mAh/LM2596≈5V không tải, switch đã lắp; dual-current/rail/driver/
-protection adequacy vẫn mở. Giữ source gate, battery clarification và deviation
-M6.3C. Switch không tự là overcurrent protection; không có fuse ngoài đã lắp.
+[M6.4C07/12](../testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md) đóng với Conditional
+Hardware PASS: A-only trước B TIM3, sau đó B-only/bốn BOTH với real A TIM2/B TIM3.
+B HIGH3.29V/LOW≈0.01V và dynamic quadrature observed; topology/CPR chưa xác minh.
+Nguồn GreatPower2S1P2000mAh/LM2596 nominal5V, separate logic/common GND;3A inline
+fuse gần pin dương, switch,470µF/16V near VM/GND reported installed, source
+confirmation trước powered commands. Dynamic current/sag/thermal/fuse coordination
+và battery threshold chưa đo. Giữ source gate và deviation M6.3C. Terminal STOP
+khi stationary không chứng minh active STOP; M7.1 calibration/speed planned only.
 
 ## 4. Voice và giới hạn đo chuyển động
 

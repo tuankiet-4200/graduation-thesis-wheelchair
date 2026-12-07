@@ -33,9 +33,10 @@ trong10s; STOP ngay không xác nhận. Không thay đổi module/protocol Voice
 M6.4B hoàn thành với **CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands +
 Independent Simulated Quadrature Encoders**, commit
 `fc871e9711a0fcc9b247953cded885fa5541fed0`.
-M6.4C **IN PROGRESS**: powered profile đã flash/verify, boot/stationary với VM
-rời; encoder B đang nối analyzer, chưa nối TIM3, chưa powered motion M6.4C.
-Nguồn/driver/protection và tín hiệu thật B vẫn là điều kiện trước powered testing.
+M6.4C **Conditional Hardware PASS**07/12: powered dual bench và real encoder
+feedback theo các phase; A-only trước khi B nối TIM3, sáu tổ hợp sau dùng cả hai
+encoder. Không phải active-motion STOP hoặc full chassis acceptance. Next planned:
+M7.1 Encoder Calibration & Speed Estimation; không triển khai trong checkpoint.
 M7–M10 PLANNED, chưa triển khai; kết quả bench không phải full model acceptance.
 
 - [Project status và checkpoint](PROJECT_STATUS.md).
@@ -43,7 +44,8 @@ M7–M10 PLANNED, chưa triển khai; kết quả bench không phải full model
 - [Design decisions / superseded scope](docs/architecture/DESIGN_DECISIONS.md).
 - [Roadmap M6.4C–M10](docs/architecture/IMPLEMENTATION_ROADMAP.md).
 - [Hardware, BOM và purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md).
-- [M6.4C progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
+- [M6.4C checkpoint/evidence](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
+- [M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
 - [Requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).
 
 Tài liệu Task01 và báo cáo M6 cũ giữ làm lịch sử. Các tham chiếu bánh đo/AS5600

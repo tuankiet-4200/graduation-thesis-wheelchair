@@ -1,3 +1,9 @@
+> **Checkpoint07/12/2026:** M6.4C đã đóng với **Conditional Hardware PASS**;
+> [báo cáo/evidence hiện hành](M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
+> Nội dung04/12 bên dưới giữ nguyên làm lịch sử. Hai thư mục early boot/idle và
+> flash log được review04/12 hiện không còn; không tái tạo originals từ giá trị
+> đã ghi. Latest phase real B đã nối TIM3; M7.1 là mốc kế hoạch tiếp theo.
+
 # M6.4C — Powered Dual Motor + Real Encoders: IN PROGRESS
 
 04/12/2026 · baseline M6.4B `fc871e9711a0fcc9b247953cded885fa5541fed0`.

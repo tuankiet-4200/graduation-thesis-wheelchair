@@ -1,11 +1,12 @@
 # Roadmap triển khai hiện hành
 
-04/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
+07/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
 [trạng thái/evidence](../../PROJECT_STATUS.md) · [BOM](../hardware/CURRENT_HARDWARE_BOM.md).
 
 Các mốc dưới đây là mốc kỹ thuật nội bộ, không phải số tuần học thuật. M1–M6.4B
 giữ nguyên checkpoint và giới hạn đã ghi. M6.4B hoàn thành trong phạm vi conditional
-VM-OFF simulated inputs; M6.4C IN PROGRESS. M7–M10 **PLANNED, chưa triển khai**.
+VM-OFF simulated inputs; M6.4C **Conditional Hardware PASS** theo phase bench.
+Next planned: **M7.1 — Encoder Calibration & Speed Estimation**. M7–M10 chưa triển khai.
 
 Chiến lược: chức năng chính → tích hợp phần cứng → kiểm thử có evidence → sửa lỗi
 chức năng/an toàn → tối ưu khi mô hình ổn định. Có thể chuẩn bị các module độc
@@ -13,7 +14,7 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 
 | Mốc | Đầu ra chính | Điều kiện trước khi kết thúc mốc |
 |---|---|---|
-| M6.4C | Powered dual motor + real encoders | B điện tương thích/TIM3 thực, nguồn/driver/bảo vệ, thử A/B/tổ hợp/STOP có evidence |
+| M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS | Tám tổ hợp qua nhiều phase, sáu phase commands cuối có real dual encoders; terminal STOP, limits/evidence trong checkpoint |
 | M7.1 | Encoder calibration & speed estimation | Dấu/CPR thực, thời gian mẫu, tốc độ và validity A/B có dữ liệu |
 | M7.2 | Dual PI speed control | Tuning từng bánh, saturation/anti-windup, STOP/fault/reversal có kiểm thử |
 | M7.3 | Differential drive & wheel odometry | Kích thước thực, mapping trái/phải, continuous translation/quay90° và sai số đo ngoài |
@@ -24,17 +25,17 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 
 ## M6.4C — Powered Dual Motor + Real Encoders
 
-Ưu tiên hoàn thành trước điều khiển tốc độ. Giữ profile powered hiện có và giới
-hạn bench20%/100ms, STOP/timeout/no-restart. Kiểm chứng HIGH/dynamic quadrature và
-topology/pulls encoder B trước nối PA6/PA7; tích hợp B vào TIM3. Nguồn, LM2596,
-TB6612 module, dây, điểm ngắt và bảo vệ phải có đánh giá cho tải hai motor trước
-powered testing; pin có quảng cáo bảo vệ không thay thế đánh giá đó.
+Đã hoàn tất trong scope **Conditional Hardware PASS**07/12/2026:
+A-only +96/−106 trước khi B nối TIM3; sau đó B-only và bốn BOTH combinations
+với hai encoder thật, signed modular crossings và final STOP khi đã đứng yên.
+Không coi tám commands đều có hai encoder thật hoặc STOP này là active-motion test.
+[Checkpoint/evidence](../testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
 
-Sau khi các điều kiện điện/nguồn đạt: kiểm powered idle, A riêng, B riêng, cả hai,
-tổ hợp chiều và phản hồi encoder độc lập, STOP và trạng thái cuối. Thu waveform/
-pulse duration nếu có thiết bị đo; ghi rõ mục chưa đo. Lưu evidence và checkpoint
-đúng acceptance thực tế. Boot/stationary với VM rời không phải powered idle.
-[Tiến độ hiện có](../testing/M6_4C_POWERED_DUAL_PROGRESS.md).
+Giữ20%/100ms cấu hình, STOP/timeout/no-restart và source-protection gate.3A fuse,
+switch,470µF/16V được ghi nhận đã lắp; current/sag/thermal/coordination chưa đo.
+Topology/CPR/RPM/chassis sign, active STOP/PWM timing còn mở; forward raw và một
+số early originals thiếu như report, không bổ sung dữ liệu giả. Các giới hạn
+này đi cùng những lượt hiệu chuẩn/thử nghiệm tiếp theo, không coi nguồn đã chứng nhận.
 
 ## M7.1 — Encoder Calibration & Speed Estimation
 

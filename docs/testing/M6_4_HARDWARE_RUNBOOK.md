@@ -1,3 +1,9 @@
+> **Checkpoint07/12/2026:** [M6.4C — Conditional Hardware PASS](M6_4C_DUAL_MOTOR_ENCODER_POWERED.md)
+> với tám tổ hợp qua nhiều phase, sáu tổ hợp cuối real dual encoders. Final STOP
+> ở stationary; current/fuse coordination/PWM timing chưa đo. Thông tin tiến độ
+> và các từ future/not run bên dưới là lịch sử lúc chuẩn bị runbook. M7.1 planned,
+> source-protection gate và giới hạn20%/100ms/STOP/timeout giữ nguyên.
+
 > **Progress update04/12/2026:** M6.4B checkpoint hoàn thành trong scope đã ghi;
 > M6.4C hiện **IN PROGRESS**, powered profile đã flash/verify và boot/stationary
 > với VM physically disconnected. Xem [actual progress](M6_4C_POWERED_DUAL_PROGRESS.md).

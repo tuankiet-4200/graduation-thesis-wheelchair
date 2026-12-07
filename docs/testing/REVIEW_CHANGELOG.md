@@ -90,7 +90,7 @@ revision này đối chiếu phần dẫn đã lưu, không tuyên bố mở/đ�
 | R-02 model/glove | Mô hình, hai bánh dẫn động + passive caster; Hand IMU hiện hữu | Khung/caster tồn kho chưa xác minh; model validation M10 |
 | R-03 Voice tiếng Việt trong nguồn gốc | English only, giữ module Voice hiện có; xác nhận10s, STOP ngay không xác nhận; exclusive HAND/VOICE | Khác ngôn ngữ so với mô tả gốc; UDP inhibited chưa chứng minh authorized motion; CV-VOICE ở current test plan |
 | R-04 sáu mức mét/90° | Forward/backward continuous, không tham số mét trong Voice; angle turn mặc định90° | Sáu khoảng cách không là Voice scope hiện hành. M7.3/M10 đo ngoài displacement/turn, CV-ODOM; không đổi protocol trong revision này |
-| R-05 speed/PI/encoder | Hai encoder tích hợp, TIM2/TIM3, dual PI, wheel odometry | Real A có conditional evidence; dual simulated VM-OFF M6.4B; M6.4C chưa real-B powered integration; M7.1–M7.3 planned |
+| R-05 speed/PI/encoder | Hai encoder tích hợp, TIM2/TIM3, dual PI, wheel odometry | M6.4B simulated VM-OFF; M6.4C07/12 conditional powered bench: A-only trước B TIM3, sáu commands sau real dual; actual CPR/RPM/PI/chassis chưa kiểm chứng, M7.1–M7.3 planned |
 | R-06 measuring-wheel discrepancy | **SUPERSEDED** trong triển khai: passive caster, bỏ AS5600/nhánh riêng; Motion Fault Monitor dựa command/PWM/drive-encoder | Không đáp ứng phép đo độc lập hoặc independent slip detection cũ. M7.4 planned; CV-MOTION kiểm feedback faults, không phải AT05 bánh đo độc lập |
 | R-07 front/rear obstacles | Giữ cả hai phía, validity/timeout→Safety | Inventory/model chưa xác minh; M8 planned, CV-OBSTACLE |
 | R-08/R-09 authority/STOP/faults | Giữ Grant Engine/Command Manager/Safety FSM, validation/timeout/inhibit/no auto-resume | Không suy yếu guard; full-system STOP/recovery và independent interlock còn mở; CV-SAFETY |
@@ -101,7 +101,8 @@ ENCODER_DATA_FAULT là chức năng dự kiến, chưa enum/implementation. M7.4
 startup/stopping grace, empirical threshold/persistence; zero counts không đủ
 chẩn đoán kẹt hoặc mất encoder. Wheel odometry chịu slip/geometric/backlash drift.
 [Current validation plan](INTEGRATION_TEST_PLAN.md#current-validation-plan) quy
-định các nhóm thử thay phạm vi cũ; tất cả nhóm mới đều PLANNED, chưa chạy.
+định các nhóm thử thay phạm vi cũ; CV-DUAL có conditional evidence M6.4C,
+các nhóm M7–M10 vẫn PLANNED/chưa chạy.
 
 Đã đọc/đối chiếu: AGENTS, PROJECT_STATUS, README, architecture/Safety/protocol,
 Voice UDP, Task01 traceability/test plan, báo cáo tiến độ16/11, audit M6/encoder/
@@ -109,3 +110,14 @@ dual, checkpoint M6.3/M6.4B, runbook và Hand D4.1 hardware notes. Nguồn hiệ
 được định danh trong design log. Không tìm thấy BOM/purchase list riêng trước
 revision này; [CURRENT_HARDWARE_BOM](../hardware/CURRENT_HARDWARE_BOM.md) là nguồn
 hiện hành mới. Các báo cáo M6 lịch sử và toàn bộ archive giữ nguyên.
+
+
+### M6.4C evidence update — 07/12/2026
+
+[Checkpoint](M6_4C_DUAL_MOTOR_ENCODER_POWERED.md): Conditional Hardware PASS
+cho powered dual bench/real feedback trong cấu hình theo phase. R05 được bổ sung
+signed net counts và modular zero crossings; không coi là CPR/RPM accuracy hoặc
+closed-loop PI. R09 có final stationary STOP, chưa active-motion STOP. R10/R11
+có486 originals/34 coherent snapshots, missing originals liệt kê và25 host suites/
+13 target builds mới. Không thay yêu cầu gốc hoặc suy ra full-system acceptance.
+M7.1 Encoder Calibration & Speed Estimation là mốc kế hoạch tiếp theo, chưa triển khai.

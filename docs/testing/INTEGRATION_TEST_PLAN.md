@@ -128,14 +128,14 @@ Mỗi lượt ghi Test ID, ngày, commit/build, cấu hình, đầu vào, expect
 
 ## Current validation plan
 
-04/12/2026 · thiết kế hai encoder/passive caster; **PLANNED — chưa chạy** đối
-với các nhóm mới dưới đây. Không sửa/kế thừa PASS từ các hàng lịch sử. M6.4B
-conditional simulated VM-OFF và [M6.4C partial progress](M6_4C_POWERED_DUAL_PROGRESS.md)
-giữ nguyên scope; các ca powered tiếp theo vẫn phải đạt source-protection gate.
+Cập nhật07/12/2026 · thiết kế hai encoder/passive caster. M6.4B giữ conditional
+simulated scope; [M6.4C checkpoint](M6_4C_DUAL_MOTOR_ENCODER_POWERED.md) có Conditional
+Hardware PASS theo phase bench. Các nhóm M7–M10 vẫn PLANNED/chưa chạy; không kế
+thừa PASS ngoài scope. Source gate vẫn áp dụng cho các lượt powered tiếp theo.
 
 | Nhóm | Mốc | Kiểm tra và evidence cần có |
 |---|---|---|
-| CV-DUAL | M6.4C | B HIGH/dynamic/topology/compatibility→TIM3; powered idle/A-only/B-only/both/directions/STOP khi điện/nguồn đạt; frozen before/after, waveform nếu đo được, rail/current và giới hạn |
+| CV-DUAL | M6.4C Conditional Hardware PASS | Eight commands across phases, sáu cuối real dual, signed crossings/final stationary STOP; topology/active STOP/PWM/current/sag/thermal vẫn mở; không coi A-only là dual-real test |
 | CV-CAL | M7.1 | Signed A/B, actual CPR nhiều vòng/hai chiều, trái/phải sau lắp, delta_t/validity/gap/wrap arithmetic; RPM/linear speed đối chiếu đo |
 | CV-PI | M7.2 | Reference/measured/PWM, step response, saturation/anti-windup/integral reset, safe reversal, faults/no restart; threshold từ dữ liệu |
 | CV-ODOM | M7.3 | Đo diameter/track width, continuous forward/backward, left/right90°, thước/mốc góc ngoài hệ thống, sai số/repeatability/sàn; không dùng odometry làm ground truth |
