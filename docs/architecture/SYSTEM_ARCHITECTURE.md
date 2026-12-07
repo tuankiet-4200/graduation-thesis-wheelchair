@@ -51,8 +51,8 @@ không dùng local bench command làm bằng chứng end-to-end Grant/Epoch.
 | Thành phần | Trách nhiệm | Mức hiện tại |
 |---|---|---|
 | Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF, M6.4C real dual bench conditional evidence theo phase |
-| Encoder Calibration | CPR thực, dấu motor/encoder, trái/phải sau lắp khung | M7.1 PLANNED |
-| Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1 PLANNED |
+| Encoder Calibration | CPR/sign/wheel convention | M7.1A Conditional Hardware PASS, nominal1400 provisionally corroborated; precision/repeatability pending |
+| Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1B PLANNED, not implemented |
 | Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 PLANNED |
 | Differential Drive Controller | Motion intent→wheel references, continuous translation/angle turn | M7.3 PLANNED |
 | Wheel-based Odometry | Ước lượng displacement/yaw từ hai bánh dẫn động | M7.3 PLANNED |
@@ -76,7 +76,9 @@ trực tiếp khi hai reference khác nhau. Chi tiết ở roadmap M7.4.
 Giữ mapping hiện có: PD0/PD1 AIN1/2, PD3/PD4 BIN1/2, PD2 shared STBY với10kΩ
 pull-down, PD12/PD13 AF2 TIM4_CH1/2, A PA0/PA1 AF1 TIM2, B PA6/PA7 AF2 TIM3.
 Không đổi GPIO/.ioc/clock. Header index/onboard loading không suy ra từ AF.
-TIM4 cấu hình20kHz PSC0/ARR799 trên bench16MHz, cap20%/100ms; chưa đo waveform.
+TIM4 cấu hình20kHz PSC0/ARR799 trên bench16MHz; M6 cap20%/100ms giữ nguyên.
+M7.1A isolated calibration mặc định100ms, range1..4000ms, duty≤20%, toàn run trong
+ENABLE5000ms; chưa đo độc lập waveform.
 
 [M6.4C07/12](../testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md) đóng với Conditional
 Hardware PASS: A-only trước B TIM3, sau đó B-only/bốn BOTH với real A TIM2/B TIM3.
@@ -100,9 +102,22 @@ Source PC được tài liệu V5.2 dẫn ở commit16db48ab; repo hiện không
 `tools/voice`, vì vậy không tuyên bố đã đọc lại implementation PC trong revision này.
 
 Wheel odometry không phải phép đo thân xe độc lập. Slip, đường kính, track width,
-backlash, biến dạng bánh và sai số tích lũy ảnh hưởng estimate. 1400CPR hiện là
-calculated value, bánh≈43mm inventory/44mm supplier chưa là calibration. Cần đo
+backlash, biến dạng bánh và sai số tích lũy ảnh hưởng estimate.1400CPR là nominal,
+được M7.1A củng cố tạm thời bằng visual angle/counts, chưa precision calibration;
+bánh≈43mm inventory/44mm supplier chưa được đo calibration. Cần đo
 ngoài khi đánh giá displacement/90°; không có independent slip detection.
+
+### Mounted wheel convention — M7.1A evidence
+
+[M7.1A](../testing/M7_1A_ENCODER_CALIBRATION_BENCH.md) đóng Conditional Hardware
+PASS trong individual unloaded bench. A=RIGHT, B=LEFT; A electrical FORWARD là
+wheel vehicle-backward, A REVERSE vehicle-forward; B FORWARD vehicle-forward.
+Command/encoder normalization dự kiến A−1/B+1, không đổi raw electrical semantics.
+Derived vehicle forward=(A_REVERSE,B_FORWARD), backward=(A_FORWARD,B_REVERSE),
+pivot-left=(REVERSE,REVERSE), pivot-right=(FORWARD,FORWARD) chưa thử trên mặt đất.
+NominalCPR1400 A/B được giữ tạm cho demo; precision repeats, tốc độ/RPM và temporary
+A nonrotation chưa rõ nguyên nhân vẫn mở. Powered A active STOP có quan sát và
+firmware total-run478ms, không phải STOP processing latency. M7.1B chưa triển khai.
 
 ## 5. Nguồn tham chiếu hiện hành và lịch sử
 

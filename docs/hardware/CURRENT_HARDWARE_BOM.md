@@ -12,6 +12,7 @@ FROM CURRENT DESIGN = không còn phục vụ thiết kế hiện hành, không 
 Một linh kiện có thể vừa OWNED vừa IN USE; sở hữu không chứng minh suitability.
 
 Căn cứ: cập nhật phần cứng04/12, [M6.4C checkpoint](../testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md),
+[M7.1A audit](../testing/M7_1A_ENCODER_CALIBRATION_BENCH.md),
 [dated progress](../testing/M6_4C_POWERED_DUAL_PROGRESS.md),
 [M6.4B](../testing/M6_4B_DUAL_MOTOR_ENCODER_VM_OFF.md),
 [audit02/12](M6_STM32_MOTOR_BRINGUP_AUDIT.md#hàng-đã-có-và-số-đo-thật),
@@ -25,7 +26,7 @@ hàng trước chuyển thành danh sách mua; không chọn model cảm biến 
 |---|---:|---|
 | STM32F407VET6 / STM32_F4VE | 1 | OWNED / IN USE, điều khiển trung tâm và bench |
 | ESP32 | 2 | OWNED / IN USE ở Hand/Bridge; chưa full-system motion acceptance |
-| GA12-N20 có encoder | 2 | OWNED / IN USE, motor A/B nối driver; real A→TIM2 và real B→TIM3 trong phase dual07/12 |
+| GA12-N20 có encoder | 2 | OWNED / IN USE, motor A=RIGHT/B=LEFT đã gá đối diện trên chassis; A→TIM2/B→TIM3, low-level electrical meaning giữ nguyên |
 | Bánh dẫn động | 2 | OWNED, khoảng43mm theo inventory; tài liệu supplier trước ghi44mm, đường kính thực chưa đo |
 | TB6612FNG | 1 | OWNED / IN USE; dual-load/current/thermal adequacy chưa xác minh |
 | GreatPower 2S1P 2000mAh | 1 | OWNED / IN USE trong hệ nguồn; receipt pin đã xác nhận, không còn pending |
@@ -47,7 +48,7 @@ hàng trước chuyển thành danh sách mua; không chọn model cảm biến 
 | DSN6000AUD | STATUS UNVERIFIED | Repo chỉ ghi chưa xác nhận nhận hàng; tình trạng đặt/đang giao chưa đủ bằng chứng. Không coi có sẵn, không tự đặt lại |
 | Đơn hàng khác | Chưa có đơn ORDERED / PENDING DELIVERY nào được xác nhận trong nguồn đã đọc | Kiểm thông tin đơn trước gán trạng thái này |
 | Passive caster/support wheel1 chiếc | STATUS UNVERIFIED | Giữ trong thiết kế; kiểm bánh có sẵn có phù hợp làm caster không, không mặc định bánh đo cũ đã có |
-| Chassis/frame và vật liệu | STATUS UNVERIFIED | Khung chưa hoàn chỉnh; kích thước/lỗ gá/track width còn mở |
+| Chassis/frame và vật liệu | Chassis motor mounting đã xác nhận; hoàn thiện/geometry STATUS UNVERIFIED | A RIGHT/B LEFT; không suy ra caster hoàn chỉnh hoặc ground-motion validation |
 | Cảm biến khoảng cách trước/sau2 chiếc | STATUS UNVERIFIED | Chưa xác nhận receipt/model/interface; không chốt model/GPIO |
 | Dây, terminal blocks/connectors và tụ dự phòng | STATUS UNVERIFIED | Bulk470µF/16V đã lắp không chứng minh đủ tồn kho/rating toàn mô hình |
 | Ốc, đai ốc, standoffs | STATUS UNVERIFIED | Kiểm kê theo gá/khung thực |
@@ -85,12 +86,20 @@ cơ cấu ép/lò xo duy trì tiếp xúc; phụ kiện I2C và linh kiện ch�
 | Net | MCU / cấu hình hiện có | Phạm vi kiểm chứng |
 |---|---|---|
 | AIN1/AIN2 | PD0/PD1 | Các checkpoint motor A trước |
-| BIN1/BIN2 | PD3/PD4 | M6.4C powered B observed, không phải chassis direction calibration |
+| BIN1/BIN2 | PD3/PD4 | M6.4C powered B; M7.1A mounted wheel B LEFT, sign+1, chưa ground-motion validation |
 | Shared STBY | PD2 + external10kΩ xuống GND | VM-OFF endpoint≈0V; giữ pull-down |
 | PWMA/B | PD12/PD13 AF2 TIM4_CH1/2 | Profile PSC0/ARR799,20kHz cấu hình; waveform chưa đo |
 | Encoder A | PA0/PA1 AF1 TIM2,32bit | M6.3C real counts; hiện nối A |
 | Encoder B | PA6/PA7 AF2 TIM3,16bit | M6.4C real B count/direction và16bit zero crossing observed |
 | Real B analyzer preliminary phase | C1/C2→Logic Analyzer CH1/CH2 qua series1kΩ trước real TIM3 phase | LOW≈0.01V/HIGH3.29V reported; dynamic/opposite phase observed, topology chưa xác minh |
+
+M7.1A mounted-wheel mapping: A RIGHT command/encoder normalization−1, B LEFT+1;
+A electrical FORWARD wheel vehicle-backward, B electrical FORWARD vehicle-forward.
+NominalCPR1400 mỗi motor provisionally corroborated bằng góc quan sát/count, không
+đo chính xác. Mapping/nominal phục vụ M7.1B/M7.2/M7.3 sau; không đổi pin/wiring,
+không xác nhận whole-vehicle forward/pivot trên đất, không bổ sung linh kiện.
+Unloaded single-motor runs tới4000ms không chứng nhận continuous-load/thermal
+hoặc source-current adequacy; giữ power/source gate và unresolved A nonrotation.
 
 Không gán header index/GPIO mới. Nhánh I2C riêng cho AS5600 loại khỏi kế hoạch,
 không giải phóng hoặc tái gán firmware pin/bus đang dùng trong task tài liệu.

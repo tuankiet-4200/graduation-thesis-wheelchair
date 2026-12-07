@@ -37,13 +37,18 @@ M6.4C **Conditional Hardware PASS**07/12: powered dual bench và real encoder
 feedback theo các phase; A-only trước khi B nối TIM3, sáu tổ hợp sau dùng cả hai
 encoder. Không phải active-motion STOP hoặc full chassis acceptance. Next planned:
 M7.1 Encoder Calibration & Speed Estimation; không triển khai trong checkpoint.
-M7–M10 PLANNED, chưa triển khai; kết quả bench không phải full model acceptance.
+M7.1A **Conditional Hardware PASS**: single-motor bench, A active STOP và visual
+CPR corroboration; nominal1400 A/B, chưa precision calibration. A RIGHT/B LEFT,
+normalization command/encoder−1/+1 được ghi cho tích hợp sau, không đổi electrical
+semantics. Next planned M7.1B Encoder Speed Estimation; chưa triển khai, chưa
+full vehicle motion/speed-control acceptance.
 
 - [Project status và checkpoint](PROJECT_STATUS.md).
 - [Kiến trúc hiện hành](docs/architecture/SYSTEM_ARCHITECTURE.md).
 - [Design decisions / superseded scope](docs/architecture/DESIGN_DECISIONS.md).
 - [Roadmap M6.4C–M10](docs/architecture/IMPLEMENTATION_ROADMAP.md).
 - [Hardware, BOM và purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md).
+- [M7.1A calibration bench](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md).
 - [M6.4C checkpoint/evidence](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
 - [M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
 - [Requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).

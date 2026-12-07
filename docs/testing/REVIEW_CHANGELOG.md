@@ -90,7 +90,7 @@ revision này đối chiếu phần dẫn đã lưu, không tuyên bố mở/đ�
 | R-02 model/glove | Mô hình, hai bánh dẫn động + passive caster; Hand IMU hiện hữu | Khung/caster tồn kho chưa xác minh; model validation M10 |
 | R-03 Voice tiếng Việt trong nguồn gốc | English only, giữ module Voice hiện có; xác nhận10s, STOP ngay không xác nhận; exclusive HAND/VOICE | Khác ngôn ngữ so với mô tả gốc; UDP inhibited chưa chứng minh authorized motion; CV-VOICE ở current test plan |
 | R-04 sáu mức mét/90° | Forward/backward continuous, không tham số mét trong Voice; angle turn mặc định90° | Sáu khoảng cách không là Voice scope hiện hành. M7.3/M10 đo ngoài displacement/turn, CV-ODOM; không đổi protocol trong revision này |
-| R-05 speed/PI/encoder | Hai encoder tích hợp, TIM2/TIM3, dual PI, wheel odometry | M6.4B simulated VM-OFF; M6.4C07/12 conditional powered bench: A-only trước B TIM3, sáu commands sau real dual; actual CPR/RPM/PI/chassis chưa kiểm chứng, M7.1–M7.3 planned |
+| R-05 speed/PI/encoder | Hai encoder tích hợp, TIM2/TIM3, dual PI, wheel odometry | M6.4B simulated VM-OFF; M6.4C07/12 conditional powered bench: A-only trước B TIM3, sáu commands sau real dual; M7.1A nay conditional unloaded bench, nominal1400 visual corroboration và mounted-wheel signs; precisionCPR/RPM/PI/ground chassis motion chưa kiểm chứng, M7.1B–M7.3 planned |
 | R-06 measuring-wheel discrepancy | **SUPERSEDED** trong triển khai: passive caster, bỏ AS5600/nhánh riêng; Motion Fault Monitor dựa command/PWM/drive-encoder | Không đáp ứng phép đo độc lập hoặc independent slip detection cũ. M7.4 planned; CV-MOTION kiểm feedback faults, không phải AT05 bánh đo độc lập |
 | R-07 front/rear obstacles | Giữ cả hai phía, validity/timeout→Safety | Inventory/model chưa xác minh; M8 planned, CV-OBSTACLE |
 | R-08/R-09 authority/STOP/faults | Giữ Grant Engine/Command Manager/Safety FSM, validation/timeout/inhibit/no auto-resume | Không suy yếu guard; full-system STOP/recovery và independent interlock còn mở; CV-SAFETY |
@@ -121,3 +121,19 @@ closed-loop PI. R09 có final stationary STOP, chưa active-motion STOP. R10/R11
 có486 originals/34 coherent snapshots, missing originals liệt kê và25 host suites/
 13 target builds mới. Không thay yêu cầu gốc hoặc suy ra full-system acceptance.
 M7.1 Encoder Calibration & Speed Estimation là mốc kế hoạch tiếp theo, chưa triển khai.
+
+
+### M7.1A evidence update — 07/12/2026
+
+[Checkpoint/report](M7_1A_ENCODER_CALIBRATION_BENCH.md),
+[862 originals/60 coherent captures](evidence/M7_1A_CALIBRATION/README.md):
+Conditional Hardware PASS, isolated individual unloaded bench. R05 có approximate
+visual CPR corroboration, nominal1400 A/B, mounted A RIGHT/B LEFT và future
+command/encoder signs−1/+1; không phải precision/repeated calibration hoặc speed
+regulation. A2000 excluded do possible handling, B1000 discrepant và A nonrotation
+root cause chưa rõ đều giữ lại. R09 có powered A active STOP (478ms total run,
+không đo STOP latency); không gán B active STOP hoặc full-system safety PASS.
+Derived vehicle command mapping chưa chạy trên mặt đất. R10/R11 có fresh26-suite
+normal/sanitizer,15 builds và đầy đủ manifest; hai failed erase flash logs giữ riêng.
+Original requirements/history không sửa; M7.1B Encoder Speed Estimation planned,
+chưa triển khai, calibration uncertainty và source protections tiếp tục áp dụng.

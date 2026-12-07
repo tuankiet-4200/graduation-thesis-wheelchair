@@ -25,7 +25,7 @@ for src in (project / "Core/Src").glob("*.c"):
     if src.name not in {"system_stm32f4xx.c", "syscalls.c", "sysmem.c"}:
         assert "Src/" + src.name in entries["Core"].get("excluding").split("|"), src
 for name, config in configs(current).items():
-    if name not in {"M6_Encoder_Bench", "M6_Motor_Encoder_Bench", "M6_Motor_Encoder_Powered_Bench", "M6_Dual_Motor_Encoder_Bench", "M6_Dual_Motor_Encoder_Powered_Bench"}:
+    if name not in {"M6_Encoder_Bench", "M6_Motor_Encoder_Bench", "M6_Motor_Encoder_Powered_Bench", "M6_Dual_Motor_Encoder_Bench", "M6_Dual_Motor_Encoder_Powered_Bench", "M7_Encoder_Calibration_Bench", "M7_Encoder_Calibration_Powered_Bench"}:
         assert all(e.get("name") != "M6EncoderBench" for e in config.findall(".//sourceEntries/entry"))
 result = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(project / "M6EncoderBench/Inc"),
                          "-DM6_BENCH_ALLOW_VM=1"], input='#include "encoder_bench.h"\n', text=True, capture_output=True)

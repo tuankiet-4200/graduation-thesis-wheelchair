@@ -6,7 +6,11 @@
 Các mốc dưới đây là mốc kỹ thuật nội bộ, không phải số tuần học thuật. M1–M6.4B
 giữ nguyên checkpoint và giới hạn đã ghi. M6.4B hoàn thành trong phạm vi conditional
 VM-OFF simulated inputs; M6.4C **Conditional Hardware PASS** theo phase bench.
-Next planned: **M7.1 — Encoder Calibration & Speed Estimation**. M7–M10 chưa triển khai.
+**M7.1 IN PROGRESS:** [M7.1A bench](../testing/M7_1A_ENCODER_CALIBRATION_BENCH.md)
+**Conditional Hardware PASS**: individual unloaded bench, A active STOP, approximate
+visual CPR corroboration. Nominal1400 A/B provisionally retained, no precision
+calibration. Next planned **M7.1B — Encoder Speed Estimation**, not implemented.
+Speed/control M7 và M8–M10 chưa triển khai.
 
 Chiến lược: chức năng chính → tích hợp phần cứng → kiểm thử có evidence → sửa lỗi
 chức năng/an toàn → tối ưu khi mô hình ổn định. Có thể chuẩn bị các module độc
@@ -42,14 +46,25 @@ này đi cùng những lượt hiệu chuẩn/thử nghiệm tiếp theo, không
 - Xác minh chiều điện của từng motor, dấu encoder; sau lắp khung hiệu chuẩn
   quy ước bánh trái/phải/tiến. Không dùng dấu electrical PP/PN như chassis motion.
 - Đếm nhiều vòng bánh thực, cả hai chiều, ghi điều kiện/backlash; đo CPR thực.
-  **1400 counts/revolution là giá trị tính toán**, chưa phải calibration.
+  **1400 counts/revolution vẫn là nominal**, được M7.1A củng cố tạm thời bằng
+  góc quan sát/count; không là giá trị đo chính xác. Trial A2000 bị loại do nghi
+  repositioning, B1000 discrepant được giữ; repeated instrumented calibration chưa làm.
 - Giữ acquisition modulo wrap-safe, signed delta/position, encoder validity,
   gap và arithmetic checks; chọn sampling interval theo dữ liệu tốc độ/độ phân
   giải. Absolute travel giữa hai mẫu phải dưới nửa modulus mỗi timer.
 - Tính signed RPM và wheel linear speed từ delta, CPR, delta_t và đường kính
   thực. Ghi jitter/độ phân giải ở tốc độ thấp, không dùng tick cấu hình thay đo.
 
-Đầu ra: tốc độ A/B, signed wheel position, validity và evidence calibration/speed.
+M7.1A đóng trong scope conditional bench, không đóng toàn bộ speed-validation.
+Mounted A=RIGHT/B=LEFT; command/encoder normalization A−1/B+1 cho tích hợp sau.
+Vehicle forward=(A_REVERSE,B_FORWARD), backward=(A_FORWARD,B_REVERSE), pivot-left=
+(REVERSE,REVERSE), pivot-right=(FORWARD,FORWARD) là mapping dẫn xuất, chưa thử trên
+mặt đất; không thay low-level electrical commands. M7.1B sẽ xây signed speed/RPM
+và kiểm sampling/measurement, không có code trong checkpoint này.
+
+Đầu ra tiếp theo: tốc độ A/B, signed wheel position, validity và evidence speed.
+Giữ các sai số calibration, nonrotation chưa rõ nguyên nhân, source/STOP gates;
+không suy ra PI/ground-motion acceptance từ nominalCPR hoặc một trial4s.
 
 ## M7.2 — Dual PI Speed Control
 

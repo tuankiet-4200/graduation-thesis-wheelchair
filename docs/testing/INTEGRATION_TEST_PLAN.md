@@ -130,13 +130,15 @@ Mỗi lượt ghi Test ID, ngày, commit/build, cấu hình, đầu vào, expect
 
 Cập nhật07/12/2026 · thiết kế hai encoder/passive caster. M6.4B giữ conditional
 simulated scope; [M6.4C checkpoint](M6_4C_DUAL_MOTOR_ENCODER_POWERED.md) có Conditional
-Hardware PASS theo phase bench. Các nhóm M7–M10 vẫn PLANNED/chưa chạy; không kế
-thừa PASS ngoài scope. Source gate vẫn áp dụng cho các lượt powered tiếp theo.
+Hardware PASS theo phase bench. M7.1A nay Conditional Hardware PASS trong scope
+individual unloaded bench/approximate visual CPR và powered A active STOP. M7.1B
+speed estimation và control M7/M8–M10 vẫn planned/chưa chạy; không kế thừa PASS
+ngoài scope. Source gate vẫn áp dụng cho các lượt powered tiếp theo.
 
 | Nhóm | Mốc | Kiểm tra và evidence cần có |
 |---|---|---|
 | CV-DUAL | M6.4C Conditional Hardware PASS | Eight commands across phases, sáu cuối real dual, signed crossings/final stationary STOP; topology/active STOP/PWM/current/sag/thermal vẫn mở; không coi A-only là dual-real test |
-| CV-CAL | M7.1 | Signed A/B, actual CPR nhiều vòng/hai chiều, trái/phải sau lắp, delta_t/validity/gap/wrap arithmetic; RPM/linear speed đối chiếu đo |
+| CV-CAL | M7.1A conditional; M7.1B planned | Nominal1400 A/B visual corroboration, A RIGHT/B LEFT và sign−1/+1; precision repeats/RPM/speed còn mở; contaminated/discrepant trials giữ và ghi giới hạn |
 | CV-PI | M7.2 | Reference/measured/PWM, step response, saturation/anti-windup/integral reset, safe reversal, faults/no restart; threshold từ dữ liệu |
 | CV-ODOM | M7.3 | Đo diameter/track width, continuous forward/backward, left/right90°, thước/mốc góc ngoài hệ thống, sai số/repeatability/sàn; không dùng odometry làm ground truth |
 | CV-MOTION | M7.4 | Command/PWM/encoder/time fault injection có kiểm soát, grace/persistence/transients, different setpoints khi quay, both-stop/inhibit/latch/recovery; không kết luận slip độc lập |
@@ -155,3 +157,10 @@ Không còn kế hoạch AS5600/measuring-wheel bench hoặc independent discrep
 fixture. M7.4 dựa drive feedback có giới hạn quan sát; không tương đương AT05
 lịch sử. I2C cho IMU/obstacle nếu được chọn vẫn tồn tại. Original requirements
 được giữ trong [traceability](REVIEW_CHANGELOG.md#current-design-traceability).
+
+
+M7.1A detailed acceptance/evidence ở [report](M7_1A_ENCODER_CALIBRATION_BENCH.md).
+VM-OFF STOP520ms và powered A STOP478ms là total run durations, không là response
+latency. Final48/49 stationary không bổ sung active STOP. Planned≥3 repeat/direction
+instrumented calibration chưa hoàn thành; không đánh dấu precision CV-CAL hoặc
+legacy MT02 speed accuracy PASS. M7.1B chưa triển khai trong checkpoint này.
