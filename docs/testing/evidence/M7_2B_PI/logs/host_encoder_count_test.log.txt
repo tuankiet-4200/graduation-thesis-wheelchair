@@ -1,0 +1,11 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_count'
+python3 check_profile.py
+PASS encoder profile VM=0, powered flag rejected, isolated entry point, old configs unchanged
+./build/test_count
+PASS invalid arguments, widths, initialization
+PASS no movement, signs, 16/32 wrap, half-range, int64 limits, reset and repeated samples
+RESULT: encoder count PASS, 60069 checks (host only)
+./build/test_adapter
+PASS TIM2 x4 init, PULLUP/filter0, failures, 10 ms polling/tick wrap, gap/half latch, frozen SWD snapshot, VM-OFF outputs
+RESULT: encoder adapter/app PASS, 490 checks (HAL/time mocked, NOT hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_count'

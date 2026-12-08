@@ -1,0 +1,651 @@
+{
+  "classification": "M7.2C-A \u2014 VM-OFF Hardware PASS",
+  "scope": "User-operated physical STM32 execution and zero-feedback logical PI, VM disconnected; not powered PI or full M7.2 Hardware PASS",
+  "source_directories": 27,
+  "standalone_flash_logs": 1,
+  "original_files": 722,
+  "original_bytes": 2311179,
+  "frozen_snapshots": 36,
+  "coherent_snapshot_IDs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "trace_acquisitions": 13,
+  "unique_trials": 7,
+  "duplicate_previous_trace_acquisitions": 6,
+  "unique_records": 522,
+  "all_trace_acquisition_records_including_duplicates": 978,
+  "PI_control_cycles": 333,
+  "active_wheel_PI_updates": 470,
+  "accepted_integral_steps": 130,
+  "blocked_integral_steps": 340,
+  "CLI_RAM_reads": 241,
+  "CLI_RAM_writes": 87,
+  "CLI_probe_voltage_reports": {
+    "3.30V": 327,
+    "3.29V": 1
+  },
+  "host_CLI_seconds_range": [
+    0.06467205900116824,
+    0.2171266219993413
+  ],
+  "trace_duplicate_groups": [
+    {
+      "sha256": "2d8e4394c474bc5907d7ecf7c87859620bfe57c980ed77690fcb466e9d80990d",
+      "acquisitions": [
+        "m72_logic_trace_hsurxjt_/trace",
+        "m72_logic_LEFT_FORWARD__l1eyaul/previous_trace"
+      ]
+    },
+    {
+      "sha256": "3d9c1941ec4eec0b0d18b9f819303ada57cd31ae388bf5f39e6e0cd38d0f6394",
+      "acquisitions": [
+        "m72_logic_trace_wbiicy7p/trace",
+        "m72_logic_BOTH_FORWARD_hjhjrqgs/previous_trace"
+      ]
+    },
+    {
+      "sha256": "7e9d783348c28737b5677c5fe8c6d00425cb16313f3fde526fdd8ce919125208",
+      "acquisitions": [
+        "m72_logic_trace_bmtkqtvk/trace",
+        "m72_logic_BOTH_BACKWARD_nmgh96tt/previous_trace"
+      ]
+    },
+    {
+      "sha256": "89d129ab70b62ede25f292888eda15b882fe8ee6979429fb09ed173b0c68f062",
+      "acquisitions": [
+        "m72_logic_trace_06nk8xnd/trace",
+        "m72_logic_BOTH_FORWARD_03zpc3v6/previous_trace"
+      ]
+    },
+    {
+      "sha256": "8fa51deb5f874dd187f9b03963881283c47b97a0066852a9f313fcb3bfc85369",
+      "acquisitions": [
+        "m72_logic_trace_x4gcp8py/trace",
+        "m72_logic_LEFT_BACKWARD_25816k2w/previous_trace"
+      ]
+    },
+    {
+      "sha256": "9aba7e92d56ef68261405b049033f4ddea66426aa27e38bf785a3b68baeda533",
+      "acquisitions": [
+        "m72_logic_trace_c0bnkr19/trace",
+        "m72_logic_RIGHT_BACKWARD_ikgiftyn/previous_trace"
+      ]
+    },
+    {
+      "sha256": "bad2bd1c6c46952b2a48c1bfac3ec27ba6b1dd3f093b500196af1cddbc0cc339",
+      "acquisitions": [
+        "m72_logic_trace_a26huhkh/trace"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "command": "RIGHT_FORWARD",
+      "generation": 1,
+      "run_sequence": 2,
+      "targets": [
+        30,
+        0
+      ],
+      "start_ms": 224886,
+      "termination_ms": 225886,
+      "end_ms": 226386,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 6,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 13,
+      "blocked_integral_steps": 36,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "9aba7e92d56ef68261405b049033f4ddea66426aa27e38bf785a3b68baeda533"
+    },
+    {
+      "command": "RIGHT_BACKWARD",
+      "generation": 2,
+      "run_sequence": 4,
+      "targets": [
+        -30,
+        0
+      ],
+      "start_ms": 449631,
+      "termination_ms": 450631,
+      "end_ms": 451131,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 1,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 13,
+      "blocked_integral_steps": 36,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "2d8e4394c474bc5907d7ecf7c87859620bfe57c980ed77690fcb466e9d80990d"
+    },
+    {
+      "command": "LEFT_FORWARD",
+      "generation": 3,
+      "run_sequence": 6,
+      "targets": [
+        0,
+        30
+      ],
+      "start_ms": 739918,
+      "termination_ms": 740918,
+      "end_ms": 741418,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 8,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 13,
+      "blocked_integral_steps": 36,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "8fa51deb5f874dd187f9b03963881283c47b97a0066852a9f313fcb3bfc85369"
+    },
+    {
+      "command": "LEFT_BACKWARD",
+      "generation": 4,
+      "run_sequence": 8,
+      "targets": [
+        0,
+        -30
+      ],
+      "start_ms": 748142,
+      "termination_ms": 749142,
+      "end_ms": 749642,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 2,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 13,
+      "blocked_integral_steps": 36,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "3d9c1941ec4eec0b0d18b9f819303ada57cd31ae388bf5f39e6e0cd38d0f6394"
+    },
+    {
+      "command": "BOTH_FORWARD",
+      "generation": 5,
+      "run_sequence": 10,
+      "targets": [
+        30,
+        30
+      ],
+      "start_ms": 756161,
+      "termination_ms": 757161,
+      "end_ms": 757661,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 1,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 26,
+      "blocked_integral_steps": 72,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "7e9d783348c28737b5677c5fe8c6d00425cb16313f3fde526fdd8ce919125208"
+    },
+    {
+      "command": "BOTH_BACKWARD",
+      "generation": 6,
+      "run_sequence": 12,
+      "targets": [
+        -30,
+        -30
+      ],
+      "start_ms": 764419,
+      "termination_ms": 765419,
+      "end_ms": 765919,
+      "requested_ms": 1000,
+      "actual_ms": 1000,
+      "before_deadline_ms": 0,
+      "termination_reason": 4,
+      "records": 76,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 9,
+      "PI_control_cycles": 49,
+      "accepted_integral_steps": 26,
+      "blocked_integral_steps": 72,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "89d129ab70b62ede25f292888eda15b882fe8ee6979429fb09ed173b0c68f062"
+    },
+    {
+      "command": "BOTH_FORWARD",
+      "generation": 7,
+      "run_sequence": 14,
+      "targets": [
+        30,
+        30
+      ],
+      "start_ms": 862230,
+      "termination_ms": 863015,
+      "end_ms": 863515,
+      "requested_ms": 3000,
+      "actual_ms": 785,
+      "before_deadline_ms": 2215,
+      "termination_reason": 3,
+      "records": 66,
+      "tail_ms": 500,
+      "max_recorded_age_ms": 5,
+      "PI_control_cycles": 39,
+      "accepted_integral_steps": 26,
+      "blocked_integral_steps": 52,
+      "dropped": 0,
+      "faults": 0,
+      "trace_sha256": "bad2bd1c6c46952b2a48c1bfac3ec27ba6b1dd3f093b500196af1cddbc0cc339"
+    }
+  ],
+  "snapshot_summary": [
+    {
+      "id": 1,
+      "seq": 2,
+      "tick_ms": 7867,
+      "state": 0,
+      "ack": 0,
+      "run_sequence": 0,
+      "raw_samples": 786
+    },
+    {
+      "id": 2,
+      "seq": 4,
+      "tick_ms": 9816,
+      "state": 0,
+      "ack": 0,
+      "run_sequence": 0,
+      "raw_samples": 981
+    },
+    {
+      "id": 3,
+      "seq": 6,
+      "tick_ms": 12684,
+      "state": 0,
+      "ack": 0,
+      "run_sequence": 0,
+      "raw_samples": 1268
+    },
+    {
+      "id": 4,
+      "seq": 8,
+      "tick_ms": 223080,
+      "state": 0,
+      "ack": 0,
+      "run_sequence": 0,
+      "raw_samples": 22308
+    },
+    {
+      "id": 5,
+      "seq": 10,
+      "tick_ms": 224408,
+      "state": 1,
+      "ack": 257,
+      "run_sequence": 0,
+      "raw_samples": 22440
+    },
+    {
+      "id": 6,
+      "seq": 12,
+      "tick_ms": 225234,
+      "state": 2,
+      "ack": 522,
+      "run_sequence": 2,
+      "raw_samples": 22523
+    },
+    {
+      "id": 7,
+      "seq": 14,
+      "tick_ms": 244183,
+      "state": 0,
+      "ack": 522,
+      "run_sequence": 2,
+      "raw_samples": 24418
+    },
+    {
+      "id": 8,
+      "seq": 16,
+      "tick_ms": 447228,
+      "state": 0,
+      "ack": 522,
+      "run_sequence": 2,
+      "raw_samples": 44722
+    },
+    {
+      "id": 9,
+      "seq": 18,
+      "tick_ms": 449165,
+      "state": 1,
+      "ack": 769,
+      "run_sequence": 2,
+      "raw_samples": 44916
+    },
+    {
+      "id": 10,
+      "seq": 20,
+      "tick_ms": 449991,
+      "state": 2,
+      "ack": 1035,
+      "run_sequence": 4,
+      "raw_samples": 44999
+    },
+    {
+      "id": 11,
+      "seq": 22,
+      "tick_ms": 456422,
+      "state": 0,
+      "ack": 1035,
+      "run_sequence": 4,
+      "raw_samples": 45642
+    },
+    {
+      "id": 12,
+      "seq": 24,
+      "tick_ms": 737577,
+      "state": 0,
+      "ack": 1035,
+      "run_sequence": 4,
+      "raw_samples": 73757
+    },
+    {
+      "id": 13,
+      "seq": 26,
+      "tick_ms": 739445,
+      "state": 1,
+      "ack": 1281,
+      "run_sequence": 4,
+      "raw_samples": 73944
+    },
+    {
+      "id": 14,
+      "seq": 28,
+      "tick_ms": 740288,
+      "state": 2,
+      "ack": 1548,
+      "run_sequence": 6,
+      "raw_samples": 74028
+    },
+    {
+      "id": 15,
+      "seq": 30,
+      "tick_ms": 743846,
+      "state": 0,
+      "ack": 1548,
+      "run_sequence": 6,
+      "raw_samples": 74384
+    },
+    {
+      "id": 16,
+      "seq": 32,
+      "tick_ms": 745781,
+      "state": 0,
+      "ack": 1548,
+      "run_sequence": 6,
+      "raw_samples": 74578
+    },
+    {
+      "id": 17,
+      "seq": 34,
+      "tick_ms": 747660,
+      "state": 1,
+      "ack": 1793,
+      "run_sequence": 6,
+      "raw_samples": 74766
+    },
+    {
+      "id": 18,
+      "seq": 36,
+      "tick_ms": 748477,
+      "state": 2,
+      "ack": 2061,
+      "run_sequence": 8,
+      "raw_samples": 74847
+    },
+    {
+      "id": 19,
+      "seq": 38,
+      "tick_ms": 751940,
+      "state": 0,
+      "ack": 2061,
+      "run_sequence": 8,
+      "raw_samples": 75194
+    },
+    {
+      "id": 20,
+      "seq": 40,
+      "tick_ms": 753855,
+      "state": 0,
+      "ack": 2061,
+      "run_sequence": 8,
+      "raw_samples": 75385
+    },
+    {
+      "id": 21,
+      "seq": 42,
+      "tick_ms": 755677,
+      "state": 1,
+      "ack": 2305,
+      "run_sequence": 8,
+      "raw_samples": 75567
+    },
+    {
+      "id": 22,
+      "seq": 44,
+      "tick_ms": 756499,
+      "state": 2,
+      "ack": 2574,
+      "run_sequence": 10,
+      "raw_samples": 75649
+    },
+    {
+      "id": 23,
+      "seq": 46,
+      "tick_ms": 760092,
+      "state": 0,
+      "ack": 2574,
+      "run_sequence": 10,
+      "raw_samples": 76009
+    },
+    {
+      "id": 24,
+      "seq": 48,
+      "tick_ms": 762041,
+      "state": 0,
+      "ack": 2574,
+      "run_sequence": 10,
+      "raw_samples": 76204
+    },
+    {
+      "id": 25,
+      "seq": 50,
+      "tick_ms": 763941,
+      "state": 1,
+      "ack": 2817,
+      "run_sequence": 10,
+      "raw_samples": 76394
+    },
+    {
+      "id": 26,
+      "seq": 52,
+      "tick_ms": 764766,
+      "state": 2,
+      "ack": 3087,
+      "run_sequence": 12,
+      "raw_samples": 76476
+    },
+    {
+      "id": 27,
+      "seq": 54,
+      "tick_ms": 768332,
+      "state": 0,
+      "ack": 3087,
+      "run_sequence": 12,
+      "raw_samples": 76833
+    },
+    {
+      "id": 28,
+      "seq": 56,
+      "tick_ms": 860100,
+      "state": 0,
+      "ack": 3087,
+      "run_sequence": 12,
+      "raw_samples": 86010
+    },
+    {
+      "id": 29,
+      "seq": 58,
+      "tick_ms": 861860,
+      "state": 1,
+      "ack": 3329,
+      "run_sequence": 12,
+      "raw_samples": 86186
+    },
+    {
+      "id": 30,
+      "seq": 60,
+      "tick_ms": 862537,
+      "state": 2,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 86253
+    },
+    {
+      "id": 31,
+      "seq": 62,
+      "tick_ms": 863353,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 86335
+    },
+    {
+      "id": 32,
+      "seq": 64,
+      "tick_ms": 864125,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 86412
+    },
+    {
+      "id": 33,
+      "seq": 66,
+      "tick_ms": 877161,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 87716
+    },
+    {
+      "id": 34,
+      "seq": 68,
+      "tick_ms": 1068041,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 106804
+    },
+    {
+      "id": 35,
+      "seq": 70,
+      "tick_ms": 1068899,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 106889
+    },
+    {
+      "id": 36,
+      "seq": 72,
+      "tick_ms": 1071818,
+      "state": 0,
+      "ack": 3598,
+      "run_sequence": 14,
+      "raw_samples": 107181
+    }
+  ],
+  "STOP_reason_enum": 3,
+  "deadline_reason_enum": 4,
+  "STOP_command_enum": 2,
+  "DISABLE_command_enum": 3,
+  "active_STOP_ack": 3598,
+  "active_STOP_request_sequence": 14,
+  "active_STOP_mechanism": "mailbox.stop=1, no new request or sequence; prior BOTH_FORWARD ACK retained",
+  "final_capture_delta_ms": 2919,
+  "final_raw_sample_delta": 292,
+  "final_raw_timestamp_delta_ms": 2920,
+  "artifact_sha256": {
+    "M72_PI_Logic_Bench": {
+      "elf": "aedaa60a477ad53b802436915426f31a9916559357a0bb858b3e852e10383df9",
+      "bin": "a47cfe75d0abce5f3741b9b2002606d94779f45757fbd68f4f9e39cb581e2503"
+    },
+    "M72_PI_Powered_Bench": {
+      "elf": "12a1b882f21ec2ad1dcd97ece66fda44ebeadce9382770685685bc2d8c9a6638",
+      "bin": "708045088042119b048e63d4d9a8e565cbc18a883c4ef2d27b2aba44d954834e"
+    }
+  },
+  "missing_files": [],
+  "inconsistent_values": [],
+  "limitations": [
+    "Operator reports VM physically disconnected and static GPIO acceptable; exact static readings/waveforms absent",
+    "All feedback/counts stationary zero; not moving encoder dynamics or unequal physical load tracking",
+    "Recorded compare/applied and STBY commanded state are not waveform/current/physical feedback",
+    "Active logical STOP confirmed; no mechanical STOP behavior or measured processing latency",
+    "No physical fault injection,independent RPM accuracy,ground motion,tuned gains or powered PI test",
+    "HOTPLUG execution between accesses does not prove zero transient interruption",
+    "Complete source/LM2596 dynamic current,sag,thermal and simultaneous capability remain unverified"
+  ],
+  "next_stage": "M7.2C-B Powered Single Motor PI Testing, separate physical source/safety review,30RPM/100ms initial single wheel,Kp4/Ki10,cap200; simultaneous trials not authorized"
+}

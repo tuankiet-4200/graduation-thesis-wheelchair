@@ -6,6 +6,13 @@
 Phần Task01 Revision2 bên dưới là lịch sử; các mô tả bánh đo/AS5600 và Voice
 khác hiện hành tại phần đó đã được thay thế theo bảng đối chiếu thiết kế.
 
+M7.2D (08/12/2026): 30 host suites normal/sanitized and 19 isolated builds PASS;
+17 previous + 2 M7.2 loadable images match baselines. Exact tested artifacts,
+historical evidence and production runtime remain unchanged. This validates the
+bench checkpoint, not startup reliability or physical ground-motion safety.
+[Final validation and staged checkpoint](../testing/M7_2D_FINAL_VALIDATION.md).
+M7.3/M7.4 remain planned; their motion-monitoring/ground gates below are unchanged.
+
 ## 1. Phạm vi và thành phần
 
 Mô hình sử dụng hai GA12-N20 có encoder, TB6612FNG, hai bánh dẫn động và passive
@@ -53,7 +60,7 @@ không dùng local bench command làm bằng chứng end-to-end Grant/Epoch.
 | Dual Encoder Acquisition | Signed delta/position, width32 A/16 B, wrap/gap/validity/arithmetic | M6.4A CODE/HOST/BUILD, M6.4B simulated VM-OFF, M6.4C real dual bench conditional evidence theo phase |
 | Encoder Calibration | CPR/sign/wheel convention | M7.1A Conditional Hardware PASS, nominal1400 provisionally corroborated; precision/repeatability pending |
 | Speed Estimation | Signed RPM/linear speed, delta_t, validity | M7.1B implemented/host/build; M7.1 Conditional Hardware PASS in individual C-B bench scope, no independent RPM accuracy |
-| Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 PLANNED |
+| Dual PI Speed Control | Hai reference/state, saturation/anti-windup, reset integral | M7.2 Conditional Hardware PASS (single/dual unloaded closed-loop PI); D validation complete, checkpoint pending commit at staged review; gen9 startup/no-motion gap and gen12 discrepancy retained; loaded/ground/production unverified |
 | Differential Drive Controller | Motion intent→wheel references, continuous translation/angle turn | M7.3 PLANNED |
 | Wheel-based Odometry | Ước lượng displacement/yaw từ hai bánh dẫn động | M7.3 PLANNED |
 | Motion Fault Monitor | Đánh giá command/reference/PWM/encoder/time, fault→Safety | M7.4 PLANNED |

@@ -1,0 +1,16 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed'
+gcc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M7SpeedBench/Inc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../dual_motor_encoder/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/core
+gcc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M7SpeedBench/Inc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../dual_motor_encoder/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_bench.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c ../../firmware/stm32_controller/M7SpeedBench/Src/speed_bench.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -lm -o build/bench
+python3 check_profile.py
+PASS speed observation isolation/VM1 rejection; all 15 old configs, C/H and ioc unchanged
+python3 test_decode.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+./build/core
+RESULT: encoder speed 15468 checks PASS; sizeof encoder=2136 dual=4272 bytes
+./build/bench
+RESULT: speed VM-OFF bench 9072 checks PASS; frame=240 context=4688 bytes
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed'

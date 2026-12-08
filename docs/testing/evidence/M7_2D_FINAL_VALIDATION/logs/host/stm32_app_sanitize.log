@@ -1,0 +1,11 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/stm32_app'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c -o build/test_stm32_app_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_app_sanitize
+PASS step before explicit init has no effect
+PASS init: FAULT_LATCHED/SAFE_RNG, epoch=0, no grants, mock disabled
+PASS 10000 nonblocking steps never arm or create grants
+PASS tick wrap keeps safe hold
+PASS frozen diagnostic tick/reinitialization cannot restore authority
+RESULT: 5 tests passed, 0 failed, 150304 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/stm32_app'

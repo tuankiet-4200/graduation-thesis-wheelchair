@@ -12,8 +12,30 @@ C-A stationary VM-OFF PASS;12 accepted individual C-B trials, active STOP/coasti
 and final stationary audited. Nominal1400CPR/43mm, no independent RPM accuracy.
 1474 originals/85 coherent snapshots preserved;28 host suites and17 profiles PASS,
 17 old loadable images/4 tested ELF identities unchanged. Excluded/ambiguous and
-initialization observations retained. **Next implementation M7.2 Dual Motor PI**;
-no PI, simultaneous loaded-wheel operation or ground-motion acceptance here.
+initialization observations retained. **M7.2A PI core CODE/HOST VERIFIED**,
+[design/tests](../testing/M7_2A_PI_CONTROLLER_CORE.md):29 suites PASS,17 old images
+unchanged. **M7.2B isolated bench CODE/HOST/BUILD VERIFIED**,
+[implementation/ABI](../testing/M7_2B_PI_BENCH.md):30 suites and19 builds PASS;
+17 old loadable images/four tested ELFs preserved. Runtime STOP/global faults,
+bounded authorization and paired output updates verified on host only. No physical
+PI gains,simultaneous loaded-wheel operation or ground-motion acceptance. Next:
+**M7.2C-A VM-OFF Hardware PASS**,[full audit](../testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md):
+722 originals/36 frozen frames/7 unique traces522records;zero-feedback logical PI,
+STOP and VM0 output invariants verified. No powered PI/gain evidence. Next:
+**M7.2C-B Conditional Hardware PASS(single-motor unloaded PI)**,
+[full audit](../testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md):44snapshots,
+7 unique traces1054records,865 PI updates and four100-sample tracking windows agree.
+Kp4/Ki10 retained provisionally;100ms trial partial,no visible rotation.
+C-C completed under operator-accepted readiness as **Conditional Hardware PASS —
+dual unloaded PI with known intermittent startup limitation**,
+[report](../testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md). Gen9 startup FAIL,
+faults0;retry successes do not establish reliable startup.754 records/dual tracking/
+STOP verified;gen12 late−2 Bcounts retained. **M7.2D validation complete**,
+[final report](../testing/M7_2D_FINAL_VALIDATION.md): M7.2 **Conditional Hardware
+PASS (Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench)**.
+30 suites normal/sanitized and 19 builds PASS; 17 old + 2 M7.2 loadable images
+match baselines; 72 ELF/BINs protected. Checkpoint pending commit at staged review.
+Startup reliability, loaded/ground safety and production integration remain open.
 
 Chiến lược: chức năng chính → tích hợp phần cứng → kiểm thử có evidence → sửa lỗi
 chức năng/an toàn → tối ưu khi mô hình ổn định. Có thể chuẩn bị các module độc
@@ -23,7 +45,7 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 |---|---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS | Tám tổ hợp qua nhiều phase, sáu phase commands cuối có real dual encoders; terminal STOP, limits/evidence trong checkpoint |
 | M7.1 | Conditional Hardware PASS — encoder calibration/speed bench |12 individual C-B trials, STOP/coasting/final stationary; nominal CPR, external accuracy and power/latency limits retained |
-| M7.2 | Dual PI speed control | Tuning từng bánh, saturation/anti-windup, STOP/fault/reversal có kiểm thử |
+| M7.2 | Conditional Hardware PASS — closed-loop PI, single/dual unloaded bench; D validation complete | Checkpoint pending commit at staged review; Gen9 failure and Gen12 discrepancy retained; startup/monitor/source/loaded ground gate pending |
 | M7.3 | Differential drive & wheel odometry | Kích thước thực, mapping trái/phải, continuous translation/quay90° và sai số đo ngoài |
 | M7.4 | Motion Fault Monitor | Grace/persistence/threshold thực nghiệm, fault→Safety/inhibit và recovery có kiểm thử |
 | M8 | Obstacle monitoring trước/sau | Dữ liệu hợp lệ/timeout, vùng phủ/ngưỡng/quãng dừng có evidence |
@@ -74,11 +96,54 @@ provisional; small post-termination count reversals/reset causes remain unresolv
 
 ## M7.2 — Dual PI Speed Control
 
+M7.2A đã triển khai pure C direction-constrained PI, independent instances,
+conditional integration, cap≤200permille, explicit enable/reset/fault semantics;
+20 cases/1,956,944 checks normal/sanitized PASS. Không gọi motor/HAL, không nằm
+trong17 profile STM32 cũ. M7.2B thêm hai profile riêng VM0/VM1, supervisor
+DISABLED/ARMED/RUNNING/FAULT,experimental Kp4/Ki10,20..30RPM,≤4000ms trong lease5000ms,
+PI20ms actual dt/runtime gap50ms versus core100ms; both-path fresh/age/sample checks.
+STOP/fault disarms both,shared STBY shutdown,paired preload update,no implicit
+re-enable/lease extension; stationary observation and fresh enable for reversal.
+Recorder232×176+96bytes retains500ms tail; helper preserves previous trace before
+next run. No production/Grant/Safety changes. [Runbook](../testing/M7_2B_PI_HARDWARE_RUNBOOK.md)
+starts VM-OFF with separate review before individual powered trials and before
+simultaneous dynamic source trials. No physical PI gain/timing/stability evidence;
+M7.2C-A is now VM-OFF Hardware PASS:logical execution and static operator checks,
+not energized PI control. Full522record arithmetic/direction/output audit and36
+frozen snapshots agree;6 previous-trace acquisitions preserved as duplicates.
+STOP reason3 retains prior motion ACK because level STOP is independent of request.
+C-B now verifies individual unloaded PI response,active STOP/coasting and final
+stationary. Kp4/Ki10/30RPM/cap200 are provisionally accepted in that scope,not loaded
+or globally optimized. Four last2s windows satisfy provisional±10% demo criterion;
+no independent RPM/physical latency/waveform claim. No simultaneous powered trial was performed
+in C-B. Its C-C gate required source/BMS/current/fuse/switch/LM2596/dynamic sag/thermal
+review plus lifted wheels/power cut and short bounded evidence plan. No simultaneous
+motion was authorized by that C-B audit. C-C subsequently completed as conditional
+dual bench verification below;M7.3/M7.4 remain unimplemented.
+
 Hai vòng độc lập, mỗi bánh có speed reference và PI state riêng. Cần PWM
 saturation, anti-windup, reset integral khi STOP/fault, đổi chiều có kiểm soát,
 inhibit khi dữ liệu không hợp lệ và không tự phục hồi chuyển động sau fault.
 Tuning bằng thực nghiệm từng bánh rồi kiểm đồng thời. Không coi gain chưa đo là
 tham số cuối. Đầu ra: reference/measured speed/PWM và dữ liệu đáp ứng theo thời gian.
+
+### M7.2C-C and pending ground-motion gate
+
+Eight unique trials754records;gen9 genuine dual startup failure despite near-cap A
+command andzero fault flags. PI/deadline/shutdown logic PASS,not detected stall.
+Diagnostic A and two dual retry successes do not identify cause or resolve startup.
+Four wheel steady windows satisfy provisional±10% demo criterion;speed tracking
+is not position synchronization or ground motion. A first5RPM trails B120/220ms
+in4s directions,not measured startup instants. Gen12 late B672→670 is an unresolved
+out-of-tail count observation. Keep Kp4/Ki10/30RPM/cap200 unchanged.
+
+Before powered ground motion,pending(not implemented):startup resolution/adequate
+mitigation,bounded no-motion and persistent wheel-speed mismatch detection where
+appropriate,global safe shutdown if one commanded wheel fails,explicit recovery/
+rearm,and source/protection/loaded assessment. Source ordinary-voltage reports do
+not exclude fast transients or prove current/thermal margin. M7.2D has completed
+final offline regression/build/evidence validation; checkpoint pending commit.
+No M7.3/M7.4 implementation or ground authorization follows from this validation.
 
 ## M7.3 — Differential Drive & Wheel Odometry
 

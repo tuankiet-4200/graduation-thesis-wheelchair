@@ -1,0 +1,6 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/espnow'
+mkdir -p build
+gcc -I../../firmware/esp32_components/espnow_bench/include -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_rf_bench.c ../../firmware/esp32_components/espnow_bench/rf_bench.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+ESP-NOW bench: 11 tests PASS, 2210 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/espnow'

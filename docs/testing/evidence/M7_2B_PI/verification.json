@@ -1,0 +1,2573 @@
+{
+  "date": "2026-12-08",
+  "classification": "CODE/HOST/BUILD VERIFIED; hardware NOT RUN",
+  "branch": "feature/demo-runtime",
+  "starting_and_final_HEAD": "a0a2ea8d4508c6de590d3f281aea9c7720b64a6f",
+  "M7_2A_intentionally_uncommitted_and_core_unchanged": true,
+  "new_source_sha256": {
+    "firmware/stm32_controller/M7PIBench/Inc/pi_bench.h": "f5ede8073dc3a10e1895cc5b3e3316042713e6b0106dd98afa5b5aa70112a20f",
+    "firmware/stm32_controller/M7PIBench/Src/pi_driver.c": "de8d857465293d669321c686c4b9aa16b0d6b8f9d21fa1737b550df154426964",
+    "firmware/stm32_controller/M7PIBench/Src/pi_bench.c": "d6f4eaec725a09e897185ac5f53f7956c4eb9869ee306bd065f632e4911c627e",
+    "firmware/stm32_controller/M7PIBench/Src/pi_main.c": "c239aa7fab2d87d0b96b10ac2368fa4decaaae8a19e0a6017541747575823dba"
+  },
+  "accepted_PI_source_sha256": {
+    "firmware/stm32_controller/SpeedControl/Inc/pi_speed.h": "d52b92b5cb4a6b53702c80f00b497751f4334a3ba2610bb841a57e1b31d19940",
+    "firmware/stm32_controller/SpeedControl/Src/pi_speed.c": "13e334ea49ea7ffb3588fe3b0d56bb58c349d828179338d65654113039896a48"
+  },
+  "existing_firmware_C_H_ioc_and_historical_evidence_preserved": true,
+  "all_entry_files_changed_only": [
+    "tests/pi_speed/check_isolation.py",
+    "PROJECT_STATUS.md",
+    "README.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "docs/architecture/SYSTEM_ARCHITECTURE.md",
+    "firmware/stm32_controller/.cproject",
+    "firmware/stm32_controller/.gitignore",
+    "tests/dual_motor_encoder/check_profile.py",
+    "tests/dual_motor_encoder/fake_hal/stm32f4xx_hal.h",
+    "tests/encoder_count/check_profile.py",
+    "tests/encoder_speed/check_profile.py",
+    "tests/m6_motor/check_profile.py",
+    "tests/powered_speed/check_profile.py"
+  ],
+  "preexisting_IDE_metadata_sha256": "3197efdc687714d71dea9ebdc27a49778e54d1fab78b34e3eaa9bb3fee23a0e8",
+  "host_suite_count": 30,
+  "host_results": {
+    "bridge": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/bridge_test.log",
+        "log_sha256": "2c13146d9186c06a2b6a0b0a5de675cc1ca0a18734258ccd197204034b94ee1c",
+        "summary": [
+          "PASS Revision2 literal HELLO raw/UART vector",
+          "PASS 100ms HELLO; accepted is not completed",
+          "PASS matching PROBE and unexpected RUN observation without REPORT",
+          "PASS wrong boot ID cannot establish peer",
+          "PASS CRC COBS length source phase version and zero ID rejection",
+          "PASS HELLO/STOP wrong ingress",
+          "PASS all split boundaries with gap9",
+          "PASS missing delimiter and gap9/10 recovery",
+          "PASS multiple frames with128-byte bounded drain",
+          "PASS oversize/noise resynchronization",
+          "PASS ring overflow quarantine; reboot rejects old boot ID",
+          "PASS no STM32 is expected silence, not UART failure",
+          "PASS duplicate/reordered cannot extend silence timer",
+          "PASS epoch changes and sequence wrap",
+          "PASS one pending HELLO coalesces bounded requests",
+          "PASS partial FIFO acceptance retains frame",
+          "PASS TX start/error/timeout/late completion and BUSY",
+          "PASS stream faults quarantine; time wrap/regression",
+          "PASS arguments and live reinitialization refused",
+          "RESULT: 19 bridge tests passed, 0 failed, 380 checks",
+          "PASS HELLO crosses parser/RC/atomic gate before real-code PROBE",
+          "PASS HELLO classification does not bypass atomic closure",
+          "PASS both board resets and link loss remain inhibited",
+          "PASS Hand neutral REPORT and STOP cross real STM32 atomic gate; output stays inhibited",
+          "RESULT: 4 bridge/STM32 host scenarios passed, 0 failed, 68409 checks",
+          "RESULT: 6 Bridge forwarding tests PASS, 466 checks"
+        ],
+        "printed_check_counts": [
+          380,
+          68409,
+          466
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/bridge_sanitize.log",
+        "log_sha256": "4de0fae3fdbc7a9e42b01f831969c6583579123113d6160f51ea299bdfbc6dd5",
+        "summary": [
+          "PASS Revision2 literal HELLO raw/UART vector",
+          "PASS 100ms HELLO; accepted is not completed",
+          "PASS matching PROBE and unexpected RUN observation without REPORT",
+          "PASS wrong boot ID cannot establish peer",
+          "PASS CRC COBS length source phase version and zero ID rejection",
+          "PASS HELLO/STOP wrong ingress",
+          "PASS all split boundaries with gap9",
+          "PASS missing delimiter and gap9/10 recovery",
+          "PASS multiple frames with128-byte bounded drain",
+          "PASS oversize/noise resynchronization",
+          "PASS ring overflow quarantine; reboot rejects old boot ID",
+          "PASS no STM32 is expected silence, not UART failure",
+          "PASS duplicate/reordered cannot extend silence timer",
+          "PASS epoch changes and sequence wrap",
+          "PASS one pending HELLO coalesces bounded requests",
+          "PASS partial FIFO acceptance retains frame",
+          "PASS TX start/error/timeout/late completion and BUSY",
+          "PASS stream faults quarantine; time wrap/regression",
+          "PASS arguments and live reinitialization refused",
+          "RESULT: 19 bridge tests passed, 0 failed, 380 checks",
+          "PASS HELLO crosses parser/RC/atomic gate before real-code PROBE",
+          "PASS HELLO classification does not bypass atomic closure",
+          "PASS both board resets and link loss remain inhibited",
+          "PASS Hand neutral REPORT and STOP cross real STM32 atomic gate; output stays inhibited",
+          "RESULT: 4 bridge/STM32 host scenarios passed, 0 failed, 68409 checks",
+          "RESULT: 6 Bridge forwarding tests PASS, 466 checks"
+        ],
+        "printed_check_counts": [
+          380,
+          68409,
+          466
+        ]
+      }
+    },
+    "ap_coexist": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/ap_coexist_test.log",
+        "log_sha256": "3cb7e0b59ec38037ba45c99ab659f207e01977872acc130f4a074271e0c7d7ee",
+        "summary": [
+          "PASS Hand AP/ownership: normal channel=4 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=4 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=4 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=4 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=4 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=4 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=4 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=6 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=6 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=6 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=6 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=6 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=6 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=6 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=7 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=7 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=7 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=7 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=7 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=7 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=7 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=11 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=11 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=11 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=11 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=11 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=11 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=11 73 checks (SDK mocked)"
+        ],
+        "printed_check_counts": [
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/ap_coexist_sanitize.log",
+        "retry_outside_sandbox": true,
+        "log_sha256": "8af1b1153bb6ca2733c826862dae3275c1cef493953a6d5e4913e91e4d85f2c3",
+        "summary": [
+          "PASS Hand AP/ownership: normal channel=4 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=4 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=4 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=4 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=4 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=4 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=4 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=6 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=6 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=6 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=6 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=6 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=6 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=6 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=7 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=7 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=7 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=7 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=7 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=7 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=7 73 checks (SDK mocked)",
+          "PASS Hand AP/ownership: normal channel=11 150 checks (SDK mocked)",
+          "PASS Hand AP/ownership: timeout channel=11 92 checks (SDK mocked)",
+          "PASS Hand AP/ownership: duplicate channel=11 82 checks (SDK mocked)",
+          "PASS Hand AP/ownership: bad_callback channel=11 72 checks (SDK mocked)",
+          "PASS Hand AP/ownership: overflow channel=11 77 checks (SDK mocked)",
+          "PASS Hand AP/ownership: send_error channel=11 71 checks (SDK mocked)",
+          "PASS Hand AP/ownership: inline_wrap channel=11 73 checks (SDK mocked)"
+        ],
+        "printed_check_counts": [
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73,
+          150,
+          92,
+          82,
+          72,
+          77,
+          71,
+          73
+        ]
+      }
+    },
+    "bridge_isolation": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/bridge_isolation_test.log",
+        "log_sha256": "a9a77c6c8559059f1a59acd604d3a12ef27b299f5cc1b147494de1055b19e140",
+        "summary": [
+          "RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)"
+        ],
+        "printed_check_counts": [
+          300889,
+          210104,
+          330385,
+          102
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/bridge_isolation_sanitize.log",
+        "log_sha256": "bd8c4d98f17a477a7c7413b341431e9c497d0ea5e040ac9956c1bb4e928444bb",
+        "summary": [
+          "RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)",
+          "RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)"
+        ],
+        "printed_check_counts": [
+          300889,
+          210104,
+          330385,
+          102
+        ]
+      }
+    },
+    "control": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/control_test.log",
+        "log_sha256": "5d7f0ccf95117b659df68e54fc968aa0ca0980c6968a2b1b3b4851602d3c38c0",
+        "summary": [
+          "PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure",
+          "PASS UT-04 bounded grant table, cadence and no catch-up",
+          "PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure",
+          "PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering",
+          "PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap",
+          "PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit",
+          "PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap",
+          "PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP",
+          "PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral",
+          "PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed",
+          "PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm",
+          "PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry",
+          "PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering",
+          "PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP",
+          "PASS UT-08 backlog 9/10 ms and independent old deadline",
+          "PASS UT-07/08 M1 parser partial STOP and stream fault integration",
+          "PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP",
+          "PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history",
+          "PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline",
+          "PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta",
+          "PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure",
+          "PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe",
+          "PASS UT-06/09/12 conflicting token contents and generation exhaustion",
+          "PASS invalid API arguments",
+          "PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap",
+          "RESULT: 25 tests passed, 0 failed, 22132 checks"
+        ],
+        "printed_check_counts": [
+          22132
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/control_sanitize.log",
+        "log_sha256": "e57a2472d8448ba3f8cd8cb806e712de232c3156cecc8442d619b75262b903c5",
+        "summary": [
+          "PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure",
+          "PASS UT-04 bounded grant table, cadence and no catch-up",
+          "PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure",
+          "PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering",
+          "PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap",
+          "PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit",
+          "PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap",
+          "PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP",
+          "PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral",
+          "PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed",
+          "PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm",
+          "PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry",
+          "PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering",
+          "PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP",
+          "PASS UT-08 backlog 9/10 ms and independent old deadline",
+          "PASS UT-07/08 M1 parser partial STOP and stream fault integration",
+          "PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP",
+          "PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history",
+          "PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline",
+          "PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta",
+          "PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure",
+          "PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe",
+          "PASS UT-06/09/12 conflicting token contents and generation exhaustion",
+          "PASS invalid API arguments",
+          "PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap",
+          "RESULT: 25 tests passed, 0 failed, 22132 checks"
+        ],
+        "printed_check_counts": [
+          22132
+        ]
+      }
+    },
+    "demo_runtime": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/demo_runtime_test.log",
+        "log_sha256": "d8b60e48a13b16ce11c5ab93776c2ec47af632e6f1b44aea6e151f4449a5f20d",
+        "summary": [
+          "PASS Demo_Comm config: -Os, runtime0, all traces OFF, WB excluded; incompatible flags rejected",
+          "RESULT: Demo_Comm progression PASS, 3252 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm stop-first PASS, 464 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm report-first PASS, 464 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm malformed PASS, 511 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm fe PASS, 524 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm ore PASS, 524 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm overflow PASS, 1293 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm backlog PASS, 403 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm disconnect PASS, 2883 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm bridge-reset PASS, 491 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm hand-reset PASS, 896 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm deadline PASS, 69 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm clock PASS, 69 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm rng-timeout PASS, 141 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm gate-race PASS, 409 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm reinit PASS, 372 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm tx-timeout PASS, 598 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm cadence PASS, 579 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-run PASS, 4270 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-early PASS, 4356 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-stale-ack PASS, 5752 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-ack-stop PASS, 5709 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-timeout PASS, 11036 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-stop-first PASS, 5581 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-report-first PASS, 5581 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-cycles PASS, 22886 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-tx PASS, 24153 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-critical-clock PASS, 4513 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-critical-deadline PASS, 4511 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-rng PASS, 306 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-estop PASS, 5623 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-uncertified PASS, 9883 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-held-direction PASS, 7996 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-ack-recovery PASS, 5589 checks (fake HAL/time, NOT hardware)",
+          "PASS Demo link excludes WB/continuation/profiler entry points"
+        ],
+        "printed_check_counts": [
+          3252,
+          464,
+          464,
+          511,
+          524,
+          524,
+          1293,
+          403,
+          2883,
+          491,
+          896,
+          69,
+          69,
+          141,
+          409,
+          372,
+          598,
+          579,
+          4270,
+          4356,
+          5752,
+          5709,
+          11036,
+          5581,
+          5581,
+          22886,
+          24153,
+          4513,
+          4511,
+          306,
+          5623,
+          9883,
+          7996,
+          5589
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/demo_runtime_sanitize.log",
+        "log_sha256": "aab2dc9b8ed84d3123ccfe7c55f55616c7fa02c45746733be0a63223e195b171",
+        "summary": [
+          "RESULT: Demo_Comm progression PASS, 3252 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm stop-first PASS, 464 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm report-first PASS, 464 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm malformed PASS, 511 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm fe PASS, 524 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm ore PASS, 524 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm overflow PASS, 1293 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm backlog PASS, 403 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm disconnect PASS, 2883 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm bridge-reset PASS, 491 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm hand-reset PASS, 896 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm deadline PASS, 69 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm clock PASS, 69 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm rng-timeout PASS, 141 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm gate-race PASS, 409 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm reinit PASS, 372 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm tx-timeout PASS, 598 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm cadence PASS, 579 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-run PASS, 4270 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-early PASS, 4356 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-stale-ack PASS, 5752 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-ack-stop PASS, 5709 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-timeout PASS, 11036 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-stop-first PASS, 5581 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-report-first PASS, 5581 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-cycles PASS, 22886 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-tx PASS, 24153 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-critical-clock PASS, 4513 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-critical-deadline PASS, 4511 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-rng PASS, 306 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-estop PASS, 5623 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-uncertified PASS, 9883 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-held-direction PASS, 7996 checks (fake HAL/time, NOT hardware)",
+          "RESULT: Demo_Comm recover-ack-recovery PASS, 5589 checks (fake HAL/time, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          3252,
+          464,
+          464,
+          511,
+          524,
+          524,
+          1293,
+          403,
+          2883,
+          491,
+          896,
+          69,
+          69,
+          141,
+          409,
+          372,
+          598,
+          579,
+          4270,
+          4356,
+          5752,
+          5709,
+          11036,
+          5581,
+          5581,
+          22886,
+          24153,
+          4513,
+          4511,
+          306,
+          5623,
+          9883,
+          7996,
+          5589
+        ]
+      }
+    },
+    "encoder_count": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/encoder_count_test.log",
+        "log_sha256": "212cd5939f8b45014a7967adf6fff9231bb44e7d2d2e4544f778b19dd42d0736",
+        "summary": [
+          "PASS encoder profile VM=0, powered flag rejected, isolated entry point, old configs unchanged",
+          "PASS invalid arguments, widths, initialization",
+          "PASS no movement, signs, 16/32 wrap, half-range, int64 limits, reset and repeated samples",
+          "RESULT: encoder count PASS, 60069 checks (host only)",
+          "PASS TIM2 x4 init, PULLUP/filter0, failures, 10 ms polling/tick wrap, gap/half latch, frozen SWD snapshot, VM-OFF outputs",
+          "RESULT: encoder adapter/app PASS, 490 checks (HAL/time mocked, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          60069,
+          490
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/encoder_count_sanitize.log",
+        "log_sha256": "46636d448e84fbccdf0759e88f888340f3994163b710e41d09c71de7f2a23283",
+        "summary": [
+          "PASS invalid arguments, widths, initialization",
+          "PASS no movement, signs, 16/32 wrap, half-range, int64 limits, reset and repeated samples",
+          "RESULT: encoder count PASS, 60069 checks (host only)",
+          "PASS TIM2 x4 init, PULLUP/filter0, failures, 10 ms polling/tick wrap, gap/half latch, frozen SWD snapshot, VM-OFF outputs",
+          "RESULT: encoder adapter/app PASS, 490 checks (HAL/time mocked, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          60069,
+          490
+        ]
+      }
+    },
+    "encoder_speed": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/encoder_speed_test.log",
+        "log_sha256": "d29337247e3a23d11eee074dff74310f9be65383df79a8667a655ade5eb8b166",
+        "summary": [
+          "PASS speed observation isolation/VM1 rejection; all 15 old configs, C/H and ioc unchanged",
+          "Ran 8 tests in 0.003s",
+          "OK",
+          "RESULT: encoder speed 15468 checks PASS; sizeof encoder=2136 dual=4272 bytes",
+          "RESULT: speed VM-OFF bench 9072 checks PASS; frame=240 context=4688 bytes"
+        ],
+        "printed_check_counts": [
+          15468,
+          9072
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/encoder_speed_sanitize.log",
+        "log_sha256": "495d0b2167ebdcbb0177a9bf63e9762c5f3d7966cbac46962cf92542548b3ede",
+        "summary": [
+          "RESULT: encoder speed 15468 checks PASS; sizeof encoder=2136 dual=4272 bytes",
+          "RESULT: speed VM-OFF bench 9072 checks PASS; frame=240 context=4688 bytes"
+        ],
+        "printed_check_counts": [
+          15468,
+          9072
+        ]
+      }
+    },
+    "espnow": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/espnow_test.log",
+        "log_sha256": "ba511088f30664fcdfba6256b66afe1d5569f641972c36a83b7e93bccf982767",
+        "summary": [],
+        "printed_check_counts": [
+          2210
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/espnow_sanitize.log",
+        "log_sha256": "dc6575dfea7b04eef9911de5d0f6cc725d2df1ac8f5fba5fcc9680077163c00f",
+        "summary": [],
+        "printed_check_counts": [
+          2210
+        ]
+      }
+    },
+    "gesture": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/gesture_test.log",
+        "log_sha256": "3d52543ca8433ffbb0e7155771b79e49a8a6d89a9bdf6e469e836b125223da93",
+        "summary": [
+          "PASS D4.1C measured glove angles map to all five states at two neutral mounts",
+          "PASS D4.1C 12/6deg thresholds, 120ms dwell and noise hysteresis",
+          "PASS D4.1C diagonal, IO/NaN/fast/stale faults and safe neutral/recalibration recovery",
+          "PASS synthetic hand tremor calibrates without per-sample gyro resets",
+          "PASS calibration cause counters, saturation and settling",
+          "PASS reported stationary ranges and nonzero gyro bias calibrate; mapping/disconnect safe",
+          "PASS isolated gyro spike, pose-window reset, deadline and explicit retry",
+          "PASS stable neutral, +Y mounting and safe startup",
+          "PASS motion never calibrates; terminal error/timeout needs explicit retry",
+          "PASS four directions, both axes/signs and unverified mapping gate",
+          "PASS 120ms dwell, 20/10 hysteresis and boundary noise",
+          "PASS low-pass filters raw accelerometer before tilt",
+          "PASS diagonal clears old direction and invalid recovery requires neutral",
+          "PASS I2C/NaN/infinity/acceleration/gyro impulses and 99/100 stale boundary",
+          "PASS tick wrap, duplicate/future samples and deliberate recalibration",
+          "PASS invalid configuration and null arguments fail closed",
+          "RESULT: gesture 16 tests PASS, 6155 checks (host geometry only)"
+        ],
+        "printed_check_counts": [
+          6155
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/gesture_sanitize.log",
+        "log_sha256": "daef6f82def638a0048984bb86ebd1c33a33ed8af64d2a2933b73b3725c087f0",
+        "summary": [
+          "PASS D4.1C measured glove angles map to all five states at two neutral mounts",
+          "PASS D4.1C 12/6deg thresholds, 120ms dwell and noise hysteresis",
+          "PASS D4.1C diagonal, IO/NaN/fast/stale faults and safe neutral/recalibration recovery",
+          "PASS synthetic hand tremor calibrates without per-sample gyro resets",
+          "PASS calibration cause counters, saturation and settling",
+          "PASS reported stationary ranges and nonzero gyro bias calibrate; mapping/disconnect safe",
+          "PASS isolated gyro spike, pose-window reset, deadline and explicit retry",
+          "PASS stable neutral, +Y mounting and safe startup",
+          "PASS motion never calibrates; terminal error/timeout needs explicit retry",
+          "PASS four directions, both axes/signs and unverified mapping gate",
+          "PASS 120ms dwell, 20/10 hysteresis and boundary noise",
+          "PASS low-pass filters raw accelerometer before tilt",
+          "PASS diagonal clears old direction and invalid recovery requires neutral",
+          "PASS I2C/NaN/infinity/acceleration/gyro impulses and 99/100 stale boundary",
+          "PASS tick wrap, duplicate/future samples and deliberate recalibration",
+          "PASS invalid configuration and null arguments fail closed",
+          "RESULT: gesture 16 tests PASS, 6155 checks (host geometry only)"
+        ],
+        "printed_check_counts": [
+          6155
+        ]
+      }
+    },
+    "calibration_bench": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/calibration_bench_test.log",
+        "log_sha256": "bb3d1081e5e95c24dec33569ff5ee5f78b1e9d64cfa8b60b55674273be627969",
+        "summary": [
+          "PASS M7 profiles/source/entry isolation, permission guard; old configurations/C/H/ioc unchanged",
+          "Ran 18 tests in 0.067s",
+          "OK",
+          "RESULT: calibration VM=0 FAKE HAL ONLY PASS, 3573 checks",
+          "RESULT: calibration VM=1 FAKE HAL ONLY PASS, 3805 checks"
+        ],
+        "printed_check_counts": [
+          3573,
+          3805
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/calibration_bench_sanitize.log",
+        "log_sha256": "b4476804bcb4d5a9cebd82efc77cdb707bd519fbfafb1c9537ea1ad35a6cbc1f",
+        "summary": [
+          "RESULT: calibration VM=0 FAKE HAL ONLY PASS, 3573 checks",
+          "RESULT: calibration VM=1 FAKE HAL ONLY PASS, 3805 checks"
+        ],
+        "printed_check_counts": [
+          3573,
+          3805
+        ]
+      }
+    },
+    "grant_link": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/grant_link_test.log",
+        "log_sha256": "2d4c04f46cfd95fd9693c0caac26f6b059d5afe4050be43f415935f1b25f27bc",
+        "summary": [
+          "PASS missing peer and 199/200ms+ silence remain non-authoritative",
+          "PASS M2 20ms cadence and exact ticket/token START/TC ownership",
+          "PASS silent Hand beyond200ms, continued PROBE with bounded M2 slots",
+          "PASS REPORT before/after TC, raw timestamp, discard without authority",
+          "PASS timely TC history precedes delayed current-time Safety evaluation",
+          "PASS buffered REPORT received before TC cannot gain later eligibility",
+          "PASS HAL BUSY preserves CREATED until queue deadline, no token reuse",
+          "PASS START failure, TX age9/10ms, late callback after recovery",
+          "PASS STOP/REPORT both batch orders and STOP without grant/identity",
+          "PASS CRC/COBS/version/source/schema/length/epoch/sequence rejection",
+          "PASS same-batch duplicate and grant TTL79/80, no freshness",
+          "PASS overflow, stale data and repeated HAL-error recoveries",
+          "PASS parser gap9/10 and continuous RX pending backlog",
+          "PASS Bridge change cancels pending/active TX before late callback",
+          "PASS reset/new seed retains generations, time fault invalidates epoch",
+          "PASS tick wrap and electrical GRANT loopback is not peer traffic",
+          "PASS invalid APIs and local ACK cannot bypass guard",
+          "PASS post-unlock error is propagated before offer, historical faults stay diagnostic",
+          "PASS one FE plus latched time fault cannot repeat clean-RX HAL recovery",
+          "PASS clock retry with clean RX is not transport backlog",
+          "PASS new RX pending gets its own9/10ms timer after time fault, including wrap",
+          "PASS sliced HELLO and STOP/REPORT orders never commit an unfinished cut",
+          "PASS transaction defer, partial expiry, retained backlog timer and one recovery",
+          "PASS four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot",
+          "PASS clean DONE246 is retained before POST defer; new252 episode expires262",
+          "PASS continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline",
+          "PASS D1 final clean then IRQ starts a new backlog episode; never permission",
+          "PASS byte before final cut keeps old continuous backlog deadline",
+          "PASS peripheral pending after final clean starts new timer without authority",
+          "PASS certified boundary vs fresh authority; fault/generation/recovery checks",
+          "PASS explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2",
+          "RESULT: 31 grant-link tests passed, 0 failed, 97128 checks",
+          "PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT",
+          "PASS unchanged17000 reservation, exact boundary, control due and pending tick",
+          "PASS idle continuation closes HELLO batch through existing atomic gate",
+          "PASS new STOP and peripheral pending receive normal UT priority",
+          "PASS HAL fault and generation change invalidate the old continuation",
+          "PASS active/terminal TX receives UT service; timeout and late callback stay effective",
+          "PASS IRQ after idle snapshot cannot prepare, commit or offer",
+          "PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch",
+          "PASS maintenance DEFER8ms with valid TX9ms does not fault",
+          "PASS maintenance-to-closure starts an independent8ms wait",
+          "PASS closed transaction can enter maintenance without a stale closure wait",
+          "PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance",
+          "PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST",
+          "PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation",
+          "PASS pending CLOSE revalidates errors, recovery and generation",
+          "PASS pending CLOSE never bypasses queued transport TX service",
+          "PASS either batch_open or blocked requires closure POST",
+          "PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait",
+          "PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch",
+          "PASS V2 retains CLOSE through new RX slices and bypasses repeated POST",
+          "PASS V2 retains CLOSE through GL_PRE DEFER",
+          "PASS V2 gives CLOSE priority after mandatory terminal TX service",
+          "PASS V2 keeps delayed-retry starvation fail-closed",
+          "PASS V2 rebuilds a fresh trial after atomic clock RETRY",
+          "PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin",
+          "RESULT: 25 GL_POST scheduling tests passed, 0 failed, 15947 checks (trace=0, synthetic costs, NOT WCET)",
+          "PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT",
+          "PASS unchanged17000 reservation, exact boundary, control due and pending tick",
+          "PASS idle continuation closes HELLO batch through existing atomic gate",
+          "PASS new STOP and peripheral pending receive normal UT priority",
+          "PASS HAL fault and generation change invalidate the old continuation",
+          "PASS active/terminal TX receives UT service; timeout and late callback stay effective",
+          "PASS IRQ after idle snapshot cannot prepare, commit or offer",
+          "PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch",
+          "PASS maintenance DEFER8ms with valid TX9ms does not fault",
+          "PASS maintenance-to-closure starts an independent8ms wait",
+          "PASS closed transaction can enter maintenance without a stale closure wait",
+          "PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance",
+          "PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST",
+          "PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation",
+          "PASS pending CLOSE revalidates errors, recovery and generation",
+          "PASS pending CLOSE never bypasses queued transport TX service",
+          "PASS either batch_open or blocked requires closure POST",
+          "PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait",
+          "PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch",
+          "PASS V2 retains CLOSE through new RX slices and bypasses repeated POST",
+          "PASS V2 retains CLOSE through GL_PRE DEFER",
+          "PASS V2 gives CLOSE priority after mandatory terminal TX service",
+          "PASS V2 keeps delayed-retry starvation fail-closed",
+          "PASS V2 rebuilds a fresh trial after atomic clock RETRY",
+          "PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin",
+          "RESULT: 25 GL_POST scheduling tests passed, 0 failed, 16808 checks (trace=1, synthetic costs, NOT WCET)"
+        ],
+        "printed_check_counts": [
+          97128,
+          15947,
+          16808
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/grant_link_sanitize.log",
+        "log_sha256": "420e86cf9c3e547cba44b244aa504354dc793c5b5a18b9214558832bcfc3e912",
+        "summary": [
+          "PASS missing peer and 199/200ms+ silence remain non-authoritative",
+          "PASS M2 20ms cadence and exact ticket/token START/TC ownership",
+          "PASS silent Hand beyond200ms, continued PROBE with bounded M2 slots",
+          "PASS REPORT before/after TC, raw timestamp, discard without authority",
+          "PASS timely TC history precedes delayed current-time Safety evaluation",
+          "PASS buffered REPORT received before TC cannot gain later eligibility",
+          "PASS HAL BUSY preserves CREATED until queue deadline, no token reuse",
+          "PASS START failure, TX age9/10ms, late callback after recovery",
+          "PASS STOP/REPORT both batch orders and STOP without grant/identity",
+          "PASS CRC/COBS/version/source/schema/length/epoch/sequence rejection",
+          "PASS same-batch duplicate and grant TTL79/80, no freshness",
+          "PASS overflow, stale data and repeated HAL-error recoveries",
+          "PASS parser gap9/10 and continuous RX pending backlog",
+          "PASS Bridge change cancels pending/active TX before late callback",
+          "PASS reset/new seed retains generations, time fault invalidates epoch",
+          "PASS tick wrap and electrical GRANT loopback is not peer traffic",
+          "PASS invalid APIs and local ACK cannot bypass guard",
+          "PASS post-unlock error is propagated before offer, historical faults stay diagnostic",
+          "PASS one FE plus latched time fault cannot repeat clean-RX HAL recovery",
+          "PASS clock retry with clean RX is not transport backlog",
+          "PASS new RX pending gets its own9/10ms timer after time fault, including wrap",
+          "PASS sliced HELLO and STOP/REPORT orders never commit an unfinished cut",
+          "PASS transaction defer, partial expiry, retained backlog timer and one recovery",
+          "PASS four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot",
+          "PASS clean DONE246 is retained before POST defer; new252 episode expires262",
+          "PASS continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline",
+          "PASS D1 final clean then IRQ starts a new backlog episode; never permission",
+          "PASS byte before final cut keeps old continuous backlog deadline",
+          "PASS peripheral pending after final clean starts new timer without authority",
+          "PASS certified boundary vs fresh authority; fault/generation/recovery checks",
+          "PASS explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2",
+          "RESULT: 31 grant-link tests passed, 0 failed, 97128 checks",
+          "PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT",
+          "PASS unchanged17000 reservation, exact boundary, control due and pending tick",
+          "PASS idle continuation closes HELLO batch through existing atomic gate",
+          "PASS new STOP and peripheral pending receive normal UT priority",
+          "PASS HAL fault and generation change invalidate the old continuation",
+          "PASS active/terminal TX receives UT service; timeout and late callback stay effective",
+          "PASS IRQ after idle snapshot cannot prepare, commit or offer",
+          "PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch",
+          "PASS maintenance DEFER8ms with valid TX9ms does not fault",
+          "PASS maintenance-to-closure starts an independent8ms wait",
+          "PASS closed transaction can enter maintenance without a stale closure wait",
+          "PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance",
+          "PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST",
+          "PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation",
+          "PASS pending CLOSE revalidates errors, recovery and generation",
+          "PASS pending CLOSE never bypasses queued transport TX service",
+          "PASS either batch_open or blocked requires closure POST",
+          "PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait",
+          "PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch",
+          "PASS V2 retains CLOSE through new RX slices and bypasses repeated POST",
+          "PASS V2 retains CLOSE through GL_PRE DEFER",
+          "PASS V2 gives CLOSE priority after mandatory terminal TX service",
+          "PASS V2 keeps delayed-retry starvation fail-closed",
+          "PASS V2 rebuilds a fresh trial after atomic clock RETRY",
+          "PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin",
+          "RESULT: 25 GL_POST scheduling tests passed, 0 failed, 15947 checks (trace=0, synthetic costs, NOT WCET)",
+          "PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT",
+          "PASS unchanged17000 reservation, exact boundary, control due and pending tick",
+          "PASS idle continuation closes HELLO batch through existing atomic gate",
+          "PASS new STOP and peripheral pending receive normal UT priority",
+          "PASS HAL fault and generation change invalidate the old continuation",
+          "PASS active/terminal TX receives UT service; timeout and late callback stay effective",
+          "PASS IRQ after idle snapshot cannot prepare, commit or offer",
+          "PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch",
+          "PASS maintenance DEFER8ms with valid TX9ms does not fault",
+          "PASS maintenance-to-closure starts an independent8ms wait",
+          "PASS closed transaction can enter maintenance without a stale closure wait",
+          "PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance",
+          "PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST",
+          "PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation",
+          "PASS pending CLOSE revalidates errors, recovery and generation",
+          "PASS pending CLOSE never bypasses queued transport TX service",
+          "PASS either batch_open or blocked requires closure POST",
+          "PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait",
+          "PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch",
+          "PASS V2 retains CLOSE through new RX slices and bypasses repeated POST",
+          "PASS V2 retains CLOSE through GL_PRE DEFER",
+          "PASS V2 gives CLOSE priority after mandatory terminal TX service",
+          "PASS V2 keeps delayed-retry starvation fail-closed",
+          "PASS V2 rebuilds a fresh trial after atomic clock RETRY",
+          "PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin",
+          "RESULT: 25 GL_POST scheduling tests passed, 0 failed, 16808 checks (trace=1, synthetic costs, NOT WCET)"
+        ],
+        "printed_check_counts": [
+          97128,
+          15947,
+          16808
+        ]
+      }
+    },
+    "dual_motor_encoder": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/dual_motor_encoder_test.log",
+        "log_sha256": "b98895712a2deecdc5da607e3114a208cda5f23786a52de2c700e5666088b054",
+        "summary": [
+          "PASS dual VM0/profile1 + VM1/profile2, entry/source isolation; old configurations/source/ioc unchanged",
+          "Ran 10 tests in 0.073s",
+          "OK",
+          "PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots",
+          "RESULT: dual VM=0 FAKE HAL ONLY PASS, 2957 checks",
+          "PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots",
+          "RESULT: dual VM=1 FAKE HAL ONLY PASS, 3149 checks"
+        ],
+        "printed_check_counts": [
+          2957,
+          3149
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/dual_motor_encoder_sanitize.log",
+        "log_sha256": "7fd517b7a33d3584cb3608e93b68b17460694ea3006dee739ebcecfc790184f0",
+        "summary": [
+          "PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots",
+          "RESULT: dual VM=0 FAKE HAL ONLY PASS, 2957 checks",
+          "PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots",
+          "RESULT: dual VM=1 FAKE HAL ONLY PASS, 3149 checks"
+        ],
+        "printed_check_counts": [
+          2957,
+          3149
+        ]
+      }
+    },
+    "m6_motor": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/m6_motor_test.log",
+        "log_sha256": "35383981b12be1050c8db3532bb5b3ca3b1c5f571e37e8fa192e8782ce30278e",
+        "summary": [
+          "PASS M6 isolation: original configurations/ioc unchanged, bench-only VM=1, header fallback VM=0",
+          "PASS adapter init, safe GPIO/PWM ordering, HAL/clock failures, invalid inputs, reversal",
+          "PASS boot motion rejected, held ENABLE at STOP cannot arm on release",
+          "PASS 99/100 ms pulse expiry wins simultaneous motion, requires new ENABLE",
+          "PASS enable lease and pulse expiry across uint32 wrap",
+          "PASS level STOP dominates, release cannot replay, old-seq STOP/DISABLE still stop",
+          "PASS duplicate/reordered commands cannot refresh pulse, bad/reverse requests disarm",
+          "PASS signal-only never raises STBY, init/reset/fault cannot auto-run",
+          "RESULT: M6 motor host PASS, 805 checks (HAL/time mocked, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          805
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/m6_motor_sanitize.log",
+        "log_sha256": "0485e8abff0757bf64dbbf5759f3dc7811aced3687bb0f43e97ece1f66ef46f1",
+        "summary": [
+          "PASS adapter init, safe GPIO/PWM ordering, HAL/clock failures, invalid inputs, reversal",
+          "PASS boot motion rejected, held ENABLE at STOP cannot arm on release",
+          "PASS 99/100 ms pulse expiry wins simultaneous motion, requires new ENABLE",
+          "PASS enable lease and pulse expiry across uint32 wrap",
+          "PASS level STOP dominates, release cannot replay, old-seq STOP/DISABLE still stop",
+          "PASS duplicate/reordered commands cannot refresh pulse, bad/reverse requests disarm",
+          "PASS signal-only never raises STBY, init/reset/fault cannot auto-run",
+          "RESULT: M6 motor host PASS, 805 checks (HAL/time mocked, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          805
+        ]
+      }
+    },
+    "hand": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/hand_test.log",
+        "log_sha256": "aaa86766b2e42cfc4f50e7154731dc79d87604921b7128d3031677bb792711ef",
+        "summary": [
+          "RESULT: 11 Hand/RF ownership tests PASS, 223 checks",
+          "RESULT: actual ESP-NOW adapter queue PASS, 82 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter timeout PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter duplicate PASS, 44 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter send_error PASS, 32 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_off PASS, 18 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queued_delay PASS, 36 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_late PASS, 31 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_drop PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter slow_submit PASS, 26 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter inline_wrap PASS, 36 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter caller_clock PASS, 29 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queue PASS, 84 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter timeout PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter duplicate PASS, 46 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter send_error PASS, 34 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter multiplex PASS, 77 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_mailbox PASS, 438 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_timeout PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter stale_owner PASS, 60 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter stop_during_obs PASS, 57 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter five_then_sixth PASS, 161 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queued_delay PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_late PASS, 33 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_drop PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter slow_submit PASS, 28 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter inline_wrap PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter caller_clock PASS, 31 checks (SDK mocked, no RF hardware)"
+        ],
+        "printed_check_counts": [
+          223,
+          82,
+          38,
+          44,
+          32,
+          18,
+          36,
+          31,
+          38,
+          26,
+          36,
+          29,
+          84,
+          40,
+          46,
+          34,
+          77,
+          438,
+          40,
+          60,
+          57,
+          161,
+          38,
+          33,
+          40,
+          28,
+          38,
+          31
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/hand_sanitize.log",
+        "log_sha256": "4b671e8049dc603368b95e2b36264f4b680bd56ab86c99bc0c4bbd4c3d19c087",
+        "summary": [
+          "RESULT: 11 Hand/RF ownership tests PASS, 223 checks",
+          "RESULT: actual ESP-NOW adapter queue PASS, 82 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter timeout PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter duplicate PASS, 44 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter send_error PASS, 32 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_off PASS, 18 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queued_delay PASS, 36 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_late PASS, 31 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_drop PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter slow_submit PASS, 26 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter inline_wrap PASS, 36 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter caller_clock PASS, 29 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queue PASS, 84 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter timeout PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter duplicate PASS, 46 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter send_error PASS, 34 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter multiplex PASS, 77 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_mailbox PASS, 438 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter obs_timeout PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter stale_owner PASS, 60 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter stop_during_obs PASS, 57 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter five_then_sixth PASS, 161 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter queued_delay PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_late PASS, 33 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter callback_drop PASS, 40 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter slow_submit PASS, 28 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter inline_wrap PASS, 38 checks (SDK mocked, no RF hardware)",
+          "RESULT: actual ESP-NOW adapter caller_clock PASS, 31 checks (SDK mocked, no RF hardware)"
+        ],
+        "printed_check_counts": [
+          223,
+          82,
+          38,
+          44,
+          32,
+          18,
+          36,
+          31,
+          38,
+          26,
+          36,
+          29,
+          84,
+          40,
+          46,
+          34,
+          77,
+          438,
+          40,
+          60,
+          57,
+          161,
+          38,
+          33,
+          40,
+          28,
+          38,
+          31
+        ]
+      }
+    },
+    "mpu6050": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/mpu6050_test.log",
+        "log_sha256": "5b64c8cf53706dd9391c78681a95af9f91c4b1f14943312ac55078f1c703b026",
+        "summary": [
+          "PASS all signed big-endian patterns and temperature/gyro offsets",
+          "PASS independent g/dps reference values and zero-data limitation",
+          "PASS WHO_AM_I 0x68 at both addresses and exact configuration",
+          "PASS NULL/length/not-ready arguments invalidate output",
+          "PASS each initialization read/write failure stops immediately",
+          "PASS burst I2C errors invalidate stale sample and allow explicit reinit",
+          "PASS sleep/standby/range reset and failed writes detected by readback",
+          "RESULT: MPU6050 7 tests PASS, 197210 checks (host only)"
+        ],
+        "printed_check_counts": [
+          197210
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/mpu6050_sanitize.log",
+        "log_sha256": "4db5ee0a21b7a0fc18e084ca385761d065f31f552b04aeb5d5b369727055d271",
+        "summary": [
+          "PASS all signed big-endian patterns and temperature/gyro offsets",
+          "PASS independent g/dps reference values and zero-data limitation",
+          "PASS WHO_AM_I 0x68 at both addresses and exact configuration",
+          "PASS NULL/length/not-ready arguments invalidate output",
+          "PASS each initialization read/write failure stops immediately",
+          "PASS burst I2C errors invalidate stale sample and allow explicit reinit",
+          "PASS sleep/standby/range reset and failed writes detected by readback",
+          "RESULT: MPU6050 7 tests PASS, 197210 checks (host only)"
+        ],
+        "printed_check_counts": [
+          197210
+        ]
+      }
+    },
+    "observation_rf": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/observation_rf_test.log",
+        "log_sha256": "6afa7b05d32863a52712b8d22c9a450ea5208686538042da5b13d627fc87aa04",
+        "summary": [
+          "PASS explicit classifier mapping/all states/calibration/absence",
+          "PASS actual D4.1C classifier through codec to receiver",
+          "PASS 5Hz, no catch-up, latest snapshot and age boundaries",
+          "PASS boot IDs, duplicate/reorder, wrap, stale and reconnect",
+          "PASS bad peer/schema/CRC and no control ingress",
+          "PASS Bridge control watermarks/STOP unchanged; no UART observation",
+          "RESULT: observation RF 6 tests PASS, 254 checks (host only)"
+        ],
+        "printed_check_counts": [
+          254
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/observation_rf_sanitize.log",
+        "log_sha256": "252b780e42fe0dd5b7e29034c2a4ade982c2cb334c20d25c677fa9157d25aca5",
+        "summary": [
+          "PASS explicit classifier mapping/all states/calibration/absence",
+          "PASS actual D4.1C classifier through codec to receiver",
+          "PASS 5Hz, no catch-up, latest snapshot and age boundaries",
+          "PASS boot IDs, duplicate/reorder, wrap, stale and reconnect",
+          "PASS bad peer/schema/CRC and no control ingress",
+          "PASS Bridge control watermarks/STOP unchanged; no UART observation",
+          "RESULT: observation RF 6 tests PASS, 254 checks (host only)"
+        ],
+        "printed_check_counts": [
+          254
+        ]
+      }
+    },
+    "pi_bench": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/pi_bench_test.log",
+        "log_sha256": "10e086528b5da99ed1b470a0abbb6738c0f4d6b20dd7a8e298a6c9df0aa9339d",
+        "summary": [
+          "PASS19 profile isolation;17 original configs and accepted PI/encoder/driver C/H unchanged; power identity mismatch rejected",
+          "RESULT: M72 PI bench VM=0 FAKE HAL ONLY 21611 checks PASS; status=536 record=176 trace=40928 context=5200",
+          "RESULT: M72 PI bench VM=1 FAKE HAL ONLY 17319 checks PASS; status=536 record=176 trace=40928 context=5200",
+          "Ran 16 tests in 0.043s",
+          "OK"
+        ],
+        "printed_check_counts": [
+          21611,
+          17319
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/pi_bench_sanitize.log",
+        "log_sha256": "658584b838b34b4fbc2f36aa6fc617d6b051eed2647a1b52bd008a4878f1a56b",
+        "summary": [
+          "RESULT: M72 PI bench VM=0 FAKE HAL ONLY 21611 checks PASS; status=536 record=176 trace=40928 context=5200",
+          "RESULT: M72 PI bench VM=1 FAKE HAL ONLY 17319 checks PASS; status=536 record=176 trace=40928 context=5200"
+        ],
+        "printed_check_counts": [
+          21611,
+          17319
+        ]
+      }
+    },
+    "pi_speed": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/pi_speed_test.log",
+        "log_sha256": "edd5c23631742e3d7c2887d4a19191809543c5d3d28d50111f422252e8a4da14",
+        "summary": [
+          "PASS pure C PI isolation: all17 old profiles, existing C/H/ioc unchanged; no runtime/estimator/HAL coupling",
+          "RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes"
+        ],
+        "printed_check_counts": [
+          1956944
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/pi_speed_sanitize.log",
+        "log_sha256": "141aa13ba0c87eb22456f91c96abd5699c5e6e4364d9363732e870873d2610be",
+        "summary": [
+          "RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes"
+        ],
+        "printed_check_counts": [
+          1956944
+        ]
+      }
+    },
+    "motor_encoder": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/motor_encoder_test.log",
+        "log_sha256": "4d2315249245975f38ffe9a7ad974c4c3e7700f8fb2d172d87a6907c0f5eaf8b",
+        "summary": [
+          "PASS isolated integrated VM=0 profile, original configs/MCU sources/ioc unchanged, no encoder-only isolation loop",
+          "PASS explicitly powered VM=1 profile shares existing sources; VM-OFF remains0; other profiles unaffected",
+          "Ran 10 tests in 0.014s",
+          "OK",
+          "Ran 8 tests in 0.019s",
+          "OK",
+          "PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots",
+          "RESULT: motor encoder integration PASS, VM=0 (FAKE HAL ONLY), 795 checks",
+          "PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots",
+          "RESULT: motor encoder integration PASS, VM=1 (FAKE HAL ONLY), 840 checks"
+        ],
+        "printed_check_counts": [
+          795,
+          840
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/motor_encoder_sanitize.log",
+        "log_sha256": "fea410f72b9bb6407c796c2593c92eeb5525397c850659900740699384729db5",
+        "summary": [
+          "PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots",
+          "RESULT: motor encoder integration PASS, VM=0 (FAKE HAL ONLY), 795 checks",
+          "PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots",
+          "RESULT: motor encoder integration PASS, VM=1 (FAKE HAL ONLY), 840 checks"
+        ],
+        "printed_check_counts": [
+          795,
+          840
+        ]
+      }
+    },
+    "prefault": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/prefault_test.log",
+        "log_sha256": "ee9a8452bb83171c31bfbde660cdcfba63ffe25aa7ced84fbcfa69251eca4c02",
+        "summary": [
+          "RESULT: trace ON/OFF identical Runtime/Safety/Grant test outputs PASS",
+          "RESULT: pre-fault trace history PASS, 38 checks",
+          "RESULT: pre-fault trace wrap PASS, 20 checks",
+          "RESULT: pre-fault trace saturation PASS, 5 checks",
+          "RESULT: pre-fault trace freeze PASS, 14 checks",
+          "RESULT: pre-fault trace reasons PASS, 9 checks",
+          "RESULT: pre-fault trace transport PASS, 8 checks",
+          "RESULT: pre-fault trace overhead PASS, 5 checks",
+          "RESULT: pre-fault trace OFF eliminates hooks and argument side effects PASS"
+        ],
+        "printed_check_counts": [
+          38,
+          20,
+          5,
+          14,
+          9,
+          8,
+          5
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/prefault_sanitize.log",
+        "log_sha256": "7b8b1a9c0876b5ca304fb7dbb6cf68fbc9b7dba240484a4f891416c7e66dc11a",
+        "summary": [
+          "RESULT: trace ON/OFF identical Runtime/Safety/Grant test outputs PASS",
+          "RESULT: pre-fault trace history PASS, 38 checks",
+          "RESULT: pre-fault trace wrap PASS, 20 checks",
+          "RESULT: pre-fault trace saturation PASS, 5 checks",
+          "RESULT: pre-fault trace freeze PASS, 14 checks",
+          "RESULT: pre-fault trace reasons PASS, 9 checks",
+          "RESULT: pre-fault trace transport PASS, 8 checks",
+          "RESULT: pre-fault trace overhead PASS, 5 checks",
+          "RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks",
+          "RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks",
+          "RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks",
+          "RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks",
+          "RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks"
+        ],
+        "printed_check_counts": [
+          38,
+          20,
+          5,
+          14,
+          9,
+          8,
+          5,
+          31,
+          51,
+          11,
+          15,
+          38
+        ]
+      }
+    },
+    "protocol": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/protocol_test.log",
+        "log_sha256": "4f635d712796fcca7396253647dcae8ca8250d08a59e6400a636dcf38ddbc7d0",
+        "summary": [
+          "PASS CRC-16/IBM-3740",
+          "PASS Revision 2 raw/UART vectors (6)",
+          "PASS codec capacity sweep and canaries",
+          "PASS packet truncation/oversize/single-bit corruption",
+          "PASS version/type/source/length/epoch/boot ID/phase schema",
+          "PASS REPORT command/flags exhaustive",
+          "PASS little-endian uint64/uint32 boundaries",
+          "PASS COBS reference vectors and capacity/canary boundaries",
+          "PASS COBS malformed input",
+          "PASS ingress matrix and no wrong-ingress publication",
+          "PASS parser every split/truncation",
+          "PASS parser noise/delimiter loss/empty candidates",
+          "PASS parser gap 9/10 ms, idle expiry, tick wrap",
+          "PASS parser bounded overflow and latched stream fault",
+          "PASS parser malformed frames and recovery",
+          "PASS deterministic codec/parser stress",
+          "PASS invalid arguments",
+          "RESULT: 17 tests passed, 0 failed, 1344177 checks",
+          "PASS observation independent golden raw/UART bytes and CRC",
+          "PASS observation all seven states and explicit endian boundaries",
+          "PASS observation all 256 states x 256 flags",
+          "PASS observation 99/100ms and missing sample sentinel",
+          "PASS observation headers, lengths, truncation, corruption and no output mutation",
+          "PASS observation bounded encode capacities and sentinels",
+          "PASS observation all legacy ingress reject observation and recover",
+          "PASS observation malformed COBS/CRC/oversize/truncation/gap and UART recovery",
+          "RESULT: observation 8 tests passed, 0 failed, 401532 checks"
+        ],
+        "printed_check_counts": [
+          1344177,
+          401532
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/protocol_sanitize.log",
+        "log_sha256": "e201d01eea1338e48cc0864cb49e14266819528ab74a46f0645782433d213958",
+        "summary": [
+          "PASS CRC-16/IBM-3740",
+          "PASS Revision 2 raw/UART vectors (6)",
+          "PASS codec capacity sweep and canaries",
+          "PASS packet truncation/oversize/single-bit corruption",
+          "PASS version/type/source/length/epoch/boot ID/phase schema",
+          "PASS REPORT command/flags exhaustive",
+          "PASS little-endian uint64/uint32 boundaries",
+          "PASS COBS reference vectors and capacity/canary boundaries",
+          "PASS COBS malformed input",
+          "PASS ingress matrix and no wrong-ingress publication",
+          "PASS parser every split/truncation",
+          "PASS parser noise/delimiter loss/empty candidates",
+          "PASS parser gap 9/10 ms, idle expiry, tick wrap",
+          "PASS parser bounded overflow and latched stream fault",
+          "PASS parser malformed frames and recovery",
+          "PASS deterministic codec/parser stress",
+          "PASS invalid arguments",
+          "RESULT: 17 tests passed, 0 failed, 1344177 checks",
+          "PASS observation independent golden raw/UART bytes and CRC",
+          "PASS observation all seven states and explicit endian boundaries",
+          "PASS observation all 256 states x 256 flags",
+          "PASS observation 99/100ms and missing sample sentinel",
+          "PASS observation headers, lengths, truncation, corruption and no output mutation",
+          "PASS observation bounded encode capacities and sentinels",
+          "PASS observation all legacy ingress reject observation and recover",
+          "PASS observation malformed COBS/CRC/oversize/truncation/gap and UART recovery",
+          "RESULT: observation 8 tests passed, 0 failed, 401532 checks"
+        ],
+        "printed_check_counts": [
+          1344177,
+          401532
+        ]
+      }
+    },
+    "runtime": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/runtime_test.log",
+        "log_sha256": "d8e54db214b99585c3fe47cfa2c3414afcc8ea1f96e79298872c33ccac1683cb",
+        "summary": [
+          "PASS admission checkpoint does not dispatch or seed; control cadence4ms, maximum5ms",
+          "PASS admission whole cost, exact boundary, overflow and unverified fail-closed",
+          "PASS admission age3.9ms plus recorded UART cost",
+          "PASS admission HAL/DWT wrap",
+          "PASS admission fault before timestamp; one missed gap; immutable snapshot",
+          "PASS admission bounded maintenance allowed with historical TIMEBASE still latched",
+          "PASS admission invalid clock, regression, drift and unavailable context",
+          "PASS admission cadence4 is not a physical5ms guarantee",
+          "RESULT: 8 admission/checkpoint tests passed, 0 failed, 273 checks (synthetic costs, NOT target WCET)",
+          "RESULT: 1 platform profile-deadline passed, 0 failed, 31 checks (fake cycles)",
+          "RESULT: 1 platform scheduler profile=1 passed, 0 failed, 65 checks (synthetic timing)",
+          "RESULT: 1 experimental work binding phase=11 profile=1 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 experimental work binding phase=2 profile=1 passed, 0 failed, 42 checks (synthetic cycles)",
+          "PASS RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence",
+          "PASS RNG init/read failures and no automatic retry",
+          "PASS RNG deadline 9/10ms, no late data acceptance",
+          "PASS zero epoch and repeated adjacent RNG words",
+          "PASS HAL tick and cycle wrap, regression",
+          "PASS same tick vs true stall, slow HAL and stopped cycle counter",
+          "PASS missed deadline, one scheduled run/no catch-up, sticky faults",
+          "PASS reinitialization refused, reset requires fresh words, transport retained",
+          "PASS invalid configuration/clock and debugger-labelled diagnostics",
+          "PASS configurable period and lateness limit",
+          "PASS due Safety before RNG; post-housekeeping release/deadline check",
+          "PASS periodic dispatch HAL/DWT intervals, quantization and wrap",
+          "PASS 5/6/7ms first-deadline snapshot, safe epoch and immutable evidence",
+          "PASS poll3.9->6, raw DWT/HAL wrap and previous Safety sample",
+          "PASS snapshot retains simultaneous drift and debugger has no exemption",
+          "PASS M3.3B attached UART keeps one Safety cadence and first-fault evidence",
+          "RESULT: 16 runtime tests passed, 0 failed, 51676 checks",
+          "RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks",
+          "RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks",
+          "RESULT: 1 platform scenario pll-error mode=0 passed, 0 failed, 9 checks",
+          "RESULT: 1 platform scenario tick-error mode=0 passed, 0 failed, 9 checks",
+          "RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks",
+          "RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks",
+          "RESULT: 1 platform scenario fatal mode=0 passed, 0 failed, 27 checks",
+          "RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks",
+          "RESULT: 1 platform scheduler profile=0 passed, 0 failed, 63 checks (synthetic timing)",
+          "RESULT: 1 experimental work binding phase=11 profile=0 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 experimental work binding phase=2 profile=0 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 platform scheduler-jitter profile=0 passed, 0 failed, 30 checks (synthetic timing)",
+          "RESULT: 1 platform scenario ok mode=1 passed, 0 failed, 16 checks"
+        ],
+        "printed_check_counts": [
+          273,
+          31,
+          65,
+          42,
+          42,
+          51676,
+          31,
+          11,
+          9,
+          9,
+          15,
+          51,
+          27,
+          38,
+          63,
+          42,
+          42,
+          30,
+          16
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/runtime_sanitize.log",
+        "log_sha256": "4cfd4785aff70c610d4063fc95aabab3014a3829d377122734131b422f07e0a8",
+        "summary": [
+          "PASS admission checkpoint does not dispatch or seed; control cadence4ms, maximum5ms",
+          "PASS admission whole cost, exact boundary, overflow and unverified fail-closed",
+          "PASS admission age3.9ms plus recorded UART cost",
+          "PASS admission HAL/DWT wrap",
+          "PASS admission fault before timestamp; one missed gap; immutable snapshot",
+          "PASS admission bounded maintenance allowed with historical TIMEBASE still latched",
+          "PASS admission invalid clock, regression, drift and unavailable context",
+          "PASS admission cadence4 is not a physical5ms guarantee",
+          "RESULT: 8 admission/checkpoint tests passed, 0 failed, 273 checks (synthetic costs, NOT target WCET)",
+          "RESULT: 1 platform profile-deadline passed, 0 failed, 31 checks (fake cycles)",
+          "RESULT: 1 platform scheduler profile=1 passed, 0 failed, 65 checks (synthetic timing)",
+          "RESULT: 1 experimental work binding phase=11 profile=1 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 experimental work binding phase=2 profile=1 passed, 0 failed, 42 checks (synthetic cycles)",
+          "PASS RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence",
+          "PASS RNG init/read failures and no automatic retry",
+          "PASS RNG deadline 9/10ms, no late data acceptance",
+          "PASS zero epoch and repeated adjacent RNG words",
+          "PASS HAL tick and cycle wrap, regression",
+          "PASS same tick vs true stall, slow HAL and stopped cycle counter",
+          "PASS missed deadline, one scheduled run/no catch-up, sticky faults",
+          "PASS reinitialization refused, reset requires fresh words, transport retained",
+          "PASS invalid configuration/clock and debugger-labelled diagnostics",
+          "PASS configurable period and lateness limit",
+          "PASS due Safety before RNG; post-housekeeping release/deadline check",
+          "PASS periodic dispatch HAL/DWT intervals, quantization and wrap",
+          "PASS 5/6/7ms first-deadline snapshot, safe epoch and immutable evidence",
+          "PASS poll3.9->6, raw DWT/HAL wrap and previous Safety sample",
+          "PASS snapshot retains simultaneous drift and debugger has no exemption",
+          "PASS M3.3B attached UART keeps one Safety cadence and first-fault evidence",
+          "RESULT: 16 runtime tests passed, 0 failed, 51676 checks",
+          "RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks",
+          "RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks",
+          "RESULT: 1 platform scenario pll-error mode=0 passed, 0 failed, 9 checks",
+          "RESULT: 1 platform scenario tick-error mode=0 passed, 0 failed, 9 checks",
+          "RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks",
+          "RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks",
+          "RESULT: 1 platform scenario fatal mode=0 passed, 0 failed, 27 checks",
+          "RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks",
+          "RESULT: 1 platform scheduler profile=0 passed, 0 failed, 63 checks (synthetic timing)",
+          "RESULT: 1 experimental work binding phase=11 profile=0 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 experimental work binding phase=2 profile=0 passed, 0 failed, 42 checks (synthetic cycles)",
+          "RESULT: 1 platform scheduler-jitter profile=0 passed, 0 failed, 30 checks (synthetic timing)",
+          "RESULT: 1 platform scenario ok mode=1 passed, 0 failed, 16 checks"
+        ],
+        "printed_check_counts": [
+          273,
+          31,
+          65,
+          42,
+          42,
+          51676,
+          31,
+          11,
+          9,
+          9,
+          15,
+          51,
+          27,
+          38,
+          63,
+          42,
+          42,
+          30,
+          16
+        ]
+      }
+    },
+    "rx_commit": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/rx_commit_test.log",
+        "log_sha256": "090dbbf4fe188e62dba545a11c501f40f7f3dba3324da2857f4a1a2cdfd94b9a",
+        "summary": [
+          "PASS valid neutral/ARM/RUN commits with internal MOVING and output zero",
+          "PASS STOP before prepare in both wire orders",
+          "PASS STOP in RX or classified after prepare prevents activation",
+          "PASS STOP beyond128-byte RX slice blocks ordinary commit until classified",
+          "PASS UART error after prepare",
+          "PASS RX ring overflow after prepare",
+          "PASS quiescent recovery/generation change before commit",
+          "PASS TTL79/80 at exact commit, no receive-time refresh",
+          "PASS old armed199/200ms deadline beats fresh trial REPORT",
+          "PASS buffered REPORT before/equal/after TC timestamp",
+          "PASS duplicate, epoch/seq/token replay and expired REPORT",
+          "PASS CRC/schema/version/source/ingress cannot create STOP",
+          "PASS reset/reseed invalidates pending decision and preserves inhibit",
+          "PASS masked ISR arrival, final cut and post-cut same-tick STOP",
+          "PASS UART error on commit unlock cannot produce an output pulse",
+          "PASS finish reads current restricted bank, never a stale trial",
+          "PASS missing clock, inconsistent pending snapshot, nested mask fail closed",
+          "PASS SysTick-style retry, invalid clock and regression fail closed",
+          "PASS TC queued after prepare must be drained before commit",
+          "PASS SysTick becomes pending after initial time check, before activation",
+          "PASS external Safety fault after prepare preserves latch",
+          "PASS TX10ms and RX backlog10ms deadline budgets survive preparation",
+          "PASS ACK neutral79/80ms expires at final decision",
+          "PASS continuous CRC-invalid traffic cannot postpone armed timeout",
+          "PASS persistent latch, early/held ACK and explicit rearm",
+          "PASS HAL/cycle wrap and bounded fake critical timing oracle",
+          "PASS invalid APIs and no publish without M2 validation lease",
+          "RESULT: 27 atomic RX tests passed, 0 failed, 9746 checks"
+        ],
+        "printed_check_counts": [
+          9746
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/rx_commit_sanitize.log",
+        "log_sha256": "fee10addf443e2cff3d9205cb18d2e37341425479d0c819d59807b17cfcb71d8",
+        "summary": [
+          "PASS valid neutral/ARM/RUN commits with internal MOVING and output zero",
+          "PASS STOP before prepare in both wire orders",
+          "PASS STOP in RX or classified after prepare prevents activation",
+          "PASS STOP beyond128-byte RX slice blocks ordinary commit until classified",
+          "PASS UART error after prepare",
+          "PASS RX ring overflow after prepare",
+          "PASS quiescent recovery/generation change before commit",
+          "PASS TTL79/80 at exact commit, no receive-time refresh",
+          "PASS old armed199/200ms deadline beats fresh trial REPORT",
+          "PASS buffered REPORT before/equal/after TC timestamp",
+          "PASS duplicate, epoch/seq/token replay and expired REPORT",
+          "PASS CRC/schema/version/source/ingress cannot create STOP",
+          "PASS reset/reseed invalidates pending decision and preserves inhibit",
+          "PASS masked ISR arrival, final cut and post-cut same-tick STOP",
+          "PASS UART error on commit unlock cannot produce an output pulse",
+          "PASS finish reads current restricted bank, never a stale trial",
+          "PASS missing clock, inconsistent pending snapshot, nested mask fail closed",
+          "PASS SysTick-style retry, invalid clock and regression fail closed",
+          "PASS TC queued after prepare must be drained before commit",
+          "PASS SysTick becomes pending after initial time check, before activation",
+          "PASS external Safety fault after prepare preserves latch",
+          "PASS TX10ms and RX backlog10ms deadline budgets survive preparation",
+          "PASS ACK neutral79/80ms expires at final decision",
+          "PASS continuous CRC-invalid traffic cannot postpone armed timeout",
+          "PASS persistent latch, early/held ACK and explicit rearm",
+          "PASS HAL/cycle wrap and bounded fake critical timing oracle",
+          "PASS invalid APIs and no publish without M2 validation lease",
+          "RESULT: 27 atomic RX tests passed, 0 failed, 9746 checks"
+        ],
+        "printed_check_counts": [
+          9746
+        ]
+      }
+    },
+    "slicing": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/slicing_test.log",
+        "log_sha256": "b2a19a3dee55d9b37010e6280412074a9a9d489f20c3bad7761599681b04b924",
+        "summary": [
+          "PASS whole-cost admission/exact boundary/age3.9ms plus UART1.48ms",
+          "PASS engineering/verified/unavailable provenance, overflow and terminal rejection",
+          "PASS elapsed IRQ counted once; first overrun immutable",
+          "PASS main context, pending tick, clock and nested rejection",
+          "PASS absolute defer limit and no recovery-overrun retry storm",
+          "PASS continuous synthetic UART fairness, cadence4/max5 and HAL/DWT wrap",
+          "PASS optional diagnostics skip; old stream budget waits retire during recovery",
+          "RESULT: 7 budget tests passed, 0 failed, 3372 checks (synthetic costs, NOT WCET)"
+        ],
+        "printed_check_counts": [
+          3372
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/slicing_sanitize.log",
+        "log_sha256": "9baa4ce675a7de2753485f75dc8594f6284a20a985d61a28a74805a6fab4284f",
+        "summary": [
+          "PASS whole-cost admission/exact boundary/age3.9ms plus UART1.48ms",
+          "PASS engineering/verified/unavailable provenance, overflow and terminal rejection",
+          "PASS elapsed IRQ counted once; first overrun immutable",
+          "PASS main context, pending tick, clock and nested rejection",
+          "PASS absolute defer limit and no recovery-overrun retry storm",
+          "PASS continuous synthetic UART fairness, cadence4/max5 and HAL/DWT wrap",
+          "PASS optional diagnostics skip; old stream budget waits retire during recovery",
+          "RESULT: 7 budget tests passed, 0 failed, 3372 checks (synthetic costs, NOT WCET)"
+        ],
+        "printed_check_counts": [
+          3372
+        ]
+      }
+    },
+    "stm32_app": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/stm32_app_test.log",
+        "log_sha256": "07b5c6c9d713b99f84b41f9ca0e9f0693abf3d40df1fc1edb756b698fed58874",
+        "summary": [
+          "PASS step before explicit init has no effect",
+          "PASS init: FAULT_LATCHED/SAFE_RNG, epoch=0, no grants, mock disabled",
+          "PASS 10000 nonblocking steps never arm or create grants",
+          "PASS tick wrap keeps safe hold",
+          "PASS frozen diagnostic tick/reinitialization cannot restore authority",
+          "RESULT: 5 tests passed, 0 failed, 150304 checks"
+        ],
+        "printed_check_counts": [
+          150304
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/stm32_app_sanitize.log",
+        "log_sha256": "a0a756ee1e456166fb393be6ea38e7e55201d21673a933c742efc232ccc01fc4",
+        "summary": [
+          "PASS step before explicit init has no effect",
+          "PASS init: FAULT_LATCHED/SAFE_RNG, epoch=0, no grants, mock disabled",
+          "PASS 10000 nonblocking steps never arm or create grants",
+          "PASS tick wrap keeps safe hold",
+          "PASS frozen diagnostic tick/reinitialization cannot restore authority",
+          "RESULT: 5 tests passed, 0 failed, 150304 checks"
+        ],
+        "printed_check_counts": [
+          150304
+        ]
+      }
+    },
+    "uart_profile": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/uart_profile_test.log",
+        "log_sha256": "44da88c63cb63049cf7580fc06cd7f280b2317e4d8be60776b401dfa7ab672d1",
+        "summary": [
+          "RESULT: profile accounting PASS, 13 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile fe PASS, 6 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile recovery PASS, 9 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile offline PASS, 4 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile lifecycle PASS, 6 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile wrap PASS, 3 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile invalid PASS, 4 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile empty PASS, 3 checks (synthetic cycles, NOT ARM WCET)"
+        ],
+        "printed_check_counts": [
+          13,
+          6,
+          9,
+          4,
+          6,
+          3,
+          4,
+          3
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/uart_profile_sanitize.log",
+        "log_sha256": "44da88c63cb63049cf7580fc06cd7f280b2317e4d8be60776b401dfa7ab672d1",
+        "summary": [
+          "RESULT: profile accounting PASS, 13 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile fe PASS, 6 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile recovery PASS, 9 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile offline PASS, 4 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile lifecycle PASS, 6 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile wrap PASS, 3 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile invalid PASS, 4 checks (synthetic cycles, NOT ARM WCET)",
+          "RESULT: profile empty PASS, 3 checks (synthetic cycles, NOT ARM WCET)"
+        ],
+        "printed_check_counts": [
+          13,
+          6,
+          9,
+          4,
+          6,
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    "rx_trace": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/rx_trace_test.log",
+        "log_sha256": "24ad6c086abfa9c724f46a4226c4cf7d78d2003ae5e40ef22900726debad3b69",
+        "summary": [
+          "Ran 1 test in 0.002s",
+          "OK",
+          "RESULT: 8 RX trace scenarios PASS, 0 failed, 5169 checks (synthetic clock/admission, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          5169
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/rx_trace_sanitize.log",
+        "log_sha256": "4c996d8986e1b5659be3ee8ed00531a1bc88966ba568c3dae0ef02782c7004d9",
+        "summary": [
+          "Ran 1 test in 0.002s",
+          "OK",
+          "RESULT: 8 RX trace scenarios PASS, 0 failed, 5169 checks (synthetic clock/admission, NOT hardware)"
+        ],
+        "printed_check_counts": [
+          5169
+        ]
+      }
+    },
+    "usart2": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/usart2_test.log",
+        "log_sha256": "46a475bd9e858bf67f74195567aadd3b30e6f1cfa0295b81a30438f78a090b44",
+        "summary": [
+          "RESULT: actual UART POST continuation gap PASS, 130 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation activity PASS, 228 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation irq-idle PASS, 154 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation irq-post PASS, 152 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation stop PASS, 207 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation error PASS, 156 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation generation PASS, 158 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation epoch PASS, 148 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation starvation PASS, 138 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART trace binding/register capture PASS, 27 checks (fake HAL, no DR field)",
+          "RESULT: UART publication mode1 full snapshot/dirty events passed, 0 failed, 556 checks",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2879 checks",
+          "RESULT: UART publication mode0 init-only/native progress passed, 0 failed, 3072 checks",
+          "RESULT: actual UART CLOSE continuation before ADMIN PASS, 116 checks (fake HAL)",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2889 checks",
+          "PASS D1 final-cut output lifetime, early exits, recovery and historical identity",
+          "PASS TX queue/START/TC/stable buffer/late callback",
+          "PASS HAL BUSY/queue age/start failure",
+          "PASS drain 9/10, abort quarantine/offline/recovery/old ID",
+          "PASS TC timestamp before delayed main vs TC at 10",
+          "PASS TX and queue clock wrap, preserved application generation/epoch/seq",
+          "PASS bounded TX event backpressure",
+          "PASS RX main ownership/timestamps/budget/hardware pending",
+          "PASS malformed/truncated/oversized/COBS/gap wrap/recovery",
+          "PASS RX overflow/HAL errors/rearm/recovery/sticky cut",
+          "PASS cursor wrap and generation exhaustion",
+          "PASS six independent R2 vectors and simulated loopback",
+          "PASS loopback missing echo/corruption/duplicate/cancel",
+          "PASS invalid arguments",
+          "PASS RX across slices, ingress wrap, one delimiter and borrowed callback lifetime",
+          "PASS defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery",
+          "PASS continuous malformed traffic progress with bounded slices",
+          "PASS COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy",
+          "PASS explicit no-hooks and advanced hooks have identical slices and R2 callbacks",
+          "PASS one closing candidate stops a slice, including rejected COBS",
+          "PASS bounded CRC/COBS/length/truncation/gap wrap and resynchronization",
+          "PASS no-hook bounded malformed traffic progresses without overflow or recovery",
+          "PASS bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock",
+          "RESULT: 23 tests passed, 0 failed, 27867 checks",
+          "PASS configuration guard, RX at init unlock, default disabled, safe boot",
+          "PASS six vectors through actual binding, IRQ ownership, untagged callback rejection, M2 stays SAFE_RNG",
+          "PASS error-before-RX-callback preserves ErrorCode, abort/reset/clear IRQ precedes RX restart",
+          "PASS cancel retires TX, HAL RX rearm BUSY forces recovery, sticky fault does not clear Safety",
+          "PASS missing abort completion quarantines stable TX and goes offline; no late resurrection",
+          "RESULT: 5 binding scenarios passed, 0 failed, 2762 checks",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2878 checks",
+          "PASS fake HAL PE/FE/NE/ORE, no rearm clearing ErrorCode, IRQ exclusion during unmasked HAL",
+          "PASS command guards/cancel and repeated-run isolation",
+          "PASS quiesce success at 10ms goes offline; global tick progressed while HAL ran",
+          "RESULT: 17 fault scenarios passed, 0 failed, 9915 checks",
+          "PASS negative --abort-fail: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 50 checks",
+          "PASS negative --init-fail: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 53 checks",
+          "PASS negative --abort-defer: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 113 checks",
+          "PASS negative --drop-echo: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 1023 checks",
+          "PASS negative --stale-probe: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 388 checks",
+          "RESULT: 1 runtime/UART isolation scenario passed, 0 failed, 21 checks"
+        ],
+        "printed_check_counts": [
+          130,
+          228,
+          154,
+          152,
+          207,
+          156,
+          158,
+          148,
+          138,
+          27,
+          556,
+          2879,
+          3072,
+          116,
+          2889,
+          27867,
+          2762,
+          2878,
+          9915,
+          50,
+          53,
+          113,
+          1023,
+          388,
+          21
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/usart2_sanitize.log",
+        "log_sha256": "af94f0ed9d066f49c4ea3ee955d9ea55918d5b38aa1037aa123a65fb78f46c87",
+        "summary": [
+          "RESULT: actual UART POST continuation gap PASS, 130 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation activity PASS, 228 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation irq-idle PASS, 154 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation irq-post PASS, 152 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation stop PASS, 207 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation error PASS, 156 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation generation PASS, 158 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation epoch PASS, 148 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART POST continuation starvation PASS, 138 checks (synthetic timing, NOT WCET)",
+          "RESULT: actual UART trace binding/register capture PASS, 27 checks (fake HAL, no DR field)",
+          "RESULT: UART publication mode1 full snapshot/dirty events passed, 0 failed, 556 checks",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2879 checks",
+          "RESULT: UART publication mode0 init-only/native progress passed, 0 failed, 3072 checks",
+          "RESULT: actual UART CLOSE continuation before ADMIN PASS, 116 checks (fake HAL)",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2889 checks",
+          "PASS D1 final-cut output lifetime, early exits, recovery and historical identity",
+          "PASS TX queue/START/TC/stable buffer/late callback",
+          "PASS HAL BUSY/queue age/start failure",
+          "PASS drain 9/10, abort quarantine/offline/recovery/old ID",
+          "PASS TC timestamp before delayed main vs TC at 10",
+          "PASS TX and queue clock wrap, preserved application generation/epoch/seq",
+          "PASS bounded TX event backpressure",
+          "PASS RX main ownership/timestamps/budget/hardware pending",
+          "PASS malformed/truncated/oversized/COBS/gap wrap/recovery",
+          "PASS RX overflow/HAL errors/rearm/recovery/sticky cut",
+          "PASS cursor wrap and generation exhaustion",
+          "PASS six independent R2 vectors and simulated loopback",
+          "PASS loopback missing echo/corruption/duplicate/cancel",
+          "PASS invalid arguments",
+          "PASS RX across slices, ingress wrap, one delimiter and borrowed callback lifetime",
+          "PASS defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery",
+          "PASS continuous malformed traffic progress with bounded slices",
+          "PASS COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy",
+          "PASS explicit no-hooks and advanced hooks have identical slices and R2 callbacks",
+          "PASS one closing candidate stops a slice, including rejected COBS",
+          "PASS bounded CRC/COBS/length/truncation/gap wrap and resynchronization",
+          "PASS no-hook bounded malformed traffic progresses without overflow or recovery",
+          "PASS bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock",
+          "RESULT: 23 tests passed, 0 failed, 27867 checks",
+          "PASS configuration guard, RX at init unlock, default disabled, safe boot",
+          "PASS six vectors through actual binding, IRQ ownership, untagged callback rejection, M2 stays SAFE_RNG",
+          "PASS error-before-RX-callback preserves ErrorCode, abort/reset/clear IRQ precedes RX restart",
+          "PASS cancel retires TX, HAL RX rearm BUSY forces recovery, sticky fault does not clear Safety",
+          "PASS missing abort completion quarantines stable TX and goes offline; no late resurrection",
+          "RESULT: 5 binding scenarios passed, 0 failed, 2762 checks",
+          "RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2878 checks",
+          "PASS fake HAL PE/FE/NE/ORE, no rearm clearing ErrorCode, IRQ exclusion during unmasked HAL",
+          "PASS command guards/cancel and repeated-run isolation",
+          "PASS quiesce success at 10ms goes offline; global tick progressed while HAL ran",
+          "RESULT: 17 fault scenarios passed, 0 failed, 9915 checks",
+          "PASS negative --abort-fail: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 50 checks",
+          "PASS negative --init-fail: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 53 checks",
+          "PASS negative --abort-defer: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 113 checks",
+          "PASS negative --drop-echo: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 1023 checks",
+          "PASS negative --stale-probe: diagnostic FAIL as expected, safe hold retained",
+          "RESULT: 1 negative fault scenario passed, 0 failed, 388 checks",
+          "RESULT: 1 runtime/UART isolation scenario passed, 0 failed, 21 checks"
+        ],
+        "printed_check_counts": [
+          130,
+          228,
+          154,
+          152,
+          207,
+          156,
+          158,
+          148,
+          138,
+          27,
+          556,
+          2879,
+          3072,
+          116,
+          2889,
+          27867,
+          2762,
+          2878,
+          9915,
+          50,
+          53,
+          113,
+          1023,
+          388,
+          21
+        ]
+      }
+    },
+    "voice_udp": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/voice_udp_test.log",
+        "retry_outside_sandbox": true,
+        "log_sha256": "e694b02bce7dd13bd5ec3c29320243dc1ebfeca02d6d2dbcd0127c5c2a92bd97",
+        "summary": [
+          "PASS protocol: 5575 checks; real C handler, no hardware",
+          "PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence",
+          "Ran 11 tests in 1.723s",
+          "OK"
+        ],
+        "printed_check_counts": [
+          5575,
+          163,
+          163,
+          213,
+          213,
+          213,
+          213
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/voice_udp_sanitize.log",
+        "retry_outside_sandbox": true,
+        "log_sha256": "561836d68dae3fd3483dc5fc7147c869a0d70acd47781aa14218290bb2e58524",
+        "summary": [
+          "PASS protocol: 5575 checks; real C handler, no hardware",
+          "PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence",
+          "PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence"
+        ],
+        "printed_check_counts": [
+          5575,
+          163,
+          163,
+          213,
+          213,
+          213,
+          213
+        ]
+      }
+    },
+    "powered_speed": {
+      "test": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/powered_speed_test.log",
+        "log_sha256": "73765dcdef6cad9638852fa813719f346c5b038d0eaba4d8055b3b830a5612ab",
+        "summary": [
+          "PASS powered speed source/entry/binding isolation; all16 old configurations and source hashes unchanged",
+          "Ran 15 tests in 0.028s",
+          "OK",
+          "RESULT: powered speed FAKE HAL ONLY 5198 checks PASS; frame=336 trace=33472 context=5032 bytes"
+        ],
+        "printed_check_counts": [
+          5198
+        ]
+      },
+      "sanitize": {
+        "exit_code": 0,
+        "log": "/tmp/m72b_verify_ih3sgnxc/logs/host/powered_speed_sanitize.log",
+        "log_sha256": "6276e2ebbe96c040364bff362792c19b431ba500535de81c13d12726c1f1522e",
+        "summary": [
+          "RESULT: powered speed FAKE HAL ONLY 5198 checks PASS; frame=336 trace=33472 context=5032 bytes"
+        ],
+        "printed_check_counts": [
+          5198
+        ]
+      }
+    }
+  },
+  "sandbox_retry_history": [
+    {
+      "suite": "ap_coexist",
+      "target": "sanitize",
+      "initial_exit": 2,
+      "initial_log": "/tmp/m72b_verify_ih3sgnxc/logs/host/ap_coexist_sanitize.sandbox_initial.log",
+      "retry_exit": 0,
+      "initial_log_sha256": "c029800194e379d386ec32336052eceb1af87f42f588cde506b08032c79e516c"
+    },
+    {
+      "suite": "voice_udp",
+      "target": "test",
+      "initial_exit": 2,
+      "initial_log": "/tmp/m72b_verify_ih3sgnxc/logs/host/voice_udp_test.sandbox_initial.log",
+      "retry_exit": 0,
+      "initial_log_sha256": "444d814252ecb340df4837f1c28a74557041a0c89ec96ebd666fad5f1ef2ea01"
+    },
+    {
+      "suite": "voice_udp",
+      "target": "sanitize",
+      "initial_exit": 2,
+      "initial_log": "/tmp/m72b_verify_ih3sgnxc/logs/host/voice_udp_sanitize.sandbox_initial.log",
+      "retry_exit": 0,
+      "initial_log_sha256": "e3ff90483cc979b3c3df1260e8ecd2eb6e13545ad3f4a6706a5f7bff8de2fa6c"
+    }
+  ],
+  "PI_unit_cases": 20,
+  "PI_checks_per_normal_and_sanitized_target": 1956944,
+  "new_runtime_checks_per_normal_and_sanitized_target": {
+    "VM_OFF": 21611,
+    "fake_powered": 17319
+  },
+  "offline_helper_tests": 16,
+  "native_PI_layout": {
+    "host_result": 68,
+    "ARM_result": 60,
+    "host_context": 88,
+    "ARM_context": 80
+  },
+  "public_wire_PI_size": 68,
+  "ABI_version": "0x00070202",
+  "mailbox_size": 20,
+  "snapshot_size": 536,
+  "record_size": 176,
+  "trace_capacity": 232,
+  "trace_header_size": 96,
+  "trace_size": 40928,
+  "runtime_context_bytes": {
+    "host_fake_HAL": 5200,
+    "ARM": 5296
+  },
+  "RAM": {
+    "main_RAM_bytes": 131072,
+    "CCM_bytes_unused": 65536,
+    "FLASH_bytes": 524288,
+    "data_bytes": 12,
+    "actual_bss_bytes": 47360,
+    "reserved_heap_bytes": 512,
+    "reserved_stack_bytes": 1024,
+    "GNU_size_bss_including_reserve": 48896,
+    "allocated_end_offset_including_alignment": 48912,
+    "above_reserved_end_bytes": 82160,
+    "compiler_largest_new_individual_frame_bytes": 232,
+    "measured_peak_stack_or_WCET": false
+  },
+  "build_profile_count": 19,
+  "compiler_errors": 0,
+  "compiler_warnings": 0,
+  "build_results": {
+    "Debug": {
+      "elf_sha256": "dc2a6f3408e66fff4544b78457ba816e4f161fb69019a7499e28e84e1a725869",
+      "bin_sha256": "9268ccacb4fe70cf186b81c04b7d74b198ef2dd69fd67ae76012e0474793dc22",
+      "size_text_data_bss": [
+        67480,
+        1048,
+        10376
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Demo_Comm": {
+      "elf_sha256": "78cc83a6e1d5f36005e2aba68669a954e9c63f7522ed67c129ade94467fcf535",
+      "bin_sha256": "a1fffe13f33115cf82c865dcc585005f39aa4cfc27a88dd8fad42a5d892a7b9e",
+      "size_text_data_bss": [
+        29708,
+        16,
+        9368
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Dual_Motor_Encoder_Bench": {
+      "elf_sha256": "399dca2b68410fa17c5d1b8108a1e0bcf4a09303662579481e26c1213b6330cc",
+      "bin_sha256": "9ea3c483ec82061070ef9bb60c1705c705243f51f239bedaba34806682012bed",
+      "size_text_data_bss": [
+        8340,
+        12,
+        2336
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Dual_Motor_Encoder_Powered_Bench": {
+      "elf_sha256": "1c3216d0dbcdcd47629868035b890868e2dc06e01bc0daeccb52e7db051292d0",
+      "bin_sha256": "ca4c58e3aeb13919d509aa28f30ea1e2ddbbb30b885ff1e2b8dd7dee91e4a4f3",
+      "size_text_data_bss": [
+        8340,
+        12,
+        2336
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Encoder_Bench": {
+      "elf_sha256": "183c4c95fe8112801fba3aa67e5bf58de2ebc03fead2af6e832e9b80b16e93be",
+      "bin_sha256": "d59bf14a43414561a30be4c64dd46a49a346511024fee341247484881a92ce3b",
+      "size_text_data_bss": [
+        6720,
+        12,
+        1928
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Motor_Bench": {
+      "elf_sha256": "0f1439017d38e4a9dfb203728b151d73e9c89baa493fc9b6e9bb04023ae84527",
+      "bin_sha256": "21aba27480abe84a5ebb004615af45fb33f651eaabc0035fff1c2c687775bb29",
+      "size_text_data_bss": [
+        6032,
+        12,
+        1708
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Motor_Encoder_Bench": {
+      "elf_sha256": "7dcd7619283a8f7607bd975a4c635d3c2f53e63716f7c939ed39351ca833e1d3",
+      "bin_sha256": "28cf90f4b56f3fe74eecc737d73060ac9b3c2dba469aa610f3aa9eac46c80bfb",
+      "size_text_data_bss": [
+        7492,
+        12,
+        2048
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M6_Motor_Encoder_Powered_Bench": {
+      "elf_sha256": "6bb8058458e65ccc93e168c53a5462adc7c73cb05b37538e531c15ff844633d7",
+      "bin_sha256": "2d24b4b4958f4feb95c1b4dd4133da74c7563b9e10e390ae32af7b556e2b7740",
+      "size_text_data_bss": [
+        7492,
+        12,
+        2048
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M72_PI_Logic_Bench": {
+      "elf_sha256": "aedaa60a477ad53b802436915426f31a9916559357a0bb858b3e852e10383df9",
+      "bin_sha256": "a47cfe75d0abce5f3741b9b2002606d94779f45757fbd68f4f9e39cb581e2503",
+      "size_text_data_bss": [
+        13848,
+        12,
+        48896
+      ],
+      "elf_path": "firmware/stm32_controller/M72_PI_Logic_Bench/STM32_GPIO_Register_M72_PI_Logic_Bench.elf",
+      "bin_path": "firmware/stm32_controller/M72_PI_Logic_Bench/STM32_GPIO_Register_M72_PI_Logic_Bench.bin",
+      "symbols": {
+        "bench": {
+          "address": "0x2000a460",
+          "size": 5296
+        },
+        "g_m72_input": {
+          "address": "0x2000a448",
+          "size": 20
+        },
+        "g_m72_snapshot": {
+          "address": "0x2000a018",
+          "size": 536
+        },
+        "g_m72_snapshot_request": {
+          "address": "0x2000a010",
+          "size": 4
+        },
+        "g_m72_status": {
+          "address": "0x2000a230",
+          "size": 536
+        },
+        "g_m72_trace": {
+          "address": "0x20000030",
+          "size": 40928
+        }
+      },
+      "stack_usage": [
+        "../M7PIBench/Src/pi_bench.c:13:13:terminate\t24\tstatic",
+        "../M7PIBench/Src/pi_bench.c:152:13:trace_record\t232\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:198:13:publish\t16\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:205:13:diagnostics\t120\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:222:6:pi_bench_init\t144\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:248:6:pi_bench_step\t96\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:25:13:latch\t4\tstatic",
+        "../M7PIBench/Src/pi_bench.c:27:13:acquire\t144\tstatic",
+        "../M7PIBench/Src/pi_bench.c:282:6:pi_bench_fatal\t16\tstatic",
+        "../M7PIBench/Src/pi_bench.c:8:17:seq_begin\t0\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_driver.c:18:6:pi_driver_apply\t24\tstatic",
+        "../M7PIBench/Src/pi_driver.c:2:6:pi_driver_off\t8\tstatic",
+        "../M7PIBench/Src/pi_driver.c:7:6:pi_driver_arm\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:10:6:HAL_MspInit\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:15:5:main\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:25:6:SystemClock_Config\t88\tstatic",
+        "../M7PIBench/Src/pi_main.c:67:6:Error_Handler\t8\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_main.c:73:6:SysTick_Handler\t0\tstatic",
+        "../M7PIBench/Src/pi_main.c:74:6:NMI_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:75:6:HardFault_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:76:6:MemManage_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:77:6:BusFault_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:78:6:UsageFault_Handler\t8\tstatic"
+      ]
+    },
+    "M72_PI_Powered_Bench": {
+      "elf_sha256": "12a1b882f21ec2ad1dcd97ece66fda44ebeadce9382770685685bc2d8c9a6638",
+      "bin_sha256": "708045088042119b048e63d4d9a8e565cbc18a883c4ef2d27b2aba44d954834e",
+      "size_text_data_bss": [
+        14080,
+        12,
+        48896
+      ],
+      "elf_path": "firmware/stm32_controller/M72_PI_Powered_Bench/STM32_GPIO_Register_M72_PI_Powered_Bench.elf",
+      "bin_path": "firmware/stm32_controller/M72_PI_Powered_Bench/STM32_GPIO_Register_M72_PI_Powered_Bench.bin",
+      "symbols": {
+        "bench": {
+          "address": "0x2000a460",
+          "size": 5296
+        },
+        "g_m72_input": {
+          "address": "0x2000a448",
+          "size": 20
+        },
+        "g_m72_snapshot": {
+          "address": "0x2000a018",
+          "size": 536
+        },
+        "g_m72_snapshot_request": {
+          "address": "0x2000a010",
+          "size": 4
+        },
+        "g_m72_status": {
+          "address": "0x2000a230",
+          "size": 536
+        },
+        "g_m72_trace": {
+          "address": "0x20000030",
+          "size": 40928
+        }
+      },
+      "stack_usage": [
+        "../M7PIBench/Src/pi_bench.c:13:13:terminate\t24\tstatic",
+        "../M7PIBench/Src/pi_bench.c:152:13:trace_record\t232\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:198:13:publish\t16\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:205:13:diagnostics\t120\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:222:6:pi_bench_init\t144\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:248:6:pi_bench_step\t96\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_bench.c:25:13:latch\t4\tstatic",
+        "../M7PIBench/Src/pi_bench.c:27:13:acquire\t144\tstatic",
+        "../M7PIBench/Src/pi_bench.c:282:6:pi_bench_fatal\t16\tstatic",
+        "../M7PIBench/Src/pi_bench.c:8:17:seq_begin\t0\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_driver.c:18:6:pi_driver_apply\t32\tstatic",
+        "../M7PIBench/Src/pi_driver.c:2:6:pi_driver_off\t8\tstatic",
+        "../M7PIBench/Src/pi_driver.c:7:6:pi_driver_arm\t16\tstatic",
+        "../M7PIBench/Src/pi_main.c:10:6:HAL_MspInit\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:15:5:main\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:25:6:SystemClock_Config\t88\tstatic",
+        "../M7PIBench/Src/pi_main.c:67:6:Error_Handler\t8\tstatic,ignoring_inline_asm",
+        "../M7PIBench/Src/pi_main.c:73:6:SysTick_Handler\t0\tstatic",
+        "../M7PIBench/Src/pi_main.c:74:6:NMI_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:75:6:HardFault_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:76:6:MemManage_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:77:6:BusFault_Handler\t8\tstatic",
+        "../M7PIBench/Src/pi_main.c:78:6:UsageFault_Handler\t8\tstatic"
+      ]
+    },
+    "M7_Dual_Wheel_Speed_Powered_Bench": {
+      "elf_sha256": "6e4f5731b0b44bdcf3759d87509bcee2f2861e2c38a6a7663e6a2cf8585d9ebb",
+      "bin_sha256": "c2a7ffca0238ab4802baed09f43c03195378d2cc276ca34356f046a51c6a1819",
+      "size_text_data_bss": [
+        12072,
+        12,
+        41312
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M7_Encoder_Calibration_Bench": {
+      "elf_sha256": "efacc058f43b885c77f1ba848551e85fdcfde0db09e4a4c54769b671e9ab3496",
+      "bin_sha256": "7d864c36bd025af4ee08aa67e63389ef763378f2388326e0023f80bd6b4f6177",
+      "size_text_data_bss": [
+        8908,
+        12,
+        2520
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M7_Encoder_Calibration_Powered_Bench": {
+      "elf_sha256": "1251e07892bda2f41a8a224d3498581949622ae5f286c2531b5b80d80f937614",
+      "bin_sha256": "da59d6663576ed333e1437b2025c20b016fbda09dd547c152624c46fcc343f5e",
+      "size_text_data_bss": [
+        8904,
+        12,
+        2520
+      ],
+      "matches_old_loadable_image": true
+    },
+    "M7_Encoder_Speed_Observation_Bench": {
+      "elf_sha256": "cc026915794a7f604bd11580cbe2ba63deccd69ff45754fc3a960753ee88c8b2",
+      "bin_sha256": "5fa7ed41c811097c150554d04b7d476498f180a84707d85ab8a445ece4c619ba",
+      "size_text_data_bss": [
+        9848,
+        12,
+        6856
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Profile_O0": {
+      "elf_sha256": "55bcbc1d4eb725bd973d2dab559e513373c4a5cedacb02af196ae8241c286029",
+      "bin_sha256": "9268ccacb4fe70cf186b81c04b7d74b198ef2dd69fd67ae76012e0474793dc22",
+      "size_text_data_bss": [
+        67480,
+        1048,
+        10376
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Profile_Os": {
+      "elf_sha256": "e14fbf063fc9f244c2e69a42adda6d33f3489d2cd505f138a8ee633cd719f0d3",
+      "bin_sha256": "0966692f35bc7b87cde9c2c8ed041c1053e23a42aa35cae3170878ded058971e",
+      "size_text_data_bss": [
+        35516,
+        16,
+        10232
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Profile_Os_Trace_OFF": {
+      "elf_sha256": "0a0c5d542ce458c302b1971a6224e0d9d37e143e6a2c8de768470e9f81fef252",
+      "bin_sha256": "1208550ca71f0ce94aa062b912faf65d3a1911de4bd60e44290177335c587e8b",
+      "size_text_data_bss": [
+        38388,
+        1048,
+        10376
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Profile_Os_Trace_ON": {
+      "elf_sha256": "d1fc5220ad3db5829ad256cb30bfa01b7e68c86a45a2b0a4a5533e7131092f5d",
+      "bin_sha256": "3717a72637c4e112b4a7d7bc953af0e9c7a4ceb533fae3a082a9d353a4ab6722",
+      "size_text_data_bss": [
+        41316,
+        1048,
+        14912
+      ],
+      "matches_old_loadable_image": true
+    },
+    "Release": {
+      "elf_sha256": "c235736086ad9fd9b3812433a75bdd97b043b3f5208e23e2835a2d8e73189171",
+      "bin_sha256": "0966692f35bc7b87cde9c2c8ed041c1053e23a42aa35cae3170878ded058971e",
+      "size_text_data_bss": [
+        35516,
+        16,
+        10232
+      ],
+      "matches_old_loadable_image": true
+    }
+  },
+  "initial_new_profile_build_failure": {
+    "errors": 12,
+    "warnings": 0,
+    "cause": "Native PI enum layout differs ARM/host; static assertions rejected proposed raw native PI diagnostics ABI",
+    "resolution": "Explicit68-byte fixed-width wire PI struct +field-by-field marshal, only in new M7PIBench. Accepted core unchanged; final19 builds PASS.",
+    "initial_build_returncode": 1,
+    "initial_build_log_sha256": "f48f56532abd4f0fa740c0b973f968366e49d574d323a0deeca2cde06fbda712"
+  },
+  "build_command": [
+    "/opt/st/stm32cubeide_2.2.0/headless-build.sh",
+    "-configuration",
+    "/tmp/m72b_verify_ih3sgnxc/ide_config",
+    "-data",
+    "/tmp/m72b_verify_ih3sgnxc/workspace",
+    "-import",
+    "/tmp/m72b_verify_ih3sgnxc/source/firmware/stm32_controller",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Debug",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Release",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Profile_O0",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Profile_Os",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Demo_Comm",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Profile_Os_Trace_ON",
+    "-cleanBuild",
+    "STM32_GPIO_Register/Profile_Os_Trace_OFF",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Motor_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Encoder_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Motor_Encoder_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Motor_Encoder_Powered_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Dual_Motor_Encoder_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M6_Dual_Motor_Encoder_Powered_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M7_Encoder_Calibration_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M7_Encoder_Calibration_Powered_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M7_Encoder_Speed_Observation_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M7_Dual_Wheel_Speed_Powered_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M72_PI_Logic_Bench",
+    "-cleanBuild",
+    "STM32_GPIO_Register/M72_PI_Powered_Bench"
+  ],
+  "build_exit": {
+    "returncode": 0
+  },
+  "build_log_sha256": "ec43f82603a731ae9c417e07f4572f853cf876d2a1d64a2a3dc52b26c85de3d2",
+  "preserved_hardware_tested_artifacts_sha256": {
+    "firmware/stm32_controller/M7_Encoder_Calibration_Bench/STM32_GPIO_Register_M7_Encoder_Calibration_Bench.elf": "4885306f13098297d79699985fc413bb0d34a78124a2c759a7f0488ccaa097c6",
+    "firmware/stm32_controller/M7_Encoder_Calibration_Powered_Bench/STM32_GPIO_Register_M7_Encoder_Calibration_Powered_Bench.elf": "cde963a9d78edfc757f72179d27fa43a39380f3bc97c5fded7ca83aa17439892",
+    "firmware/stm32_controller/M7_Encoder_Speed_Observation_Bench/STM32_GPIO_Register_M7_Encoder_Speed_Observation_Bench.elf": "23a8e466b449cc1e0f083b5aa0740263300e200d6761a34f59f3e9ccee23c1f3",
+    "firmware/stm32_controller/M7_Dual_Wheel_Speed_Powered_Bench/STM32_GPIO_Register_M7_Dual_Wheel_Speed_Powered_Bench.elf": "d79ff01a1e3fa42655106d773aa715728c76e987e72de4cdfb0a0d260858159b",
+    "firmware/stm32_controller/M7_Dual_Wheel_Speed_Powered_Bench/STM32_GPIO_Register_M7_Dual_Wheel_Speed_Powered_Bench.bin": "c2a7ffca0238ab4802baed09f43c03195378d2cc276ca34356f046a51c6a1819"
+  },
+  "offline_historical_verifiers": [
+    {
+      "command": "python3 docs/testing/evidence/M7_1_FINAL/verify_archive.py",
+      "exit_code": 0,
+      "result": "1474 originals,85 snapshots,12 accepted trials; Final STOP/Stationary PASS"
+    },
+    {
+      "command": "python3 docs/testing/evidence/M7_1A_CALIBRATION/verify_archive.py",
+      "exit_code": 0,
+      "result": "34 directories+4 flash logs,862 originals,60 coherent frames;2 verified/2 failed erase retained; not precision calibration or measured STOP latency"
+    },
+    {
+      "command": "python3 docs/testing/evidence/M7_1C_A_STATIONARY/verify.py",
+      "exit_code": 0,
+      "result": "9 original hashes,2x240byte coherent frames,10ms firmware average"
+    }
+  ],
+  "saved_text_logs_sha256": {
+    "logs/build.log.txt": "ec43f82603a731ae9c417e07f4572f853cf876d2a1d64a2a3dc52b26c85de3d2",
+    "logs/host_ap_coexist_sanitize.log.txt": "8af1b1153bb6ca2733c826862dae3275c1cef493953a6d5e4913e91e4d85f2c3",
+    "logs/host_ap_coexist_sanitize.sandbox_initial.log.txt": "c029800194e379d386ec32336052eceb1af87f42f588cde506b08032c79e516c",
+    "logs/host_ap_coexist_test.log.txt": "3cb7e0b59ec38037ba45c99ab659f207e01977872acc130f4a074271e0c7d7ee",
+    "logs/host_bridge_isolation_sanitize.log.txt": "bd8c4d98f17a477a7c7413b341431e9c497d0ea5e040ac9956c1bb4e928444bb",
+    "logs/host_bridge_isolation_test.log.txt": "a9a77c6c8559059f1a59acd604d3a12ef27b299f5cc1b147494de1055b19e140",
+    "logs/host_bridge_sanitize.log.txt": "4de0fae3fdbc7a9e42b01f831969c6583579123113d6160f51ea299bdfbc6dd5",
+    "logs/host_bridge_test.log.txt": "2c13146d9186c06a2b6a0b0a5de675cc1ca0a18734258ccd197204034b94ee1c",
+    "logs/host_calibration_bench_sanitize.log.txt": "b4476804bcb4d5a9cebd82efc77cdb707bd519fbfafb1c9537ea1ad35a6cbc1f",
+    "logs/host_calibration_bench_test.log.txt": "bb3d1081e5e95c24dec33569ff5ee5f78b1e9d64cfa8b60b55674273be627969",
+    "logs/host_control_sanitize.log.txt": "e57a2472d8448ba3f8cd8cb806e712de232c3156cecc8442d619b75262b903c5",
+    "logs/host_control_test.log.txt": "5d7f0ccf95117b659df68e54fc968aa0ca0980c6968a2b1b3b4851602d3c38c0",
+    "logs/host_demo_runtime_sanitize.log.txt": "aab2dc9b8ed84d3123ccfe7c55f55616c7fa02c45746733be0a63223e195b171",
+    "logs/host_demo_runtime_test.log.txt": "d8b60e48a13b16ce11c5ab93776c2ec47af632e6f1b44aea6e151f4449a5f20d",
+    "logs/host_dual_motor_encoder_sanitize.log.txt": "7fd517b7a33d3584cb3608e93b68b17460694ea3006dee739ebcecfc790184f0",
+    "logs/host_dual_motor_encoder_test.log.txt": "b98895712a2deecdc5da607e3114a208cda5f23786a52de2c700e5666088b054",
+    "logs/host_encoder_count_sanitize.log.txt": "46636d448e84fbccdf0759e88f888340f3994163b710e41d09c71de7f2a23283",
+    "logs/host_encoder_count_test.log.txt": "212cd5939f8b45014a7967adf6fff9231bb44e7d2d2e4544f778b19dd42d0736",
+    "logs/host_encoder_speed_sanitize.log.txt": "495d0b2167ebdcbb0177a9bf63e9762c5f3d7966cbac46962cf92542548b3ede",
+    "logs/host_encoder_speed_test.log.txt": "d29337247e3a23d11eee074dff74310f9be65383df79a8667a655ade5eb8b166",
+    "logs/host_espnow_sanitize.log.txt": "dc6575dfea7b04eef9911de5d0f6cc725d2df1ac8f5fba5fcc9680077163c00f",
+    "logs/host_espnow_test.log.txt": "ba511088f30664fcdfba6256b66afe1d5569f641972c36a83b7e93bccf982767",
+    "logs/host_gesture_sanitize.log.txt": "daef6f82def638a0048984bb86ebd1c33a33ed8af64d2a2933b73b3725c087f0",
+    "logs/host_gesture_test.log.txt": "3d52543ca8433ffbb0e7155771b79e49a8a6d89a9bdf6e469e836b125223da93",
+    "logs/host_grant_link_sanitize.log.txt": "420e86cf9c3e547cba44b244aa504354dc793c5b5a18b9214558832bcfc3e912",
+    "logs/host_grant_link_test.log.txt": "2d4c04f46cfd95fd9693c0caac26f6b059d5afe4050be43f415935f1b25f27bc",
+    "logs/host_hand_sanitize.log.txt": "4b671e8049dc603368b95e2b36264f4b680bd56ab86c99bc0c4bbd4c3d19c087",
+    "logs/host_hand_test.log.txt": "aaa86766b2e42cfc4f50e7154731dc79d87604921b7128d3031677bb792711ef",
+    "logs/host_m6_motor_sanitize.log.txt": "0485e8abff0757bf64dbbf5759f3dc7811aced3687bb0f43e97ece1f66ef46f1",
+    "logs/host_m6_motor_test.log.txt": "35383981b12be1050c8db3532bb5b3ca3b1c5f571e37e8fa192e8782ce30278e",
+    "logs/host_motor_encoder_sanitize.log.txt": "fea410f72b9bb6407c796c2593c92eeb5525397c850659900740699384729db5",
+    "logs/host_motor_encoder_test.log.txt": "4d2315249245975f38ffe9a7ad974c4c3e7700f8fb2d172d87a6907c0f5eaf8b",
+    "logs/host_mpu6050_sanitize.log.txt": "4db5ee0a21b7a0fc18e084ca385761d065f31f552b04aeb5d5b369727055d271",
+    "logs/host_mpu6050_test.log.txt": "5b64c8cf53706dd9391c78681a95af9f91c4b1f14943312ac55078f1c703b026",
+    "logs/host_observation_rf_sanitize.log.txt": "252b780e42fe0dd5b7e29034c2a4ade982c2cb334c20d25c677fa9157d25aca5",
+    "logs/host_observation_rf_test.log.txt": "6afa7b05d32863a52712b8d22c9a450ea5208686538042da5b13d627fc87aa04",
+    "logs/host_pi_bench_sanitize.log.txt": "658584b838b34b4fbc2f36aa6fc617d6b051eed2647a1b52bd008a4878f1a56b",
+    "logs/host_pi_bench_test.log.txt": "10e086528b5da99ed1b470a0abbb6738c0f4d6b20dd7a8e298a6c9df0aa9339d",
+    "logs/host_pi_speed_sanitize.log.txt": "141aa13ba0c87eb22456f91c96abd5699c5e6e4364d9363732e870873d2610be",
+    "logs/host_pi_speed_test.log.txt": "edd5c23631742e3d7c2887d4a19191809543c5d3d28d50111f422252e8a4da14",
+    "logs/host_powered_speed_sanitize.log.txt": "6276e2ebbe96c040364bff362792c19b431ba500535de81c13d12726c1f1522e",
+    "logs/host_powered_speed_test.log.txt": "73765dcdef6cad9638852fa813719f346c5b038d0eaba4d8055b3b830a5612ab",
+    "logs/host_prefault_sanitize.log.txt": "7b8b1a9c0876b5ca304fb7dbb6cf68fbc9b7dba240484a4f891416c7e66dc11a",
+    "logs/host_prefault_test.log.txt": "ee9a8452bb83171c31bfbde660cdcfba63ffe25aa7ced84fbcfa69251eca4c02",
+    "logs/host_protocol_sanitize.log.txt": "e201d01eea1338e48cc0864cb49e14266819528ab74a46f0645782433d213958",
+    "logs/host_protocol_test.log.txt": "4f635d712796fcca7396253647dcae8ca8250d08a59e6400a636dcf38ddbc7d0",
+    "logs/host_runtime_sanitize.log.txt": "4cfd4785aff70c610d4063fc95aabab3014a3829d377122734131b422f07e0a8",
+    "logs/host_runtime_test.log.txt": "d8e54db214b99585c3fe47cfa2c3414afcc8ea1f96e79298872c33ccac1683cb",
+    "logs/host_rx_commit_sanitize.log.txt": "fee10addf443e2cff3d9205cb18d2e37341425479d0c819d59807b17cfcb71d8",
+    "logs/host_rx_commit_test.log.txt": "090dbbf4fe188e62dba545a11c501f40f7f3dba3324da2857f4a1a2cdfd94b9a",
+    "logs/host_rx_trace_sanitize.log.txt": "4c996d8986e1b5659be3ee8ed00531a1bc88966ba568c3dae0ef02782c7004d9",
+    "logs/host_rx_trace_test.log.txt": "24ad6c086abfa9c724f46a4226c4cf7d78d2003ae5e40ef22900726debad3b69",
+    "logs/host_slicing_sanitize.log.txt": "9baa4ce675a7de2753485f75dc8594f6284a20a985d61a28a74805a6fab4284f",
+    "logs/host_slicing_test.log.txt": "b2a19a3dee55d9b37010e6280412074a9a9d489f20c3bad7761599681b04b924",
+    "logs/host_stm32_app_sanitize.log.txt": "a0a756ee1e456166fb393be6ea38e7e55201d21673a933c742efc232ccc01fc4",
+    "logs/host_stm32_app_test.log.txt": "07b5c6c9d713b99f84b41f9ca0e9f0693abf3d40df1fc1edb756b698fed58874",
+    "logs/host_uart_profile_sanitize.log.txt": "44da88c63cb63049cf7580fc06cd7f280b2317e4d8be60776b401dfa7ab672d1",
+    "logs/host_uart_profile_test.log.txt": "44da88c63cb63049cf7580fc06cd7f280b2317e4d8be60776b401dfa7ab672d1",
+    "logs/host_usart2_sanitize.log.txt": "af94f0ed9d066f49c4ea3ee955d9ea55918d5b38aa1037aa123a65fb78f46c87",
+    "logs/host_usart2_test.log.txt": "46a475bd9e858bf67f74195567aadd3b30e6f1cfa0295b81a30438f78a090b44",
+    "logs/host_voice_udp_sanitize.log.txt": "561836d68dae3fd3483dc5fc7147c869a0d70acd47781aa14218290bb2e58524",
+    "logs/host_voice_udp_sanitize.sandbox_initial.log.txt": "e3ff90483cc979b3c3df1260e8ecd2eb6e13545ad3f4a6706a5f7bff8de2fa6c",
+    "logs/host_voice_udp_test.log.txt": "e694b02bce7dd13bd5ec3c29320243dc1ebfeca02d6d2dbcd0127c5c2a92bd97",
+    "logs/host_voice_udp_test.sandbox_initial.log.txt": "444d814252ecb340df4837f1c28a74557041a0c89ec96ebd666fad5f1ef2ea01",
+    "logs/initial_build.log.txt": "f48f56532abd4f0fa740c0b973f968366e49d574d323a0deeca2cde06fbda712"
+  },
+  "local_verification_directory": "/tmp/m72b_verify_ih3sgnxc",
+  "prohibited_operations_performed": {
+    "hardware_access": false,
+    "ST_LINK_connection": false,
+    "SWD_acquisition_or_write": false,
+    "flash_reset_halt": false,
+    "motor_activation": false,
+    "M7_2C_test_or_tuning": false,
+    "commit": false,
+    "push": false
+  },
+  "remaining_gates": [
+    "Review runtime/isolated adapter/ABI/runbook before physical VM-OFF verification",
+    "Separate approval for M7.2C and powered source protection/stationary conditions",
+    "Experimental gains,nominal CPR,independent speed/latency/dynamic power/thermal not established",
+    "Dynamic source/protection review before simultaneous powered trials",
+    "No production closed-loop/Grant integration,odometry,motion fault monitor or human-carrying validation"
+  ]
+}

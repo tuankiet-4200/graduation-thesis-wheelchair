@@ -1,0 +1,11 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'
+mkdir -p build/stubs/freertos
+for name in sdkconfig esp_mac esp_wifi esp_now esp_log esp_timer esp_event esp_netif nvs_flash esp_idf_version freertos/FreeRTOS freertos/queue; do touch build/stubs/$name.h; done
+touch build/stubs
+gcc -I../../firmware/esp32_components/ap_sta/include -I../../firmware/esp32_hand/main -I../../firmware/esp32_components/espnow_link/include -I../../firmware/common/protocol -Ibuild/stubs -include ../voice_udp/idf_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_hand.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_hand/main/hand_ap_tx.c ../../firmware/esp32_components/espnow_link/rf_tx.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/sanitize
+for channel in 4 6 7 11; do for scenario in normal timeout duplicate bad_callback overflow send_error inline_wrap; do ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize $scenario $channel || exit 1; done; done
+==182==LeakSanitizer has encountered a fatal error.
+==182==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==182==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+make: *** [Makefile:29: sanitize] Error 1
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'

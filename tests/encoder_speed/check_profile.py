@@ -10,7 +10,7 @@ after=ET.parse(project/'.cproject').getroot()
 def configs(t):return {c.find('storageModule').get('name'):c for c in t.findall('./storageModule/cconfiguration')}
 old,new=configs(before),configs(after)
 name='M7_Encoder_Speed_Observation_Bench'
-assert set(new)==set(old)|{name,'M7_Dual_Wheel_Speed_Powered_Bench'}
+assert set(new)==set(old)|{name,'M7_Dual_Wheel_Speed_Powered_Bench','M72_PI_Logic_Bench','M72_PI_Powered_Bench'}
 for n,c in old.items():
     assert ET.canonicalize(ET.tostring(c).decode(),strip_text=True)==ET.canonicalize(ET.tostring(new[n]).decode(),strip_text=True),n
 c=new[name];values=[v.get('value','') for v in c.findall('.//listOptionValue')]
@@ -21,7 +21,7 @@ entries={e.get('name'):e for e in c.findall('.//sourceEntries/entry')}
 assert set(entries)=={'Core','Drivers','M6Bench','M6EncoderBench','M6DualBench','EncoderSpeed','M7SpeedBench'}
 assert set(entries['M6DualBench'].get('excluding').split('|'))=={'Src/dual_main.c','Src/dual_bench.c'}
 for n,c in new.items():
-    if n not in {name,'M7_Dual_Wheel_Speed_Powered_Bench'}:
+    if n not in {name,'M7_Dual_Wheel_Speed_Powered_Bench','M72_PI_Logic_Bench','M72_PI_Powered_Bench'}:
         assert not any(e.get('name') in {'EncoderSpeed','M7SpeedBench'} for e in c.findall('.//sourceEntries/entry')),n
 for folder in ['Core','M6Bench','M6EncoderBench','M6DualBench','M6MotorEncoderBench','M7CalibrationBench']:
     for f in (project/folder).rglob('*'):

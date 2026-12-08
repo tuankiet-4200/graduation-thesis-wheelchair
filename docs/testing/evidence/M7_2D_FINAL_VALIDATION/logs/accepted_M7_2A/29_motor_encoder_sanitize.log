@@ -1,0 +1,8 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_default_sanitize
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=0 (FAKE HAL ONLY), 795 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_mock_powered_sanitize
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=1 (FAKE HAL ONLY), 840 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'

@@ -44,7 +44,45 @@ bảo toàn,28 suites normal/sanitized và17 builds PASS;17 ảnh loadable cũ v
 kiểm thử giữ nguyên. CPR1400/43mm vẫn nominal; chưa độc lập xác minh RPM, power/
 latency, PI hoặc ground motion. Trial bị loại/VM-off mâu thuẫn, initialization và
 post-termination count reversals chưa rõ nguyên nhân được giữ trong report.
-**Next implementation: M7.2 — Dual Motor PI Speed Control**, chưa triển khai.
+M7.2A **CODE/HOST VERIFIED**: accepted pure C PI core,29 suites PASS ở checkpoint
+core-only;17 ảnh cũ giữ nguyên. Core giữ nguyên trong integration M7.2B bên dưới.
+M7.2B **CODE/HOST/BUILD VERIFIED**: dedicated VM-OFF/powered dual PI bench,
+bounded authority/global shutdown,536-byte frozen ABI and40928-byte recorder.
+30 suites normal/sanitized and19 builds PASS; all17 old loadable images/four tested
+ELFs preserved. No powered PI test or gain tuning in B.
+M7.2C-A **VM-OFF Hardware PASS**:offline audit of user-operated STM32 logic;
+722 originals,36 coherent frozen frames,7 unique traces/522 records,full PI
+arithmetic and active STOP verified. VM0 compare/applied/STBY command remain0;
+operator static GPIO checks reported acceptable without numerical/waveform data.
+M7.2A/B remain intentionally uncommitted;this audit makes no hardware/SWD/flash,
+firmware change,stage,commit or push. C-A gate preceded the separately acquired C-B evidence below;it did not authorize
+simultaneous powered operation. At that C-A checkpoint, powered dual PI had not been verified; later C-C evidence follows.
+M7.2C-B **Conditional Hardware PASS — single-motor closed-loop PI,unloaded bench**:
+44 snapshots/7 unique traces1054records,full865-update PI arithmetic and four100-sample
+tracking windows verified.100ms trial remains partial(no visible rotation);later
+rotation/active STOP/final stationary observed. Kp4/Ki10 retained provisionally,not
+loaded/global tuning. C-B source-review gate preceded C-C acquisitions below.827 originals incl auxiliary preserved;no hardware/firmware/
+Git mutation in audit. Git hygiene classifies831 entry changes,797 official records;
+no delete/clean/revert/ignore changes.338 new RAM evidence bins require approved
+checkpoint inclusion handling because existing root `*.bin` ignores them.
+M7.2C-C **Conditional Hardware PASS — dual unloaded PI with known intermittent
+startup limitation**:8 C-C trials/754 records,1052 exact PI updates,dual tracking
+and active STOP audited. **Gen9 startup FAIL retained**,faults0/no-motion coverage
+gap;successful retries do not resolve reliability. Gen12 B672 tail→670 later
+snapshot remains unexplained outside tail. Ground motion requires startup
+mitigation,no-motion/mismatch detection,global shutdown/rearm and source/loaded
+assessment;not implemented here.
+M7.2D hoàn tất: **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed Control,
+Single and Dual Motor, Unloaded Bench)**. 30 suites normal/ASan/UBSan PASS; PI có
+float-cast-overflow. Cả 19 profile build 0 lỗi/0 warning; 17 ảnh cũ và 2 ảnh M7.2
+khớp baseline loadable. 72 ELF/BIN được bảo toàn trước rebuild cách ly; không ghi
+đè artifact đã thử. 22 trial/2330 records/121 frozen frames được kiểm tra offline.
+**Checkpoint pending commit**, dừng tại staged review. 668 RAM BIN chính thức có
+ngoại lệ ignore theo đúng từng đường dẫn; IDE và build tổng quát không stage.
+Gen9 và chênh lệch muộn Gen12 vẫn mở; chưa xác nhận startup reliability, tải,
+chạy trên mặt đất hoặc production integration. Không triển khai M7.3/M7.4.
+
+
 
 - [Project status và checkpoint](PROJECT_STATUS.md).
 - [Kiến trúc hiện hành](docs/architecture/SYSTEM_ARCHITECTURE.md).
@@ -55,6 +93,14 @@ post-termination count reversals chưa rõ nguyên nhân được giữ trong re
 - [M7.1B dual-wheel speed estimation](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md).
 - [M7.1C-B powered speed bench /C-A evidence](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md).
 - [M7.1 final audit/checkpoint](docs/testing/M7_1_FINAL_AUDIT.md).
+- [M7.2A PI controller core](docs/testing/M7_2A_PI_CONTROLLER_CORE.md).
+- [M7.2B isolated PI bench](docs/testing/M7_2B_PI_BENCH.md).
+- [Prepared hardware runbook](docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md).
+- [M7.2C-A VM-OFF hardware evidence audit](docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md).
+- [M7.2C-B powered single-motor audit](docs/testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md).
+- [M7.2C-C dual PI/startup-limitation audit](docs/testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md).
+- [M7.2D final validation/staged checkpoint](docs/testing/M7_2D_FINAL_VALIDATION.md).
+- [M7.2 Git hygiene/checkpoint inclusion](docs/testing/M7_2_GIT_HYGIENE_AUDIT.md).
 - [M6.4C checkpoint/evidence](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md).
 - [M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md).
 - [Requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).

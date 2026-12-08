@@ -1,0 +1,12 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/observation_rf'
+mkdir -p build
+gcc -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/esp32_hand/components/mpu6050/include -I../../firmware/esp32_hand/components/hand_gesture/include -I../../firmware/common/protocol -I../../firmware/esp32_bridge/components/bridge_core/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_observation_rf.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/esp32_hand/components/mpu6050/mpu_observation.c ../../firmware/esp32_hand/components/hand_gesture/hand_gesture.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c ../../firmware/esp32_bridge/components/bridge_core/bridge_core.c -lm -o build/test
+./build/test
+PASS explicit classifier mapping/all states/calibration/absence
+PASS actual D4.1C classifier through codec to receiver
+PASS 5Hz, no catch-up, latest snapshot and age boundaries
+PASS boot IDs, duplicate/reorder, wrap, stale and reconnect
+PASS bad peer/schema/CRC and no control ingress
+PASS Bridge control watermarks/STOP unchanged; no UART observation
+RESULT: observation RF 6 tests PASS, 254 checks (host only)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/observation_rf'

@@ -1,0 +1,12 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/uart_profile'
+mkdir -p build
+gcc -DSTM32_UART_PROFILE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_uart_profile.c ../../firmware/stm32_controller/Core/Src/uart_profile.c -o build/test_profile_sanitize
+RESULT: profile accounting PASS, 13 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile fe PASS, 6 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile recovery PASS, 9 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile offline PASS, 4 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile lifecycle PASS, 6 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile wrap PASS, 3 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile invalid PASS, 4 checks (synthetic cycles, NOT ARM WCET)
+RESULT: profile empty PASS, 3 checks (synthetic cycles, NOT ARM WCET)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/uart_profile'

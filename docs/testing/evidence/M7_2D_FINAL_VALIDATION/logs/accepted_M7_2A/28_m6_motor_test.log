@@ -1,0 +1,13 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/m6_motor'
+python3 check_profile.py
+PASS M6 isolation: original configurations/ioc unchanged, bench-only VM=1, header fallback VM=0
+./build/test_motor
+PASS adapter init, safe GPIO/PWM ordering, HAL/clock failures, invalid inputs, reversal
+PASS boot motion rejected, held ENABLE at STOP cannot arm on release
+PASS 99/100 ms pulse expiry wins simultaneous motion, requires new ENABLE
+PASS enable lease and pulse expiry across uint32 wrap
+PASS level STOP dominates, release cannot replay, old-seq STOP/DISABLE still stop
+PASS duplicate/reordered commands cannot refresh pulse, bad/reverse requests disarm
+PASS signal-only never raises STBY, init/reset/fault cannot auto-run
+RESULT: M6 motor host PASS, 805 checks (HAL/time mocked, NOT hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/m6_motor'

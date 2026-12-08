@@ -1,0 +1,7 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'
+for channel in 4 6 7 11; do for scenario in normal timeout duplicate bad_callback overflow send_error inline_wrap; do ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize $scenario $channel || exit 1; done; done
+==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+make: *** [Makefile:29: sanitize] Error 1
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'

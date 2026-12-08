@@ -1,0 +1,9 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/stm32_app'
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_app_sanitize
+PASS step before explicit init has no effect
+PASS init: FAULT_LATCHED/SAFE_RNG, epoch=0, no grants, mock disabled
+PASS 10000 nonblocking steps never arm or create grants
+PASS tick wrap keeps safe hold
+PASS frozen diagnostic tick/reinitialization cannot restore authority
+RESULT: 5 tests passed, 0 failed, 150304 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/stm32_app'

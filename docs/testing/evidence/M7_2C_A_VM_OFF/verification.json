@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-08",
+  "classification": "M7.2C-A \u2014 VM-OFF Hardware PASS",
+  "branch": "feature/demo-runtime",
+  "starting_and_final_HEAD": "a0a2ea8d4508c6de590d3f281aea9c7720b64a6f",
+  "checks_executed": [
+    {
+      "command": [
+        "python3",
+        "docs/testing/evidence/M7_2C_A_VM_OFF/verify_archive.py",
+        "--originals",
+        "--artifacts",
+        "--preservation"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": "PASS task-entry preservation: 779 files, including 173 firmware build files; no rebuild\nPASS offline M7.2C-A:722 originals/27 directories+flash log;36 coherent frames;13 trace acquisitions/7 unique trials/522 records;470 PI updates(130 accepted/340 blocked);Final STOP/Stationary PASS\nNo probe/hardware calls. VM-OFF Hardware PASS scope only; no powered PI/latency/waveform claim.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "test_helper.py"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_bench",
+      "exit_code": 0,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.047s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "documentation_links_resolve": true,
+  "existing_files_changed_only": [
+    "PROJECT_STATUS.md",
+    "README.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "docs/architecture/SYSTEM_ARCHITECTURE.md"
+  ],
+  "new_files": "docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md +docs/testing/evidence/M7_2C_A_VM_OFF/{README.md,.gitignore,manifest.json,audit.json,preservation.json,verify_archive.py,verification.json,originals/**}",
+  "new_report_sha256": "9b72660a474f8b6ee41f1ff3d4322731e116fffbc8b84799a0806b4a9f5944a4",
+  "manifest_sha256": "959b531016a2f497e0840cb0c47a2bd1cf94ab3dea6b8c29c2e6f585e843b8cc",
+  "audit_sha256": "450ea6eb8c9565c78e47e92fa4859e59a5c197b4acbf8f0e235155ce77c95c55",
+  "preservation_sha256": "bbeaca140193e839460193a04aef0882f8a4e4456d1b58d577926d764a1a99fb",
+  "git_index_empty": true,
+  "final_git_status_short": " M PROJECT_STATUS.md\n M README.md\n M docs/architecture/IMPLEMENTATION_ROADMAP.md\n M docs/architecture/SYSTEM_ARCHITECTURE.md\n M firmware/stm32_controller/.cproject\n M firmware/stm32_controller/.gitignore\n M firmware/stm32_controller/.settings/language.settings.xml\n M tests/dual_motor_encoder/check_profile.py\n M tests/dual_motor_encoder/fake_hal/stm32f4xx_hal.h\n M tests/encoder_count/check_profile.py\n M tests/encoder_speed/check_profile.py\n M tests/m6_motor/check_profile.py\n M tests/powered_speed/check_profile.py\n?? docs/testing/M7_2A_PI_CONTROLLER_CORE.md\n?? docs/testing/M7_2B_PI_BENCH.md\n?? docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md\n?? docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md\n?? docs/testing/evidence/M7_2A_PI/\n?? docs/testing/evidence/M7_2B_PI/\n?? docs/testing/evidence/M7_2C_A_VM_OFF/\n?? firmware/stm32_controller/M7PIBench/\n?? firmware/stm32_controller/SpeedControl/\n?? tests/pi_bench/\n?? tests/pi_speed/\n?? tools/m72_pi.py\n",
+  "firmware_source_existing_builds_tests_tools_and_historical_evidence_unchanged": true,
+  "prohibited_operations_performed": {
+    "hardware_interaction": false,
+    "ST_LINK_connection": false,
+    "SWD_read_write": false,
+    "flash_reset_halt": false,
+    "motor_command_or_VM_enable": false,
+    "firmware_modification_or_rebuild": false,
+    "M7_2C_B_implementation_or_test": false,
+    "stage": false,
+    "commit": false,
+    "push": false
+  },
+  "full_regression_sanitizers_or_firmware_builds_run": false,
+  "temporary_originals_retained_and_verified": true,
+  "local_audit_work_directory": "/tmp/m72ca_audit_c5oixc04"
+}

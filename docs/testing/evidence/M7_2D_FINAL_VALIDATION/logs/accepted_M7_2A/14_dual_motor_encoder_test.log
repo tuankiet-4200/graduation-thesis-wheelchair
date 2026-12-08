@@ -1,0 +1,16 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'
+python3 check_profile.py
+PASS dual VM0/profile1 + VM1/profile2, entry/source isolation; old configurations/source/ioc unchanged
+python3 test_helper.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK
+./build/off
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=0 FAKE HAL ONLY PASS, 2957 checks
+./build/powered_mock
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=1 FAKE HAL ONLY PASS, 3149 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'

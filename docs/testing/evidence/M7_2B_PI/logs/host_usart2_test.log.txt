@@ -1,0 +1,107 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/usart2'
+for mode in gap activity irq-idle irq-post stop error generation epoch starvation; do ./build/test_post_continuation $mode || exit 1; done
+TRACE POST opportunity activity=0 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation gap PASS, 130 checks (synthetic timing, NOT WCET)
+TRACE POST opportunity activity=1 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation activity PASS, 228 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-idle PASS, 154 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-post PASS, 152 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation stop PASS, 207 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation error PASS, 156 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation generation PASS, 158 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation epoch PASS, 148 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation starvation PASS, 138 checks (synthetic timing, NOT WCET)
+./build/test_stm32_uart2_profile --trace-freeze
+RESULT: actual UART trace binding/register capture PASS, 27 checks (fake HAL, no DR field)
+./build/test_uart_publication
+RESULT: UART publication mode1 full snapshot/dirty events passed, 0 failed, 556 checks
+./build/test_uart_publication --runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2879 checks
+RESULT: UART publication mode0 init-only/native progress passed, 0 failed, 3072 checks
+./build/test_uart_publication --close
+RESULT: actual UART CLOSE continuation before ADMIN PASS, 116 checks (fake HAL)
+./build/test_stm32_uart2_profile --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2889 checks
+./build/test_uart_transport
+M3.2B transport: deterministic fake port, no board connected
+PASS D1 final-cut output lifetime, early exits, recovery and historical identity
+TRACE TX: queued -> START(0) -> TC(3); active buffer stable; late ID does not retire next TX
+PASS TX queue/START/TC/stable buffer/late callback
+PASS HAL BUSY/queue age/start failure
+TRACE TX timeout: 9 active, 10 FAIL, abort pending quarantines buffer, 20 offline, explicit recovery never reuses ID
+PASS drain 9/10, abort quarantine/offline/recovery/old ID
+PASS TC timestamp before delayed main vs TC at 10
+PASS TX and queue clock wrap, preserved application generation/epoch/seq
+PASS bounded TX event backpressure
+PASS RX main ownership/timestamps/budget/hardware pending
+PASS malformed/truncated/oversized/COBS/gap wrap/recovery
+PASS RX overflow/HAL errors/rearm/recovery/sticky cut
+PASS cursor wrap and generation exhaustion
+TRACE simulated loopback: verified=6 mask=3F START=6 TC=6 RX_bytes=173, no hardware claim
+PASS six independent R2 vectors and simulated loopback
+PASS loopback missing echo/corruption/duplicate/cancel
+PASS invalid arguments
+PASS RX across slices, ingress wrap, one delimiter and borrowed callback lifetime
+PASS defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery
+PASS continuous malformed traffic progress with bounded slices
+D1 explicit RX policy regressions (count bounds, not WCET)
+PASS COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy
+PASS explicit no-hooks and advanced hooks have identical slices and R2 callbacks
+PASS one closing candidate stops a slice, including rejected COBS
+PASS bounded CRC/COBS/length/truncation/gap wrap and resynchronization
+PASS no-hook bounded malformed traffic progresses without overflow or recovery
+PASS bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock
+RESULT: 23 tests passed, 0 failed, 27867 checks
+./build/test_stm32_uart2
+M3.2B HAL binding: actual binding + fake HAL, NOT board/HAL driver execution
+PASS configuration guard, RX at init unlock, default disabled, safe boot
+PASS six vectors through actual binding, IRQ ownership, untagged callback rejection, M2 stays SAFE_RNG
+PASS error-before-RX-callback preserves ErrorCode, abort/reset/clear IRQ precedes RX restart
+PASS cancel retires TX, HAL RX rearm BUSY forces recovery, sticky fault does not clear Safety
+PASS missing abort completion quarantines stable TX and goes offline; no late resurrection
+RESULT: 5 binding scenarios passed, 0 failed, 2762 checks
+./build/test_stm32_uart2 --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2878 checks
+./build/test_uart_faults
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+TRACE case=1 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=2 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=3 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=4 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=5 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=6 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=7 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=10/9/1 recoveries=1 late=0
+TRACE case=8 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+TRACE case=9 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=1/1/1 recoveries=1 late=0
+TRACE case=10 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=11 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=12 PASS cycles=8 RX=8 rejected=0 START/TC/FAIL=16/16/0 recoveries=8 late=8
+TRACE case=13 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+PASS fake HAL PE/FE/NE/ORE, no rearm clearing ErrorCode, IRQ exclusion during unmasked HAL
+PASS command guards/cancel and repeated-run isolation
+PASS quiesce success at 10ms goes offline; global tick progressed while HAL ran
+RESULT: 17 fault scenarios passed, 0 failed, 9915 checks
+./build/test_uart_faults --abort-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 50 checks
+./build/test_uart_faults --init-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --init-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 53 checks
+./build/test_uart_faults --abort-defer
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-defer: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 113 checks
+./build/test_uart_faults --drop-echo
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --drop-echo: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 1023 checks
+./build/test_uart_faults --stale-probe
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --stale-probe: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 388 checks
+./build/test_uart_faults --runtime-guard
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+RESULT: 1 runtime/UART isolation scenario passed, 0 failed, 21 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/usart2'

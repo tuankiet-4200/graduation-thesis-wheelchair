@@ -1,0 +1,133 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/grant_link'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_grant_link.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_grant_link_sanitize
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_post_schedule_sanitize
+gcc -DSTM32_RX_BACKLOG_TRACE=1 -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_post_schedule_trace_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_grant_link_sanitize
+M3.3B actual M1/M2/UT/link with fake UART/clock; NO board timing measurements
+TRACE no peer 0..500ms: no HELLO, no GRANT, no freshness, guard+transport remain active
+PASS missing peer and 199/200ms+ silence remain non-authoritative
+TRACE enqueue0 != START1; TC4 marks wire_done; next enqueue21/START22, token gen1->2, transfer1->2
+PASS M2 20ms cadence and exact ticket/token START/TC ownership
+TRACE HELLO once, silent Hand220ms: 11 PROBE START/TC, <=4 ISSUED, TTL pruning, no armed freshness
+PASS silent Hand beyond200ms, continued PROBE with bounded M2 slots
+PASS REPORT before/after TC, raw timestamp, discard without authority
+PASS timely TC history precedes delayed current-time Safety evaluation
+TRACE REPORT RX2/4, TC4: reject before/equal tick; RX5, decision7: stage then discard
+PASS buffered REPORT received before TC cannot gain later eligibility
+PASS HAL BUSY preserves CREATED until queue deadline, no token reuse
+PASS START failure, TX age9/10ms, late callback after recovery
+PASS STOP/REPORT both batch orders and STOP without grant/identity
+PASS CRC/COBS/version/source/schema/length/epoch/sequence rejection
+PASS same-batch duplicate and grant TTL79/80, no freshness
+TRACE overflow + 8 HAL-error cycles: 9 repaired sessions, old REPORT rejected, latch+guard retained
+PASS overflow, stale data and repeated HAL-error recoveries
+PASS parser gap9/10 and continuous RX pending backlog
+PASS Bridge change cancels pending/active TX before late callback
+PASS reset/new seed retains generations, time fault invalidates epoch
+PASS tick wrap and electrical GRANT loopback is not peer traffic
+PASS invalid APIs and local ACK cannot bypass guard
+TRACE post-unlock UART fault: health blocks offer; certified repair keeps history/latch and requires fresh HELLO
+PASS post-unlock error is propagated before offer, historical faults stay diagnostic
+TRACE one FE + latched TIMEBASE + clean RX: HAL=1 recoveries=1 backlog_requests=0 aborts=1
+PASS one FE plus latched time fault cannot repeat clean-RX HAL recovery
+PASS clock retry with clean RX is not transport backlog
+PASS new RX pending gets its own9/10ms timer after time fault, including wrap
+PASS sliced HELLO and STOP/REPORT orders never commit an unfinished cut
+PASS transaction defer, partial expiry, retained backlog timer and one recovery
+TRACE CANCEL origins0..3 before/after TIMEBASE; START rejection can request two CANCELs for one recovery; immutable first snapshot
+PASS four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot
+TRACE clean DONE246 + POST defer -> pending252: CANCEL253 absent, CANCEL262 present; M2 blocked_at243 retained
+PASS clean DONE246 is retained before POST defer; new252 episode expires262
+TRACE continuous243..253: byte progress, YIELD and invalid traffic cannot restart absolute10ms timer
+PASS continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+PASS D1 final clean then IRQ starts a new backlog episode; never permission
+TRACE byte BEFORE final cut: nonclean YIELD cannot retire243, CANCEL253 remains effective (D2 not changed)
+PASS byte before final cut keeps old continuous backlog deadline
+TRACE peripheral pending AFTER final cut: new246 timer despite unchanged cursor; no stale-cut authority
+PASS peripheral pending after final clean starts new timer without authority
+TRACE final clean only retires physical episodes; current fault/ownership rejected; fresh RX always blocks authority
+PASS certified boundary vs fresh authority; fault/generation/recovery checks
+PASS explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2
+RESULT: 31 grant-link tests passed, 0 failed, 97128 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_schedule_sanitize
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 15947 checks (trace=0, synthetic costs, NOT WCET)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_schedule_trace_sanitize
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 16808 checks (trace=1, synthetic costs, NOT WCET)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/grant_link'

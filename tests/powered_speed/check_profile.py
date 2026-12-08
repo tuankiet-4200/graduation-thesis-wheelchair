@@ -8,7 +8,7 @@ root=Path(__file__).resolve().parents[2];project=root/'firmware/stm32_controller
 base=json.loads(Path(__file__).with_name('baseline.json').read_text())
 configs={c.find('storageModule').get('name'):c for c in ET.parse(project/'.cproject').findall('./storageModule/cconfiguration')}
 name='M7_Dual_Wheel_Speed_Powered_Bench'
-assert set(configs)==set(base['configuration_sha256'])|{name}
+assert set(configs)==set(base['configuration_sha256'])|{name,'M72_PI_Logic_Bench','M72_PI_Powered_Bench'}
 for n,h in base['configuration_sha256'].items():
     assert hashlib.sha256(ET.canonicalize(ET.tostring(configs[n]).decode(),strip_text=True).encode()).hexdigest()==h,n
 for f,h in base['preserved_source_sha256'].items():assert hashlib.sha256((root/f).read_bytes()).hexdigest()==h,f

@@ -1,0 +1,23 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'
+python3 check_profile.py
+PASS isolated integrated VM=0 profile, original configs/MCU sources/ioc unchanged, no encoder-only isolation loop
+PASS explicitly powered VM=1 profile shares existing sources; VM-OFF remains0; other profiles unaffected
+python3 test_vmoff_tool.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.014s
+
+OK
+python3 test_powered_tool.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.019s
+
+OK
+./build/test_default
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=0 (FAKE HAL ONLY), 795 checks
+./build/test_mock_powered
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=1 (FAKE HAL ONLY), 840 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'

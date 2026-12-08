@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/M7_1A_CALIBRATION/verify_archive.py", line 219, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/M7_1A_CALIBRATION/verify_archive.py", line 64, in main
+    assert Path(source).read_bytes() == data,source
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/m71_off_A_FORWARD_82hosclv/after_submit.bin'

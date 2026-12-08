@@ -1,0 +1,13 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_sanitize
+PASS protocol: 5575 checks; real C handler, no hardware
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_sanitize
+PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_ch7_sanitize
+PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence
+for channel in 4 6 7 11; do ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_ap_san_$channel || exit 1; done
+PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'

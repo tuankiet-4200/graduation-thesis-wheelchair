@@ -1,0 +1,43 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'
+cmake -P check_sources.cmake
+-- V5.2 UDP source selection PASS (no UART/control adapter)
+./build/test
+PASS protocol: 5575 checks; real C handler, no hardware
+./build/test_idf
+PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence
+./build/test_idf_ch7
+PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence
+for channel in 4 6 7 11; do ./build/test_ap_$channel || exit 1; done
+PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/kietnt/Projects/graduation-thesis-voice/tools/voice python3 -B test_codec.py ./build/host_server
+test_actual_pc_cli_shows_inhibited_no_success (__main__.FirmwareCodecTests.test_actual_pc_cli_shows_inhibited_no_success) ... ok
+test_all_five_commands_inhibited_or_local_stop (__main__.FirmwareCodecTests.test_all_five_commands_inhibited_or_local_stop) ... ok
+test_documented_inhibited_probe (__main__.FirmwareCodecTests.test_documented_inhibited_probe) ... ok
+test_duplicate_id_reuse_and_old_watermark (__main__.FirmwareCodecTests.test_duplicate_id_reuse_and_old_watermark) ... ok
+test_invalid_version_command_and_extra_fields (__main__.FirmwareCodecTests.test_invalid_version_command_and_extra_fields) ... ok
+test_listener_restart_and_link_reset (__main__.FirmwareCodecTests.test_listener_restart_and_link_reset) ... ok
+test_malformed_truncated_duplicate_keys_and_oversize (__main__.FirmwareCodecTests.test_malformed_truncated_duplicate_keys_and_oversize) ... ok
+test_new_session_close_and_reconnect_no_replay (__main__.FirmwareCodecTests.test_new_session_close_and_reconnect_no_replay) ... ok
+test_peer_binding_and_hand_ingress_rejection (__main__.FirmwareCodecTests.test_peer_binding_and_hand_ingress_rejection) ... ok
+test_real_transport_rejects_open_never_sends_movement (__main__.FirmwareCodecTests.test_real_transport_rejects_open_never_sends_movement) ... ok
+test_stop_without_open_and_highest_request_id (__main__.FirmwareCodecTests.test_stop_without_open_and_highest_request_id) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.626s
+
+OK
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_sanitize
+PASS protocol: 5575 checks; real C handler, no hardware
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_sanitize
+PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_idf_ch7_sanitize
+PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence
+for channel in 4 6 7 11; do ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_ap_san_$channel || exit 1; done
+PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'

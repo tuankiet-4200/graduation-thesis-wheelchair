@@ -1,0 +1,50 @@
+{
+  "state": "STAGED CHECKPOINT REVIEW — PENDING COMMIT",
+  "branch": "feature/demo-runtime",
+  "HEAD": "a0a2ea8d4508c6de590d3f281aea9c7720b64a6f",
+  "authorization": "User task M7.2D section 12; stage allowlisted paths only, no commit/push",
+  "allowlist": "checkpoint_include_paths.txt",
+  "allowlist_count": 2649,
+  "staged_file_count": 2649,
+  "actual_staged_paths_equal_allowlist": true,
+  "all_staged_blob_bytes_equal_worktree": true,
+  "staged_whole_blob_bytes": 20116019,
+  "bytes_definition": "Sum of index blob sizes, not pack size, diff added bytes or allocated disk",
+  "immutable_evidence_whitespace_policy": "whitespace_policy.json; 1083 original paths + byte-exact diagnostic output = 1084 exact paths; bytes preserved",
+  "staged_name_status": {
+    "A": 2637,
+    "M": 12
+  },
+  "official_evidence": {
+    "classification": "Category 5: originals and official verification records, excluding docs/config",
+    "files": 2606,
+    "whole_blob_bytes": 19238913,
+    "CA_CB_CC_original_files": 2361,
+    "CA_CB_CC_original_bytes": 9789649,
+    "RAM_BINs_newly_exposed": 668,
+    "RAM_BIN_bytes_newly_exposed": 1335768
+  },
+  "all_bin_files_are_manifest_listed_official_RAM_originals": true,
+  "checks": {
+    "git_diff_cached_check": "PASS with explicit immutable-evidence whitespace attributes; initial exit2 retained",
+    "git_diff_check": "PASS",
+    "cached_stat_review": "PASS",
+    "cached_name_status_review": "PASS",
+    "status_short_review": "PASS",
+    "protected_artifacts_and_originals": "PASS",
+    "allowlist_and_index_blob_comparison": "PASS"
+  },
+  "unstaged_visible_paths": [
+    "firmware/stm32_controller/.settings/language.settings.xml"
+  ],
+  "IDE_metadata_bytes": 13935,
+  "IDE_metadata_sha256": "3197efdc687714d71dea9ebdc27a49778e54d1fab78b34e3eaa9bb3fee23a0e8",
+  "ignored_supplemental_files": 45610,
+  "ignored_supplemental_bytes": 4425418061,
+  "excluded_files_preserved_no_cleanup": true,
+  "commit_performed": false,
+  "push_performed": false,
+  "proposed_commit_message": "M7.2 closed-loop PI speed control conditional hardware pass",
+  "proof_command": "python3 docs/testing/evidence/M7_2D_FINAL_VALIDATION/verify_final.py --protected --staged",
+  "proof_scope": "Verified before these review-summary updates and independently rechecked after explicitly restaging these already-allowlisted files; no self-referential SHA claim."
+}

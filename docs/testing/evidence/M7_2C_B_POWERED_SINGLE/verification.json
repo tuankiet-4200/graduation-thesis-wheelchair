@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-08",
+  "classification": "M7.2C-B \u2014 Conditional Hardware PASS (Single Motor Closed-Loop PI, Unloaded Bench)",
+  "branch": "feature/demo-runtime",
+  "starting_and_final_HEAD": "a0a2ea8d4508c6de590d3f281aea9c7720b64a6f",
+  "checks_executed": [
+    {
+      "command": [
+        "python3",
+        "docs/testing/evidence/M7_2C_B_POWERED_SINGLE/verify_archive.py",
+        "--originals",
+        "--artifacts",
+        "--preservation"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": "PASS unchanged task-entry files: 1509\nPASS offline M7.2C-B:827 originals incl auxiliary;44 frozen snapshots;7 unique traces/1054 records;865 binary32 PI updates;4x100 tracking samples;STOP/final stationary PASS\nNo hardware operations;conditional single-motor unloaded scope only.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "test_helper.py"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_bench",
+      "exit_code": 0,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.049s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "Offline XML comparison of17 original .cproject profiles against HEAD",
+      "exit_code": 0,
+      "output": "17 canonical configs unchanged;only2 isolated M7.2 profiles added"
+    }
+  ],
+  "existing_files_changed_only": [
+    "PROJECT_STATUS.md",
+    "README.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "docs/architecture/SYSTEM_ARCHITECTURE.md"
+  ],
+  "entry_visible_git_files": 831,
+  "entry_visible_tracked_modified": 13,
+  "entry_visible_untracked": 818,
+  "originals_verified": 827,
+  "ignored_official_RAM_evidence_files": 338,
+  "ignore_rules_unchanged": true,
+  "IDE_metadata_preserved_unstaged": true,
+  "firmware_tests_tools_artifacts_CA_and_historical_evidence_unchanged": true,
+  "git_index_empty": true,
+  "full_firmware_build_or_comprehensive_regression_run": false,
+  "report_sha256": "1322f9c093e2fa97c5cb81e35beed3f62e1f649e6b23a09930a1ad44093f9484",
+  "manifest_sha256": "ceeba20fce7e17b11540f9ba5c6c23c13f9a2312015a6cff3993604a8ad24586",
+  "audit_sha256": "3092236793e47f46ac1ba33b2fe27c61c007aa2a2b70a6d68f3e7016a870dc14",
+  "preservation_sha256": "92ce95a02480b3e5d9d212d591aa1b6ba98fd434ec532e13b121c64bc7693af3",
+  "prohibited_operations_performed": {
+    "hardware_ST_LINK": false,
+    "SWD_read_write": false,
+    "flash_reset_halt": false,
+    "motor_command_VM_enable": false,
+    "controller_source_gain_runtime_GPIO_timing_change": false,
+    "delete_clean_revert": false,
+    "existing_gitignore_change": false,
+    "stage_commit_push": false,
+    "M7_2C_C_implementation_or_test": false
+  }
+}

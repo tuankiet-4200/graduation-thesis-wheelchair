@@ -2,19 +2,34 @@
 
 **Last updated:** 08/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** M7.1 — **Conditional Hardware PASS**, final offline audit and
-checkpoint08/12/2026. Individual unloaded encoder-derived speed bench functionality;
-not independent RPM accuracy or vehicle acceptance. M7.1A conditional checkpoint
-retained; M7.1B HOST/BUILD VERIFIED; C-A stationary VM-OFF PASS; C-B12 accepted
-single-wheel trials and Final STOP/Stationary audit PASS within documented limits.
-1474 new originals from46 directories +powered flash log preserved;85 coherent
-snapshots and12 accepted complete traces verified; excluded/ambiguous data retained.
-All28 host suites normal/sanitized PASS;17 profiles build0 errors/warnings and all17
-loadable images match prior baseline. Four hardware-tested ELF identities retained.
-CPR1400/43mm remain nominal; independent RPM, power/current/sag/thermal and STOP
-latency are open. Reinitialization causes and small post-termination count reversals
-remain unresolved. **Next implementation: M7.2 Dual Motor PI Speed Control**, not
-implemented here. No physical operation/flash/command or push in final audit.
+**Current focus:** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
+Control, Single and Dual Motor, Unloaded Bench)**. M7.2D final validation complete;
+**checkpoint pending commit at staged review**. No startup reliability, loaded
+tracking, ground-motion safety or production integration acceptance is implied.
+30 host suites pass normal and ASan/UBSan targets (PI additionally
+float-cast-overflow); all 19 STM32 profiles build with zero errors/warnings.
+All 17 pre-existing and both M7.2 loadable images match accepted baselines.
+72 existing ELF/BINs were protected before isolated builds; working originals,
+including exact hardware-tested M6/M7.1/M7.2 identities, remain byte-identical.
+C-A/B/C-C evidence: 22 unique trials, 2330 records, 2387 active-wheel PI updates,
+121 coherent frozen frames. Failed/partial trials and duplicates are preserved.
+**Gen9 dual startup FAIL remains unresolved**: A lacked sustained movement despite
+near-cap effort, faults=0. Successful retries do not prove cause or reliability.
+Gen12 B672 at the trace tail versus B670 in a later capture remains an unexplained
+−2-count change across an unrecorded interval. No measured STOP/mechanical timing
+claim. Kp=4, Ki=10, target magnitude=30 RPM and cap=200 permille remain unchanged.
+Before powered ground motion require startup mitigation, bounded no-motion/mismatch
+monitoring, global shutdown and explicit recovery/rearm plus source/loaded assessment;
+these remain pending. No M7.3/M7.4 implementation or ground-motion authorization.
+Historical reports/originals are unchanged. M7.1A's 862 embedded originals verify;
+the optional comparison to their unavailable /tmp duplicate sources cannot pass.
+Scoped archive-local rules expose exactly 668 official C-B/C-C RAM BINs; generic
+build outputs and IDE metadata remain excluded. Final allowlist and index-byte
+proof are recorded in the M7.2D report. No hardware interaction, flash, motor command,
+source/gain/cap/production change, deletion, commit or push during M7.2D.
+M7.1 remains Conditional Hardware PASS; nominal 1400 CPR/43 mm, independent RPM,
+power/current/sag/thermal, STOP latency and initialization/post-termination limits
+remain. Unloaded dual response does not establish loaded or ground acceptance.
 Previous accepted M6.4C checkpoint `a91bf3434a2f7b660902b1b94e584a5b48a686e4` retained.
 **Current design:** dual motor encoders for speed control, wheel odometry and
 Motion Fault Monitor; passive caster. Independent measuring wheel / AS5600 and
@@ -46,6 +61,14 @@ Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md)
 [M7.1B speed estimation](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md),
 [M7.1C-B powered speed bench and C-A evidence](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md),
 [M7.1 final audit/checkpoint](docs/testing/M7_1_FINAL_AUDIT.md),
+[M7.2A PI core](docs/testing/M7_2A_PI_CONTROLLER_CORE.md),
+[M7.2B PI bench/report](docs/testing/M7_2B_PI_BENCH.md),
+[M7.2B future hardware runbook](docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md),
+[M7.2C-A VM-OFF hardware audit](docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md),
+[M7.2C-B powered single-motor audit](docs/testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md),
+[M7.2C-C dual PI/startup-limitation audit](docs/testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md),
+[M7.2D final validation/staged checkpoint](docs/testing/M7_2D_FINAL_VALIDATION.md),
+[M7.2 Git hygiene/inclusion audit](docs/testing/M7_2_GIT_HYGIENE_AUDIT.md),
 [D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
 Later user-confirmed evidence below supersedes older availability/progress claims
 in historical architecture and milestone reports; their original measurements remain valid
@@ -64,7 +87,7 @@ STM32F407 retains final authority over motion permission and motor control.
 
 **Protocol:** Bidirectional Grant/Epoch, Task 01 Revision 2.
 
-**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS in individual bench scope; PI/control and M8–M10 not implemented):** Dual Encoder
+**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS; M7.2 Conditional Hardware PASS for single/dual unloaded PI; M7.2D validation complete, checkpoint pending commit; startup/production/M8–M10 pending):** Dual Encoder
 Acquisition → Calibration → Speed Estimation → Dual PI → Differential Drive;
 wheel-based odometry and Motion Fault Monitor use the two drive encoders. The
 monitor reports faults into the existing Safety FSM to STOP/inhibit both outputs;
@@ -170,9 +193,10 @@ protection adequacy remains unverified; existing source-protection gate stays.
 | M6.4B — Dual VM-OFF bench | CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders | Eight logical command terminal states, independent A/B0→4→0; post-command4/4, final STOP; no real B or dual-power acceptance |
 | M6.4C — Powered dual motor + real encoders | Conditional Hardware PASS | Eight electrical combinations across phases; A-only before B TIM3, six later combinations both real encoders; signed wraps/terminal STOP, not active-motion STOP or full model acceptance |
 | M7.1 — Encoder calibration & speed estimation | CONDITIONAL HARDWARE PASS | M7.1A retained; B host/build; C-A stationary PASS;12 accepted individual C-B trials, active STOP/coasting and final stationary audit PASS; independent RPM/precision CPR and power/latency limits remain |
-| M7.2 /M7.3 /M7.4 | PLANNED — not implemented | Dual PI → differential drive/wheel odometry → Motion Fault Monitor |
+| M7.2 | Conditional Hardware PASS — Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench | M7.2D validation complete; checkpoint pending commit at staged review; Gen9 startup failure/Gen12 discrepancy retained; loaded/ground/production unverified |
+| M7.3 /M7.4 | PLANNED — not implemented | Differential drive/wheel odometry → Motion Fault Monitor |
 | M8 /M9 /M10 | PLANNED — not implemented | Front/rear obstacle monitoring → full integration → system validation |
-| Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; PI/odometry/production integration remain open |
+| Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; production PI/odometry integration remains open |
 
 ## 4. Verified Results
 
@@ -1016,13 +1040,215 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
   Source-protection gate, battery clarification and M6.3C deviation remain unchanged.
   No new hardware/SWD acquisition, flash/reset/halt, motor command or push.
 
+### M7.2A PI core implementation/verification,08/12/2026
+
+- Baseline `a0a2ea8d4508c6de590d3f281aea9c7720b64a6f`, branch `feature/demo-runtime`.
+  [Design/API/tests](docs/testing/M7_2A_PI_CONTROLLER_CORE.md),
+  [current verification](docs/testing/evidence/M7_2A_PI/verification.json).
+- Pure C `SpeedControl/Inc/pi_speed.h` +`Src/pi_speed.c`; one reusable algorithm,
+  two caller-owned instances, no HAL/globals/allocation. Already-normalized target/
+  feedback, direction-constrained signed duty; no electrical mapping or second sign
+  normalization. No integration into existing profiles, no controller authority.
+- Integral/output magnitude bounded0..configured cap≤200permille; conditional
+  anti-windup and truncation after finite/range checks. Explicit elapsed_ms1..max,
+  configurable max≤100ms proposed; intended20ms/30RPM remain provisional, no gains
+  inferred from M7.1 single-duty results.
+- STOP/disable/zero target/direction change clear effort/disarm; explicit enable
+  needed. Invalid/stale feedback, bad dt/target/arithmetic latch fault/output0;
+  reset then enable required. No implicit reverse or automatic recovery. Both-wheel
+  shutdown/stationary reversal permission remain future runtime Safety obligations.
+- 20 test cases/1,956,944 checks PASS normal and ASan/UBSan/float-cast-overflow,
+  including100000 deterministic stress steps. All29 host suites PASS; AP/voice
+  sandbox LSan/localhost restrictions resolved by unchanged targets outside sandbox.
+  Existing offline evidence verifiers and source/profile isolation checks PASS.
+- All17 isolated STM32 builds0 errors/warnings; all17 loadable images unchanged,
+  no PI symbols in old ELFs. Four tested ELFs/powered BIN identities preserved;
+  existing firmware/config/evidence and unrelated IDE bytes unchanged. Standalone
+  Cortex-M4F object compiles with-Werror; not a runtime PI build/hardware test.
+- No physical access, ST-LINK, flash/reset/halt, movement, runtime integration,
+  commit or push. **M7.2A CODE/HOST VERIFIED only. Review before M7.2B.** No hardware
+  gains, independent RPM accuracy, CPR/diameter calibration, PI stability or ground
+  motion established. Optional plant simulation not added.
+
+### M7.2B isolated PI bench integration,08/12/2026
+
+- **CODE / HOST / BUILD VERIFIED**, not Hardware PASS.
+  [Runtime/API/ABI/artifacts](docs/testing/M7_2B_PI_BENCH.md),
+  [future staged runbook](docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md),
+  [verification/logs/hashes](docs/testing/evidence/M7_2B_PI/verification.json).
+- New M7PIBench supervisor/driver/main; M72_PI_Logic_Bench and M72_PI_Powered_Bench
+  profiles with explicit ABI0x00070202/profile1VM0 or2VM1. Existing17 profiles,
+  all accepted firmware C/H/ioc and uncommitted M7.2A core preserved. Minimal driver
+  adapter is necessary because old open-loop run API refuses running updates;
+  no modification to that driver, Grant/Epoch, production runtime or protocols.
+- Two independent PI instances,experimental Kp4/Ki10 each,cap200permille/CCR160,
+  fixed direction,20..30RPM,1..4000ms within remaining5000ms lease. Encoder10ms,
+  window100ms,PI actual20..50ms; >50ms fault,age≤20ms,new sample generation both
+  paths. STOP/fault inhibits both before diagnostic work; no automatic rearm or
+  fault-clear command. Stationary200ms software observation after valid warm-up
+  and explicit fresh enable required for next run/direction. VM0 always STBYLOW/CCR0.
+- Raw A/B position/normalized speed,PI terms and logical/electrical/CCR-equivalent
+  effort remain distinct. A RIGHT sign−1/duty reverse,B LEFT+1 unchanged. Shared
+  STBY means inactiveCCR0 is not independent high impedance; commanded state is
+  not physical feedback. No PI control integrated into production communication.
+- Recorder232×176+96=40928bytes,START/end plus500ms tail; no normal drops in4s
+  host test,complete immutable until next accepted run/init. Helper downloads prior
+  complete generation before enable. Frozen536-byte status odd/even publication;
+  live multiword state is not atomic. Explicit wire PI enums avoid host/ARM enum
+  layout differences; initial build assertions fixed only in new ABI.
+- All30 suites normal/sanitized PASS; accepted PI20cases/1,956,944checks retained.
+  New bench21611VM0/17319fakeVM1 checks per target,16 mocked/offline helper cases.
+  AP/voice sandbox ptrace/localhost restrictions retried unchanged outside sandbox.
+  All19 STM32 builds0errors/0warnings;17 old loadable hashes match M7.2A baseline,
+  four tested ELFs+powered speed BIN unchanged. New target text13848/14080,data12,
+  GNU bss48896(includes1536heap/stack); RAM allocated end48912of131072bytes.
+- No hardware access,SWD acquisition/write,flash/reset/halt,motor activation,
+  M7.2C tuning/testing,commit or push. Historical evidence and unrelated IDE
+  metadata preserved. Source/current/sag/thermal,independent RPM,physical STOP
+  latency and mechanical stationary limits remain; gains not hardware tuned.
+
+### M7.2C-A VM-OFF hardware evidence audit,08/12/2026
+
+- **M7.2C-A — VM-OFF Hardware PASS**,not full M7.2 or powered PI Hardware PASS.
+  [Report](docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md),
+  [archive/provenance/verifier](docs/testing/evidence/M7_2C_A_VM_OFF/README.md).
+  Tested logic ELF SHA `aedaa60a477ad53b802436915426f31a9916559357a0bb858b3e852e10383df9`,
+  matching BIN `a47cfe75d0abce5f3741b9b2002606d94779f45757fbd68f4f9e39cb581e2503`.
+  Prepared powered ELF/BIN retained,not hardware-tested for M7.2.
+- 722 originals/2,311,179bytes from27 directories+one flash log preserved with
+  source paths/SHA and byte comparisons.36 frozen536-byte frames IDs1..36/seq2..72
+  match original JSON and request/sequence uploads.13 complete trace acquisitions
+  include6 exact previous-trace duplicates;7 unique trials/522 records fully audited.
+- Six normalized RIGHT/LEFT/BOTH forward/backward deadline trials each1000ms,
+  reason4,76records,500ms tail; active STOP requested3000ms,actual785ms,reason3,
+  66records,500ms tail. Faults/dropped0 throughout. All positions/measured speeds0,
+  compares/applied duty/STBY command0. Logical active effortplateau±198,RIGHT
+  electrical sign opposite/LEFT same. Inactive controller remains disarmed/zero;
+  equal zero-feedback responses do not prove unequal-load tracking.
+- All470 active-wheel PI updates match binary32 arithmetic;130 accepted/340
+  blocked integral increments,P120,I78.00000762939453,output198. Conditional
+  anti-windup rejects next≈204 candidate;actual saturation stays NONE0.333 recorded
+  PI cycles20ms;max trace feedback age9ms. Raw sampling10ms by firmware time.
+- Active STOP start862230/end863015ms,2215ms before deadline;STOP-after863353,
+  later864125 and877161 remain disabled. MR_STOP3 is termination reason;MC_STOP2
+  is a separate command. Actual level STOP writes mailbox.stop1,leaving prior
+  ACK3598=(14<<8)|BOTH_FORWARD14 and run sequence14 unchanged. Not STOP latency.
+- Final STOP1068041,stationary1068899/1071818ms,positions0,valid/fresh0RPM,
+  both PI/I/duty/driver/STBY/CCRs0,no restart observed. CaptureΔ2919ms differs from
+  rawΔ2920ms/292samples,exact10ms average. Operator reports acceptable static GPIO
+  checks but no numerical GPIO/waveform readings. Flash reports probe3.30V;one
+  later RAM CLI reports3.29V,not VM/GPIO measurement.
+- Offline archive+artifact+preservation verifier and16 existing decoder/helper
+  tests PASS;no firmware rebuild or full regression/sanitizer rerun.779 entry
+  files including483 firmware files/173 build artifacts unchanged outside four
+  status documents;historical evidence and unrelated IDE metadata retained.
+  No hardware/ST-LINK/SWD,flash/reset/halt,VM enable,motor command,firmware edit,
+  stage,commit or push. Next C-B needs separate physical power review;initial
+  single wheel30RPM/100ms,Kp4/Ki10/cap200. No simultaneous powered trial authorized.
+
+### M7.2C-B powered single-motor evidence audit,08/12/2026
+
+- **Conditional Hardware PASS — Single Motor Closed-Loop PI,Unloaded Bench**.
+  [Report](docs/testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md),
+  [originals/manifests/verifier](docs/testing/evidence/M7_2C_B_POWERED_SINGLE/README.md),
+  [Git hygiene](docs/testing/M7_2_GIT_HYGIENE_AUDIT.md). Exact tested powered ELF
+  SHA `12a1b882f21ec2ad1dcd97ece66fda44ebeadce9382770685685bc2d8c9a6638`,
+  BIN `708045088042119b048e63d4d9a8e565cbc18a883c4ef2d27b2aba44d954834e` retained;
+  logic identities unchanged,no rebuild. ABI0x70202/profile2/allow_vm1.
+- 27 directories+flash+auxiliary script,827 files/4,175,066bytes copied and SHA
+  verified;826 hardware files/4,167,230bytes plus7836-byte helper(not executed as
+  audit truth).44 coherent536-byte frames,IDs1..44/seq2..88;13 trace acquisitions
+  include6 previous-trace duplicates,7 unique traces/1054records fully audited.
+- 100ms RIGHT_FORWARD:partial PI/PWM/deadline verification,no visible rotation;
+  one-count excursion−1..0/final0 has no proven mechanical cause.500ms rotation
+  observed,A0→−131→−149;measured speed/output adjust dynamically,not steady-state
+  acceptance. Four4s directions run exact4000ms/reason4/226records/tail500ms each;
+  signed running counts−2449,+2469,+2482,−2478;post−30,+27,+38,−35. Inactive motor
+  stays uncommanded and its observed counts fixed;shared STBY is not independent HiZ.
+- Four100-sample windows2000..3980ms:mean normalized RPM29.717143,−29.562857,
+  29.515714,−29.451428;RMSE.402036,.652781,.639994,.669450RPM;100% within27..33RPM.
+  Observed settling1120/1380/1320/1360ms with≥25remaining samples.±10% is provisional
+  engineering/demo criterion,not official assignment requirement or independent RPM
+  accuracy. Gains Kp4/Ki10 provisionally retained only for single-motor unloaded scope.
+- All865 active PI updates match binary32 arithmetic(864 accepted/one blocked,
+  no integral clamp);all1054 records validate feedback,normalized/electrical sign,
+  CCR=floor(800×abs(duty)/1000),cap200/CCR160,command-equivalent applied effort,
+  shutdown.1014 available100ms position pairs reconstruct RPM;early/unrecorded10ms
+  history not fabricated. Recorded registers are not electrical waveform measurements.
+- Active STOP run14:1143737→1144560ms(actual823ms),2177ms before deadline,
+  68records/tail500ms. MR_STOP3 from level mailbox.stop1 retains ACK3594=
+  (14<<8)|RIGHT_FORWARD10. FinalA−482/B7;post−21counts. Sustained zero estimated
+  RPM180ms after termination is not independent mechanical stopping time or STOP
+  latency. Final STOP1228037,stationary1228923/1231783ms;Δ2860ms/286samples,
+  disabled/PI-I-duty-CCR-STBY0,valid/fresh0RPM,no restart observed.
+- Evidence/artifact/preservation verifier and16 offline helper tests PASS;
+  git diff --check PASS.1509 entry files including483 firmware/173 build files,
+  accepted A/B/C-A evidence and IDE bytes unchanged outside status docs. No full
+  builds/regression/sanitizer rerun,hardware/SWD,flash,commands,implementation change,
+  stage,commit or push.831 entry Git files classified;797 official evidence/verification,
+  not disposable junk. No existing .gitignore modified,no deletion/revert/clean.
+- Next C-C requires separate practical source/protection/dynamic current/sag/thermal
+  review and lifted wheels/power cut/exact artifact/evidence plan before any bounded
+  dual trial. No simultaneous powered motion authorized;no C-C implementation here.
+
+### M7.2C-C dual PI/startup-limitation evidence audit,08/12/2026
+
+- **Conditional Hardware PASS — Dual Motor Closed-Loop PI,Unloaded Bench,with
+  Known Intermittent Startup Limitation**. [Report](docs/testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md),
+  [originals/manifests/verifier](docs/testing/evidence/M7_2C_C_POWERED_DUAL/README.md).
+  Exact powered/logic ELF/BIN identities unchanged,no new C-C flash per operator.
+- 812 originals/3,303,404bytes from26 directories+8860-byte auxiliary helper;
+  811hardware files/3,294,544bytes,all copied and SHA verified.41 frozen frames
+  IDs45..85/seq90..170.15 trace acquisitions contain8 unique C-C trials754records,
+  one prior C-B gen7 carryover and6 duplicates;1458 total acquired records.
+  Gen11 full51record binary/JSON/publication recovered from gen12 previous_trace.
+- Gen8 dual100ms encoder movement PASS,not tracking. **Gen9 dual500ms startup FAIL**:
+  A running−2/post+2,total0;operator onlyleft wheel rotation,Apeak.428571RPM,
+  maxeffort197/CCR157,11blocked updates;faults0 means no-motion coverage gap,
+  not successful stall detection. PI/deadline/output shutdown independently PASS.
+  Gen10 diagnostic A rotates independently;gen11/12 retry successes do not resolve
+  root cause or prove reliability. Torque/rotor/friction/transient/electrical causes
+  remain possibilities,not conclusions;no implementation or gain change.
+- Gen13 forward/14backward4s:400steady-window wheel samples,allwithin27..33RPM
+  provisional demo criterion,not official requirement. MeanRPM29.618571/29.511428
+  and−29.700000/−29.515714;RMSE.576584/.641427/.445385/.662556. Meanabsolute wheel
+  mismatch.287143/.330000RPM;first5RPM A/B200/80 and300/80ms,not mechanical startup
+  instants. Speed agreement is not position synchronization or ground validation.
+- Full754records/1052 PI updates match binary32(1037 accepted/15blocked,no integral
+  clamp),A−1/B+1 feedback,electrical mapping,cap200/CCR160,applied conversion,
+  both-controller lifecycle/shutdown. Alltraces complete1,dropped/faults0,500ms tail.
+  Gen12 trace-tail B672 at4078564ms,later frozenB670 at4165110ms;−2count change
+  outside tail,86,546ms gap,unknown cause. Both originals retained,not normalized.
+- Dual STOP gen15/run30:4701632→4702441ms(actual809),2191ms before deadline,
+  reason3,67records/tail500ms. Level mailbox.stop1 retains ACK7694=(30<<8)|14.
+  Counts running−338/+356,post−20/+24,finalA−1260/B1053;zero estimated RPM after
+  200/180ms is not measured mechanical stopping time or STOP latency. Final captures
+  4786577/4789456Δ2879ms;rawΔ2880ms/288samples,disabled/PI-I-duty-CCR-STBY0,
+  valid/fresh0RPM,no observed restart. Unrecorded gaps are not continuous monitoring.
+- Operator static/source readiness accepted,nominal2S1P7.4V2000mAh/3Afuse/switch/
+  LM2596VM5V/common ground/bulk cap retained;no significant observed sag reported
+  on retries. No exact rail/current/BMS/waveform/thermal data;short transients not
+  excluded. Source/protection and M6.3C deviation gates remain.
+- Offline verifier,16 helper tests and git diff --check PASS;no full rebuild or
+  comprehensive regression(M7.2D later).2349 entry files including483 firmware/
+  173 build artifacts,C-A/B historical evidence/docs andIDEbytes unchanged outside
+  five current documents. Git inventory/allowlist refreshed,new330 RAMbins plus
+  prior338 C-Bbins hidden byexisting root*.bin explicitly listed;no ignore edit,
+  delete/clean/revert,stage,commit or push. No hardware/SWD/commands/firmware changes.
+- Ground-motion gate pending:resolve/adequately mitigate startup failure,bounded
+  startup/no-motion and persistent mismatch detection where appropriate,global
+  safe shutdown if one commanded wheel fails,explicit recovery/rearm,further
+  source/loaded assessment. No M7.3/M7.4 implementation;review before M7.2D.
+
 ## 7. Current Roadmap and Next Task
 
-**Next implementation: M7.2 — Dual Motor PI Speed Control.** M7.1 is closed as
-Conditional Hardware PASS within the final report's bench scope. Plan independent
-PI per wheel, signed normalized valid/fresh feedback, output saturation, anti-windup,
-safe integrator reset, STOP/fault priority and bounded bench tests before vehicle
-integration. No M7.2 implementation or new hardware operation in this checkpoint.
+**Next action:review C-C evidence and limitations before M7.2D.** Unloaded dual
+PI tracking and STOP are conditional;startup reliability and ground motion are
+not validated. Keep Kp4/Ki10/30RPM/cap200 unchanged. Before powered ground motion,
+resolve/adequately mitigate startup failure and provide bounded no-motion/
+persistent-mismatch monitoring,global shutdown and explicit recovery/rearm,
+with further source and loaded assessment. These are pending requirements,
+not implemented capabilities. No M7.3/M7.4 or ground-motion authorization here.
 Retain precision calibration uncertainty, discrepant/contaminated trial records,
 unresolved nonrotation observation and source/STOP/fault/inhibit requirements.
 
@@ -1030,7 +1256,7 @@ unresolved nonrotation observation and source/STOP/fault/inhibit requirements.
 |---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS, phased bench scope |
 | M7.1 | CONDITIONAL HARDWARE PASS:12 individual C-B trials, active STOP/coasting/final stationary audited; independent accuracy and stated limitations remain |
-| M7.2 | Dual PI speed control — PLANNED; separate references/state, saturation/anti-windup, reset integral/STOP/fault |
+| M7.2 | IN PROGRESS: C-A PASS,C-B single/C-C dual unloaded Conditional PASS;known startup limitation,review before D |
 | M7.3 | Differential drive & wheel odometry — PLANNED; continuous translation/angle turn, measured diameter/track width,90° calibration |
 | M7.4 | Motion Fault Monitor — PLANNED; grace/persistence/empirical thresholds, fault→existing Safety, inhibit both/no restart |
 | M8 | Front/rear obstacle monitoring — PLANNED; invalid/timeout/threshold/STOP tests |
@@ -1050,7 +1276,7 @@ Battery supplier-advertised protections do not establish discharge-current/path
 adequacy. Installed3A fuse/switch/capacitor are reported, but coordination/dynamic
 protection suitability remain unverified.
 Keep M6.3C procedural deviation and powered helpers unchanged. No automatic flash,
-SWD write, motor trigger or push. Future physical operations require separate authorization; M7.2 is planned only.
+SWD write, motor trigger or push. Future physical operations require separate authorization; Review before M7.2D;ground gate pending startup/no-motion/mismatch mitigation;source/gains unchanged.
 
 ## 8. Evidence Rules
 
@@ -1059,3 +1285,22 @@ SWD write, motor trigger or push. Future physical operations require separate au
 - HOST VERIFIED does not imply integration success.
 - No motor or ESP-NOW tests are considered complete without actual evidence.
 - Update milestone status only after verification and retain relevant logs or debugger records.
+
+### M7.2D final validation and staged checkpoint review, 08/12/2026
+
+- [Final report](docs/testing/M7_2D_FINAL_VALIDATION.md) and
+  [verification summary](docs/testing/evidence/M7_2D_FINAL_VALIDATION/verification.json):
+  30 suites normal/sanitized PASS; 5,546,500 / 5,546,646 explicitly printed checks.
+  19 isolated builds, zero compiler errors/warnings; 17 old + 2 M7.2 loadable
+  images match baselines. Exact original tested ELF/BINs are preserved.
+- C-A/B/C-C archives, original manifests, arithmetic and publication identity PASS.
+  22 unique trials / 2330 records / 121 frozen frames; failed and partial trials
+  retained. Optional historical M7.1A /tmp-source comparison unavailable; all 862
+  embedded originals verify. Environmental reruns and scanner exceptions retained.
+- M7.2 is Conditional Hardware PASS for unloaded single/dual closed-loop PI only.
+  Startup reliability/no-motion monitoring, Gen12 discrepancy, source/load margins,
+  independent RPM/STOP timing, ground motion and production integration remain open.
+- Exactly scoped 668 RAM BIN ignore exceptions and final checkpoint allowlist
+  prepared; stop after independent staged-path/blob review. **Pending commit**.
+  IDE metadata remains unchanged/unstaged. No hardware, flash, motor command,
+  tuning, production change, deletion, M7.3/M7.4 implementation, commit or push.

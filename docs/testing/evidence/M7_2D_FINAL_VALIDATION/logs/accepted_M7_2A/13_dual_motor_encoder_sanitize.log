@@ -1,0 +1,8 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/off_san
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=0 FAKE HAL ONLY PASS, 2957 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_mock_san
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=1 FAKE HAL ONLY PASS, 3149 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'

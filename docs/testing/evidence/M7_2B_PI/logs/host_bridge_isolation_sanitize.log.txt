@@ -1,0 +1,10 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/on_sanitize stream
+RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/on_sanitize overflow
+RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/off_sanitize normal
+RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/off_sanitize uart_error
+RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'

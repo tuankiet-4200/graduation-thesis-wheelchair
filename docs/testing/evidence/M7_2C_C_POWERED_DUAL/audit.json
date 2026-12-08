@@ -1,0 +1,909 @@
+{
+  "classification": "M7.2C-C \u2014 Conditional Hardware PASS (Dual Motor Closed-Loop PI, Unloaded Bench, with Known Intermittent Startup Limitation)",
+  "original_files": 812,
+  "original_bytes": 3303404,
+  "hardware_evidence_files": 811,
+  "hardware_evidence_bytes": 3294544,
+  "auxiliary_files": 1,
+  "auxiliary_bytes": 8860,
+  "source_directories": 26,
+  "snapshot_count": 41,
+  "snapshot_IDs": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "trace_acquisitions": 15,
+  "C_C_unique_trials": 8,
+  "C_C_unique_records": 754,
+  "prior_C_B_gen7_carryover_acquisition": 1,
+  "all_archived_unique_generations": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "unique_records_including_prior_CB": 822,
+  "duplicate_trace_acquisitions": 6,
+  "all_acquisition_records_including_duplicates": 1458,
+  "PI_updates": 1052,
+  "accepted_integral_steps": 1037,
+  "blocked_integral_steps": 15,
+  "integral_clamp_events": 0,
+  "encoder100ms_endpoint_reconstructions": 1418,
+  "RAM_uploads": 274,
+  "RAM_writes": 99,
+  "probe_voltage_reports": {
+    "3.30V": 358,
+    "3.29V": 15
+  },
+  "host_CLI_seconds_range": [
+    0.06458709499565884,
+    0.4180374839997967
+  ],
+  "trials": [
+    {
+      "generation": 8,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 16,
+      "requested_ms": 100,
+      "actual_ms": 100,
+      "start_ms": 3435801,
+      "termination_ms": 3435901,
+      "end_ms": 3436401,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 31,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -482,
+        7
+      ],
+      "termination_positions": [
+        -503,
+        33
+      ],
+      "running_net_counts": [
+        -21,
+        26
+      ],
+      "post_tail_net_counts": [
+        -10,
+        14
+      ],
+      "trace_end_positions": [
+        -513,
+        47
+      ],
+      "late_capture_positions": [
+        -513,
+        47
+      ],
+      "late_capture_tick_ms": 3447551,
+      "peak_running_abs_RPM": [
+        6.0,
+        7.285714149475098
+      ],
+      "max_logical_abs_permille": [
+        128,
+        126
+      ],
+      "max_CCR": [
+        102,
+        100
+      ],
+      "max_feedback_age_ms": [
+        1,
+        1
+      ],
+      "PI_updates": [
+        4,
+        4
+      ],
+      "blocked_integral_steps": [
+        0,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        80,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        180,
+        200
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "4e3b4b076590b9067f4089e7db746ff04b6bb78c9da6ada6f0476c978a755299",
+      "trace_provenance": "m72_powered_trace_6pzi9ugr/trace.bin"
+    },
+    {
+      "generation": 9,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 18,
+      "requested_ms": 500,
+      "actual_ms": 500,
+      "start_ms": 3595630,
+      "termination_ms": 3596130,
+      "end_ms": 3596630,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 51,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -513,
+        47
+      ],
+      "termination_positions": [
+        -515,
+        232
+      ],
+      "running_net_counts": [
+        -2,
+        185
+      ],
+      "post_tail_net_counts": [
+        2,
+        18
+      ],
+      "trace_end_positions": [
+        -513,
+        250
+      ],
+      "late_capture_positions": [
+        -513,
+        250
+      ],
+      "late_capture_tick_ms": 3620352,
+      "peak_running_abs_RPM": [
+        0.4285714328289032,
+        19.28571319580078
+      ],
+      "max_logical_abs_permille": [
+        197,
+        130
+      ],
+      "max_CCR": [
+        157,
+        104
+      ],
+      "max_feedback_age_ms": [
+        0,
+        0
+      ],
+      "PI_updates": [
+        24,
+        24
+      ],
+      "blocked_integral_steps": [
+        11,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        null,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": false,
+      "sustained_zero_estimated_RPM_after_ms": [
+        120,
+        180
+      ],
+      "startup_movement_result": "FAIL \u2014 A no sustained startup",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "159dcf15ca90c4f1be3bdc93cbf10b649c8eb9eaf3c9ed5635436c3497472177",
+      "trace_provenance": "m72_powered_trace_z4lr_0t2/trace.bin"
+    },
+    {
+      "generation": 10,
+      "command": "RIGHT_FORWARD",
+      "run_sequence": 20,
+      "requested_ms": 500,
+      "actual_ms": 500,
+      "start_ms": 3755813,
+      "termination_ms": 3756313,
+      "end_ms": 3756813,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 51,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -513,
+        250
+      ],
+      "termination_positions": [
+        -611,
+        250
+      ],
+      "running_net_counts": [
+        -98,
+        0
+      ],
+      "post_tail_net_counts": [
+        -14,
+        0
+      ],
+      "trace_end_positions": [
+        -625,
+        250
+      ],
+      "late_capture_positions": [
+        -625,
+        250
+      ],
+      "late_capture_tick_ms": 3768732,
+      "peak_running_abs_RPM": [
+        27.0,
+        0.0
+      ],
+      "max_logical_abs_permille": [
+        197,
+        0
+      ],
+      "max_CCR": [
+        157,
+        0
+      ],
+      "max_feedback_age_ms": [
+        3,
+        3
+      ],
+      "PI_updates": [
+        24,
+        0
+      ],
+      "blocked_integral_steps": [
+        3,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        360,
+        null
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": null,
+      "sustained_zero_estimated_RPM_after_ms": [
+        180,
+        0
+      ],
+      "startup_movement_result": "Diagnostic A only,not dual trial",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "6c74945303dd7aa7e6faed55636e6322a24af14975dfde85698398dea32f257a",
+      "trace_provenance": "m72_powered_trace_g7i4qwnr/trace.bin"
+    },
+    {
+      "generation": 11,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 22,
+      "requested_ms": 500,
+      "actual_ms": 500,
+      "start_ms": 4058421,
+      "termination_ms": 4058921,
+      "end_ms": 4059421,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 51,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -625,
+        250
+      ],
+      "termination_positions": [
+        -738,
+        443
+      ],
+      "running_net_counts": [
+        -113,
+        193
+      ],
+      "post_tail_net_counts": [
+        -9,
+        19
+      ],
+      "trace_end_positions": [
+        -747,
+        462
+      ],
+      "late_capture_positions": [
+        -747,
+        462
+      ],
+      "late_capture_tick_ms": 4075151,
+      "peak_running_abs_RPM": [
+        27.428571701049805,
+        20.14285659790039
+      ],
+      "max_logical_abs_permille": [
+        199,
+        128
+      ],
+      "max_CCR": [
+        159,
+        102
+      ],
+      "max_feedback_age_ms": [
+        1,
+        1
+      ],
+      "PI_updates": [
+        24,
+        24
+      ],
+      "blocked_integral_steps": [
+        1,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        340,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        180,
+        200
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "82acb8b604b285694b497345f96248c3db142cb7ee87997c77434af183499450",
+      "trace_provenance": "m72_powered_BOTH_FORWARD_zxzoc861/previous_trace.bin"
+    },
+    {
+      "generation": 12,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 24,
+      "requested_ms": 500,
+      "actual_ms": 500,
+      "start_ms": 4077564,
+      "termination_ms": 4078064,
+      "end_ms": 4078564,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 51,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -747,
+        462
+      ],
+      "termination_positions": [
+        -896,
+        654
+      ],
+      "running_net_counts": [
+        -149,
+        192
+      ],
+      "post_tail_net_counts": [
+        -19,
+        18
+      ],
+      "trace_end_positions": [
+        -915,
+        672
+      ],
+      "late_capture_positions": [
+        -915,
+        670
+      ],
+      "late_capture_tick_ms": 4165110,
+      "peak_running_abs_RPM": [
+        24.428571701049805,
+        19.71428680419922
+      ],
+      "max_logical_abs_permille": [
+        175,
+        130
+      ],
+      "max_CCR": [
+        140,
+        104
+      ],
+      "max_feedback_age_ms": [
+        4,
+        4
+      ],
+      "PI_updates": [
+        24,
+        24
+      ],
+      "blocked_integral_steps": [
+        0,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        240,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        200,
+        200
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "7459af4654c2da6b4b4dbc19fb84ad866bf3014e5a7c9fb9988719cdfbad084c",
+      "trace_provenance": "m72_powered_trace_5kuqwzzx/trace.bin"
+    },
+    {
+      "generation": 13,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 26,
+      "requested_ms": 4000,
+      "actual_ms": 4000,
+      "start_ms": 4281363,
+      "termination_ms": 4285363,
+      "end_ms": 4285863,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 226,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -915,
+        670
+      ],
+      "termination_positions": [
+        -3379,
+        3152
+      ],
+      "running_net_counts": [
+        -2464,
+        2482
+      ],
+      "post_tail_net_counts": [
+        -28,
+        38
+      ],
+      "trace_end_positions": [
+        -3407,
+        3190
+      ],
+      "late_capture_positions": [
+        -3407,
+        3190
+      ],
+      "late_capture_tick_ms": 4302931,
+      "peak_running_abs_RPM": [
+        30.428569793701172,
+        30.428569793701172
+      ],
+      "max_logical_abs_permille": [
+        165,
+        150
+      ],
+      "max_CCR": [
+        132,
+        120
+      ],
+      "max_feedback_age_ms": [
+        3,
+        3
+      ],
+      "PI_updates": [
+        199,
+        199
+      ],
+      "blocked_integral_steps": [
+        0,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        200,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        220,
+        220
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "bc540c4f96c0c6dc4fd3cdd3bb4b931252220aa6112d1e246de7375c27a996aa",
+      "trace_provenance": "m72_powered_trace_ejx191hv/trace.bin",
+      "tracking_metrics": [
+        {
+          "window_ms": [
+            2000,
+            3980
+          ],
+          "samples": 100,
+          "target_rpm": 30,
+          "signed_mean_rpm": 29.618571128845215,
+          "relative_mean_error_percent": 1.2714295705159508,
+          "population_std_rpm": 0.43239020315309346,
+          "rmse_rpm": 0.5765841408963545,
+          "overshoot_percent": 1.4285659790039062,
+          "observed_settling_ms": 1320,
+          "mean_duty_percent": 15.515,
+          "within_27_33_percent": 100.0,
+          "maximum_duty_percent": 16.5
+        },
+        {
+          "window_ms": [
+            2000,
+            3980
+          ],
+          "samples": 100,
+          "target_rpm": 30,
+          "signed_mean_rpm": 29.511428203582764,
+          "relative_mean_error_percent": 1.6285726547241215,
+          "population_std_rpm": 0.415603854100672,
+          "rmse_rpm": 0.6414272864461709,
+          "overshoot_percent": 1.4285659790039062,
+          "observed_settling_ms": 1400,
+          "mean_duty_percent": 14.637,
+          "within_27_33_percent": 100.0,
+          "maximum_duty_percent": 15.0
+        }
+      ],
+      "wheel_mismatch": {
+        "directional_mean_A_minus_B_RPM": 0.10714292526245117,
+        "mean_absolute_RPM": 0.28714284896850584,
+        "maximum_absolute_RPM": 0.8571434020996094,
+        "RMSE_RPM": 0.39044704572200783,
+        "mean_absolute_percent_target": 0.9571428298950194,
+        "first5_difference_ms": 120
+      }
+    },
+    {
+      "generation": 14,
+      "command": "BOTH_BACKWARD",
+      "run_sequence": 28,
+      "requested_ms": 4000,
+      "actual_ms": 4000,
+      "start_ms": 4532348,
+      "termination_ms": 4536348,
+      "end_ms": 4536848,
+      "early_ms": 0,
+      "reason": 4,
+      "records": 226,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -3407,
+        3190
+      ],
+      "termination_positions": [
+        -940,
+        710
+      ],
+      "running_net_counts": [
+        2467,
+        -2480
+      ],
+      "post_tail_net_counts": [
+        38,
+        -37
+      ],
+      "trace_end_positions": [
+        -902,
+        673
+      ],
+      "late_capture_positions": [
+        -902,
+        673
+      ],
+      "late_capture_tick_ms": 4563592,
+      "peak_running_abs_RPM": [
+        30.428569793701172,
+        30.428569793701172
+      ],
+      "max_logical_abs_permille": [
+        196,
+        152
+      ],
+      "max_CCR": [
+        156,
+        121
+      ],
+      "max_feedback_age_ms": [
+        8,
+        8
+      ],
+      "PI_updates": [
+        199,
+        199
+      ],
+      "blocked_integral_steps": [
+        0,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        300,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        200,
+        180
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "26118122ecbc3b362004fa8096a946b4ff2a9d9e85debf9c98747cfc82fa75f0",
+      "trace_provenance": "m72_powered_trace_vz46m35e/trace.bin",
+      "tracking_metrics": [
+        {
+          "window_ms": [
+            2000,
+            3980
+          ],
+          "samples": 100,
+          "target_rpm": -30,
+          "signed_mean_rpm": -29.699999713897704,
+          "relative_mean_error_percent": 1.000000953674321,
+          "population_std_rpm": 0.329191958849452,
+          "rmse_rpm": 0.4453846847755299,
+          "overshoot_percent": 1.4285659790039062,
+          "observed_settling_ms": 1140,
+          "mean_duty_percent": 15.369,
+          "within_27_33_percent": 100.0,
+          "maximum_duty_percent": 19.6
+        },
+        {
+          "window_ms": [
+            2000,
+            3980
+          ],
+          "samples": 100,
+          "target_rpm": -30,
+          "signed_mean_rpm": -29.515713958740236,
+          "relative_mean_error_percent": 1.614286804199215,
+          "population_std_rpm": 0.4521582490424169,
+          "rmse_rpm": 0.662555697233191,
+          "overshoot_percent": 1.4285659790039062,
+          "observed_settling_ms": 1360,
+          "mean_duty_percent": 14.754,
+          "within_27_33_percent": 100.0,
+          "maximum_duty_percent": 15.2
+        }
+      ],
+      "wheel_mismatch": {
+        "directional_mean_A_minus_B_RPM": 0.1842857551574707,
+        "mean_absolute_RPM": 0.330000057220459,
+        "maximum_absolute_RPM": 1.285715103149414,
+        "RMSE_RPM": 0.47142862840156896,
+        "mean_absolute_percent_target": 1.1000001907348633,
+        "first5_difference_ms": 220
+      }
+    },
+    {
+      "generation": 15,
+      "command": "BOTH_FORWARD",
+      "run_sequence": 30,
+      "requested_ms": 3000,
+      "actual_ms": 809,
+      "start_ms": 4701632,
+      "termination_ms": 4702441,
+      "end_ms": 4702941,
+      "early_ms": 2191,
+      "reason": 3,
+      "records": 67,
+      "complete": 1,
+      "dropped": 0,
+      "faults": 0,
+      "initial_positions": [
+        -902,
+        673
+      ],
+      "termination_positions": [
+        -1240,
+        1029
+      ],
+      "running_net_counts": [
+        -338,
+        356
+      ],
+      "post_tail_net_counts": [
+        -20,
+        24
+      ],
+      "trace_end_positions": [
+        -1260,
+        1053
+      ],
+      "late_capture_positions": [
+        -1260,
+        1053
+      ],
+      "late_capture_tick_ms": 4711879,
+      "peak_running_abs_RPM": [
+        23.571428298950195,
+        23.571428298950195
+      ],
+      "max_logical_abs_permille": [
+        135,
+        128
+      ],
+      "max_CCR": [
+        108,
+        102
+      ],
+      "max_feedback_age_ms": [
+        2,
+        2
+      ],
+      "PI_updates": [
+        40,
+        40
+      ],
+      "blocked_integral_steps": [
+        0,
+        0
+      ],
+      "first_estimated_5RPM_ms": [
+        80,
+        80
+      ],
+      "both_directional_estimates_at_least5_in_same_running_record": true,
+      "sustained_zero_estimated_RPM_after_ms": [
+        200,
+        180
+      ],
+      "startup_movement_result": "Observed encoder movement both directions as commanded;not reliability acceptance",
+      "PI_deadline_STOP_output_result": "PASS",
+      "trace_sha256": "bd893ba56357b9e7cc22352c0a45d94c11ef5c91b761a442296528937a3bc080",
+      "trace_provenance": "m72_powered_trace_8mbjee18/trace.bin"
+    }
+  ],
+  "trace_copy_groups": [
+    {
+      "sha256": "159dcf15ca90c4f1be3bdc93cbf10b649c8eb9eaf3c9ed5635436c3497472177",
+      "acquisitions": [
+        "m72_powered_trace_z4lr_0t2/trace",
+        "m72_powered_RIGHT_FORWARD_rpoodize/previous_trace"
+      ]
+    },
+    {
+      "sha256": "26118122ecbc3b362004fa8096a946b4ff2a9d9e85debf9c98747cfc82fa75f0",
+      "acquisitions": [
+        "m72_powered_trace_vz46m35e/trace",
+        "m72_powered_BOTH_FORWARD_9n8n62pm/previous_trace"
+      ]
+    },
+    {
+      "sha256": "32522c9e6771bbbb3a626cfde815fe0304c8911facfac7dcfe109dbce6f4869d",
+      "acquisitions": [
+        "m72_powered_BOTH_FORWARD_nvrt7k4c/previous_trace"
+      ]
+    },
+    {
+      "sha256": "4e3b4b076590b9067f4089e7db746ff04b6bb78c9da6ada6f0476c978a755299",
+      "acquisitions": [
+        "m72_powered_trace_6pzi9ugr/trace",
+        "m72_powered_BOTH_FORWARD_de78povd/previous_trace"
+      ]
+    },
+    {
+      "sha256": "6c74945303dd7aa7e6faed55636e6322a24af14975dfde85698398dea32f257a",
+      "acquisitions": [
+        "m72_powered_trace_g7i4qwnr/trace",
+        "m72_powered_BOTH_FORWARD_afv8sgq1/previous_trace"
+      ]
+    },
+    {
+      "sha256": "7459af4654c2da6b4b4dbc19fb84ad866bf3014e5a7c9fb9988719cdfbad084c",
+      "acquisitions": [
+        "m72_powered_trace_5kuqwzzx/trace",
+        "m72_powered_BOTH_FORWARD_yp1a0qqb/previous_trace"
+      ]
+    },
+    {
+      "sha256": "82acb8b604b285694b497345f96248c3db142cb7ee87997c77434af183499450",
+      "acquisitions": [
+        "m72_powered_BOTH_FORWARD_zxzoc861/previous_trace"
+      ]
+    },
+    {
+      "sha256": "bc540c4f96c0c6dc4fd3cdd3bb4b931252220aa6112d1e246de7375c27a996aa",
+      "acquisitions": [
+        "m72_powered_trace_ejx191hv/trace",
+        "m72_powered_BOTH_BACKWARD_krru83ub/previous_trace"
+      ]
+    },
+    {
+      "sha256": "bd893ba56357b9e7cc22352c0a45d94c11ef5c91b761a442296528937a3bc080",
+      "acquisitions": [
+        "m72_powered_trace_8mbjee18/trace"
+      ]
+    }
+  ],
+  "STOP_reason_enum": 3,
+  "STOP_command_enum": 2,
+  "active_STOP_ACK": 7694,
+  "STOP_semantics": "level stop=1,prior BOTH_FORWARD run30 ACK retained,no new request sequence",
+  "final_stationary_capture_delta_ms": 2879,
+  "final_raw_timestamp_delta_ms": 2880,
+  "final_raw_sample_delta": 288,
+  "artifact_sha256": {
+    "M72_PI_Logic_Bench": {
+      "elf": "aedaa60a477ad53b802436915426f31a9916559357a0bb858b3e852e10383df9",
+      "bin": "a47cfe75d0abce5f3741b9b2002606d94779f45757fbd68f4f9e39cb581e2503"
+    },
+    "M72_PI_Powered_Bench": {
+      "elf": "12a1b882f21ec2ad1dcd97ece66fda44ebeadce9382770685685bc2d8c9a6638",
+      "bin": "708045088042119b048e63d4d9a8e565cbc18a883c4ef2d27b2aba44d954834e"
+    }
+  },
+  "missing_files": [],
+  "scope_discrepancies": [
+    {
+      "generation": 12,
+      "kind": "Late count change outside recorded500ms tail;not binary/JSON corruption",
+      "wheel": "B",
+      "trace_end_ms": 4078564,
+      "trace_end_position": 672,
+      "later_capture_ms": 4165110,
+      "later_position": 670,
+      "delta_counts": -2,
+      "gap_ms": 86546,
+      "cause": "UNRESOLVED;no physical mechanism inferred"
+    }
+  ],
+  "startup_failure_generations": [
+    9
+  ],
+  "firmware_fault_flags_during_startup_failure": 0,
+  "root_cause": "UNPROVEN;startup torque/rotor position/friction,supply transients or intermittent electrical issues remain possibilities,not conclusions",
+  "ground_motion_gate": [
+    "Resolve or adequately mitigate intermittent startup",
+    "Bounded startup/no-motion detection",
+    "Persistent wheel speed mismatch detection when appropriate",
+    "Global shutdown if one commanded wheel fails to move",
+    "Explicit recovery/re-arm semantics",
+    "Further source and loaded-motion assessment"
+  ],
+  "next_stage": "Review before M7.2D;no M7.3/M7.4 implementation or ground-motion authorization"
+}

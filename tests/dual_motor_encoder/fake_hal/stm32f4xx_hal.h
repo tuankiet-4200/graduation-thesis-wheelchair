@@ -5,7 +5,7 @@
 typedef enum { HAL_OK, HAL_ERROR } HAL_StatusTypeDef;
 typedef enum { GPIO_PIN_RESET, GPIO_PIN_SET } GPIO_PinState;
 typedef struct { uint32_t output; } GPIO_TypeDef;
-typedef struct { volatile uint32_t CCR1, EGR, CCR2, CNT; } TIM_TypeDef;
+typedef struct { volatile uint32_t CCR1, EGR, CCR2, CNT, CR1; } TIM_TypeDef;
 typedef struct { uint32_t CFGR; } RCC_TypeDef;
 extern GPIO_TypeDef fake_gpiod, fake_gpioa;
 extern TIM_TypeDef fake_tim4, fake_tim2, fake_tim3;
@@ -34,6 +34,7 @@ extern uint32_t SystemCoreClock;
 #define GPIO_AF2_TIM3 2u
 #define RCC_CFGR_PPRE1 (7u << 10)
 #define TIM_EGR_UG 1u
+#define TIM_CR1_UDIS 2u
 #define TIM_COUNTERMODE_UP 0u
 #define TIM_CLOCKDIVISION_DIV1 0u
 #define TIM_AUTORELOAD_PRELOAD_DISABLE 0u

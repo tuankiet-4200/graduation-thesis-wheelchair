@@ -1,0 +1,13 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/mpu6050'
+mkdir -p build
+gcc -I../../firmware/esp32_hand/components/mpu6050/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_mpu6050.c ../../firmware/esp32_hand/components/mpu6050/mpu6050.c -lm -o build/sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+PASS all signed big-endian patterns and temperature/gyro offsets
+PASS independent g/dps reference values and zero-data limitation
+PASS WHO_AM_I 0x68 at both addresses and exact configuration
+PASS NULL/length/not-ready arguments invalidate output
+PASS each initialization read/write failure stops immediately
+PASS burst I2C errors invalidate stale sample and allow explicit reinit
+PASS sleep/standby/range reset and failed writes detected by readback
+RESULT: MPU6050 7 tests PASS, 197210 checks (host only)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/mpu6050'

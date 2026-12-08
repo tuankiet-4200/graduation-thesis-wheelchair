@@ -1,0 +1,19 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'
+cmake -DMODE=1 -P check_sources.cmake
+-- Bridge source selection MODE=1 PASS: app_observation_only.c
+cmake -DMODE=0 -P check_sources.cmake
+-- Bridge source selection MODE=0 PASS: app_main.c;bridge_uart_idf.c;bridge_boot_id.c
+mkdir -p build/stubs/freertos build/stubs/driver
+for name in sdkconfig esp_idf_version esp_log esp_mac esp_wifi esp_now esp_event esp_netif esp_timer nvs_flash esp_system esp_err freertos/FreeRTOS freertos/queue freertos/task driver/uart; do touch build/stubs/$name.h; done
+touch build/stubs
+gcc -I../../firmware/esp32_components/espnow_link/include -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/common/protocol -I../../firmware/esp32_bridge/main -I../../firmware/esp32_bridge/components/bridge_core/include -I../../firmware/esp32_components/espnow_bench/include -Ibuild/stubs -include idf_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_app.c ../../firmware/esp32_components/espnow_link/espnow_link.c ../../firmware/esp32_components/espnow_link/rf_tx.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/app_observation_only.c -o build/on
+gcc -I../../firmware/esp32_components/espnow_link/include -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/common/protocol -I../../firmware/esp32_bridge/main -I../../firmware/esp32_bridge/components/bridge_core/include -I../../firmware/esp32_components/espnow_bench/include -Ibuild/stubs -include idf_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DTEST_PRODUCTION=1 test_app.c ../../firmware/esp32_components/espnow_link/espnow_link.c ../../firmware/esp32_components/espnow_link/rf_tx.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/app_main.c ../../firmware/esp32_bridge/components/bridge_core/bridge_core.c ../../firmware/common/protocol/uart_parser.c -o build/off
+./build/on stream
+RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)
+./build/on overflow
+RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)
+./build/off normal
+RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)
+./build/off uart_error
+RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'

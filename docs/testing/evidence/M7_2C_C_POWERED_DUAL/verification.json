@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-08",
+  "classification": "M7.2C-C \u2014 Conditional Hardware PASS (Dual Motor Closed-Loop PI, Unloaded Bench, with Known Intermittent Startup Limitation)",
+  "branch": "feature/demo-runtime",
+  "starting_and_final_HEAD": "a0a2ea8d4508c6de590d3f281aea9c7720b64a6f",
+  "checks_executed": [
+    {
+      "command": [
+        "python3",
+        "docs/testing/evidence/M7_2C_C_POWERED_DUAL/verify_archive.py",
+        "--originals",
+        "--artifacts",
+        "--preservation"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": "PASS task-entry preservation: 2349\nPASS offline C-C:812 originals,41 frozen frames,8 C-C trials/754records,1052 PI updates(15blocked);gen9 startup FAIL preserved;gen12 lateB-2counts recorded\nNo hardware calls. Conditional unloaded scope only;known startup limitation and ground gate remain.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "test_helper.py"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_bench",
+      "exit_code": 0,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.046s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "existing_files_changed_only": [
+    "PROJECT_STATUS.md",
+    "README.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "docs/architecture/SYSTEM_ARCHITECTURE.md",
+    "docs/testing/M7_2_GIT_HYGIENE_AUDIT.md"
+  ],
+  "entry_visible_git_files": 1334,
+  "entry_visible_tracked_modified": 13,
+  "entry_visible_untracked": 1321,
+  "originals_verified": 812,
+  "ignored_official_RAM_evidence_files": 668,
+  "ignore_rules_unchanged": true,
+  "IDE_metadata_preserved_unstaged": true,
+  "firmware_tests_tools_artifacts_CA_and_historical_evidence_unchanged": true,
+  "git_index_empty": true,
+  "full_firmware_build_or_comprehensive_regression_run": false,
+  "report_sha256": "e4e2d719710a1122549ecc64a1a6759a3ce471cb486d9efe7f67991feec92d6a",
+  "manifest_sha256": "339e68886c7ff1e758c82fd2480db11390ccecf969fd0f2365c47403f0c0b3cd",
+  "audit_sha256": "8b689942a16643803310233f654197582a2d38cb3f5b686632c867f54c16c073",
+  "preservation_sha256": "30841d29a99135c46e07b332a5bf4f9ec7a7188571380ba9ebcd87a320a665d7",
+  "prohibited_operations_performed": {
+    "hardware_ST_LINK": false,
+    "SWD_read_write": false,
+    "flash_reset_halt": false,
+    "motor_command_VM_enable": false,
+    "controller_source_gain_runtime_GPIO_timing_change": false,
+    "delete_clean_revert": false,
+    "existing_gitignore_change": false,
+    "stage_commit_push": false,
+    "M7_3_M7_4_implementation": false
+  }
+}

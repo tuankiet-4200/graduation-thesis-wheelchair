@@ -1,0 +1,40 @@
+# M7.2D exclusions. Preserve these files without staging or cleanup; scoped official RAM BIN exceptions are separate.
+firmware/stm32_controller/.settings/language.settings.xml
+build/**
+firmware/esp32_bridge/build/**
+firmware/esp32_hand/build/**
+firmware/stm32_controller/build/**
+tests/*/build/**
+firmware/stm32_controller/Debug/**
+firmware/stm32_controller/Release/**
+firmware/stm32_controller/Profile_O0/**
+firmware/stm32_controller/Profile_Os/**
+firmware/stm32_controller/Demo_Comm/**
+firmware/stm32_controller/Profile_Os_Trace_ON/**
+firmware/stm32_controller/Profile_Os_Trace_OFF/**
+firmware/stm32_controller/M6_Motor_Bench/**
+firmware/stm32_controller/M6_Encoder_Bench/**
+firmware/stm32_controller/M6_Motor_Encoder_Bench/**
+firmware/stm32_controller/M6_Motor_Encoder_Powered_Bench/**
+firmware/stm32_controller/M6_Dual_Motor_Encoder_Bench/**
+firmware/stm32_controller/M6_Dual_Motor_Encoder_Powered_Bench/**
+firmware/stm32_controller/M7_Encoder_Calibration_Bench/**
+firmware/stm32_controller/M7_Encoder_Calibration_Powered_Bench/**
+firmware/stm32_controller/M7_Encoder_Speed_Observation_Bench/**
+firmware/stm32_controller/M7_Dual_Wheel_Speed_Powered_Bench/**
+firmware/stm32_controller/M72_PI_Logic_Bench/**
+firmware/stm32_controller/M72_PI_Powered_Bench/**
+**/__pycache__/**
+**/*.pyc
+**/.DS_Store
+firmware/esp32_bridge/sdkconfig.old
+firmware/stm32_controller/*.launch
+firmware/stm32_controller/.osx.project
+# Keep exact hardware-tested ELF/BINs in the excluded output folders;DO NOT DELETE them.
+# Official manifest-listed log/json/bin evidence is NOT covered by these build exclusions.
+
+# Additional protected baseline copy remains local, outside Git:
+/tmp/m72d_validate_mx05qob6/protected_artifacts/**
+# Rebuilt isolated outputs/workspace/log scratch remain local; only selected manifested logs copied into D are included.
+/tmp/m72d_validate_mx05qob6/source/**
+/tmp/m72d_validate_mx05qob6/workspace/**

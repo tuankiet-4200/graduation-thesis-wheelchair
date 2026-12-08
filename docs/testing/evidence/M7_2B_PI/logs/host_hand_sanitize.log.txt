@@ -1,0 +1,33 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand'
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+RESULT: 11 Hand/RF ownership tests PASS, 223 checks
+for scenario in queue timeout duplicate send_error obs_off queued_delay callback_late callback_drop slow_submit inline_wrap caller_clock; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/adapter_sanitize $scenario || exit 1; done
+RESULT: actual ESP-NOW adapter queue PASS, 82 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter timeout PASS, 38 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter duplicate PASS, 44 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter send_error PASS, 32 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter obs_off PASS, 18 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter queued_delay PASS, 36 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter callback_late PASS, 31 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter callback_drop PASS, 38 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter slow_submit PASS, 26 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter inline_wrap PASS, 36 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter caller_clock PASS, 29 checks (SDK mocked, no RF hardware)
+for scenario in queue timeout duplicate send_error multiplex obs_mailbox obs_timeout stale_owner stop_during_obs five_then_sixth queued_delay callback_late callback_drop slow_submit inline_wrap caller_clock; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/adapter_observation_sanitize $scenario || exit 1; done
+RESULT: actual ESP-NOW adapter queue PASS, 84 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter timeout PASS, 40 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter duplicate PASS, 46 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter send_error PASS, 34 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter multiplex PASS, 77 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter obs_mailbox PASS, 438 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter obs_timeout PASS, 40 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter stale_owner PASS, 60 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter stop_during_obs PASS, 57 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter five_then_sixth PASS, 161 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter queued_delay PASS, 38 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter callback_late PASS, 33 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter callback_drop PASS, 40 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter slow_submit PASS, 28 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter inline_wrap PASS, 38 checks (SDK mocked, no RF hardware)
+RESULT: actual ESP-NOW adapter caller_clock PASS, 31 checks (SDK mocked, no RF hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand'

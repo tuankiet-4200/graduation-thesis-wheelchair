@@ -1,0 +1,77 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'
+mkdir -p build
+gcc -I../../firmware/common/control -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_control.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/control/mock_motor.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c -o build/test_control_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_control_sanitize
+M2 deterministic host simulation / Task 01 Revision 2
+TRACE lifecycle CREATED -> ISSUED(start=3) -> TC(6) -> CONSUMED; no-start failure/replace cancel verified
+PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure
+PASS UT-04 bounded grant table, cadence and no catch-up
+TRACE t=10 TC at drain boundary    state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_UNCERTAIN
+PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure
+TRACE t=61 FFFFFFFF -> 0 -> 1      state=MOVING        epoch=256 wm=1 anchor=60 motor=(1,0,1) reason=NONE
+PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering
+TRACE t=60 sequence exhaustion     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=SEQUENCE_LIMIT
+PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap
+TRACE t=119 RUN age 79              state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=120 RUN age 80              state=ARMED_IDLE    epoch=256 wm=1 anchor=20 motor=(0,0,0) reason=NONE
+PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit
+TRACE t=239 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=240 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=138 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=4294967235 motor=(1,1,1) reason=NONE
+TRACE t=139 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap
+TRACE t=81 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=81 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP
+PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral
+TRACE t=61 TX reset                state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_RESET
+TRACE t=41 Bridge reset + replay   state=FAULT_LATCHED epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=BRIDGE_RESET
+TRACE t=41 STM32 reset             state=WAIT_NEUTRAL  epoch=756 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE repeated seed: same wire epoch/seq, distinct local generations; cross-boot wire collision remains a documented limit
+PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed
+TRACE t=61 ACK -> WAIT_NEUTRAL     state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE t=121 new ARM + RUN           state=MOVING        epoch=258 wm=2 anchor=120 motor=(1,1,1) reason=NONE
+OUTPUT recovery[0] t=0 left=0 right=0 enable=0 reason=BOOT
+OUTPUT recovery[1] t=0 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[2] t=1 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[3] t=21 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[4] t=41 left=1 right=1 enable=1 reason=NONE
+OUTPUT recovery[5] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[6] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[7] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[8] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[9] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[10] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[11] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[12] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[13] t=81 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[14] t=101 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[15] t=121 left=1 right=1 enable=1 reason=NONE
+PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm
+PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry
+PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering
+TRACE t=45 STOP after RX slice     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP
+TRACE t=51 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+TRACE t=71 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+PASS UT-08 backlog 9/10 ms and independent old deadline
+PASS UT-07/08 M1 parser partial STOP and stream fault integration
+TRACE t=300 dropped STOP fallback   state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=341 ARM held after recovery state=WAIT_ARM      epoch=258 wm=1 anchor=0 motor=(0,0,0) reason=NONE
+PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP
+PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history
+PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline
+TRACE wrapped clock: grant age 79 accepted, 80 rejected; TC 9 accepted, 10 failed; delta=80000000 rejected
+PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta
+TRACE t=141 TX repaired + ACK       state=WAIT_NEUTRAL  epoch=260 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure
+PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe
+TRACE t=61 generation exhaustion   state=FAULT_LATCHED epoch=0 wm=0 anchor=0 motor=(0,0,0) reason=EPOCH
+PASS UT-06/09/12 conflicting token contents and generation exhaustion
+PASS invalid API arguments
+TRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched
+PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap
+RESULT: 25 tests passed, 0 failed, 22132 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'
