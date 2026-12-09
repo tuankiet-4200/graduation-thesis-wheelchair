@@ -1,0 +1,50 @@
+{
+  "classification": "M7.4C/D — INTEGRATION / HOST / BUILD VERIFIED, awaiting operator-assisted hardware verification",
+  "hardware_stage_A": "PENDING",
+  "hardware_stage_B": "BLOCKED until Stage A review,reviewed source protection and explicit operator readiness",
+  "hardware_operations": 0,
+  "branch": "feature/demo-runtime",
+  "HEAD": "ab0494c6877bf87784436733383d42da0b1ad468",
+  "build_errors": 0,
+  "build_warnings": 0,
+  "new_profiles": [
+    "M74_Motion_Logic_Bench",
+    "M74_Motion_Powered_Bench"
+  ],
+  "old_profiles_preserved": 21,
+  "host_normal_and_sanitizers_pass": true,
+  "VM0_checks_per_mode": 24390,
+  "VM1_fake_HAL_checks_per_mode": 3909,
+  "helper_tests": 5,
+  "core_checks_per_mode": 2600,
+  "C_replay_cases_per_mode": 234,
+  "C_replay_parity_checks_per_mode": 936,
+  "host_simulated_trip_ms": {
+    "startup": 440,
+    "running_loss": 1100,
+    "mismatch": 1300,
+    "wrong_direction": 120
+  },
+  "host_simulated_global_off": "same owner safe-off tick;CCR1/2=0,STBY0,PI0,authorization0",
+  "monitor_core_source_unchanged": true,
+  "PI_gain_and_cap_changes": false,
+  "injection": {
+    "VM0": "explicit idle selector0..5,never boot movement",
+    "VM1": "synthetic acquisition compiled out;nonzero selector faults CONFIG"
+  },
+  "recovery": "explicit sequenced command20,monitor faults only,stationary>=200ms,no authority/outputs/other faults,complete trace saved/ACKed;DISABLED then fresh ARM/START",
+  "RAM": {
+    "adapter_context_host": 6336,
+    "monitor_context_host": 296,
+    "status": 528,
+    "record": 336,
+    "trace": 101008,
+    "target_bss": 110088,
+    "target_data": 12
+  },
+  "source_protection": "Operator2026-12-09 confirms no external fuse ever installed;historical nominal3A assertion corrected in prose,raw evidence unchanged;BMS discharge-current/full-path adequacy unknown",
+  "old_M73_local_evidence_verifier": "PASS11traces/1053records,2206local originals,4ELF/BIN identities",
+  "powered_fault_injection": "Not provided;VM-OFF safe-off/electrical observation plus healthy powered trials proposed;powered trip physical latency unverified",
+  "no_ground_motion": true,
+  "no_stage_commit_push": true
+}

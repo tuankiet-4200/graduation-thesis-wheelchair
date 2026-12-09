@@ -1,0 +1,382 @@
+# TASK M7.4E — Hardware Evidence Verification, Milestone Closeout & M8 Handoff
+
+## 1. Objective
+
+Complete the M7.4 milestone closeout based on the actual Stage A and Stage B hardware test results.
+
+The project follows the demo-first, optimize-later strategy. Do not expand M7.4 into another motor tuning, runtime optimization, or extensive debugging cycle.
+
+Proposed milestone status:
+
+**M7.4 — Conditional Hardware PASS: Motion Monitoring & Fault Handling; Motor Startup Reliability Blocker Open.**
+
+Repository:
+- `~/Projects/graduation-thesis-wheelchair`
+- Branch: `feature/demo-runtime`
+- Expected baseline HEAD: `ab0494c6877bf87784436733383d42da0b1ad468`
+
+Verify the actual repository state before proceeding.
+
+## 2. Execution constraints
+
+- Do not flash firmware.
+- Do not communicate with the physical target through SWD.
+- Do not energize motors or execute additional movement tests.
+- Do not modify PI gains, PWM limits, startup timeout, or Motion Monitor thresholds.
+- Do not implement Startup Boost in this task.
+- Do not redesign the existing architecture.
+- Do not modify previously committed raw experimental evidence.
+- Preserve existing IDE metadata changes, particularly `.settings/language.settings.xml`.
+- Do not stage unrelated files.
+- Do not push to remote.
+- Keep the checkpoint focused and avoid unnecessary documentation duplication.
+
+## 3. Evidence sources
+
+Inspect the actual hardware evidence archive:
+
+`firmware/stm32_controller/M74_Motion_Logic_Bench/hardware_evidence_20261209/`
+
+Inspect existing M7.4 design, implementation, integration, test, and build documentation.
+
+Validate evidence against the actual ELF profiles, trace ABI, helper implementation, raw binary data, decoded JSON, CSV files, and acquisition logs where available.
+
+Do not rely solely on the expected results below. Independently verify them against the archived evidence and explicitly report discrepancies.
+
+### Stage A — Logic Bench, VM OFF
+
+Expected coverage:
+
+| Generation | Scenario | Expected result | Records |
+|---|---|---|---:|
+| 1 | Startup failure A | Fault at 440 ms | 48 |
+| 2 | Running no-motion A | Fault at 1100 ms | 81 |
+| 3 | Speed mismatch | Fault at 1321 ms | 92 |
+| 4 | Wrong direction A | Fault at 120 ms | 32 |
+| 5 | Healthy TURN_LEFT | Successful logical completion | 142 |
+
+Expected total: 5 unique traces, 395 records.
+
+Verify:
+
+- Correct monitor fault classification and wheel masks.
+- Both PI controllers disabled after fault.
+- Both PWM compare values zero after fault.
+- Effective movement authorization disabled.
+- Fault latch persistence.
+- Four successful explicit CLEAR operations.
+- Three denied CLEAR tests for scenarios 2, 3, and 5; do not claim a separate denied CLEAR test for scenario 4.
+- All five traces complete, acknowledged, and without dropped records.
+- Healthy synthetic TURN_LEFT completion at approximately 90.45 degrees.
+- Final idle STOP and safe state.
+
+Clearly distinguish synthetic feedback from actual encoder-driven motor movement.
+
+Do not describe Stage A as physical motor fault validation.
+
+### Stage B — Powered Bench, real encoder feedback
+
+Powered ELF expected SHA-256:
+
+`746de8415f876dcea615eb6b295e1c00d7fed79ba27538ad01bb3a9a36253150`
+
+Relevant evidence directories:
+
+- `m74_powered_boot_53_n83ui`
+- `m74_powered_capture_mz_k24wj`
+- `m74_powered_FORWARD__x59m7pm`
+- `m74_powered_capture_wekyei2c`
+- `m74_powered_ack-trace_obo2yqpr`
+- `m74_powered_TURN_LEFT_gmhiwxgx`
+- `m74_powered_capture_vxviyvdb`
+- `m74_powered_trace_etlzt7lv`
+- `m74_powered_clear_7_n9bfby`
+- `m74_powered_TURN_LEFT_0jfy6r6b`
+- `m74_powered_ack-trace_8f2l0mja`
+
+Also inspect the powered flash log:
+
+`flash_powered_20261209_235221.log`
+
+#### B1 — Powered boot and idle
+
+Operator measured STBY–GND = 0 V during powered-profile boot with VM disconnected.
+
+Expected:
+
+- Profile ID 2.
+- `allow_vm = 1`.
+- `injection = 0`.
+- Valid geometry configuration.
+- No active authorization.
+- No active PI control.
+- PWM compare A/B = 0/0.
+- Encoder positions unchanged between boot and idle.
+- No reported faults.
+
+Do not claim that configuration provenance flags independently validate power supply capacity or physical geometry calibration.
+
+#### B2 — FORWARD + Active STOP, Generation 1
+
+Expected:
+
+- Both real motors rotated.
+- Operator observed right motor starting slightly later than left motor.
+- Monitor reached RUNNING with confirmed mask 3.
+- Active STOP initiated 936 ms after START, before the 2000 ms run deadline.
+- Final normalized encoder positions: A = 411, B = 448.
+- Final estimated RPM A/B = 0/0.
+- Final PWM compare A/B = 0/0.
+- No faults.
+- Trace: 94 records, complete, no dropped records, acknowledged generation 1.
+
+The 936 ms value is START-to-STOP initiation time, not STOP response latency.
+
+Do not infer independent physical stopping time from encoder estimates.
+
+#### B3 — TURN_LEFT startup failure, Generation 2
+
+Expected:
+
+- Operator observed left motor rotating and right motor not rotating.
+- Monitor classified STARTUP_FAILURE.
+- Wheel mask 1, confirmed mask 2.
+- START tick: 497845.
+- Trip and software safe-off tick: 498285.
+- Startup fault detection time: 440 ms.
+- Right motor encoder delta at trip: +1 count.
+- Left motor encoder delta at trip: -158 counts.
+- Right commanded logical duty reached 198 permille, near the 200 permille cap.
+- Both output compare values became zero at fault.
+- Both PI controllers disabled.
+- Effective movement authorization disabled.
+- Fault remained latched.
+- Trace: 48 records, complete, no dropped records.
+
+Inspect the complete trace and verify the transition from active motion to fault and safe output state.
+
+Explicit CLEAR subsequently succeeded:
+
+- State DISABLED.
+- Faults zero.
+- Authorization generation/deadline zero.
+- Clear count 1.
+- Trace acknowledged generation 2.
+- No automatic movement restart.
+
+#### B4 — Controlled TURN_LEFT retest, Generation 3
+
+Expected:
+
+- Operator again observed left motor rotating and right motor not rotating.
+- START tick: 920357.
+- Trip and software safe-off tick: 920797.
+- Startup fault detection time: 440 ms.
+- STARTUP_FAILURE, wheel mask 1, confirmed mask 2.
+- Both PI controllers disabled.
+- Both PWM compare values zero.
+- Trace: 48 records, complete, no dropped records.
+- Trace acknowledged generation 3.
+- Final state remains FAULT_LATCHED.
+- No additional CLEAR or movement attempt was performed after this test.
+
+Independently inspect the Generation 3 raw trace before making claims about its PWM trajectory.
+
+Do not classify either powered TURN_LEFT run as successful motion completion.
+
+Expected Stage B total: 3 unique traces, 190 records.
+
+Expected combined Stage A and B total: **8 unique traces, 585 records**.
+
+## 4. Hardware provenance and limitations
+
+Preserve the following distinctions:
+
+- External fuse was not installed during earlier M6–M7.3 tests or M7.4 Stage A.
+- Operator confirmed fuse installation before M7.4 Stage B.
+- Do not retroactively alter historical evidence.
+- Fuse installation does not independently establish adequate dynamic power supply capacity.
+- Powered bench tests were performed as unloaded wheel tests, not ground-motion validation.
+- Track width is operator-measured at approximately 0.120 m.
+- Wheel diameter 0.043 m and CPR 1400 remain nominal/approximately supported values.
+- Encoder-derived heading is not independent physical angle measurement.
+- Software safe-off timestamps are not direct electrical shutdown latency measurements.
+- DWT cycle measurements are observed execution maxima, not formal WCET.
+- Physical fault validation covers startup failure only.
+- Other fault classes were validated using synthetic feedback and host tests.
+
+Record any missing operator confirmation as unverified rather than inventing evidence.
+
+## 5. Open blocker — Motor startup reliability
+
+Create or update a tracked issue in the project documentation:
+
+**MOTOR-STARTUP-01 — Intermittent/reproducible right motor startup failure under the current bounded PWM configuration.**
+
+Record:
+
+- Earlier delayed or failed startup observations from M7.2 and M7.3.
+- M7.4 successful FORWARD run.
+- Two consecutive powered TURN_LEFT startup failures.
+- Motion Monitor correctly prevented continued asymmetric movement.
+- Current duty cap: 200 permille.
+- Current startup timeout: 440 ms.
+- PI gains unchanged.
+
+Root cause remains unverified.
+
+Possible causes:
+
+- Insufficient starting torque under the current duty cap.
+- Mechanical friction or motor variation.
+- Wiring/contact resistance.
+- Driver output behavior.
+- Dynamic supply voltage/current limitations.
+
+Future corrective work should include bounded hardware diagnostics, startup threshold characterization, and only then consideration of a controlled Startup Boost.
+
+Do not implement the fix in this task.
+
+This blocker must be resolved before ground-motion or full powered system integration tests. It must not block M8 sensor and logic development with VM OFF.
+
+## 6. Evidence preservation for the graduation thesis report
+
+Evidence is required not only for engineering verification but also for writing the graduation thesis report.
+
+Preserve:
+
+- All eight unique hardware traces.
+- Original trace binaries.
+- Decoded JSON and CSV time series.
+- Relevant boot, active, fault, recovery, and final-state snapshots.
+- Flash and acquisition logs necessary for provenance.
+- Firmware hashes and configuration metadata.
+- Operator observations and test conditions.
+- Trace verification results and integrity hashes.
+
+Avoid committing redundant copies of identical acquisitions.
+
+Keep duplicate/intermediate acquisitions in a durable local archive with a documented manifest. Do not use `/tmp` as the only storage location.
+
+Generate a concise, reproducible experimental summary suitable for later report preparation.
+
+Include numerical data or reproducible scripts for plotting:
+
+1. Startup failure detection timing for each scenario.
+2. FORWARD target and measured wheel RPM.
+3. FORWARD PWM duty and Active STOP behavior.
+4. Powered TURN_LEFT failure: commanded duty versus measured RPM.
+5. Encoder count evolution during both powered startup failures.
+6. Fault latch, output shutdown, and recovery timeline.
+
+Plots and tables must use actual recorded data, not fabricated or interpolated experimental results.
+
+## 7. Verification and milestone documentation
+
+Perform offline verification only.
+
+Run relevant existing host regression tests and check the integrity of retained hardware evidence. Reuse existing verified build artifacts when their hashes and provenance match.
+
+Do not unnecessarily rebuild every firmware profile.
+
+Create or update one primary M7.4 closeout document, following the repository's existing documentation conventions.
+
+Suggested path:
+
+`docs/testing/M7_4_MOTION_MONITOR_CLOSEOUT.md`
+
+The document should contain:
+
+- Objective.
+- Implemented functionality.
+- Configuration and test conditions.
+- Stage A results.
+- Stage B results.
+- Actual experimental measurements.
+- Evidence manifest.
+- Verification results.
+- Limitations.
+- Open motor startup blocker.
+- Final milestone classification.
+- M8 handoff.
+
+Update `PROJECT_STATUS.md` or the actual canonical project status file.
+
+Distinguish clearly:
+
+- Implemented.
+- Host-tested.
+- Build-verified.
+- Flashed.
+- Hardware-tested.
+- Passed.
+- Failed.
+- Not yet validated.
+
+Do not report M7.4 as an unconditional hardware PASS.
+
+## 8. M8 handoff
+
+Prepare a concise proposed M8 implementation plan, without implementing M8 yet.
+
+M8 objective: front/rear obstacle monitoring and safe motion inhibition.
+
+Suggested sequence:
+
+- M8.1: Hardware identification, sensor interface and pin allocation.
+- M8.2: Sensor driver and actual distance acquisition.
+- M8.3: Obstacle Monitor and invalid/stale sensor handling.
+- M8.4: STM32 integration, focused verification and checkpoint.
+
+Review existing pin usage and available interfaces.
+
+Do not assume unconfirmed sensor models, GPIO mappings, electrical characteristics, I2C addresses or obstacle thresholds.
+
+Preserve STM32 final motion authority.
+
+Prioritize:
+
+- Direction-dependent obstacle inhibition.
+- Safe STOP on relevant obstacle detection.
+- Sensor data freshness and validity checks.
+- Conservative handling of invalid sensor feedback.
+- No automatic restart after obstacle clearance.
+- Development and initial testing with VM physically disconnected.
+
+Keep M8 focused on the minimum functionality needed for the final demonstration.
+
+## 9. Git checkpoint
+
+After completing offline verification and documentation:
+
+- Review the complete diff.
+- Stage only relevant M7.4 source, tests, documentation, configuration, and curated evidence.
+- Exclude unrelated IDE metadata and duplicate artifacts.
+- Do not delete unique raw evidence.
+- Do not push.
+
+If the evidence and verification support the conditional milestone classification, create a checkpoint commit with a message similar to:
+
+`M7.4 conditional hardware pass - motion fault monitoring and recovery`
+
+The open motor startup blocker and failed powered TURN_LEFT tests must be explicitly documented before committing.
+
+If verification reveals a material discrepancy, do not conceal it or force a PASS classification. Report the discrepancy and retain the evidence.
+
+## 10. Required final report
+
+Return a concise but technically complete report containing:
+
+1. Executive summary and final M7.4 classification.
+2. Stage A and Stage B verification matrix.
+3. Actual trace and record totals.
+4. Experimental findings and measured timings.
+5. Motor startup blocker status.
+6. Regression test results.
+7. Evidence files retained and archive locations.
+8. Documentation files created or updated.
+9. Git commit hash and working tree status.
+10. Proposed M8.1 scope and required operator information.
+11. Explicit confirmation that no hardware test, flash, motor activation, unrelated modification, or remote push was performed.
+
+Do not automatically begin M8 implementation. Return the closeout report for review first.

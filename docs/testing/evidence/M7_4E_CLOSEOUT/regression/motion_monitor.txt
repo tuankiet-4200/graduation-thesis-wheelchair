@@ -1,0 +1,41 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'
+python3 check_isolation.py
+PASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles
+PASS M7.4 core isolation:21 accepted profiles unchanged;MotionMonitor only in2 isolated M74 profiles;all A-reviewed sources/decoders unchanged;new pure-C core has no HAL/allocation dependency
+./build/test
+configuration, null API, safe zero/init, immutable default identity
+invalid threshold/time configuration, NaN/infinity and relationships
+unsupported/zero/NaN/infinite targets and feedback are restrictive
+healthy forward/backward/pivots/unequal targets/single wheels; grace nontrip
+startup duration60 and count6 boundaries; isolated samples/bursts/noise
+asymmetric startup, exact440 success,441 rejection, one/both wheel failure
+duplicate samples add no persistence; repeated begin/target refresh cannot renew deadline
+one/two-wheel running loss exact200ms, threshold equality, transient reset, other startup
+signed/scaled mismatch, strict8 threshold, grace1000, exact300 persistence/transient reset
+wrong-direction speed/count/duration thresholds, both signs, isolated noise and priority
+simultaneous startup over running; wrong over running/mismatch; running over mismatch
+sample timestamp persistence vs wall deadlines, nonzero age and grace boundary
+STOP/auth-loss/deadline/completion preempt startup/running/mismatch and retain latch
+latched fault, denied clear without owner approval/dwell/fresh off, new generation only
+feedback pairing, stale, changed epoch/target/generation, discontinuity and service gaps
+uint32 tick/sample/generation wrap, irregular cadence, int64 endpoints and overflow
+PASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+configuration, null API, safe zero/init, immutable default identity
+invalid threshold/time configuration, NaN/infinity and relationships
+unsupported/zero/NaN/infinite targets and feedback are restrictive
+healthy forward/backward/pivots/unequal targets/single wheels; grace nontrip
+startup duration60 and count6 boundaries; isolated samples/bursts/noise
+asymmetric startup, exact440 success,441 rejection, one/both wheel failure
+duplicate samples add no persistence; repeated begin/target refresh cannot renew deadline
+one/two-wheel running loss exact200ms, threshold equality, transient reset, other startup
+signed/scaled mismatch, strict8 threshold, grace1000, exact300 persistence/transient reset
+wrong-direction speed/count/duration thresholds, both signs, isolated noise and priority
+simultaneous startup over running; wrong over running/mismatch; running over mismatch
+sample timestamp persistence vs wall deadlines, nonzero age and grace boundary
+STOP/auth-loss/deadline/completion preempt startup/running/mismatch and retain latch
+latched fault, denied clear without owner approval/dwell/fresh off, new generation only
+feedback pairing, stale, changed epoch/target/generation, discontinuity and service gaps
+uint32 tick/sample/generation wrap, irregular cadence, int64 endpoints and overflow
+PASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'

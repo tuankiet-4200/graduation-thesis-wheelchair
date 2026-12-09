@@ -1,0 +1,26 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_fault_bench'
+python3 check_isolation.py
+PASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles
+./build/logic
+SIMULATED scenario=2 reason=1 mask=1 activation_ms=440 shutdown_ms=440 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=3 reason=2 mask=1 activation_ms=1100 shutdown_ms=1100 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=4 reason=3 mask=3 activation_ms=1300 shutdown_ms=1300 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=5 reason=4 mask=1 activation_ms=120 shutdown_ms=120 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+PASS M74 integration VM=0 injection=1: 24390 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY
+./build/powered
+PASS M74 integration VM=1 injection=0: 3909 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY
+python3 test_helper.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/logic_san
+SIMULATED scenario=2 reason=1 mask=1 activation_ms=440 shutdown_ms=440 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=3 reason=2 mask=1 activation_ms=1100 shutdown_ms=1100 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=4 reason=3 mask=3 activation_ms=1300 shutdown_ms=1300 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+SIMULATED scenario=5 reason=4 mask=1 activation_ms=120 shutdown_ms=120 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0
+PASS M74 integration VM=0 injection=1: 24390 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_san
+PASS M74 integration VM=1 injection=0: 3909 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_fault_bench'

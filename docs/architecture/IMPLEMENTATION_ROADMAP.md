@@ -1,6 +1,6 @@
 # Roadmap triển khai hiện hành
 
-08/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
+10/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
 [trạng thái/evidence](../../PROJECT_STATUS.md) · [BOM](../hardware/CURRENT_HARDWARE_BOM.md).
 
 Các mốc dưới đây là mốc kỹ thuật nội bộ, không phải số tuần học thuật. M1–M6.4B
@@ -47,7 +47,7 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 | M7.1 | Conditional Hardware PASS — encoder calibration/speed bench |12 individual C-B trials, STOP/coasting/final stationary; nominal CPR, external accuracy and power/latency limits retained |
 | M7.2 | Conditional Hardware PASS — closed-loop PI, single/dual unloaded bench; D validation complete | Checkpoint pending commit at staged review; Gen9 failure and Gen12 discrepancy retained; startup/monitor/source/loaded ground gate pending |
 | M7.3 | Differential drive & wheel odometry | Kích thước thực, mapping trái/phải, continuous translation/quay90° và sai số đo ngoài |
-| M7.4 | Motion Fault Monitor | Grace/persistence/threshold thực nghiệm, fault→Safety/inhibit và recovery có kiểm thử |
+| M7.4 | Conditional Hardware PASS — Motion Monitoring & Fault Handling |8 trace/585 record, synthetic + powered startup faults/recovery; MOTOR-STARTUP-01 OPEN, không duyệt ground/full powered integration |
 | M8 | Obstacle monitoring trước/sau | Dữ liệu hợp lệ/timeout, vùng phủ/ngưỡng/quãng dừng có evidence |
 | M9 | Full system integration | Hand/Voice/Bridge/STM32 và mọi guard điều khiển hoạt động cùng nhau |
 | M10 | System validation | Dataset, fault injection, sai số/độ trễ, hồ sơ thí nghiệm/báo cáo/demo |
@@ -194,6 +194,12 @@ setpoint khác nhau lúc quay; không suy ra independent slip detection.
 
 Fault nghiêm trọng phải dừng cả hai, inhibit, ghi fault và không tự tiếp tục.
 Giữ Grant Engine/Command Manager/Safety FSM; không xây dựng lại kiến trúc authority.
+
+Current handoff10/12/2026: [M7.4 closeout và MOTOR-STARTUP-01](../testing/M7_4_MOTION_MONITOR_CLOSEOUT.md).
+M8.1 hardware/model/interface/header audit → M8.2 actual acquisition → M8.3
+obstacle/freshness/invalid monitor → M8.4 focused STM32 integration/checkpoint.
+Bắt đầu với VM tháo vật lý; model/pin/điện/ngưỡng chưa chốt. Startup blocker không
+chặn sensor/logic VM-OFF, nhưng phải giải quyết trước full powered/ground tests.
 
 ## M8 — Obstacle Monitoring
 

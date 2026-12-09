@@ -1,0 +1,94 @@
+{
+  "classification": "M7.4B — CODE / HOST / REPLAY VERIFIED",
+  "not_hardware_PASS": true,
+  "branch": "feature/demo-runtime",
+  "HEAD": "ab0494c6877bf87784436733383d42da0b1ad468",
+  "command": [
+    "make",
+    "-C",
+    "tests/motion_monitor",
+    "test",
+    "sanitize",
+    "replay",
+    "replay-sanitize"
+  ],
+  "exit_code": 0,
+  "core_log": "logs/core.txt",
+  "core_log_sha256": "a42db03729cee52b11f210c24c962f23fe7d0c89d549cbc4be99de2a78d53bc3",
+  "unit_cases": 16,
+  "unit_checks_per_mode": 2600,
+  "modes": [
+    "normal",
+    "ASan/UBSan/float-cast-overflow"
+  ],
+  "sanitizer_diagnostics": 0,
+  "replay_cases_per_mode": 234,
+  "replay_parity_checks_per_mode": 936,
+  "Gen9_trip_ms": 440,
+  "Gen9_deadline_margin_ms": 60,
+  "negative_controls_no_trip": 21,
+  "controls_confirmed": 19,
+  "controls_censored": [
+    "M72-CB-G1",
+    "M72-CC-G8"
+  ],
+  "memory_bytes_host": {
+    "context": 296,
+    "configuration": 64,
+    "input": 72,
+    "output": 52
+  },
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "python": "3.14.4",
+  "system": "Linux x86_64",
+  "regression_suites": [
+    "encoder_count",
+    "encoder_speed",
+    "pi_speed",
+    "differential_drive",
+    "wheel_odometry",
+    "motion_controller",
+    "motion_bench",
+    "control"
+  ],
+  "regression_modes": [
+    "normal",
+    "existing sanitizer target"
+  ],
+  "all_regressions_passed": true,
+  "firmware_profile_builds": 0,
+  "runtime_integrated": false,
+  "hardware_interaction": false,
+  "limitations": [
+    "Unloaded provisional thresholds;only20ms observed healthy startup margin",
+    "No physical fault shutdown or recovery verification",
+    "No positive hardware running-stall/mismatch/wrong-direction example",
+    "No WCET/target peak-stack or loaded validation",
+    "Gen9 startup cause and Gen12 late count discrepancy unresolved",
+    "Source fuse/main-switch documentation conflict remains open",
+    "No ground/production integration authorization"
+  ],
+  "boundary_unit_assertions": {
+    "startup_speed": "q>=5; isolated sample or window plateau without six new directional counts cannot establish",
+    "startup_confirmation": "59ms fails;60ms with only5 counts fails;6 counts then succeeds",
+    "startup_deadline": "qualifying success at440ms accepted;late441ms success rejected",
+    "running": "q==2 not low; q<2 trips at200ms; transient resets",
+    "mismatch": "metric==8 nontrip; >8 needs300ms; grace1000ms clamps acquisition candidate anchor",
+    "wrong_direction": "q==-2 not wrong; q<-2 needs100ms and4 reverse counts; either alone insufficient",
+    "feedback": "age20ms accepted;21ms stale; gap50ms accepted;51ms rejected",
+    "priority": "wrong>startup>running>mismatch; owner permit=false preempts new fault",
+    "recovery": "owner dwell199 denied;200 with fresh zero RPM/permit off and explicit owner approval accepted; no automatic rearm"
+  },
+  "historical_integrity_verification": {
+    "command": [
+      "python3",
+      "docs/testing/evidence/M7_3F_CLOSURE/verify.py",
+      "--local"
+    ],
+    "exit_code": 0,
+    "traces": 11,
+    "records": 1053,
+    "local_originals": 2206,
+    "ELF_BIN_artifacts": 4
+  }
+}

@@ -1,0 +1,32 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_bench'
+python3 check_profile.py
+PASS M73 isolated2 profiles;19 original configs/sources/ioc and accepted8 MotionControl files unchanged;permission mismatch rejected
+./build/logic &&  ./build/powered_fixture &&  ./build/powered_physical &&  ./build/powered_missing &&  ./build/powered_synthetic &&  ./build/powered_unconfirmed &&  ./build/powered_invalid &&  true
+PASS M73 integrated VM=0 geometry_kind=1: 26906 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 22644 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 22281 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=0: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=1: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)
+python3 test_helper.py
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/logic_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_fixture_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_physical_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_missing_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_synthetic_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_unconfirmed_san &&  ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/powered_invalid_san &&  true
+PASS M73 integrated VM=0 geometry_kind=1: 26906 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 22644 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 22281 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=0: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=1: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)
+PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)
+python3 test_helper.py
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_bench'
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.088s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.069s
+
+OK

@@ -1,0 +1,18 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed'
+python3 check_profile.py
+PASS speed observation isolation/VM1 rejection; all 15 old configs, C/H and ioc unchanged
+python3 test_decode.py
+./build/core
+RESULT: encoder speed 15468 checks PASS; sizeof encoder=2136 dual=4272 bytes
+./build/bench
+RESULT: speed VM-OFF bench 9072 checks PASS; frame=240 context=4688 bytes
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/core_san
+RESULT: encoder speed 15468 checks PASS; sizeof encoder=2136 dual=4272 bytes
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/bench_san
+RESULT: speed VM-OFF bench 9072 checks PASS; frame=240 context=4688 bytes
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed'
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK

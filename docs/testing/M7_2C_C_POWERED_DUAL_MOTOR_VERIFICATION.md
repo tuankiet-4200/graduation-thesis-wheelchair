@@ -17,6 +17,13 @@ gain change,rebuild,delete/clean/revert,ignore-rule edit,stage,commit or push.
 [Manifest](evidence/M7_2C_C_POWERED_DUAL/manifest.json) ·
 [Current Git hygiene/allowlist](M7_2_GIT_HYGIENE_AUDIT.md).
 
+> **Corrigendum2026-12-09:** the earlier "3A fuse" description was incorrect.
+> Operator confirms no external fuse has ever been installed, including these
+> M6–M7.3 bench trials. Fuse installation is planned for full assembly.
+> [Current protection limitations/gate](../hardware/POWER_PROTECTION_STATUS.md).
+> Original raw acquisitions/manifests and functional classifications are unchanged;
+> BMS thresholds/response and full-path protection remain unverified.
+
 ## Exact identity and source readiness
 
 All four existing artifacts match supplied SHA-256;offline nm/ELF→BIN extraction
@@ -39,7 +46,7 @@ new MCU flash hash/readback. Existing hardware-tested artifacts are not overwrit
 Pre-power source-readiness capture `/tmp/m72_powered_capture_ac5q9e6q`:
 ID45/seq90,tick3276280,DISABLED,run14/ACK3594,positionsA−482/B7,valid/fresh0RPM,
 PI/I/effort/CCR/driver/STBY command0,faults0. Operator retained Li-ion2S1P nominal
-7.4V/2000mAh,3A fuse/main switch,LM2596 nominal VM5V,TB6612FNG,two GA12-N20,
+7.4V/2000mAh,main switch,LM2596 nominal VM5V,TB6612FNG,two GA12-N20,
 common ground and existing bulk capacitor. These are reported nominal configuration,
 not new current/capacity/protection certification.
 

@@ -1,0 +1,1261 @@
+{
+  "scope": "M7.4A DESIGN/OFFLINE REPLAY ONLY;not hardware detection,firmware implementation or approved thresholds",
+  "baseline_HEAD": "ab0494c6877bf87784436733383d42da0b1ad468",
+  "source_trial_count": 26,
+  "source_record_count": 2861,
+  "unique_powered_trials": 22,
+  "VM_OFF_logic_fixtures": 4,
+  "negative_powered_controls": 21,
+  "recommended_provisional_configuration": {
+    "monitor_nominal_period_ms": 20,
+    "max_accepted_owner_gap_ms": 50,
+    "startup_rpm": 5,
+    "startup_timeout_ms": 440,
+    "startup_confirm_ms": 60,
+    "startup_confirm_counts": 6,
+    "running_min_rpm": 2,
+    "running_persist_ms": 200,
+    "mismatch_rpm": 8,
+    "mismatch_persist_ms": 300,
+    "mismatch_grace_ms": 1000,
+    "wrong_rpm": 2,
+    "wrong_persist_ms": 100,
+    "wrong_counts": 4,
+    "recovery_stationary_ms": 200
+  },
+  "recommended_replay": {
+    "M72-CB-G5": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        null,
+        160
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        null,
+        100
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 192,
+        "mismatch": 0,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G6": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        null,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        null,
+        80
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 193,
+        "mismatch": 0,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G3": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        400,
+        null
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        340,
+        null
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 180,
+        "mismatch": 0,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G2": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        360,
+        null
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        300,
+        null
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 7,
+        "mismatch": 0,
+        "wrong_direction": 25
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G1": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        null
+      ],
+      "original_termination_ms": 100,
+      "latest_available_active_record_ms": 80,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": true,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 5
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G7": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        300,
+        null
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        240,
+        null
+      ],
+      "original_termination_ms": 823,
+      "latest_available_active_record_ms": 820,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 27,
+        "mismatch": 0,
+        "wrong_direction": 42
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CB-G4": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        140,
+        null
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        80,
+        null
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 193,
+        "mismatch": 0,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G12": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        300,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        240,
+        80
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 28,
+        "mismatch": 0,
+        "wrong_direction": 25
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G8": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0,
+        1
+      ],
+      "first_observed_signed5rpm_ms": [
+        80,
+        80
+      ],
+      "original_termination_ms": 100,
+      "latest_available_active_record_ms": 80,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": true,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 5
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G15": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        140,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        80,
+        80
+      ],
+      "original_termination_ms": 809,
+      "latest_available_active_record_ms": 800,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 68,
+        "mismatch": 0,
+        "wrong_direction": 41
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G13": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        260,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        200,
+        80
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 380,
+        "mismatch": 150,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.8571434020996094,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G10": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        420,
+        null
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        360,
+        null
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 4,
+        "mismatch": 0,
+        "wrong_direction": 25
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G14": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        360,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        300,
+        80
+      ],
+      "original_termination_ms": 4000,
+      "latest_available_active_record_ms": 3980,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 375,
+        "mismatch": 150,
+        "wrong_direction": 200
+      },
+      "maximum_eligible_pair_mismatch_rpm": 1.714284896850586,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G9": {
+      "fault": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      },
+      "startup_confirmed_at_ms": [
+        null,
+        140
+      ],
+      "unestablished_wheels": [
+        0
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        80
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": true,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 16,
+        "mismatch": 0,
+        "wrong_direction": 23
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M72-CC-G11": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        400,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        340,
+        80
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 23,
+        "mismatch": 0,
+        "wrong_direction": 25
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-VM0-G1": {
+      "fault": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 3,
+        "at_ms": 440
+      },
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0,
+        1
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        null
+      ],
+      "original_termination_ms": 943,
+      "latest_available_active_record_ms": 940,
+      "fault_precedes_original_termination": true,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 23
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-VM0-G2": {
+      "fault": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 3,
+        "at_ms": 440
+      },
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0,
+        1
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        null
+      ],
+      "original_termination_ms": 881,
+      "latest_available_active_record_ms": 880,
+      "fault_precedes_original_termination": true,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 23
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-VM0-G3": {
+      "fault": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 3,
+        "at_ms": 440
+      },
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0,
+        1
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        null
+      ],
+      "original_termination_ms": 959,
+      "latest_available_active_record_ms": 940,
+      "fault_precedes_original_termination": true,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 23
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-VM0-G4": {
+      "fault": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 3,
+        "at_ms": 440
+      },
+      "startup_confirmed_at_ms": [
+        null,
+        null
+      ],
+      "unestablished_wheels": [
+        0,
+        1
+      ],
+      "first_observed_signed5rpm_ms": [
+        null,
+        null
+      ],
+      "original_termination_ms": 958,
+      "latest_available_active_record_ms": 940,
+      "fault_precedes_original_termination": true,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 0,
+        "mismatch": 0,
+        "wrong_direction": 23
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P1-G1": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        380,
+        160
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        320,
+        100
+      ],
+      "original_termination_ms": 500,
+      "latest_available_active_record_ms": 480,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 23,
+        "mismatch": 0,
+        "wrong_direction": 25
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G1": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        300,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        240,
+        80
+      ],
+      "original_termination_ms": 967,
+      "latest_available_active_record_ms": 960,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 76,
+        "mismatch": 0,
+        "wrong_direction": 49
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G2": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        320,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        260,
+        80
+      ],
+      "original_termination_ms": 949,
+      "latest_available_active_record_ms": 940,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 73,
+        "mismatch": 0,
+        "wrong_direction": 48
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G3": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        140,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        80,
+        80
+      ],
+      "original_termination_ms": 810,
+      "latest_available_active_record_ms": 800,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 68,
+        "mismatch": 0,
+        "wrong_direction": 41
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G4": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        140,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        80,
+        80
+      ],
+      "original_termination_ms": 951,
+      "latest_available_active_record_ms": 940,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 82,
+        "mismatch": 0,
+        "wrong_direction": 48
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.0,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G5": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        320,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        260,
+        80
+      ],
+      "original_termination_ms": 1842,
+      "latest_available_active_record_ms": 1840,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 163,
+        "mismatch": 43,
+        "wrong_direction": 93
+      },
+      "maximum_eligible_pair_mismatch_rpm": 1.285715103149414,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    },
+    "M73-P2-G6": {
+      "fault": null,
+      "startup_confirmed_at_ms": [
+        240,
+        140
+      ],
+      "unestablished_wheels": [],
+      "first_observed_signed5rpm_ms": [
+        180,
+        80
+      ],
+      "original_termination_ms": 1833,
+      "latest_available_active_record_ms": 1820,
+      "fault_precedes_original_termination": false,
+      "startup_timeout_preempted_or_unobserved": false,
+      "detector_observation_counts": {
+        "running_low": 165,
+        "mismatch": 42,
+        "wrong_direction": 92
+      },
+      "maximum_eligible_pair_mismatch_rpm": 0.8571434020996094,
+      "maximum_bad_spans": {
+        "running_low_ms": 0,
+        "mismatch_ms": 0,
+        "wrong_direction_ms": 0
+      },
+      "max_record_gap_ms": 20,
+      "duplicate_observations_ignored": 0
+    }
+  },
+  "sensitivity": {
+    "start400_grace1000": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 400,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [
+        {
+          "trial": "M72-CC-G10",
+          "reason": "STARTUP_FAILURE",
+          "wheel_mask": 1,
+          "at_ms": 400
+        }
+      ],
+      "negative_controls_startup_confirmed": 18,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 400
+      }
+    },
+    "start420_grace1000": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 420,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 420
+      }
+    },
+    "start440_grace1000": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 440,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      }
+    },
+    "start450_grace1000": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 450,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 460
+      }
+    },
+    "start500_grace1000": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 500,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": null
+    },
+    "start440_grace0": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 440,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 0,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      }
+    },
+    "start440_grace500": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 440,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 8,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 500,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      }
+    },
+    "start440_mismatch6": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 440,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 6,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      }
+    },
+    "start440_mismatch10": {
+      "configuration": {
+        "monitor_nominal_period_ms": 20,
+        "max_accepted_owner_gap_ms": 50,
+        "startup_rpm": 5,
+        "startup_timeout_ms": 440,
+        "startup_confirm_ms": 60,
+        "startup_confirm_counts": 6,
+        "running_min_rpm": 2,
+        "running_persist_ms": 200,
+        "mismatch_rpm": 10,
+        "mismatch_persist_ms": 300,
+        "mismatch_grace_ms": 1000,
+        "wrong_rpm": 2,
+        "wrong_persist_ms": 100,
+        "wrong_counts": 4,
+        "recovery_stationary_ms": 200
+      },
+      "negative_controls_with_hypothetical_fault": [],
+      "negative_controls_startup_confirmed": 19,
+      "negative_controls_startup_censored": [
+        "M72-CB-G1",
+        "M72-CC-G8"
+      ],
+      "Gen9": {
+        "reason": "STARTUP_FAILURE",
+        "wheel_mask": 1,
+        "at_ms": 440
+      }
+    }
+  },
+  "healthy_latest_observed_startup_confirmation_ms": 420,
+  "Gen9_500ms_conclusion": "No early detection. All records at/after original500ms termination are ineligible;latest active record480ms. Proposed500ms threshold cannot be claimed to detect before an equal motion deadline.",
+  "latency_note": "440ms gives observed Gen9 trip440ms,60ms before original500ms. Conditional owner gap<=50ms gives startup deadline evaluation by490ms;normal20ms cadence gives<460ms. This is a software scheduling assumption,not target WCET or measured physical latency.",
+  "negative_control_note": "No hypothetical trip in21 legitimate powered controls under recommended semantics. Two100ms trials end before startup confirmation and are censored,not successful startup validation. Only four long dual-wheel trials reach mismatch grace+300ms persistence.",
+  "positive_evidence_coverage": "Gen9 supports startup-failure replay only. Running-stall,persistent mismatch and meaningful wrong-direction positive hardware examples are absent;no sensitivity/recall claim. VM0 zero-input trips are intentional counterfactual injection fixtures,not false positives or firmware detections.",
+  "sampling_limitations": "Recorded20ms points cannot establish truth at missing10ms samples or continuous real behavior. No resampling/interpolation. Confirmation uses sample timestamps(tick-age),clock deadlines use record tick. STOP/deadline/completion preempt. Replay stops at first hypothetical fault;later original behavior is not a predicted monitored trajectory.",
+  "input_stats": [
+    {
+      "id": "M72-CB-G5",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G6",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G3",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G2",
+      "records": 51,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G1",
+      "records": 31,
+      "termination_ms": 100,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G7",
+      "records": 68,
+      "termination_ms": 823,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CB-G4",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G12",
+      "records": 51,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G8",
+      "records": 31,
+      "termination_ms": 100,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G15",
+      "records": 67,
+      "termination_ms": 809,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G13",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G10",
+      "records": 51,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G14",
+      "records": 226,
+      "termination_ms": 4000,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G9",
+      "records": 51,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M72-CC-G11",
+      "records": 51,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-VM0-G1",
+      "records": 84,
+      "termination_ms": 943,
+      "VM_OFF": true
+    },
+    {
+      "id": "M73-VM0-G2",
+      "records": 81,
+      "termination_ms": 881,
+      "VM_OFF": true
+    },
+    {
+      "id": "M73-VM0-G3",
+      "records": 84,
+      "termination_ms": 959,
+      "VM_OFF": true
+    },
+    {
+      "id": "M73-VM0-G4",
+      "records": 84,
+      "termination_ms": 958,
+      "VM_OFF": true
+    },
+    {
+      "id": "M73-P1-G1",
+      "records": 71,
+      "termination_ms": 500,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G1",
+      "records": 94,
+      "termination_ms": 967,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G2",
+      "records": 94,
+      "termination_ms": 949,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G3",
+      "records": 87,
+      "termination_ms": 810,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G4",
+      "records": 94,
+      "termination_ms": 951,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G5",
+      "records": 141,
+      "termination_ms": 1842,
+      "VM_OFF": false
+    },
+    {
+      "id": "M73-P2-G6",
+      "records": 139,
+      "termination_ms": 1833,
+      "VM_OFF": false
+    }
+  ],
+  "source_configuration_conflict": "M72C-C reports3A fuse/main switch;M73 closure prose says no external fuse. Current source configuration needs operator reconciliation before future powered/ground approval;do not infer either from trace."
+}

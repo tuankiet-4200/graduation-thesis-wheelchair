@@ -1,0 +1,21 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'
+python3 check_isolation.py
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed/check_isolation.py", line 10, in <module>
+    assert len(configs)==21
+           ^^^^^^^^^^^^^^^^
+AssertionError
+make: *** [Makefile:16: test] Error 1
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'
+
+DIRECT UNIT COMMAND ['make', '-C', 'tests/pi_speed', 'build/test', 'build/sanitize']
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'
+make: 'build/test' is up to date.
+make: 'build/sanitize' is up to date.
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'
+
+DIRECT UNIT COMMAND ['tests/pi_speed/build/test']
+RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes
+
+DIRECT UNIT COMMAND ['tests/pi_speed/build/sanitize']
+RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes

@@ -1,0 +1,6 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'
+python3 replay.py --harness build/replay
+PASS actual C replay: 234 trial/config cases, 936 parity checks; 26 traces/2861 records; Gen9 A440ms, margin60ms; 21 powered nontrips,19 confirmed,2 censored. HOST ONLY; NOT hardware detection.
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 python3 replay.py --harness build/replay-sanitize
+PASS actual C replay: 234 trial/config cases, 936 parity checks; 26 traces/2861 records; Gen9 A440ms, margin60ms; 21 powered nontrips,19 confirmed,2 censored. HOST ONLY; NOT hardware detection.
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'

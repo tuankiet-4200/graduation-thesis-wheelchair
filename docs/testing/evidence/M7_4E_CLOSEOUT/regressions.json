@@ -1,0 +1,178 @@
+[
+  {
+    "suite": "motion_monitor",
+    "command": [
+      "make",
+      "-C",
+      "tests/motion_monitor",
+      "test",
+      "sanitize"
+    ],
+    "exit_code": 0,
+    "log": "regression/motion_monitor.txt",
+    "sha256": "9643bcf88f9644b453fc428620741c4ce74b20da0a5c39cb2242e048317b7fcb",
+    "results": [
+      "PASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles",
+      "PASS M7.4 core isolation:21 accepted profiles unchanged;MotionMonitor only in2 isolated M74 profiles;all A-reviewed sources/decoders unchanged;new pure-C core has no HAL/allocation dependency",
+      "PASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes",
+      "PASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes"
+    ]
+  },
+  {
+    "suite": "motion_fault_bench",
+    "command": [
+      "make",
+      "-C",
+      "tests/motion_fault_bench",
+      "test",
+      "sanitize"
+    ],
+    "exit_code": 0,
+    "log": "regression/motion_fault_bench.txt",
+    "sha256": "31bb68a599d0f8ae686ade2fc71a54feddbe3a72afad07de68a6b3848a6a8b63",
+    "results": [
+      "PASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles",
+      "SIMULATED scenario=2 reason=1 mask=1 activation_ms=440 shutdown_ms=440 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=3 reason=2 mask=1 activation_ms=1100 shutdown_ms=1100 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=4 reason=3 mask=3 activation_ms=1300 shutdown_ms=1300 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=5 reason=4 mask=1 activation_ms=120 shutdown_ms=120 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "PASS M74 integration VM=0 injection=1: 24390 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY",
+      "PASS M74 integration VM=1 injection=0: 3909 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY",
+      "Ran 5 tests in 0.009s",
+      "SIMULATED scenario=2 reason=1 mask=1 activation_ms=440 shutdown_ms=440 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=3 reason=2 mask=1 activation_ms=1100 shutdown_ms=1100 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=4 reason=3 mask=3 activation_ms=1300 shutdown_ms=1300 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "SIMULATED scenario=5 reason=4 mask=1 activation_ms=120 shutdown_ms=120 CCR1=0 CCR2=0 STBY=0 authorization=0 PI_mask=0",
+      "PASS M74 integration VM=0 injection=1: 24390 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY",
+      "PASS M74 integration VM=1 injection=0: 3909 checks;context=6336 status=528 record=336 trace=101008 bytes;FAKE HAL ONLY"
+    ]
+  },
+  {
+    "suite": "pi_speed",
+    "command": [
+      [
+        "make",
+        "-C",
+        "tests/pi_speed",
+        "build/test",
+        "build/sanitize"
+      ],
+      [
+        "tests/pi_speed/build/test"
+      ],
+      [
+        "tests/pi_speed/build/sanitize"
+      ]
+    ],
+    "exit_code": 0,
+    "log": "regression/pi_speed.txt",
+    "sha256": "21ae1aa6f5ac3e5a0375127c432ae39978074ae63ceba6308d5cc7ecd4d7c146",
+    "results": [
+      "RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes",
+      "RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes"
+    ],
+    "initial_wrapper_exit_code": 2,
+    "wrapper_limit": "Historical checker asserts21 profiles and forbids SpeedControl in new profiles;unchanged. Actual PI units run directly;new M74 checker independently protects21 old+2 new configurations."
+  },
+  {
+    "suite": "control",
+    "command": [
+      "make",
+      "-C",
+      "tests/control",
+      "test",
+      "sanitize"
+    ],
+    "exit_code": 0,
+    "log": "regression/control.txt",
+    "sha256": "144d135f4bb2e83f2e024488c0c17b047720071ccf0cdf8dff1a86e2ea489975",
+    "results": [
+      "PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure",
+      "PASS UT-04 bounded grant table, cadence and no catch-up",
+      "PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure",
+      "PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering",
+      "PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap",
+      "PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit",
+      "PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap",
+      "PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP",
+      "PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral",
+      "PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed",
+      "PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm",
+      "PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry",
+      "PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering",
+      "PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP",
+      "PASS UT-08 backlog 9/10 ms and independent old deadline",
+      "PASS UT-07/08 M1 parser partial STOP and stream fault integration",
+      "PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP",
+      "PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history",
+      "PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline",
+      "PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta",
+      "PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure",
+      "PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe",
+      "PASS UT-06/09/12 conflicting token contents and generation exhaustion",
+      "PASS invalid API arguments",
+      "PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap",
+      "RESULT: 25 tests passed, 0 failed, 22132 checks",
+      "PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure",
+      "PASS UT-04 bounded grant table, cadence and no catch-up",
+      "PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure",
+      "PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering",
+      "PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap",
+      "PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit",
+      "PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap",
+      "PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP",
+      "PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral",
+      "PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed",
+      "PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm",
+      "PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry",
+      "PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering",
+      "PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP",
+      "PASS UT-08 backlog 9/10 ms and independent old deadline",
+      "PASS UT-07/08 M1 parser partial STOP and stream fault integration",
+      "PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP",
+      "PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history",
+      "PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline",
+      "PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta",
+      "PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure",
+      "PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe",
+      "PASS UT-06/09/12 conflicting token contents and generation exhaustion",
+      "PASS invalid API arguments",
+      "PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap",
+      "RESULT: 25 tests passed, 0 failed, 22132 checks"
+    ]
+  },
+  {
+    "suite": "C_replay",
+    "command": [
+      "make",
+      "-C",
+      "tests/motion_monitor",
+      "replay",
+      "replay-sanitize"
+    ],
+    "exit_code": 0,
+    "log": "regression/C_replay.txt",
+    "sha256": "ee1d214c76b19ea9ecb8819f3d5daea2290fab439042e3cf910b6a1b1f022432",
+    "results": [
+      "python3 replay.py --harness build/replay",
+      "PASS actual C replay: 234 trial/config cases, 936 parity checks; 26 traces/2861 records; Gen9 A440ms, margin60ms; 21 powered nontrips,19 confirmed,2 censored. HOST ONLY; NOT hardware detection.",
+      "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 python3 replay.py --harness build/replay-sanitize",
+      "PASS actual C replay: 234 trial/config cases, 936 parity checks; 26 traces/2861 records; Gen9 A440ms, margin60ms; 21 powered nontrips,19 confirmed,2 censored. HOST ONLY; NOT hardware detection.",
+      "make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'"
+    ]
+  },
+  {
+    "suite": "M73_preservation",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M7_3F_CLOSURE/verify.py",
+      "--local"
+    ],
+    "exit_code": 0,
+    "log": "regression/M73_preservation.txt",
+    "sha256": "81f6e527c50e9f49ca96c2d2ce9a47a1161d0c79524af61740e6aff2eaf97464",
+    "results": [
+      "PASS M7.3F offline:11 unique traces/1053 records (4 EA333+7 powered720),2 powered sessions,recovery24/24,final39/39,counts-to-angle/contributions/deadline/ACK. No hardware/build/Git mutation."
+    ]
+  }
+]

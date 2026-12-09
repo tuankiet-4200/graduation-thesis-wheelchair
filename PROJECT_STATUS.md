@@ -1,8 +1,97 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 09/12/2026
+**Last updated:** 10/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** **M7.3 CLOSED — Conditional Hardware PASS — Unloaded Bench,
+**Current focus / latest closed milestone:** **M7.4 — Conditional Hardware PASS:
+Motion Monitoring & Fault Handling; Motor Startup Reliability Blocker Open.**
+[Primary closeout / MOTOR-STARTUP-01 / M8 handoff](docs/testing/M7_4_MOTION_MONITOR_CLOSEOUT.md),
+[independent verification](docs/testing/evidence/M7_4E_CLOSEOUT/verification.json).
+Offline audit confirms8 unique traces/585records: Stage A5/395 VM-OFF synthetic,
+Stage B3/190 powered real encoders;69 frozen snapshots. All8 traces complete,
+no drops,ACKs verified. Stage A startup/no-motion/mismatch/wrong-direction trips
+440/1100/1321/120ms,global safe-off/latch,4 CLEAR successes and3 STOP-blocked clears
+(selectors2,3,5;no separate selector4 denied test);healthy synthetic left90.45°.
+Stage B FORWARD real dual rotation,RUNNING/confirmed3,active STOP initiated936ms
+from START before2000ms deadline,final positions411/448,RPM0/CCR0/faults0. Right
+startup later than left per operator;strong confirmationA280/B140ms. Two powered
+TURN_LEFT attempts FAIL to start right motor;both STARTUP_FAILURE A at440ms,
+mask1/confirmed2,trip counts+1/−158,global commanded outputs/PI/authority off.
+Peak A duty198‰ then197‰ (second trace independently checked),cap200 unchanged.
+One powered CLEAR succeeds and leaves DISABLED/no auto resume;third powered run
+ends FAULT_LATCHED/ACK3 with no subsequent CLEAR/movement per archive/operator.
+Only startup failure has physical powered fault coverage;other detectors synthetic/
+host. STOP936ms is START-to-STOP initiation,not response latency;software off ticks
+are not electrical/mechanical measurements. No powered pivot completion or ground
+acceptance. Unloaded only,nominal43mm/1400CPR,track≈0.120m operator-measured;source
+capacity/dynamics,BMS thresholds,physical angle,Gen12 and production integration open.
+**MOTOR-STARTUP-01 OPEN:** delayed/failed right starts from M7.2/M7.3 and two current
+pivot failures. Root cause unverified. No gain/cap/440ms threshold/boost changes.
+Resolve before ground/full powered system tests;M8 sensor+logic VM-OFF may proceed
+as the next proposed task after review,not automatically implemented in this closeout.
+Fuse timeline: no external fuse in M6–M7.3/Stage A;operator confirms installation
+before Stage B,rating/type/coordination still unverified. Raw history retained.
+Latest regression: core/integration/control normal+sanitizers and compiled-C replay
+pass;PI units pass directly,legacy21-profile PI wrapper limitation reported. Two
+M74 isolation checks pin M7.3 baseline and preserve21 accepted profiles+2 additions;
+no firmware rebuild/device/SWD/flash/reset/motor operation in E. Exact tested ELFs/
+BINs and full1554-file local archive preserved;curated8traces/thesisCSV/logs retained.
+Checkpoint authorized by closeout task,focused selective staging only,no push.
+
+**Historical C/D pre-hardware readiness phase:** **M7.4C/D — INTEGRATION / HOST / BUILD VERIFIED; awaiting
+operator-assisted hardware verification.**
+[Integration/runbook](docs/testing/M7_4CD_MOTION_FAULT_INTEGRATION.md),
+[software/build evidence](docs/testing/evidence/M7_4CD_INTEGRATION/verification.json).
+Two isolated M74 profiles reuse the approved core/thresholds and M73 pipeline;
+monitor faults inhibit both outputs/CCR/STBY,stop PI,revoke authority and latch
+reason/wheel before further output. Explicit sequenced CLEAR only for qualified
+monitor faults,complete saved trace,fresh stationary200ms and no other source;
+DISABLED after clear,new ARM/START required. VM0 synthetic scenarios1..5 require
+explicit commands;VM1 compiles them out. No boot movement or production integration.
+Targeted normal/sanitizer integration passes:VM0 24390 and VM1 fake-HAL3909 checks,
+plus5 helper tests;approved core/replay,control and previous motion/bench tests pass.
+Both new STM32 profiles build0 errors/0 warnings;all21 previous profile XML/source/
+ioc and original artifacts remain unchanged. No old firmware profile rebuild.
+Version0x70401,status528B,record336B,trace101008B;host adapter6336B. RAM sizing is
+not WCET/peak-stack or physical shutdown proof. Full identities and actual ELF
+symbols retained. No device contact,flash/reset,motor command,stage,commit or push.
+Stage A VM physically OFF: safe boot,four injected faults,latch/clear and healthy
+completion PENDING operator evidence. Stage B powered requires Stage A review,
+reviewed source-protection arrangement and explicit readiness;not authorized yet.
+Operator correction09/12/2026: **no external fuse has ever been installed**,including
+M6–M7.3 trials;planned for full assembly. Incorrect BOM/M7.2 prose corrected,raw
+historical bytes/manifests retained. [Current power gate](docs/hardware/POWER_PROTECTION_STATUS.md).
+Battery supplier protection exists as advertised;discharge-current threshold/response
+and full-path adequacy remain unverified. Install suitable fuse/verify supply before
+loaded/ground motion;M6.3C deviation and source gate remain. No ground/M8/M9 work.
+
+**Previous software phase:** **M7.4B — CODE / HOST / REPLAY VERIFIED.** Not Hardware PASS;
+STM32 integration awaits review/authorization for M7.4C.
+[Core implementation and verification](docs/testing/M7_4B_MOTION_MONITOR_CORE.md),
+[machine summary](docs/testing/evidence/M7_4B_MOTION_MONITOR/verification.json).
+The approved [M7.4A design](docs/design/M7_4_MOTION_FAULT_MONITORING_DESIGN.md) and
+original replay remain unchanged. New isolated pure-C MotionMonitor: four detector
+reasons, per-wheel attribution, global inhibit request, first-fault latch, explicit
+owner-qualified clear/new generation; no output/PI/Grant authority. No runtime wiring.
+16 host scenario groups / 2600 checks per normal/sanitized mode pass, plus actual C
+replay 234 trial/configuration cases / 936 parity checks per mode: 26 independent traces,
+2861 original records. Gen9 A hypothetically trips at 440 ms before its 500 ms historical
+motion deadline (60 ms margin); 21 powered controls do not trip, 19 startup-confirmed,
+two short trials censored. Candidate 500 ms remains unable to detect before termination.
+Startup defaults: 5 RPM / 60 ms + 6 counts / 440 ms; running-loss 2 RPM / 200 ms,
+mismatch 8 RPM / 300 ms
+with 1000 ms grace, wrong-direction −2 RPM / 100 ms + 4 counts; owner stationary
+recovery 200 ms.
+Eight related suites pass normal/sanitizer. All 21 STM32 profiles/ioc remain unchanged;
+no firmware profile rebuild, hardware interaction, flash/reset or motion command.
+Host context 296 B, input 72 B, output 52 B; not target WCET/stack/physical shutdown evidence.
+Slowest healthy startup confirmation 420 ms leaves only 20 ms margin:bench thresholds
+are not loaded/ground approval. Positive hardware running-loss/mismatch/wrong-direction
+validation, Gen9 root cause, Gen12, loaded/source/ground/production assessment remain open.
+Source fuse/main-switch statements in M7.2C-C and M7.3 conflict; current wiring must
+be reconciled before powered approval. Prior evidence/artifacts/IDE metadata preserved.
+No staging, commit or push; stop before M7.4C integration.
+
+**Previous closed milestone:** **M7.3 CLOSED — Conditional Hardware PASS — Unloaded Bench,
 Encoder-derived Motion Verification.** M7.3F checkpoint review approved;checkpoint
 commit authorized. Historical phase reports retain their pre-commit review status.
 [Final verification/readiness](docs/testing/M7_3F_FINAL_VERIFICATION.md),
@@ -20,17 +109,18 @@ Encoder-derived angle is not independently measured physical vehicle orientation
 physical automatic-stop confirmation has not explicitly been supplied. One full
 trial/direction,no statistical repeatability or ground/loaded accuracy claim.
 A reaches signed5RPM later than B in5/7 trials;startup mismatch/root cause and M7.2
-one-wheel failure remain unresolved. No early no-motion/startup protection yet.
+one-wheel failure remain unresolved. Accepted M7.3 has no early no-motion/startup protection.
 Before ground motion require M7.4 bounded startup/no-motion/mismatch monitoring,
-global shutdown,explicit recovery/rearm and source/loaded assessment. M7.4 NOT
-IMPLEMENTED;no ground motion authorized. Effective rolling geometry uncalibrated.
+global shutdown,explicit recovery/rearm and source/loaded assessment. accepted M73 artifacts lack this protection;M74 integration is software/build
+verified only,hardware pending;no ground motion authorized. Effective rolling geometry uncalibrated.
 Powered track0.120m operator-measured;43mm/1400CPR nominal;Logic0.172m synthetic.
 Exact archived Logic/Powered ELF/BINs unchanged;F offline only,no firmware tuning,
 build or hardware commands. Compact evidence plus full local acquisitions retained.
 Production integration,source dynamics,Gen12 and WCET/peak-stack limits remain.
-M7.3 checkpoint commit approved;no push authorized. M7.4 remains pending.
+M7.3 checkpoint committed at `ab0494c6877bf87784436733383d42da0b1ad468`; no push
+authorized. M7.4A design is approved; M7.4B core is host/replay verified, not runtime integrated.
 
-**Last closed checkpoint:** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
+**Previous closed checkpoint (historical M7.2 validation summary):** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
 Control, Single and Dual Motor, Unloaded Bench)**, commit
 `9294c9953d1175d6d5cd53c6bac09caa99a1455a`. M7.2D validation completed before commit.
 No startup reliability, loaded tracking, ground-motion safety or production

@@ -1,3 +1,7 @@
+> Update10/12/2026: M6–M7.3 và M7.4 Stage A không có cầu chì ngoài;
+> operator xác nhận đã lắp fuse trước M7.4 Stage B. Rating/type/coordination chưa
+> xác minh. [Timeline/gate hiện hành](POWER_PROTECTION_STATUS.md).
+
 # Phần cứng, BOM và danh sách mua hiện hành
 
 07/12/2026 · [Design decision](../architecture/DESIGN_DECISIONS.md) ·
@@ -33,7 +37,7 @@ hàng trước chuyển thành danh sách mua; không chọn model cảm biến 
 | LM2596 | 1 | OWNED / IN USE; output khoảng5V không tải, không chứng minh tải hai motor |
 | Công tắc ngắt nguồn chính | 1 | OWNED / IN USE, đã lắp; chưa chứng minh là interlock/E-stop độc lập hoặc bảo vệ quá dòng |
 | USB Logic Analyzer | 1 | OWNED / IN USE, đã quan sát dynamic/opposite-phase B; HIGH3.29V/LOW≈0.01V reported, topology chưa rõ |
-| Inline fuse và holder | 1 bộ được ghi nhận | OWNED / IN USE,3A trên dây dương gần pin; coordination/adequacy chưa đo |
+| Inline fuse và holder | Đã lắp trước M7.4 Stage B theo operator | Không gán rating3A từ mô tả cũ; type/location/coordination/dynamic adequacy chưa xác minh; trước Stage B chưa từng lắp |
 | Bulk electrolytic capacitor | 1 được ghi nhận | OWNED / IN USE,470µF/16V gần TB6612 VM/GND; transient response chưa đo |
 | ST-LINK | 1 | OWNED / IN USE trong các lượt SWD do vận hành thủ công |
 | Hand IMU MPU6050/GY-521 | Ít nhất1 theo D4.1 | OWNED / IN USE theo hardware mapping/calibration; không cần mua lại chỉ vì danh sách cũ chưa cập nhật |
@@ -53,7 +57,7 @@ hàng trước chuyển thành danh sách mua; không chọn model cảm biến 
 | Dây, terminal blocks/connectors và tụ dự phòng | STATUS UNVERIFIED | Bulk470µF/16V đã lắp không chứng minh đủ tồn kho/rating toàn mô hình |
 | Ốc, đai ốc, standoffs | STATUS UNVERIFIED | Kiểm kê theo gá/khung thực |
 | Bộ sạc Li-ion2S phù hợp | STATUS UNVERIFIED | Chưa có xác nhận sở hữu/tương thích; không mặc định LM2596 là bộ sạc |
-| Fuse dự phòng /giải pháp bảo vệ dòng bổ sung | STATUS UNVERIFIED | Fuse3A đã lắp; đánh giá phối hợp nguồn/dây/startup trước quyết định bổ sung, không mua lại mặc định |
+| Fuse dự phòng /giải pháp bảo vệ dòng bổ sung | STATUS UNVERIFIED | Fuse đã lắp trước Stage B; chọn bổ sung/thay sau đánh giá nguồn/dây/startup và rating thực tế |
 
 ## TO PURCHASE — nhu cầu bổ sung sau đối chiếu tồn kho
 
@@ -67,7 +71,7 @@ kho và không thay thế source-protection assessment:
 | Vật liệu chassis | Chốt kích thước theo hai bánh, caster và vị trí board/nguồn |
 | Cảm biến trước/sau đủ2 | Kiểm receipt/interface/vùng phủ rồi chọn model |
 | Hand IMU1 nếu thiếu | D4.1 đã có IMU; chỉ bổ sung khi kiểm kê cho thấy cần thay/thêm |
-| DC fuse + holder hoặc giải pháp bảo vệ quá dòng phù hợp | Đã lắp3A; không mua trùng, chỉ bổ sung/thay nếu đánh giá nguồn/dây/startup và phối hợp bảo vệ yêu cầu |
+| DC fuse + holder hoặc giải pháp bảo vệ quá dòng phù hợp | Đã lắp trước Stage B; kiểm rating/coordination và nguồn trước loaded/ground; không mặc định cần mua trùng |
 | Tụ điện phân470µF, rating≥16V | Đã lắp470µF/16V gần driver; kiểm số lượng/rating và nhu cầu trước bổ sung |
 | Dây nguồn mềm, dây tín hiệu, terminal blocks/connectors | Chọn tiết diện/rating, chiều dài/số lượng theo đường dòng và lắp đặt |
 | Ốc/đai ốc/standoffs | Theo bản gá/khung thực |
@@ -106,7 +110,7 @@ không giải phóng hoặc tái gán firmware pin/bus đang dùng trong task t�
 
 Pack supplier quảng cáo overcharge/overdischarge/short-circuit protection; không
 mô tả pack hoàn toàn không bảo vệ. Discharge overcurrent/threshold, continuous
-current và protection toàn đường motor chưa xác minh.3A inline fuse gần pin dương,
+current và protection toàn đường motor chưa xác minh. Fuse đã lắp trước M7.4 Stage B theo operator; M6–M7.3 và Stage A chưa có fuse;
 switch,470µF/16V near VM/GND được ghi nhận đã lắp trước powered commands; chưa đo
 fuse coordination/transient response hoặc chứng nhận bảo vệ toàn đường.
 Nguồn≈7V/6.8mA qua1kΩ trước đây và output5V không tải không chứng minh startup/

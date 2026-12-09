@@ -1,0 +1,16 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/wheel_odometry'
+./build/test
+CASE equal positive/negative/opposite/unequal measured displacement
+CASE reference/reset/duplicates and unwrapped multi-turn heading
+CASE invalid stale gaps order discontinuity latching and explicit recovery
+CASE checked arithmetic, counter/time wraps, finite accumulation
+CASE 100000 measured increments versus analytic reference
+PASS wheel_odometry: 5 cases / 200182 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+CASE equal positive/negative/opposite/unequal measured displacement
+CASE reference/reset/duplicates and unwrapped multi-turn heading
+CASE invalid stale gaps order discontinuity latching and explicit recovery
+CASE checked arithmetic, counter/time wraps, finite accumulation
+CASE 100000 measured increments versus analytic reference
+PASS wheel_odometry: 5 cases / 200182 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/wheel_odometry'
