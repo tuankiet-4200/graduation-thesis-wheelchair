@@ -1,0 +1,195 @@
+{
+  "classification": "Conditional Hardware PASS — Unloaded Bench, Encoder-derived Motion Verification",
+  "gate": "READY FOR CHECKPOINT REVIEW;no staging/commit authorization in F",
+  "branch": "feature/demo-runtime",
+  "HEAD": "9294c9953d1175d6d5cd53c6bac09caa99a1455a",
+  "proposed_commit_message": "M7.3 Differential drive and odometry conditional hardware pass",
+  "offline_checks": [
+    {
+      "command": [
+        "python3",
+        "docs/testing/evidence/M7_3E_A_VM_OFF/verify.py",
+        "--local"
+      ],
+      "exit_code": 0,
+      "output": "PASS offline M7.3E-A:4 unique trials,333 records,29 coherent snapshots,PI lifecycle/mapping/VM0 inhibition/STOP/ACK,final stationary and cumulative timing. No hardware access/build/regression/Git mutation."
+    },
+    {
+      "command": [
+        "python3",
+        "docs/testing/evidence/M7_3F_CLOSURE/verify.py",
+        "--local"
+      ],
+      "exit_code": 0,
+      "output": "PASS M7.3F offline:11 unique traces/1053 records (4 EA333+7 powered720),2 powered sessions,recovery24/24,final39/39,counts-to-angle/contributions/deadline/ACK. No hardware/build/Git mutation."
+    },
+    {
+      "command": [
+        "python3",
+        "tests/motion_bench/check_profile.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS M73 isolated2 profiles;19 original configs/sources/ioc and accepted8 MotionControl files unchanged;permission mismatch rejected"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/motion_controller/check_isolation.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS21 profile isolation:19 original configurations/ioc and8 accepted portable core files unchanged;MotionControl only in2 isolated M73 profiles"
+    }
+  ],
+  "expected_record_totals": {
+    "EA": 333,
+    "powered": 720,
+    "total": 1053,
+    "unique_traces": 11,
+    "powered_boot_sessions": 2
+  },
+  "firmware_behavior_modified": false,
+  "PI_tuning_startup_boost_added": false,
+  "build_or_comprehensive_regression_repeated": false,
+  "hardware_flash_reset_motion_commands_executed": false,
+  "stage_commit_push": false,
+  "M74_implemented": false,
+  "ground_motion_authorized": false,
+  "preservation": {
+    "entry_files": 3442,
+    "unchanged_entry_files": 3435,
+    "changed_existing_paths": [
+      "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+      "docs/testing/M7_3D_MOTION_BENCH_INTEGRATION.md",
+      "docs/testing/M7_3D_MOTION_HARDWARE_RUNBOOK.md",
+      "tests/motion_bench/check_profile.py",
+      "tests/motion_controller/check_isolation.py",
+      "PROJECT_STATUS.md",
+      "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+    ],
+    "IDE_bytes": 13935,
+    "IDE_sha256": "3197efdc687714d71dea9ebdc27a49778e54d1fab78b34e3eaa9bb3fee23a0e8",
+    "Git_index_unchanged_and_staged_diff_empty": true,
+    "historical_working_artifacts_unchanged": 173,
+    "original_acquisition_files": 2206,
+    "original_acquisition_bytes": 9048689,
+    "local_original_manifest": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/m73f_closure_20261209/acquisitions_manifest.json",
+    "local_original_manifest_sha256": "57ebe065e7e08839fe888d384e53fb2483c2b4f60695ec58c546a5f84f8a59fb",
+    "old_evidence_manifests": [
+      {
+        "archive": "M7_3BC_MOTION_ODOMETRY_CORE",
+        "manifest": "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs_manifest.json",
+        "manifest_sha256": "6301266614b71cea04c17f85def8b55584510bfac1d8da9a794781d46801ab9e",
+        "original_evidence_files_unchanged": 54
+      },
+      {
+        "archive": "M7_3D_MOTION_BENCH",
+        "manifest": "docs/testing/evidence/M7_3D_MOTION_BENCH/manifest.json",
+        "manifest_sha256": "3c34e0b9c9032b6cfdda7b82d65e236a80ddb9cfbd3272812aa6dad36e5d1ac2",
+        "original_evidence_files_unchanged": 136
+      },
+      {
+        "archive": "M7_3E_A_VM_OFF",
+        "manifest": "docs/testing/evidence/M7_3E_A_VM_OFF/manifest.json",
+        "manifest_sha256": "f6da3461bbb97274d73e4182ab3ca44844ded633e4c07b3e82667158e3393dec",
+        "original_evidence_files_unchanged": 43
+      }
+    ],
+    "historical_source_evolution": [
+      {
+        "historical_source_manifest": "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/source_manifest.json",
+        "current_paths_evolved": [
+          "PROJECT_STATUS.md",
+          "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+          "tests/motion_controller/check_isolation.py"
+        ],
+        "interpretation": "Expected approved M73 geometry/tests and subsequent documentation or stable-baseline checker evolution. Original historical manifest/evidence bytes unchanged;not silently rewritten."
+      },
+      {
+        "historical_source_manifest": "docs/testing/evidence/M7_3D_MOTION_BENCH/source_manifest.json",
+        "current_paths_evolved": [
+          "PROJECT_STATUS.md",
+          "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+          "docs/testing/M7_3D_MOTION_BENCH_INTEGRATION.md",
+          "docs/testing/M7_3D_MOTION_HARDWARE_RUNBOOK.md",
+          "firmware/stm32_controller/M73MotionBench/Inc/m73_geometry_config.h",
+          "tests/motion_bench/Makefile",
+          "tests/motion_bench/README.md",
+          "tests/motion_bench/check_profile.py",
+          "tests/motion_bench/test_bench.c",
+          "tests/motion_bench/test_helper.py",
+          "tests/motion_controller/check_isolation.py"
+        ],
+        "interpretation": "Expected approved M73 geometry/tests and subsequent documentation or stable-baseline checker evolution. Original historical manifest/evidence bytes unchanged;not silently rewritten."
+      }
+    ]
+  },
+  "checker_fix": {
+    "paths": [
+      "tests/motion_bench/check_profile.py",
+      "tests/motion_controller/check_isolation.py"
+    ],
+    "reason": "Moving HEAD becomes21 profiles after M73 commit;pin only old-profile baseline to accepted M72 commit to preserve meaningful19-profile isolation checks. Firmware unchanged;both targeted checks PASS."
+  },
+  "updated_document_and_checker_files": [
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "8c34905e438ef8d85b692a552cdce0f5a6bf305623d7c1d0b021496b872284e8"
+    },
+    {
+      "path": "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+      "sha256": "b384bc48ebd50126a671a3d57a9bee7ba3ecc4bf9b5e9795739f503321b6e470"
+    },
+    {
+      "path": "docs/testing/M7_3D_MOTION_BENCH_INTEGRATION.md",
+      "sha256": "5c45d68c0a30b08b299520061d17ebb8057b86ec1eb015c009ddc5551fdc3096"
+    },
+    {
+      "path": "docs/testing/M7_3D_MOTION_HARDWARE_RUNBOOK.md",
+      "sha256": "90ed87d910a20b8421f3430015d6b73cef188423ededa2b441ba021214d93178"
+    },
+    {
+      "path": "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+      "sha256": "83247efc96f632b6a61e2043cac358ec11a567c879de7a8330c68da3df9a17e6"
+    },
+    {
+      "path": "tests/motion_bench/check_profile.py",
+      "sha256": "b9391cc75f55a8a8f784bef79fdc2271c8d4a6350876961626d31af5d996a691"
+    },
+    {
+      "path": "tests/motion_controller/check_isolation.py",
+      "sha256": "666827fc2daf5067aef4796c6021729924f22f9905a901500b978572fe1438d1"
+    },
+    {
+      "path": "docs/testing/M7_3F_FINAL_VERIFICATION.md",
+      "sha256": "e1e06514a0f549294e1f6678f7cb66ec1a495643349cb89f284166d13056a1cf"
+    }
+  ],
+  "whitespace_PASS": true,
+  "checkpoint_inclusion_recommendation": {
+    "include": [
+      "Approved M73 MotionControl/M73MotionBench sources,isolated profile config/ignore additions",
+      "Relevant tests/checkers and tools/m73_motion.py",
+      "Current design/status/roadmap/bench/closure documentation",
+      "Required accepted source/build verification manifests and compact evidence dependencies",
+      "Existing immutable E-A candidate plus new compact F evidence/CSVs/verifier"
+    ],
+    "exclude": [
+      "Unrelated .settings/language.settings.xml",
+      "Ignored durable local acquisitions/ELF/BIN/build outputs/caches/intermediate read and CLI files",
+      "Repetitive automatically generated software/audit logs unless specifically selected at final allowlist review"
+    ],
+    "review_note": "No blanket git add. F preserves pre-existing uncommitted A-D audit files rather than deleting/reorganizing them. Review complete M73 checkpoint allowlist and links before authorization;this F delta is not the entire checkpoint allowlist."
+  },
+  "remaining_ground_gate": [
+    "M74 bounded startup/no-motion and appropriate wheel mismatch monitoring",
+    "global safe shutdown and explicit recovery/rearm",
+    "source transient/current/loaded assessment",
+    "effective ground geometry/independent orientation validation"
+  ],
+  "physical_full_turn_automatic_stop_operator_confirmation": "NOT explicitly supplied;do not invent",
+  "errors_or_unexplained_evidence_discrepancies": [],
+  "final_Git_status_counts": {
+    " M": 12,
+    "??": 354
+  }
+}

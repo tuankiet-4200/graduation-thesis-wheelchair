@@ -1,11 +1,40 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 08/12/2026
+**Last updated:** 09/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
-Control, Single and Dual Motor, Unloaded Bench)**. M7.2D final validation complete;
-**checkpoint pending commit at staged review**. No startup reliability, loaded
-tracking, ground-motion safety or production integration acceptance is implied.
+**Current focus:** **M7.3 CLOSED — Conditional Hardware PASS — Unloaded Bench,
+Encoder-derived Motion Verification.** M7.3F checkpoint review approved;checkpoint
+commit authorized. Historical phase reports retain their pre-commit review status.
+[Final verification/readiness](docs/testing/M7_3F_FINAL_VERIFICATION.md),
+[1053-record thesis data](docs/testing/evidence/M7_3F_CLOSURE/timeseries.csv),
+[reproducible metrics](docs/testing/evidence/M7_3F_CLOSURE/verification.json).
+Eleven unique hardware traces:4 VM-OFF/333 records preserved and7 powered/720 records
+across2 MCU boot sessions. P1-G1 verifies500ms deadline shutdown,TIMEOUT5/FAULT7,
+fault512;it is not active-STOP success. Operator VM-disconnected software reset
+recovery24/24 PASS;no external runtime fault-clear command exists. P2-G1..G4 verify
+forward/backward/short pivots with STOP. Full LEFT/RIGHT crossed encoder-derived90°
+automatically at1842/1833ms and settled at+93.2946°/−93.2486°,overshoot3.2946°/3.2486°.
+Each wheel meets50% contribution at crossing/final. Final safety39/39 PASS;trace6
+COMPLETED is preserved despite later live STOPPED,position−56/+93 stable for3005ms.
+Encoder-derived angle is not independently measured physical vehicle orientation;
+physical automatic-stop confirmation has not explicitly been supplied. One full
+trial/direction,no statistical repeatability or ground/loaded accuracy claim.
+A reaches signed5RPM later than B in5/7 trials;startup mismatch/root cause and M7.2
+one-wheel failure remain unresolved. No early no-motion/startup protection yet.
+Before ground motion require M7.4 bounded startup/no-motion/mismatch monitoring,
+global shutdown,explicit recovery/rearm and source/loaded assessment. M7.4 NOT
+IMPLEMENTED;no ground motion authorized. Effective rolling geometry uncalibrated.
+Powered track0.120m operator-measured;43mm/1400CPR nominal;Logic0.172m synthetic.
+Exact archived Logic/Powered ELF/BINs unchanged;F offline only,no firmware tuning,
+build or hardware commands. Compact evidence plus full local acquisitions retained.
+Production integration,source dynamics,Gen12 and WCET/peak-stack limits remain.
+M7.3 checkpoint commit approved;no push authorized. M7.4 remains pending.
+
+**Last closed checkpoint:** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
+Control, Single and Dual Motor, Unloaded Bench)**, commit
+`9294c9953d1175d6d5cd53c6bac09caa99a1455a`. M7.2D validation completed before commit.
+No startup reliability, loaded tracking, ground-motion safety or production
+integration acceptance is implied.
 30 host suites pass normal and ASan/UBSan targets (PI additionally
 float-cast-overflow); all 19 STM32 profiles build with zero errors/warnings.
 All 17 pre-existing and both M7.2 loadable images match accepted baselines.
@@ -20,7 +49,8 @@ Gen12 B672 at the trace tail versus B670 in a later capture remains an unexplain
 claim. Kp=4, Ki=10, target magnitude=30 RPM and cap=200 permille remain unchanged.
 Before powered ground motion require startup mitigation, bounded no-motion/mismatch
 monitoring, global shutdown and explicit recovery/rearm plus source/loaded assessment;
-these remain pending. No M7.3/M7.4 implementation or ground-motion authorization.
+these remain pending. M7.3B+C remains the accepted portable core; M7.3D adds isolated motion profiles
+without M7.4/production integration or ground-motion authorization.
 Historical reports/originals are unchanged. M7.1A's 862 embedded originals verify;
 the optional comparison to their unavailable /tmp duplicate sources cannot pass.
 Scoped archive-local rules expose exactly 668 official C-B/C-C RAM BINs; generic
@@ -87,7 +117,7 @@ STM32F407 retains final authority over motion permission and motor control.
 
 **Protocol:** Bidirectional Grant/Epoch, Task 01 Revision 2.
 
-**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS; M7.2 Conditional Hardware PASS for single/dual unloaded PI; M7.2D validation complete, checkpoint pending commit; startup/production/M8–M10 pending):** Dual Encoder
+**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS; M7.2 Conditional Hardware PASS for single/dual unloaded PI; M7.2 CLOSED at 9294c99; M7.3 isolated STM32 motion/encoder bench conditionally verified; production/M7.4/M8–M10 pending):** Dual Encoder
 Acquisition → Calibration → Speed Estimation → Dual PI → Differential Drive;
 wheel-based odometry and Motion Fault Monitor use the two drive encoders. The
 monitor reports faults into the existing Safety FSM to STOP/inhibit both outputs;
@@ -193,8 +223,13 @@ protection adequacy remains unverified; existing source-protection gate stays.
 | M6.4B — Dual VM-OFF bench | CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders | Eight logical command terminal states, independent A/B0→4→0; post-command4/4, final STOP; no real B or dual-power acceptance |
 | M6.4C — Powered dual motor + real encoders | Conditional Hardware PASS | Eight electrical combinations across phases; A-only before B TIM3, six later combinations both real encoders; signed wraps/terminal STOP, not active-motion STOP or full model acceptance |
 | M7.1 — Encoder calibration & speed estimation | CONDITIONAL HARDWARE PASS | M7.1A retained; B host/build; C-A stationary PASS;12 accepted individual C-B trials, active STOP/coasting and final stationary audit PASS; independent RPM/precision CPR and power/latency limits remain |
-| M7.2 | Conditional Hardware PASS — Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench | M7.2D validation complete; checkpoint pending commit at staged review; Gen9 startup failure/Gen12 discrepancy retained; loaded/ground/production unverified |
-| M7.3 /M7.4 | PLANNED — not implemented | Differential drive/wheel odometry → Motion Fault Monitor |
+| M7.2 | Conditional Hardware PASS — Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench | CLOSED at 9294c995; Gen9 startup failure/Gen12 discrepancy retained; loaded/ground/production unverified |
+| M7.3A | DESIGN REVIEW APPROVED | Baseline design preserved; actual B+C APIs/decisions recorded in appendix |
+| M7.3B+C | CODE/HOST VERIFIED — APPROVED | Four portable modules, normal/sanitizer regressions and Cortex-M4F compile; subsequent isolated integration and hardware scope below |
+| M7.3D | CODE/HOST/BUILD VERIFIED — APPROVED | Two isolated profiles; 21 builds and 19 historical BIN identities preserved |
+| M7.3E-A | VM-OFF Hardware PASS | Stationary feedback/logical motion only; 4 traces/333 records; no physical motion or independent PWM/STBY measurement |
+| M7.3 CLOSED (E/F) | Conditional Hardware PASS — Unloaded Bench, Encoder-derived Motion Verification | 11 traces/1053 records; deadline/reset/STOP/encoder-based90°/final safety verified; physical orientation, startup/root cause and loaded/ground limits retained |
+| M7.4 | PLANNED — not implemented | Mandatory bounded startup/no-motion/mismatch monitoring, global shutdown and explicit recovery/rearm before ground motion |
 | M8 /M9 /M10 | PLANNED — not implemented | Front/rear obstacle monitoring → full integration → system validation |
 | Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; production PI/odometry integration remains open |
 

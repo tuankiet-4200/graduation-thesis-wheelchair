@@ -1,0 +1,1092 @@
+{
+  "classification": "Conditional Hardware PASS — Unloaded Bench, Encoder-derived Motion Verification",
+  "date": "2026-12-09",
+  "baseline_HEAD": "9294c9953d1175d6d5cd53c6bac09caa99a1455a",
+  "branch": "feature/demo-runtime",
+  "archive": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1",
+  "local_original_manifest": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/m73f_closure_20261209/acquisitions_manifest.json",
+  "local_original_manifest_sha256": "57ebe065e7e08839fe888d384e53fb2483c2b4f60695ec58c546a5f84f8a59fb",
+  "original_files": 2206,
+  "original_bytes": 9048689,
+  "EA": {
+    "directory": "docs/testing/evidence/M7_3E_A_VM_OFF",
+    "manifest_sha256": "f6da3461bbb97274d73e4182ab3ca44844ded633e4c07b3e82667158e3393dec",
+    "verifier_sha256": "1de58fe63645a5d67dbd867ce636c430b70fbc3072a5fb46132bf461d48ca016",
+    "trace_count": 4,
+    "record_count": 333
+  },
+  "firmware": {
+    "logic": {
+      "ELF": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.elf",
+      "ELF_sha256": "696631a60c0ecf4523d684da18b9ca42af097476bcec5efc1455a00ec6414f8b",
+      "ELF_bytes": 1246084,
+      "BIN": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.bin",
+      "BIN_sha256": "364b4258a52426f96e16120e28ed4a00ea7e8c0dec64d7c85406123433d09788",
+      "BIN_bytes": 25860,
+      "text_data_bss": [
+        25848,
+        12,
+        90360
+      ],
+      "geometry": {
+        "diameter_right_m": 0.043,
+        "diameter_left_m": 0.043,
+        "track_m": 0.172,
+        "turn_reserve_ms": 500.0,
+        "cpr_right": 1400,
+        "cpr_left": 1400,
+        "kind": 1,
+        "confirmed": 0,
+        "measured_mask": 0,
+        "revision": 1,
+        "reserved0": 0,
+        "reserved1": 0,
+        "numeric_valid": true,
+        "powered_ready": false,
+        "minimum_turn_ms": 2500,
+        "calibration_claim": "Provenance flags/operator configuration only,not independent hardware calibration"
+      },
+      "symbols_hex": {
+        "g_m73_geometry": "0x80064a8",
+        "g_m73_input": "0x20014368",
+        "g_m73_snapshot": "0x20013fc8",
+        "g_m73_snapshot_request": "0x20013fc0",
+        "g_m73_status": "0x20014198",
+        "g_m73_trace": "0x20000030"
+      },
+      "ABI_sizes": {
+        "status": 464,
+        "record": 272,
+        "trace": 81808,
+        "geometry": 64,
+        "mailbox": 24
+      },
+      "old_BIN_sha256": "364b4258a52426f96e16120e28ed4a00ea7e8c0dec64d7c85406123433d09788",
+      "old_ELF_sha256": "68d88f028b1f96f3ede12bd1b4168d7685f8428a430781bfabc4a6593574a1f1",
+      "BIN_matches_approved_D": true,
+      "ELF_matches_approved_D": false,
+      "compiler_largest_frames": [
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:268:6:m73_bench_init",
+          "bytes": 232,
+          "kind": "static,ignoring_inline_asm"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:201:13:record_status",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_odometry.c:70:15:wheel_odometry_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_feedback.c:14:6:wheel_feedback_normalize",
+          "bytes": 168,
+          "kind": "static"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:309:6:m73_bench_step",
+          "bytes": 136,
+          "kind": "static,ignoring_inline_asm"
+        }
+      ],
+      "double_helpers": [
+        "08000ae0 0000009e T __aeabi_d2f",
+        "08000aa0 00000040 T __aeabi_d2uiz",
+        "080001d4 00000276 T __aeabi_dadd",
+        "08000a10 00000012 T __aeabi_dcmpeq",
+        "08000a4c 00000012 T __aeabi_dcmpge",
+        "08000a60 00000012 T __aeabi_dcmpgt",
+        "08000a38 00000012 T __aeabi_dcmple",
+        "08000a24 00000012 T __aeabi_dcmplt",
+        "08000a74 0000002c T __aeabi_dcmpun",
+        "08000794 000001d0 T __aeabi_ddiv",
+        "08000540 00000254 T __aeabi_dmul",
+        "080001c8 T __aeabi_drsub",
+        "080001d0 0000027a T __aeabi_dsub",
+        "080004e4 0000005a T __aeabi_l2d"
+      ],
+      "inspect_command": [
+        "/usr/bin/python3",
+        "tools/m73_motion.py",
+        "inspect",
+        "--profile",
+        "logic",
+        "--elf",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.elf"
+      ]
+    },
+    "powered": {
+      "ELF": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.elf",
+      "ELF_sha256": "7573c507723e712835df0bf50bf3d59f3252308f68c5934249e03194e63e9ecc",
+      "ELF_bytes": 1246632,
+      "BIN": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.bin",
+      "BIN_sha256": "51d0f13e5e19ddb3a5ef88c4b75e33c939849ef4906f799d58a931f71dc9556a",
+      "BIN_bytes": 26044,
+      "text_data_bss": [
+        26032,
+        12,
+        90360
+      ],
+      "geometry": {
+        "diameter_right_m": 0.043,
+        "diameter_left_m": 0.043,
+        "track_m": 0.12,
+        "turn_reserve_ms": 500.0,
+        "cpr_right": 1400,
+        "cpr_left": 1400,
+        "kind": 2,
+        "confirmed": 1,
+        "measured_mask": 1,
+        "revision": 2,
+        "reserved0": 0,
+        "reserved1": 0,
+        "numeric_valid": true,
+        "powered_ready": true,
+        "minimum_turn_ms": 1896,
+        "calibration_claim": "Provenance flags/operator configuration only,not independent hardware calibration"
+      },
+      "symbols_hex": {
+        "g_m73_geometry": "0x8006560",
+        "g_m73_input": "0x20014368",
+        "g_m73_snapshot": "0x20013fc8",
+        "g_m73_snapshot_request": "0x20013fc0",
+        "g_m73_status": "0x20014198",
+        "g_m73_trace": "0x20000030"
+      },
+      "ABI_sizes": {
+        "status": 464,
+        "record": 272,
+        "trace": 81808,
+        "geometry": 64,
+        "mailbox": 24
+      },
+      "old_BIN_sha256": "dc760aaa27f0a71b343c1c44d0dd361e7052e81682861644dab5ebbb74d0cdc6",
+      "old_ELF_sha256": "6af39c174c67075a5ffd215a1c2d6dfb67e582e19f91871c0b588c42368cb6e6",
+      "BIN_matches_approved_D": false,
+      "ELF_matches_approved_D": false,
+      "compiler_largest_frames": [
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:268:6:m73_bench_init",
+          "bytes": 232,
+          "kind": "static,ignoring_inline_asm"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:201:13:record_status",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_odometry.c:70:15:wheel_odometry_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_feedback.c:14:6:wheel_feedback_normalize",
+          "bytes": 168,
+          "kind": "static"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:309:6:m73_bench_step",
+          "bytes": 136,
+          "kind": "static,ignoring_inline_asm"
+        }
+      ],
+      "double_helpers": [
+        "08000ae0 0000009e T __aeabi_d2f",
+        "08000aa0 00000040 T __aeabi_d2uiz",
+        "080001d4 00000276 T __aeabi_dadd",
+        "08000a10 00000012 T __aeabi_dcmpeq",
+        "08000a4c 00000012 T __aeabi_dcmpge",
+        "08000a60 00000012 T __aeabi_dcmpgt",
+        "08000a38 00000012 T __aeabi_dcmple",
+        "08000a24 00000012 T __aeabi_dcmplt",
+        "08000a74 0000002c T __aeabi_dcmpun",
+        "08000794 000001d0 T __aeabi_ddiv",
+        "08000540 00000254 T __aeabi_dmul",
+        "080001c8 T __aeabi_drsub",
+        "080001d0 0000027a T __aeabi_dsub",
+        "080004e4 0000005a T __aeabi_l2d"
+      ],
+      "inspect_command": [
+        "/usr/bin/python3",
+        "tools/m73_motion.py",
+        "inspect",
+        "--profile",
+        "powered",
+        "--elf",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.elf"
+      ]
+    }
+  },
+  "powered_snapshots": [
+    {
+      "label": "powered_boot1_boot",
+      "session": "powered_boot1",
+      "raw": "snapshots/powered_boot1_boot.raw",
+      "source": "acquisitions/m73_powered_boot_dp5wnhzp/boot.bin",
+      "snapshot_id": 1,
+      "sha256": "d9d9c172529e9f6d0a2af2a68d09d75b940e9824860a1236b5376544c53a37f9"
+    },
+    {
+      "label": "powered_boot2_recovery_boot",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_recovery_boot.raw",
+      "source": "acquisitions/m73_powered_boot_zswwdzz7/boot.bin",
+      "snapshot_id": 1,
+      "sha256": "a487fce6aa767a7e9bc80e7f00198f76fab4136e17337562d48026407211f7d0"
+    },
+    {
+      "label": "powered_boot2_recovery_capture",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_recovery_capture.raw",
+      "source": "acquisitions/m73_powered_capture_ht988v0r/capture.bin",
+      "snapshot_id": 2,
+      "sha256": "ddda482ddd141761c028f8707f4180d3a0c4a3810991a0f3708800ef75349c18"
+    },
+    {
+      "label": "p1-g1_forward_before",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_before.raw",
+      "source": "acquisitions/m73_powered_FORWARD_9u4czyht/before.bin",
+      "snapshot_id": 5,
+      "sha256": "9ab206ede5801565e9645299b114b4e1dd5373ca1e903dcda982d73319769422"
+    },
+    {
+      "label": "p1-g1_forward_armed",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_armed.raw",
+      "source": "acquisitions/m73_powered_FORWARD_9u4czyht/armed.bin",
+      "snapshot_id": 6,
+      "sha256": "cb9b0887d41ddd3c2a9f2870cccd5a3c58f65408016befa36f95627a2a32f1bf"
+    },
+    {
+      "label": "p1-g1_forward_active",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_active.raw",
+      "source": "acquisitions/m73_powered_FORWARD_9u4czyht/observe_01.bin",
+      "snapshot_id": 7,
+      "sha256": "c521211a04be5854a4b7228702d5a9e336e112a969ee0f04c474925d1f276db0"
+    },
+    {
+      "label": "p1-g1_forward_after_stop_attempt",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_after_stop_attempt.raw",
+      "source": "acquisitions/m73_powered_FORWARD_9u4czyht/active_stop_after.bin",
+      "snapshot_id": 8,
+      "sha256": "9d24072c697cc7a1239a2b4f7e0c0dc52b7c607d4f4fe42ccedc1505e6c7189d"
+    },
+    {
+      "label": "p1-g1_forward_final",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_final.raw",
+      "source": "acquisitions/m73_powered_capture_ws4xbk5c/capture.bin",
+      "snapshot_id": 10,
+      "sha256": "3c5f0c593b8b5382d7cf49d3c9af12ecb9820550684911273a248901824b9e4e"
+    },
+    {
+      "label": "p1-g1_forward_ack",
+      "session": "powered_boot1",
+      "raw": "snapshots/p1-g1_forward_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_hlmh38fw/trace_ack_after.bin",
+      "snapshot_id": 11,
+      "sha256": "7c871fc9f52bea122f3da6107d480c29183619dcf3aa4ccaca8679d97a7f7368"
+    },
+    {
+      "label": "p2-g1_forward_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_before.raw",
+      "source": "acquisitions/m73_powered_FORWARD_g12rq462/before.bin",
+      "snapshot_id": 4,
+      "sha256": "b714db832dc2f2401f7cc36b896f4f454bfaf42abfee6f6f6f5521eccfea064f"
+    },
+    {
+      "label": "p2-g1_forward_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_armed.raw",
+      "source": "acquisitions/m73_powered_FORWARD_g12rq462/armed.bin",
+      "snapshot_id": 5,
+      "sha256": "77fb485544dcd5076e0cc286fa59a7ee4ea579ea4727efa956237273526cf325"
+    },
+    {
+      "label": "p2-g1_forward_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_active.raw",
+      "source": "acquisitions/m73_powered_FORWARD_g12rq462/observe_01.bin",
+      "snapshot_id": 6,
+      "sha256": "98372d97cd4b61250960e3a9899ddf0a2daef356d8b457a02b4f4ee0080921ee"
+    },
+    {
+      "label": "p2-g1_forward_after_stop_attempt",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_after_stop_attempt.raw",
+      "source": "acquisitions/m73_powered_FORWARD_g12rq462/active_stop_after.bin",
+      "snapshot_id": 7,
+      "sha256": "466312b05e4c7d52630946d637abb216585d65513b549a25097d14f8bea7c3e8"
+    },
+    {
+      "label": "p2-g1_forward_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_final.raw",
+      "source": "acquisitions/m73_powered_capture_4dcau17c/capture.bin",
+      "snapshot_id": 9,
+      "sha256": "e7068efac183870777b61b49dc8c1fb82841bebc71b43bbbc3e557d5db950b99"
+    },
+    {
+      "label": "p2-g1_forward_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g1_forward_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_hh5vgva2/trace_ack_after.bin",
+      "snapshot_id": 10,
+      "sha256": "96b9212594de0811ea6a9f739d01f6d99e0c0bf59eb85a967110c3019f43a9b1"
+    },
+    {
+      "label": "p2-g2_backward_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_before.raw",
+      "source": "acquisitions/m73_powered_BACKWARD_q1rjzy5q/before.bin",
+      "snapshot_id": 12,
+      "sha256": "5a552fa6e78ca23da0cb4131b81616a8463b5a4210e391d0d389a6fa180f143a"
+    },
+    {
+      "label": "p2-g2_backward_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_armed.raw",
+      "source": "acquisitions/m73_powered_BACKWARD_q1rjzy5q/armed.bin",
+      "snapshot_id": 13,
+      "sha256": "a5cad88ef68d9f2af5203db9ce0c54003fb41708ef2d9e6c15f7dafce3a7fe62"
+    },
+    {
+      "label": "p2-g2_backward_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_active.raw",
+      "source": "acquisitions/m73_powered_BACKWARD_q1rjzy5q/observe_01.bin",
+      "snapshot_id": 14,
+      "sha256": "d5cd5827c8062080776eb71701ea416e5409c37322f257bbf8e145be5271cfbb"
+    },
+    {
+      "label": "p2-g2_backward_after_stop_attempt",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_after_stop_attempt.raw",
+      "source": "acquisitions/m73_powered_BACKWARD_q1rjzy5q/active_stop_after.bin",
+      "snapshot_id": 15,
+      "sha256": "51bdd2c71e8d8a98587debf454b9192bcb455b7de54659f185a4aa18a1d5ea22"
+    },
+    {
+      "label": "p2-g2_backward_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_final.raw",
+      "source": "acquisitions/m73_powered_capture_g98_0rt_/capture.bin",
+      "snapshot_id": 17,
+      "sha256": "d6905e2ddb91bd14213d34077512bfd292578806b899ab183af1c51a41be5a77"
+    },
+    {
+      "label": "p2-g2_backward_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g2_backward_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_pph21mc5/trace_ack_after.bin",
+      "snapshot_id": 18,
+      "sha256": "a4ef8682024fccca37340b0b01c77e5504618f6ec1714ce071f2ab0a70e39b77"
+    },
+    {
+      "label": "p2-g3_turn_left_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_before.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_ym3ycpl7/before.bin",
+      "snapshot_id": 20,
+      "sha256": "e7dd7314bb6610b55c3c5b383bdcc70513788ec8e8c0cfc0e18b8b16a323b237"
+    },
+    {
+      "label": "p2-g3_turn_left_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_armed.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_ym3ycpl7/armed.bin",
+      "snapshot_id": 21,
+      "sha256": "1b3b4812a63270cbc695a113eb36209134b0b0b4715ef747b361b48a0c72ff6d"
+    },
+    {
+      "label": "p2-g3_turn_left_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_active.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_ym3ycpl7/observe_01.bin",
+      "snapshot_id": 22,
+      "sha256": "5246252049151c4ba1637f97232c25853e8816f5b6af7cfa7748bd23213815bc"
+    },
+    {
+      "label": "p2-g3_turn_left_after_stop_attempt",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_after_stop_attempt.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_ym3ycpl7/active_stop_after.bin",
+      "snapshot_id": 23,
+      "sha256": "daea38b780375391aa7da792280071914366c8a79bf5b615793d82405081e44c"
+    },
+    {
+      "label": "p2-g3_turn_left_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_final.raw",
+      "source": "acquisitions/m73_powered_capture_65osulse/capture.bin",
+      "snapshot_id": 25,
+      "sha256": "e33a47cb6ff772ecfbd07fca5600404ed421e46753a61842c06e0c52eabd4378"
+    },
+    {
+      "label": "p2-g3_turn_left_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g3_turn_left_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_u6g59pmi/trace_ack_after.bin",
+      "snapshot_id": 26,
+      "sha256": "43ce27082657f5241871211ed95e8c97533e342b93845c425e7b94ecc81bd000"
+    },
+    {
+      "label": "p2-g4_turn_right_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_before.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_kozth1xr/before.bin",
+      "snapshot_id": 28,
+      "sha256": "1b21dffcb3ccac996d6884804bf3673f1b879ec9283cd1f36f892533266d7cf1"
+    },
+    {
+      "label": "p2-g4_turn_right_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_armed.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_kozth1xr/armed.bin",
+      "snapshot_id": 29,
+      "sha256": "f47271ac489c231605e931ee4e1d6b7cb3c04924cdb544eb16364a033fe62642"
+    },
+    {
+      "label": "p2-g4_turn_right_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_active.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_kozth1xr/observe_01.bin",
+      "snapshot_id": 30,
+      "sha256": "216640bf65bfafa6d17c4c012f5100e7fbd62078bfa5f2f8058be8c36b823c83"
+    },
+    {
+      "label": "p2-g4_turn_right_after_stop_attempt",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_after_stop_attempt.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_kozth1xr/active_stop_after.bin",
+      "snapshot_id": 31,
+      "sha256": "293e1edc42807f61f6d565bbfba6a4c437c4c2b483b07f2a2cb4b2a1cf9bf628"
+    },
+    {
+      "label": "p2-g4_turn_right_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_final.raw",
+      "source": "acquisitions/m73_powered_capture_9dakuyp6/capture.bin",
+      "snapshot_id": 33,
+      "sha256": "0735860cd322767ae83001e8962972f2383dd442360960c638b001653df19169"
+    },
+    {
+      "label": "p2-g4_turn_right_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g4_turn_right_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_talg08h6/trace_ack_after.bin",
+      "snapshot_id": 34,
+      "sha256": "1f9c76ae7fa83be3070cf386affe2321e1cbe86d5f7422863d54e64ac87a8566"
+    },
+    {
+      "label": "p2-g5_turn_left_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_before.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_74fdzxb_/before.bin",
+      "snapshot_id": 36,
+      "sha256": "ce3667b460122e1c70d8cb115ecd6a1944122f07cc3c07a6ceb0ff6a009ce77b"
+    },
+    {
+      "label": "p2-g5_turn_left_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_armed.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_74fdzxb_/armed.bin",
+      "snapshot_id": 37,
+      "sha256": "dea9ad90a341e540cc768dea502f3e4a51bd633e749666dbf1cc6411398d11bd"
+    },
+    {
+      "label": "p2-g5_turn_left_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_active.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_74fdzxb_/observe_01.bin",
+      "snapshot_id": 38,
+      "sha256": "41de2a489ced394faf0d5521d60c48da0abec07643051855df63fc97e246c38d"
+    },
+    {
+      "label": "p2-g5_turn_left_active_2",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_active_2.raw",
+      "source": "acquisitions/m73_powered_TURN_LEFT_74fdzxb_/observe_02.bin",
+      "snapshot_id": 39,
+      "sha256": "e78a791cc0461a722c3e02e65f23e8376b82bd26a8adf4d11fbc3941314d7b82"
+    },
+    {
+      "label": "p2-g5_turn_left_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_final.raw",
+      "source": "acquisitions/m73_powered_capture_3qp1t4g1/capture.bin",
+      "snapshot_id": 40,
+      "sha256": "cf3fb98d8bdedd1ebe2e1645f49cbaced460d8c440a1b4fa01aa1bc6dddcfaba"
+    },
+    {
+      "label": "p2-g5_turn_left_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g5_turn_left_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_t3dp0r15/trace_ack_after.bin",
+      "snapshot_id": 41,
+      "sha256": "e14be03678f283d7fc12a176c9fe50981fc02cff10a8f32ee5f72d2d8fd83c38"
+    },
+    {
+      "label": "p2-g6_turn_right_before",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g6_turn_right_before.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_1smusny6/before.bin",
+      "snapshot_id": 43,
+      "sha256": "db65c1245a935827c328f92e9839527aaf9d292d9f141298396902caa919c1eb"
+    },
+    {
+      "label": "p2-g6_turn_right_armed",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g6_turn_right_armed.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_1smusny6/armed.bin",
+      "snapshot_id": 44,
+      "sha256": "a09421084146e21207e045a97c502193ee2109b20c9b3e4583b97a36df99d4cc"
+    },
+    {
+      "label": "p2-g6_turn_right_active",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g6_turn_right_active.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_1smusny6/observe_01.bin",
+      "snapshot_id": 45,
+      "sha256": "17c4e457f7baddf267cd32b22280d54ce6e54481e400ae56493aec5fae3d8ff4"
+    },
+    {
+      "label": "p2-g6_turn_right_active_2",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g6_turn_right_active_2.raw",
+      "source": "acquisitions/m73_powered_TURN_RIGHT_1smusny6/observe_02.bin",
+      "snapshot_id": 46,
+      "sha256": "478f1a851d34643e10ceba3c5c670e2c9ab6fcfc29f68455484e43ce9b3b73b2"
+    },
+    {
+      "label": "p2-g6_turn_right_final",
+      "session": "powered_boot2",
+      "raw": "snapshots/p2-g6_turn_right_final.raw",
+      "source": "acquisitions/m73_powered_capture_1oz6ocgr/capture.bin",
+      "snapshot_id": 47,
+      "sha256": "1c9d46f9ed4c8f4764a5deb4e063259dc18bac7dba5b0450b47c6d03cc1734e6"
+    },
+    {
+      "label": "powered_boot2_final_stop",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_final_stop.raw",
+      "source": "acquisitions/m73_powered_stop_yd2i04fe/stop_after.bin",
+      "snapshot_id": 48,
+      "sha256": "647a70da0196da8e3295dc5dda5032f0a0d6ae711cc925f488ac3213fd6b84e6"
+    },
+    {
+      "label": "powered_boot2_final_ack",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_final_ack.raw",
+      "source": "acquisitions/m73_powered_ack-trace_l5fulit4/trace_ack_after.bin",
+      "snapshot_id": 49,
+      "sha256": "1fddde4689eec48d2be758da6b9a423898b79596e36c82e1ef13e83f3ee23004"
+    },
+    {
+      "label": "powered_boot2_final_50",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_final_50.raw",
+      "source": "acquisitions/m73_powered_capture_2ikwvo0x/capture.bin",
+      "snapshot_id": 50,
+      "sha256": "ca6139f6a4fb44215182cc16cd900490eca2fc6719040291fb90eaf41953b6a3"
+    },
+    {
+      "label": "powered_boot2_final_51",
+      "session": "powered_boot2",
+      "raw": "snapshots/powered_boot2_final_51.raw",
+      "source": "acquisitions/m73_powered_capture_498l7_0h/capture.bin",
+      "snapshot_id": 51,
+      "sha256": "dd0a0c3b8a6e821675a4ec281670c05708910fde4ac7149eae400aa0555d6570"
+    }
+  ],
+  "selected_labels": {
+    "boot1": "powered_boot1_boot",
+    "recovery_boot": "powered_boot2_recovery_boot",
+    "recovery_capture": "powered_boot2_recovery_capture",
+    "final_stop": "powered_boot2_final_stop",
+    "final_ack": "powered_boot2_final_ack",
+    "final_50": "powered_boot2_final_50",
+    "final_51": "powered_boot2_final_51"
+  },
+  "trials": [
+    {
+      "id": "P1-G1",
+      "session": "powered_boot1",
+      "generation": 1,
+      "command": "FORWARD",
+      "kind": "deadline",
+      "expected": {
+        "requested_ms": 500,
+        "active_ms": 500,
+        "record_count": 71,
+        "reason": 5,
+        "final_state": 7,
+        "fault_mask": 512,
+        "running_normalized_counts": [
+          116,
+          189
+        ],
+        "first_signed_5rpm_ms": [
+          320,
+          100
+        ]
+      },
+      "raw": "traces/p1-g1_forward.raw",
+      "decoded": "traces/p1-g1_forward.json",
+      "source": "acquisitions/m73_powered_trace_laq_jin_/trace.bin",
+      "sha256": "0caa88c052adadf94b79edc94958e213587491008ae673f77766f737b496b47e",
+      "snapshots": {
+        "before": "p1-g1_forward_before",
+        "armed": "p1-g1_forward_armed",
+        "active": "p1-g1_forward_active",
+        "after_stop_attempt": "p1-g1_forward_after_stop_attempt",
+        "final": "p1-g1_forward_final",
+        "ack": "p1-g1_forward_ack"
+      }
+    },
+    {
+      "id": "P2-G1",
+      "session": "powered_boot2",
+      "generation": 1,
+      "command": "FORWARD",
+      "kind": "active_stop",
+      "expected": {
+        "requested_ms": 2000,
+        "active_ms": 967,
+        "record_count": 94,
+        "reason": 3,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          407,
+          445
+        ],
+        "first_signed_5rpm_ms": [
+          240,
+          80
+        ]
+      },
+      "raw": "traces/p2-g1_forward.raw",
+      "decoded": "traces/p2-g1_forward.json",
+      "source": "acquisitions/m73_powered_trace_55coic6c/trace.bin",
+      "sha256": "2e25ace82511265b7c122ad49ef3763839353a41a191fd77e5d5db44ce473857",
+      "snapshots": {
+        "before": "p2-g1_forward_before",
+        "armed": "p2-g1_forward_armed",
+        "active": "p2-g1_forward_active",
+        "after_stop_attempt": "p2-g1_forward_after_stop_attempt",
+        "final": "p2-g1_forward_final",
+        "ack": "p2-g1_forward_ack"
+      }
+    },
+    {
+      "id": "P2-G2",
+      "session": "powered_boot2",
+      "generation": 2,
+      "command": "BACKWARD",
+      "kind": "active_stop",
+      "expected": {
+        "requested_ms": 2000,
+        "active_ms": 949,
+        "record_count": 94,
+        "reason": 3,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          -394,
+          -432
+        ],
+        "first_signed_5rpm_ms": [
+          260,
+          80
+        ]
+      },
+      "raw": "traces/p2-g2_backward.raw",
+      "decoded": "traces/p2-g2_backward.json",
+      "source": "acquisitions/m73_powered_trace_b0_opx4b/trace.bin",
+      "sha256": "23002611c626e178d9ccf6cfe94a04c9578a8119535ded1ccaf273fc739a9144",
+      "snapshots": {
+        "before": "p2-g2_backward_before",
+        "armed": "p2-g2_backward_armed",
+        "active": "p2-g2_backward_active",
+        "after_stop_attempt": "p2-g2_backward_after_stop_attempt",
+        "final": "p2-g2_backward_final",
+        "ack": "p2-g2_backward_ack"
+      }
+    },
+    {
+      "id": "P2-G3",
+      "session": "powered_boot2",
+      "generation": 3,
+      "command": "TURN_LEFT",
+      "kind": "short_pivot",
+      "expected": {
+        "requested_ms": 2000,
+        "active_ms": 810,
+        "record_count": 87,
+        "reason": 3,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          335,
+          -353
+        ],
+        "first_signed_5rpm_ms": [
+          80,
+          80
+        ]
+      },
+      "raw": "traces/p2-g3_turn_left.raw",
+      "decoded": "traces/p2-g3_turn_left.json",
+      "source": "acquisitions/m73_powered_trace_dlod7u9t/trace.bin",
+      "sha256": "24160b8472b868f51c27fbd5955db97d689df7655c069a20a6492986a1ed959a",
+      "snapshots": {
+        "before": "p2-g3_turn_left_before",
+        "armed": "p2-g3_turn_left_armed",
+        "active": "p2-g3_turn_left_active",
+        "after_stop_attempt": "p2-g3_turn_left_after_stop_attempt",
+        "final": "p2-g3_turn_left_final",
+        "ack": "p2-g3_turn_left_ack"
+      }
+    },
+    {
+      "id": "P2-G4",
+      "session": "powered_boot2",
+      "generation": 4,
+      "command": "TURN_RIGHT",
+      "kind": "short_pivot",
+      "expected": {
+        "requested_ms": 2000,
+        "active_ms": 951,
+        "record_count": 94,
+        "reason": 3,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          -407,
+          433
+        ],
+        "first_signed_5rpm_ms": [
+          80,
+          80
+        ]
+      },
+      "raw": "traces/p2-g4_turn_right.raw",
+      "decoded": "traces/p2-g4_turn_right.json",
+      "source": "acquisitions/m73_powered_trace_k7omitl_/trace.bin",
+      "sha256": "aef5a4f56b08adf027d9dd00457776ecfab16fa3e2c63bac58ce5e2811e10ec1",
+      "snapshots": {
+        "before": "p2-g4_turn_right_before",
+        "armed": "p2-g4_turn_right_armed",
+        "active": "p2-g4_turn_right_active",
+        "after_stop_attempt": "p2-g4_turn_right_after_stop_attempt",
+        "final": "p2-g4_turn_right_final",
+        "ack": "p2-g4_turn_right_ack"
+      }
+    },
+    {
+      "id": "P2-G5",
+      "session": "powered_boot2",
+      "generation": 5,
+      "command": "TURN_LEFT",
+      "kind": "automatic_90",
+      "expected": {
+        "requested_ms": 3000,
+        "active_ms": 1842,
+        "record_count": 141,
+        "reason": 4,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          968,
+          -998
+        ],
+        "first_signed_5rpm_ms": [
+          260,
+          80
+        ]
+      },
+      "raw": "traces/p2-g5_turn_left.raw",
+      "decoded": "traces/p2-g5_turn_left.json",
+      "source": "acquisitions/m73_powered_trace_t5s9ngnc/trace.bin",
+      "sha256": "425e4996008bc9533cb15ef300085a33958b9c5224c9060b10bba8dd5cf1fbe1",
+      "snapshots": {
+        "before": "p2-g5_turn_left_before",
+        "armed": "p2-g5_turn_left_armed",
+        "active": "p2-g5_turn_left_active",
+        "active_2": "p2-g5_turn_left_active_2",
+        "final": "p2-g5_turn_left_final",
+        "ack": "p2-g5_turn_left_ack"
+      }
+    },
+    {
+      "id": "P2-G6",
+      "session": "powered_boot2",
+      "generation": 6,
+      "command": "TURN_RIGHT",
+      "kind": "automatic_90",
+      "expected": {
+        "requested_ms": 3000,
+        "active_ms": 1833,
+        "record_count": 139,
+        "reason": 4,
+        "final_state": 0,
+        "fault_mask": 0,
+        "running_normalized_counts": [
+          -967,
+          994
+        ],
+        "first_signed_5rpm_ms": [
+          180,
+          80
+        ]
+      },
+      "raw": "traces/p2-g6_turn_right.raw",
+      "decoded": "traces/p2-g6_turn_right.json",
+      "source": "acquisitions/m73_powered_trace_gbxg7m3v/trace.bin",
+      "sha256": "bc6fa1d9833aebec9d9839bb2843db05a590b14f7e22878aa57ebc4c19c18de1",
+      "snapshots": {
+        "before": "p2-g6_turn_right_before",
+        "armed": "p2-g6_turn_right_armed",
+        "active": "p2-g6_turn_right_active",
+        "active_2": "p2-g6_turn_right_active_2",
+        "final": "p2-g6_turn_right_final"
+      }
+    }
+  ],
+  "original_powered_trace_copies": [
+    {
+      "source": "acquisitions/m73_powered_BACKWARD_q1rjzy5q/previous_trace.bin",
+      "sha256": "2e25ace82511265b7c122ad49ef3763839353a41a191fd77e5d5db44ce473857",
+      "generation": 1
+    },
+    {
+      "source": "acquisitions/m73_powered_TURN_LEFT_74fdzxb_/previous_trace.bin",
+      "sha256": "aef5a4f56b08adf027d9dd00457776ecfab16fa3e2c63bac58ce5e2811e10ec1",
+      "generation": 4
+    },
+    {
+      "source": "acquisitions/m73_powered_TURN_LEFT_ym3ycpl7/previous_trace.bin",
+      "sha256": "23002611c626e178d9ccf6cfe94a04c9578a8119535ded1ccaf273fc739a9144",
+      "generation": 2
+    },
+    {
+      "source": "acquisitions/m73_powered_TURN_RIGHT_1smusny6/previous_trace.bin",
+      "sha256": "425e4996008bc9533cb15ef300085a33958b9c5224c9060b10bba8dd5cf1fbe1",
+      "generation": 5
+    },
+    {
+      "source": "acquisitions/m73_powered_TURN_RIGHT_kozth1xr/previous_trace.bin",
+      "sha256": "24160b8472b868f51c27fbd5955db97d689df7655c069a20a6492986a1ed959a",
+      "generation": 3
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_hh5vgva2/acknowledged_trace.bin",
+      "sha256": "2e25ace82511265b7c122ad49ef3763839353a41a191fd77e5d5db44ce473857",
+      "generation": 1
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_hlmh38fw/acknowledged_trace.bin",
+      "sha256": "0caa88c052adadf94b79edc94958e213587491008ae673f77766f737b496b47e",
+      "generation": 1
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_l5fulit4/acknowledged_trace.bin",
+      "sha256": "bc6fa1d9833aebec9d9839bb2843db05a590b14f7e22878aa57ebc4c19c18de1",
+      "generation": 6
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_pph21mc5/acknowledged_trace.bin",
+      "sha256": "23002611c626e178d9ccf6cfe94a04c9578a8119535ded1ccaf273fc739a9144",
+      "generation": 2
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_t3dp0r15/acknowledged_trace.bin",
+      "sha256": "425e4996008bc9533cb15ef300085a33958b9c5224c9060b10bba8dd5cf1fbe1",
+      "generation": 5
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_talg08h6/acknowledged_trace.bin",
+      "sha256": "aef5a4f56b08adf027d9dd00457776ecfab16fa3e2c63bac58ce5e2811e10ec1",
+      "generation": 4
+    },
+    {
+      "source": "acquisitions/m73_powered_ack-trace_u6g59pmi/acknowledged_trace.bin",
+      "sha256": "24160b8472b868f51c27fbd5955db97d689df7655c069a20a6492986a1ed959a",
+      "generation": 3
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_55coic6c/trace.bin",
+      "sha256": "2e25ace82511265b7c122ad49ef3763839353a41a191fd77e5d5db44ce473857",
+      "generation": 1
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_b0_opx4b/trace.bin",
+      "sha256": "23002611c626e178d9ccf6cfe94a04c9578a8119535ded1ccaf273fc739a9144",
+      "generation": 2
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_dlod7u9t/trace.bin",
+      "sha256": "24160b8472b868f51c27fbd5955db97d689df7655c069a20a6492986a1ed959a",
+      "generation": 3
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_gbxg7m3v/trace.bin",
+      "sha256": "bc6fa1d9833aebec9d9839bb2843db05a590b14f7e22878aa57ebc4c19c18de1",
+      "generation": 6
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_k7omitl_/trace.bin",
+      "sha256": "aef5a4f56b08adf027d9dd00457776ecfab16fa3e2c63bac58ce5e2811e10ec1",
+      "generation": 4
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_laq_jin_/trace.bin",
+      "sha256": "0caa88c052adadf94b79edc94958e213587491008ae673f77766f737b496b47e",
+      "generation": 1
+    },
+    {
+      "source": "acquisitions/m73_powered_trace_t5s9ngnc/trace.bin",
+      "sha256": "425e4996008bc9533cb15ef300085a33958b9c5224c9060b10bba8dd5cf1fbe1",
+      "generation": 5
+    }
+  ],
+  "original_powered_meaningful_snapshots": 62,
+  "logs": [
+    {
+      "source": "acquisitions/m73-powered-flash.NOgHVQ.log",
+      "bytes": 3933,
+      "sha256": "8ab4d20c484600ed5b4c266ef62448f882766f3ae1fdc0f6e9cedb218be6258b",
+      "verified_strings": [
+        "File download complete",
+        "Download verified successfully"
+      ],
+      "excerpts": [
+        "STM32CubeProgrammer v2.23.0",
+        "Connect mode: Under Reset",
+        "Reset mode  : Hardware reset",
+        "Opening and parsing file: STM32_GPIO_Register_M73_Motion_Powered_Bench.elf",
+        "File download complete",
+        "Download verified successfully",
+        "Software reset is performed"
+      ],
+      "operator_procedure": "Unloaded bench;VM disconnected for flash/recovery per user-confirmed task. Log alone does not measure VM wiring or mechanical behavior."
+    },
+    {
+      "source": "acquisitions/m73-powered-recovery-reset.oH8YNr.log",
+      "bytes": 1035,
+      "sha256": "8e3aca59e1f3abdf4631e40348d1f0d4dcf5d9c56904c9d91d2eb13371e20a53",
+      "verified_strings": [
+        "Software reset is performed"
+      ],
+      "excerpts": [
+        "STM32CubeProgrammer v2.23.0",
+        "Connect mode: Hot Plug",
+        "Reset mode  : Software reset",
+        "Software reset is performed"
+      ],
+      "operator_procedure": "Unloaded bench;VM disconnected for flash/recovery per user-confirmed task. Log alone does not measure VM wiring or mechanical behavior."
+    }
+  ],
+  "parameters": {
+    "track_m": 0.12,
+    "track_source": "operator measured",
+    "diameter_right_m": 0.043,
+    "diameter_left_m": 0.043,
+    "diameter_source": "nominal",
+    "cpr_right": 1400,
+    "cpr_left": 1400,
+    "CPR_source": "nominal",
+    "geometry_revision": 2,
+    "minimum_turn_ms": 1896,
+    "nominal_rpm": 30,
+    "kp": 4,
+    "ki": 10,
+    "cap_permille": 200,
+    "max_CCR": 160,
+    "PWM_Hz": 20000,
+    "acquisition_ms": 10,
+    "speed_window_ms": 100,
+    "PI_ms": 20,
+    "clock_MHz": 16
+  },
+  "conditions": {
+    "powered_tests": "unloaded bench only per operator/task",
+    "reset_recovery": "MCU software reset with VM disconnected per prescribed operator procedure",
+    "full_turn_physical_automatic_stop_confirmation": "NOT explicitly supplied",
+    "physical_orientation_reference": "NOT measured independently",
+    "independent_PWM_STBY_measurement": "NOT supplied in these phases",
+    "no_new_hardware_actions_during_F": true
+  },
+  "unchanged_firmware_source": [
+    {
+      "path": "firmware/stm32_controller/MotionControl/Inc/differential_drive.h",
+      "sha256": "9276f602d5819be0c14a9d350814f89ddd1bff7bcb0df356e88d85e5d9cfd215"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Inc/motion_controller.h",
+      "sha256": "526a0ad5c89b013390dc5dea01a6bd39054c09ad21dba048395676adf7b7ff1f"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Inc/wheel_feedback.h",
+      "sha256": "6c8d40e77ea5df2163acbc359d640cd588429d40171d7b6b03194525b3e88485"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Inc/wheel_odometry.h",
+      "sha256": "c18c2c3e60eda9a59d67ac9a1c92b7f7aa4872a8b380e466a5e259a9923cb5d3"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Src/differential_drive.c",
+      "sha256": "94afd780f835d9519cd92d75921e8951d935fcc99896ca517cc3adb6d8622e08"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Src/motion_controller.c",
+      "sha256": "a33867e334728965e9755dcaad587d92b214ca5baa16ab40e3ea4ae2a5464ca9"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Src/wheel_feedback.c",
+      "sha256": "d1c521b6681d707a1647323956d09e547e06ba18d8b78670a61e3527e7426784"
+    },
+    {
+      "path": "firmware/stm32_controller/MotionControl/Src/wheel_odometry.c",
+      "sha256": "edc5ebd9aa8a7ef94515f761312a5c33e211612bb6fa7537b9322b58edc847a5"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Inc/m73_geometry_config.h",
+      "sha256": "7844c2c401d072e25364491249040cbd516a38b89507df63f9ce9aa2079795bf"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Inc/motion_bench.h",
+      "sha256": "f00cf21894c690db2f3c6d8a09df12159b80fa798ef2d085d3642b54dede201a"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Src/motion_bench.c",
+      "sha256": "0ee213b59e6d7857c71554262c7c10d53ec1e068c9d965a2cb92a48dbf7b78cf"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Src/motion_main.c",
+      "sha256": "4907b77ac59c8ebfc6d18f3b2cff0b96e79cbcf0137eb0f6feafbb1c32bd03eb"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Src/motion_output.c",
+      "sha256": "ce9c829e35313b0c7e2bffb0ba1f2f7f14efecf71ddce4ce16b0f552a6402086"
+    },
+    {
+      "path": "firmware/stm32_controller/SpeedControl/Inc/pi_speed.h",
+      "sha256": "d52b92b5cb4a6b53702c80f00b497751f4334a3ba2610bb841a57e1b31d19940"
+    },
+    {
+      "path": "firmware/stm32_controller/SpeedControl/Src/pi_speed.c",
+      "sha256": "13e334ea49ea7ffb3588fe3b0d56bb58c349d828179338d65654113039896a48"
+    }
+  ],
+  "note": "EA raw/decoded traces reused by reference,not copied. Session+generation uniquely identify trial. .raw bytes equal original .bin;no ignore changes."
+}

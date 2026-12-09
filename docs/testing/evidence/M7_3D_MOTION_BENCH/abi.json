@@ -1,0 +1,766 @@
+{
+  "version": "0x00070301",
+  "endianness": "little",
+  "status_bytes": 464,
+  "record_bytes": 272,
+  "wheel_bytes": 72,
+  "geometry_bytes": 64,
+  "mailbox_bytes": 24,
+  "trace_header_bytes": 208,
+  "trace_capacity": 300,
+  "trace_bytes": 81808,
+  "status_header": [
+    {
+      "name": "version",
+      "offset": 0,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "profile_id",
+      "offset": 4,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "allow_vm",
+      "offset": 8,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "publish_seq",
+      "offset": 12,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "snapshot_id",
+      "offset": 16,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "init_state",
+      "offset": 20,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "geometry_valid",
+      "offset": 24,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "powered_geometry_allowed",
+      "offset": 28,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "acknowledged",
+      "offset": 32,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "last_sequence",
+      "offset": 36,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "reject_reason",
+      "offset": 40,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_generation",
+      "offset": 44,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_count",
+      "offset": 48,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_complete",
+      "offset": 52,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_dropped",
+      "offset": 56,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_acknowledged",
+      "offset": 60,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "authorization_generation",
+      "offset": 64,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "authorization_deadline_ms",
+      "offset": 68,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "run_start_ms",
+      "offset": 72,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "run_deadline_ms",
+      "offset": 76,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "stop_start_ms",
+      "offset": 80,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "min_turn_ms",
+      "offset": 84,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_ready",
+      "offset": 88,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "geometry_revision",
+      "offset": 92,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "step_cycles_max",
+      "offset": 96,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "motion_cycles_max",
+      "offset": 100,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "pi_cycles_max",
+      "offset": 104,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "pi_enable_count_a",
+      "offset": 108,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "pi_enable_count_b",
+      "offset": 112,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "cycle_counter_available",
+      "offset": 116,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "last_pi_ms",
+      "offset": 120,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "publish_cycles_max",
+      "offset": 124,
+      "bytes": 4,
+      "format": "I"
+    }
+  ],
+  "status_geometry_offset": 128,
+  "status_record_offset": 192,
+  "record": [
+    {
+      "name": "tick_ms",
+      "offset": 0,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "state",
+      "offset": 4,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "reason",
+      "offset": 8,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "pending_result",
+      "offset": 12,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "faults",
+      "offset": 16,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "request_word",
+      "offset": 20,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "run_generation",
+      "offset": 24,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "control_dt_ms",
+      "offset": 28,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "permit_flags",
+      "offset": 32,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "stationary_ms",
+      "offset": 36,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_generation",
+      "offset": 40,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "sample_gap_ms",
+      "offset": 44,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "step_gap_ms",
+      "offset": 48,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "step_cycles",
+      "offset": 52,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "motion_cycles",
+      "offset": 56,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "pi_cycles",
+      "offset": 60,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "odom_reason",
+      "offset": 64,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "turn_crossed",
+      "offset": 68,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "center_signed_m",
+      "offset": 72,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "heading_rad",
+      "offset": 80,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "turn_start_heading_rad",
+      "offset": 88,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "relative_heading_rad",
+      "offset": 96,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "crossing_heading_rad",
+      "offset": 104,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "final_heading_rad",
+      "offset": 112,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "overshoot_rad",
+      "offset": 120,
+      "bytes": 8,
+      "format": "d"
+    }
+  ],
+  "record_wheel_offsets": [
+    128,
+    200
+  ],
+  "wheel": [
+    {
+      "name": "raw_position",
+      "offset": 0,
+      "bytes": 8,
+      "format": "q"
+    },
+    {
+      "name": "normalized_position",
+      "offset": 8,
+      "bytes": 8,
+      "format": "q"
+    },
+    {
+      "name": "target_rpm",
+      "offset": 16,
+      "bytes": 4,
+      "format": "f"
+    },
+    {
+      "name": "measured_rpm",
+      "offset": 20,
+      "bytes": 4,
+      "format": "f"
+    },
+    {
+      "name": "p_permille",
+      "offset": 24,
+      "bytes": 4,
+      "format": "f"
+    },
+    {
+      "name": "integral_permille",
+      "offset": 28,
+      "bytes": 4,
+      "format": "f"
+    },
+    {
+      "name": "logical_duty",
+      "offset": 32,
+      "bytes": 4,
+      "format": "i"
+    },
+    {
+      "name": "electrical_duty",
+      "offset": 36,
+      "bytes": 4,
+      "format": "i"
+    },
+    {
+      "name": "compare",
+      "offset": 40,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "sample_count",
+      "offset": 44,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "flags",
+      "offset": 48,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "age_ms",
+      "offset": 52,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "raw_count",
+      "offset": 56,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "error",
+      "offset": 60,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "contribution_m",
+      "offset": 64,
+      "bytes": 8,
+      "format": "d"
+    }
+  ],
+  "geometry": [
+    {
+      "name": "diameter_right_m",
+      "offset": 0,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "diameter_left_m",
+      "offset": 8,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "track_m",
+      "offset": 16,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "turn_reserve_ms",
+      "offset": 24,
+      "bytes": 8,
+      "format": "d"
+    },
+    {
+      "name": "cpr_right",
+      "offset": 32,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "cpr_left",
+      "offset": 36,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "kind",
+      "offset": 40,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "confirmed",
+      "offset": 44,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "measured_mask",
+      "offset": 48,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "revision",
+      "offset": 52,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "reserved0",
+      "offset": 56,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "reserved1",
+      "offset": 60,
+      "bytes": 4,
+      "format": "I"
+    }
+  ],
+  "mailbox": [
+    {
+      "name": "stop",
+      "offset": 0,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "request",
+      "offset": 4,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "duration_ms",
+      "offset": 8,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "binding",
+      "offset": 12,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "revoke",
+      "offset": 16,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "trace_ack",
+      "offset": 20,
+      "bytes": 4,
+      "format": "I"
+    }
+  ],
+  "trace_header": [
+    {
+      "name": "version",
+      "offset": 0,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "profile_id",
+      "offset": 4,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "allow_vm",
+      "offset": 8,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "publish_seq",
+      "offset": 12,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "generation",
+      "offset": 16,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "count",
+      "offset": 20,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "complete",
+      "offset": 24,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "capacity",
+      "offset": 28,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "period_ms",
+      "offset": 32,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "start_ms",
+      "offset": 36,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "termination_ms",
+      "offset": 40,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "end_ms",
+      "offset": 44,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "run_generation",
+      "offset": 48,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "request_word",
+      "offset": 52,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "authorization_generation",
+      "offset": 56,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "authorization_deadline_ms",
+      "offset": 60,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "duration_ms",
+      "offset": 64,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "dropped",
+      "offset": 68,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "faults",
+      "offset": 72,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "reason",
+      "offset": 76,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "geometry_valid",
+      "offset": 80,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "powered_geometry_allowed",
+      "offset": 84,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "min_turn_ms",
+      "offset": 88,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "records_offset",
+      "offset": 92,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "header_bytes",
+      "offset": 96,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "record_bytes",
+      "offset": 100,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "stop_state",
+      "offset": 104,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "final_state",
+      "offset": 108,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "target_rpm",
+      "offset": 112,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "control_ms",
+      "offset": 116,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "settle_ms",
+      "offset": 120,
+      "bytes": 4,
+      "format": "I"
+    },
+    {
+      "name": "tail_ms",
+      "offset": 124,
+      "bytes": 4,
+      "format": "I"
+    }
+  ],
+  "trace_geometry_offset": 128,
+  "trace_gains_offset": 192,
+  "trace_records_offset": 208,
+  "coherence": "Frozen cookie+stable even publish_seq;live SWD not atomic;completed trace header stable,save original bytes before ACK/reuse"
+}

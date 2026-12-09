@@ -156,7 +156,24 @@ Wheel odometry là **ước lượng từ bánh dẫn động**, không đo chuy
 độc lập. Wheel slip, sai số đường kính/track width, backlash, biến dạng bánh và
 sai số tích lũy giới hạn kết quả. Passive caster chỉ đỡ/hỗ trợ chuyển động.
 
+M7.3F current result2026-12-09: **Conditional Hardware PASS — Unloaded Bench,
+Encoder-derived Motion Verification**, checkpoint review pending.
+[Closure](../testing/M7_3F_FINAL_VERIFICATION.md).11 traces/1053 records verify logic,
+deadline shutdown/reset recovery,active STOP and one encoder-derived automatic90°
+completion per direction. Measured120mm physical track,nominal43mm/1400CPR;effective
+ground geometry/independent physical90° accuracy,external error/repeatability and
+loaded tracking remain unverified,not silently completed by bench closure. Physical
+automatic-stop operator confirmation was not explicitly supplied.5/7 powered trials
+show later right signed5RPM threshold;M7.2 startup failure/root cause remain open.
+
 ## M7.4 — Motion Fault Monitor
+
+**Mandatory before ground motion;not implemented in M7.3F.** Address bounded startup/
+no-motion monitoring,appropriate wheel mismatch detection,global safe shutdown and
+explicit recovery/rearm,with source/loaded assessment. Bench deadline protection
+alone does not implement early no-motion detection. Preserve the current dual-drive-
+encoder architecture;no independent measuring wheel/AS5600/I2C cross-check.
+
 
 Module dự kiến `motion_monitor.c/h`, cấu trúc cuối theo module boundary trong repo.
 Input: commanded/measured wheel speed, signed delta, applied PWM, motion state,

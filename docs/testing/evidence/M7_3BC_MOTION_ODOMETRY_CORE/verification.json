@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-08",
+  "branch": "feature/demo-runtime",
+  "HEAD": "9294c9953d1175d6d5cd53c6bac09caa99a1455a",
+  "classification": "M7.3B+C CODE/HOST VERIFIED; standalone Cortex-M4F COMPILE VERIFIED;pending review",
+  "M7_3D": "NOT STARTED",
+  "new_case_groups": 19,
+  "test_totals": {
+    "new": {
+      "test": {
+        "suite_count": 3,
+        "printed_checks_sum": 231389,
+        "reported_new_case_groups": 19,
+        "Python_unittest_cases": 0,
+        "per_suite": {
+          "differential_drive": {
+            "checks": [
+              30107
+            ],
+            "exit_code": 0
+          },
+          "wheel_odometry": {
+            "checks": [
+              200182
+            ],
+            "exit_code": 0
+          },
+          "motion_controller": {
+            "checks": [
+              1100
+            ],
+            "exit_code": 0
+          }
+        }
+      },
+      "sanitize": {
+        "suite_count": 3,
+        "printed_checks_sum": 231389,
+        "reported_new_case_groups": 19,
+        "Python_unittest_cases": 0,
+        "per_suite": {
+          "differential_drive": {
+            "checks": [
+              30107
+            ],
+            "exit_code": 0
+          },
+          "wheel_odometry": {
+            "checks": [
+              200182
+            ],
+            "exit_code": 0
+          },
+          "motion_controller": {
+            "checks": [
+              1100
+            ],
+            "exit_code": 0
+          }
+        }
+      }
+    },
+    "regression": {
+      "test": {
+        "suite_count": 13,
+        "printed_checks_sum": 4386192,
+        "reported_new_case_groups": 0,
+        "Python_unittest_cases": 34,
+        "per_suite": {
+          "encoder_count": {
+            "checks": [
+              60069,
+              490
+            ],
+            "exit_code": 0
+          },
+          "encoder_speed": {
+            "checks": [
+              15468,
+              9072
+            ],
+            "exit_code": 0
+          },
+          "pi_speed": {
+            "checks": [
+              1956944
+            ],
+            "exit_code": 0
+          },
+          "pi_bench": {
+            "checks": [
+              21611,
+              17319
+            ],
+            "exit_code": 0
+          },
+          "m6_motor": {
+            "checks": [
+              805
+            ],
+            "exit_code": 0
+          },
+          "dual_motor_encoder": {
+            "checks": [
+              2957,
+              3149
+            ],
+            "exit_code": 0
+          },
+          "protocol": {
+            "checks": [
+              1344177,
+              401532
+            ],
+            "exit_code": 0
+          },
+          "control": {
+            "checks": [
+              22132
+            ],
+            "exit_code": 0
+          },
+          "stm32_app": {
+            "checks": [
+              150304
+            ],
+            "exit_code": 0
+          },
+          "runtime": {
+            "checks": [
+              273,
+              31,
+              65,
+              42,
+              42,
+              51676,
+              31,
+              11,
+              9,
+              9,
+              15,
+              51,
+              27,
+              38,
+              63,
+              42,
+              42,
+              30,
+              16
+            ],
+            "exit_code": 0
+          },
+          "demo_runtime": {
+            "checks": [
+              3252,
+              464,
+              464,
+              511,
+              524,
+              524,
+              1293,
+              403,
+              2883,
+              491,
+              896,
+              69,
+              69,
+              141,
+              409,
+              372,
+              598,
+              579,
+              4270,
+              4356,
+              5752,
+              5709,
+              11036,
+              5581,
+              5581,
+              22886,
+              24153,
+              4513,
+              4511,
+              306,
+              5623,
+              9883,
+              7996,
+              5589
+            ],
+            "exit_code": 0
+          },
+          "grant_link": {
+            "checks": [
+              97128,
+              15947,
+              16808
+            ],
+            "exit_code": 0
+          },
+          "usart2": {
+            "checks": [
+              130,
+              228,
+              154,
+              152,
+              207,
+              156,
+              158,
+              148,
+              138,
+              27,
+              556,
+              2879,
+              3072,
+              116,
+              2889,
+              27867,
+              2762,
+              2878,
+              9915,
+              50,
+              53,
+              113,
+              1023,
+              388,
+              21
+            ],
+            "exit_code": 0
+          }
+        }
+      },
+      "sanitize": {
+        "suite_count": 13,
+        "printed_checks_sum": 4386192,
+        "reported_new_case_groups": 0,
+        "Python_unittest_cases": 0,
+        "per_suite": {
+          "encoder_count": {
+            "checks": [
+              60069,
+              490
+            ],
+            "exit_code": 0
+          },
+          "encoder_speed": {
+            "checks": [
+              15468,
+              9072
+            ],
+            "exit_code": 0
+          },
+          "pi_speed": {
+            "checks": [
+              1956944
+            ],
+            "exit_code": 0
+          },
+          "pi_bench": {
+            "checks": [
+              21611,
+              17319
+            ],
+            "exit_code": 0
+          },
+          "m6_motor": {
+            "checks": [
+              805
+            ],
+            "exit_code": 0
+          },
+          "dual_motor_encoder": {
+            "checks": [
+              2957,
+              3149
+            ],
+            "exit_code": 0
+          },
+          "protocol": {
+            "checks": [
+              1344177,
+              401532
+            ],
+            "exit_code": 0
+          },
+          "control": {
+            "checks": [
+              22132
+            ],
+            "exit_code": 0
+          },
+          "stm32_app": {
+            "checks": [
+              150304
+            ],
+            "exit_code": 0
+          },
+          "runtime": {
+            "checks": [
+              273,
+              31,
+              65,
+              42,
+              42,
+              51676,
+              31,
+              11,
+              9,
+              9,
+              15,
+              51,
+              27,
+              38,
+              63,
+              42,
+              42,
+              30,
+              16
+            ],
+            "exit_code": 0
+          },
+          "demo_runtime": {
+            "checks": [
+              3252,
+              464,
+              464,
+              511,
+              524,
+              524,
+              1293,
+              403,
+              2883,
+              491,
+              896,
+              69,
+              69,
+              141,
+              409,
+              372,
+              598,
+              579,
+              4270,
+              4356,
+              5752,
+              5709,
+              11036,
+              5581,
+              5581,
+              22886,
+              24153,
+              4513,
+              4511,
+              306,
+              5623,
+              9883,
+              7996,
+              5589
+            ],
+            "exit_code": 0
+          },
+          "grant_link": {
+            "checks": [
+              97128,
+              15947,
+              16808
+            ],
+            "exit_code": 0
+          },
+          "usart2": {
+            "checks": [
+              130,
+              228,
+              154,
+              152,
+              207,
+              156,
+              158,
+              148,
+              138,
+              27,
+              556,
+              2879,
+              3072,
+              116,
+              2889,
+              27867,
+              2762,
+              2878,
+              9915,
+              50,
+              53,
+              113,
+              1023,
+              388,
+              21
+            ],
+            "exit_code": 0
+          }
+        }
+      }
+    }
+  },
+  "standalone_ARM_translation_units": 4,
+  "ARM_compiler_diagnostics": 0,
+  "full_STM32_profiles_rebuilt": 0,
+  "existing_profiles_isolated": 19,
+  "source_header_files": 8,
+  "existing_artifacts_unchanged": 173,
+  "existing_artifact_bytes": 93031779,
+  "unchanged_entry_files": 3158,
+  "index_unchanged_empty": true,
+  "geometry": "Explicit CPR/diameter/track;no deployed defaults or measured track;host fixture tracks.172/.16m are synthetic",
+  "normalization": "RIGHT/A -1,LEFT/B +1 exactly once;future estimator sign+1/+1;existing M7.2 unchanged",
+  "policy": {
+    "nominal_target_RPM": 30,
+    "max_run_ms": 4000,
+    "fixed_authorization_max_ms": 5000,
+    "stationary_ms": 200,
+    "stationary_RPM_max": 0,
+    "settle_timeout_ms": 1000,
+    "minimum_each_pivot_ideal_wheel_travel_fraction": 0.5,
+    "feedback_age_ms": 20,
+    "max_active_step_gap_ms": 50,
+    "odometry_max_gap_ms": 100
+  },
+  "policy_is_provisional_software_not_physical_calibration": true,
+  "PI_parameters_changed": false,
+  "new_Hardware_PASS_claimed": false,
+  "Cortex_cost": "Software-double helpers present;no measured WCET/peak stack;objects not linked firmware",
+  "known_limitations": [
+    "Generation9 intermittent startup failure;unequal A/B startup and unknown cause remain.",
+    "Generation12 late encoder discrepancy remains unresolved.",
+    "Endpoint pivot contribution rule is not full bounded startup/no-motion/persistent mismatch monitoring.",
+    "Loaded motion,dynamic current/supply/thermal/source adequacy and ground motion not verified.",
+    "No independent physical heading/RPM/mechanical stop timing or trajectory accuracy verification.",
+    "Actual track and individual effective wheel geometry/CPR not calibrated.",
+    "No production/Grant/Epoch/output adapter integration;no independent e-stop validation beyond prior physical cutoff."
+  ],
+  "prohibited_actions_performed": {
+    "hardware_interaction": false,
+    "motor_commands": false,
+    "SWD_flash_reset": false,
+    "ioc_cproject_changes": false,
+    "gain_duty_cap_changes": false,
+    "production_runtime_changes": false,
+    "staging": false,
+    "commit": false,
+    "push": false,
+    "M7_3D_implementation": false
+  },
+  "development_observations": [
+    "First uncaptured direct compile of new motion tests failed on misleading-indentation warnings under -Werror;formatting corrected,flags/assertions retained.",
+    "Recorded test iterations all exit0;latest results counted once,earlier passing iterations retained."
+  ],
+  "review_gate": "Stop at M7.3B+C host implementation review;M7.3D requires approval.",
+  "evidence_whitespace_policy": {
+    "reason": "Preserve exact raw objdump/version outputs:one trailing-space line and one blank EOF.",
+    "attribute_file": "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/.gitattributes",
+    "attribute_file_sha256": "80693b0b1cba7b8e83015f71fdff60e988257121384036d8728182edb2ef4e88",
+    "rules": [
+      {
+        "raw_log": "logs/cortex_m4f/layout_inspection.txt",
+        "raw_log_sha256": "9923f238b759c78f8ec24b5b5d47ce434bb5778100997eca6678ebdc96ef2c46",
+        "exact_rule": "logs/cortex_m4f/layout_inspection.txt whitespace=-blank-at-eol",
+        "attribute_value": "-blank-at-eol",
+        "initial_finding_count": 1
+      },
+      {
+        "raw_log": "logs/cortex_m4f/toolchain_version.txt",
+        "raw_log_sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695",
+        "exact_rule": "logs/cortex_m4f/toolchain_version.txt whitespace=-blank-at-eof",
+        "attribute_value": "-blank-at-eof",
+        "initial_finding_count": 1
+      }
+    ],
+    "no_wildcards_global_settings_or_source_test_exceptions": true
+  },
+  "final_noninvasive_checks": {
+    "result": "PASS",
+    "source_test_doc_manifest_files": 22,
+    "core_C_H_files": 8,
+    "artifact_files_preserved": 173,
+    "baseline_files_preserved": 3158,
+    "logs_archived": 54,
+    "local_links_checked": 96,
+    "tracked_modified": [
+      "PROJECT_STATUS.md",
+      "firmware/stm32_controller/.settings/language.settings.xml"
+    ],
+    "untracked_files": [
+      "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+      "docs/testing/M7_3BC_MOTION_ODOMETRY_CORE.md",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/.gitattributes",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/M7_3A_APPROVED_BASELINE.md",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/README.md",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/artifact_manifest.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/cortex_report.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/differential_drive.compile.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/differential_drive.inspection.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/layout_inspection.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/motion_controller.compile.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/motion_controller.inspection.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/toolchain_version.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/wheel_feedback.compile.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/wheel_feedback.inspection.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/wheel_odometry.compile.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/cortex_m4f/wheel_odometry.inspection.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/control_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/control_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/demo_runtime_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/demo_runtime_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/differential_drive_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/differential_drive_sanitize_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/differential_drive_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/differential_drive_test_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/dual_motor_encoder_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/dual_motor_encoder_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/encoder_count_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/encoder_count_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/encoder_speed_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/encoder_speed_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/grant_link_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/grant_link_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/m6_motor_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/m6_motor_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_sanitize_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_sanitize_3.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_sanitize_4.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_sanitize_5.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_test_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_test_3.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_test_4.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/motion_controller_test_5.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/pi_bench_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/pi_bench_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/pi_speed_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/pi_speed_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/protocol_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/protocol_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/runtime_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/runtime_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/stm32_app_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/stm32_app_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/usart2_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/usart2_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/wheel_odometry_sanitize_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/wheel_odometry_sanitize_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/wheel_odometry_test_1.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs/host/wheel_odometry_test_2.txt",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/logs_manifest.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/preservation.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/source_manifest.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/test_results.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/verification.json",
+      "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE/verify_archive.py",
+      "firmware/stm32_controller/MotionControl/Inc/differential_drive.h",
+      "firmware/stm32_controller/MotionControl/Inc/motion_controller.h",
+      "firmware/stm32_controller/MotionControl/Inc/wheel_feedback.h",
+      "firmware/stm32_controller/MotionControl/Inc/wheel_odometry.h",
+      "firmware/stm32_controller/MotionControl/Src/differential_drive.c",
+      "firmware/stm32_controller/MotionControl/Src/motion_controller.c",
+      "firmware/stm32_controller/MotionControl/Src/wheel_feedback.c",
+      "firmware/stm32_controller/MotionControl/Src/wheel_odometry.c",
+      "tests/differential_drive/Makefile",
+      "tests/differential_drive/README.md",
+      "tests/differential_drive/test_drive.c",
+      "tests/m73_test_support.h",
+      "tests/motion_controller/Makefile",
+      "tests/motion_controller/README.md",
+      "tests/motion_controller/check_isolation.py",
+      "tests/motion_controller/test_motion.c",
+      "tests/wheel_odometry/Makefile",
+      "tests/wheel_odometry/README.md",
+      "tests/wheel_odometry/test_odometry.c"
+    ],
+    "untracked_file_count": 86,
+    "index_unchanged_empty": true,
+    "HEAD_unchanged": true,
+    "IDE_hash_unchanged": true,
+    "git_diff_check": "PASS",
+    "untracked_whitespace_checks": "PASS with exact2-file raw-evidence whitespace policies;original findings preserved"
+  }
+}

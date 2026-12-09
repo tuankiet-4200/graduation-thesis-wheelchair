@@ -1,0 +1,217 @@
+{
+  "classification": "M7.3E-A — VM-OFF Hardware PASS (Stationary Feedback, Logical Motion Verification)",
+  "unique_trials": 4,
+  "unique_trace_records": 333,
+  "essential_snapshots": 29,
+  "trials": [
+    {
+      "generation": 1,
+      "command": "FORWARD",
+      "requested_ms": 1000,
+      "recorded_active_ms": 943,
+      "record_count": 84,
+      "active_records": 48,
+      "PI_update_records": 47,
+      "post_termination_ms": 694,
+      "terminal_reason": 3,
+      "final_state": 0,
+      "peak_logical_permille": [
+        198,
+        198
+      ],
+      "peak_electrical_permille": [
+        -198,
+        198
+      ],
+      "peak_integral_permille": [
+        78.00000762939453,
+        78.00000762939453
+      ],
+      "recorded_control_dt_ms": [
+        20
+      ],
+      "overshoot_rad_range": [
+        0.0,
+        0.0
+      ],
+      "checks": "PASS stationary-feedback logic/output inhibition/STOP/trace/PI lifecycle"
+    },
+    {
+      "generation": 2,
+      "command": "BACKWARD",
+      "requested_ms": 1000,
+      "recorded_active_ms": 881,
+      "record_count": 81,
+      "active_records": 45,
+      "PI_update_records": 44,
+      "post_termination_ms": 692,
+      "terminal_reason": 3,
+      "final_state": 0,
+      "peak_logical_permille": [
+        -198,
+        -198
+      ],
+      "peak_electrical_permille": [
+        198,
+        -198
+      ],
+      "peak_integral_permille": [
+        78.00000762939453,
+        78.00000762939453
+      ],
+      "recorded_control_dt_ms": [
+        20
+      ],
+      "overshoot_rad_range": [
+        0.0,
+        0.0
+      ],
+      "checks": "PASS stationary-feedback logic/output inhibition/STOP/trace/PI lifecycle"
+    },
+    {
+      "generation": 3,
+      "command": "TURN_LEFT",
+      "requested_ms": 3000,
+      "recorded_active_ms": 959,
+      "record_count": 84,
+      "active_records": 48,
+      "PI_update_records": 47,
+      "post_termination_ms": 691,
+      "terminal_reason": 3,
+      "final_state": 0,
+      "peak_logical_permille": [
+        198,
+        -198
+      ],
+      "peak_electrical_permille": [
+        -198,
+        -198
+      ],
+      "peak_integral_permille": [
+        78.00000762939453,
+        78.00000762939453
+      ],
+      "recorded_control_dt_ms": [
+        20
+      ],
+      "overshoot_rad_range": [
+        -1.5707963267948966,
+        0.0
+      ],
+      "checks": "PASS stationary-feedback logic/output inhibition/STOP/trace/PI lifecycle"
+    },
+    {
+      "generation": 4,
+      "command": "TURN_RIGHT",
+      "requested_ms": 3000,
+      "recorded_active_ms": 958,
+      "record_count": 84,
+      "active_records": 48,
+      "PI_update_records": 47,
+      "post_termination_ms": 698,
+      "terminal_reason": 3,
+      "final_state": 0,
+      "peak_logical_permille": [
+        -198,
+        198
+      ],
+      "peak_electrical_permille": [
+        198,
+        198
+      ],
+      "peak_integral_permille": [
+        78.00000762939453,
+        78.00000762939453
+      ],
+      "recorded_control_dt_ms": [
+        20
+      ],
+      "overshoot_rad_range": [
+        -1.5707963267948966,
+        0.0
+      ],
+      "checks": "PASS stationary-feedback logic/output inhibition/STOP/trace/PI lifecycle"
+    }
+  ],
+  "initial_idle_step_max_cycles": [
+    10965,
+    10966,
+    10966
+  ],
+  "cumulative_step_max_at_trial_final": [
+    19706,
+    19706,
+    27531,
+    27531
+  ],
+  "cumulative_observed_timing": {
+    "step_cycles_max": {
+      "cycles": 27531,
+      "converted_us_at_configured_16MHz": 1720.6875
+    },
+    "motion_cycles_max": {
+      "cycles": 5454,
+      "converted_us_at_configured_16MHz": 340.875
+    },
+    "pi_cycles_max": {
+      "cycles": 766,
+      "converted_us_at_configured_16MHz": 47.875
+    },
+    "publish_cycles_max": {
+      "cycles": 16096,
+      "converted_us_at_configured_16MHz": 1006.0
+    }
+  },
+  "timing_scope": "Cumulative observed per-scope maxima since boot;step excludes publication,motion/PI are nested;do not sum or claim WCET/utilization/peak stack. Converted time assumes configured16MHz.",
+  "final_stationary": {
+    "snapshot_ids": [
+      33,
+      34
+    ],
+    "tick_ms": [
+      966210,
+      969153
+    ],
+    "publish_sequences": [
+      66,
+      68
+    ],
+    "sample_count_per_wheel": [
+      96621,
+      96915
+    ],
+    "feedback_age_ms": [
+      0,
+      3
+    ],
+    "stationary_ms": [
+      109260,
+      112200
+    ],
+    "tick_difference_ms": 2943,
+    "sample_increment_each": 294,
+    "stationary_increment_ms": 2940,
+    "final_PI_enable_A_B": [
+      4,
+      4
+    ],
+    "trace_generation_and_ACK": 4
+  },
+  "turn_interpretation": "overshoot_rad=turn_sign*relative_heading_rad-pi/2 at settling completion. Zero progress after STOP gives -pi/2,target shortfall;not measured physical overshoot or rotation. No turn crossed/completed.",
+  "electrical_scope": "Zero compare/STBY command in all333 records;no independent PWM/STBY electrical measurements.",
+  "discrepancies": [
+    "No material mismatch. Boot-only idle maximum10965;subsequent initial stationary snapshots10966."
+  ],
+  "limitations": [
+    "stationary feedback only",
+    "no actual motor motion or90-degree turn completion",
+    "no independent PWM/STBY electrical measurements",
+    "cumulative timing is not WCET,CPU utilization or peak stack",
+    "Gen9 startup limitation remains",
+    "full no-motion/mismatch monitoring absent",
+    "Gen12 late count discrepancy/source/loaded tracking remain unresolved",
+    "no powered ground motion",
+    "production integration pending",
+    "M7.3E-B and M7.4 not started"
+  ]
+}

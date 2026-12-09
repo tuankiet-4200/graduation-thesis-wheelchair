@@ -1,0 +1,675 @@
+{
+  "date": "2026-12-09",
+  "classification": "M7.3D CODE/HOST/BUILD VERIFIED;geometry-configured hardware-readiness REVIEW PENDING",
+  "M73D_integration_review": "APPROVED",
+  "M73E_started": false,
+  "branch": "feature/demo-runtime",
+  "HEAD": "9294c9953d1175d6d5cd53c6bac09caa99a1455a",
+  "source_files": [
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 92231,
+      "sha256": "a49f83473947ce7de07c7443018472f12fed654dbdc981f5eea0f5e39c5388ac"
+    },
+    {
+      "path": "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+      "bytes": 57135,
+      "sha256": "c2180408cd8690f684f4772eec49604686dcae71f4793fc548a5c0c2a42043fa"
+    },
+    {
+      "path": "docs/testing/M7_3D_MOTION_BENCH_INTEGRATION.md",
+      "bytes": 21152,
+      "sha256": "0285cd94902e67f370ad19d8f5313114fb34aa019dce95e4df1a9e7bc3dec1a5"
+    },
+    {
+      "path": "docs/testing/M7_3D_MOTION_HARDWARE_RUNBOOK.md",
+      "bytes": 20091,
+      "sha256": "1d794b0a32e3605b91f3c4392d5d886a37f9e970becdf9898534158fd30aa10c"
+    },
+    {
+      "path": "firmware/stm32_controller/M73MotionBench/Inc/m73_geometry_config.h",
+      "bytes": 1644,
+      "sha256": "7844c2c401d072e25364491249040cbd516a38b89507df63f9ce9aa2079795bf"
+    },
+    {
+      "path": "tests/motion_bench/Makefile",
+      "bytes": 2662,
+      "sha256": "87eb45eb25d9424c3b2620085bbebf0695e90c0d9e84fe3b05e9716c95ab9ec5"
+    },
+    {
+      "path": "tests/motion_bench/test_bench.c",
+      "bytes": 14743,
+      "sha256": "217772f2f5dd89ab7ffa01c5b8bc4ad6f72e27906cf7a934b2857faff17f8a0a"
+    },
+    {
+      "path": "tests/motion_bench/test_helper.py",
+      "bytes": 11105,
+      "sha256": "39d3bc28cbbd55bc87cc94698d59805f04c603c398475f8b40b41e4c0082e00c"
+    },
+    {
+      "path": "tests/motion_bench/README.md",
+      "bytes": 1099,
+      "sha256": "aa1b4d0090fe7214dcc9fcd02d57af419cf0bcb8832657817c19b7e3ff9c116f"
+    },
+    {
+      "path": "tools/m73_motion.py",
+      "bytes": 20114,
+      "sha256": "1df45fdc98984313aff12031da24400b82fdd8c98d067bcaad085ef16bd50a70"
+    }
+  ],
+  "geometry_calculations": {
+    "date": "2026-12-09",
+    "track_m": 0.12,
+    "provenance": "operator physical measurement;effective loaded-ground track NOT calibrated",
+    "nominal_diameter_m": 0.043,
+    "nominal_CPR": 1400,
+    "target_heading_rad": 1.5707963267948966,
+    "ideal_wheel_travel_m": 0.09424777960769379,
+    "ideal_counts_per_wheel": 976.7441860465117,
+    "ideal_wheel_revolutions": 0.6976744186046512,
+    "ideal_duration_30rpm_s": 1.3953488372093024,
+    "minimum_half_contribution_m": 0.047123889803846894,
+    "minimum_half_contribution_counts_equivalent": 488.37209302325584,
+    "reserve_ms_provisional": 500,
+    "minimum_turn_ms": 1896,
+    "min_integer_counts_at_half_nominal": 489,
+    "ideal_time_excludes": "startup/acceleration/coasting/load"
+  },
+  "physical_geometry": {
+    "track_m": 0.12,
+    "kind": 2,
+    "confirmed": 1,
+    "measured_mask": 1,
+    "revision": 2,
+    "source": "operator measurement2026-12-09;uncertainty not supplied",
+    "nominal_Dr_Dl_m": [
+      0.043,
+      0.043
+    ],
+    "nominal_CPR_R_L": [
+      1400,
+      1400
+    ],
+    "loaded_effective_track_calibrated": false
+  },
+  "logic_geometry": {
+    "track_m": 0.172,
+    "kind": 1,
+    "confirmed": 0,
+    "measured_mask": 0,
+    "revision": 1
+  },
+  "artifacts": {
+    "logic": {
+      "ELF": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.elf",
+      "ELF_sha256": "696631a60c0ecf4523d684da18b9ca42af097476bcec5efc1455a00ec6414f8b",
+      "ELF_bytes": 1246084,
+      "BIN": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.bin",
+      "BIN_sha256": "364b4258a52426f96e16120e28ed4a00ea7e8c0dec64d7c85406123433d09788",
+      "BIN_bytes": 25860,
+      "text_data_bss": [
+        25848,
+        12,
+        90360
+      ],
+      "geometry": {
+        "diameter_right_m": 0.043,
+        "diameter_left_m": 0.043,
+        "track_m": 0.172,
+        "turn_reserve_ms": 500.0,
+        "cpr_right": 1400,
+        "cpr_left": 1400,
+        "kind": 1,
+        "confirmed": 0,
+        "measured_mask": 0,
+        "revision": 1,
+        "reserved0": 0,
+        "reserved1": 0,
+        "numeric_valid": true,
+        "powered_ready": false,
+        "minimum_turn_ms": 2500,
+        "calibration_claim": "Provenance flags/operator configuration only,not independent hardware calibration"
+      },
+      "symbols_hex": {
+        "g_m73_geometry": "0x80064a8",
+        "g_m73_input": "0x20014368",
+        "g_m73_snapshot": "0x20013fc8",
+        "g_m73_snapshot_request": "0x20013fc0",
+        "g_m73_status": "0x20014198",
+        "g_m73_trace": "0x20000030"
+      },
+      "ABI_sizes": {
+        "status": 464,
+        "record": 272,
+        "trace": 81808,
+        "geometry": 64,
+        "mailbox": 24
+      },
+      "old_BIN_sha256": "364b4258a52426f96e16120e28ed4a00ea7e8c0dec64d7c85406123433d09788",
+      "old_ELF_sha256": "68d88f028b1f96f3ede12bd1b4168d7685f8428a430781bfabc4a6593574a1f1",
+      "BIN_matches_approved_D": true,
+      "ELF_matches_approved_D": false,
+      "compiler_largest_frames": [
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:268:6:m73_bench_init",
+          "bytes": 232,
+          "kind": "static,ignoring_inline_asm"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:201:13:record_status",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_odometry.c:70:15:wheel_odometry_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_feedback.c:14:6:wheel_feedback_normalize",
+          "bytes": 168,
+          "kind": "static"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:309:6:m73_bench_step",
+          "bytes": 136,
+          "kind": "static,ignoring_inline_asm"
+        }
+      ],
+      "double_helpers": [
+        "08000ae0 0000009e T __aeabi_d2f",
+        "08000aa0 00000040 T __aeabi_d2uiz",
+        "080001d4 00000276 T __aeabi_dadd",
+        "08000a10 00000012 T __aeabi_dcmpeq",
+        "08000a4c 00000012 T __aeabi_dcmpge",
+        "08000a60 00000012 T __aeabi_dcmpgt",
+        "08000a38 00000012 T __aeabi_dcmple",
+        "08000a24 00000012 T __aeabi_dcmplt",
+        "08000a74 0000002c T __aeabi_dcmpun",
+        "08000794 000001d0 T __aeabi_ddiv",
+        "08000540 00000254 T __aeabi_dmul",
+        "080001c8 T __aeabi_drsub",
+        "080001d0 0000027a T __aeabi_dsub",
+        "080004e4 0000005a T __aeabi_l2d"
+      ],
+      "inspect_command": [
+        "/usr/bin/python3",
+        "tools/m73_motion.py",
+        "inspect",
+        "--profile",
+        "logic",
+        "--elf",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/logic/STM32_GPIO_Register_M73_Motion_Logic_Bench.elf"
+      ]
+    },
+    "powered": {
+      "ELF": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.elf",
+      "ELF_sha256": "7573c507723e712835df0bf50bf3d59f3252308f68c5934249e03194e63e9ecc",
+      "ELF_bytes": 1246632,
+      "BIN": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.bin",
+      "BIN_sha256": "51d0f13e5e19ddb3a5ef88c4b75e33c939849ef4906f799d58a931f71dc9556a",
+      "BIN_bytes": 26044,
+      "text_data_bss": [
+        26032,
+        12,
+        90360
+      ],
+      "geometry": {
+        "diameter_right_m": 0.043,
+        "diameter_left_m": 0.043,
+        "track_m": 0.12,
+        "turn_reserve_ms": 500.0,
+        "cpr_right": 1400,
+        "cpr_left": 1400,
+        "kind": 2,
+        "confirmed": 1,
+        "measured_mask": 1,
+        "revision": 2,
+        "reserved0": 0,
+        "reserved1": 0,
+        "numeric_valid": true,
+        "powered_ready": true,
+        "minimum_turn_ms": 1896,
+        "calibration_claim": "Provenance flags/operator configuration only,not independent hardware calibration"
+      },
+      "symbols_hex": {
+        "g_m73_geometry": "0x8006560",
+        "g_m73_input": "0x20014368",
+        "g_m73_snapshot": "0x20013fc8",
+        "g_m73_snapshot_request": "0x20013fc0",
+        "g_m73_status": "0x20014198",
+        "g_m73_trace": "0x20000030"
+      },
+      "ABI_sizes": {
+        "status": 464,
+        "record": 272,
+        "trace": 81808,
+        "geometry": 64,
+        "mailbox": 24
+      },
+      "old_BIN_sha256": "dc760aaa27f0a71b343c1c44d0dd361e7052e81682861644dab5ebbb74d0cdc6",
+      "old_ELF_sha256": "6af39c174c67075a5ffd215a1c2d6dfb67e582e19f91871c0b588c42368cb6e6",
+      "BIN_matches_approved_D": false,
+      "ELF_matches_approved_D": false,
+      "compiler_largest_frames": [
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:268:6:m73_bench_init",
+          "bytes": 232,
+          "kind": "static,ignoring_inline_asm"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:201:13:record_status",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_odometry.c:70:15:wheel_odometry_update",
+          "bytes": 192,
+          "kind": "static"
+        },
+        {
+          "function": "../MotionControl/Src/wheel_feedback.c:14:6:wheel_feedback_normalize",
+          "bytes": 168,
+          "kind": "static"
+        },
+        {
+          "function": "../M73MotionBench/Src/motion_bench.c:309:6:m73_bench_step",
+          "bytes": 136,
+          "kind": "static,ignoring_inline_asm"
+        }
+      ],
+      "double_helpers": [
+        "08000ae0 0000009e T __aeabi_d2f",
+        "08000aa0 00000040 T __aeabi_d2uiz",
+        "080001d4 00000276 T __aeabi_dadd",
+        "08000a10 00000012 T __aeabi_dcmpeq",
+        "08000a4c 00000012 T __aeabi_dcmpge",
+        "08000a60 00000012 T __aeabi_dcmpgt",
+        "08000a38 00000012 T __aeabi_dcmple",
+        "08000a24 00000012 T __aeabi_dcmplt",
+        "08000a74 0000002c T __aeabi_dcmpun",
+        "08000794 000001d0 T __aeabi_ddiv",
+        "08000540 00000254 T __aeabi_dmul",
+        "080001c8 T __aeabi_drsub",
+        "080001d0 0000027a T __aeabi_dsub",
+        "080004e4 0000005a T __aeabi_l2d"
+      ],
+      "inspect_command": [
+        "/usr/bin/python3",
+        "tools/m73_motion.py",
+        "inspect",
+        "--profile",
+        "powered",
+        "--elf",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/artifacts/powered/STM32_GPIO_Register_M73_Motion_Powered_Bench.elf"
+      ]
+    }
+  },
+  "local_archive": "firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1",
+  "durable_archive_is_ignored": true,
+  "versions": {
+    "host_gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "python": "Python 3.14.4",
+    "ARM_GCC": "arm-none-eabi-gcc (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+    "IDE": "STM32CubeIDE2.2.0"
+  },
+  "build": {
+    "command": [
+      "/opt/st/stm32cubeide_2.2.0/headless-build.sh",
+      "-no-indexer",
+      "-configuration",
+      "/tmp/m73geom_if9th_9l/ide_config",
+      "-data",
+      "/tmp/m73geom_if9th_9l/workspace",
+      "-import",
+      "/tmp/m73geom_if9th_9l/source/firmware/stm32_controller",
+      "-cleanBuild",
+      "STM32_GPIO_Register/M73_Motion_Logic_Bench",
+      "-cleanBuild",
+      "STM32_GPIO_Register/M73_Motion_Powered_Bench"
+    ],
+    "exit_code": 0,
+    "profiles": [
+      "M73_Motion_Logic_Bench",
+      "M73_Motion_Powered_Bench"
+    ],
+    "compiler_errors": 0,
+    "compiler_warnings": 0,
+    "log_sha256": "cd079bb44bd7f2342231a68ff678fe5d33605df15b11a1f46734aeefaf5bc6ad",
+    "background_scanner_unhandled_option": true,
+    "build_location": "Isolated temporary copy;exact resulting artifacts/source/logs archived durably"
+  },
+  "focused_host_results": [
+    {
+      "suite": "differential_drive",
+      "target": "test",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/differential_drive",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/differential_drive_test.log",
+      "log_sha256": "032ac2e471c2e4f83857bc479678402f9fe8c8be7b24c3d44c730a4e74691de4",
+      "summaries": [
+        "PASS differential_drive: 4 cases / 30107 checks"
+      ],
+      "sanitizer_flags": []
+    },
+    {
+      "suite": "differential_drive",
+      "target": "sanitize",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/differential_drive",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/differential_drive_sanitize.log",
+      "log_sha256": "82a1db867f9fa8eb3d3c616247617586e8d05a14086d46af5879a645630445ef",
+      "summaries": [
+        "PASS differential_drive: 4 cases / 30107 checks"
+      ],
+      "sanitizer_flags": [
+        "-fsanitize=address,undefined,float-cast-overflow"
+      ]
+    },
+    {
+      "suite": "wheel_odometry",
+      "target": "test",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/wheel_odometry",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/wheel_odometry_test.log",
+      "log_sha256": "d068045be37984d49d147d6681da3491c9c44957c2fc7d7efa39aaa15e0427d9",
+      "summaries": [
+        "PASS wheel_odometry: 5 cases / 200182 checks"
+      ],
+      "sanitizer_flags": []
+    },
+    {
+      "suite": "wheel_odometry",
+      "target": "sanitize",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/wheel_odometry",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/wheel_odometry_sanitize.log",
+      "log_sha256": "b119ce4ebe867f9df0e858917897c0271581e6826eb164039a34f19b38662bd2",
+      "summaries": [
+        "PASS wheel_odometry: 5 cases / 200182 checks"
+      ],
+      "sanitizer_flags": [
+        "-fsanitize=address,undefined,float-cast-overflow"
+      ]
+    },
+    {
+      "suite": "motion_controller",
+      "target": "test",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_controller",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/motion_controller_test.log",
+      "log_sha256": "1528b6133c7d6654a7a87640eac39f13327737c369eabf2b5f1f26e18c8af4ca",
+      "summaries": [
+        "PASS21 profile isolation:19 original configurations/ioc and8 accepted portable core files unchanged;MotionControl only in2 isolated M73 profiles",
+        "PASS motion_controller: 10 cases / 1100 checks"
+      ],
+      "sanitizer_flags": []
+    },
+    {
+      "suite": "motion_controller",
+      "target": "sanitize",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_controller",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/motion_controller_sanitize.log",
+      "log_sha256": "de9c59945cf85538146dffb690140a329eb9db0954ace9a4838f234bbd950f31",
+      "summaries": [
+        "PASS motion_controller: 10 cases / 1100 checks"
+      ],
+      "sanitizer_flags": [
+        "-fsanitize=address,undefined,float-cast-overflow"
+      ]
+    },
+    {
+      "suite": "motion_bench",
+      "target": "test",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_bench",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/motion_bench_test.log",
+      "log_sha256": "36a66e587df232548ed95cba66625ff3bdb0aa064a859ad889bde9b471fe4061",
+      "summaries": [
+        "PASS M73 isolated2 profiles;19 original configs/sources/ioc and accepted8 MotionControl files unchanged;permission mismatch rejected",
+        "PASS M73 integrated VM=0 geometry_kind=1: 26906 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 22644 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 22281 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=0: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=1: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)",
+        "Ran 13 tests in 0.097s",
+        "OK"
+      ],
+      "sanitizer_flags": []
+    },
+    {
+      "suite": "motion_bench",
+      "target": "sanitize",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_bench",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/logs/motion_bench_sanitize.log",
+      "log_sha256": "dea5200a003e04858e5a8b2a2ba6536a24dd6aeeeb59a7a7b15b088a2b8d00ba",
+      "summaries": [
+        "PASS M73 integrated VM=0 geometry_kind=1: 26906 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 22644 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 22281 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=0: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=1: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)",
+        "PASS M73 integrated VM=1 geometry_kind=2: 507 checks (FAKE HAL ONLY)",
+        "Ran 13 tests in 0.079s",
+        "OK"
+      ],
+      "sanitizer_flags": [
+        "-fsanitize=address,undefined,float-cast-overflow"
+      ]
+    }
+  ],
+  "actual_counts": {
+    "test": {
+      "motion_variants_C_checks": [
+        26906,
+        22644,
+        22281,
+        507,
+        507,
+        507,
+        507
+      ],
+      "motion_C_checks_sum": 73859,
+      "all_four_suites_C_checks_sum": 305248,
+      "offline_Python_tests": 13
+    },
+    "sanitize": {
+      "motion_variants_C_checks": [
+        26906,
+        22644,
+        22281,
+        507,
+        507,
+        507,
+        507
+      ],
+      "motion_C_checks_sum": 73859,
+      "all_four_suites_C_checks_sum": 305248,
+      "offline_Python_tests": 13
+    }
+  },
+  "isolation_checks": [
+    {
+      "command": [
+        "python3",
+        "tests/motion_bench/check_profile.py"
+      ],
+      "exit_code": 0,
+      "summary": "PASS M73 isolated2 profiles;19 original configs/sources/ioc and accepted8 MotionControl files unchanged;permission mismatch rejected"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/motion_controller/check_isolation.py"
+      ],
+      "exit_code": 0,
+      "summary": "PASS21 profile isolation:19 original configurations/ioc and8 accepted portable core files unchanged;MotionControl only in2 isolated M73 profiles"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/pi_speed/check_isolation.py"
+      ],
+      "exit_code": 0,
+      "summary": "PASS pure C PI isolation: all17 old profiles, existing C/H/ioc unchanged; no runtime/estimator/HAL coupling"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/pi_bench/check_profile.py"
+      ],
+      "exit_code": 0,
+      "summary": "PASS21 profile isolation;17 original configs and accepted PI/encoder/driver C/H unchanged; power identity mismatch rejected"
+    }
+  ],
+  "historical_profiles": {
+    "count": 19,
+    "names": [
+      "Debug",
+      "Release",
+      "Profile_O0",
+      "Profile_Os",
+      "Demo_Comm",
+      "Profile_Os_Trace_ON",
+      "Profile_Os_Trace_OFF",
+      "M6_Motor_Bench",
+      "M6_Encoder_Bench",
+      "M6_Motor_Encoder_Bench",
+      "M6_Motor_Encoder_Powered_Bench",
+      "M6_Dual_Motor_Encoder_Bench",
+      "M6_Dual_Motor_Encoder_Powered_Bench",
+      "M7_Encoder_Calibration_Bench",
+      "M7_Encoder_Calibration_Powered_Bench",
+      "M7_Encoder_Speed_Observation_Bench",
+      "M7_Dual_Wheel_Speed_Powered_Bench",
+      "M72_PI_Logic_Bench",
+      "M72_PI_Powered_Bench"
+    ],
+    "rebuilt": false,
+    "configuration_and_sources_unchanged": true,
+    "baseline_19_BIN_identity_report": "../M7_3D_MOTION_BENCH/build_report.json",
+    "reason_not_rebuilt": "Only M73 geometry header is firmware change;old19 exclude that module;canonical configs/source identities match approved D/HEAD."
+  },
+  "skipped": [
+    "Full34-suite regression and19 historical profile rebuilds:dependency isolation proven;prior D acceptance retained",
+    "Direct prior M73 ELF binary/section comparison:old /tmp ELFs unavailable;recorded old hashes and identical Logic loadable BIN retained",
+    "Hardware/SWD/flash/motion/WCET/peak stack:outside authorization"
+  ],
+  "preservation": {
+    "entry_file_count": 3395,
+    "unchanged_entry_file_count": 3386,
+    "old_D_archive_files_unchanged": 136,
+    "historical_artifacts_unchanged": 173,
+    "durable_historical_ELF_BIN_backups": 72,
+    "IDE_bytes": 13935,
+    "IDE_sha256": "3197efdc687714d71dea9ebdc27a49778e54d1fab78b34e3eaa9bb3fee23a0e8",
+    "index_sha256": "dac8c7461c177f93fceb2c51eacde2166d6c25dc548ce5abf654a44fa9b952fe",
+    "staged_diff_empty": true,
+    "historical_evidence_loss": false
+  },
+  "resource_estimates": {
+    "FLASH_budget_bytes": 524288,
+    "SRAM_budget_bytes": 131072,
+    "CCM_unused_bytes": 65536,
+    "static_SRAM_endpoint_bytes": 88840,
+    "reserved_heap_bytes": 512,
+    "reserved_stack_bytes": 1024,
+    "after_static_plus_reservations_bytes": 40696,
+    "largest_individual_compiler_frame_bytes": 232,
+    "target_timing_measured": false,
+    "WCET_or_peak_stack_measured": false,
+    "double_arithmetic_retained": true
+  },
+  "hardware_operations_executed": false,
+  "stage_commit_push": false,
+  "M74_started": false,
+  "limits": [
+    "Gen9 intermittent startup failure",
+    "A/B startup timing mismatch and unresolved cause",
+    "Gen12 late encoder count discrepancy",
+    "missing complete bounded startup/no-motion/persistent mismatch monitoring",
+    "source/protection/dynamic-load adequacy not verified",
+    "nominal diameter/CPR;no effective loaded-track calibration",
+    "no ground/trajectory/loaded tracking verification",
+    "production integration pending",
+    "short pivot API below1896ms does not exist;valid request plus active STOP only",
+    "live SWD not atomic;commanded state not physical feedback",
+    "WCET/peak stack unmeasured"
+  ],
+  "note": "Detailed logs/ordinary artifacts are local ignored evidence,not recommended new Git files. Existing committed M7.2 evidence untouched. Artifact/config identity does not authorize powered tests.",
+  "local_manifest_sha256": "a0db5d84041ee6c2ff9aa7366b059701fdefb42d8b5d7505595ed6453a060d0c",
+  "local_manifest_file_count": 409,
+  "local_manifest_bytes": 78520154,
+  "verifier_sha256": "82309dc4af1444d0f0d5afd7e6f8b02af3e4ab9b6866e4a356685008ac2e51c3",
+  "local_archive_ignore_rule": "firmware/stm32_controller/.gitignore:24:/M73_Motion_Powered_Bench/\t/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/M73_Motion_Powered_Bench/readiness_20261209_v1/SHA256SUMS",
+  "final_git_status_counts": {
+    " M": 11,
+    "??": 238
+  },
+  "whitespace_checks_PASS": true,
+  "focused_changed_existing_paths": [
+    "PROJECT_STATUS.md",
+    "docs/design/M7_3_DIFFERENTIAL_DRIVE_ODOMETRY_DESIGN.md",
+    "docs/testing/M7_3D_MOTION_BENCH_INTEGRATION.md",
+    "docs/testing/M7_3D_MOTION_HARDWARE_RUNBOOK.md",
+    "firmware/stm32_controller/M73MotionBench/Inc/m73_geometry_config.h",
+    "tests/motion_bench/Makefile",
+    "tests/motion_bench/test_bench.c",
+    "tests/motion_bench/test_helper.py",
+    "tests/motion_bench/README.md"
+  ],
+  "git_status_note": "Counts include preserved pre-existing A/BC/D work and unstaged IDE metadata;full path listing retained locally in git_status_detail.json. No staged paths."
+}
