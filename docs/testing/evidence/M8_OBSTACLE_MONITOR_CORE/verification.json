@@ -1,0 +1,143 @@
+{
+  "verification_level": "CODE WRITTEN / HOST TESTED; no target build/device/hardware",
+  "recorded_utc": "2026-12-10T05:21:09.039797+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "head": "c1a839602145bc69385b118c932dba8fc3cd85ff",
+  "branch": "feature/demo-runtime",
+  "compiler": {
+    "command": [
+      "gcc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/obstacle_monitor",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/obstacle_monitor'\nmkdir -p build\ngcc -I../../firmware/stm32_controller/ObstacleMonitor/Inc -I../../firmware/stm32_controller/SensorMeasurement/Inc -I../../firmware/stm32_controller/MotionControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_obstacle_monitor.c mock_provider.c ../../firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/test\n./build/test\ninitialization/configuration\nfront/rear directional policy\nthreshold boundaries/hysteresis\nconfirmation counts only new acquisitions\nduplicate/reorder cannot overwrite or refresh\ninvalid measurements/read errors\nperiodic NONE expiry boundary and asymmetric timeouts\nexpiry cannot be hidden by an arriving sample\nrecovery barrier/backlog\nsensor continuity latch and explicit reset\nglobal continuity cannot be cleared by source resets\nservice-gap latch/reinit\nsequence/time wrap and half-range\nbarrier lifetime cannot wrap into freshness\npivot coverage and both-source restriction\nSTOP for every affected restriction during motion\nSTOP proof identity/freshness/off-state\nSTOP persistence/no automatic resume/lifecycle replay\nmalformed input latches until explicit recovery\nnull/inconsistent output and counter boundaries\ndelayed stale delivery and no deferred ACK\nmock FIFO/sticky continuity notification race\nPASS obstacle_monitor: 22 groups / 639 checks (synthetic host fixtures only)\ngcc -I../../firmware/stm32_controller/ObstacleMonitor/Inc -I../../firmware/stm32_controller/SensorMeasurement/Inc -I../../firmware/stm32_controller/MotionControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie test_obstacle_monitor.c mock_provider.c ../../firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/sanitize\nASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize\ninitialization/configuration\nfront/rear directional policy\nthreshold boundaries/hysteresis\nconfirmation counts only new acquisitions\nduplicate/reorder cannot overwrite or refresh\ninvalid measurements/read errors\nperiodic NONE expiry boundary and asymmetric timeouts\nexpiry cannot be hidden by an arriving sample\nrecovery barrier/backlog\nsensor continuity latch and explicit reset\nglobal continuity cannot be cleared by source resets\nservice-gap latch/reinit\nsequence/time wrap and half-range\nbarrier lifetime cannot wrap into freshness\npivot coverage and both-source restriction\nSTOP for every affected restriction during motion\nSTOP proof identity/freshness/off-state\nSTOP persistence/no automatic resume/lifecycle replay\nmalformed input latches until explicit recovery\nnull/inconsistent output and counter boundaries\ndelayed stale delivery and no deferred ACK\nmock FIFO/sticky continuity notification race\nPASS obstacle_monitor: 22 groups / 639 checks (synthetic host fixtures only)\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/obstacle_monitor'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/sensor_measurement",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\nmkdir -p build\ngcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/test\n./build/test\nPASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)\ngcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/sanitize\nASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize\nPASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_monitor",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'\nmkdir -p build\ngcc -I../../firmware/stm32_controller/MotionMonitor/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_motion_monitor.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/test\npython3 check_isolation.py\nPASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles\nPASS M7.4 core isolation:21 accepted profiles unchanged;MotionMonitor only in2 isolated M74 profiles;all A-reviewed sources/decoders unchanged;new pure-C core has no HAL/allocation dependency\n./build/test\nconfiguration, null API, safe zero/init, immutable default identity\ninvalid threshold/time configuration, NaN/infinity and relationships\nunsupported/zero/NaN/infinite targets and feedback are restrictive\nhealthy forward/backward/pivots/unequal targets/single wheels; grace nontrip\nstartup duration60 and count6 boundaries; isolated samples/bursts/noise\nasymmetric startup, exact440 success,441 rejection, one/both wheel failure\nduplicate samples add no persistence; repeated begin/target refresh cannot renew deadline\none/two-wheel running loss exact200ms, threshold equality, transient reset, other startup\nsigned/scaled mismatch, strict8 threshold, grace1000, exact300 persistence/transient reset\nwrong-direction speed/count/duration thresholds, both signs, isolated noise and priority\nsimultaneous startup over running; wrong over running/mismatch; running over mismatch\nsample timestamp persistence vs wall deadlines, nonzero age and grace boundary\nSTOP/auth-loss/deadline/completion preempt startup/running/mismatch and retain latch\nlatched fault, denied clear without owner approval/dwell/fresh off, new generation only\nfeedback pairing, stale, changed epoch/target/generation, discontinuity and service gaps\nuint32 tick/sample/generation wrap, irregular cadence, int64 endpoints and overflow\nPASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes\ngcc -I../../firmware/stm32_controller/MotionMonitor/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-pie -no-pie test_motion_monitor.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/sanitize\nASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize\nconfiguration, null API, safe zero/init, immutable default identity\ninvalid threshold/time configuration, NaN/infinity and relationships\nunsupported/zero/NaN/infinite targets and feedback are restrictive\nhealthy forward/backward/pivots/unequal targets/single wheels; grace nontrip\nstartup duration60 and count6 boundaries; isolated samples/bursts/noise\nasymmetric startup, exact440 success,441 rejection, one/both wheel failure\nduplicate samples add no persistence; repeated begin/target refresh cannot renew deadline\none/two-wheel running loss exact200ms, threshold equality, transient reset, other startup\nsigned/scaled mismatch, strict8 threshold, grace1000, exact300 persistence/transient reset\nwrong-direction speed/count/duration thresholds, both signs, isolated noise and priority\nsimultaneous startup over running; wrong over running/mismatch; running over mismatch\nsample timestamp persistence vs wall deadlines, nonzero age and grace boundary\nSTOP/auth-loss/deadline/completion preempt startup/running/mismatch and retain latch\nlatched fault, denied clear without owner approval/dwell/fresh off, new generation only\nfeedback pairing, stale, changed epoch/target/generation, discontinuity and service gaps\nuint32 tick/sample/generation wrap, irregular cadence, int64 endpoints and overflow\nPASS motion_monitor: 16 cases, 2600 checks; sizeof(mm_t)=296, config=64, input=72, output=52 bytes\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "tests/control",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'\nmkdir -p build\ngcc -I../../firmware/common/control -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_control.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/control/mock_motor.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c -o build/test_control\n./build/test_control\nM2 deterministic host simulation / Task 01 Revision 2\nTRACE lifecycle CREATED -> ISSUED(start=3) -> TC(6) -> CONSUMED; no-start failure/replace cancel verified\nPASS UT-04 lifecycle/BUSY/replace/START/TC/known failure\nPASS UT-04 bounded grant table, cadence and no catch-up\nTRACE t=10 TC at drain boundary    state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_UNCERTAIN\nPASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure\nTRACE t=61 FFFFFFFF -> 0 -> 1      state=MOVING        epoch=256 wm=1 anchor=60 motor=(1,0,1) reason=NONE\nPASS SW-04 seq wrap, duplicate/stale/ambiguous ordering\nTRACE t=60 sequence exhaustion     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=SEQUENCE_LIMIT\nPASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap\nTRACE t=119 RUN age 79              state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE\nTRACE t=120 RUN age 80              state=ARMED_IDLE    epoch=256 wm=1 anchor=20 motor=(0,0,0) reason=NONE\nPASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit\nTRACE t=239 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE\nTRACE t=240 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nTRACE t=138 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=4294967235 motor=(1,1,1) reason=NONE\nTRACE t=139 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nPASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap\nTRACE t=81 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=81 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=101 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=101 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nPASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP\nPASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral\nTRACE t=61 TX reset                state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_RESET\nTRACE t=41 Bridge reset + replay   state=FAULT_LATCHED epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=BRIDGE_RESET\nTRACE t=41 STM32 reset             state=WAIT_NEUTRAL  epoch=756 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nTRACE repeated seed: same wire epoch/seq, distinct local generations; cross-boot wire collision remains a documented limit\nPASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed\nTRACE t=61 ACK -> WAIT_NEUTRAL     state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nTRACE t=121 new ARM + RUN           state=MOVING        epoch=258 wm=2 anchor=120 motor=(1,1,1) reason=NONE\nOUTPUT recovery[0] t=0 left=0 right=0 enable=0 reason=BOOT\nOUTPUT recovery[1] t=0 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[2] t=1 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[3] t=21 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[4] t=41 left=1 right=1 enable=1 reason=NONE\nOUTPUT recovery[5] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[6] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[7] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[8] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[9] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[10] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[11] t=61 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[12] t=61 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[13] t=81 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[14] t=101 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[15] t=121 left=1 right=1 enable=1 reason=NONE\nPASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm\nPASS UT-11 ACK same neutral batch/expired/STOP/commit expiry\nPASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering\nTRACE t=45 STOP after RX slice     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nPASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP\nTRACE t=51 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG\nTRACE t=71 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG\nPASS UT-08 backlog 9/10 ms and independent old deadline\nPASS UT-07/08 M1 parser partial STOP and stream fault integration\nTRACE t=300 dropped STOP fallback   state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nTRACE t=341 ARM held after recovery state=WAIT_ARM      epoch=258 wm=1 anchor=0 motor=(0,0,0) reason=NONE\nPASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP\nPASS UT-07 wrong ingress/CRC, fault priority and bounded mock history\nPASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline\nTRACE wrapped clock: grant age 79 accepted, 80 rejected; TC 9 accepted, 10 failed; delta=80000000 rejected\nPASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta\nTRACE t=141 TX repaired + ACK       state=WAIT_NEUTRAL  epoch=260 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nPASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure\nPASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe\nTRACE t=61 generation exhaustion   state=FAULT_LATCHED epoch=0 wm=0 anchor=0 motor=(0,0,0) reason=EPOCH\nPASS UT-06/09/12 conflicting token contents and generation exhaustion\nPASS invalid API arguments\nTRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched\nPASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap\nRESULT: 25 tests passed, 0 failed, 22132 checks\ngcc -I../../firmware/common/control -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_control.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/control/mock_motor.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c -o build/test_control_sanitize\nASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_control_sanitize\nM2 deterministic host simulation / Task 01 Revision 2\nTRACE lifecycle CREATED -> ISSUED(start=3) -> TC(6) -> CONSUMED; no-start failure/replace cancel verified\nPASS UT-04 lifecycle/BUSY/replace/START/TC/known failure\nPASS UT-04 bounded grant table, cadence and no catch-up\nTRACE t=10 TC at drain boundary    state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_UNCERTAIN\nPASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure\nTRACE t=61 FFFFFFFF -> 0 -> 1      state=MOVING        epoch=256 wm=1 anchor=60 motor=(1,0,1) reason=NONE\nPASS SW-04 seq wrap, duplicate/stale/ambiguous ordering\nTRACE t=60 sequence exhaustion     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=SEQUENCE_LIMIT\nPASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap\nTRACE t=119 RUN age 79              state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE\nTRACE t=120 RUN age 80              state=ARMED_IDLE    epoch=256 wm=1 anchor=20 motor=(0,0,0) reason=NONE\nPASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit\nTRACE t=239 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE\nTRACE t=240 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nTRACE t=138 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=4294967235 motor=(1,1,1) reason=NONE\nTRACE t=139 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nPASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap\nTRACE t=81 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=81 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=101 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nTRACE t=101 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nPASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP\nPASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral\nTRACE t=61 TX reset                state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_RESET\nTRACE t=41 Bridge reset + replay   state=FAULT_LATCHED epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=BRIDGE_RESET\nTRACE t=41 STM32 reset             state=WAIT_NEUTRAL  epoch=756 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nTRACE repeated seed: same wire epoch/seq, distinct local generations; cross-boot wire collision remains a documented limit\nPASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed\nTRACE t=61 ACK -> WAIT_NEUTRAL     state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nTRACE t=121 new ARM + RUN           state=MOVING        epoch=258 wm=2 anchor=120 motor=(1,1,1) reason=NONE\nOUTPUT recovery[0] t=0 left=0 right=0 enable=0 reason=BOOT\nOUTPUT recovery[1] t=0 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[2] t=1 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[3] t=21 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[4] t=41 left=1 right=1 enable=1 reason=NONE\nOUTPUT recovery[5] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[6] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[7] t=41 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[8] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[9] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[10] t=61 left=0 right=0 enable=0 reason=ESTOP\nOUTPUT recovery[11] t=61 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[12] t=61 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[13] t=81 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[14] t=101 left=0 right=0 enable=0 reason=NONE\nOUTPUT recovery[15] t=121 left=1 right=1 enable=1 reason=NONE\nPASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm\nPASS UT-11 ACK same neutral batch/expired/STOP/commit expiry\nPASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering\nTRACE t=45 STOP after RX slice     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=STOP\nPASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP\nTRACE t=51 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG\nTRACE t=71 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG\nPASS UT-08 backlog 9/10 ms and independent old deadline\nPASS UT-07/08 M1 parser partial STOP and stream fault integration\nTRACE t=300 dropped STOP fallback   state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT\nTRACE t=341 ARM held after recovery state=WAIT_ARM      epoch=258 wm=1 anchor=0 motor=(0,0,0) reason=NONE\nPASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP\nPASS UT-07 wrong ingress/CRC, fault priority and bounded mock history\nPASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline\nTRACE wrapped clock: grant age 79 accepted, 80 rejected; TC 9 accepted, 10 failed; delta=80000000 rejected\nPASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta\nTRACE t=141 TX repaired + ACK       state=WAIT_NEUTRAL  epoch=260 wm=0 anchor=0 motor=(0,0,0) reason=NONE\nPASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure\nPASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe\nTRACE t=61 generation exhaustion   state=FAULT_LATCHED epoch=0 wm=0 anchor=0 motor=(0,0,0) reason=EPOCH\nPASS UT-06/09/12 conflicting token contents and generation exhaustion\nPASS invalid API arguments\nTRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched\nPASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap\nRESULT: 25 tests passed, 0 failed, 22132 checks\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "tests/obstacle_monitor",
+        "isolation"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/obstacle_monitor'\nPYTHONDONTWRITEBYTECODE=1 python3 check_isolation.py\nPASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles\nPASS M7.4 core isolation:21 accepted profiles unchanged;MotionMonitor only in2 isolated M74 profiles;all A-reviewed sources/decoders unchanged;new pure-C core has no HAL/allocation dependency\nPASS ObstacleMonitor: absent from all23 profiles; cproject/ioc byte-identical to checkpoint; public sm_* only\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/obstacle_monitor'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "docs/design/M8_OBSTACLE_MONITOR_CONTRACT_REVISION_2_2.md": "9f66633dc78d84e6d8e65cc9c81646147b01a458712d1100773e79d4cd467109",
+    "firmware/stm32_controller/.cproject": "0b17e5bf0e44c1ffafce0255db8b4bc0fe463acb0bce2b030a28b181f1f6086c",
+    "firmware/stm32_controller/MotionControl/Inc/differential_drive.h": "9276f602d5819be0c14a9d350814f89ddd1bff7bcb0df356e88d85e5d9cfd215",
+    "firmware/stm32_controller/ObstacleMonitor/Inc/obstacle_monitor.h": "545fefe80926a8ea4560480115188bb8e4f37bcda5299ba688c26b97d067b866",
+    "firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c": "726498138a8d9f7d6807d67f25b4f3221d2ffd4c9f8d76a45f154e502dc0086a",
+    "firmware/stm32_controller/STM32_GPIO_Register.ioc": "0abe5683efd3c364715cea8437f64faf06247a8444102ee433e4166aa66eefa6",
+    "firmware/stm32_controller/SensorMeasurement/Inc/sensor_measurement.h": "498db1ea6e79cdb03f974a09c3d2544143b8bc5b75cdf520b8e32a813e22e438",
+    "firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c": "9b4400844dab416728cfe30c9ccc6ccd3efc45d7f65c8578ba152c3e5e00d925",
+    "tests/obstacle_monitor/Makefile": "3f1845b04301a8d2643e1084b9848f8607109c605589a1a6f7c6d5f9814fb17d",
+    "tests/obstacle_monitor/README.md": "6240ac001e81aa609e4a0cbc65b36bf38b67f008a2caac2679c5036448a88ac1",
+    "tests/obstacle_monitor/check_isolation.py": "329cd1bc524f1cdecb0c35c4ffca215a291ca3eca2ed715fd1f0be0af0516b7b",
+    "tests/obstacle_monitor/mock_provider.c": "604375bec500511b8420bbb7020ab3a084757e04ee8c4cd495e57c6d8a8903da",
+    "tests/obstacle_monitor/mock_provider.h": "c69e15a9ecd8f60bf67a6272d8884df34a4bbd693b298a850968fe9da555e683",
+    "tests/obstacle_monitor/test_obstacle_monitor.c": "d4fa2c9620b4fb988c4caa007f0b0757f70bba9ef8731a63b416b3ecb3c4f5ca",
+    "tests/obstacle_monitor/verify.py": "ed0fd57f18ced88deab3bfb14c27781a7815bc8ec24784eba6e85cb2b9e998d2"
+  },
+  "binaries_sha256": {
+    "tests/obstacle_monitor/build/sanitize": "a397c658cc026bb04b4157c47186ab3b55dac651fa176e3412bc12a6c62ec8b1",
+    "tests/obstacle_monitor/build/test": "315bb9dc42cd7955b3bd12da8fed6ab609cc8724afcf25bd1220be08374ac05e"
+  },
+  "new_source_whitespace_errors": [],
+  "preservation": {
+    "preexisting_files": 4107,
+    "preexisting_changed_or_missing": [],
+    "preexisting_digest": "082f0a05d360f671b1a167ad774ea29f3701b9694c7b1eb2055942ebb5913d5a",
+    "accepted_artifact_count": 1959,
+    "accepted_artifacts_changed_or_missing": [],
+    "artifacts_digest_before": "464a3a685471f4accf3b3c06d6e14f83431522d6a3d585a191547e3ceb3a068b",
+    "artifacts_digest_after": "464a3a685471f4accf3b3c06d6e14f83431522d6a3d585a191547e3ceb3a068b",
+    "index_unchanged": true,
+    "head_unchanged": true,
+    "branch_unchanged": true,
+    "status_removed": [],
+    "status_added": [
+      "?? docs/testing/evidence/M8_OBSTACLE_MONITOR_CORE/verification.json",
+      "?? firmware/stm32_controller/ObstacleMonitor/Inc/obstacle_monitor.h",
+      "?? firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c",
+      "?? tests/obstacle_monitor/Makefile",
+      "?? tests/obstacle_monitor/README.md",
+      "?? tests/obstacle_monitor/check_isolation.py",
+      "?? tests/obstacle_monitor/mock_provider.c",
+      "?? tests/obstacle_monitor/mock_provider.h",
+      "?? tests/obstacle_monitor/test_obstacle_monitor.c",
+      "?? tests/obstacle_monitor/verify.py"
+    ],
+    "tracked_before": 3,
+    "tracked_after": 3,
+    "untracked_before": 182,
+    "untracked_after": 192
+  },
+  "passed": true
+}

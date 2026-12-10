@@ -1,0 +1,58 @@
+{
+  "scope": "Synthetic host only; no hardware/target build",
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "runs": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "tests/sensor_measurement",
+        "test"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\ngcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/test\n./build/test\nPASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "tests/sensor_measurement",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "stdout": "make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\ngcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/sanitize\nASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize\nPASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)\nmake: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/sensor_measurement'\n",
+      "stderr": ""
+    }
+  ],
+  "sources": [
+    {
+      "path": "firmware/stm32_controller/SensorMeasurement/Inc/sensor_measurement.h",
+      "sha256": "498db1ea6e79cdb03f974a09c3d2544143b8bc5b75cdf520b8e32a813e22e438"
+    },
+    {
+      "path": "firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c",
+      "sha256": "9b4400844dab416728cfe30c9ccc6ccd3efc45d7f65c8578ba152c3e5e00d925"
+    },
+    {
+      "path": "tests/sensor_measurement/Makefile",
+      "sha256": "541e60e1aae56fc3a26bd756b9a48ee2c34566e953f4d603aae5dcff3f0317a1"
+    },
+    {
+      "path": "tests/sensor_measurement/README.md",
+      "sha256": "e0067cf9fcc0b47e9e76710972d4aff9d75948d94a9015e5b4cb6dfbb2852275"
+    },
+    {
+      "path": "tests/sensor_measurement/mock_sensor.c",
+      "sha256": "d2d491e38dae50c6ddb7f8f1123f93899333feea79bd3d3e4494766ce1f1bc41"
+    },
+    {
+      "path": "tests/sensor_measurement/mock_sensor.h",
+      "sha256": "0568cf9ddaa3d1a493e7bb2c7f3351df76ed2964fa8a0dbab3aae060a07b845b"
+    },
+    {
+      "path": "tests/sensor_measurement/test_measurement.c",
+      "sha256": "5c3b0461492bb32f92743f545acda32a609cf956136b80350b204d66e0c6f695"
+    }
+  ]
+}

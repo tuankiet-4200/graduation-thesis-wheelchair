@@ -1,0 +1,142 @@
+{
+  "scope": "Closeout integrity and provenance only; historical host results reused, not rerun",
+  "recorded_utc": "2026-12-10T05:31:49.144004+00:00",
+  "baseline": {
+    "head": "c1a839602145bc69385b118c932dba8fc3cd85ff",
+    "branch": "feature/demo-runtime",
+    "tracked_modified": 3,
+    "untracked": 192,
+    "index_empty": true
+  },
+  "archive_commit": "3396483d6f42746c70f1f3d2392c26b479d8166d",
+  "archives": [
+    {
+      "path": "docs/testing/evidence/M7_3BC_MOTION_ODOMETRY_CORE",
+      "committed_files": 56,
+      "committed_inventory_sha256": "86b184155a7817673d9e7f7f69d6c8ad4dc3af09c1f42ee3e7e4ecb79703f249",
+      "prior_inventory_match": true,
+      "manifest": "logs_manifest.json",
+      "manifest_records_verified": 54,
+      "historical_artifacts_verified": 173,
+      "binary_files": 0,
+      "over_2MiB": 0,
+      "secret_pattern_findings": 0,
+      "excluded_files": []
+    },
+    {
+      "path": "docs/testing/evidence/M7_3D_MOTION_BENCH",
+      "committed_files": 118,
+      "committed_inventory_sha256": "828d102f31a488718b19628118befb2b7cf4017908002b8f60edf33573d2871e",
+      "prior_inventory_match": true,
+      "manifest": "manifest.json",
+      "manifest_records_verified": 136,
+      "historical_artifacts_verified": 173,
+      "binary_files": 0,
+      "over_2MiB": 0,
+      "secret_pattern_findings": 0,
+      "excluded_files": []
+    }
+  ],
+  "archive_classification": {
+    "BC": "54 host/Cortex-M4F logs, preservation JSON, exact whitespace attributes",
+    "D": "92 logs (failed attempts retained),12 approved pre-D snapshots,6 reproduction scripts (not run),7 JSON records,attributes; decoded/wire records fake-HAL, not hardware"
+  },
+  "historical_reproduction_executed": false,
+  "tests_rerun": false,
+  "target_build_or_hardware_operation": false,
+  "software_evidence": {
+    "sensor_measurement": {
+      "original": "tests/sensor_measurement/build/verification.json",
+      "preserved_copy": "docs/testing/evidence/M8_SENSOR_MEASUREMENT_CORE/verification.json",
+      "sha256": "02715ad5ebad659098cc7a5626f7eedcb606ff84a2b9905f6e6a35a97885bfff",
+      "bytes": 2909,
+      "byte_identical": true,
+      "source_records_verified": 7,
+      "groups": 14,
+      "checks_per_mode": 539
+    },
+    "obstacle_monitor": {
+      "path": "docs/testing/evidence/M8_OBSTACLE_MONITOR_CORE/verification.json",
+      "sha256": "372606c407f4f418459245e77751b97d6add9b78b445ed46ed2c24bb6f2b5439",
+      "source_records_verified": 15,
+      "binary_hashes_verified": 2,
+      "groups": 22,
+      "checks_per_mode": 639
+    },
+    "regressions": {
+      "motion_monitor": {
+        "groups": 16,
+        "checks_per_mode": 2600
+      },
+      "control": {
+        "groups": 25,
+        "checks_per_mode": 22132
+      }
+    },
+    "modes": [
+      "normal",
+      "combined ASan+UBSan"
+    ],
+    "recorded_commands_all_exit_zero": true
+  },
+  "closeout_checks": [
+    {
+      "command": [
+        "python3",
+        "tests/obstacle_monitor/check_isolation.py"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS23-profile isolation:all21 accepted configurations/sources/ioc unchanged;M74 adapter+monitor only in2 new profiles\nPASS M7.4 core isolation:21 accepted profiles unchanged;MotionMonitor only in2 isolated M74 profiles;all A-reviewed sources/decoders unchanged;new pure-C core has no HAL/allocation dependency\nPASS ObstacleMonitor: absent from all23 profiles; cproject/ioc byte-identical to checkpoint; public sm_* only\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "preservation": {
+    "preexisting_file_count": 4117,
+    "preexisting_changed": [
+      "docs/hardware/CURRENT_HARDWARE_BOM.md",
+      "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+      "PROJECT_STATUS.md",
+      "firmware/stm32_controller/.settings/language.settings.xml"
+    ],
+    "authorized_document_updates": [
+      "PROJECT_STATUS.md",
+      "docs/hardware/CURRENT_HARDWARE_BOM.md",
+      "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+    ],
+    "all_other_preexisting_files_unchanged": true,
+    "preexisting_baseline_sha256": "3d657bace0d1485c01cf5fa311b5968e4e6149d20cd83a55ef2a1aa01fe684ac",
+    "firmware_artifact_count": 1959,
+    "firmware_artifacts_sha256_before": "464a3a685471f4accf3b3c06d6e14f83431522d6a3d585a191547e3ceb3a068b",
+    "firmware_artifacts_sha256_after": "464a3a685471f4accf3b3c06d6e14f83431522d6a3d585a191547e3ceb3a068b",
+    "old_hardware_evidence_unchanged": true
+  },
+  "IDE": {
+    "classification": "Six generated scanner-provider configurations only; no custom entry/path, old configurations unchanged",
+    "restored_only_path": "firmware/stm32_controller/.settings/language.settings.xml",
+    "backup": "tests/obstacle_monitor/build/closeout_language.settings.xml",
+    "backup_bytes": 13935,
+    "backup_sha256": "3197efdc687714d71dea9ebdc27a49778e54d1fab78b34e3eaa9bb3fee23a0e8",
+    "restored_sha256": "6d118ca55598fdb6c4124985a1da6f2980447c668bf3ebc599dc55f2051e0113",
+    "restored_matches_baseline_HEAD": true
+  },
+  "verdict": "M8 Software-First Checkpoint — CODE WRITTEN / HOST TESTED",
+  "remaining": [
+    "MOTOR-STARTUP-01 OPEN:cap200permille/startup440ms/Kp4/Ki10",
+    "M8.1 electrical/interface audit",
+    "M8.2 real acquisition",
+    "M8.3 real sensor validation",
+    "M8.4 Safety/Motion STM32 integration",
+    "M9 HAND integration VM physically disconnected"
+  ],
+  "commit_scope_note": "Generated before the M8 local commit; final commit IDs/status are obtained from git log/status, not rewritten into historical verification JSON."
+}

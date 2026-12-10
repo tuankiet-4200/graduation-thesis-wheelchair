@@ -2,7 +2,19 @@
 
 **Last updated:** 10/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus / latest closed milestone:** **M7.4 — Conditional Hardware PASS:
+**Current focus:** **M8 Software-First Checkpoint — CODE WRITTEN / HOST TESTED**;
+next priority M9 HAND/Bridge/STM32 integration with VM physically disconnected.
+[M8 closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md): portable Sensor Measurement
+and Obstacle Monitor cores complete offline; 14 groups/539 and22 groups/639 checks
+per mode PASS, normal + ASan/UBSan; Motion Monitor16/2600 and Control25/22132
+regressions PASS. Existing source/config hashes still match the recorded evidence;
+closeout does not rerun tests or rebuild STM32. All23 profiles exclude the new cores.
+M8 hardware and Safety/Motion integration remain pending. No soldering iron yet;
+two GY-530 VL53L0X headers remain unsoldered, never powered/I2C-tested. Defer M8
+hardware until the HAND branch is completed and soldering tools are available.
+No mock CLEAR may authorize real motors. M8 is not complete or Hardware PASS.
+
+**Latest closed hardware milestone:** **M7.4 — Conditional Hardware PASS:
 Motion Monitoring & Fault Handling; Motor Startup Reliability Blocker Open.**
 [Primary closeout / MOTOR-STARTUP-01 / M8 handoff](docs/testing/M7_4_MOTION_MONITOR_CLOSEOUT.md),
 [independent verification](docs/testing/evidence/M7_4E_CLOSEOUT/verification.json).
@@ -26,8 +38,8 @@ acceptance. Unloaded only,nominal43mm/1400CPR,track≈0.120m operator-measured;s
 capacity/dynamics,BMS thresholds,physical angle,Gen12 and production integration open.
 **MOTOR-STARTUP-01 OPEN:** delayed/failed right starts from M7.2/M7.3 and two current
 pivot failures. Root cause unverified. No gain/cap/440ms threshold/boost changes.
-Resolve before ground/full powered system tests;M8 sensor+logic VM-OFF may proceed
-as the next proposed task after review,not automatically implemented in this closeout.
+Resolve before ground/full powered system tests;M8 offline cores are now host-tested,
+while sensor hardware is deferred and M9 HAND logic/communication remains VM-OFF.
 Fuse timeline: no external fuse in M6–M7.3/Stage A;operator confirms installation
 before Stage B,rating/type/coordination still unverified. Raw history retained.
 Latest regression: core/integration/control normal+sanitizers and compiled-C replay
@@ -36,6 +48,22 @@ M74 isolation checks pin M7.3 baseline and preserve21 accepted profiles+2 additi
 no firmware rebuild/device/SWD/flash/reset/motor operation in E. Exact tested ELFs/
 BINs and full1554-file local archive preserved;curated8traces/thesisCSV/logs retained.
 Checkpoint authorized by closeout task,focused selective staging only,no push.
+
+**M8.1 hardware update — 10/12/2026, operator-confirmed:** two Stem A-Z GY-530
+VL53L0X modules received, same PCB/pinout; latest operator reading CJVL53LxX V2
+(one character unclear). Six pins
+VCC/GND/SCL/SDA/GPIO1/XSHUT; headers unsoldered, never powered/I2C-tested.
+Front/rear deployment proposed: shared I2C, independent open-drain XSHUT,
+polling, 7-bit addresses0x30/0x31 after default0x29. Electrical topology,
+regulator/pull-ups/XSHUT rail remain UNVERIFIED; auxiliary IC has10 pins, marking
+unreadable/function unknown. Operator confirms STM32_F4VE/F407VET6, PB8/PB9 on
+right J3 and PC4/PC5 on left J2 below PA6/PA7, no visible external wires on these
+four pins. Firmware allocation remains feasible. Reference schematic shares PB8
+with nRF IRQ and PC5 with TFT touch PEN via R17 marked1.5kΩ; socket population,
+actual resistors/loading and electrical continuity still need checking. Published
+header numbers disagree; use board GPIO labels, not assumed numeric positions.
+[M8.1 proposed wiring and verification gates](docs/hardware/CURRENT_HARDWARE_BOM.md#m81--hai-module-vl53l0x-confirmed-hardware-proposed-interface).
+No real distance acquisition or STM32 sensor integration; VM remains physically disconnected.
 
 **Historical C/D pre-hardware readiness phase:** **M7.4C/D — INTEGRATION / HOST / BUILD VERIFIED; awaiting
 operator-assisted hardware verification.**
@@ -242,6 +270,8 @@ not current purchasing/implementation requirements. Original requirements unchan
 - GreatPower 2S1P 2000mAh Li-ion pack, purchased and received.
 - Main power-cut switch installed; USB Logic Analyzer available.
 - Hand MPU6050/GY-521 present per D4.1 hardware evidence; no duplicate purchase.
+- 2 Stem A-Z GY-530 VL53L0X modules received; six-pin headers unsoldered,
+  unpowered and I2C-untested; electrical compatibility still pending M8.1.
 
 **Power measurement confirmed 02/12/2026:** approximately 7 V battery voltage;
 6.8 mA through a 1 kΩ resistive load. Light-load measurement only: it does not
@@ -280,7 +310,8 @@ protection adequacy remains unverified; existing source-protection gate stays.
 - Charger and full wiring/connector inventory: unverified; bulk470µF/16V reported
   installed at bench, not proof of full final hardware inventory; see BOM.
 - Independent measuring wheel/AS5600: removed from current design, not a missing purchase.
-- Front/rear obstacle sensors: not confirmed.
+- Obstacle sensor regulator/pull-ups/XSHUT voltage and STM32 header mapping:
+  not verified; sensor possession/quantity now confirmed as two modules.
 
 ## 3. Milestone Progress
 
@@ -319,8 +350,14 @@ protection adequacy remains unverified; existing source-protection gate stays.
 | M7.3D | CODE/HOST/BUILD VERIFIED — APPROVED | Two isolated profiles; 21 builds and 19 historical BIN identities preserved |
 | M7.3E-A | VM-OFF Hardware PASS | Stationary feedback/logical motion only; 4 traces/333 records; no physical motion or independent PWM/STBY measurement |
 | M7.3 CLOSED (E/F) | Conditional Hardware PASS — Unloaded Bench, Encoder-derived Motion Verification | 11 traces/1053 records; deadline/reset/STOP/encoder-based90°/final safety verified; physical orientation, startup/root cause and loaded/ground limits retained |
-| M7.4 | PLANNED — not implemented | Mandatory bounded startup/no-motion/mismatch monitoring, global shutdown and explicit recovery/rearm before ground motion |
-| M8 /M9 /M10 | PLANNED — not implemented | Front/rear obstacle monitoring → full integration → system validation |
+| M7.4 | CLOSED — Conditional Hardware PASS | Motion Monitoring & Fault Handling; c1a8396, MOTOR-STARTUP-01 OPEN; ground/full powered integration not accepted |
+| M8 software-first | CODE WRITTEN / HOST TESTED | Sensor Measurement + Obstacle Monitor offline cores; [closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md), no hardware/integration PASS |
+| M8.1 | Hardware/interface/pin audit — electrical verification PENDING | Two GY-530 received; proposed shared bus/XSHUT/pins, actual rails/pull-ups/loading unverified |
+| M8.2 | Real distance acquisition — PENDING | Unsoldered/unpowered; no VL53L0X driver or I2C hardware evidence |
+| M8.3 | Obstacle/freshness/fault monitoring — portable core HOST TESTED | Real sensor and system-level validation pending; original milestone not declared complete |
+| M8.4 | STM32 integration — PENDING | No Safety/Motion adapter or profile linkage |
+| M9 | NEXT PRIORITY — HAND integration, VM physically disconnected | Existing partial communication evidence retained; full authorization/recovery integration still pending |
+| M10 | PLANNED | Full system validation after remaining integration/hardware gates |
 | Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; production PI/odometry integration remains open |
 
 ## 4. Verified Results
@@ -1367,25 +1404,25 @@ These results verify normal UART loopback on STM32 hardware. They do not verify 
 
 ## 7. Current Roadmap and Next Task
 
-**Next action:review C-C evidence and limitations before M7.2D.** Unloaded dual
-PI tracking and STOP are conditional;startup reliability and ground motion are
-not validated. Keep Kp4/Ki10/30RPM/cap200 unchanged. Before powered ground motion,
-resolve/adequately mitigate startup failure and provide bounded no-motion/
-persistent-mismatch monitoring,global shutdown and explicit recovery/rearm,
-with further source and loaded assessment. These are pending requirements,
-not implemented capabilities. No M7.3/M7.4 or ground-motion authorization here.
-Retain precision calibration uncertainty, discrepant/contaminated trial records,
-unresolved nonrotation observation and source/STOP/fault/inhibit requirements.
+**Next priority after operator review: M9 HAND/Bridge/STM32 integration with VM
+physically disconnected.** M8 software-first cores are CODE WRITTEN / HOST TESTED;
+real acquisition, electrical verification and Safety/Motion integration are pending.
+Return to M8 hardware after the HAND branch and soldering-tool availability.
+M7.2/M7.3/M7.4 unloaded bench checkpoints remain closed within their recorded
+conditional scopes. MOTOR-STARTUP-01 stays OPEN: cap200‰, startup timeout440ms,
+Kp4/Ki10 unchanged. No ground/full powered integration; retain source/load,
+calibration, fault/recovery and STOP limitations. No synthetic sensor CLEAR may
+grant authority to real motors.
 
 | Internal milestone (not academic weeks) | Current plan/status |
 |---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS, phased bench scope |
 | M7.1 | CONDITIONAL HARDWARE PASS:12 individual C-B trials, active STOP/coasting/final stationary audited; independent accuracy and stated limitations remain |
-| M7.2 | IN PROGRESS: C-A PASS,C-B single/C-C dual unloaded Conditional PASS;known startup limitation,review before D |
-| M7.3 | Differential drive & wheel odometry — PLANNED; continuous translation/angle turn, measured diameter/track width,90° calibration |
-| M7.4 | Motion Fault Monitor — PLANNED; grace/persistence/empirical thresholds, fault→existing Safety, inhibit both/no restart |
-| M8 | Front/rear obstacle monitoring — PLANNED; invalid/timeout/threshold/STOP tests |
-| M9 | Full Hand/Voice/Bridge/STM32 integration — PLANNED; exclusive mode and final STM32 authority |
+| M7.2 | CLOSED Conditional Hardware PASS — unloaded closed-loop PI; 9294c995, startup/ground limits retained |
+| M7.3 | CLOSED Conditional Hardware PASS — unloaded bench, encoder-derived motion; ab0494c6, external trajectory accuracy pending |
+| M7.4 | CLOSED Conditional Hardware PASS — motion monitoring/fault handling; c1a8396, MOTOR-STARTUP-01 OPEN |
+| M8 | Software-first CODE WRITTEN / HOST TESTED; original M8.1 electrical audit/M8.2 acquisition/M8.3 real validation/M8.4 integration remain open |
+| M9 | NEXT PRIORITY: HAND/Bridge/STM32, VM physically disconnected; full system integration still pending |
 | M10 | System validation — PLANNED; functional/accuracy/fault/recovery tests, evidence/thesis/demo |
 
 [Detailed roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md) defines outputs
@@ -1401,7 +1438,9 @@ Battery supplier-advertised protections do not establish discharge-current/path
 adequacy. Installed3A fuse/switch/capacitor are reported, but coordination/dynamic
 protection suitability remain unverified.
 Keep M6.3C procedural deviation and powered helpers unchanged. No automatic flash,
-SWD write, motor trigger or push. Future physical operations require separate authorization; Review before M7.2D;ground gate pending startup/no-motion/mismatch mitigation;source/gains unchanged.
+SWD write, motor trigger or push. Future physical operations require separate
+authorization; ground/full powered gate remains blocked by MOTOR-STARTUP-01 and
+source/load assessment; source/gains unchanged.
 
 ## 8. Evidence Rules
 

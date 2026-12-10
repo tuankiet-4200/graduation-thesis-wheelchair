@@ -34,7 +34,7 @@ STOP verified;gen12 late−2 Bcounts retained. **M7.2D validation complete**,
 [final report](../testing/M7_2D_FINAL_VALIDATION.md): M7.2 **Conditional Hardware
 PASS (Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench)**.
 30 suites normal/sanitized and 19 builds PASS; 17 old + 2 M7.2 loadable images
-match baselines; 72 ELF/BINs protected. Checkpoint pending commit at staged review.
+match baselines; 72 ELF/BINs protected. CLOSED at checkpoint9294c995.
 Startup reliability, loaded/ground safety and production integration remain open.
 
 Chiến lược: chức năng chính → tích hợp phần cứng → kiểm thử có evidence → sửa lỗi
@@ -45,11 +45,11 @@ lập bằng host simulation khi thiếu phần cứng; không coi đó là hard
 |---|---|---|
 | M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS | Tám tổ hợp qua nhiều phase, sáu phase commands cuối có real dual encoders; terminal STOP, limits/evidence trong checkpoint |
 | M7.1 | Conditional Hardware PASS — encoder calibration/speed bench |12 individual C-B trials, STOP/coasting/final stationary; nominal CPR, external accuracy and power/latency limits retained |
-| M7.2 | Conditional Hardware PASS — closed-loop PI, single/dual unloaded bench; D validation complete | Checkpoint pending commit at staged review; Gen9 failure and Gen12 discrepancy retained; startup/monitor/source/loaded ground gate pending |
-| M7.3 | Differential drive & wheel odometry | Kích thước thực, mapping trái/phải, continuous translation/quay90° và sai số đo ngoài |
+| M7.2 | CLOSED Conditional Hardware PASS — closed-loop PI, single/dual unloaded bench | 9294c995; Gen9 failure/Gen12 discrepancy retained, startup/source/loaded ground gate pending |
+| M7.3 | CLOSED Conditional Hardware PASS — unloaded bench, encoder-derived motion | ab0494c6; external trajectory accuracy, startup and loaded/ground limitations retained |
 | M7.4 | Conditional Hardware PASS — Motion Monitoring & Fault Handling |8 trace/585 record, synthetic + powered startup faults/recovery; MOTOR-STARTUP-01 OPEN, không duyệt ground/full powered integration |
-| M8 | Obstacle monitoring trước/sau | Dữ liệu hợp lệ/timeout, vùng phủ/ngưỡng/quãng dừng có evidence |
-| M9 | Full system integration | Hand/Voice/Bridge/STM32 và mọi guard điều khiển hoạt động cùng nhau |
+| M8 | Software-first checkpoint: CODE WRITTEN / HOST TESTED; phần cứng/tích hợp pending | Hai core portable đã host-test; dữ liệu thật, vùng phủ/ngưỡng/quãng dừng và Safety/Motion adapter chưa verified |
+| M9 | Ưu tiên tiếp theo: HAND/Bridge/STM32 với VM ngắt vật lý | Full Hand/Voice integration và mọi guard vẫn phải kiểm chứng; không được dùng mock CLEAR cấp quyền motor thật |
 | M10 | System validation | Dataset, fault injection, sai số/độ trễ, hồ sơ thí nghiệm/báo cáo/demo |
 
 ## M6.4C — Powered Dual Motor + Real Encoders
@@ -156,8 +156,8 @@ Wheel odometry là **ước lượng từ bánh dẫn động**, không đo chuy
 độc lập. Wheel slip, sai số đường kính/track width, backlash, biến dạng bánh và
 sai số tích lũy giới hạn kết quả. Passive caster chỉ đỡ/hỗ trợ chuyển động.
 
-M7.3F current result2026-12-09: **Conditional Hardware PASS — Unloaded Bench,
-Encoder-derived Motion Verification**, checkpoint review pending.
+M7.3F result2026-12-09: **Conditional Hardware PASS — Unloaded Bench,
+Encoder-derived Motion Verification**, CLOSED at checkpointab0494c6.
 [Closure](../testing/M7_3F_FINAL_VERIFICATION.md).11 traces/1053 records verify logic,
 deadline shutdown/reset recovery,active STOP and one encoder-derived automatic90°
 completion per direction. Measured120mm physical track,nominal43mm/1400CPR;effective
@@ -168,16 +168,15 @@ show later right signed5RPM threshold;M7.2 startup failure/root cause remain ope
 
 ## M7.4 — Motion Fault Monitor
 
-**Mandatory before ground motion;not implemented in M7.3F.** Address bounded startup/
-no-motion monitoring,appropriate wheel mismatch detection,global safe shutdown and
-explicit recovery/rearm,with source/loaded assessment. Bench deadline protection
-alone does not implement early no-motion detection. Preserve the current dual-drive-
-encoder architecture;no independent measuring wheel/AS5600/I2C cross-check.
+**CLOSED — Conditional Hardware PASS**, checkpointc1a8396;
+[closeout](../testing/M7_4_MOTION_MONITOR_CLOSEOUT.md). MotionMonitor portable core
+và hai isolated bench profiles đã có; startup/no-motion/mismatch/wrong-direction,
+global safe-off, latch/recovery được kiểm trong scope closeout. Production
+Safety/Motion integration vẫn pending; MOTOR-STARTUP-01 chặn ground/full powered.
+Giữ dual-drive encoders, không thêm independent wheel/AS5600/I2C cross-check.
 
-
-Module dự kiến `motion_monitor.c/h`, cấu trúc cuối theo module boundary trong repo.
-Input: commanded/measured wheel speed, signed delta, applied PWM, motion state,
-encoder validity, elapsed time và fault state. Báo vào **Safety FSM hiện có**.
+Bảng dưới là yêu cầu chức năng lịch sử để traceability, không phải danh sách
+enum/tính năng hiện thực đầy đủ; API và bằng chứng thực tế nằm trong closeout.
 
 | Fault chức năng dự kiến, chưa là enum đã triển khai | Điều kiện cần đánh giá |
 |---|---|
@@ -198,16 +197,33 @@ Giữ Grant Engine/Command Manager/Safety FSM; không xây dựng lại kiến t
 Current handoff10/12/2026: [M7.4 closeout và MOTOR-STARTUP-01](../testing/M7_4_MOTION_MONITOR_CLOSEOUT.md).
 M8.1 hardware/model/interface/header audit → M8.2 actual acquisition → M8.3
 obstacle/freshness/invalid monitor → M8.4 focused STM32 integration/checkpoint.
-Bắt đầu với VM tháo vật lý; model/pin/điện/ngưỡng chưa chốt. Startup blocker không
-chặn sensor/logic VM-OFF, nhưng phải giải quyết trước full powered/ground tests.
+VM tháo vật lý; hai GY-530 VL53L0X đã nhận, pin/bus là đề xuất, điện/ngưỡng chưa
+verified. Startup blocker không chặn logic/communication VM-OFF, nhưng phải giải
+quyết trước full powered/ground tests.
 
 ## M8 — Obstacle Monitoring
 
-Giám sát trước/sau, kiểm dữ liệu và tuổi mẫu, timeout/invalid, vùng phủ và ngưỡng
-theo thực nghiệm/quãng dừng. Tích hợp motion state và Safety FSM; thử dừng và
-recovery với vật cản. Chưa chốt model/pin/bus khi inventory và điện chưa đủ dữ liệu.
+**Software-first checkpoint — CODE WRITTEN / HOST TESTED**,10/12/2026:
+[closeout](../testing/M8_SOFTWARE_FIRST_CLOSEOUT.md). Sensor Measurement14 nhóm/539
+checks và Obstacle Monitor22 nhóm/639 checks mỗi mode normal/ASan+UBSan PASS;
+regression và23-profile isolation PASS. Hai core độc lập HAL chưa được link vào
+profile STM32 hoặc Safety/Motion owner. Không tuyên bố M8 hoàn thành/Hardware PASS.
+
+Giữ định nghĩa: **M8.1 hardware/interface/pin audit; M8.2 real distance acquisition;
+M8.3 obstacle/freshness/fault monitoring; M8.4 STM32 integration.** Chuẩn bị phần
+mềm offline không đổi số milestone hoặc thay evidence acquisition thực.
+
+Chưa có mỏ hàn; header hai sensor chưa hàn, chưa cấp nguồn/I2C test. Điện áp,
+pull-ups/XSHUT, bus/pin loading, dữ liệu thực, FoV/ngưỡng/quãng dừng và Safety/Motion
+integration vẫn pending. Tạm hoãn hardware bring-up; sau nhánh HAND và khi có dụng
+cụ hàn quay lại M8.1–M8.4 theo gate hiện có, VM vẫn ngắt vật lý trong sensor tests.
 
 ## M9 — Full System Integration
+
+Ưu tiên tiếp theo sau review checkpoint: HAND + Bridge + STM32, **VM physically
+disconnected**. Chưa triển khai M9 trong closeout này; MOTOR-STARTUP-01 và đánh
+giá source/load vẫn chặn ground/full powered integration. Sensor chưa có dữ liệu
+thực không được giả lập CLEAR để cho phép motor thật.
 
 Tích hợp ESP32 Hand, ESP32 Bridge, STM32F407, PC Voice, HAND/VOICE exclusive mode,
 Grant/Epoch/protocol, Motion Controller, dual PI, wheel odometry, Motion Fault
