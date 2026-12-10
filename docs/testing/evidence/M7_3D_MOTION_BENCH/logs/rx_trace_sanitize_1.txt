@@ -1,0 +1,20 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_trace'
+mkdir -p build
+gcc -DSTM32_RX_BACKLOG_TRACE=1 -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_trace.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_trace_sanitize
+python3 test_startup_order.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_trace_sanitize
+TRACE startup: reset before simulated boot; late bind preserves RAM, samples no clock/HW; capture/freeze works
+TRACE A: ingress46..48, delimiter queued48; FRAME defer50/53/57; clean=0; head29/tail28/used27; freeze57/since46
+TRACE B: raw clean50 AFTER callback; TAIL YIELD + reconciliation PRE defer; GL last_clean44; new obstruction53 inherits46 -> freeze57
+TRACE D1 IRQ: certified final clean50 retires46, IRQ starts50, no CANCEL57; CANCEL60; fresh authority still rejected
+TRACE peripheral: ring4/4 empty but combined pending + partial; HW SR/CR/NVIC frozen, no DR access
+TRACE real wb_begin metadata/pending SysTick; bounded ring/drop/coalesce; clean latch survives overwritten records
+TRACE exit coverage: RX_BYTE defer without dequeue, fault exit, DONE clean + deferred POST preserve existing behavior
+TRACE enabled/disabled equivalence: RX/TX/recovery counters, epoch/FSM/permission/commit unchanged under identical injected events
+RESULT: 8 RX trace scenarios PASS, 0 failed, 5169 checks (synthetic clock/admission, NOT hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_trace'

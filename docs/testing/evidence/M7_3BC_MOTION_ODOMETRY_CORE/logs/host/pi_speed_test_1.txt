@@ -1,0 +1,8 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/SpeedControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_pi_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c -lm -o build/test
+python3 check_isolation.py
+PASS pure C PI isolation: all17 old profiles, existing C/H/ioc unchanged; no runtime/estimator/HAL coupling
+./build/test
+RESULT: PI speed 20 cases, 1956944 checks PASS; deterministic stress100000 steps; context=88 bytes
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed'

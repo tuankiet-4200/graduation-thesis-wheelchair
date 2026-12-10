@@ -1,0 +1,12 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_count'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -Ifake_hal -DM6_BENCH_ALLOW_VM=0 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_count.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -o build/test_count_sanitize
+gcc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -Ifake_hal -DM6_BENCH_ALLOW_VM=0 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_adapter.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_bench.c ../../firmware/stm32_controller/M6Bench/Src/tb6612_motor.c -o build/test_adapter_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_count_sanitize
+PASS invalid arguments, widths, initialization
+PASS no movement, signs, 16/32 wrap, half-range, int64 limits, reset and repeated samples
+RESULT: encoder count PASS, 60069 checks (host only)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_adapter_sanitize
+PASS TIM2 x4 init, PULLUP/filter0, failures, 10 ms polling/tick wrap, gap/half latch, frozen SWD snapshot, VM-OFF outputs
+RESULT: encoder adapter/app PASS, 490 checks (HAL/time mocked, NOT hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_count'

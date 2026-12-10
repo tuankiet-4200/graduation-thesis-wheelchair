@@ -1,0 +1,353 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'
+cmake -P check_sources.cmake
+-- V5.2 UDP source selection PASS (no UART/control adapter)
+mkdir -p build
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_protocol.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test
+mkdir -p build/stubs/freertos
+for name in sdkconfig esp_idf_version esp_wifi esp_event esp_netif esp_log nvs_flash esp_now esp_timer esp_mac freertos/FreeRTOS freertos/queue; do touch build/stubs/$name.h; done
+touch build/stubs
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -Ibuild/stubs -include idf_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_bridge/main/bridge_wifi_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_idf
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -Ibuild/stubs -include idf_shim.h -DTEST_AP_CHANNEL=7 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_bridge/main/bridge_wifi_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_idf_ch7
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror host_server.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c ../../firmware/esp32_bridge/main/voice_udp_listener.c -lm -o build/host_server
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/esp32_components/ap_sta/include -Ibuild/stubs -include idf_shim.h -DTEST_AP_STA_PROFILE=1 -DTEST_AP_CHANNEL=4 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_ap_4
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/esp32_components/ap_sta/include -Ibuild/stubs -include idf_shim.h -DTEST_AP_STA_PROFILE=1 -DTEST_AP_CHANNEL=6 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_ap_6
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/esp32_components/ap_sta/include -Ibuild/stubs -include idf_shim.h -DTEST_AP_STA_PROFILE=1 -DTEST_AP_CHANNEL=7 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_ap_7
+gcc -I../../firmware/esp32_bridge/main -I/home/kietnt/esp/esp-idf/components/json/cJSON -I../../firmware/common/protocol -I../../firmware/esp32_components/gesture_observation/include -I../../firmware/esp32_components/ap_sta/include -Ibuild/stubs -include idf_shim.h -DTEST_AP_STA_PROFILE=1 -DTEST_AP_CHANNEL=11 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_idf.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_bridge/main/bridge_udp_observer.c ../../firmware/esp32_components/gesture_observation/gesture_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c -lm -o build/test_ap_11
+./build/test
+PASS protocol: 5575 checks; real C handler, no hardware
+./build/test_idf
+PASS STA/ESP-NOW SDK mocks: channel=6 163 checks; not RF hardware evidence
+./build/test_idf_ch7
+PASS STA/ESP-NOW SDK mocks: channel=7 163 checks; not RF hardware evidence
+for channel in 4 6 7 11; do ./build/test_ap_$channel || exit 1; done
+PASS STA/ESP-NOW SDK mocks: channel=4 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=6 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=7 213 checks; not RF hardware evidence
+PASS STA/ESP-NOW SDK mocks: channel=11 213 checks; not RF hardware evidence
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/kietnt/Projects/graduation-thesis-voice/tools/voice python3 -B test_codec.py ./build/host_server
+test_actual_pc_cli_shows_inhibited_no_success (__main__.FirmwareCodecTests.test_actual_pc_cli_shows_inhibited_no_success) ... ERROR
+test_actual_pc_cli_shows_inhibited_no_success (__main__.FirmwareCodecTests.test_actual_pc_cli_shows_inhibited_no_success) ... FAIL
+test_all_five_commands_inhibited_or_local_stop (__main__.FirmwareCodecTests.test_all_five_commands_inhibited_or_local_stop) ... ERROR
+test_all_five_commands_inhibited_or_local_stop (__main__.FirmwareCodecTests.test_all_five_commands_inhibited_or_local_stop) ... FAIL
+test_documented_inhibited_probe (__main__.FirmwareCodecTests.test_documented_inhibited_probe) ... ERROR
+test_documented_inhibited_probe (__main__.FirmwareCodecTests.test_documented_inhibited_probe) ... FAIL
+test_duplicate_id_reuse_and_old_watermark (__main__.FirmwareCodecTests.test_duplicate_id_reuse_and_old_watermark) ... ERROR
+test_duplicate_id_reuse_and_old_watermark (__main__.FirmwareCodecTests.test_duplicate_id_reuse_and_old_watermark) ... FAIL
+test_invalid_version_command_and_extra_fields (__main__.FirmwareCodecTests.test_invalid_version_command_and_extra_fields) ... ERROR
+test_invalid_version_command_and_extra_fields (__main__.FirmwareCodecTests.test_invalid_version_command_and_extra_fields) ... FAIL
+test_listener_restart_and_link_reset (__main__.FirmwareCodecTests.test_listener_restart_and_link_reset) ... ERROR
+test_listener_restart_and_link_reset (__main__.FirmwareCodecTests.test_listener_restart_and_link_reset) ... FAIL
+test_malformed_truncated_duplicate_keys_and_oversize (__main__.FirmwareCodecTests.test_malformed_truncated_duplicate_keys_and_oversize) ... ERROR
+test_malformed_truncated_duplicate_keys_and_oversize (__main__.FirmwareCodecTests.test_malformed_truncated_duplicate_keys_and_oversize) ... FAIL
+test_new_session_close_and_reconnect_no_replay (__main__.FirmwareCodecTests.test_new_session_close_and_reconnect_no_replay) ... ERROR
+test_new_session_close_and_reconnect_no_replay (__main__.FirmwareCodecTests.test_new_session_close_and_reconnect_no_replay) ... FAIL
+test_peer_binding_and_hand_ingress_rejection (__main__.FirmwareCodecTests.test_peer_binding_and_hand_ingress_rejection) ... ERROR
+test_peer_binding_and_hand_ingress_rejection (__main__.FirmwareCodecTests.test_peer_binding_and_hand_ingress_rejection) ... FAIL
+test_real_transport_rejects_open_never_sends_movement (__main__.FirmwareCodecTests.test_real_transport_rejects_open_never_sends_movement) ... ERROR
+test_real_transport_rejects_open_never_sends_movement (__main__.FirmwareCodecTests.test_real_transport_rejects_open_never_sends_movement) ... FAIL
+test_stop_without_open_and_highest_request_id (__main__.FirmwareCodecTests.test_stop_without_open_and_highest_request_id) ... ERROR
+test_stop_without_open_and_highest_request_id (__main__.FirmwareCodecTests.test_stop_without_open_and_highest_request_id) ... FAIL
+
+======================================================================
+ERROR: test_actual_pc_cli_shows_inhibited_no_success (__main__.FirmwareCodecTests.test_actual_pc_cli_shows_inhibited_no_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_all_five_commands_inhibited_or_local_stop (__main__.FirmwareCodecTests.test_all_five_commands_inhibited_or_local_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_documented_inhibited_probe (__main__.FirmwareCodecTests.test_documented_inhibited_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_duplicate_id_reuse_and_old_watermark (__main__.FirmwareCodecTests.test_duplicate_id_reuse_and_old_watermark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_invalid_version_command_and_extra_fields (__main__.FirmwareCodecTests.test_invalid_version_command_and_extra_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_listener_restart_and_link_reset (__main__.FirmwareCodecTests.test_listener_restart_and_link_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_malformed_truncated_duplicate_keys_and_oversize (__main__.FirmwareCodecTests.test_malformed_truncated_duplicate_keys_and_oversize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_new_session_close_and_reconnect_no_replay (__main__.FirmwareCodecTests.test_new_session_close_and_reconnect_no_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_peer_binding_and_hand_ingress_rejection (__main__.FirmwareCodecTests.test_peer_binding_and_hand_ingress_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_real_transport_rejects_open_never_sends_movement (__main__.FirmwareCodecTests.test_real_transport_rejects_open_never_sends_movement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_stop_without_open_and_highest_request_id (__main__.FirmwareCodecTests.test_stop_without_open_and_highest_request_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 27, in setUp
+    self.port = json.loads(self.server.stdout.readline())["port"]
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_actual_pc_cli_shows_inhibited_no_success (__main__.FirmwareCodecTests.test_actual_pc_cli_shows_inhibited_no_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_all_five_commands_inhibited_or_local_stop (__main__.FirmwareCodecTests.test_all_five_commands_inhibited_or_local_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_documented_inhibited_probe (__main__.FirmwareCodecTests.test_documented_inhibited_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_duplicate_id_reuse_and_old_watermark (__main__.FirmwareCodecTests.test_duplicate_id_reuse_and_old_watermark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_invalid_version_command_and_extra_fields (__main__.FirmwareCodecTests.test_invalid_version_command_and_extra_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_listener_restart_and_link_reset (__main__.FirmwareCodecTests.test_listener_restart_and_link_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_malformed_truncated_duplicate_keys_and_oversize (__main__.FirmwareCodecTests.test_malformed_truncated_duplicate_keys_and_oversize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_new_session_close_and_reconnect_no_replay (__main__.FirmwareCodecTests.test_new_session_close_and_reconnect_no_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_peer_binding_and_hand_ingress_rejection (__main__.FirmwareCodecTests.test_peer_binding_and_hand_ingress_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_real_transport_rejects_open_never_sends_movement (__main__.FirmwareCodecTests.test_real_transport_rejects_open_never_sends_movement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+======================================================================
+FAIL: test_stop_without_open_and_highest_request_id (__main__.FirmwareCodecTests.test_stop_without_open_and_highest_request_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp/test_codec.py", line 44, in shutdown
+    self.assertEqual(self.server.returncode, 0, errors)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : listener: Operation not permitted
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.041s
+
+FAILED (failures=11, errors=11)
+make: *** [Makefile:53: test] Error 1
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/voice_udp'

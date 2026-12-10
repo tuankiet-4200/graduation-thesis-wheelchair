@@ -1,0 +1,39 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'
+cmake -DDYNAMIC=0 -P check_sources.cmake
+-- Hand DYNAMIC=0 source selection PASS
+cmake -DDYNAMIC=1 -P check_sources.cmake
+-- Hand DYNAMIC=1 source selection PASS
+mkdir -p build/stubs/freertos
+for name in sdkconfig esp_mac esp_wifi esp_now esp_log esp_timer esp_event esp_netif nvs_flash esp_idf_version freertos/FreeRTOS freertos/queue; do touch build/stubs/$name.h; done
+touch build/stubs
+gcc -I../../firmware/esp32_components/ap_sta/include -I../../firmware/esp32_hand/main -I../../firmware/esp32_components/espnow_link/include -I../../firmware/common/protocol -Ibuild/stubs -include ../voice_udp/idf_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_hand.c ../../firmware/esp32_components/ap_sta/ap_sta.c ../../firmware/esp32_hand/main/hand_ap_tx.c ../../firmware/esp32_components/espnow_link/rf_tx.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/test
+for channel in 4 6 7 11; do for scenario in normal timeout duplicate bad_callback overflow send_error inline_wrap; do ./build/test $scenario $channel || exit 1; done; done
+PASS Hand AP/ownership: normal channel=4 150 checks (SDK mocked)
+PASS Hand AP/ownership: timeout channel=4 92 checks (SDK mocked)
+PASS Hand AP/ownership: duplicate channel=4 82 checks (SDK mocked)
+PASS Hand AP/ownership: bad_callback channel=4 72 checks (SDK mocked)
+PASS Hand AP/ownership: overflow channel=4 77 checks (SDK mocked)
+PASS Hand AP/ownership: send_error channel=4 71 checks (SDK mocked)
+PASS Hand AP/ownership: inline_wrap channel=4 73 checks (SDK mocked)
+PASS Hand AP/ownership: normal channel=6 150 checks (SDK mocked)
+PASS Hand AP/ownership: timeout channel=6 92 checks (SDK mocked)
+PASS Hand AP/ownership: duplicate channel=6 82 checks (SDK mocked)
+PASS Hand AP/ownership: bad_callback channel=6 72 checks (SDK mocked)
+PASS Hand AP/ownership: overflow channel=6 77 checks (SDK mocked)
+PASS Hand AP/ownership: send_error channel=6 71 checks (SDK mocked)
+PASS Hand AP/ownership: inline_wrap channel=6 73 checks (SDK mocked)
+PASS Hand AP/ownership: normal channel=7 150 checks (SDK mocked)
+PASS Hand AP/ownership: timeout channel=7 92 checks (SDK mocked)
+PASS Hand AP/ownership: duplicate channel=7 82 checks (SDK mocked)
+PASS Hand AP/ownership: bad_callback channel=7 72 checks (SDK mocked)
+PASS Hand AP/ownership: overflow channel=7 77 checks (SDK mocked)
+PASS Hand AP/ownership: send_error channel=7 71 checks (SDK mocked)
+PASS Hand AP/ownership: inline_wrap channel=7 73 checks (SDK mocked)
+PASS Hand AP/ownership: normal channel=11 150 checks (SDK mocked)
+PASS Hand AP/ownership: timeout channel=11 92 checks (SDK mocked)
+PASS Hand AP/ownership: duplicate channel=11 82 checks (SDK mocked)
+PASS Hand AP/ownership: bad_callback channel=11 72 checks (SDK mocked)
+PASS Hand AP/ownership: overflow channel=11 77 checks (SDK mocked)
+PASS Hand AP/ownership: send_error channel=11 71 checks (SDK mocked)
+PASS Hand AP/ownership: inline_wrap channel=11 73 checks (SDK mocked)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ap_coexist'

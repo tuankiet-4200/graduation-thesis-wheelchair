@@ -1,0 +1,74 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/protocol'
+mkdir -p build
+gcc -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_protocol.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c -o build/test_protocol
+gcc -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_observation.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c -o build/test_observation
+./build/test_protocol
+Protocol Core M1 / Revision 2 / deterministic host tests
+  CRC 123456789: expected=29B1 actual=29B1
+PASS CRC-16/IBM-3740
+  R2 HELLO raw expected: 01 04 02 08 00 00 00 00 00 00 00 00 00 00 00 00 18 17 16 15 14 13 12 11 1F 59
+    raw actual:  01 04 02 08 00 00 00 00 00 00 00 00 00 00 00 00 18 17 16 15 14 13 12 11 1F 59
+    UART expected: 00 05 01 04 02 08 01 01 01 01 01 01 01 01 01 01 01 0B 18 17 16 15 14 13 12 11 1F 59 00
+    UART actual: 00 05 01 04 02 08 01 01 01 01 01 01 01 01 01 01 01 0B 18 17 16 15 14 13 12 11 1F 59 00
+  R2 HELLO                   raw=26 UART=29 expected/actual=MATCH
+  R2 GRANT RUN raw expected: 01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38
+    raw actual:  01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38
+    UART expected: 00 1C 01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38 00
+    UART actual: 00 1C 01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38 00
+  R2 GRANT RUN               raw=27 UART=30 expected/actual=MATCH
+  R2 REPORT FORWARD raw expected: 01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3
+    raw actual:  01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3
+    UART expected: 00 1D 01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3 00
+    UART actual: 00 1D 01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3 00
+  R2 REPORT FORWARD          raw=28 UART=31 expected/actual=MATCH
+  R2 STOP_REQUEST raw expected: 01 03 01 00 00 00 00 00 00 00 00 00 00 00 00 00 6A 5A
+    raw actual:  01 03 01 00 00 00 00 00 00 00 00 00 00 00 00 00 6A 5A
+    UART expected: 00 04 01 03 01 01 01 01 01 01 01 01 01 01 01 01 01 03 6A 5A 00
+    UART actual: 00 04 01 03 01 01 01 01 01 01 01 01 01 01 01 01 01 03 6A 5A 00
+  R2 STOP_REQUEST            raw=18 UART=21 expected/actual=MATCH
+  R2 REPORT ARM_EDGE seq 0 raw expected: 01 02 01 0A 08 07 06 05 04 03 02 01 00 00 00 00 28 27 26 25 24 23 22 21 00 02 4A B6
+    raw actual:  01 02 01 0A 08 07 06 05 04 03 02 01 00 00 00 00 28 27 26 25 24 23 22 21 00 02 4A B6
+    UART expected: 00 0D 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 04 02 4A B6 00
+    UART actual: 00 0D 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 04 02 4A B6 00
+  R2 REPORT ARM_EDGE seq 0   raw=28 UART=31 expected/actual=MATCH
+  R2 REPORT neutral seq 1 raw expected: 01 02 01 0A 08 07 06 05 04 03 02 01 01 00 00 00 28 27 26 25 24 23 22 21 00 00 69 ED
+    raw actual:  01 02 01 0A 08 07 06 05 04 03 02 01 01 00 00 00 28 27 26 25 24 23 22 21 00 00 69 ED
+    UART expected: 00 0E 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 01 03 69 ED 00
+    UART actual: 00 0E 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 01 03 69 ED 00
+  R2 REPORT neutral seq 1    raw=28 UART=31 expected/actual=MATCH
+PASS Revision 2 raw/UART vectors (6)
+PASS codec capacity sweep and canaries
+PASS packet truncation/oversize/single-bit corruption
+PASS version/type/source/length/epoch/boot ID/phase schema
+  REPORT command/flags: 65536 combinations, valid=6
+PASS REPORT command/flags exhaustive
+PASS little-endian uint64/uint32 boundaries
+PASS COBS reference vectors and capacity/canary boundaries
+PASS COBS malformed input
+PASS ingress matrix and no wrong-ingress publication
+PASS parser every split/truncation
+PASS parser noise/delimiter loss/empty candidates
+PASS parser gap 9/10 ms, idle expiry, tick wrap
+PASS parser bounded overflow and latched stream fault
+  Recovery mode=0 reject=COBS packets=1 rejected=1
+  Recovery mode=1 reject=COBS packets=1 rejected=1
+  Recovery mode=2 reject=COBS packets=1 rejected=1
+  Recovery mode=3 reject=CRC packets=1 rejected=1
+  Recovery mode=4 reject=SOURCE packets=1 rejected=1
+PASS parser malformed frames and recovery
+  Deterministic stress: seed=4D315232 iterations=10000
+PASS deterministic codec/parser stress
+PASS invalid arguments
+RESULT: 17 tests passed, 0 failed, 1344177 checks
+./build/test_observation
+  Observation golden CRC: FORWARD=314E INVALID_NO_SAMPLE=9F06
+PASS observation independent golden raw/UART bytes and CRC
+PASS observation all seven states and explicit endian boundaries
+PASS observation all 256 states x 256 flags
+PASS observation 99/100ms and missing sample sentinel
+PASS observation headers, lengths, truncation, corruption and no output mutation
+PASS observation bounded encode capacities and sentinels
+PASS observation all legacy ingress reject observation and recover
+PASS observation malformed COBS/CRC/oversize/truncation/gap and UART recovery
+RESULT: observation 8 tests passed, 0 failed, 401532 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/protocol'

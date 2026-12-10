@@ -1,0 +1,22 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/gesture'
+mkdir -p build
+gcc -I../../firmware/esp32_hand/components/hand_gesture/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_gesture.c ../../firmware/esp32_hand/components/hand_gesture/hand_gesture.c -lm -o build/test
+./build/test
+PASS D4.1C measured glove angles map to all five states at two neutral mounts
+PASS D4.1C 12/6deg thresholds, 120ms dwell and noise hysteresis
+PASS D4.1C diagonal, IO/NaN/fast/stale faults and safe neutral/recalibration recovery
+PASS synthetic hand tremor calibrates without per-sample gyro resets
+PASS calibration cause counters, saturation and settling
+PASS reported stationary ranges and nonzero gyro bias calibrate; mapping/disconnect safe
+PASS isolated gyro spike, pose-window reset, deadline and explicit retry
+PASS stable neutral, +Y mounting and safe startup
+PASS motion never calibrates; terminal error/timeout needs explicit retry
+PASS four directions, both axes/signs and unverified mapping gate
+PASS 120ms dwell, 20/10 hysteresis and boundary noise
+PASS low-pass filters raw accelerometer before tilt
+PASS diagonal clears old direction and invalid recovery requires neutral
+PASS I2C/NaN/infinity/acceleration/gyro impulses and 99/100 stale boundary
+PASS tick wrap, duplicate/future samples and deliberate recalibration
+PASS invalid configuration and null arguments fail closed
+RESULT: gesture 16 tests PASS, 6155 checks (host geometry only)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/gesture'

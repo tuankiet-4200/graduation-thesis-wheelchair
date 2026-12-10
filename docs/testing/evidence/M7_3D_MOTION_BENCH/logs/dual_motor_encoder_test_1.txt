@@ -1,0 +1,19 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -Ifake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_dual.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6DualBench/Src/dual_bench.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -o build/off
+gcc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -Ifake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DM6_DUAL_ALLOW_VM=1 -DM6_DUAL_PROFILE=2 test_dual.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6DualBench/Src/dual_bench.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -o build/powered_mock
+python3 check_profile.py
+PASS dual VM0/profile1 + VM1/profile2, entry/source isolation; old configurations/source/ioc unchanged
+python3 test_helper.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.045s
+
+OK
+./build/off
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=0 FAKE HAL ONLY PASS, 2957 checks
+./build/powered_mock
+PASS dual directions/STBY ordering, width32/16 wrap/overflow, independent samples, global faults/no restart, snapshots
+RESULT: dual VM=1 FAKE HAL ONLY PASS, 3149 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder'

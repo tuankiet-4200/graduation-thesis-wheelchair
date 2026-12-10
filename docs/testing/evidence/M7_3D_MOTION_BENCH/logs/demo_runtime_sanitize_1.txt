@@ -1,0 +1,221 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/demo_runtime'
+mkdir -p build
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_UART_PROFILE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_demo.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_demo_sanitize
+for mode in progression stop-first report-first malformed fe ore overflow backlog disconnect bridge-reset hand-reset deadline clock rng-timeout gate-race reinit tx-timeout cadence recover-run recover-early recover-stale-ack recover-ack-stop recover-timeout recover-stop-first recover-report-first recover-cycles recover-tx recover-critical-clock recover-critical-deadline recover-rng recover-estop recover-uncertified recover-held-direction recover-ack-recovery; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_demo_sanitize $mode || exit 1; done
+RESULT: Demo_Comm progression PASS, 3252 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm stop-first PASS, 464 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm report-first PASS, 464 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm malformed PASS, 511 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm fe PASS, 524 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm ore PASS, 524 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm overflow PASS, 1293 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm backlog PASS, 403 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm disconnect PASS, 2883 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm bridge-reset PASS, 491 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm hand-reset PASS, 896 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm deadline PASS, 69 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm clock PASS, 69 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm rng-timeout PASS, 141 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm gate-race PASS, 409 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm reinit PASS, 372 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm tx-timeout PASS, 598 checks (fake HAL/time, NOT hardware)
+RESULT: Demo_Comm cadence PASS, 579 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-run PASS, 4270 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-early PASS, 4356 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=83 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=90 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=90 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=90 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=130 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=150 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-stale-ack PASS, 5752 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-ack-stop PASS, 5709 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=262 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=267 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=276 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=276 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=276 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=296 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=316 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=336 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-timeout PASS, 11036 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-stop-first PASS, 5581 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-report-first PASS, 5581 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=67 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=107 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=107 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=127 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=127 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=147 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=167 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=187 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=187 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=187 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=207 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=207 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=207 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=227 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=247 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=267 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=267 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=267 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=287 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=287 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=287 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=307 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=327 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=347 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-cycles PASS, 22886 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=84 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=84 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=108 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=108 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=108 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=128 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=128 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=148 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=148 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=168 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=188 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=208 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=225 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=225 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=249 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=249 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=249 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=269 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=289 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=309 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=326 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=326 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=350 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=350 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=350 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=370 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=390 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=410 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-tx PASS, 24153 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=68 FAULT_LATCHED faults=48 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-critical-clock PASS, 4513 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=73 FAULT_LATCHED faults=48 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-critical-deadline PASS, 4511 checks (fake HAL/time, NOT hardware)
+STATE t=10 FAULT_LATCHED faults=40 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-rng PASS, 306 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 FAULT_LATCHED faults=1 inhibited=1 enable=0 left=0 right=0
+STATE t=67 FAULT_LATCHED faults=33 inhibited=1 enable=0 left=0 right=0
+STATE t=87 FAULT_LATCHED faults=1 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-estop PASS, 5623 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=84 FAULT_LATCHED faults=38 inhibited=1 enable=0 left=0 right=0
+STATE t=108 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=108 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=108 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=128 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=148 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=168 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-uncertified PASS, 9883 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=107 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=127 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-held-direction PASS, 7996 checks (fake HAL/time, NOT hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=6 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=27 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=27 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=47 WAIT_ARM faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=67 ARMED_IDLE faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=87 MOVING faults=0 inhibited=1 enable=0 left=0 right=0
+RESULT: Demo_Comm recover-ack-recovery PASS, 5589 checks (fake HAL/time, NOT hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/demo_runtime'

@@ -1,0 +1,11 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/wheel_odometry'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_odometry.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -lm -o build/test
+./build/test
+CASE equal positive/negative/opposite/unequal measured displacement
+CASE reference/reset/duplicates and unwrapped multi-turn heading
+CASE invalid stale gaps order discontinuity latching and explicit recovery
+CASE checked arithmetic, counter/time wraps, finite accumulation
+CASE 100000 measured increments versus analytic reference
+PASS wheel_odometry: 5 cases / 200182 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/wheel_odometry'

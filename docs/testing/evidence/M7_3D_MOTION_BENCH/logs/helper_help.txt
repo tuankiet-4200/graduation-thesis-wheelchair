@@ -1,0 +1,29 @@
+usage: m73_motion.py [-h] [--profile {logic,powered}] [--elf ELF] [--sn SN]
+                     [--binary BINARY] [--duration-ms DURATION_MS]
+                     [--intent {FORWARD,BACKWARD,TURN_LEFT,TURN_RIGHT}]
+                     [--stationary-confirmed] [--source-protection-confirmed]
+                     [--dual-source-confirmed] [--captures CAPTURES]
+                     [--stop-after-capture STOP_AFTER_CAPTURE]
+                     {inspect,geometry,decode,decode-trace,boot,capture,stop,revoke,trace,ack-trace,arm,start,FORWARD,BACKWARD,TURN_LEFT,TURN_RIGHT}
+
+M7.3D isolated motion bench. inspect/geometry/decode/decode-trace are OFFLINE.
+Future operator actions only: explicit serial+gates, no
+flash/reset/halt/retry, no live geometry/gain writes. Each motion action
+explicitly ARM+STARTs one run.
+
+positional arguments:
+  {inspect,geometry,decode,decode-trace,boot,capture,stop,revoke,trace,ack-trace,arm,start,FORWARD,BACKWARD,TURN_LEFT,TURN_RIGHT}
+
+options:
+  -h, --help            show this help message and exit
+  --profile {logic,powered}
+  --elf ELF
+  --sn SN
+  --binary BINARY
+  --duration-ms DURATION_MS
+  --intent {FORWARD,BACKWARD,TURN_LEFT,TURN_RIGHT}
+  --stationary-confirmed
+  --source-protection-confirmed
+  --dual-source-confirmed
+  --captures CAPTURES
+  --stop-after-capture STOP_AFTER_CAPTURE

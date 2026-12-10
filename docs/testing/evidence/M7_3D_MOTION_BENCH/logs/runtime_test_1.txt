@@ -1,0 +1,77 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/runtime'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_runtime
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform
+gcc -DSTM32_UART_DIAGNOSTIC_MODE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform_diag
+gcc -DSTM32_UART_PROFILE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/uart_profile.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_platform_profile
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_admission.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_admission
+./build/test_admission
+PASS admission checkpoint does not dispatch or seed; control cadence4ms, maximum5ms
+PASS admission whole cost, exact boundary, overflow and unverified fail-closed
+TRACE synthetic age3.9ms + UART23735 + exit/dispatch/IRQ1600: DEFER; control at4ms then ALLOW; no worker is integrated
+PASS admission age3.9ms plus recorded UART cost
+PASS admission HAL/DWT wrap
+PASS admission fault before timestamp; one missed gap; immutable snapshot
+PASS admission bounded maintenance allowed with historical TIMEBASE still latched
+PASS admission invalid clock, regression, drift and unavailable context
+OBSERVATION: cadence4 still permits late dispatch; HAL5ms is not an actual <=5ms proof
+PASS admission cadence4 is not a physical5ms guarantee
+RESULT: 8 admission/checkpoint tests passed, 0 failed, 273 checks (synthetic costs, NOT target WCET)
+./build/test_platform_profile profile-deadline
+RESULT: 1 platform profile-deadline passed, 0 failed, 31 checks (fake cycles)
+./build/test_platform_profile scheduler
+RESULT: 1 platform scheduler profile=1 passed, 0 failed, 65 checks (synthetic timing)
+./build/test_platform_profile work
+RESULT: 1 experimental work binding phase=11 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform_profile work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_runtime
+M3.3A fake RNG and HAL-ms/core-cycle clock; no hardware measurements
+TRACE seed=8877665511223344 active_epoch=8877665511223345, transport retained, 2500 scheduled ticks in 10000 simulated ms
+PASS RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence
+PASS RNG init/read failures and no automatic retry
+PASS RNG deadline 9/10ms, no late data acceptance
+PASS zero epoch and repeated adjacent RNG words
+PASS HAL tick and cycle wrap, regression
+PASS same tick vs true stall, slow HAL and stopped cycle counter
+PASS missed deadline, one scheduled run/no catch-up, sticky faults
+PASS reinitialization refused, reset requires fresh words, transport retained
+PASS invalid configuration/clock and debugger-labelled diagnostics
+PASS configurable period and lateness limit
+PASS due Safety before RNG; post-housekeeping release/deadline check
+PASS periodic dispatch HAL/DWT intervals, quantization and wrap
+TRACE deadline boundary: 5ms accepted; 6/7ms latch TIMEBASE, epoch0; first snapshot immutable
+PASS 5/6/7ms first-deadline snapshot, safe epoch and immutable evidence
+PASS poll3.9->6, raw DWT/HAL wrap and previous Safety sample
+PASS snapshot retains simultaneous drift and debugger has no exemption
+TRACE foundation+app+UT: 4ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0
+PASS M3.3B attached UART keeps one Safety cadence and first-fault evidence
+RESULT: 16 runtime tests passed, 0 failed, 51676 checks
+./build/test_platform
+RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks
+./build/test_platform init-error
+RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks
+./build/test_platform pll-error
+RESULT: 1 platform scenario pll-error mode=0 passed, 0 failed, 9 checks
+./build/test_platform tick-error
+RESULT: 1 platform scenario tick-error mode=0 passed, 0 failed, 9 checks
+./build/test_platform seed-error
+RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks
+./build/test_platform timeout
+RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks
+./build/test_platform fatal
+RESULT: 1 platform scenario fatal mode=0 passed, 0 failed, 27 checks
+./build/test_platform deadline
+RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks
+./build/test_platform scheduler
+RESULT: 1 platform scheduler profile=0 passed, 0 failed, 63 checks (synthetic timing)
+./build/test_platform work
+RESULT: 1 experimental work binding phase=11 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform scheduler-jitter
+MODEL: HAL4ms service dispatch sample64003 cycles; headroom is not an ARM timing guarantee
+RESULT: 1 platform scheduler-jitter profile=0 passed, 0 failed, 30 checks (synthetic timing)
+./build/test_platform_diag
+RESULT: 1 platform scenario ok mode=1 passed, 0 failed, 16 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/runtime'

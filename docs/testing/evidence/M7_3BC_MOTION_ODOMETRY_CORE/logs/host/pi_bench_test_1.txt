@@ -1,0 +1,17 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_bench'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/M7PIBench/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../dual_motor_encoder/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_bench.c ../../firmware/stm32_controller/M7PIBench/Src/pi_bench.c ../../firmware/stm32_controller/M7PIBench/Src/pi_driver.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -lm -o build/logic
+gcc -I../../firmware/stm32_controller/M7PIBench/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../dual_motor_encoder/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DM72_ALLOW_VM=1 -DM72_PROFILE=2 test_bench.c ../../firmware/stm32_controller/M7PIBench/Src/pi_bench.c ../../firmware/stm32_controller/M7PIBench/Src/pi_driver.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c -lm -o build/powered
+python3 check_profile.py
+PASS19 profile isolation;17 original configs and accepted PI/encoder/driver C/H unchanged; power identity mismatch rejected
+./build/logic
+RESULT: M72 PI bench VM=0 FAKE HAL ONLY 21611 checks PASS; status=536 record=176 trace=40928 context=5200
+./build/powered
+RESULT: M72 PI bench VM=1 FAKE HAL ONLY 17319 checks PASS; status=536 record=176 trace=40928 context=5200
+python3 test_helper.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.057s
+
+OK
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_bench'

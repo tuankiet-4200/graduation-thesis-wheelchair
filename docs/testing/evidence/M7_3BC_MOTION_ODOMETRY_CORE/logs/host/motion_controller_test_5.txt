@@ -1,0 +1,18 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_motion.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/test
+python3 check_isolation.py
+PASS host-only isolation:19 unchanged STM32 profiles/ioc,8 portable files,existing firmware unchanged;no HAL/allocation/profile activation
+./build/test
+CASE safe init, four starts, explicit stop/settle/rearm lifecycle
+CASE relative left/right90 crossing, coasting, frozen final overshoot and unwrapped reference
+CASE single wheel and tiny contribution cannot complete pivot
+CASE STOP priority, authorization binding, deadline and settling bounds
+CASE invalid feedback, clock faults, explicit recovery, repeated START/reversal
+CASE invalid configuration/request, ID/time wraps and no unlimited authority
+CASE SYNTHETIC gen9-like right-A nonmovement, left-B response, faults0 input
+CASE STOP/revoke/invalid during completion, backward coast and corrupt state fail closed
+CASE asymmetric geometry and configurable100percent per-wheel contribution
+CASE existing PI integration contract, normalized speed sign+1, lifecycle generation
+PASS motion_controller: 10 cases / 1100 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller'

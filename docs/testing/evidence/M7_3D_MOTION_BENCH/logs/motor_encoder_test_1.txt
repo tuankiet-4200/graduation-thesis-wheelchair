@@ -1,0 +1,26 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/M6MotorEncoderBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../encoder_count/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_integration.c ../../firmware/stm32_controller/M6MotorEncoderBench/Src/motor_encoder_bench.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6Bench/Src/m6_bench.c ../../firmware/stm32_controller/M6Bench/Src/tb6612_motor.c -o build/test_default
+gcc -I../../firmware/stm32_controller/M6MotorEncoderBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc -I../encoder_count/fake_hal -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DM6_BENCH_ALLOW_VM=1 test_integration.c ../../firmware/stm32_controller/M6MotorEncoderBench/Src/motor_encoder_bench.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6Bench/Src/m6_bench.c ../../firmware/stm32_controller/M6Bench/Src/tb6612_motor.c -o build/test_mock_powered
+python3 check_profile.py
+PASS isolated integrated VM=0 profile, original configs/MCU sources/ioc unchanged, no encoder-only isolation loop
+PASS explicitly powered VM=1 profile shares existing sources; VM-OFF remains0; other profiles unaffected
+python3 test_vmoff_tool.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.013s
+
+OK
+python3 test_powered_tool.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK
+./build/test_default
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=0 (FAKE HAL ONLY), 795 checks
+./build/test_mock_powered
+PASS safe boot/default inhibit, concurrent encoder/motor, idle counts, STOP/expiry priority, fault latch/no restart, frozen snapshots
+RESULT: motor encoder integration PASS, VM=1 (FAKE HAL ONLY), 840 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motor_encoder'

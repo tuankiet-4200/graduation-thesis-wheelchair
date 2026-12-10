@@ -1,0 +1,40 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_commit'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_rx_commit.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_rx_commit
+./build/test_rx_commit
+M3.3C isolated authorized MOCK peer, actual M1/M2/UT/gate, physical inhibit always ON
+TRACE mock peer: neutral->ARM edge->RUN commit, internal MOVING, watermark2, physical output=(0,0,0)
+PASS valid neutral/ARM/RUN commits with internal MOVING and output zero
+PASS STOP before prepare in both wire orders
+PASS STOP in RX or classified after prepare prevents activation
+PASS STOP beyond128-byte RX slice blocks ordinary commit until classified
+PASS UART error after prepare
+PASS RX ring overflow after prepare
+PASS quiescent recovery/generation change before commit
+TRACE TTL decision79 accepted, decision80 rejected; no receive-time freshness extension
+PASS TTL79/80 at exact commit, no receive-time refresh
+PASS old armed199/200ms deadline beats fresh trial REPORT
+PASS buffered REPORT before/equal/after TC timestamp
+PASS duplicate, epoch/seq/token replay and expired REPORT
+PASS CRC/schema/version/source/ingress cannot create STOP
+PASS reset/reseed invalidates pending decision and preserves inhibit
+TRACE ISR pending before/final cut rejects; arrival on unlock belongs next cut, STOP still disables at same tick
+PASS masked ISR arrival, final cut and post-cut same-tick STOP
+TRACE error on unlock: valid C1 decision, inhibited finish, then fault revokes authority; no output pulse
+PASS UART error on commit unlock cannot produce an output pulse
+PASS finish reads current restricted bank, never a stale trial
+PASS missing clock, inconsistent pending snapshot, nested mask fail closed
+PASS SysTick-style retry, invalid clock and regression fail closed
+PASS TC queued after prepare must be drained before commit
+PASS SysTick becomes pending after initial time check, before activation
+PASS external Safety fault after prepare preserves latch
+PASS TX10ms and RX backlog10ms deadline budgets survive preparation
+PASS ACK neutral79/80ms expires at final decision
+PASS continuous CRC-invalid traffic cannot postpone armed timeout
+TRACE latch survives fault-clear/early-held ACK; fresh neutral + released/new ACK -> WAIT_NEUTRAL; new neutral/ARM required
+PASS persistent latch, early/held ACK and explicit rearm
+TRACE fake port costs: masked body6 cycles, inclusive bracket10 cycles across wrap; NOT ARM WCET
+PASS HAL/cycle wrap and bounded fake critical timing oracle
+PASS invalid APIs and no publish without M2 validation lease
+RESULT: 27 atomic RX tests passed, 0 failed, 9746 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_commit'
