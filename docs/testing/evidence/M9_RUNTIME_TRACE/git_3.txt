@@ -1,0 +1,23 @@
+git show -s --format=fuller b6e3c51 08b4538
+
+commit b6e3c51dbe13633c5c76c1db9238eb4aaa99c7a8
+Author:     kietnt <tuankiet24022020@gmail.com>
+AuthorDate: Sun Nov 29 19:51:30 2026 +0700
+Commit:     kietnt <tuankiet24022020@gmail.com>
+CommitDate: Sun Nov 29 19:51:30 2026 +0700
+
+    checkpoint(m4.2c): demo runtime and three-board communication baseline
+
+commit 08b45382ec93576278e396a4355ce394456bd656
+Author:     kietnt <tuankiet24022020@gmail.com>
+AuthorDate: Sun Nov 29 20:41:45 2026 +0700
+Commit:     kietnt <tuankiet24022020@gmail.com>
+CommitDate: Sun Nov 29 20:41:45 2026 +0700
+
+    checkpoint(m4.2c): demo recovery mock and hardware communication evidence
+    
+    Preserve the Demo-only health policy and explicit mock ACK integration with hard motor output inhibition.
+    
+    Record the user-confirmed 234426 ms STM32 snapshot: communication continued with zero RX overflow, TX fail and Runtime timing faults; HAL errors/recovery/backlog remain open. ACK/ARM/RUN recovery is host-only, not physically verified.
+    
+    Re-run six focused host suites with ASan/UBSan and build Demo_Comm: PASS, 0 target errors/warnings. No flash, motor enable or PROJECT_STATUS.md changes.

@@ -1,0 +1,77 @@
+$1 = 0x20001de0
+$2 = 72
+type = struct {
+/*      0      |       4 */    uint32_t rx_bytes;
+/*      4      |       4 */    uint32_t rx_packets;
+/*      8      |       4 */    uint32_t rx_rejected;
+/*     12      |       4 */    uint32_t rx_overflow;
+/*     16      |       4 */    uint32_t rx_arm_errors;
+/*     20      |       4 */    uint32_t hal_errors;
+/*     24      |       4 */    uint32_t last_hal_error;
+/*     28      |       4 */    uint32_t tx_queued;
+/*     32      |       4 */    uint32_t tx_start;
+/*     36      |       4 */    uint32_t tx_tc;
+/*     40      |       4 */    uint32_t tx_fail;
+/*     44      |       4 */    uint32_t tx_busy;
+/*     48      |       4 */    uint32_t stale_callbacks;
+/*     52      |       4 */    uint32_t recoveries;
+/*     56      |       4 */    uint32_t recovery_failures;
+/*     60      |       4 */    uint32_t tx_event_overflow;
+/*     64      |       4 */    uint32_t faults_latched;
+/*     68      |       4 */    uint32_t rx_high_water;
+
+                               /* total size (bytes):   72 */
+                             }
+$3 = 0x20001e40
+$4 = 88
+type = struct {
+/*      0      |       4 */    uint32_t slices;
+/*      4      |       4 */    uint32_t yields;
+/*      8      |       4 */    uint32_t defers;
+/*     12      |       4 */    uint32_t faults;
+/*     16      |       4 */    uint32_t bytes;
+/*     20      |       4 */    uint32_t frames;
+/*     24      |       4 */    uint32_t last_bytes;
+/*     28      |       4 */    uint32_t last_frames;
+/*     32      |       4 */    uint32_t max_bytes;
+/*     36      |       4 */    uint32_t start_failures;
+/*     40      |       4 */    uint32_t queue_timeouts;
+/*     44      |       4 */    uint32_t active_timeouts;
+/*     48      |       4 */    uint32_t late_tc_timeouts;
+/*     52      |      36 */    uint32_t recovery_causes[9];
+
+                               /* total size (bytes):   88 */
+                             }
+$5 = 0x20000c68
+$6 = 160
+type = struct {
+/*      0      |       1 */    rt_result_t rng_init;
+/*      1      |       1 */    rt_result_t epoch_result;
+/*      2      |       1 */    sf_result_t safety_init;
+/*      3      |       1 */    sf_result_t boot_result;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    uint64_t seed_material;
+/*     16      |       8 */    uint64_t active_epoch;
+/*     24      |       8 */    uint64_t elapsed_ms;
+/*     32      |       4 */    uint32_t polls;
+/*     36      |       4 */    uint32_t safety_runs;
+/*     40      |       4 */    uint32_t tick_ms;
+/*     44      |       4 */    uint32_t last_step_ms;
+/*     48      |       4 */    uint32_t max_step_ms;
+/*     52      |       4 */    uint32_t last_safety_ms;
+/*     56      |       4 */    uint32_t max_safety_ms;
+/*     60      |       4 */    uint32_t time_faults;
+/*     64      |       4 */    uint32_t timing_fault_events;
+/*     68      |       4 */    uint32_t missed_deadlines;
+/*     72      |       4 */    uint32_t reinit_rejected;
+/*     76      |       4 */    uint32_t words_read;
+/*     80      |       1 */    sf_state_t state;
+/*     81      |       1 */    safe_reason_t reason;
+/* XXX  2-byte hole      */
+/*     84      |       4 */    uint32_t fault_mask;
+/*     88      |       4 */    uint32_t motor_disabled;
+/*     92      |       4 */    uint32_t debug_attached;
+/*     96      |      64 */    rt_deadline_snapshot_t first_deadline;
+
+                               /* total size (bytes):  160 */
+                             }

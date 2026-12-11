@@ -1,0 +1,1 @@
+Exact host helpers used in the authorized hardware-only session. Serial/SWD scripts access hardware; do not replay without separate operator authorization. Only ../verify.py is offline. No scripts build or flash firmware.

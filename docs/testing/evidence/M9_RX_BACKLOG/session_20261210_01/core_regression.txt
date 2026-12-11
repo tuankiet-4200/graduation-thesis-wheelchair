@@ -1,0 +1,860 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/usart2'
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_uart_transport.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/test_uart_transport
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_stm32_uart2
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_uart_faults.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_uart_faults
+gcc -DSTM32_UART_PROFILE=1 -DSTM32_RX_BACKLOG_TRACE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c ../../firmware/stm32_controller/Core/Src/uart_profile.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_stm32_uart2_profile
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_uart_publication.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_uart_publication
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_post_continuation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_post_continuation
+for mode in gap activity irq-idle irq-post stop error generation epoch starvation; do ./build/test_post_continuation $mode || exit 1; done
+TRACE POST opportunity activity=0 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation gap PASS, 130 checks (synthetic timing, NOT WCET)
+TRACE POST opportunity activity=1 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation activity PASS, 228 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-idle PASS, 154 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-post PASS, 152 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation stop PASS, 207 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation error PASS, 156 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation generation PASS, 158 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation epoch PASS, 148 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation starvation PASS, 138 checks (synthetic timing, NOT WCET)
+./build/test_stm32_uart2_profile --trace-freeze
+RESULT: actual UART trace binding/register capture PASS, 27 checks (fake HAL, no DR field)
+./build/test_uart_publication
+RESULT: UART publication mode1 full snapshot/dirty events passed, 0 failed, 556 checks
+./build/test_uart_publication --runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2879 checks
+RESULT: UART publication mode0 init-only/native progress passed, 0 failed, 3072 checks
+./build/test_uart_publication --close
+RESULT: actual UART CLOSE continuation before ADMIN PASS, 116 checks (fake HAL)
+./build/test_stm32_uart2_profile --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2889 checks
+./build/test_uart_transport
+M3.2B transport: deterministic fake port, no board connected
+PASS D1 final-cut output lifetime, early exits, recovery and historical identity
+TRACE TX: queued -> START(0) -> TC(3); active buffer stable; late ID does not retire next TX
+PASS TX queue/START/TC/stable buffer/late callback
+PASS HAL BUSY/queue age/start failure
+TRACE TX timeout: 9 active, 10 FAIL, abort pending quarantines buffer, 20 offline, explicit recovery never reuses ID
+PASS drain 9/10, abort quarantine/offline/recovery/old ID
+PASS TC timestamp before delayed main vs TC at 10
+PASS TX and queue clock wrap, preserved application generation/epoch/seq
+PASS bounded TX event backpressure
+PASS RX main ownership/timestamps/budget/hardware pending
+PASS malformed/truncated/oversized/COBS/gap wrap/recovery
+PASS RX overflow/HAL errors/rearm/recovery/sticky cut
+PASS cursor wrap and generation exhaustion
+TRACE simulated loopback: verified=6 mask=3F START=6 TC=6 RX_bytes=173, no hardware claim
+PASS six independent R2 vectors and simulated loopback
+PASS loopback missing echo/corruption/duplicate/cancel
+PASS invalid arguments
+PASS RX across slices, ingress wrap, one delimiter and borrowed callback lifetime
+PASS defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery
+PASS continuous malformed traffic progress with bounded slices
+D1 explicit RX policy regressions (count bounds, not WCET)
+PASS COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy
+PASS explicit no-hooks and advanced hooks have identical slices and R2 callbacks
+PASS one closing candidate stops a slice, including rejected COBS
+PASS bounded CRC/COBS/length/truncation/gap wrap and resynchronization
+PASS no-hook bounded malformed traffic progresses without overflow or recovery
+PASS bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock
+RESULT: 23 tests passed, 0 failed, 27867 checks
+./build/test_stm32_uart2
+M3.2B HAL binding: actual binding + fake HAL, NOT board/HAL driver execution
+PASS configuration guard, RX at init unlock, default disabled, safe boot
+PASS six vectors through actual binding, IRQ ownership, untagged callback rejection, M2 stays SAFE_RNG
+PASS error-before-RX-callback preserves ErrorCode, abort/reset/clear IRQ precedes RX restart
+PASS cancel retires TX, HAL RX rearm BUSY forces recovery, sticky fault does not clear Safety
+PASS missing abort completion quarantines stable TX and goes offline; no late resurrection
+RESULT: 5 binding scenarios passed, 0 failed, 2762 checks
+./build/test_stm32_uart2 --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2878 checks
+./build/test_uart_faults
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+TRACE case=1 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=2 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=3 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=4 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=5 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=6 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=7 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=10/9/1 recoveries=1 late=0
+TRACE case=8 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+TRACE case=9 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=1/1/1 recoveries=1 late=0
+TRACE case=10 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=11 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=12 PASS cycles=8 RX=8 rejected=0 START/TC/FAIL=16/16/0 recoveries=8 late=8
+TRACE case=13 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+PASS fake HAL PE/FE/NE/ORE, no rearm clearing ErrorCode, IRQ exclusion during unmasked HAL
+PASS command guards/cancel and repeated-run isolation
+PASS quiesce success at 10ms goes offline; global tick progressed while HAL ran
+RESULT: 17 fault scenarios passed, 0 failed, 9915 checks
+./build/test_uart_faults --abort-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 50 checks
+./build/test_uart_faults --init-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --init-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 53 checks
+./build/test_uart_faults --abort-defer
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-defer: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 113 checks
+./build/test_uart_faults --drop-echo
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --drop-echo: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 1023 checks
+./build/test_uart_faults --stale-probe
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --stale-probe: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 388 checks
+./build/test_uart_faults --runtime-guard
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+RESULT: 1 runtime/UART isolation scenario passed, 0 failed, 21 checks
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_uart_transport.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/test_uart_transport_sanitize
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_stm32_uart2_sanitize
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_uart_faults.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_uart_faults_sanitize
+gcc -DSTM32_UART_PROFILE=1 -DSTM32_RX_BACKLOG_TRACE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c ../../firmware/stm32_controller/Core/Src/uart_profile.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_stm32_uart2_profile_sanitize
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_uart_publication.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c -o build/test_uart_publication_sanitize
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_post_continuation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c fake_runtime_clock.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_post_continuation_sanitize
+for mode in gap activity irq-idle irq-post stop error generation epoch starvation; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_continuation_sanitize $mode || exit 1; done
+TRACE POST opportunity activity=0 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation gap PASS, 130 checks (synthetic timing, NOT WCET)
+TRACE POST opportunity activity=1 completed=1 faults=0 phase=0 reason=0 since=3 at=0 admin_delta=0
+RESULT: actual UART POST continuation activity PASS, 228 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-idle PASS, 154 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation irq-post PASS, 152 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation stop PASS, 207 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation error PASS, 156 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation generation PASS, 158 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation epoch PASS, 148 checks (synthetic timing, NOT WCET)
+RESULT: actual UART POST continuation starvation PASS, 138 checks (synthetic timing, NOT WCET)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --trace-freeze
+RESULT: actual UART trace binding/register capture PASS, 27 checks (fake HAL, no DR field)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize
+RESULT: UART publication mode1 full snapshot/dirty events passed, 0 failed, 556 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize --runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2879 checks
+RESULT: UART publication mode0 init-only/native progress passed, 0 failed, 3072 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_publication_sanitize --close
+RESULT: actual UART CLOSE continuation before ADMIN PASS, 116 checks (fake HAL)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_profile_sanitize --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2889 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_transport_sanitize
+M3.2B transport: deterministic fake port, no board connected
+PASS D1 final-cut output lifetime, early exits, recovery and historical identity
+TRACE TX: queued -> START(0) -> TC(3); active buffer stable; late ID does not retire next TX
+PASS TX queue/START/TC/stable buffer/late callback
+PASS HAL BUSY/queue age/start failure
+TRACE TX timeout: 9 active, 10 FAIL, abort pending quarantines buffer, 20 offline, explicit recovery never reuses ID
+PASS drain 9/10, abort quarantine/offline/recovery/old ID
+PASS TC timestamp before delayed main vs TC at 10
+PASS TX and queue clock wrap, preserved application generation/epoch/seq
+PASS bounded TX event backpressure
+PASS RX main ownership/timestamps/budget/hardware pending
+PASS malformed/truncated/oversized/COBS/gap wrap/recovery
+PASS RX overflow/HAL errors/rearm/recovery/sticky cut
+PASS cursor wrap and generation exhaustion
+TRACE simulated loopback: verified=6 mask=3F START=6 TC=6 RX_bytes=173, no hardware claim
+PASS six independent R2 vectors and simulated loopback
+PASS loopback missing echo/corruption/duplicate/cancel
+PASS invalid arguments
+PASS RX across slices, ingress wrap, one delimiter and borrowed callback lifetime
+PASS defer never dequeues; overrun quarantines accepted TX; stale TC and one recovery
+PASS continuous malformed traffic progress with bounded slices
+D1 explicit RX policy regressions (count bounds, not WCET)
+PASS COMPAT matrix, explicit bounds survive absent hooks, limits and invalid policy
+PASS explicit no-hooks and advanced hooks have identical slices and R2 callbacks
+PASS one closing candidate stops a slice, including rejected COBS
+PASS bounded CRC/COBS/length/truncation/gap wrap and resynchronization
+PASS no-hook bounded malformed traffic progresses without overflow or recovery
+PASS bounded FE/ORE/overflow, TX terminal/late TC/recovery/generation/fresh clock
+RESULT: 23 tests passed, 0 failed, 27867 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize
+M3.2B HAL binding: actual binding + fake HAL, NOT board/HAL driver execution
+PASS configuration guard, RX at init unlock, default disabled, safe boot
+PASS six vectors through actual binding, IRQ ownership, untagged callback rejection, M2 stays SAFE_RNG
+PASS error-before-RX-callback preserves ErrorCode, abort/reset/clear IRQ precedes RX restart
+PASS cancel retires TX, HAL RX rearm BUSY forces recovery, sticky fault does not clear Safety
+PASS missing abort completion quarantines stable TX and goes offline; no late resurrection
+RESULT: 5 binding scenarios passed, 0 failed, 2762 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_stm32_uart2_sanitize --grant-runtime
+RESULT: 1 M3.3B HAL/runtime routing scenario passed, 0 failed, 2878 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+TRACE case=1 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=2 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=3 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=4 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=5 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=6 PASS cycles=1 RX=1 rejected=1 START/TC/FAIL=2/2/0 recoveries=0 late=0
+TRACE case=7 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=10/9/1 recoveries=1 late=0
+TRACE case=8 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+TRACE case=9 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=1/1/1 recoveries=1 late=0
+TRACE case=10 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=11 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/1/1 recoveries=1 late=1
+TRACE case=12 PASS cycles=8 RX=8 rejected=0 START/TC/FAIL=16/16/0 recoveries=8 late=8
+TRACE case=13 PASS cycles=1 RX=1 rejected=0 START/TC/FAIL=2/2/0 recoveries=1 late=0
+PASS fake HAL PE/FE/NE/ORE, no rearm clearing ErrorCode, IRQ exclusion during unmasked HAL
+PASS command guards/cancel and repeated-run isolation
+PASS quiesce success at 10ms goes offline; global tick progressed while HAL ran
+RESULT: 17 fault scenarios passed, 0 failed, 9915 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --abort-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 50 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --init-fail
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --init-fail: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 53 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --abort-defer
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --abort-defer: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 113 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --drop-echo
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --drop-echo: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 1023 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --stale-probe
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+PASS negative --stale-probe: diagnostic FAIL as expected, safe hold retained
+RESULT: 1 negative fault scenario passed, 0 failed, 388 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_uart_faults_sanitize --runtime-guard
+M3.2C: production binding/runner + deterministic fake HAL peripheral model; NOT board measurements
+RESULT: 1 runtime/UART isolation scenario passed, 0 failed, 21 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/usart2'
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/grant_link'
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_grant_link.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_grant_link
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_post_schedule
+gcc -DSTM32_RX_BACKLOG_TRACE=1 -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_post_schedule_trace
+./build/test_grant_link
+M3.3B actual M1/M2/UT/link with fake UART/clock; NO board timing measurements
+TRACE no peer 0..500ms: no HELLO, no GRANT, no freshness, guard+transport remain active
+PASS missing peer and 199/200ms+ silence remain non-authoritative
+TRACE enqueue0 != START1; TC4 marks wire_done; next enqueue21/START22, token gen1->2, transfer1->2
+PASS M2 20ms cadence and exact ticket/token START/TC ownership
+TRACE HELLO once, silent Hand220ms: 11 PROBE START/TC, <=4 ISSUED, TTL pruning, no armed freshness
+PASS silent Hand beyond200ms, continued PROBE with bounded M2 slots
+PASS REPORT before/after TC, raw timestamp, discard without authority
+PASS timely TC history precedes delayed current-time Safety evaluation
+TRACE REPORT RX2/4, TC4: reject before/equal tick; RX5, decision7: stage then discard
+PASS buffered REPORT received before TC cannot gain later eligibility
+PASS HAL BUSY preserves CREATED until queue deadline, no token reuse
+PASS START failure, TX age9/10ms, late callback after recovery
+PASS STOP/REPORT both batch orders and STOP without grant/identity
+PASS CRC/COBS/version/source/schema/length/epoch/sequence rejection
+PASS same-batch duplicate and grant TTL79/80, no freshness
+TRACE overflow + 8 HAL-error cycles: 9 repaired sessions, old REPORT rejected, latch+guard retained
+PASS overflow, stale data and repeated HAL-error recoveries
+PASS parser gap9/10 and continuous RX pending backlog
+PASS Bridge change cancels pending/active TX before late callback
+PASS reset/new seed retains generations, time fault invalidates epoch
+PASS tick wrap and electrical GRANT loopback is not peer traffic
+PASS invalid APIs and local ACK cannot bypass guard
+TRACE post-unlock UART fault: health blocks offer; certified repair keeps history/latch and requires fresh HELLO
+PASS post-unlock error is propagated before offer, historical faults stay diagnostic
+TRACE one FE + latched TIMEBASE + clean RX: HAL=1 recoveries=1 backlog_requests=0 aborts=1
+PASS one FE plus latched time fault cannot repeat clean-RX HAL recovery
+PASS clock retry with clean RX is not transport backlog
+PASS new RX pending gets its own9/10ms timer after time fault, including wrap
+PASS sliced HELLO and STOP/REPORT orders never commit an unfinished cut
+PASS transaction defer, partial expiry, retained backlog timer and one recovery
+TRACE CANCEL origins0..3 before/after TIMEBASE; START rejection can request two CANCELs for one recovery; immutable first snapshot
+PASS four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot
+TRACE clean DONE246 + POST defer -> pending252: CANCEL253 absent, CANCEL262 present; M2 blocked_at243 retained
+PASS clean DONE246 is retained before POST defer; new252 episode expires262
+TRACE continuous243..253: byte progress, YIELD and invalid traffic cannot restart absolute10ms timer
+PASS continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+PASS D1 final clean then IRQ starts a new backlog episode; never permission
+TRACE byte BEFORE final cut: nonclean YIELD cannot retire243, CANCEL253 remains effective (D2 not changed)
+PASS byte before final cut keeps old continuous backlog deadline
+TRACE peripheral pending AFTER final cut: new246 timer despite unchanged cursor; no stale-cut authority
+PASS peripheral pending after final clean starts new timer without authority
+TRACE final clean only retires physical episodes; current fault/ownership rejected; fresh RX always blocks authority
+PASS certified boundary vs fresh authority; fault/generation/recovery checks
+PASS explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2
+RESULT: 31 grant-link tests passed, 0 failed, 97128 checks
+./build/test_post_schedule
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 15947 checks (trace=0, synthetic costs, NOT WCET)
+./build/test_post_schedule_trace
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 16808 checks (trace=1, synthetic costs, NOT WCET)
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_grant_link.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_grant_link_sanitize
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_post_schedule_sanitize
+gcc -DSTM32_RX_BACKLOG_TRACE=1 -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_post_schedule.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_post_schedule_trace_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_grant_link_sanitize
+M3.3B actual M1/M2/UT/link with fake UART/clock; NO board timing measurements
+TRACE no peer 0..500ms: no HELLO, no GRANT, no freshness, guard+transport remain active
+PASS missing peer and 199/200ms+ silence remain non-authoritative
+TRACE enqueue0 != START1; TC4 marks wire_done; next enqueue21/START22, token gen1->2, transfer1->2
+PASS M2 20ms cadence and exact ticket/token START/TC ownership
+TRACE HELLO once, silent Hand220ms: 11 PROBE START/TC, <=4 ISSUED, TTL pruning, no armed freshness
+PASS silent Hand beyond200ms, continued PROBE with bounded M2 slots
+PASS REPORT before/after TC, raw timestamp, discard without authority
+PASS timely TC history precedes delayed current-time Safety evaluation
+TRACE REPORT RX2/4, TC4: reject before/equal tick; RX5, decision7: stage then discard
+PASS buffered REPORT received before TC cannot gain later eligibility
+PASS HAL BUSY preserves CREATED until queue deadline, no token reuse
+PASS START failure, TX age9/10ms, late callback after recovery
+PASS STOP/REPORT both batch orders and STOP without grant/identity
+PASS CRC/COBS/version/source/schema/length/epoch/sequence rejection
+PASS same-batch duplicate and grant TTL79/80, no freshness
+TRACE overflow + 8 HAL-error cycles: 9 repaired sessions, old REPORT rejected, latch+guard retained
+PASS overflow, stale data and repeated HAL-error recoveries
+PASS parser gap9/10 and continuous RX pending backlog
+PASS Bridge change cancels pending/active TX before late callback
+PASS reset/new seed retains generations, time fault invalidates epoch
+PASS tick wrap and electrical GRANT loopback is not peer traffic
+PASS invalid APIs and local ACK cannot bypass guard
+TRACE post-unlock UART fault: health blocks offer; certified repair keeps history/latch and requires fresh HELLO
+PASS post-unlock error is propagated before offer, historical faults stay diagnostic
+TRACE one FE + latched TIMEBASE + clean RX: HAL=1 recoveries=1 backlog_requests=0 aborts=1
+PASS one FE plus latched time fault cannot repeat clean-RX HAL recovery
+PASS clock retry with clean RX is not transport backlog
+PASS new RX pending gets its own9/10ms timer after time fault, including wrap
+PASS sliced HELLO and STOP/REPORT orders never commit an unfinished cut
+PASS transaction defer, partial expiry, retained backlog timer and one recovery
+TRACE CANCEL origins0..3 before/after TIMEBASE; START rejection can request two CANCELs for one recovery; immutable first snapshot
+PASS four CANCEL callsites before/after TIMEBASE, request vs episode and immutable first snapshot
+TRACE clean DONE246 + POST defer -> pending252: CANCEL253 absent, CANCEL262 present; M2 blocked_at243 retained
+PASS clean DONE246 is retained before POST defer; new252 episode expires262
+TRACE continuous243..253: byte progress, YIELD and invalid traffic cannot restart absolute10ms timer
+PASS continuous obstruction243..253, YIELD, invalid traffic and progress retain deadline
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+D1 observed after clean246/IRQ: active=1 since=246 last_clean=246
+D1 observed at253: cancels=0 since=246
+TRACE D1: final clean246, IRQ byte246, POST defer -> no CANCEL253; new continuous episode expires256
+PASS D1 final clean then IRQ starts a new backlog episode; never permission
+TRACE byte BEFORE final cut: nonclean YIELD cannot retire243, CANCEL253 remains effective (D2 not changed)
+PASS byte before final cut keeps old continuous backlog deadline
+TRACE peripheral pending AFTER final cut: new246 timer despite unchanged cursor; no stale-cut authority
+PASS peripheral pending after final clean starts new timer without authority
+TRACE final clean only retires physical episodes; current fault/ownership rejected; fresh RX always blocks authority
+PASS certified boundary vs fresh authority; fault/generation/recovery checks
+PASS explicit bounded RX/no hooks matches advanced slicing for STOP/REPORT, TX, recovery and M2
+RESULT: 31 grant-link tests passed, 0 failed, 97128 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_schedule_sanitize
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 15947 checks (trace=0, synthetic costs, NOT WCET)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_post_schedule_trace_sanitize
+TRACE GL_POST prefix: completed=1 deferred=2 faults=0 first_at=0 reason=0; synthetic cadence4/max5
+PASS deferred GL_POST gets an early opportunity instead of replaying PRE+UT
+PASS unchanged17000 reservation, exact boundary, control due and pending tick
+PASS idle continuation closes HELLO batch through existing atomic gate
+PASS new STOP and peripheral pending receive normal UT priority
+PASS HAL fault and generation change invalidate the old continuation
+PASS active/terminal TX receives UT service; timeout and late callback stay effective
+PASS IRQ after idle snapshot cannot prepare, commit or offer
+PASS unavoidable pending-tick starvation still faults at8ms and invalidates epoch
+TRACE maintenance wait3..11, TX age9<10: no Work fault; TC11 drained12; closure counters unchanged
+PASS maintenance DEFER8ms with valid TX9ms does not fault
+TRACE maintenance since0 does not leak: closure starts12, faults20 (8ms), not12
+PASS maintenance-to-closure starts an independent8ms wait
+PASS closed transaction can enter maintenance without a stale closure wait
+PASS POST ALLOW cannot relabel an unfinished CLOSE as maintenance
+PASS deferred CLOSE gets the fresh window before repeating PRE/UT/POST
+PASS pending CLOSE yields to new STOP/RXNE and IRQ after idle observation
+TRACE CLOSE invalidation mode=0 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=1 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=2 attempts=1 accepted=1 offers=0 recoveries=1
+TRACE CLOSE invalidation mode=3 attempts=0 accepted=0 offers=0 recoveries=0
+TRACE CLOSE invalidation mode=4 attempts=0 accepted=0 offers=0 recoveries=0
+PASS pending CLOSE revalidates errors, recovery and generation
+PASS pending CLOSE never bypasses queued transport TX service
+PASS either batch_open or blocked requires closure POST
+PASS partial RX, byte progress, malformed delimiter and YIELD cannot refresh closure wait
+PASS maintenance keeps reservation/quota/IRQ checks and TIMEBASE overrun latch
+PASS V2 retains CLOSE through new RX slices and bypasses repeated POST
+PASS V2 retains CLOSE through GL_PRE DEFER
+PASS V2 gives CLOSE priority after mandatory terminal TX service
+TRACE delayed CLOSE: since=2728 detected=2745 age_cycles=44411 reason=6 disabled=1
+PASS V2 keeps delayed-retry starvation fail-closed
+PASS V2 rebuilds a fresh trial after atomic clock RETRY
+TRACE POST recovery certificate: recoveries=1 sessions=1 ut=0 faults=0 phase=0 reason=0
+PASS POST intention survives PRE/RX YIELD, clears on closure; recovery retains WB origin
+RESULT: 25 GL_POST scheduling tests passed, 0 failed, 16808 checks (trace=1, synthetic costs, NOT WCET)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/grant_link'
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_commit'
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_rx_commit.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_rx_commit
+./build/test_rx_commit
+M3.3C isolated authorized MOCK peer, actual M1/M2/UT/gate, physical inhibit always ON
+TRACE mock peer: neutral->ARM edge->RUN commit, internal MOVING, watermark2, physical output=(0,0,0)
+PASS valid neutral/ARM/RUN commits with internal MOVING and output zero
+PASS STOP before prepare in both wire orders
+PASS STOP in RX or classified after prepare prevents activation
+PASS STOP beyond128-byte RX slice blocks ordinary commit until classified
+PASS UART error after prepare
+PASS RX ring overflow after prepare
+PASS quiescent recovery/generation change before commit
+TRACE TTL decision79 accepted, decision80 rejected; no receive-time freshness extension
+PASS TTL79/80 at exact commit, no receive-time refresh
+PASS old armed199/200ms deadline beats fresh trial REPORT
+PASS buffered REPORT before/equal/after TC timestamp
+PASS duplicate, epoch/seq/token replay and expired REPORT
+PASS CRC/schema/version/source/ingress cannot create STOP
+PASS reset/reseed invalidates pending decision and preserves inhibit
+TRACE ISR pending before/final cut rejects; arrival on unlock belongs next cut, STOP still disables at same tick
+PASS masked ISR arrival, final cut and post-cut same-tick STOP
+TRACE error on unlock: valid C1 decision, inhibited finish, then fault revokes authority; no output pulse
+PASS UART error on commit unlock cannot produce an output pulse
+PASS finish reads current restricted bank, never a stale trial
+PASS missing clock, inconsistent pending snapshot, nested mask fail closed
+PASS SysTick-style retry, invalid clock and regression fail closed
+PASS TC queued after prepare must be drained before commit
+PASS SysTick becomes pending after initial time check, before activation
+PASS external Safety fault after prepare preserves latch
+PASS TX10ms and RX backlog10ms deadline budgets survive preparation
+PASS ACK neutral79/80ms expires at final decision
+PASS continuous CRC-invalid traffic cannot postpone armed timeout
+TRACE latch survives fault-clear/early-held ACK; fresh neutral + released/new ACK -> WAIT_NEUTRAL; new neutral/ARM required
+PASS persistent latch, early/held ACK and explicit rearm
+TRACE fake port costs: masked body6 cycles, inclusive bracket10 cycles across wrap; NOT ARM WCET
+PASS HAL/cycle wrap and bounded fake critical timing oracle
+PASS invalid APIs and no publish without M2 validation lease
+RESULT: 27 atomic RX tests passed, 0 failed, 9746 checks
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_rx_commit.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/test_rx_commit_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_rx_commit_sanitize
+M3.3C isolated authorized MOCK peer, actual M1/M2/UT/gate, physical inhibit always ON
+TRACE mock peer: neutral->ARM edge->RUN commit, internal MOVING, watermark2, physical output=(0,0,0)
+PASS valid neutral/ARM/RUN commits with internal MOVING and output zero
+PASS STOP before prepare in both wire orders
+PASS STOP in RX or classified after prepare prevents activation
+PASS STOP beyond128-byte RX slice blocks ordinary commit until classified
+PASS UART error after prepare
+PASS RX ring overflow after prepare
+PASS quiescent recovery/generation change before commit
+TRACE TTL decision79 accepted, decision80 rejected; no receive-time freshness extension
+PASS TTL79/80 at exact commit, no receive-time refresh
+PASS old armed199/200ms deadline beats fresh trial REPORT
+PASS buffered REPORT before/equal/after TC timestamp
+PASS duplicate, epoch/seq/token replay and expired REPORT
+PASS CRC/schema/version/source/ingress cannot create STOP
+PASS reset/reseed invalidates pending decision and preserves inhibit
+TRACE ISR pending before/final cut rejects; arrival on unlock belongs next cut, STOP still disables at same tick
+PASS masked ISR arrival, final cut and post-cut same-tick STOP
+TRACE error on unlock: valid C1 decision, inhibited finish, then fault revokes authority; no output pulse
+PASS UART error on commit unlock cannot produce an output pulse
+PASS finish reads current restricted bank, never a stale trial
+PASS missing clock, inconsistent pending snapshot, nested mask fail closed
+PASS SysTick-style retry, invalid clock and regression fail closed
+PASS TC queued after prepare must be drained before commit
+PASS SysTick becomes pending after initial time check, before activation
+PASS external Safety fault after prepare preserves latch
+PASS TX10ms and RX backlog10ms deadline budgets survive preparation
+PASS ACK neutral79/80ms expires at final decision
+PASS continuous CRC-invalid traffic cannot postpone armed timeout
+TRACE latch survives fault-clear/early-held ACK; fresh neutral + released/new ACK -> WAIT_NEUTRAL; new neutral/ARM required
+PASS persistent latch, early/held ACK and explicit rearm
+TRACE fake port costs: masked body6 cycles, inclusive bracket10 cycles across wrap; NOT ARM WCET
+PASS HAL/cycle wrap and bounded fake critical timing oracle
+PASS invalid APIs and no publish without M2 validation lease
+RESULT: 27 atomic RX tests passed, 0 failed, 9746 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/rx_commit'
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'
+./build/test_control
+M2 deterministic host simulation / Task 01 Revision 2
+TRACE lifecycle CREATED -> ISSUED(start=3) -> TC(6) -> CONSUMED; no-start failure/replace cancel verified
+PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure
+PASS UT-04 bounded grant table, cadence and no catch-up
+TRACE t=10 TC at drain boundary    state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_UNCERTAIN
+PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure
+TRACE t=61 FFFFFFFF -> 0 -> 1      state=MOVING        epoch=256 wm=1 anchor=60 motor=(1,0,1) reason=NONE
+PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering
+TRACE t=60 sequence exhaustion     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=SEQUENCE_LIMIT
+PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap
+TRACE t=119 RUN age 79              state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=120 RUN age 80              state=ARMED_IDLE    epoch=256 wm=1 anchor=20 motor=(0,0,0) reason=NONE
+PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit
+TRACE t=239 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=240 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=138 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=4294967235 motor=(1,1,1) reason=NONE
+TRACE t=139 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap
+TRACE t=81 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=81 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP
+PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral
+TRACE t=61 TX reset                state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_RESET
+TRACE t=41 Bridge reset + replay   state=FAULT_LATCHED epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=BRIDGE_RESET
+TRACE t=41 STM32 reset             state=WAIT_NEUTRAL  epoch=756 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE repeated seed: same wire epoch/seq, distinct local generations; cross-boot wire collision remains a documented limit
+PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed
+TRACE t=61 ACK -> WAIT_NEUTRAL     state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE t=121 new ARM + RUN           state=MOVING        epoch=258 wm=2 anchor=120 motor=(1,1,1) reason=NONE
+OUTPUT recovery[0] t=0 left=0 right=0 enable=0 reason=BOOT
+OUTPUT recovery[1] t=0 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[2] t=1 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[3] t=21 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[4] t=41 left=1 right=1 enable=1 reason=NONE
+OUTPUT recovery[5] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[6] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[7] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[8] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[9] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[10] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[11] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[12] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[13] t=81 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[14] t=101 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[15] t=121 left=1 right=1 enable=1 reason=NONE
+PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm
+PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry
+PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering
+TRACE t=45 STOP after RX slice     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP
+TRACE t=51 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+TRACE t=71 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+PASS UT-08 backlog 9/10 ms and independent old deadline
+PASS UT-07/08 M1 parser partial STOP and stream fault integration
+TRACE t=300 dropped STOP fallback   state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=341 ARM held after recovery state=WAIT_ARM      epoch=258 wm=1 anchor=0 motor=(0,0,0) reason=NONE
+PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP
+PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history
+PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline
+TRACE wrapped clock: grant age 79 accepted, 80 rejected; TC 9 accepted, 10 failed; delta=80000000 rejected
+PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta
+TRACE t=141 TX repaired + ACK       state=WAIT_NEUTRAL  epoch=260 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure
+PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe
+TRACE t=61 generation exhaustion   state=FAULT_LATCHED epoch=0 wm=0 anchor=0 motor=(0,0,0) reason=EPOCH
+PASS UT-06/09/12 conflicting token contents and generation exhaustion
+PASS invalid API arguments
+TRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched
+PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap
+RESULT: 25 tests passed, 0 failed, 22132 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_control_sanitize
+M2 deterministic host simulation / Task 01 Revision 2
+TRACE lifecycle CREATED -> ISSUED(start=3) -> TC(6) -> CONSUMED; no-start failure/replace cancel verified
+PASS UT-04 lifecycle/BUSY/replace/START/TC/known failure
+PASS UT-04 bounded grant table, cadence and no catch-up
+TRACE t=10 TC at drain boundary    state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_UNCERTAIN
+PASS UT-04/05 drain 9/10 ms, delayed TC after cancellation/failure
+TRACE t=61 FFFFFFFF -> 0 -> 1      state=MOVING        epoch=256 wm=1 anchor=60 motor=(1,0,1) reason=NONE
+PASS SW-04 seq wrap, duplicate/stale/ambiguous ordering
+TRACE t=60 sequence exhaustion     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=SEQUENCE_LIMIT
+PASS UT-05/12 seed/epoch/seq exhaustion, zero and wrap
+TRACE t=119 RUN age 79              state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=120 RUN age 80              state=ARMED_IDLE    epoch=256 wm=1 anchor=20 motor=(0,0,0) reason=NONE
+PASS SW-05 grant TTL 79/80 ms and expiry between prepare/commit
+TRACE t=239 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=40 motor=(1,1,1) reason=NONE
+TRACE t=240 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=138 timeout age 199         state=MOVING        epoch=256 wm=2 anchor=4294967235 motor=(1,1,1) reason=NONE
+TRACE t=139 timeout age 200         state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+PASS SW-06 timeout 199/200, malformed/HELLO/replay traffic, tick wrap
+TRACE t=81 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=81 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 REPORT before STOP      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+TRACE t=101 STOP before REPORT      state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS SW-08 STOP vs REPORT both orders, repeated/replayed STOP
+PASS UT-09 neutral vs motion, direction vs ARM, trailing idle neutral
+TRACE t=61 TX reset                state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=TX_RESET
+TRACE t=41 Bridge reset + replay   state=FAULT_LATCHED epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=BRIDGE_RESET
+TRACE t=41 STM32 reset             state=WAIT_NEUTRAL  epoch=756 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE repeated seed: same wire epoch/seq, distinct local generations; cross-boot wire collision remains a documented limit
+PASS SW-10/UT-10/12 TX/bridge/STM32 reset and repeated seed
+TRACE t=61 ACK -> WAIT_NEUTRAL     state=WAIT_NEUTRAL  epoch=258 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+TRACE t=121 new ARM + RUN           state=MOVING        epoch=258 wm=2 anchor=120 motor=(1,1,1) reason=NONE
+OUTPUT recovery[0] t=0 left=0 right=0 enable=0 reason=BOOT
+OUTPUT recovery[1] t=0 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[2] t=1 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[3] t=21 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[4] t=41 left=1 right=1 enable=1 reason=NONE
+OUTPUT recovery[5] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[6] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[7] t=41 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[8] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[9] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[10] t=61 left=0 right=0 enable=0 reason=ESTOP
+OUTPUT recovery[11] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[12] t=61 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[13] t=81 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[14] t=101 left=0 right=0 enable=0 reason=NONE
+OUTPUT recovery[15] t=121 left=1 right=1 enable=1 reason=NONE
+PASS SW-09/UT-11 early/held ACK, valid recovery, new re-arm
+PASS UT-11 ACK same neutral batch/expired/STOP/commit expiry
+PASS SW-10/UT-06 phase policy, consume rejected policy, TC callback ordering
+TRACE t=45 STOP after RX slice     state=WAIT_NEUTRAL  epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=STOP
+PASS UT-08/09 multi-slice RX, atomic gate rollback and late STOP
+TRACE t=51 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+TRACE t=71 backlog at 10 ms        state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=RX_BACKLOG
+PASS UT-08 backlog 9/10 ms and independent old deadline
+PASS UT-07/08 M1 parser partial STOP and stream fault integration
+TRACE t=300 dropped STOP fallback   state=FAULT_LATCHED epoch=257 wm=0 anchor=0 motor=(0,0,0) reason=LINK_TIMEOUT
+TRACE t=341 ARM held after recovery state=WAIT_ARM      epoch=258 wm=1 anchor=0 motor=(0,0,0) reason=NONE
+PASS SW-07/08/UT-07/10 held inputs, fake Hand interlock, dropped STOP
+PASS UT-07 wrong ingress/CRC, fault priority and bounded mock history
+PASS UT-10/12 init/RNG/timebase faults and WAIT_ARM deadline
+TRACE wrapped clock: grant age 79 accepted, 80 rejected; TC 9 accepted, 10 failed; delta=80000000 rejected
+PASS UT-05/12 grant/TC/queue tick wrap and ambiguous seq delta
+TRACE t=141 TX repaired + ACK       state=WAIT_NEUTRAL  epoch=260 wm=0 anchor=0 motor=(0,0,0) reason=NONE
+PASS UT-04/06/09 late TC after STOP, TX fault/recovery, known start failure
+PASS UT-07/10/11 unarmed/fault binding changes and active E-stop probe
+TRACE t=61 generation exhaustion   state=FAULT_LATCHED epoch=0 wm=0 anchor=0 motor=(0,0,0) reason=EPOCH
+PASS UT-06/09/12 conflicting token contents and generation exhaustion
+PASS invalid API arguments
+TRACE cadence4/cadence5 + tick wrap: TTL79 accepted/80 rejected; issued_at unchanged; timeout199 moving/200 latched
+PASS cadence4/5 preserve real-time TTL/freshness/timeout across wrap
+RESULT: 25 tests passed, 0 failed, 22132 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/control'
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/runtime'
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_runtime
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform
+gcc -DSTM32_UART_DIAGNOSTIC_MODE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform_diag
+gcc -DSTM32_UART_PROFILE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/uart_profile.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_platform_profile
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_admission.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_admission
+./build/test_admission
+PASS admission checkpoint does not dispatch or seed; control cadence4ms, maximum5ms
+PASS admission whole cost, exact boundary, overflow and unverified fail-closed
+TRACE synthetic age3.9ms + UART23735 + exit/dispatch/IRQ1600: DEFER; control at4ms then ALLOW; no worker is integrated
+PASS admission age3.9ms plus recorded UART cost
+PASS admission HAL/DWT wrap
+PASS admission fault before timestamp; one missed gap; immutable snapshot
+PASS admission bounded maintenance allowed with historical TIMEBASE still latched
+PASS admission invalid clock, regression, drift and unavailable context
+OBSERVATION: cadence4 still permits late dispatch; HAL5ms is not an actual <=5ms proof
+PASS admission cadence4 is not a physical5ms guarantee
+RESULT: 8 admission/checkpoint tests passed, 0 failed, 273 checks (synthetic costs, NOT target WCET)
+./build/test_platform_profile profile-deadline
+RESULT: 1 platform profile-deadline passed, 0 failed, 31 checks (fake cycles)
+./build/test_platform_profile scheduler
+RESULT: 1 platform scheduler profile=1 passed, 0 failed, 65 checks (synthetic timing)
+./build/test_platform_profile work
+RESULT: 1 experimental work binding phase=11 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform_profile work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_runtime
+M3.3A fake RNG and HAL-ms/core-cycle clock; no hardware measurements
+TRACE seed=8877665511223344 active_epoch=8877665511223345, transport retained, 2500 scheduled ticks in 10000 simulated ms
+PASS RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence
+PASS RNG init/read failures and no automatic retry
+PASS RNG deadline 9/10ms, no late data acceptance
+PASS zero epoch and repeated adjacent RNG words
+PASS HAL tick and cycle wrap, regression
+PASS same tick vs true stall, slow HAL and stopped cycle counter
+PASS missed deadline, one scheduled run/no catch-up, sticky faults
+PASS reinitialization refused, reset requires fresh words, transport retained
+PASS invalid configuration/clock and debugger-labelled diagnostics
+PASS configurable period and lateness limit
+PASS due Safety before RNG; post-housekeeping release/deadline check
+PASS periodic dispatch HAL/DWT intervals, quantization and wrap
+TRACE deadline boundary: 5ms accepted; 6/7ms latch TIMEBASE, epoch0; first snapshot immutable
+PASS 5/6/7ms first-deadline snapshot, safe epoch and immutable evidence
+PASS poll3.9->6, raw DWT/HAL wrap and previous Safety sample
+PASS snapshot retains simultaneous drift and debugger has no exemption
+TRACE foundation+app+UT: 4ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0
+PASS M3.3B attached UART keeps one Safety cadence and first-fault evidence
+RESULT: 16 runtime tests passed, 0 failed, 51676 checks
+./build/test_platform
+RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks
+./build/test_platform init-error
+RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks
+./build/test_platform pll-error
+RESULT: 1 platform scenario pll-error mode=0 passed, 0 failed, 9 checks
+./build/test_platform tick-error
+RESULT: 1 platform scenario tick-error mode=0 passed, 0 failed, 9 checks
+./build/test_platform seed-error
+RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks
+./build/test_platform timeout
+RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks
+./build/test_platform fatal
+RESULT: 1 platform scenario fatal mode=0 passed, 0 failed, 27 checks
+./build/test_platform deadline
+RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks
+./build/test_platform scheduler
+RESULT: 1 platform scheduler profile=0 passed, 0 failed, 63 checks (synthetic timing)
+./build/test_platform work
+RESULT: 1 experimental work binding phase=11 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+./build/test_platform scheduler-jitter
+MODEL: HAL4ms service dispatch sample64003 cycles; headroom is not an ARM timing guarantee
+RESULT: 1 platform scheduler-jitter profile=0 passed, 0 failed, 30 checks (synthetic timing)
+./build/test_platform_diag
+RESULT: 1 platform scenario ok mode=1 passed, 0 failed, 16 checks
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_runtime_sanitize
+gcc -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform_sanitize
+gcc -DSTM32_UART_DIAGNOSTIC_MODE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_platform_diag_sanitize
+gcc -DSTM32_UART_PROFILE=1 -Ifake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_stm32_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c ../../firmware/stm32_controller/Core/Src/uart_profile.c ../../firmware/stm32_controller/Core/Src/rx_backlog_trace.c -o build/test_platform_profile_sanitize
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_admission.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/work_budget.c -o build/test_admission_sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_admission_sanitize
+PASS admission checkpoint does not dispatch or seed; control cadence4ms, maximum5ms
+PASS admission whole cost, exact boundary, overflow and unverified fail-closed
+TRACE synthetic age3.9ms + UART23735 + exit/dispatch/IRQ1600: DEFER; control at4ms then ALLOW; no worker is integrated
+PASS admission age3.9ms plus recorded UART cost
+PASS admission HAL/DWT wrap
+PASS admission fault before timestamp; one missed gap; immutable snapshot
+PASS admission bounded maintenance allowed with historical TIMEBASE still latched
+PASS admission invalid clock, regression, drift and unavailable context
+OBSERVATION: cadence4 still permits late dispatch; HAL5ms is not an actual <=5ms proof
+PASS admission cadence4 is not a physical5ms guarantee
+RESULT: 8 admission/checkpoint tests passed, 0 failed, 273 checks (synthetic costs, NOT target WCET)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_profile_sanitize profile-deadline
+RESULT: 1 platform profile-deadline passed, 0 failed, 31 checks (fake cycles)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_profile_sanitize scheduler
+RESULT: 1 platform scheduler profile=1 passed, 0 failed, 65 checks (synthetic timing)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_profile_sanitize work
+RESULT: 1 experimental work binding phase=11 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_profile_sanitize work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=1 passed, 0 failed, 42 checks (synthetic cycles)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_runtime_sanitize
+M3.3A fake RNG and HAL-ms/core-cycle clock; no hardware measurements
+TRACE seed=8877665511223344 active_epoch=8877665511223345, transport retained, 2500 scheduled ticks in 10000 simulated ms
+PASS RNG discard/continuous test, seed contract, nominal4ms/max5ms cadence
+PASS RNG init/read failures and no automatic retry
+PASS RNG deadline 9/10ms, no late data acceptance
+PASS zero epoch and repeated adjacent RNG words
+PASS HAL tick and cycle wrap, regression
+PASS same tick vs true stall, slow HAL and stopped cycle counter
+PASS missed deadline, one scheduled run/no catch-up, sticky faults
+PASS reinitialization refused, reset requires fresh words, transport retained
+PASS invalid configuration/clock and debugger-labelled diagnostics
+PASS configurable period and lateness limit
+PASS due Safety before RNG; post-housekeeping release/deadline check
+PASS periodic dispatch HAL/DWT intervals, quantization and wrap
+TRACE deadline boundary: 5ms accepted; 6/7ms latch TIMEBASE, epoch0; first snapshot immutable
+PASS 5/6/7ms first-deadline snapshot, safe epoch and immutable evidence
+PASS poll3.9->6, raw DWT/HAL wrap and previous Safety sample
+PASS snapshot retains simultaneous drift and debugger has no exemption
+TRACE foundation+app+UT: 4ms owner, PROBE reserve1 with motor_disabled1; gap7 latches TIMEBASE, epoch0
+PASS M3.3B attached UART keeps one Safety cadence and first-fault evidence
+RESULT: 16 runtime tests passed, 0 failed, 51676 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize
+RESULT: 1 platform scenario ok mode=0 passed, 0 failed, 31 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize init-error
+RESULT: 1 platform scenario init-error mode=0 passed, 0 failed, 11 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize pll-error
+RESULT: 1 platform scenario pll-error mode=0 passed, 0 failed, 9 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize tick-error
+RESULT: 1 platform scenario tick-error mode=0 passed, 0 failed, 9 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize seed-error
+RESULT: 1 platform scenario seed-error mode=0 passed, 0 failed, 15 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize timeout
+RESULT: 1 platform scenario timeout mode=0 passed, 0 failed, 51 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize fatal
+RESULT: 1 platform scenario fatal mode=0 passed, 0 failed, 27 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize deadline
+RESULT: 1 platform scenario deadline mode=0 passed, 0 failed, 38 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize scheduler
+RESULT: 1 platform scheduler profile=0 passed, 0 failed, 63 checks (synthetic timing)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize work
+RESULT: 1 experimental work binding phase=11 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize work-mandatory
+RESULT: 1 experimental work binding phase=2 profile=0 passed, 0 failed, 42 checks (synthetic cycles)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_sanitize scheduler-jitter
+MODEL: HAL4ms service dispatch sample64003 cycles; headroom is not an ARM timing guarantee
+RESULT: 1 platform scheduler-jitter profile=0 passed, 0 failed, 30 checks (synthetic timing)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_platform_diag_sanitize
+RESULT: 1 platform scenario ok mode=1 passed, 0 failed, 16 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/runtime'

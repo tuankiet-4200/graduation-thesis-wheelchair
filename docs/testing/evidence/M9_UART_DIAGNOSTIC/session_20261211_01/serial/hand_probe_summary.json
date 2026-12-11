@@ -1,0 +1,46 @@
+{
+  "trials": [
+    {
+      "board_label_from_prior_mapping": "hand",
+      "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "baud": 115200,
+      "started_utc": "2026-12-10T23:21:36.019484+00:00",
+      "duration_s": 2.533225837003556,
+      "bytes": 5369,
+      "LF": 76,
+      "printable_fraction": 1.0,
+      "recognizable": [
+        "I (416) app_init: ELF file SHA256:  927c1c338...",
+        "I (495) hand_m9: boot=ee9bfaeb21dfcc7f REAL GESTURE + GPIO27 DEAD-MAN; VM OFF",
+        "I (501) rf_m42b: STA=38:18:2b:2e:e9:d4 channel=6; UNENCRYPTED NO-MOTOR integration",
+        "I (615) gesture: CONTROL_INPUT neutral: settle=200ms stable_window=1000ms deadline=3000ms; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart",
+        "I (751) rf_m42b: ready local=38:18:2b:2e:e9:d4 peer=38:3e:51:cb:11:dc channel=6",
+        "I (978) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=CALIBRATING cal=0 need_neutral=1 map=VERIFIED refP=0.0 refR=0.0 collecting=1 cal_n=9 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=0.55 rms=0.18 meanG=1.45 excursion=0.23",
+        "I (1478) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=CALIBRATING cal=0 need_neutral=1 map=VERIFIED refP=0.0 refR=0.0 collecting=1 cal_n=34 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.24 rms=0.27 meanG=1.47 excursion=0.97",
+        "I (1763) hand_m42b: epoch=c8dedd75d304dcff bridge=544506b3c131e38d seq=0 phase=0 grant/report/stop=1/0/0 locked/blocked/fault=1/0/0",
+        "I (1764) hand_m42b: reject/duplicate/stale/phase/expired/watchdog=0/0/0/0/0/0 RF send/ok/fail/timeout/overflow=0/0/0/0/0",
+        "I (1774) hand_m42b: RF ready/fault=1/0 badpeer/len=0/0 stale_callback=0",
+        "I (1797) hand_m9: input accepted/rejected/waiting=0/999/0 sample_ms=0 neutral=0",
+        "I (1804) hand_m9: GPIO27 state=0 presses/rejected/releases=0/0/0 logical_arm=0"
+      ],
+      "settings": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0.05,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "DTR": false,
+      "RTS": false,
+      "sent_bytes": 0,
+      "intentional_reset": false
+    }
+  ],
+  "host_baud_restored": 115200,
+  "closed_utc": "2026-12-10T23:21:38.555640+00:00"
+}

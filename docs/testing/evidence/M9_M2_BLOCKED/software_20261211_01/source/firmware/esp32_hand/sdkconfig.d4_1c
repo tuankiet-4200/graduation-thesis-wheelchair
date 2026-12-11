@@ -1,0 +1,12 @@
+# D4.1C LOG ONLY: measured axes/signs for the current glove orientation.
+# Apply to a COPY of the working Hand SDKCONFIG; preserve RF peer/channel.
+# Basic five-state recognition confirmed on board; repeat/fault tests pending.
+CONFIG_HAND_MPU6050_ENABLED=y
+CONFIG_HAND_GESTURE_ENABLED=y
+CONFIG_HAND_GESTURE_MAPPING_VERIFIED=y
+CONFIG_HAND_GESTURE_FORWARD_AXIS=1
+# CONFIG_HAND_GESTURE_FORWARD_POSITIVE is not set
+# CONFIG_HAND_GESTURE_LEFT_POSITIVE is not set
+CONFIG_HAND_GESTURE_ENTER_DEG=12
+CONFIG_HAND_GESTURE_NEUTRAL_DEG=6
+CONFIG_HAND_GESTURE_DWELL_MS=120

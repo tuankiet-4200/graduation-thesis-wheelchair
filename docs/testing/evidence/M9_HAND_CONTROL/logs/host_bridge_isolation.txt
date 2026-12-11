@@ -1,0 +1,22 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'
+cmake -DMODE=1 -P check_sources.cmake
+-- Bridge source selection MODE=1 PASS: app_observation_only.c
+cmake -DMODE=0 -P check_sources.cmake
+-- Bridge source selection MODE=0 PASS: app_main.c;bridge_uart_idf.c;bridge_boot_id.c
+./build/on stream
+RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)
+./build/on overflow
+RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)
+./build/off normal
+RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)
+./build/off uart_error
+RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/on_sanitize stream
+RESULT: Bridge isolation=ON scenario=stream PASS, 300889 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/on_sanitize overflow
+RESULT: Bridge isolation=ON scenario=overflow PASS, 210104 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/off_sanitize normal
+RESULT: Bridge isolation=OFF scenario=normal PASS, 330385 checks (SDK/time mocked, no hardware)
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/off_sanitize uart_error
+RESULT: Bridge isolation=OFF scenario=uart_error PASS, 102 checks (SDK/time mocked, no hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge_isolation'

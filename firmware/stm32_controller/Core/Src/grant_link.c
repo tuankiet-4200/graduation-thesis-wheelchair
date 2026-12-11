@@ -12,6 +12,117 @@ static uint32_t clock_now(grant_link_t *g)
     return g->uart->port.now_ms(g->uart->port.context);
 }
 
+#if STM32_M9_M2_DIAGNOSTICS
+volatile m9_m2_diag_t g_m9_m2_diag;
+static m9_m2_snapshot_t m2_snapshot(grant_link_t *g, m9_m2_stage_t stage,
+                                   ut_rx_cut_t cut, uint32_t now)
+{
+    const safety_fsm_t *f=g->safety;
+    const sf_core_t *c=sf_current_const(f);
+    m9_m2_snapshot_t s={.at_ms=now,.stage=(uint32_t)stage,.state=(uint32_t)c->state,
+        .phase=c->grants.phase,.reason=(uint32_t)c->reason,.faults=f->active_faults,
+        .blocked_at=f->blocked_at,.physical_since=g->rx_backlog_since,
+        .flags=(cut.bytes_pending?1u:0u)|(cut.parser_partial?2u:0u)|
+            (cut.discard_partial?4u:0u)|(cut.active_fault?8u:0u)|(cut.ready?16u:0u)|
+            (cut.offline?32u:0u)|(g->rx_backlog_active?64u:0u)|
+            (f->blocked?128u:0u)|(f->batch_open?256u:0u)|(f->batch_restricted?512u:0u)|
+            (f->prepared?1024u:0u)|(f->ack_pending?2048u:0u),
+        .cursor=cut.cursor,.generation=cut.generation,.parser_used=(uint32_t)g->uart->parser.used,
+        .staged=(uint32_t)f->staged_count,.committed=f->committed,.rollbacks=f->rollbacks,
+        .rc_reason=(uint32_t)g->status.commit.reason,.commit_check=(uint32_t)g->commit.check,
+        .last_ut=(uint32_t)g->status.last_ut,.epoch_lo=(uint32_t)c->grants.epoch,
+        .epoch_hi=(uint32_t)(c->grants.epoch>>32)};
+    if (f->staged_count!=0) {
+        const proto_packet_t *p=&f->staged[0];
+        s.candidate_epoch_lo=(uint32_t)p->epoch;
+        s.candidate_epoch_hi=(uint32_t)(p->epoch>>32);
+        s.candidate_seq=p->seq; s.candidate_command=p->body.report.command_id;
+        s.candidate_flags=p->body.report.flags;
+    }
+    return s;
+}
+static void m2_observe(grant_link_t *g, m9_m2_stage_t stage, ut_rx_cut_t cut, uint32_t now)
+{
+    volatile m9_m2_diag_t *d=&g_m9_m2_diag;
+    if (d->frozen || g_sf_ack_diag.recoveries_committed==0) return;
+    d->version=1; d->tracking=1;
+    volatile m9_m2_episode_t *e=&d->episode;
+    if (!g->safety->blocked) {
+        if (e->valid) {
+            /* Publication has already retired the REAL M2 episode. Record
+             * that successful closing attempt before retiring this trace. */
+            if (stage==M9_M2_CLOSE) {
+                uint32_t reason=(uint32_t)g->status.commit.reason;
+                ++e->close_attempts;
+                if (reason<14u) ++e->rc_reason_counts[reason];
+                if (reason==RC_ACCEPTED) ++e->close_ok;
+            }
+            e->terminal=m2_snapshot(g,stage,cut,now);
+            ++d->retired; d->last_retired_at=now; d->last_retired_stage=(uint32_t)stage;
+            e->valid=0;
+        }
+        return;
+    }
+    if (!e->valid || e->blocked_at!=g->safety->blocked_at) {
+        *e=(m9_m2_episode_t){.blocked_at=g->safety->blocked_at};
+        e->start=m2_snapshot(g,stage,cut,now); e->valid=1; ++d->episodes;
+    }
+    if (stage==M9_M2_RX) {
+        if (g->status.last_ut==UT_POLL_YIELD) ++e->rx_yields;
+        if (cut.ready && !cut.offline && !cut.active_fault && !cut.bytes_pending &&
+            !cut.parser_partial && !cut.discard_partial) {
+            ++e->clean_observations; e->last_clean_ms=now;
+        }
+    }
+    if (stage==M9_M2_POST && (cut.bytes_pending || cut.parser_partial || cut.discard_partial))
+        ++e->post_dirty;
+    if (stage==M9_M2_CLOSE) {
+        ++e->close_attempts;
+        uint32_t reason=(uint32_t)g->status.commit.reason;
+        if (reason<14u) ++e->rc_reason_counts[reason];
+        if (reason==RC_ACCEPTED) ++e->close_ok;
+        else {
+            m9_m2_snapshot_t s=m2_snapshot(g,stage,cut,now);
+            if (e->close_attempts==1u) e->first_retry=s;
+            e->last_retry=s;
+        }
+    }
+    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG) {
+        e->terminal=m2_snapshot(g,stage,cut,now);
+        atomic_thread_fence(memory_order_release);
+        d->frozen=1; /* Immutable evidence, never read by permission code. */
+    }
+}
+#define M2_OBSERVE(g,stage,cut,now) m2_observe(g,stage,cut,now)
+#else
+#define M2_OBSERVE(g,stage,cut,now) ((void)0)
+#endif
+
+#if STM32_M9_LOCAL_ACK
+volatile m9_rx_diag_t g_m9_rx_diag;
+static void m9_rx_fault(grant_link_t *g, volatile m9_rx_fault_t *d)
+{
+    if (d->valid) return;
+    m9_rx_fault_t s={.at_ms=clock_now(g),.backlog_since_ms=g->rx_backlog_since,
+        .blocked_at_ms=g->safety->blocked_at,.polls=g->status.polls,
+        .state=(uint32_t)sf_current(g->safety)->state,
+        .reason=(uint32_t)sf_current(g->safety)->reason,.faults=g->safety->active_faults,
+        .cut=ut_rx_cut(g->uart)};
+    uint32_t key=g->uart->port.lock(g->uart->port.context);
+    s.head=g->uart->head; s.tail=g->uart->tail;
+    s.parser_used=(uint32_t)g->uart->parser.used;
+    g->uart->port.unlock(g->uart->port.context,key);
+    *d=s; d->valid=1;
+}
+static void m9_rx_m2(grant_link_t *g)
+{
+    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG) {
+        M2_OBSERVE(g,M9_M2_FAULT,ut_rx_cut(g->uart),clock_now(g));
+        m9_rx_fault(g,&g_m9_rx_diag.m2);
+    }
+}
+#endif
+
 static ge_token_t token(ut_ticket_t t)
 {
     return (ge_token_t){t.epoch,t.application_generation,t.seq};
@@ -311,6 +422,9 @@ void gl_safety_tick(grant_link_t *g, uint32_t additional_faults)
     drain_events(g);
     (void)health(g,additional_faults);
     sf_tick(g->safety,clock_now(g));
+#if STM32_M9_LOCAL_ACK
+    m9_rx_m2(g);
+#endif
 }
 
 static void offer_packet(grant_link_t *g, uint32_t now)
@@ -358,6 +472,9 @@ static void backlog(grant_link_t *g, ut_rx_cut_t cut, uint32_t now)
 {
     observe_rx_backlog(g,cut,now);
     if (g->rx_backlog_active && (uint32_t)(now-g->rx_backlog_since)>=SF_BACKLOG_MS) {
+#if STM32_M9_LOCAL_ACK
+        m9_rx_fault(g,&g_m9_rx_diag.physical);
+#endif
         ++g->status.backlog_events;
         RBT_CALL(rbt_freeze(g->uart,now,g->rx_backlog_since));
         request_cancel(g,GL_CANCEL_RX_BACKLOG,&cut,GE_OK,0);
@@ -537,10 +654,28 @@ done:
     UP_CALL((void)up_span_end(UP_GL));
 }
 #else
+#if STM32_M9_RX_CHECKPOINTS
+typedef struct { grant_link_t *link; void (*service)(void); } rx_service_t;
+static void service_rx(void *context)
+{
+    rx_service_t *s=context;
+    g_m9_rx_diag.timing_phase=M9_PHASE_RX_SERVICE;
+    g_m9_rx_diag.rx_checkpoint_bytes=s->link->uart->slice.last_bytes;
+    ++g_m9_rx_diag.rx_checkpoints;
+    s->service(); /* No RX borrow or prepared bank exists at this boundary. */
+    g_m9_rx_diag.timing_phase=M9_PHASE_RX_WORK;
+}
+#endif
+
 bool gl_demo_ack_input(grant_link_t *g, bool held)
 {
     if (g==NULL || !g->initialized || g->commit.pending || g->safety->prepared)
+    {
+        if (g!=NULL && g->initialized)
+            SFA_CALL(sf_ack_diag_api_reject(g->safety,clock_now(g),
+                g->commit.pending?SFA_API_PENDING:SFA_API_PREPARED));
         return false;
+    }
     drain_events(g);
     (void)health(g,0);
     /* Synchronous local LEVEL, never a queued ACK. M2 rejects early/held/stale
@@ -553,34 +688,82 @@ bool gl_demo_ack_input(grant_link_t *g, bool held)
 void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
 {
     if (g==NULL || !g->initialized) return;
-    /* Fail closed for misbinding. Demo never installs an admission shim. */
+    /* Reject a misbinding before optional diagnostics call any port clock. */
     if (checkpoint==NULL || g->uart->rx_policy!=UT_RX_BOUNDED ||
         g->uart->work.begin!=NULL || g->uart->work.end!=NULL) {
         enforce_guard(g,g->safety->active_faults | SF_FAULT_TIMEBASE,clock_now(g));
         ++g->status.dispatch_errors;
         return;
     }
+#if STM32_M9_LOCAL_ACK
+    uint32_t diag_ms=clock_now(g);
+    bool diag_clock=g->uart->commit_cycles!=NULL;
+    uint32_t diag_cycles=diag_clock?g->uart->commit_cycles(g->uart->port.context):0;
+    if (g_m9_rx_diag.polls) {
+        uint32_t gap=diag_ms-g_m9_rx_diag.last_ms;
+        if (gap>g_m9_rx_diag.max_gap_ms) g_m9_rx_diag.max_gap_ms=gap;
+        if (diag_clock) {
+            gap=diag_cycles-g_m9_rx_diag.last_cycles;
+            if (gap>g_m9_rx_diag.max_gap_cycles) g_m9_rx_diag.max_gap_cycles=gap;
+        }
+    }
+    g_m9_rx_diag.version=1; ++g_m9_rx_diag.polls;
+    g_m9_rx_diag.last_ms=diag_ms; g_m9_rx_diag.last_cycles=diag_cycles;
+    uint32_t key=g->uart->port.lock(g->uart->port.context);
+    uint32_t pending=g->uart->head-g->uart->tail;
+    g->uart->port.unlock(g->uart->port.context,key);
+    if (pending>g_m9_rx_diag.max_pending) g_m9_rx_diag.max_pending=pending;
+#endif
     ++g->status.polls;
+#if STM32_M9_RX_CHECKPOINTS
+    g_m9_rx_diag.timing_phase=M9_PHASE_GL_PREFIX;
+#endif
     drain_events(g);
     ut_rx_cut_t cut=health(g,0), final_cut;
     uint32_t now=clock_now(g);
     observe_rx_backlog(g,cut,now);
     note_obstruction(g,cut,now);
+    M2_OBSERVE(g,M9_M2_PREFIX,cut,now);
+#if STM32_M9_RX_CHECKPOINTS
+    rx_service_t service={g,checkpoint};
+    g_m9_rx_diag.timing_phase=M9_PHASE_RX_WORK;
+    g->status.last_ut=ut_poll_with_checkpoints(g->uart,now,UT_RX_SLICE_BYTES,&final_cut,service_rx,&service);
+#else
     g->status.last_ut=ut_poll_with_final_cut(g->uart,now,UT_RX_SLICE_BYTES,&final_cut);
+#endif
+    M2_OBSERVE(g,M9_M2_RX,final_cut,clock_now(g));
+#if STM32_M9_LOCAL_ACK
+    uint32_t duration=diag_clock?g->uart->commit_cycles(g->uart->port.context)-diag_cycles:0;
+    if (duration>g_m9_rx_diag.max_poll_cycles) g_m9_rx_diag.max_poll_cycles=duration;
+    m9_rx_m2(g);
+#endif
     /* Recoveries and terminal TX must reconcile even on unfinished RX. */
     drain_events(g); (void)health(g,0);
     if (g->status.last_ut==UT_POLL_DONE) (void)observe_clean_before_post(g,final_cut);
     else ++g->status.yields;
+#if STM32_M9_RX_CHECKPOINTS
+    g_m9_rx_diag.timing_phase=M9_PHASE_AFTER_RX;
+#endif
     checkpoint(); /* No borrowed frame or prepared bank exists here. */
     drain_events(g); cut=health(g,0); now=clock_now(g);
     note_obstruction(g,cut,now); backlog(g,cut,now);
+    M2_OBSERVE(g,M9_M2_POST,cut,now);
     publish_observation(g,cut);
     if (g->status.last_ut!=UT_POLL_DONE || !clean_rx_cut(cut)) return;
     sf_result_t closed=SF_OK;
     if (g->safety->batch_open || g->safety->blocked) {
         size_t discarded=g->safety->staged_count;
+#if STM32_M9_RX_CHECKPOINTS
+        g_m9_rx_diag.timing_phase=M9_PHASE_ATOMIC_CLOSE;
+#endif
         closed=rc_prepare(&g->commit);
         if (closed==SF_OK) closed=rc_commit(&g->commit);
+        M2_OBSERVE(g,M9_M2_CLOSE,ut_rx_cut(g->uart),clock_now(g));
+#if STM32_M9_LOCAL_ACK
+        if (closed==SF_OK) ++g_m9_rx_diag.closure_ok;
+        else ++g_m9_rx_diag.closure_retry;
+        m9_rx_m2(g);
+#endif
         /* No checkpoint/yield between prepare and finish/abort. */
         drain_events(g); cut=health(g,0); now=clock_now(g);
         if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0)
@@ -592,6 +775,9 @@ void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
         (!e->have_create || (uint32_t)(now-e->last_create)>=GE_PERIOD_MS) &&
         (!e->have_start || (uint32_t)(now-e->last_start)>=GE_PERIOD_MS)) {
         /* Recheck after all closure/reconciliation work, never use final_cut. */
+#if STM32_M9_RX_CHECKPOINTS
+        g_m9_rx_diag.timing_phase=M9_PHASE_OFFER;
+#endif
         cut=health(g,0); now=clock_now(g);
         if (clean_rx_cut(cut)) offer_packet(g,now);
     }

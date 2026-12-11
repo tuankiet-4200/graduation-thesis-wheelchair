@@ -1,0 +1,17 @@
+menu "M4.2B Hand/Bridge production flow (neutral mock, no motor)"
+config RF_POLICY_ENABLED
+    bool "Enable Grant/REPORT forwarding instead of M4.2A echo"
+    depends on !RF_BENCH_ENABLED
+    default n
+config RF_POLICY_CHANNEL
+    int "Wi-Fi STA channel, identical on both boards"
+    range 1 11
+    default 6
+config RF_OBSERVATION_ENABLED
+    bool "D4.2A-R3 observation only, NO-MOTOR (no STM32 forwarding)"
+    depends on RF_POLICY_ENABLED
+    default n
+config RF_POLICY_PEER_MAC
+    string "Actual other board STA MAC (empty = discovery/hold)"
+    default ""
+endmenu

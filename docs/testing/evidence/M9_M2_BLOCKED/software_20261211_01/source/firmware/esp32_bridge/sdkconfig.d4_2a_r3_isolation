@@ -1,0 +1,6 @@
+# Explicit bench RX-only profile, STM32 disconnected, NO-MOTOR.
+# Preserve the actual working peer MAC/channel by copying the R3 SDKCONFIG.
+CONFIG_RF_POLICY_ENABLED=y
+# CONFIG_RF_BENCH_ENABLED is not set
+CONFIG_RF_OBSERVATION_ENABLED=y
+CONFIG_BRIDGE_OBSERVATION_ISOLATION=y

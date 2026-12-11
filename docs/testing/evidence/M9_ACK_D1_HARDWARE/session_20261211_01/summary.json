@@ -1,0 +1,222 @@
+{
+  "verdict": "ACK ELIGIBILITY / RECOVERY COMMIT PASS on one D1 attempt; subsequent M2 RX_BACKLOG BLOCKS continuation; ARM_GATE NOT VERIFIED",
+  "firmware": [
+    {
+      "path": "firmware/stm32_controller/build/m9_ack/software_ack_diag_d1/STM32_GPIO_Register_M9_Comm_Physical.elf",
+      "bytes": 1381612,
+      "sha256": "9d5f011c3db74e34ed1aed569d43d83a889a032f79d4639bc8d2e4906250bbd7"
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_ack/software_ack_diag_d1/STM32_GPIO_Register_M9_Comm_Physical.bin",
+      "bytes": 32368,
+      "sha256": "a3b807106ecc80873383c4e9fa405b696b3d287d391dbb4545adcf28a40da161"
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_ack/software_ack_diag_d1/STM32_GPIO_Register_M9_Comm_Physical.map",
+      "bytes": 398409,
+      "sha256": "6d39b0c20fb32563164fe050cdc70e0a47a353eb5b8ad8272c672e398651f3f2"
+    }
+  ],
+  "readback": {
+    "address": "0x08000000",
+    "bytes": 32368,
+    "sha256": "a3b807106ecc80873383c4e9fa405b696b3d287d391dbb4545adcf28a40da161",
+    "byte_identical": true,
+    "scope": "BIN region read before final explicit boot reset in same flash command"
+  },
+  "operations": {
+    "STM32_flash_sequences": 1,
+    "further_reset_or_reflash": 0,
+    "source_edits": 0,
+    "builds": 0,
+    "new_candidate": false,
+    "K0_attempts": 1,
+    "Hand_ARM_attempts": 0
+  },
+  "baseline": {
+    "status": "PASS for one ACK diagnostic attempt",
+    "delta_firmware_ms": 39198,
+    "delta_REPORT": 1566,
+    "delta_GRANT": 1826,
+    "delta_neutral_committed": 1565,
+    "HAL": 0,
+    "recovery": 0,
+    "DWT_over_max": 0,
+    "context": {
+      "selected_bank": 0,
+      "state": 5,
+      "reason": 15,
+      "command": 0,
+      "grant_phase": 0,
+      "have_neutral": true,
+      "have_armed": false,
+      "neutral_at": 106958,
+      "neutral_age_vs_app_ms": 30,
+      "ack_basis_at": 106979,
+      "basis_age_vs_app_ms": 9,
+      "ack_basis_valid": true,
+      "ack_pending": false,
+      "ack_held": false,
+      "batch_open": false,
+      "batch_restricted": false,
+      "prepared": false,
+      "blocked": true,
+      "staged_count": 0,
+      "committed": 5296,
+      "rollbacks": 1280
+    }
+  },
+  "ACK": {
+    "physical_press_ms": 144424,
+    "M2_edge_ms": 144424,
+    "mask": 0,
+    "basis_at": 144390,
+    "basis_age_ms": 34,
+    "first_prepare_ms": 144425,
+    "prepare_selected": 1,
+    "staged_count_at_prepare": 0,
+    "retry_count": 0,
+    "cancel_count": 0,
+    "recovery_committed_count": 1,
+    "terminal_state": 1,
+    "terminal_epoch": "0x250ee92f3bcf7f3",
+    "terminal_ms": 144425,
+    "frozen_double_read_equal": true
+  },
+  "after_ACK_fault": {
+    "capture_ms": 144546,
+    "M2_blocked_at_ms": 144535,
+    "blocked_age_at_capture_ms": 11,
+    "physical_episode_at_ms": 144543,
+    "physical_episode_age_at_capture_ms": 3,
+    "head_tail_parser_used": [
+      216192,
+      216191,
+      27
+    ],
+    "capture_state": 5,
+    "capture_reason": 11,
+    "active_fault_mask": 0,
+    "physical_backlog_capture_valid": 0,
+    "physical_backlog_counter": 0,
+    "recovery_counter": 0,
+    "current_epoch": "0x250ee92f3bcf7f4"
+  },
+  "communication_delta": {
+    "firmware_ms": 146226,
+    "REPORT_staged": 5795,
+    "GRANT_completed": 6813,
+    "HAL_notifications": 0,
+    "recoveries": 0,
+    "overflow": 0,
+    "physical_backlog_events": 0
+  },
+  "final_app": {
+    "tick_ms": 253214,
+    "state": 5,
+    "reason": 11,
+    "faults": 0,
+    "epoch": "0x250ee92f3bcf7f4",
+    "armed": 0,
+    "motor_enabled": 0,
+    "left": 0,
+    "right": 0,
+    "inhibited": 1,
+    "permit": 0
+  },
+  "final_runtime": {
+    "time_faults": 0,
+    "missed_deadlines": 0,
+    "max_safety_ms": 5,
+    "first_deadline": {
+      "valid": 0,
+      "fault_bits": 0,
+      "safety_interval_ms": 0,
+      "last_safety_tick_ms": 0,
+      "now_ms": 0,
+      "poll_delta_ms": 0,
+      "poll_delta_cycles": 0,
+      "safety_delta_cycles": 0,
+      "now_cycles": 0,
+      "last_safety_cycles": 0,
+      "period_ms": 0,
+      "deadline_ms": 0,
+      "poll_number": 0,
+      "safety_runs_before": 0,
+      "words_read": 0,
+      "debug_attached": 0
+    },
+    "work": {
+      "last_poll_cycles": 2093,
+      "max_poll_cycles": 36105,
+      "last_uart_ms": 0,
+      "max_uart_ms": 0,
+      "last_uart_cycles": 0,
+      "max_uart_cycles": 0
+    },
+    "first_deadline_work": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "clock": {
+      "core_hz": 16000000,
+      "systick_reload": 15999,
+      "rng_clock_hz": 48000000,
+      "clock_config_valid": 1
+    },
+    "service": {
+      "starts": 63304,
+      "entry_ms": 253234,
+      "entry_cycles": 2200871509,
+      "last_interval_ms": 4,
+      "max_interval_ms": 5,
+      "last_interval_cycles": 67081,
+      "max_interval_cycles": 79285,
+      "over_max_cycles": 0,
+      "last_duration_cycles": 4476,
+      "max_duration_cycles": 6715,
+      "invalid_samples": 0
+    }
+  },
+  "final_uart": {
+    "rx_bytes": 381196,
+    "rx_packets": 12458,
+    "rx_rejected": 0,
+    "rx_overflow": 0,
+    "rx_arm_errors": 0,
+    "hal_errors": 0,
+    "last_hal_error": 0,
+    "tx_queued": 11779,
+    "tx_start": 11779,
+    "tx_tc": 11779,
+    "tx_fail": 0,
+    "tx_busy": 0,
+    "stale_callbacks": 0,
+    "recoveries": 0,
+    "recovery_failures": 0,
+    "tx_event_overflow": 0,
+    "faults_latched": 0,
+    "rx_high_water": 29
+  },
+  "remaining_unknown": "Why M2 blocked/closure did not retire within10ms after epoch rotation; first capture does not contain the entire intervening RC history. A brief ARM_GATE phase between frozen WAIT_NEUTRAL and fault cannot be excluded by1Hz logs. Original V5 edge reason is not proven by this separate D1 attempt.",
+  "correction_assessment": "No basis to change ACK80ms or bypass guards. Next focused software review/reproduction should target M2 blocked lifecycle and clean-cut/atomic closure after successful ACK; do not increase10ms or reset timer on traffic to hide it. Exact patch not established by hardware snapshots.",
+  "not_run": [
+    "Hand_ARM",
+    "RUN",
+    "directions",
+    "physical_release_STOP",
+    "Neutral_STOP",
+    "dedicated_link_loss_reconnect"
+  ],
+  "preservation": {
+    "source_inputs_unchanged": 209,
+    "protected_files_unchanged": 2035,
+    "historical_profiles": 23,
+    "old_archives": "All9offline verifier logsPASS"
+  },
+  "next_step": "One separate software-only reproduction/review of M2 blocked/atomic closure at144535–144546ms after ACK commit; no code work initiated in this hardware task."
+}

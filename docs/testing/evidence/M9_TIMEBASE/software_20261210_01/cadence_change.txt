@@ -1,0 +1,20 @@
+git diff 01cb502 b6e3c51 -- firmware/stm32_controller/Core/Src/runtime_foundation.c
+
+diff --git a/firmware/stm32_controller/Core/Src/runtime_foundation.c b/firmware/stm32_controller/Core/Src/runtime_foundation.c
+index 9fa0b0e..d100f73 100644
+--- a/firmware/stm32_controller/Core/Src/runtime_foundation.c
++++ b/firmware/stm32_controller/Core/Src/runtime_foundation.c
+@@ -1,4 +1,5 @@
+ #include "runtime_foundation.h"
++#include "prefault_trace.h"
+ 
+ rt_config_t rt_default_config(void)
+ {
+@@ -255,6 +256,7 @@ static void service_check(runtime_foundation_t *r, rt_time_check_t c)
+                 s->last_duration_cycles=end.cycles-now.cycles;
+                 if (s->last_duration_cycles>s->max_duration_cycles) s->max_duration_cycles=s->last_duration_cycles;
+             } else ++s->invalid_samples;
++            PFT_CALL(pft_service(now,end));
+             r->deadline_reported=false;
+         }
+     }

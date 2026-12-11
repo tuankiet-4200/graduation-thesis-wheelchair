@@ -1,0 +1,888 @@
+--- V5/firmware/common/control/safety_fsm.c
++++ D1/firmware/common/control/safety_fsm.c
+@@ -2,6 +2,127 @@
+ 
+ #define LIVE(f) ((f)->live_bank==0u ? &(f)->live : &(f)->trial)
+ #define TRIAL(f) ((f)->live_bank==0u ? &(f)->trial : &(f)->live)
++
++#if SF_ACK_DIAGNOSTICS
++#include <stdatomic.h>
++volatile sf_ack_diag_t g_sf_ack_diag;
++static bool diag_tracking, diag_selected;
++static uint32_t diag_live_neutral_at;
++static uint64_t diag_live_epoch;
++static bool diag_live_have_neutral;
++static uint32_t ack_reject_mask(const safety_fsm_t *f, uint32_t now)
++{
++    const sf_core_t *c=LIVE(f);
++    uint32_t mask=0;
++    if (c->state!=SF_FAULT_LATCHED) mask|=SFA_NOT_FAULT;
++    if (f->active_faults!=0) mask|=SFA_ACTIVE_FAULT;
++    if (c->grants.epoch==0) mask|=SFA_NO_EPOCH;
++    if (!c->grants.transport_ok) mask|=SFA_TRANSPORT;
++    if (!c->commands.have_neutral) mask|=SFA_NO_NEUTRAL;
++    else if ((uint32_t)(now-c->commands.neutral_at)>=GE_TTL_MS) mask|=SFA_NEUTRAL_STALE;
++    if (!f->ack_basis_valid) mask|=SFA_NO_BASIS;
++    else if ((uint32_t)(now-f->ack_basis_at)>=GE_TTL_MS) mask|=SFA_BASIS_STALE;
++    if (f->batch_restricted) mask|=SFA_RESTRICTED;
++    return mask;
++}
++static void ack_snapshot(volatile sf_ack_snapshot_t *out, const safety_fsm_t *f,
++                         uint32_t now, uint32_t event, uint32_t reason,
++                         uint32_t detail0, uint32_t detail1)
++{
++    if (out->valid || f==NULL) return;
++    const sf_core_t *c=LIVE(f);
++    sf_ack_snapshot_t d={.at_ms=now,.event=event,.reason=reason,.faults=f->active_faults,
++        .state=(uint32_t)c->state,.phase=c->grants.phase,
++        .flags=(c->commands.have_neutral?1u:0u)|(f->ack_basis_valid?2u:0u)|
++            (f->batch_open?4u:0u)|(f->batch_restricted?8u:0u)|(f->prepared?16u:0u)|
++            (f->blocked?32u:0u)|(f->ack_held?64u:0u)|(f->ack_pending?128u:0u)|
++            (c->grants.transport_ok?256u:0u)|(f->output_inhibited?512u:0u),
++        .neutral_at=c->commands.neutral_at,.basis_at=f->ack_basis_at,
++        .neutral_age_ms=now-c->commands.neutral_at,.basis_age_ms=now-f->ack_basis_at,
++        .epoch=c->grants.epoch,.watermark=c->commands.watermark,
++        .committed=f->committed,.rollbacks=f->rollbacks,.detail0=detail0,.detail1=detail1};
++    *out=d;
++    atomic_thread_fence(memory_order_release);
++    out->valid=1; /* Immutable once valid; debugger must check valid twice. */
++}
++static void ack_diag_init(void)
++{
++    g_sf_ack_diag=(sf_ack_diag_t){.version=1};
++    diag_tracking=diag_selected=diag_live_have_neutral=false;
++    diag_live_neutral_at=0;
++    diag_live_epoch=0;
++}
++void sf_ack_diag_physical(bool pressed, bool released, uint32_t now)
++{
++    if (pressed) {
++        ++g_sf_ack_diag.physical_presses;
++        if (g_sf_ack_diag.physical_presses==1u) g_sf_ack_diag.physical_press_ms=now;
++    }
++    if (released) ++g_sf_ack_diag.physical_releases;
++}
++void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason)
++{
++    ++g_sf_ack_diag.api_rejected;
++    ack_snapshot(&g_sf_ack_diag.api_reject,f,now,SFA_API_REJECT,reason,0,0);
++}
++static void ack_diag_edge(safety_fsm_t *f, uint32_t now)
++{
++    ++g_sf_ack_diag.input_levels;
++    if (!f->ack_held) return; /* Called only with a detected rising edge below. */
++    ++g_sf_ack_diag.rising_edges;
++    uint32_t reject=ack_reject_mask(f,now);
++    if (reject) ++g_sf_ack_diag.rejected_edges;
++    else { ++g_sf_ack_diag.eligible_edges; ++g_sf_ack_diag.candidates; }
++    if (g_sf_ack_diag.rising_edges!=1u) return;
++    diag_tracking=reject==0;
++    ack_snapshot(&g_sf_ack_diag.edge,f,now,SFA_EDGE,reject,0,0);
++    if (reject) ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reject,SFA_EDGE,0);
++}
++static void ack_diag_cancel(safety_fsm_t *f, uint32_t now, uint32_t reason)
++{
++    if (!diag_tracking) return;
++    ++g_sf_ack_diag.cancelled;
++    ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reason,
++                 ack_reject_mask(f,now),diag_selected?1u:0u);
++    diag_tracking=diag_selected=false;
++}
++static void ack_diag_prepare(safety_fsm_t *f, uint32_t now, bool selected)
++{
++    if (!diag_tracking) return;
++    diag_selected=selected;
++    if (selected) ++g_sf_ack_diag.prepare_selected;
++    ack_snapshot(&g_sf_ack_diag.prepare,f,now,SFA_PREPARE,ack_reject_mask(f,now),
++                 selected?1u:0u,(uint32_t)f->staged_count);
++}
++void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
++                            uint32_t gate, uint32_t check)
++{
++    if (!diag_tracking) return;
++    ++g_sf_ack_diag.retries;
++    if (reason<16u) ++g_sf_ack_diag.retry_reason_counts[reason];
++    ack_snapshot(&g_sf_ack_diag.retry,f,now,SFA_RETRY,reason,gate,check);
++}
++static void ack_diag_committed(safety_fsm_t *f, uint32_t now)
++{
++    const sf_core_t *c=LIVE(f);
++    if (c->commands.have_neutral && (!diag_live_have_neutral ||
++        c->commands.neutral_at!=diag_live_neutral_at || c->grants.epoch!=diag_live_epoch)) {
++        ++g_sf_ack_diag.neutral_committed;
++        g_sf_ack_diag.neutral_commit_ms=now;
++        g_sf_ack_diag.neutral_issued_at=c->commands.neutral_at;
++        g_sf_ack_diag.neutral_seq=c->commands.watermark;
++    }
++    diag_live_have_neutral=c->commands.have_neutral;
++    diag_live_neutral_at=c->commands.neutral_at;
++    diag_live_epoch=c->grants.epoch;
++    if (!diag_tracking) return;
++    if (diag_selected && c->state==SF_WAIT_NEUTRAL) {
++        ++g_sf_ack_diag.recoveries_committed;
++        ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_COMMIT,0,0,0);
++        diag_tracking=diag_selected=false;
++    } else ack_diag_cancel(f,now,SFA_NO_RECOVERY_PUBLISH);
++}
++#endif
+ 
+ static bool armed(sf_state_t state)
+ {
+@@ -57,6 +178,7 @@
+ 
+ static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_RESTRICTED_TRANSITION));
+     apply_output(f, PROTO_STOP, false, reason, now);
+     LIVE(f)->command = PROTO_STOP;
+     LIVE(f)->state = SF_WAIT_NEUTRAL;
+@@ -70,6 +192,7 @@
+ 
+ static void latch(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_FAULT));
+     bool first = LIVE(f)->state != SF_FAULT_LATCHED;
+     if (first) LIVE(f)->reason = reason;
+     apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -138,6 +261,7 @@
+ sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now)
+ {
+     if (f == NULL) return SF_ARGUMENT;
++    SFA_CALL(ack_diag_init());
+     *f = (safety_fsm_t){0};
+     LIVE(f)->state = SF_BOOT;
+     LIVE(f)->reason = SAFE_BOOT;
+@@ -156,6 +280,7 @@
+     uint32_t faults;
+     bool inhibit, atomic;
+     if (f == NULL) return SF_ARGUMENT;
++    SFA_CALL(ack_diag_cancel(f,now,SFA_RESET));
+     /* Publish safe before clearing any other state. */
+     apply_output(f, PROTO_STOP, false, SAFE_BOOT, now);
+     generation = LIVE(f)->grants.next_generation;
+@@ -199,6 +324,7 @@
+ void sf_transport_recovered(safety_fsm_t *f, uint32_t now)
+ {
+     if (f == NULL) return;
++    SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+     ge_transport_recovered(&LIVE(f)->grants);
+     /* Quiescence retires the entire old stream, including TC-completed grants.
+      * Retain the fault latch and Bridge identity, never old neutral/freshness. */
+@@ -276,6 +402,7 @@
+ 
+ static void stop(safety_fsm_t *f, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_STOP));
+     if (LIVE(f)->state == SF_FAULT_LATCHED) {
+         apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+         LIVE(f)->commands.have_neutral = false;
+@@ -309,6 +436,7 @@
+     if (LIVE(f)->state == SF_BOOT) return SF_NOT_READY;
+     if (p.type == PROTO_BRIDGE_HELLO) {
+         if (cm_observe_bridge(&LIVE(f)->commands, &p) == CM_BRIDGE_CHANGED) {
++            SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+             if (armed(LIVE(f)->state)) latch(f, SAFE_BRIDGE_RESET, now);
+             else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+                 apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -332,6 +460,7 @@
+         return SF_REJECT_TOKEN;
+     }
+     if (cm_source(&LIVE(f)->commands, &p, &record) == CM_SOURCE_RESET) {
++        SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+         if (armed(LIVE(f)->state)) latch(f, SAFE_TX_RESET, now);
+         else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+             apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -356,6 +485,9 @@
+             ++f->order_rejects;
+             return SF_REJECT_ORDER;
+         }
++#if SF_ACK_DIAGNOSTICS
++    uint32_t incoming_issued_at=record.issued_at;
++#endif
+     /* Prune candidates whose tokens expired between slices. */
+     for (size_t i = 0; i < f->staged_count;) {
+         if (cm_check(&LIVE(f)->commands, &LIVE(f)->grants, &f->staged[i], now, &record) != CM_OK) {
+@@ -367,6 +499,13 @@
+         latch(f, SAFE_RX_STREAM, now);
+         return SF_RESTRICTED;
+     }
++#if SF_ACK_DIAGNOSTICS
++    if (neutral(&p)) {
++        ++g_sf_ack_diag.neutral_staged;
++        g_sf_ack_diag.staged_at=now;
++        g_sf_ack_diag.staged_issued_at=incoming_issued_at;
++    }
++#endif
+     f->staged[f->staged_count++] = p;
+     return SF_STAGED;
+ }
+@@ -400,6 +539,7 @@
+     begin_batch(f);
+     edge = held && !f->ack_held;
+     f->ack_held = held;
++    SFA_CALL(if (edge) ack_diag_edge(f,now); else ++g_sf_ack_diag.input_levels);
+     ++f->revision;
+     if (edge && !f->batch_restricted && f->ack_basis_valid &&
+         (uint32_t)(now - f->ack_basis_at) < GE_TTL_MS && recovery_ready(f, now))
+@@ -423,6 +563,7 @@
+     sf_tick(f, now);
+     if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
+     if (!cut_clean(cut)) { blocked(f, now); return SF_NOT_CLOSED; }
++    SFA_CALL(ack_diag_cancel(f,now,SFA_DISCARD));
+     clear_candidates(f);
+     f->batch_open = f->batch_restricted = f->blocked = false;
+     ++f->revision;
+@@ -539,6 +680,7 @@
+         for (size_t i = 0; i < f->staged_count; ++i)
+             ordinary(TRIAL(f), &f->staged[i], now, LIVE(f)->state, &f->policy_rejects);
+     }
++    SFA_CALL(ack_diag_prepare(f,now,f->ack_pending && TRIAL(f)->state==SF_WAIT_NEUTRAL));
+     f->prepared_cut = cut;
+     f->prepared_revision = f->revision;
+     f->prepared = true;
+@@ -584,6 +726,7 @@
+     f->finish_pending=false;
+     const sf_core_t *c=LIVE(f);
+     apply_output(f,c->command,c->state==SF_MOVING,c->reason,now);
++    SFA_CALL(ack_diag_committed(f,now));
+ }
+ 
+ void sf_commit_cancel(safety_fsm_t *f)
+@@ -642,6 +785,7 @@
+         return SF_RETRY;
+     }
+     *LIVE(f) = *TRIAL(f);
++    SFA_CALL(ack_diag_committed(f,now));
+     apply_output(f, LIVE(f)->command, LIVE(f)->state == SF_MOVING,
+                      LIVE(f)->reason, now);
+     ++f->committed;
+--- V5/firmware/common/control/safety_fsm.h
++++ D1/firmware/common/control/safety_fsm.h
+@@ -109,6 +109,49 @@
+ /* ACK is a local input LEVEL, not a wire command. Every change/held sample can
+  * be injected. An early rising edge is discarded, never queued for later. */
+ void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now);
++#ifndef SF_ACK_DIAGNOSTICS
++#define SF_ACK_DIAGNOSTICS 0
++#endif
++#if SF_ACK_DIAGNOSTICS
++/* Main-only, observation-only ACK diagnostics. No callbacks in validate/publish,
++ * no command interface, no change to freshness or candidate lifetime. First
++ * edge/prepare/retry/terminal snapshots freeze; counters remain cumulative. */
++enum {
++    SFA_NOT_FAULT=1u, SFA_ACTIVE_FAULT=2u, SFA_NO_EPOCH=4u,
++    SFA_TRANSPORT=8u, SFA_NO_NEUTRAL=16u, SFA_NEUTRAL_STALE=32u,
++    SFA_NO_BASIS=64u, SFA_BASIS_STALE=128u, SFA_RESTRICTED=256u
++};
++enum {
++    SFA_EDGE=1u, SFA_PREPARE, SFA_RETRY, SFA_COMMIT, SFA_CANCEL, SFA_API_REJECT
++};
++enum {
++    SFA_STOP=1u, SFA_FAULT, SFA_SESSION, SFA_RESET, SFA_DISCARD,
++    SFA_NO_RECOVERY_PUBLISH, SFA_API_PENDING, SFA_API_PREPARED, SFA_RESTRICTED_TRANSITION
++};
++typedef struct {
++    uint32_t valid, at_ms, event, reason, faults, state, phase, flags;
++    uint32_t neutral_at, basis_at, neutral_age_ms, basis_age_ms;
++    uint64_t epoch;
++    uint32_t watermark, committed, rollbacks, detail0, detail1;
++} sf_ack_snapshot_t;
++typedef struct {
++    uint32_t version, physical_presses, physical_releases, physical_press_ms;
++    uint32_t api_rejected, input_levels, rising_edges, eligible_edges, rejected_edges;
++    uint32_t candidates, prepare_selected, retries, recoveries_committed, cancelled;
++    uint32_t neutral_staged, neutral_committed, staged_at, staged_issued_at;
++    uint32_t neutral_commit_ms, neutral_issued_at, neutral_seq;
++    uint32_t retry_reason_counts[16];
++    sf_ack_snapshot_t edge, prepare, retry, terminal, api_reject;
++} sf_ack_diag_t;
++extern volatile sf_ack_diag_t g_sf_ack_diag;
++void sf_ack_diag_physical(bool pressed, bool released, uint32_t now);
++void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason);
++void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
++                            uint32_t gate, uint32_t check);
++#define SFA_CALL(call) do { call; } while (0)
++#else
++#define SFA_CALL(call) do { } while (0)
++#endif
+ sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+ const char *sf_state_name(sf_state_t state);
+--- V5/firmware/stm32_controller/.cproject
++++ D1/firmware/stm32_controller/.cproject
+@@ -499,6 +499,7 @@
+ 									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+@@ -520,6 +521,7 @@
+ 									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+@@ -550,6 +552,7 @@
+ 									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+--- V5/firmware/stm32_controller/Core/Inc/runtime_profile.h
++++ D1/firmware/stm32_controller/Core/Inc/runtime_profile.h
+@@ -8,6 +8,15 @@
+ #endif
+ #ifndef STM32_M9_RX_CHECKPOINTS
+ #define STM32_M9_RX_CHECKPOINTS 0
++#endif
++#ifndef SF_ACK_DIAGNOSTICS
++#define SF_ACK_DIAGNOSTICS 0
++#endif
++#if SF_ACK_DIAGNOSTICS != 0 && SF_ACK_DIAGNOSTICS != 1
++#error ACK_diagnostics_must_be_0_or_1
++#endif
++#if SF_ACK_DIAGNOSTICS && (!STM32_DEMO_RUNTIME || !STM32_M9_LOCAL_ACK)
++#error ACK_diagnostics_require_inhibited_M9_Demo_profile
+ #endif
+ #if STM32_M9_RX_CHECKPOINTS != 0 && STM32_M9_RX_CHECKPOINTS != 1
+ #error M9_RX_CHECKPOINTS_must_be_0_or_1
+--- V5/firmware/stm32_controller/Core/Src/grant_link.c
++++ D1/firmware/stm32_controller/Core/Src/grant_link.c
+@@ -582,7 +582,12 @@
+ bool gl_demo_ack_input(grant_link_t *g, bool held)
+ {
+     if (g==NULL || !g->initialized || g->commit.pending || g->safety->prepared)
++    {
++        if (g!=NULL && g->initialized)
++            SFA_CALL(sf_ack_diag_api_reject(g->safety,clock_now(g),
++                g->commit.pending?SFA_API_PENDING:SFA_API_PREPARED));
+         return false;
++    }
+     drain_events(g);
+     (void)health(g,0);
+     /* Synchronous local LEVEL, never a queued ACK. M2 rejects early/held/stale
+--- V5/firmware/stm32_controller/Core/Src/rx_commit.c
++++ D1/firmware/stm32_controller/Core/Src/rx_commit.c
+@@ -47,12 +47,15 @@
+     ++r->status->attempts;
+     r->prepared_cut=ut_rx_cut(r->uart);
+     r->status->cut_generation=r->prepared_cut.generation;
+-    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now_ms(r));
++    uint32_t now=now_ms(r);
++    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now);
+     r->pending=result==SF_OK;
+     if (!r->pending) {
+         ++r->status->rejected;
+         r->status->reason=r->prepared_cut.active_fault || r->prepared_cut.offline ||
+             !r->prepared_cut.ready ? RC_STREAM : RC_NOT_CLOSED;
++        SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)r->status->reason,
++                                       UINT32_MAX,UINT32_MAX));
+     }
+     observe(r);
+     return result;
+@@ -114,6 +117,8 @@
+         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_RX_STREAM,now);
+     if (s->reason==RC_TIMEBASE)
+         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_TIMEBASE,now);
++    SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)s->reason,
++                                   (uint32_t)o.result,(uint32_t)r->check));
+     if (s->reason==RC_CONTEXT) sf_commit_cancel(r->safety);
+     else sf_commit_abort(r->safety,now);
+     observe(r);
+--- V5/firmware/stm32_controller/Core/Src/stm32_runtime.c
++++ D1/firmware/stm32_controller/Core/Src/stm32_runtime.c
+@@ -13,7 +13,9 @@
+ #define rng_handle hrng
+ static bool platform_initialized;
+ volatile stm32_runtime_status_t g_stm32_runtime_status;
+-#if STM32_M9_RX_CHECKPOINTS
++#if SF_ACK_DIAGNOSTICS
++const char g_stm32_runtime_build_tag[]="M9_ACK_EDGE_DIAGNOSTIC_VM_OFF_D1";
++#elif STM32_M9_RX_CHECKPOINTS
+ const char g_stm32_runtime_build_tag[]="M9_RX32_SAFETY_CHECKPOINT_VM_OFF_V5";
+ #elif STM32_M9_LOCAL_ACK
+ const char g_stm32_runtime_build_tag[]="M9_RX32_SW_CANDIDATE_VM_OFF_V4";
+--- V5/firmware/stm32_controller/M9Input/Src/m9_local_ack.c
++++ D1/firmware/stm32_controller/M9Input/Src/m9_local_ack.c
+@@ -25,7 +25,13 @@
+         ++status.rejected_context; g_m9_ack_status=status; return;
+     }
+     if (!status.initialized) return;
++#if SF_ACK_DIAGNOSTICS
++    uint32_t now=HAL_GetTick();
++    mb_event_t edge=mb_poll(&button,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,now);
++    if (edge.pressed || edge.released) sf_ack_diag_physical(edge.pressed,edge.released,now);
++#else
+     mb_event_t edge=mb_poll(&button,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,HAL_GetTick());
++#endif
+     ++status.polls;
+     if (edge.pressed) ++status.presses;
+     if (edge.released) ++status.releases;
+--- V5/tests/demo_runtime/check_profile.py
++++ D1/tests/demo_runtime/check_profile.py
+@@ -52,3 +52,16 @@
+                        input='#include "runtime_profile.h"\n', text=True, capture_output=True)
+     assert p.returncode != 0 and "M9_RX_CHECKPOINTS_requires" in p.stderr
+ print("PASS V5 checkpoint opt-in requires inhibited M9 Demo; historical profiles keep it OFF")
++
++assert values.count("SF_ACK_DIAGNOSTICS=1") == 3
++for c in configs:
++    if c is not m9:
++        assert not any(v.get("value", "").startswith("SF_ACK_DIAGNOSTICS=")
++                       for v in c.findall(".//listOptionValue"))
++for flags in (["-DSF_ACK_DIAGNOSTICS=1"],
++              ["-DSF_ACK_DIAGNOSTICS=1", "-DSTM32_DEMO_RUNTIME=1"],
++              ["-DSF_ACK_DIAGNOSTICS=2"]):
++    p = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(core / "Inc"), *flags],
++                       input='#include "runtime_profile.h"\n', text=True, capture_output=True)
++    assert p.returncode != 0 and "ACK_diagnostics" in p.stderr
++print("PASS ACK diagnostic opt-in isolated to inhibited M9; historical profiles OFF")
+--- /dev/null
++++ D1/tests/ack_diagnostic/Makefile
+@@ -0,0 +1,50 @@
++CC = gcc
++CORE = ../../firmware/stm32_controller/Core
++COMMON = ../../firmware/common
++ACK = ../../firmware/stm32_controller/M9Input
++CPPFLAGS = -I$(COMMON)/control -I$(COMMON)/protocol
++CFLAGS = -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
++SANFLAGS = -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
++SRC = test_core.c $(wildcard $(COMMON)/control/*.c $(COMMON)/protocol/*.c)
++HEADERS = $(wildcard $(COMMON)/control/*.h $(COMMON)/protocol/*.h) ../control/test_control.c
++MODES = fresh snapshot-freeze stale176 same-batch active-fault stop-cancel session-cancel prepare-expired commit-expired
++.PHONY: test sanitize
++build:
++	mkdir -p $@
++build/core_on: $(SRC) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(SRC) -o $@
++build/core_off: $(SRC) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o $@
++build/core_on_san: $(SRC) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(SANFLAGS) $(SRC) -o $@
++build/core_off_san: $(SRC) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(SANFLAGS) $(SRC) -o $@
++test: build/core_on build/core_off
++	for binary in build/core_on build/core_off; do for mode in $(MODES); do ./$$binary $$mode || exit 1; done; done
++sanitize: build/core_on_san build/core_off_san
++	for binary in build/core_on_san build/core_off_san; do for mode in $(MODES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; done
++RUNTIME_FLAGS = -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I$(CORE)/Inc -I$(COMMON)/control -I$(COMMON)/protocol -I$(COMMON)/input -I$(ACK)/Inc -include ../physical_input/gpio_shim.h
++RUNTIME_SRC = test_runtime.c $(ACK)/Src/m9_local_ack.c $(addprefix $(CORE)/Src/,demo_runtime.c stm32_runtime.c runtime_foundation.c stm32_app.c stm32_uart2.c uart_transport.c grant_link.c rx_commit.c usart2_loopback.c usart2_fault_test.c) $(wildcard $(COMMON)/control/*.c $(COMMON)/protocol/*.c)
++RUNTIME_HEADERS = $(wildcard $(CORE)/Inc/*.h $(ACK)/Inc/*.h) ../demo_runtime/test_demo.c ../physical_input/ack_fixture.inc ../physical_input/gpio_shim.h ../demo_runtime/fake_hal/stm32f4xx_hal.h $(HEADERS)
++RUNTIME_MODES = api-pending api-prepared physical-fresh physical-stale176 candidate-stop candidate-retry candidate-expire $(addprefix stream-,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
++build/runtime_on: $(RUNTIME_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(RUNTIME_SRC) -o $@
++build/runtime_off: $(RUNTIME_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) $(CFLAGS) $(RUNTIME_SRC) -o $@
++build/runtime_on_san: $(RUNTIME_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(SANFLAGS) $(RUNTIME_SRC) -o $@
++build/runtime_off_san: $(RUNTIME_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) $(CFLAGS) $(SANFLAGS) $(RUNTIME_SRC) -o $@
++test-runtime: build/runtime_on build/runtime_off
++	for binary in build/runtime_on build/runtime_off; do for mode in $(RUNTIME_MODES); do ./$$binary $$mode || exit 1; done; done
++sanitize-runtime: build/runtime_on_san build/runtime_off_san
++	for binary in build/runtime_on_san build/runtime_off_san; do for mode in $(RUNTIME_MODES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; done
++# Candidate instrumentation ON with existing real Demo/physical Safety scenarios.
++REG_SRC = ../demo_runtime/test_demo.c $(filter-out test_runtime.c,$(RUNTIME_SRC))
++REG_MODES = recover-run recover-early recover-stale-ack recover-ack-stop recover-timeout recover-cycles recover-tx recover-critical-clock recover-critical-deadline recover-estop recover-uncertified recover-held-direction recover-ack-recovery recover-uart-burst timing-idle timing-cost timing-violation timing-cancel rx-matrix-1ms rx-matrix-2ms rx-matrix-jitter rx-matrix-3p1ms rx-matrix-sustained physical-ack physical-held-boot physical-early physical-bounce physical-active-fault physical-context physical-tx-cancel
++build/regression_on: $(REG_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(REG_SRC) -o $@
++build/regression_on_san: $(REG_SRC) $(RUNTIME_HEADERS) Makefile | build
++	$(CC) $(RUNTIME_FLAGS) -DSF_ACK_DIAGNOSTICS=1 $(CFLAGS) $(SANFLAGS) $(REG_SRC) -o $@
++test-regression: build/regression_on build/regression_on_san
++	for binary in build/regression_on build/regression_on_san; do for mode in $(REG_MODES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; done
+--- /dev/null
++++ D1/tests/ack_diagnostic/test_core.c
+@@ -0,0 +1,104 @@
++/* Reuse the real M2 fixture, codec and Grant Engine; no copied Safety logic. */
++#define main control_fixture_main
++#include "../control/test_control.c"
++#undef main
++static test_grant_t neutral_fault(sim_t *s)
++{
++    init(s,0); sf_set_faults(&s->f,SF_FAULT_GUARD,s->now); close_batch(s);
++    sf_set_faults(&s->f,0,s->now);
++    test_grant_t g=next_grant(s);
++    CHECK(send(s,report(g,TX_ID,PROTO_STOP,0))==SF_STAGED); close_batch(s);
++    CHECK(s->f.live.state==SF_FAULT_LATCHED && s->f.live.commands.have_neutral);
++    return g;
++}
++int main(int argc,char **argv)
++{
++    CHECK(argc==2); const char *mode=argv[1]; sim_t s;
++    test_grant_t g=neutral_fault(&s); uint64_t epoch=s.f.live.grants.epoch;
++    if (!strcmp(mode,"stale176")) {
++        /* Staging a fresh valid neutral cannot retroactively qualify the old
++         * edge. Keep the batch open: live basis is still the old issued_at. */
++        at(&s,g.start+150); test_grant_t fresh=next_grant(&s);
++        CHECK(send(&s,report(fresh,TX_ID,PROTO_STOP,0))==SF_STAGED);
++        at(&s,g.start+176); sf_ack_input(&s.f,true,s.now);
++        CHECK(!s.f.ack_pending); close_batch(&s);
++        CHECK(s.f.live.state==SF_FAULT_LATCHED && s.f.live.commands.neutral_at==fresh.start);
++        sf_ack_input(&s.f,true,s.now); close_batch(&s); /* Held edge not replayed. */
++        CHECK(s.f.live.state==SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.edge.neutral_age_ms==176 && g_sf_ack_diag.edge.basis_age_ms==176);
++        CHECK(g_sf_ack_diag.edge.reason&(SFA_NEUTRAL_STALE|SFA_BASIS_STALE));
++        CHECK(g_sf_ack_diag.neutral_staged==2 && g_sf_ack_diag.neutral_committed==2);
++#endif
++    } else if (!strcmp(mode,"same-batch")) {
++        /* Retire old neutral, then receive without commit. */
++        CHECK(send(&s,stop_packet())==SF_RESTRICTED); close_batch(&s);
++        test_grant_t fresh=next_grant(&s); CHECK(send(&s,report(fresh,TX_ID,PROTO_STOP,0))==SF_STAGED);
++        sf_ack_input(&s.f,true,s.now); close_batch(&s); CHECK(s.f.live.state==SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.edge.reason&(SFA_NO_NEUTRAL|SFA_NO_BASIS));
++#endif
++    } else if (!strcmp(mode,"active-fault")) {
++        sf_set_faults(&s.f,SF_FAULT_ESTOP,s.now); sf_ack_input(&s.f,true,s.now);
++        close_batch(&s); CHECK(s.f.live.state==SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.edge.reason&SFA_ACTIVE_FAULT);
++#endif
++    } else {
++        sf_ack_input(&s.f,true,s.now); CHECK(s.f.ack_pending);
++        if (!strcmp(mode,"stop-cancel")) {
++            CHECK(send(&s,stop_packet())==SF_RESTRICTED); close_batch(&s);
++            CHECK(s.f.live.state==SF_FAULT_LATCHED && !s.f.live.commands.have_neutral);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.terminal.event==SFA_CANCEL && g_sf_ack_diag.terminal.reason==SFA_STOP);
++#endif
++        } else if (!strcmp(mode,"session-cancel")) {
++            CHECK(send(&s,hello(BRIDGE_ID+1))==SF_OK); close_batch(&s);
++            CHECK(s.f.live.state==SF_FAULT_LATCHED && !s.f.live.commands.have_neutral);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.terminal.reason==SFA_SESSION);
++#endif
++        } else if (!strcmp(mode,"prepare-expired")) {
++            at(&s,g.start+80); close_batch(&s); CHECK(s.f.live.state==SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.edge.reason==0 && g_sf_ack_diag.prepare.reason&SFA_BASIS_STALE);
++            CHECK(g_sf_ack_diag.terminal.reason==SFA_NO_RECOVERY_PUBLISH);
++#endif
++        } else if (!strcmp(mode,"commit-expired")) {
++            at(&s,g.start+79); sf_rx_cut_t cut=clean_cut(&s);
++            CHECK(sf_prepare(&s.f,cut,s.now)==SF_OK); s.now=g.start+80;
++            CHECK(sf_commit(&s.f,cut,s.now)==SF_RETRY); CHECK(s.f.live.state==SF_FAULT_LATCHED);
++            close_batch(&s); CHECK(s.f.live.state==SF_FAULT_LATCHED);
++        } else {
++            CHECK(!strcmp(mode,"fresh") || !strcmp(mode,"snapshot-freeze")); close_batch(&s);
++            CHECK(s.f.live.state==SF_WAIT_NEUTRAL && s.f.live.grants.epoch==epoch+1);
++            CHECK(!s.f.live.commands.have_neutral && !s.f.live.commands.have_armed);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.edge.reason==0 && g_sf_ack_diag.prepare.detail0==1);
++            CHECK(g_sf_ack_diag.terminal.event==SFA_COMMIT && g_sf_ack_diag.recoveries_committed==1);
++#endif
++            CHECK(send(&s,report(g,TX_ID,PROTO_STOP,PROTO_ARM_EDGE))==SF_REJECT_TOKEN); close_batch(&s);
++            CHECK(s.f.live.state==SF_WAIT_NEUTRAL);
++        }
++    }
++    if (!strcmp(mode,"snapshot-freeze")) {
++#if SF_ACK_DIAGNOSTICS
++        sf_ack_snapshot_t first=g_sf_ack_diag.edge, terminal=g_sf_ack_diag.terminal;
++#endif
++        sf_ack_input(&s.f,false,s.now); close_batch(&s);
++        sf_ack_input(&s.f,true,s.now); close_batch(&s); /* New edge cannot overwrite first proof. */
++#if SF_ACK_DIAGNOSTICS
++        sf_ack_snapshot_t after=g_sf_ack_diag.edge, ended=g_sf_ack_diag.terminal;
++        CHECK(!memcmp(&first,&after,sizeof first) && !memcmp(&terminal,&ended,sizeof terminal));
++#endif
++    }
++    CHECK(!s.f.motor.output.enabled && !s.f.live.commands.have_armed);
++#if SF_ACK_DIAGNOSTICS
++    CHECK(g_sf_ack_diag.edge.valid && g_sf_ack_diag.rising_edges==(!strcmp(mode,"snapshot-freeze")?2u:1u));
++    printf("ACKDIAG %s edge_reason=%u edge_at=%u live_age=%u basis_age=%u terminal=%u/%u staged/committed=%u/%u\n",mode,
++        g_sf_ack_diag.edge.reason,g_sf_ack_diag.edge.at_ms,g_sf_ack_diag.edge.neutral_age_ms,
++        g_sf_ack_diag.edge.basis_age_ms,g_sf_ack_diag.terminal.event,g_sf_ack_diag.terminal.reason,
++        g_sf_ack_diag.neutral_staged,g_sf_ack_diag.neutral_committed);
++#endif
++    printf("PASS M2 ACK %s diag=%u checks=%lu\n",mode,(unsigned)SF_ACK_DIAGNOSTICS,checks); return 0;
++}
+--- /dev/null
++++ D1/tests/ack_diagnostic/test_runtime.c
+@@ -0,0 +1,110 @@
++#define main demo_fixture_main
++#include "../demo_runtime/test_demo.c"
++#undef main
++#include "rx_commit.h"
++static uint32_t diag_now(void *context) { (void)context; return tick; }
++static void physical_init(void)
++{
++    m9_test_gpioe.high=true; m9_local_ack_init(); m9_test_poll_enabled=true;
++    physical_wait(true,20);
++}
++static void stream_case(unsigned offset)
++{
++    CHECK(offset<20u); session(); reply(PROTO_STOP,0); physical_init();
++    uint32_t origin=tick, ack_at=origin+100u+offset;
++    proto_packet_t pending={0}; bool have=false; uint32_t due=0;
++    bool saw_wait=false;
++    for (uint32_t t=origin+1u;t<origin+750u;++t) {
++        at(t); m9_test_gpioe.high=!(t>=ack_at && t<ack_at+500u);
++        if (tx_storage && (uint32_t)(tick-tx_started)>=3u) {
++            tx_storage=NULL; pending=report(UINT64_C(0x2122232425262728));
++            pending.body.report.command_id=PROTO_STOP; pending.body.report.flags=0;
++            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
++            have=true; due=t+2u;
++        }
++        if (have && t>=due) { if (rx_storage && irq_enabled) send_packet(pending); have=false; }
++        if ((t-origin)%100u==0 && rx_storage && irq_enabled)
++            send_packet(hello(UINT64_C(0x1112131415161718)));
++        step();
++        if (g_stm32_app_status.state==SF_WAIT_NEUTRAL || g_stm32_app_status.state==SF_WAIT_ARM) saw_wait=true;
++        CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
++    }
++    CHECK(g_m9_ack_status.presses==1 && g_m9_ack_status.releases==1);
++    CHECK(g_stm32_runtime_status.runtime.time_faults==0 && g_stm32_grant_status.backlog_events==0);
++    CHECK(g_usart2_status.native_counters->hal_errors==0 && g_usart2_status.native_counters->rx_overflow==0);
++#if SF_ACK_DIAGNOSTICS
++    CHECK(g_sf_ack_diag.edge.valid && g_sf_ack_diag.rising_edges==1);
++    printf("STREAM offset=%u edge_reason=%u terminal=%u/%u committed=%u cancel=%u age=%u saw_wait=%u recovery=%u state=%u\n",
++        offset,g_sf_ack_diag.edge.reason,g_sf_ack_diag.terminal.event,g_sf_ack_diag.terminal.reason,
++        g_sf_ack_diag.recoveries_committed,g_sf_ack_diag.cancelled,g_sf_ack_diag.edge.basis_age_ms,
++        saw_wait?1u:0u,g_usart2_status.native_counters->recoveries,(unsigned)g_stm32_app_status.state);
++#else
++    printf("STREAM offset=%u saw_wait=%u recovery=%u state=%u\n",offset,saw_wait?1u:0u,
++        g_usart2_status.native_counters->recoveries,(unsigned)g_stm32_app_status.state);
++#endif
++}
++int main(int argc,char **argv)
++{
++    CHECK(argc==2); const char *mode=argv[1]; logical_mode=true;
++    if (!strncmp(mode,"stream-",7)) { stream_case((unsigned)strtoul(mode+7,NULL,10)); return 0; }
++    session(); reply(PROTO_STOP,0);
++    if (!strncmp(mode,"api-",4)) {
++        safety_fsm_t f; CHECK(sf_init(&f,UINT64_C(0x1234),tick)==SF_OK);
++        uart_transport_t u={0}; u.port.now_ms=diag_now;
++        grant_link_t g={0}; g.initialized=true; g.safety=&f; g.uart=&u;
++        if (!strcmp(mode,"api-pending")) g.commit.pending=true;
++        else { CHECK(!strcmp(mode,"api-prepared")); f.prepared=true; }
++        CHECK(!gl_demo_ack_input(&g,true));
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.api_reject.valid && g_sf_ack_diag.api_rejected==1);
++        CHECK(g_sf_ack_diag.api_reject.reason==(g.commit.pending?SFA_API_PENDING:SFA_API_PREPARED));
++        CHECK(g_sf_ack_diag.rising_edges==0);
++#endif
++    } else if (!strcmp(mode,"physical-fresh")) {
++        physical_init(); wait_grant(PROTO_PROBE); reply(PROTO_STOP,0);
++        physical_wait(false,20); state_is(SF_WAIT_NEUTRAL);
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.physical_presses==1 && g_sf_ack_diag.edge.valid);
++        CHECK(g_sf_ack_diag.physical_press_ms==g_sf_ack_diag.edge.at_ms);
++        CHECK(g_sf_ack_diag.edge.reason==0 && g_sf_ack_diag.terminal.event==SFA_COMMIT);
++#endif
++    } else if (!strcmp(mode,"physical-stale176")) {
++        uint32_t anchor=tx_started; physical_init(); advance_to(anchor+156u);
++        physical_wait(false,20); state_is(SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++        CHECK(g_sf_ack_diag.edge.basis_age_ms==176 && g_sf_ack_diag.edge.reason&SFA_BASIS_STALE);
++        CHECK(g_sf_ack_diag.recoveries_committed==0);
++#endif
++    } else {
++        CHECK(stm32_app_demo_ack_input(true));
++        if (!strcmp(mode,"candidate-stop")) {
++            proto_packet_t stop={.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE};
++            send_packet(stop); service(8); state_is(SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.terminal.reason==SFA_STOP);
++#endif
++        } else {
++            CHECK(!strcmp(mode,"candidate-retry") || !strcmp(mode,"candidate-expire"));
++            test_scb.ICSR=SCB_ICSR_PENDSTSET_Msk; service(1);
++#if SF_ACK_DIAGNOSTICS
++            CHECK(g_sf_ack_diag.retry.valid && g_sf_ack_diag.retry.reason==RC_CLOCK_RETRY);
++#endif
++            if (!strcmp(mode,"candidate-expire")) advance_to(tick+81u);
++            test_scb.ICSR=0; service(8);
++            if (!strcmp(mode,"candidate-retry")) {
++                state_is(SF_WAIT_NEUTRAL);
++#if SF_ACK_DIAGNOSTICS
++                CHECK(g_sf_ack_diag.terminal.event==SFA_COMMIT && g_sf_ack_diag.retries>0);
++#endif
++            } else {
++                state_is(SF_FAULT_LATCHED);
++#if SF_ACK_DIAGNOSTICS
++                CHECK(g_sf_ack_diag.terminal.reason==SFA_NO_RECOVERY_PUBLISH);
++                CHECK(g_sf_ack_diag.terminal.detail0&SFA_BASIS_STALE);
++#endif
++            }
++        }
++    }
++    CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit); safe();
++    printf("PASS runtime ACK %s diag=%u checks=%u (synthetic time, no hardware)\n",mode,(unsigned)SF_ACK_DIAGNOSTICS,checks); return 0;
++}
+--- /dev/null
++++ D1/tools/verify_m9_ack.py
+@@ -0,0 +1,167 @@
++#!/usr/bin/env python3
++"""M9 ACK diagnostic-only software phase: focused tests and one isolated build.
++
++No serial, USB, ST-LINK, reset, flash or target memory commands exist here.
++Each run requires a new evidence directory and a new artifact directory.
++"""
++from pathlib import Path
++import argparse
++import datetime
++import hashlib
++import json
++import os
++import re
++import shutil
++import subprocess
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++IDE = Path('/opt/st/stm32cubeide_2.2.0')
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--evidence', type=Path, required=True)
++    parser.add_argument('--artifacts', type=Path, required=True)
++    args = parser.parse_args()
++    evidence = args.evidence.resolve()
++    destination = args.artifacts.resolve()
++    assert evidence.is_relative_to(ROOT) and destination.is_relative_to(ROOT)
++    assert not (evidence / 'verification.json').exists() and not destination.exists(), 'Use NEW validation/artifact paths'
++    evidence.mkdir(parents=True, exist_ok=True)
++    logs = evidence / 'logs'
++    logs.mkdir(exist_ok=True)
++    result = dict(status='IN PROGRESS', software_only=True, hardware_access=False,
++                  started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
++                  head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
++                  commands=[])
++
++    def save():
++        (evidence / 'verification.json').write_text(json.dumps(result, indent=2) + '\n')
++
++    def run(label, argv):
++        argv = list(map(str, argv))
++        log = logs / (label + '.txt')
++        assert not log.exists()
++        with log.open('w') as stream:
++            p = subprocess.run(argv, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
++                               env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
++        result['commands'].append(dict(label=label, argv=argv, exit_code=p.returncode,
++                                       log=str(log.relative_to(ROOT)), sha256=sha(log)))
++        save()
++        print(label, 'exit', p.returncode, flush=True)
++        assert p.returncode == 0, str(log)
++        return log
++
++    baseline_file = ROOT / 'docs/testing/evidence/M9_TIMEBASE/software_20261210_01/verification.json'
++    baseline_v5 = json.loads(baseline_file.read_text())
++    protected = json.loads((ROOT / 'docs/testing/evidence/M9_TIMEBASE/software_20261210_01/protected_artifacts.json').read_text())
++    for artifact in baseline_v5['build']['artifacts']:
++        protected[artifact['path']] = artifact['sha256']
++    assert all(sha(ROOT / p) == h for p, h in protected.items())
++    (evidence / 'protected_artifacts.json').write_text(json.dumps(protected, indent=2) + '\n')
++
++    cproject = ROOT / 'firmware/stm32_controller/.cproject'
++    old = subprocess.check_output(['git', 'show', 'HEAD:firmware/stm32_controller/.cproject'],
++                                  cwd=ROOT, text=True)
++    blocks = re.findall(r'<cconfiguration\b.*?</cconfiguration>', old, re.S)
++    assert len(blocks) == 23 and all(block in cproject.read_text() for block in blocks)
++    result['historical_profile_blocks_unchanged'] = len(blocks)
++    baseline = baseline_v5['source_sha256']
++    sources = sorted(set(baseline) | {'tools/verify_m9_ack.py', 'tests/ack_diagnostic/Makefile', 'tests/ack_diagnostic/test_core.c', 'tests/ack_diagnostic/test_runtime.c'})
++    result['source_sha256'] = {p: sha(ROOT / p) for p in sources}
++    result['changed_since_V5'] = [p for p, h in baseline.items() if sha(ROOT / p) != h]
++    save()
++
++    run('ACK_diagnostic_host', ['make', '-C', 'tests/ack_diagnostic', 'test', 'sanitize', 'test-runtime', 'sanitize-runtime', 'test-regression'])
++    for suite in ('physical_input', 'grant_link', 'rx_commit', 'control', 'demo_runtime'):
++        run('host_' + suite, ['make', '-C', 'tests/' + suite, 'test', 'sanitize'])
++
++    work = Path(tempfile.mkdtemp(prefix='m9_ack_d1_'))
++    project = work / 'source/firmware/stm32_controller'
++    project.mkdir(parents=True)
++    original = ROOT / 'firmware/stm32_controller'
++    for folder in ('Core', 'Drivers', 'M9Input'):
++        shutil.copytree(original / folder, project / folder)
++    shutil.copytree(ROOT / 'firmware/common', project.parent / 'common')
++    for path in [original / '.cproject', original / '.project', *original.glob('*.ld')]:
++        shutil.copy2(path, project / path.name)
++    result['build_source_sha256'] = {str(p.relative_to(work / 'source')): sha(p)
++                                    for p in sorted((work / 'source').rglob('*')) if p.is_file()}
++    result['build_work'] = str(work)
++    build_log = run('build_stm32', [IDE / 'headless-build.sh', '-no-indexer',
++                                   '-configuration', work / 'ide_config', '-data', work / 'workspace',
++                                   '-import', project, '-cleanBuild',
++                                   'STM32_GPIO_Register/M9_Comm_Physical'])
++    build = build_log.read_text()
++    assert '0 errors, 0 warnings' in build
++    commands = [line for line in build.splitlines() if line.startswith('arm-none-eabi-gcc ')
++                and ' -c ' in line and re.search(r'\.c"? ', line)]
++    flags = ['STM32_DEMO_RUNTIME=1', 'STM32_M9_LOCAL_ACK=1', 'UT_RX_SLICE_BYTES=32', 'STM32_M9_RX_CHECKPOINTS=1',
++             'SF_ACK_DIAGNOSTICS=1', 'STM32_UART_PROFILE=0', 'STM32_UART_DIAGNOSTIC_MODE=0',
++             'STM32_PREFAULT_TRACE=0', 'STM32_RX_BACKLOG_TRACE=0']
++    assert len(commands) == 39 and all(all('-D' + f + ' ' in c for f in flags)
++                                       and ' -Os ' in c for c in commands)
++    (evidence / 'compile_commands.txt').write_text('\n'.join(commands) + '\n')
++    result['C_compile_commands'] = len(commands)
++    result['compiler_flags'] = flags + ['-Os']
++    tools = next((IDE / 'plugins').glob('com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*/tools/bin'))
++    run('compiler_version', [tools / 'arm-none-eabi-gcc', '--version'])
++    elf = project / 'M9_Comm_Physical/STM32_GPIO_Register_M9_Comm_Physical.elf'
++    binary = elf.with_suffix('.bin')
++    if not binary.exists():
++        run('objcopy', [tools / 'arm-none-eabi-objcopy', '-O', 'binary', elf, binary])
++    symbols = run('symbols', [tools / 'arm-none-eabi-nm', elf]).read_text()
++    defined = {line.split()[-1] for line in symbols.splitlines() if line.split()}
++    required = ['gl_demo_poll', 'm9_local_ack_poll', 'g_m9_rx_diag', 'ut_poll_with_checkpoints', 'sf_ack_input', 'g_sf_ack_diag', 'sf_ack_diag_physical']
++    forbidden = ['wb_begin', 'wb_end', 'gl_poll', 'stm32_app_runtime_uart_continue']
++    assert all(s in defined for s in required) and all(s not in defined for s in forbidden)
++    tag = 'M9_ACK_EDGE_DIAGNOSTIC_VM_OFF_D1'
++    assert tag.encode() in binary.read_bytes()
++    run('layouts', [tools / 'arm-none-eabi-gdb', '-batch', elf,
++                    '-ex', 'ptype /o m9_rx_diag_t', '-ex', 'ptype /o m9_rx_fault_t',
++                    '-ex', 'ptype /o stm32_runtime_status_t', '-ex', 'ptype /o rt_status_t', '-ex', 'ptype /o sf_ack_diag_t', '-ex', 'ptype /o sf_ack_snapshot_t', '-ex', 'ptype /o safety_fsm_t'])
++    destination.mkdir(parents=True)
++    artifacts = []
++    for path in (elf, binary, elf.with_suffix('.map')):
++        new = destination / path.name
++        shutil.copy2(path, new)
++        artifacts.append(dict(path=str(new.relative_to(ROOT)), bytes=new.stat().st_size, sha256=sha(new)))
++        archive = evidence / 'artifacts' / path.name
++        archive.parent.mkdir(exist_ok=True)
++        shutil.copy2(path, archive)
++        assert sha(archive) == sha(new)
++    result['build'] = dict(profile='M9_Comm_Physical', errors=0, warnings=0, tag=tag,
++                           artifacts=artifacts, symbols_present=required, symbols_absent=forbidden)
++    # Snapshot exactly the reviewed firmware/test inputs for offline reproduction.
++    for name in sources:
++        dst = evidence / 'source' / name
++        dst.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copy2(ROOT / name, dst)
++    assert all(sha(ROOT / p) == h for p, h in result['source_sha256'].items())
++    assert all(sha(ROOT / p) == h for p, h in protected.items())
++    result['protected_artifacts_verified'] = len(protected)
++    run('old_hardware_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/'
++                                 'M9_THREE_BOARD_HARDWARE/session_20261210_01/verify.py'])
++    run('V4_hardware_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_V4_HARDWARE/session_20261210_01/verify.py'])
++    run('V2_V3_V4_software_manifests', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_RX_BACKLOG/verify_archive.py'])
++    run('V5_software_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_TIMEBASE/software_20261210_01/verify.py'])
++    run('V5_hardware_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_V5_HARDWARE/session_20261210_01/verify.py'])
++    run('UART_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_UART_DIAGNOSTIC/session_20261211_01/verify.py'])
++    run('functional_retest_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_V5_FUNCTIONAL_RETEST/session_20261211_01/verify.py'])
++    run('V5_functional_manifest', ['python3', '-B', ROOT / 'docs/testing/evidence/M9_V5_FUNCTIONAL/session_20261211_01/verify.py'])
++    run('diff_check', ['git', 'diff', '--check'])
++    assert not subprocess.check_output(['git', 'diff', '--cached', '--name-only'], cwd=ROOT)
++    result['index_empty'] = True
++    result['status'] = 'IMPLEMENTED / HOST TESTED / BUILT'
++    result['hardware_verdict'] = 'ACK D1 NOT FLASHED / NOT HARDWARE TESTED; V5 exact ACK rejection/cancellation cause unconfirmed'
++    save()
++    print(result['status'], flush=True)
++
++
++if __name__ == '__main__':
++    main()

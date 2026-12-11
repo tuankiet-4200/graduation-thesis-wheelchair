@@ -309,8 +309,14 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
     return ut_poll_with_final_cut(u,now,rx_budget,NULL);
 }
 
+#if STM32_M9_RX_CHECKPOINTS
+static ut_poll_result_t poll_checkpointed(uart_transport_t *u, uint32_t now,
+        size_t rx_budget, ut_rx_cut_t *final_cut,
+        void (*checkpoint)(void *context), void *context)
+#else
 ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
                                       size_t rx_budget, ut_rx_cut_t *final_cut)
+#endif
 {
     if (final_cut!=NULL) *final_cut=(ut_rx_cut_t){0};
     if (u==NULL) return UT_POLL_FAULT;
@@ -363,6 +369,14 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
         /* Empty/opening sync delimiters cannot decode/callback. A delimiter
          * with a collected candidate reserves the ENTIRE expensive path. */
         wb_phase_t phase=byte.byte==0 && u->parser.used!=0?WB_RX_FRAME:WB_RX_BYTE;
+#if STM32_M9_RX_CHECKPOINTS
+        /* Only when there is real RX work, outside the lock and any borrowed
+         * frame/prepared bank. At most5 checkpoints for32 bytes/one candidate.
+         * Runtime retains its real4ms due/5ms deadline and samples fresh time. */
+        if (checkpoint!=NULL && (i%8u==0 || phase==WB_RX_FRAME)) checkpoint(context);
+        /* A checkpoint can fault/revoke the session. The existing locked
+         * intact check below refuses dequeue/callback after UT cancellation. */
+#endif
         admission=admit(u,phase);
         if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,
             phase==WB_RX_FRAME?RBT_EXIT_RX_FRAME_DEFER:RBT_EXIT_RX_BYTE_DEFER);
@@ -420,6 +434,21 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
         result==UT_POLL_DONE?RBT_EXIT_DONE:limit_reason==RBT_EXIT_FRAME_LIMIT?limit_reason:
         u->slice.last_bytes==rx_budget?limit_reason:RBT_EXIT_CUT_PENDING);
 }
+
+#if STM32_M9_RX_CHECKPOINTS
+ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+                                      size_t rx_budget, ut_rx_cut_t *final_cut)
+{
+    return poll_checkpointed(u,now,rx_budget,final_cut,NULL,NULL);
+}
+
+ut_poll_result_t ut_poll_with_checkpoints(uart_transport_t *u, uint32_t now,
+        size_t rx_budget, ut_rx_cut_t *final_cut,
+        void (*checkpoint)(void *context), void *context)
+{
+    return poll_checkpointed(u,now,rx_budget,final_cut,checkpoint,context);
+}
+#endif
 
 bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event)
 {

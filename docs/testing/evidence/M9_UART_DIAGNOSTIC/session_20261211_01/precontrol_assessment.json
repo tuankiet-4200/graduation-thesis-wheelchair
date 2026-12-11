@@ -1,0 +1,22 @@
+{
+  "UART_FE_direction": "STM32 USART2 RX on PA3, physically Bridge TX17 -> STM32 PA3; not ESP USB UART0 console",
+  "counts": "HAL increments are notifications; same FE may be observed by RxCplt and ErrorCallback. Ratio50/25 is not evidence of50 independent wire failures.",
+  "steady_window": {
+    "first_tick_ms": 868743,
+    "last_tick_ms": 960043,
+    "firmware_ms": 91300,
+    "HAL_notifications": 2046,
+    "recoveries": 1024,
+    "delta_errors": 0,
+    "delta_recoveries": 0,
+    "delta_HELLO": 904,
+    "delta_GRANT_completed": 4336,
+    "REPORT_staged": 0
+  },
+  "console": "1152008N1 readable in both attempts; no other baud was tried after success. Previous functional raw undecodable remains preserved. No established cause for transition to readable state.",
+  "live_expected_identity": "MACs and boot ELF digest prefixes match accepted ESP images; full ESP flash readback not performed.",
+  "Hand_calibration": "Boot reference pitch-70.5deg, roll96.4, cal0/POSE; source MAX_POSE_DEG60 rejects abs(reference_pitch)>60. Terminal calibration failure requires explicit retry/restart. Explains absence of valid current Hand REPORT without inventing link failure.",
+  "Bridge_restart": "fault8/RF seen, followed SW_CPU_RESET; existing app_main restarts when offline. Initial Hand boot cause undetermined; no host reset command or TX bytes were sent.",
+  "D2": "No repeated-BUSY or failed recovery evidence; cause counters dominated RX_HW plus1CANCEL around boot transitions. D2 remains OPEN.",
+  "actual_ESP_UART2_registers": "Not read: would require additional debug/ROM entry. Expected source APB clock/default,1152008N1; physical bit rate not independently measured."
+}

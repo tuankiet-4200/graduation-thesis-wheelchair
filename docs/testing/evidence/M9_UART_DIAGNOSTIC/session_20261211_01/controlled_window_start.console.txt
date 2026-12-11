@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/m9uart_snapshot.py", line 10, in <module>
+    p=e/(label+'.txt');assert not p.exists();t=time.monotonic();utc=datetime.datetime.now(datetime.timezone.utc).isoformat();a=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p.write_bytes(a.stdout);assert a.returncode==0
+                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,93 @@
+oad
+I (141) esp_image: segment 4: paddr=00030020 vaddr=400d0020 size=84364h (541540) map
+I (329) esp_image: segment 5: paddr=000b438c vaddr=40082954 size=15c88h ( 89224) load
+I (376) boot: Loaded app from partition at offset 0x10000
+I (376) boot: Disabling RNG early entropy source...
+I (387) cpu_start: Multicore app
+I (395) cpu_start: Pro cpu start user code
+I (395) cpu_start: cpu freq: 160000000 Hz
+I (395) app_init: Application information:
+I (395) app_init: Project name:     wheelchair_bridge_m4_1
+I (400) app_init: App version:      checkpoint/m4.1-bidirectional-f
+I (406) app_init: Compile time:     Dec 10 2026 13:34:27
+I (411) app_init: ELF file SHA256:  3fbcb8bbc...
+I (416) app_init: ESP-IDF:          v5.4.1
+I (419) efuse_init: Min chip rev:     v0.0
+I (423) efuse_init: Max chip rev:     v3.99 
+I (427) efuse_init: Chip rev:         v3.1
+I (431) heap_init: Initializing. RAM available for dynamic allocation:
+I (437) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (442) heap_init: At 3FFBA208 len 00025DF8 (151 KiB): DRAM
+I (448) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (453) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (459) heap_init: At 400985DC len 00007A24 (30 KiB): IRAM
+I (465) spi_flash: detected chip: generic
+I (468) spi_flash: flash io: dio
+W (470) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (484) main_task: Started on CPU0
+I (487) main_task: Calling app_main()
+I (490) uart: queue free spaces: 32
+I (493) rf_m42b: STA=38:3e:51:cb:11:dc channel=6; UNENCRYPTED NO-MOTOR integration
+I (512) wifi:wifi driver task: 3ffc261c, prio:23, stack:6656, core=0
+I (518) wifi:wifi firmware version: 79fa3f41ba
+I (519) wifi:wifi certification version: v7.0
+I (519) wifi:config NVS flash: enabled
+I (520) wifi:config nano formatting: disabled
+I (524) wifi:Init data frame dynamic rx buffer num: 32
+I (529) wifi:Init static rx mgmt buffer num: 5
+I (533) wifi:Init management short buffer num: 32
+I (537) wifi:Init dynamic tx buffer num: 32
+I (541) wifi:Init static rx buffer size: 1600
+I (545) wifi:Init static rx buffer num: 10
+I (549) wifi:Init dynamic rx buffer num: 32
+I (554) wifi_init: rx ba win: 6
+I (556) wifi_init: accept mbox: 6
+I (559) wifi_init: tcpip mbox: 32
+I (562) wifi_init: udp mbox: 6
+I (565) wifi_init: tcp mbox: 6
+I (567) wifi_init: tcp tx win: 5760
+I (571) wifi_init: tcp rx win: 5760
+I (574) wifi_init: tcp mss: 1440
+I (577) wifi_init: WiFi IRAM OP enabled
+I (580) wifi_init: WiFi RX IRAM OP enabled
+I (585) phy_init: phy_version 4860,6b7a6e5,Feb  6 2025,14:47:07
+I (669) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
+I (695) wifi:mode : sta (38:3e:51:cb:11:dc)
+I (696) wifi:enable tsf
+I (699) wifi:Set ps type: 0, coexist: 0
+
+I (701) ESPNOW: espnow [version: 2.0] init
+I (702) rf_m42b: ready local=38:3e:51:cb:11:dc peer=38:18:2b:2e:e9:d4 channel=6
+I (706) bridge_m41: boot=57b41371bb31f6d5 online=1 fault=0 HELLO request/accepted/complete=1/1/0 TXerr/timeout=0/0
+I (715) bridge_m41: RX=0 frames=0 PROBE=0 wrongID=0 epoch=0000000000000000 seq=0 phase=0 silent=1 nopeer=0 silence=0 epoch_changes=0
+I (727) bridge_m41: reject=0 CRC/COBS/length/schema/ingress/gap/oversize=0/0/0/0/0/0/0 overflow=0 stream=0
+I (736) bridge_m41: driver overflow/error/event_backlog/timestamp_ambiguity=0/0/0/0 service_max_ms=0 recovery_request=0
+I (747) bridge_m41: forward RFgrant/REPORT/STOP=0/0/0 UART REPORT/STOP done=0/0 RF reject/duplicate/stale=0/0/0 queue_expired=0
+I (758) bridge_m41: RF ready/fault=1/0 TX/ok/fail=0/0/0 timeout/overflow/stale=0/0/0 badpeer/len=0/0
+I (767) rf_txdiag: BRIDGE cb/queued/drop/bad/consumed=0/0/0/0/0 last_ticket=0 owner=0 cb_ms=0 cb_latency=0 cb_result=0 lag_max=0 poll_gap_max=1 submit_delay/call=0/0 api_rc=0 obs_rx=0
+I (1597) bridge_m41: boot=57b41371bb31f6d5 online=0 fault=8 HELLO request/accepted/complete=9/9/9 TXerr/timeout=0/0
+I (1597) bridge_m41: RX=1290 frames=43 PROBE=43 wrongID=0 epoch=0000000000000000 seq=42 phase=0 silent=1 nopeer=0 silence=0 epoch_changes=0
+I (1608) bridge_m41: reject=0 CRC/COBS/length/schema/ingress/gap/oversize=0/0/0/0/0/0/0 overflow=0 stream=1
+I (1617) bridge_m41: driver overflow/error/event_backlog/timestamp_ambiguity=0/0/0/0 service_max_ms=2 recovery_request=1
+I (1628) bridge_m41: forward RFgrant/REPORT/STOP=41/0/0 UART REPORT/STOP done=0/0 RF reject/duplicate/stale=0/0/0 queue_expired=0
+I (1639) bridge_m41: RF ready/fault=1/1 TX/ok/fail=41/40/0 timeout/overflow/stale=1/0/0 badpeer/len=0/0
+I (1649) rf_txdiag: BRIDGE cb/queued/drop/bad/consumed=40/40/0/0/40 last_ticket=40 owner=0 cb_ms=1065 cb_latency=3 cb_result=0 lag_max=1 poll_gap_max=3 submit_delay/call=0/1 api_rc=0 obs_rx=0
+W (1665) rf_txdiag: BRIDGE FIRST_TIMEOUT at/observed=1132/1132 ticket=41 owner=0 type/seq=1/40 start/submit/return=1082/1082/1083 gap=1 q=0 waiting=1 cb_ticket=40 cb_ms=1065 latency=3 cb_result=0 cb/queued/drop/bad/consumed=40/40/0/0/40 lag_max=1 limit=50
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6276
+load:0x40078000,len:15748
+load:0x40080400,len:4
+ho 8 tail 4 room 4
+load:0x40080404,len:3860
+entry 0x4008063c
+I (31) boot: ESP-IDF v5.4.1 2nd stage bootloader
+I (31) boot: compile time Dec 10 2026 13:34:38
+I (31) boot: Multicore bootloader
+I (32) boot: chip revision: v3.1
+I (35) boot.esp32: SPI Speed      : 40MHz
+I (39) boot.es

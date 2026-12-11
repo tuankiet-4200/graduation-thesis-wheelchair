@@ -1,3 +1,19 @@
+menu "M9 Hand gesture control input (VM physically disconnected)"
+config HAND_CONTROL_GESTURE_INPUT
+    bool "Feed real gesture samples into the existing Hand policy"
+    depends on RF_POLICY_ENABLED && HAND_MPU6050_ENABLED && HAND_GESTURE_ENABLED && HAND_GESTURE_MAPPING_VERIFIED
+    depends on !RF_OBSERVATION_ENABLED && !HAND_AP_STA_OBSERVATION && !RF_BENCH_ENABLED
+    default n
+    help
+        Separate local mailbox; no observation packet conversion. Operator
+        inputs remain false unless the separate physical-button option is ON.
+        Does not enable STM32 outputs or authorize motors.
+config HAND_CONTROL_BUTTON
+    bool "M9 confirmed GPIO27 active-low momentary dead-man (internal pull-up)"
+    depends on HAND_CONTROL_GESTURE_INPUT
+    default n
+endmenu
+
 menu "V5.3.1 Hand AP channel observation (NO-MOTOR)"
 config HAND_AP_STA_OBSERVATION
     bool "AP-aligned STA + ESP-NOW observation ONLY, no control"

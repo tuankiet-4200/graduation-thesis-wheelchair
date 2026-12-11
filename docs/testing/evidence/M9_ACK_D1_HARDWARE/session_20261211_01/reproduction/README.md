@@ -1,0 +1,1 @@
+Exact host scripts used in authorized D1 hardware session. Includes FLASH/RESET commands: do not replay without separate hardware authorization. Only ../verify.py is offline. One K0 attempt, no firmware implementation edit/build.

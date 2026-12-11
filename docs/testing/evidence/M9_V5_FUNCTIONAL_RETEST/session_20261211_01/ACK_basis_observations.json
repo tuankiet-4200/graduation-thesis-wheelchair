@@ -1,0 +1,47 @@
+{
+  "samples": [
+    {
+      "raw": "observer/00053.txt",
+      "host_utc": "2026-12-10T23:47:32.991781+00:00",
+      "tick_ms": 1031451,
+      "ACK_presses": 0,
+      "ACK_releases": 0,
+      "neutral_at": 1031425,
+      "neutral_age_vs_app_tick_ms": 26,
+      "ack_basis_at": 1031404,
+      "basis_age_vs_app_tick_ms": 47,
+      "ack_basis_valid": 1,
+      "ack_pending": 0,
+      "batch_restricted": 0
+    },
+    {
+      "raw": "observer/00054.txt",
+      "host_utc": "2026-12-10T23:47:33.492136+00:00",
+      "tick_ms": 1031963,
+      "ACK_presses": 1,
+      "ACK_releases": 0,
+      "neutral_at": 1031787,
+      "neutral_age_vs_app_tick_ms": 176,
+      "ack_basis_at": 1031787,
+      "basis_age_vs_app_tick_ms": 176,
+      "ack_basis_valid": 1,
+      "ack_pending": 0,
+      "batch_restricted": 0
+    },
+    {
+      "raw": "observer/00055.txt",
+      "host_utc": "2026-12-10T23:47:33.992847+00:00",
+      "tick_ms": 1032464,
+      "ACK_presses": 1,
+      "ACK_releases": 1,
+      "neutral_at": 1032428,
+      "neutral_age_vs_app_tick_ms": 36,
+      "ack_basis_at": 1032407,
+      "basis_age_vs_app_tick_ms": 57,
+      "ack_basis_valid": 1,
+      "ack_pending": 0,
+      "batch_restricted": 0
+    }
+  ],
+  "interpretation": "First held sample shows neutral/basis age176ms >80ms. Before-edge and released samples are fresh. Samples are500ms apart/live non-atomic and fields may come from later batches; not the actual press timestamp or a captured rejection reason. Do not claim proven stale-edge root cause."
+}

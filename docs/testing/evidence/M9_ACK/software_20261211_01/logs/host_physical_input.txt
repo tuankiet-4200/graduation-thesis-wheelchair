@@ -1,0 +1,94 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/physical_input'
+gcc -DPHYSICAL_BUTTON_TEST -I../../firmware/esp32_hand/components/hand_control_input/include -I../../firmware/esp32_hand/components/hand_gesture/include -I../../firmware/esp32_hand/components/hand_policy/include -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/esp32_bridge/components/bridge_core/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror ../hand_control_input/test_input.c ../../firmware/esp32_hand/components/hand_control_input/hand_control_input.c ../../firmware/esp32_hand/components/hand_control_input/hand_button.c ../../firmware/esp32_hand/components/hand_gesture/hand_gesture.c ../../firmware/esp32_hand/components/hand_policy/hand_policy.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c ../../firmware/esp32_bridge/components/bridge_core/bridge_core.c -lm -o build/hand
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include gpio_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror ../demo_runtime/test_demo.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/ack
+./build/hand
+PASS: Hand control input 12 groups / 1370 checks (synthetic host only)
+for mode in physical-ack physical-held-boot physical-early physical-bounce physical-active-fault physical-context physical-tx-cancel; do ./build/ack $mode || exit 1; done
+STATE t=70 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-ack: 6585 checks (fake HAL/time, no hardware)
+STATE t=31 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=56 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=96 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=96 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=111 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=132 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=195 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-held-boot: 5709 checks (fake HAL/time, no hardware)
+STATE t=46 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=79 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=119 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=119 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=131 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=152 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=215 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-early: 7054 checks (fake HAL/time, no hardware)
+STATE t=80 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=81 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=81 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-bounce: 6146 checks (fake HAL/time, no hardware)
+STATE t=70 FAULT_LATCHED faults=1 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-active-fault: 2580 checks (fake HAL/time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-context: 264 checks (fake HAL/time, no hardware)
+STATE t=46 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=69 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-tx-cancel: 6926 checks (fake HAL/time, no hardware)
+gcc -DPHYSICAL_BUTTON_TEST -I../../firmware/esp32_hand/components/hand_control_input/include -I../../firmware/esp32_hand/components/hand_gesture/include -I../../firmware/esp32_hand/components/hand_policy/include -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/esp32_bridge/components/bridge_core/include -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all ../hand_control_input/test_input.c ../../firmware/esp32_hand/components/hand_control_input/hand_control_input.c ../../firmware/esp32_hand/components/hand_control_input/hand_button.c ../../firmware/esp32_hand/components/hand_gesture/hand_gesture.c ../../firmware/esp32_hand/components/hand_policy/hand_policy.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/uart_parser.c ../../firmware/esp32_bridge/components/bridge_core/bridge_core.c -lm -o build/hand_san
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/protocol -I../../firmware/common/control -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include gpio_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all ../demo_runtime/test_demo.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c -o build/ack_san
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_san
+PASS: Hand control input 12 groups / 1370 checks (synthetic host only)
+for mode in physical-ack physical-held-boot physical-early physical-bounce physical-active-fault physical-context physical-tx-cancel; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/ack_san $mode || exit 1; done
+STATE t=70 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-ack: 6585 checks (fake HAL/time, no hardware)
+STATE t=31 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=56 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=96 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=96 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=111 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=132 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=195 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-held-boot: 5709 checks (fake HAL/time, no hardware)
+STATE t=46 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=79 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=119 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=119 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=131 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=152 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=215 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-early: 7054 checks (fake HAL/time, no hardware)
+STATE t=80 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=81 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=81 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-bounce: 6146 checks (fake HAL/time, no hardware)
+STATE t=70 FAULT_LATCHED faults=1 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-active-fault: 2580 checks (fake HAL/time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-context: 264 checks (fake HAL/time, no hardware)
+STATE t=46 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=69 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=70 FAULT_LATCHED faults=32 inhibited=1 enable=0 left=0 right=0
+STATE t=89 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=110 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+STATE t=173 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS physical PE4 ACK physical-tx-cancel: 6926 checks (fake HAL/time, no hardware)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/physical_input'

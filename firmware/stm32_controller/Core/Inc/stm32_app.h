@@ -56,7 +56,8 @@ extern const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
 bool stm32_app_attach_uart(uart_transport_t *uart);
 bool stm32_app_runtime_uart_step(void);
 #if STM32_DEMO_RUNTIME
-/* Host/mock local LEVEL only. No firmware/ISR/wire/debugger-command caller.
+/* Local LEVEL: host fixture or isolated M9 PE4 main-loop binding. No ISR/wire
+ * or debugger-command caller. Original Demo_Comm has no physical producer.
  * true = input delivered; M2 alone decides ACK validity at fresh atomic commit.
  * Never queued or synthesized by HELLO, neutral, readiness or elapsed time. */
 bool stm32_app_demo_ack_input(bool held);

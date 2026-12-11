@@ -21,9 +21,23 @@ static uint8_t *rx_storage;
 static const uint8_t *tx_storage;
 static size_t tx_length;
 static proto_packet_t last_grant;
+/* Synthetic elapsed work charged at the next clock observation, not measured
+ * MCU execution cost. Shared by every real Runtime/GL clock sample. */
+static uint32_t work_cost_us, work_paid_bytes;
+static uint64_t work_now_us;
 #define CHECK(x) do { ++checks; if(!(x)) { fprintf(stderr,"FAIL %s:%d: %s\n",__FILE__,__LINE__,#x); exit(1); } } while(0)
 uint32_t HAL_GetTick(void)
 {
+#if STM32_M9_RX_CHECKPOINTS
+    if (g_m9_rx_diag.timing_phase==M9_PHASE_RX_SERVICE) CHECK(mask==0 && ipsr==0);
+#endif
+    if (work_cost_us!=0 && g_usart2_status.native_slice!=NULL) {
+        uint32_t bytes=g_usart2_status.native_slice->bytes;
+        work_now_us+=(uint64_t)(bytes-work_paid_bytes)*work_cost_us;
+        work_paid_bytes=bytes;
+        tick=(uint32_t)(work_now_us/1000u);
+        test_dwt.CYCCNT=(uint32_t)(work_now_us*16u);
+    }
     if(rng_available) {
         const uint32_t words[]={0xaabbccdd,0x11223344,0x88776655};
         uint32_t i=g_stm32_runtime_status.runtime.words_read;
@@ -86,9 +100,18 @@ static void at(uint32_t t) { tick=t; test_dwt.CYCCNT=t*16000u; }
 static void step(void)
 {
     uint32_t before=g_usart2_status.native_slice->bytes;
+#if STM32_M9_RX_CHECKPOINTS
+    uint32_t checkpoints=g_m9_rx_diag.rx_checkpoints;
+#endif
     demo_runtime_step();
-    CHECK(g_usart2_status.native_slice->bytes-before<=8);
+#ifdef PHYSICAL_ACK_TEST
+    if (m9_test_poll_enabled) m9_local_ack_poll();
+#endif
+    CHECK(g_usart2_status.native_slice->bytes-before<=UT_RX_SLICE_BYTES);
     CHECK(g_usart2_status.native_slice->last_frames<=1); safe();
+#if STM32_M9_RX_CHECKPOINTS
+    CHECK(g_m9_rx_diag.rx_checkpoints-checkpoints<=5);
+#endif
 }
 static void service(unsigned n) { for(unsigned i=0;i<n;++i) step(); }
 static void advance_to(uint32_t end)
@@ -214,6 +237,199 @@ static void recover_neutral(void)
     wait_grant(PROTO_PROBE); reply(PROTO_STOP,0);
     state_is(SF_FAULT_LATCHED); CHECK(g_stm32_app_status.active_faults==0);
 }
+
+/* Real codec, ISR binding, Demo worker and atomic gate. A contiguous HELLO +
+ * REPORT arrives at 115200/8N1; main services every 2ms, within Safety's bound.
+ * No Work Budget engine or fabricated UART faults. The old 8-byte slice faults
+ * at high-water44; the M9 32-byte slice must close it without changing guards. */
+static void timed_pair(proto_packet_t response)
+{
+    uint8_t wire[2u*PROTO_UART_MAX]; size_t first=0,second=0;
+    proto_packet_t h=hello(UINT64_C(0x1112131415161718));
+    CHECK(proto_uart_encode(&h,wire,sizeof wire,&first)==PROTO_OK);
+    CHECK(proto_uart_encode(&response,wire+first,sizeof wire-first,&second)==PROTO_OK);
+    CHECK(first==29 && second==31);
+    size_t position=0;
+    uint32_t start=tick;
+    for (unsigned i=1;i<=20;++i) {
+        at(start+i);
+        size_t arrived=(size_t)(i*1152u/100u); /* floor(ms * 11.52 bytes/ms) */
+        if (arrived>first+second) arrived=first+second;
+        while (position<arrived) { receive(wire[position]); ++position; }
+        if (tx_storage && (uint32_t)(tick-tx_started)>=3u) {
+            tx_storage=NULL;
+            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
+        }
+        if (i%2u==0) step();
+    }
+    CHECK(position==first+second);
+}
+
+static void burst_response(uint8_t phase,uint8_t command,uint8_t flags)
+{
+    wait_grant(phase);
+    proto_packet_t p=report(UINT64_C(0x2122232425262728));
+    p.body.report.command_id=command; p.body.report.flags=flags;
+    timed_pair(p);
+    printf("RX burst slice=%u highwater=%u backlog=%u recoveries=%u state=%s\n",
+        (unsigned)UT_RX_SLICE_BYTES,g_usart2_status.native_counters->rx_high_water,
+        g_stm32_grant_status.backlog_events,g_usart2_status.native_counters->recoveries,
+        sf_state_name(g_stm32_app_status.state));
+    CHECK(g_usart2_status.native_counters->hal_errors==0);
+    CHECK(g_usart2_status.native_counters->rx_overflow==0);
+    CHECK(g_stm32_grant_status.backlog_events==0);
+    CHECK(g_usart2_status.native_counters->recoveries==0);
+    CHECK(g_stm32_runtime_status.runtime.time_faults==0);
+}
+
+/* UART wire time and worker dispatch are independent. No CPU/WCET cost is
+ * invented:3.1ms is a dispatch interval, not a claimed frame-decode duration. */
+static void rx_service_matrix(const char *mode)
+{
+    bool one_ms=!strcmp(mode,"rx-matrix-1ms");
+    bool two_ms=!strcmp(mode,"rx-matrix-2ms");
+    bool jitter=!strcmp(mode,"rx-matrix-jitter");
+    bool slow=!strcmp(mode,"rx-matrix-3p1ms");
+    bool sustained=!strcmp(mode,"rx-matrix-sustained");
+    CHECK(one_ms || two_ms || jitter || slow || sustained);
+    logical_mode=true; session(); reply(PROTO_STOP,0); valid_ack();
+    wait_grant(PROTO_PROBE);
+    uint8_t wire[256]; size_t first=0,second=0,length=sizeof wire;
+    if (sustained) memset(wire,1,sizeof wire); /* no clean boundary */
+    else {
+        proto_packet_t h=hello(UINT64_C(0x1112131415161718));
+        proto_packet_t p=report(UINT64_C(0x2122232425262728));
+        CHECK(proto_uart_encode(&h,wire,sizeof wire,&first)==PROTO_OK);
+        CHECK(proto_uart_encode(&p,wire+first,sizeof wire-first,&second)==PROTO_OK);
+        CHECK(first==29 && second==31); length=first+second;
+    }
+    uint64_t origin=(uint64_t)tick*1000u;
+    uint32_t interval=one_ms?1000u:slow?3100u:2000u;
+    uint32_t next=interval,dispatches=0,dropped=0;
+    size_t position=0;
+    uint32_t commits=g_stm32_grant_status.commit.accepted;
+    for (uint32_t us=100;us<=30000;us+=100) {
+        uint64_t absolute=origin+us;
+        tick=(uint32_t)(absolute/1000u); test_dwt.CYCCNT=(uint32_t)(absolute*16u);
+        size_t arrived=(size_t)(us*1152u/100000u); /*115200/8N1*/
+        if (arrived>length) arrived=length;
+        while (position<arrived) {
+            if (rx_storage && irq_enabled) receive(wire[position]);
+            else ++dropped; /* wire can continue during genuine recovery */
+            ++position;
+        }
+        if (tx_storage && (uint32_t)(tick-tx_started)>=3u) {
+            tx_storage=NULL;
+            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
+        }
+        if (us>=next) {
+            step(); ++dispatches;
+            next+=jitter && dispatches==2u?3100u:interval;
+        }
+    }
+    CHECK(position==length);
+    CHECK(g_usart2_status.native_counters->hal_errors==0);
+    CHECK(g_usart2_status.native_counters->rx_overflow==0);
+    CHECK(g_usart2_status.native_slice->max_bytes<=UT_RX_SLICE_BYTES);
+    if (slow) {
+        CHECK(g_stm32_runtime_status.runtime.missed_deadlines>0);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
+        CHECK(g_stm32_app_status.epoch==0 && !g_stm32_app_status.armed);
+    } else if (sustained || (UT_RX_SLICE_BYTES==8 && !one_ms)) {
+        CHECK(g_stm32_grant_status.backlog_events>0);
+        CHECK(g_usart2_status.native_counters->recoveries>0);
+        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
+        CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
+    } else {
+        CHECK(g_stm32_grant_status.backlog_events==0);
+        CHECK(g_usart2_status.native_counters->recoveries==0 && dropped==0);
+        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
+        CHECK(g_stm32_grant_status.commit.accepted>commits);
+        CHECK(g_stm32_app_status.state==SF_WAIT_ARM);
+    }
+    safe();
+    printf("MATRIX slice=%u mode=%s highwater=%u backlog=%u recoveries=%u "
+        "timefault=%u missed=%u maxSafety=%u dropped=%u state=%s\n",
+        (unsigned)UT_RX_SLICE_BYTES,mode,g_usart2_status.native_counters->rx_high_water,
+        g_stm32_grant_status.backlog_events,g_usart2_status.native_counters->recoveries,
+        g_stm32_runtime_status.runtime.time_faults,g_stm32_runtime_status.runtime.missed_deadlines,
+        g_stm32_runtime_status.runtime.max_safety_ms,dropped,sf_state_name(g_stm32_app_status.state));
+}
+static void timing_case(const char *mode)
+{
+    bool idle=!strcmp(mode,"timing-idle");
+    bool violation=!strcmp(mode,"timing-violation");
+    bool cancel=!strcmp(mode,"timing-cancel");
+    CHECK(idle || violation || cancel || !strcmp(mode,"timing-cost"));
+    logical_mode=true;
+    if (idle) {
+        boot(true); advance_to(1000);
+        CHECK(g_stm32_runtime_status.runtime.safety_runs==250);
+        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
+#if STM32_M9_RX_CHECKPOINTS
+        CHECK(g_m9_rx_diag.rx_checkpoints==0); /* no formal idle RX polling */
+#endif
+        safe(); return;
+    }
+    session(); reply(PROTO_STOP,0); valid_ack(); wait_grant(PROTO_PROBE);
+    /* Align to a real periodic service, not a manufactured anchor. */
+    for (unsigned bound=0;g_stm32_runtime_status.scheduler.control_stamp_ms!=tick && bound<8;++bound)
+        advance_to(tick+1u);
+    CHECK(g_stm32_runtime_status.scheduler.control_stamp_ms==tick);
+    if (cancel) {
+        uint32_t before=starts;
+        for (unsigned bound=0;starts==before && bound<30;++bound) advance_to(tick+1u);
+        CHECK(tx_storage!=NULL);
+    }
+    uint32_t anchor=g_stm32_runtime_status.scheduler.control_stamp_ms;
+    uint32_t runs=g_stm32_runtime_status.runtime.safety_runs;
+    uint32_t app_steps=g_stm32_app_status.steps;
+    work_now_us=(uint64_t)anchor*1000u+3900u;
+    work_paid_bytes=g_usart2_status.native_slice->bytes;
+    work_cost_us=violation || cancel?300u:80u;
+    tick=(uint32_t)(work_now_us/1000u); test_dwt.CYCCNT=(uint32_t)(work_now_us*16u);
+    proto_packet_t response=report(UINT64_C(0x2122232425262728));
+    send_packet(response); step();
+    work_cost_us=0;
+    CHECK(g_stm32_runtime_status.scheduler.period_ms==4);
+    CHECK(g_stm32_runtime_status.scheduler.deadline_ms==5);
+    CHECK(g_usart2_status.native_counters->hal_errors==0);
+    CHECK(g_usart2_status.native_counters->rx_overflow==0);
+    bool expect_fault=violation || cancel || !STM32_M9_RX_CHECKPOINTS;
+    if (expect_fault) {
+        CHECK(g_stm32_runtime_status.runtime.time_faults&RT_TIME_DEADLINE);
+        CHECK(g_stm32_runtime_status.runtime.first_deadline.safety_interval_ms>5);
+        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
+        CHECK(g_stm32_app_status.epoch==0 && !g_stm32_app_status.armed);
+#if STM32_M9_RX_CHECKPOINTS
+        CHECK(g_m9_rx_diag.first_deadline_phase==M9_PHASE_RX_SERVICE);
+        CHECK(g_m9_rx_diag.first_deadline_rx_bytes<=UT_RX_SLICE_BYTES);
+        if (cancel) {
+            CHECK(g_usart2_status.native_slice->last_frames==0);
+            CHECK(g_usart2_status.native_counters->recoveries==0);
+            advance_to(tick+1u); service(2);
+            CHECK(g_usart2_status.native_counters->recoveries==1);
+            CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
+        }
+#endif
+    } else {
+        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
+        CHECK(g_stm32_runtime_status.runtime.first_deadline.valid==0);
+        CHECK(g_stm32_runtime_status.runtime.safety_runs-runs==1);
+        CHECK(g_stm32_app_status.steps-app_steps==1); /* actual application service */
+        CHECK(g_stm32_runtime_status.runtime.max_safety_ms<=5);
+        CHECK(g_stm32_runtime_status.scheduler.service.over_max_cycles==0);
+        CHECK(g_stm32_app_status.state==SF_WAIT_ARM);
+    }
+    safe();
+    printf("TIMING checkpoints=%u mode=%s byte_cost_us=%u timefault=%u maxSafety=%u "
+        "first_interval=%u epoch=%016llx (SYNTHETIC CPU cost, not MCU WCET)\n",
+        (unsigned)STM32_M9_RX_CHECKPOINTS,mode,violation || cancel?300u:80u,
+        g_stm32_runtime_status.runtime.time_faults,g_stm32_runtime_status.runtime.max_safety_ms,
+        g_stm32_runtime_status.runtime.first_deadline.safety_interval_ms,
+        (unsigned long long)g_stm32_app_status.epoch);
+}
+
 static void recovery_case(const char *mode)
 {
     if(!strcmp(mode,"recover-rng")) {
@@ -253,6 +469,23 @@ static void recovery_case(const char *mode)
         valid_ack(); arm_after_ack(); return;
     }
     valid_ack();
+    if (!strcmp(mode,"recover-uart-burst")) {
+        burst_response(PROTO_PROBE,PROTO_STOP,0); state_is(SF_WAIT_ARM);
+        burst_response(PROTO_ARM_GATE,PROTO_STOP,PROTO_ARM_EDGE); state_is(SF_ARMED_IDLE);
+        const uint8_t directions[]={PROTO_FORWARD,PROTO_REVERSE,PROTO_LEFT,PROTO_RIGHT};
+        for (unsigned round=0;round<10;++round)
+            for (unsigned i=0;i<sizeof directions;++i) {
+                burst_response(PROTO_RUN,directions[i],PROTO_ENABLE_HELD);
+                state_is(SF_MOVING);
+            }
+        bool active_tx=tx_storage!=NULL;
+        send_packet((proto_packet_t){.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE});
+        service(8); CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
+        CHECK(g_stm32_grant_status.backlog_events==0);
+        /* Epoch revoke while a GRANT is on wire retains the existing certified
+         * cancel/recovery policy; this is a valid STOP, not abnormal backlog. */
+        CHECK(g_usart2_status.native_counters->recoveries==(active_tx?1u:0u)); return;
+    }
     if(!strcmp(mode,"recover-held-direction")) {
         wait_grant(PROTO_PROBE); reply(PROTO_FORWARD,PROTO_ENABLE_HELD);
         state_is(SF_WAIT_NEUTRAL);
@@ -344,9 +577,29 @@ static void recovery_case(const char *mode)
         arm_after_ack();
     }
 }
+#ifdef PHYSICAL_ACK_TEST
+#include "../physical_input/ack_fixture.inc"
+#endif
 int main(int argc,char **argv)
 {
     CHECK(argc==2); const char *mode=argv[1];
+    if (strncmp(mode,"timing-",7)==0) {
+        timing_case(mode);
+        printf("RESULT: timing case PASS %u checks (synthetic elapsed work, no hardware)\n",checks);
+        return 0;
+    }
+    if (strncmp(mode,"rx-matrix-",10)==0) {
+        rx_service_matrix(mode);
+        printf("RESULT: RX service matrix PASS %u checks (fake wire/dispatch time, NOT WCET/hardware)\n",checks);
+        return 0;
+    }
+#ifdef PHYSICAL_ACK_TEST
+    if (strncmp(mode,"physical-",9)==0) {
+        logical_mode=true; physical_ack_case(mode); safe();
+        printf("PASS physical PE4 ACK %s: %u checks (fake HAL/time, no hardware)\n",mode,checks);
+        return 0;
+    }
+#endif
     logical_mode=strncmp(mode,"recover-",8)==0;
     if(logical_mode) recovery_case(mode);
     else if(!strcmp(mode,"rng-timeout")) {
@@ -427,7 +680,14 @@ int main(int argc,char **argv)
             fresh.body.report.command_id=PROTO_FORWARD; fresh.body.report.flags=PROTO_ENABLE_HELD;
             send_packet(fresh); service(4); safe();
         } else if(!strcmp(mode,"gate-race")) {
-            send_packet(r); service(3); uint32_t committed=g_stm32_grant_status.commit.accepted;
+            /* Stop before the closing delimiter, independently of slice size.
+             * A new IRQ byte at closure must block this commit. */
+            uint8_t wire[PROTO_UART_MAX]; size_t length=0;
+            CHECK(proto_uart_encode(&r,wire,sizeof wire,&length)==PROTO_OK);
+            for (size_t i=0;i+1u<length;++i) receive(wire[i]);
+            service((unsigned)((length-1u+UT_RX_SLICE_BYTES-1u)/UT_RX_SLICE_BYTES));
+            uint32_t committed=g_stm32_grant_status.commit.accepted;
+            receive(wire[length-1u]);
             inject_unlock=true; service(1);
             CHECK(!inject_unlock && g_stm32_grant_status.commit.accepted==committed);
             service(4); CHECK(!g_stm32_app_status.decision_motion_permit);

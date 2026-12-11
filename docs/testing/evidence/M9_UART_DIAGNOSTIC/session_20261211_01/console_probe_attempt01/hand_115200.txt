@@ -1,0 +1,76 @@
+oad
+I (141) esp_image: segment 4: paddr=00030020 vaddr=400d0020 size=87190h (553360) map
+I (335) esp_image: segment 5: paddr=000b71b8 vaddr=40081d3c size=15ea8h ( 89768) load
+I (381) boot: Loaded app from partition at offset 0x10000
+I (381) boot: Disabling RNG early entropy source...
+I (392) cpu_start: Multicore app
+I (400) cpu_start: Pro cpu start user code
+I (400) cpu_start: cpu freq: 160000000 Hz
+I (400) app_init: Application information:
+I (400) app_init: Project name:     wheelchair_hand_m4_2a
+I (405) app_init: App version:      checkpoint/m4.1-bidirectional-f
+I (411) app_init: Compile time:     Dec 10 2026 13:33:32
+I (416) app_init: ELF file SHA256:  927c1c338...
+I (421) app_init: ESP-IDF:          v5.4.1
+I (424) efuse_init: Min chip rev:     v0.0
+I (428) efuse_init: Max chip rev:     v3.99 
+I (432) efuse_init: Chip rev:         v3.1
+I (436) heap_init: Initializing. RAM available for dynamic allocation:
+I (442) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (447) heap_init: At 3FFBAD80 len 00025280 (148 KiB): DRAM
+I (453) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (458) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (464) heap_init: At 40097BE4 len 0000841C (33 KiB): IRAM
+I (470) spi_flash: detected chip: generic
+I (472) spi_flash: flash io: dio
+W (475) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (489) main_task: Started on CPU0
+I (492) main_task: Calling app_main()
+I (495) hand_m9: boot=1638713d58383f5e REAL GESTURE + GPIO27 DEAD-MAN; VM OFF
+I (501) rf_m42b: STA=38:18:2b:2e:e9:d4 channel=6; UNENCRYPTED NO-MOTOR integration
+I (501) mpu6050: addr=0x68 WHO_AM_I=0x68 awake, accel=2g gyro=250dps
+I (556) wifi:wifi driver task: 3ffc2fe0, prio:23, stack:6656, core=0
+I (575) wifi:wifi firmware version: 79fa3f41ba
+I (575) wifi:wifi certification version: v7.0
+I (575) wifi:config NVS flash: enabled
+I (576) wifi:config nano formatting: disabled
+I (580) wifi:Init data frame dynamic rx buffer num: 32
+I (585) wifi:Init static rx mgmt buffer num: 5
+I (589) wifi:Init management short buffer num: 32
+I (593) wifi:Init dynamic tx buffer num: 32
+I (597) wifi:Init static rx buffer size: 1600
+I (601) wifi:Init static rx buffer num: 10
+I (605) wifi:Init dynamic rx buffer num: 32
+I (610) wifi_init: rx ba win: 6
+I (612) wifi_init: accept mbox: 6
+I (615) wifi_init: tcpip mbox: 32
+I (615) gesture: CONTROL_INPUT neutral: settle=200ms stable_window=1000ms deadline=3000ms; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart
+I (618) wifi_init: udp mbox: 6
+I (636) wifi_init: tcp mbox: 6
+I (639) wifi_init: tcp tx win: 5760
+I (642) wifi_init: tcp rx win: 5760
+I (645) wifi_init: tcp mss: 1440
+I (648) wifi_init: WiFi IRAM OP enabled
+I (652) wifi_init: WiFi RX IRAM OP enabled
+I (656) phy_init: phy_version 4860,6b7a6e5,Feb  6 2025,14:47:07
+I (746) wifi:mode : sta (38:18:2b:2e:e9:d4)
+I (747) wifi:enable tsf
+I (751) wifi:Set ps type: 0, coexist: 0
+
+I (752) ESPNOW: espnow [version: 2.0] init
+I (753) rf_m42b: ready local=38:18:2b:2e:e9:d4 peer=38:3e:51:cb:11:dc channel=6
+I (757) gpio: GPIO[27]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (978) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=CALIBRATING cal=0 need_neutral=1 map=VERIFIED refP=0.0 refR=0.0 collecting=1 cal_n=9 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=0.59 rms=0.17 meanG=1.48 excursion=0.24
+I (1120) mpu6050: addr=0x68 ax=0.99g ay=0.35g az=-0.04g gx=-1.1dps gy=1.0dps gz=0.1dps samples=25
+I (1478) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=CALIBRATING cal=0 need_neutral=1 map=VERIFIED refP=0.0 refR=0.0 collecting=1 cal_n=34 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.38 rms=0.28 meanG=1.47 excursion=0.97
+I (1620) mpu6050: addr=0x68 ax=0.99g ay=0.35g az=-0.04g gx=-0.7dps gy=1.0dps gz=0.2dps samples=50
+I (1766) hand_m42b: epoch=0000000000000000 bridge=0000000000000000 seq=0 phase=0 grant/report/stop=0/0/0 locked/blocked/fault=1/0/0
+I (1766) hand_m42b: reject/duplicate/stale/phase/expired/watchdog=0/0/0/0/0/0 RF send/ok/fail/timeout/overflow=0/0/0/0/0
+I (1777) hand_m42b: RF ready/fault=1/0 badpeer/len=0/0 stale_callback=0
+I (1783) rf_txdiag: HAND cb/queued/drop/bad/consumed=0/0/0/0/0 last_ticket=0 owner=0 cb_ms=0 cb_latency=0 cb_result=0 lag_max=0 poll_gap_max=2 submit_delay/call=0/0 api_rc=0 obs_rx=0
+I (1799) hand_m9: input accepted/rejected/waiting=0/1000/0 sample_ms=0 neutral=0
+I (1806) hand_m9: GPIO27 state=1 presses/rejected/releases=0/0/0 logical_arm=0
+I (1978) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=POSE cal=0 need_neutral=1 map=VERIFIED refP=-70.5 refR=96.5 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/1 spread=1.43 rms=0.31 meanG=1.48 excursion=1.48
+I (2120) mpu6050: addr=0x68 ax=0.98g ay=0.34g az=-0.04g gx=-0.8dps gy=0.7dps gz=0.1dps samples=75
+I (2478) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=POSE cal=0 need_neutral=1 map=VERIFIED refP=-70.5 refR=96.5 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/1 spread=1.43 rms=0.31 meanG=1.48 excursion=1.48
+I (2620) mpu6050: addr=0x68 ax=0.99g ay=0.35g az=-0.03g gx=-0.8dps gy=1.0dps gz=0.1dps samples=100

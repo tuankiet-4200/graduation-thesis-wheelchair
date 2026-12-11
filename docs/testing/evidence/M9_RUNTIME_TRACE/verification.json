@@ -1,0 +1,198 @@
+{
+  "recorded_at": "2026-12-10T21:40:44.246144+07:00",
+  "head": "9cb448cf9207a9c22be73265051849882dacc8c2",
+  "branch": "feature/demo-runtime",
+  "hardware_access_this_trace": false,
+  "builds_this_trace": 0,
+  "source_hashes_matching_accepted_build": 203,
+  "artifacts_matching_accepted_build": [
+    {
+      "path": "firmware/esp32_hand/build/m9_physical_inputs/wheelchair_hand_m4_2a.elf",
+      "sha256": "927c1c3386a0d823d077c00f619915aba1776ec91202d7ee49980bfb2dc31082",
+      "bytes": 7862384
+    },
+    {
+      "path": "firmware/esp32_hand/build/m9_physical_inputs/wheelchair_hand_m4_2a.bin",
+      "sha256": "66673093a4f0e46d72b91c2cd60cc34708d935b17e16bccee343ba59eccd9d9c",
+      "bytes": 774288
+    },
+    {
+      "path": "firmware/esp32_hand/build/m9_physical_inputs/bootloader/bootloader.bin",
+      "sha256": "b906ec760bcf61c7eaff5d9352f9923c7a0ceb4c14ff86e0172e9ded051f230f",
+      "bytes": 25984
+    },
+    {
+      "path": "firmware/esp32_hand/build/m9_physical_inputs/partition_table/partition-table.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "bytes": 3072
+    },
+    {
+      "path": "firmware/esp32_bridge/build/m9_physical_inputs/wheelchair_bridge_m4_1.elf",
+      "sha256": "3fbcb8bbcf9c89736db816ad88202d45d14d092a8369d0e013676d66f1cb0dd9",
+      "bytes": 7677840
+    },
+    {
+      "path": "firmware/esp32_bridge/build/m9_physical_inputs/wheelchair_bridge_m4_1.bin",
+      "sha256": "f6e17d083a5772fe813c411fd6eb8e70a77ba913be2f8912ba85776816072bc6",
+      "bytes": 761920
+    },
+    {
+      "path": "firmware/esp32_bridge/build/m9_physical_inputs/bootloader/bootloader.bin",
+      "sha256": "dfa8448a255dec7311c20a2723a647d5277f8f1cca760132649c1a6507bd7986",
+      "bytes": 25984
+    },
+    {
+      "path": "firmware/esp32_bridge/build/m9_physical_inputs/partition_table/partition-table.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "bytes": 3072
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.elf",
+      "sha256": "2d48120a11629aabc9d83b68025bb24e9dc53fe216e1d1b714c696456ede346c",
+      "bytes": 1364612
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.bin",
+      "sha256": "661187b320d4994703579107e93b87cd6d6fdeae1b0451899192cd9859e02b7c",
+      "bytes": 30376
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.map",
+      "sha256": "21b0f8b833fa78b5f0d0bd7feaad46a243fd5159d9a8afccc57340df0630e3c6",
+      "bytes": 396054
+    }
+  ],
+  "profiles": {
+    "Demo_Comm": {
+      "id": "com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.demo_comm",
+      "source_entries": [
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "kind": "sourcePath",
+          "name": "Shared"
+        },
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "excluding": "Src/work_budget.c|Src/prefault_trace.c|Src/rx_backlog_trace.c|Src/uart_profile.c",
+          "kind": "sourcePath",
+          "name": "Core"
+        },
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "kind": "sourcePath",
+          "name": "Drivers"
+        }
+      ],
+      "defines": [
+        [
+          "DEBUG",
+          "USE_HAL_DRIVER",
+          "STM32F407xx",
+          "STM32_UART_PROFILE=0",
+          "STM32_UART_DIAGNOSTIC_MODE=0",
+          "STM32_DEMO_RUNTIME=1",
+          "STM32_PREFAULT_TRACE=0",
+          "STM32_RX_BACKLOG_TRACE=0"
+        ]
+      ]
+    },
+    "M9_Comm_Physical": {
+      "id": "com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m9_comm_physical",
+      "source_entries": [
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "kind": "sourcePath",
+          "name": "M9Input"
+        },
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "kind": "sourcePath",
+          "name": "Shared"
+        },
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "excluding": "Src/work_budget.c|Src/prefault_trace.c|Src/rx_backlog_trace.c|Src/uart_profile.c",
+          "kind": "sourcePath",
+          "name": "Core"
+        },
+        {
+          "flags": "VALUE_WORKSPACE_PATH|RESOLVED",
+          "kind": "sourcePath",
+          "name": "Drivers"
+        }
+      ],
+      "defines": [
+        [
+          "DEBUG",
+          "USE_HAL_DRIVER",
+          "STM32F407xx",
+          "STM32_UART_PROFILE=0",
+          "STM32_UART_DIAGNOSTIC_MODE=0",
+          "STM32_DEMO_RUNTIME=1",
+          "STM32_M9_LOCAL_ACK=1",
+          "STM32_PREFAULT_TRACE=0",
+          "STM32_RX_BACKLOG_TRACE=0"
+        ]
+      ]
+    }
+  },
+  "all_old_profile_blocks_byte_identical_to_HEAD": 23,
+  "C_compile_command_count": 39,
+  "compile_flags_all_C_commands": [
+    "STM32_UART_PROFILE=0",
+    "STM32_UART_DIAGNOSTIC_MODE=0",
+    "STM32_DEMO_RUNTIME=1",
+    "STM32_M9_LOCAL_ACK=1",
+    "STM32_PREFAULT_TRACE=0",
+    "STM32_RX_BACKLOG_TRACE=0",
+    "-Os"
+  ],
+  "symbols_present": [
+    "main",
+    "demo_runtime_init",
+    "demo_runtime_step",
+    "gl_demo_poll",
+    "gl_demo_ack_input",
+    "ut_poll_with_final_cut",
+    "sf_ack_input",
+    "m9_local_ack_poll"
+  ],
+  "symbols_absent": [
+    "gl_poll",
+    "wb_begin",
+    "wb_end",
+    "rc_set_admission",
+    "stm32_app_runtime_uart_continue",
+    "stm32_runtime_work_hooks",
+    "work_budget"
+  ],
+  "source_identical_to_D3_2": {
+    "firmware/stm32_controller/Core/Src/demo_runtime.c": {
+      "current_sha256": "5852da6f550ecfe896031e96c53d2842e06911016373ed73d8e269e368cc7d38",
+      "08b4538_sha256": "5852da6f550ecfe896031e96c53d2842e06911016373ed73d8e269e368cc7d38",
+      "identical": true
+    },
+    "firmware/stm32_controller/Core/Src/grant_link.c": {
+      "current_sha256": "6129113a9d5cb7d65876be152d84257a0ddaa77fb54eaccd2ed82202ad02a7fd",
+      "08b4538_sha256": "6129113a9d5cb7d65876be152d84257a0ddaa77fb54eaccd2ed82202ad02a7fd",
+      "identical": true
+    },
+    "firmware/stm32_controller/Core/Src/uart_transport.c": {
+      "current_sha256": "1bbe0188358f5a73660fed510a9def9d6bf0f07f54358b97525923f80aee2176",
+      "08b4538_sha256": "1bbe0188358f5a73660fed510a9def9d6bf0f07f54358b97525923f80aee2176",
+      "identical": true
+    },
+    "firmware/stm32_controller/Core/Src/stm32_app.c": {
+      "current_sha256": "57c8856c22145730b88873f7db631d5b833071b3c5bc4b09207993df708f7a16",
+      "08b4538_sha256": "57c8856c22145730b88873f7db631d5b833071b3c5bc4b09207993df708f7a16",
+      "identical": true
+    },
+    "firmware/stm32_controller/Core/Src/stm32_uart2.c": {
+      "current_sha256": "abcfee48f03f8f2d5aed7b28a8f2d2026e22353a7ced6e38e5346b55416b10ae",
+      "08b4538_sha256": "abcfee48f03f8f2d5aed7b28a8f2d2026e22353a7ced6e38e5346b55416b10ae",
+      "identical": true
+    }
+  },
+  "index_empty": true,
+  "date_provenance": "26/11 decision is operator-confirmed and in supplied handoff; Git branch creation/checkpoint recorded 29/11 +07:00, not claimed as 26/11 commit."
+}

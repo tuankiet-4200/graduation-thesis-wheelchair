@@ -47,12 +47,15 @@ sf_result_t rc_prepare(rx_commit_t *r)
     ++r->status->attempts;
     r->prepared_cut=ut_rx_cut(r->uart);
     r->status->cut_generation=r->prepared_cut.generation;
-    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now_ms(r));
+    uint32_t now=now_ms(r);
+    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now);
     r->pending=result==SF_OK;
     if (!r->pending) {
         ++r->status->rejected;
         r->status->reason=r->prepared_cut.active_fault || r->prepared_cut.offline ||
             !r->prepared_cut.ready ? RC_STREAM : RC_NOT_CLOSED;
+        SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)r->status->reason,
+                                       UINT32_MAX,UINT32_MAX));
     }
     observe(r);
     return result;
@@ -114,6 +117,8 @@ sf_result_t rc_commit(rx_commit_t *r)
         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_RX_STREAM,now);
     if (s->reason==RC_TIMEBASE)
         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_TIMEBASE,now);
+    SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)s->reason,
+                                   (uint32_t)o.result,(uint32_t)r->check));
     if (s->reason==RC_CONTEXT) sf_commit_cancel(r->safety);
     else sf_commit_abort(r->safety,now);
     observe(r);

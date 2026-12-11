@@ -1,0 +1,307 @@
+{
+  "closed_at_utc": "2026-12-10T09:56:15.401991+00:00",
+  "status": "PARTIAL HARDWARE CHECKPOINT — RX_BACKLOG blocks full authorization; operator chose evidence-only closeout with current firmware",
+  "operator_closeout_decision": {
+    "source": "user reply in this conversation",
+    "raw_answer": "Chốt evidence với firmware hiện tại",
+    "source_fix_or_rebuild_authorized": false
+  },
+  "hardware_access": "three boards flashed/verified; live SWD reads, serial captures, two explicit Hand resets for neutral calibration; no motor operation",
+  "firmware_source_and_artifacts_unchanged_after_build": true,
+  "source_hashes_verified": 203,
+  "builds_run_this_hardware_session": 0,
+  "devices": "devices.json",
+  "firmware_identities": "preparation.json",
+  "operator_voltage_measurements": "operator_observations.json",
+  "results": {
+    "flash_all_three": "PASS tool verification",
+    "Hand_GPIO27_electrical": "operator measured release3.2V/press0V",
+    "STM32_PE4_K0_electrical": "operator measured release3.2V/press0V",
+    "startup_inhibit": "observed RAM inhibited1/outputs0/unarmed",
+    "Hand_calibration": "two explicit stabilized captures reach cal1/neutral; initial capture cal0 retained",
+    "control_communication": "HELLO/GRANT RF downlink and real-neutral REPORT RF/UART uplink counters progress; not stability PASS",
+    "physical_ACK": "observed transition FAULT_LATCHED→WAIT_NEUTRAL/new epoch after K0; then RX_BACKLOG relatch",
+    "full_Neutral_ACK_ARM_RUN": "NOT VERIFIED / BLOCKED BY RX_BACKLOG",
+    "four_direction_control": "NOT RUN: RUN not established",
+    "active_release_STOP_revoke": "NOT RUN: motion authorization not established",
+    "held_at_boot": "NOT RUN as a dedicated held-input test",
+    "controlled_disconnect_reconnect": "NOT RUN: full lifecycle blocked; spontaneous RF fault/restart episodes retained in logs"
+  },
+  "ACK_transition": {
+    "before": {
+      "source": "ack_observe_02/frame_00137.txt",
+      "observation": "live SWD read; not an atomic frozen snapshot",
+      "app": {
+        "tick_ms": 1413917,
+        "state": 5,
+        "reason": 15,
+        "faults": 0,
+        "epoch": "0xfb5d3fb58a1423ca",
+        "armed": 0,
+        "motor_enabled": 0,
+        "left": 0,
+        "right": 0,
+        "inhibited": 1,
+        "decision_motion_permit": 0
+      },
+      "ACK": {
+        "polls": 1453471,
+        "presses": 3,
+        "releases": 3,
+        "delivered": 6,
+        "rejected_context": 0,
+        "state": 1,
+        "initialized": true,
+        "held": false
+      },
+      "host_start_utc": "2026-12-10T09:50:29.083535+00:00",
+      "host_elapsed_s": 34.05648521200055,
+      "host_read_seconds": 0.073767179999777
+    },
+    "WAIT_NEUTRAL": {
+      "source": "ack_observe_02/frame_00138.txt",
+      "observation": "live SWD read; not an atomic frozen snapshot",
+      "app": {
+        "tick_ms": 1414172,
+        "state": 1,
+        "reason": 0,
+        "faults": 0,
+        "epoch": "0xfb5d3fb58a1423cb",
+        "armed": 0,
+        "motor_enabled": 0,
+        "left": 0,
+        "right": 0,
+        "inhibited": 1,
+        "decision_motion_permit": 0
+      },
+      "ACK": {
+        "polls": 1453715,
+        "presses": 4,
+        "releases": 3,
+        "delivered": 7,
+        "rejected_context": 0,
+        "state": 2,
+        "initialized": true,
+        "held": true
+      },
+      "host_start_utc": "2026-12-10T09:50:29.333786+00:00",
+      "host_elapsed_s": 34.30673963799927,
+      "host_read_seconds": 0.07558047100064869
+    },
+    "following_RX_BACKLOG": {
+      "source": "ack_observe_02/frame_00139.txt",
+      "observation": "live SWD read; not an atomic frozen snapshot",
+      "app": {
+        "tick_ms": 1414423,
+        "state": 5,
+        "reason": 11,
+        "faults": 32,
+        "epoch": "0xfb5d3fb58a1423ce",
+        "armed": 0,
+        "motor_enabled": 0,
+        "left": 0,
+        "right": 0,
+        "inhibited": 1,
+        "decision_motion_permit": 0
+      },
+      "ACK": {
+        "polls": 1453985,
+        "presses": 4,
+        "releases": 4,
+        "delivered": 8,
+        "rejected_context": 0,
+        "state": 1,
+        "initialized": true,
+        "held": false
+      },
+      "host_start_utc": "2026-12-10T09:50:29.584384+00:00",
+      "host_elapsed_s": 34.55733234299987,
+      "host_read_seconds": 0.07454252599927713
+    },
+    "sample_tick_difference_ms": 251,
+    "timing_limit": "251ms separates sampled states; not actual ACK-to-fault latency"
+  },
+  "quiet_no_REPORT_window": {
+    "start_tick": 890331,
+    "end_tick": 965133,
+    "elapsed_firmware_ms": 74802,
+    "HAL_errors_start_end": [
+      6532,
+      6532
+    ],
+    "recoveries_start_end": [
+      3643,
+      3643
+    ],
+    "requested_cause_start_end": [
+      377,
+      377
+    ]
+  },
+  "REPORT_resumed_observation": {
+    "tick": 1023930,
+    "HAL_errors": 6532,
+    "recoveries": 3651,
+    "requested_cause": 385,
+    "note": "correlation with REPORT traffic; not a proven root cause or isolated A/B trial"
+  },
+  "observed_output_invariants": {
+    "sample_count": 1060,
+    "all_sampled_outputs_inhibited_and_zero": true,
+    "sampled_states": [
+      1,
+      5
+    ],
+    "coherency": "live non-frozen SWD reads, not atomic full-system snapshots; no physical shutdown/timing certification"
+  },
+  "final": {
+    "source": "final_inhibited_state.txt",
+    "observation": "live SWD read; not an atomic frozen snapshot",
+    "app": {
+      "tick_ms": 1683782,
+      "state": 5,
+      "reason": 11,
+      "faults": 32,
+      "epoch": "0xfb5d3fb58a142595",
+      "armed": 0,
+      "motor_enabled": 0,
+      "left": 0,
+      "right": 0,
+      "inhibited": 1,
+      "decision_motion_permit": 0
+    },
+    "uart": {
+      "rx_bytes": 1450736,
+      "rx_packets": 47081,
+      "rx_rejected": 0,
+      "rx_overflow": 0,
+      "rx_arm_errors": 0,
+      "hal_errors": 6540,
+      "last_hal_error": 4,
+      "tx_queued": 71003,
+      "tx_start": 71003,
+      "tx_tc": 71002,
+      "tx_fail": 1,
+      "tx_busy": 0,
+      "stale_callbacks": 0,
+      "recoveries": 4289,
+      "recovery_failures": 0,
+      "tx_event_overflow": 0,
+      "faults_latched": 129,
+      "rx_high_water": 44
+    },
+    "recovery_causes": [
+      3270,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1019,
+      0
+    ],
+    "ACK": {
+      "polls": 1717414,
+      "presses": 4,
+      "releases": 4,
+      "delivered": 8,
+      "rejected_context": 0,
+      "state": 1,
+      "initialized": true,
+      "held": false
+    },
+    "runtime": {
+      "time_faults": 0,
+      "missed_deadlines": 0,
+      "max_safety_ms": 5
+    }
+  },
+  "limits": [
+    "D2 remains OPEN and is not established as the cause of every RX_BACKLOG",
+    "MOTOR-STARTUP-01 remains OPEN; cap200permille/startup440ms/Kp4/Ki10 unchanged",
+    "No Motion Controller or obstacle mock CLEAR integration",
+    "Probe voltage3.29V is not the button GPIO voltage",
+    "No raw on-wire packet capture; packet-level evidence is phase/epoch/sequence/counters and firmware state"
+  ],
+  "commands": [
+    {
+      "record": "final_inhibited_state.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "flash_bridge_m9.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "flash_hand_m9.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "flash_stm32_m9.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "grant_cancel_snapshot.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "identify_esp_usb0.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "identify_esp_usb1.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "identify_stlink.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "identify_stm32_target.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "neutral_window_start.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "quiet_no_report_window_end.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "report_window_after_calibration.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "safety_ack_preconditions.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "stm32_after_K0_measurement.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "stm32_boot_state.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "stm32_boot_state_full.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "stm32_link_diagnostics_01.command.json",
+      "exit_code": 0
+    },
+    {
+      "record": "stm32_uart_configuration.command.json",
+      "exit_code": 0
+    }
+  ],
+  "git": {
+    "branch": "feature/demo-runtime",
+    "HEAD": "9cb448cf9207a9c22be73265051849882dacc8c2",
+    "index_empty": true,
+    "stage_commit_push": false
+  }
+}

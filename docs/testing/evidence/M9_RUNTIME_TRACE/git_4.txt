@@ -1,0 +1,594 @@
+git diff 01cb502 b6e3c51 -- firmware/stm32_controller/Core/Src/main.c firmware/stm32_controller/Core/Src/demo_runtime.c firmware/stm32_controller/Core/Src/stm32_runtime.c firmware/stm32_controller/Core/Src/stm32_uart2.c firmware/stm32_controller/Core/Src/stm32_app.c firmware/stm32_controller/Core/Src/grant_link.c firmware/stm32_controller/Core/Src/uart_transport.c
+
+diff --git a/firmware/stm32_controller/Core/Src/demo_runtime.c b/firmware/stm32_controller/Core/Src/demo_runtime.c
+new file mode 100644
+index 0000000..91a7470
+--- /dev/null
++++ b/firmware/stm32_controller/Core/Src/demo_runtime.c
+@@ -0,0 +1,16 @@
++#include "demo_runtime.h"
++#if STM32_DEMO_RUNTIME
++#include "stm32_runtime.h"
++void demo_runtime_init(UART_HandleTypeDef *uart)
++{
++    stm32_runtime_init();
++    stm32_uart2_init(uart);
++}
++void demo_runtime_step(void)
++{
++    if (__get_IPSR()!=0 || __get_PRIMASK()!=0) return;
++    stm32_runtime_step();
++    stm32_uart2_step(HAL_GetTick());
++    stm32_runtime_step();
++}
++#endif
+diff --git a/firmware/stm32_controller/Core/Src/grant_link.c b/firmware/stm32_controller/Core/Src/grant_link.c
+index 348f7b9..ff18ee4 100644
+--- a/firmware/stm32_controller/Core/Src/grant_link.c
++++ b/firmware/stm32_controller/Core/Src/grant_link.c
+@@ -1,4 +1,8 @@
+ #include "grant_link.h"
++#include "prefault_trace.h"
++#define PFT_GL(g,event,cut) PFT_CALL(pft_state((g)->uart,event,PFT_GL_VALID| \
++    ((g)->close_pending?PFT_INTENT:0u)|((g)->safety->batch_open?PFT_BATCH:0u)| \
++    ((g)->safety->blocked?PFT_BLOCKED:0u),cut))
+ #include "uart_profile.h"
+ #include "rx_backlog_trace.h"
+ #include <stdatomic.h>
+@@ -45,6 +49,7 @@ static void request_cancel(grant_link_t *g, gl_cancel_origin_t origin,
+     atomic_thread_fence(memory_order_release);
+     ++d->publish_seq;
+     /* Diagnostics do not coalesce, suppress or otherwise change this request. */
++    PFT_CALL(pft_cancel(g->uart,cut,(uint32_t)origin,g->rx_backlog_since));
+     ut_request_recovery(g->uart,UT_FAULT_CANCEL);
+ }
+ 
+@@ -123,13 +128,19 @@ static ut_rx_cut_t health(grant_link_t *g, uint32_t extra)
+         g->recoveries=cut.recoveries;
+         g->have_hello=false;
+         g->rx_backlog_active=false; /* Certified flush retires the old RX episode. */
++        g->close_pending=false; /* Recovery discarded the old RX transaction. */
++        g->post_pending=false; /* Drop its hint, not the outstanding WB wait. */
++        PFT_GL(g,PFT_INVALIDATE,&cut);
+         faults&=~(uint32_t)SF_FAULT_RX_STREAM;
+         ++g->status.recovery_sessions;
+     } else if (cut.generation!=g->generation) {
+         /* Cursor wrap is not a certificate of TX quiescence. Fail closed and
+          * establish an explicit recovered session before accepting more RX. */
+         request_cancel(g,GL_CANCEL_GENERATION_MISMATCH,&cut,GE_OK,0);
++        g->close_pending=false;
++        g->post_pending=false;
+         cut.active_fault=true; cut.ready=false;
++        PFT_GL(g,PFT_INVALIDATE,&cut);
+     }
+     g->generation=cut.generation;
+     if (g->observed_epoch!=sf_current(g->safety)->grants.epoch) g->have_hello=false;
+@@ -271,6 +282,31 @@ void gl_safety_tick(grant_link_t *g, uint32_t additional_faults)
+     sf_tick(g->safety,clock_now(g));
+ }
+ 
++static void offer_packet(grant_link_t *g, uint32_t now)
++{
++    proto_packet_t packet;
++    ge_token_t offered;
++    ge_result_t result=sf_offer_grant(g->safety,now,&offered,&packet);
++    g->status.last_offer=result;
++    if (result==GE_OK) {
++        ++g->status.offers;
++        g->status.last_token=offered;
++        ut_result_t sent=ut_send(g->uart,&packet,offered.generation,&g->ticket);
++        if (sent==UT_OK) {
++            g->mapped=true; g->started=false; g->cancellation_requested=false;
++            ++g->status.queued;
++            g->status.last_transfer_id=g->ticket.transfer_id;
++        } else {
++            if (sent==UT_BUSY) ++g->status.busy;
++            else ++g->status.dispatch_errors;
++            /* No accepted UT ticket exists: terminate the reserved token. */
++            (void)sf_tx_start(g->safety,offered,now,GE_START_FAILED);
++        }
++    }
++    g->status.ticket_pending=g->mapped?1u:0u;
++}
++
++#if !STM32_DEMO_RUNTIME
+ static wb_result_t admit_result(grant_link_t *g, wb_phase_t p)
+ {
+     wb_result_t r=work_begin(&g->uart->work,p);
+@@ -285,6 +321,8 @@ static bool finish(grant_link_t *g, wb_phase_t p)
+     if (work_end(&g->uart->work,p)) return true;
+     ++g->status.work_faults; return false;
+ }
++#endif
++
+ static void backlog(grant_link_t *g, ut_rx_cut_t cut, uint32_t now)
+ {
+     observe_rx_backlog(g,cut,now);
+@@ -321,21 +359,39 @@ static void publish_observation(grant_link_t *g, ut_rx_cut_t cut)
+     g->status.bridge_id=sf_current(g->safety)->commands.bridge_id;
+ }
+ 
++#if !STM32_DEMO_RUNTIME
+ void gl_poll(grant_link_t *g)
+ {
+     if (g==NULL || !g->initialized) return;
+     bool clean_observed=false;
+     ut_rx_cut_t cut, final_cut;
+     uint32_t now;
++    sf_result_t closed=SF_OK;
+     UP_CALL(up_span_begin(UP_GL));
+     ++g->status.polls;
+     RBT_CALL(rbt_stage(g->uart,RBT_GL_ENTRY));
++    /* Scheduling hint only. No prepared bank/cut survives yield. New RX,
++     * pending TX events, active TX, error or recovery require normal service. */
++    if (g->close_pending && (g->safety->batch_open || g->safety->blocked) && ut_idle(g->uart)) {
++        PFT_GL(g,PFT_EARLY,NULL);
++        g->post_pending=false;
++        goto close;
++    }
++#if STM32_PREFAULT_TRACE
++    if (g->close_pending) { PFT_GL(g,PFT_SKIP,NULL); }
++    if (g->close_pending && !g->safety->batch_open && !g->safety->blocked) {
++        PFT_GL(g,PFT_INVALIDATE,NULL);
++    }
++#endif
++    if (!g->safety->batch_open && !g->safety->blocked) g->close_pending=false;
+     /* Give a deferred POST an early admission opportunity. Replaying PRE/UT
+      * can consume the same window on every release. Never skip RX, terminal
+      * TX, queued TX, or recovery work: idle is sampled under the UT lock.
+      * This hint carries no old cut/raw pointer/prepared bank across polls. */
+     if (g->post_pending && ut_idle(g->uart)) goto post;
+-    g->post_pending=false;
++    /* Non-idle RX/TX must be serviced, but does not retire an outstanding
++     * closure POST intention. No RX cut/trial bank survives this hint. */
++    if (!g->safety->batch_open && !g->safety->blocked) g->post_pending=false;
+     if (!admit(g,WB_GL_PRE)) goto done;
+     drain_events(g);
+     cut=health(g,0);
+@@ -360,6 +416,11 @@ void gl_poll(grant_link_t *g)
+         goto done; /* NEVER prepare, commit or offer on an unfinished cut. */
+     }
+     clean_observed=observe_clean_before_post(g,final_cut);
++    /* Mandatory transport service won over the early hint. Once it returns
++     * DONE, retry the still-open closure before replaying POST. The unit below
++     * takes a NEW health/cut and the unchanged atomic gate; final_cut is never
++     * used as permission. ALLOW can still be refused on fresh RX/error state. */
++    if (g->close_pending && (g->safety->batch_open || g->safety->blocked)) goto close;
+ post:
+     RBT_CALL(rbt_stage(g->uart,RBT_GL_POST));
+     /* Classify from current main-owned M2 state, never from an old cut, TX
+@@ -387,12 +448,25 @@ post:
+     bool needs_close=g->safety->batch_open || g->safety->blocked;
+     if (!finish(g,post_phase)) goto done;
+     if (dirty) { ++g->status.yields; goto done; }
+-    size_t discarded=g->safety->staged_count;
+-    sf_result_t closed=SF_OK;
+     if (needs_close) {
++close:
++        PFT_GL(g,PFT_CLOSE_TRY,NULL);
+         RBT_CALL(rbt_stage(g->uart,RBT_GL_CLOSE));
+-        if (!admit(g,WB_GL_CLOSE)) goto done;
+-        drain_events(g); (void)health(g,0);
++        wb_result_t closure=admit_result(g,WB_GL_CLOSE);
++        /* ALLOW is an execution opportunity, not proof of successful closure:
++         * a fresh cut/atomic gate can still reject an intervening IRQ. */
++        g->close_pending=closure!=WB_FAULT;
++        if (closure!=WB_ALLOW) goto done;
++        drain_events(g); cut=health(g,0); now=clock_now(g);
++        /* idle was merely a hint. IRQ/error/generation/TX changes after that
++         * observation must not prepare or offer from a stale clean boundary. */
++        note_obstruction(g,cut,now); backlog(g,cut,now);
++        if (!clean_rx_cut(cut)) {
++            publish_observation(g,cut);
++            if (!finish(g,WB_GL_CLOSE)) g->close_pending=false;
++            goto done;
++        }
++        size_t discarded=g->safety->staged_count;
+         UP_CALL(up_span_begin(UP_PREPARE));
+         closed=rc_prepare(&g->commit);
+         UP_CALL((void)up_span_end(UP_PREPARE));
+@@ -407,7 +481,9 @@ post:
+         if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0) ++g->status.batches_discarded;
+         backlog(g,cut,now);
+         publish_observation(g,cut);
+-        if (!finish(g,WB_GL_CLOSE)) goto done;
++        if (closed==SF_OK) { g->close_pending=false; g->post_pending=false; }
++        PFT_GL(g,closed==SF_OK?PFT_CLOSE_DONE:PFT_RETRY,&cut);
++        if (!finish(g,WB_GL_CLOSE)) { g->close_pending=false; goto done; }
+     }
+     const grant_engine_t *e=&sf_current(g->safety)->grants;
+     /* One accepted ticket at a time: no independent queue or cadence. M2 owns
+@@ -423,28 +499,57 @@ post:
+         if (cut.bytes_pending || cut.parser_partial || cut.discard_partial || cut.active_fault || cut.offline || !cut.ready) {
+             (void)finish(g,WB_GL_TX); goto done;
+         }
+-        proto_packet_t packet;
+-        ge_token_t offered;
+-        ge_result_t result=sf_offer_grant(g->safety,now,&offered,&packet);
+-        g->status.last_offer=result;
+-        if (result==GE_OK) {
+-            ++g->status.offers;
+-            g->status.last_token=offered;
+-            ut_result_t sent=ut_send(g->uart,&packet,offered.generation,&g->ticket);
+-            if (sent==UT_OK) {
+-                g->mapped=true; g->started=false; g->cancellation_requested=false;
+-                ++g->status.queued;
+-                g->status.last_transfer_id=g->ticket.transfer_id;
+-            } else {
+-                if (sent==UT_BUSY) ++g->status.busy;
+-                else ++g->status.dispatch_errors;
+-                /* No accepted UT ticket exists: terminate the reserved token. */
+-                (void)sf_tx_start(g->safety,offered,now,GE_START_FAILED);
+-            }
+-        }
+-        g->status.ticket_pending=g->mapped?1u:0u;
++        offer_packet(g,now);
+         if (!finish(g,WB_GL_TX)) goto done;
+     }
+ done:
+     UP_CALL((void)up_span_end(UP_GL));
+ }
++#else
++void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
++{
++    if (g==NULL || !g->initialized) return;
++    /* Fail closed for misbinding. Demo never installs an admission shim. */
++    if (checkpoint==NULL || g->uart->rx_policy!=UT_RX_BOUNDED ||
++        g->uart->work.begin!=NULL || g->uart->work.end!=NULL) {
++        enforce_guard(g,g->safety->active_faults | SF_FAULT_TIMEBASE,clock_now(g));
++        ++g->status.dispatch_errors;
++        return;
++    }
++    ++g->status.polls;
++    drain_events(g);
++    ut_rx_cut_t cut=health(g,0), final_cut;
++    uint32_t now=clock_now(g);
++    observe_rx_backlog(g,cut,now);
++    note_obstruction(g,cut,now);
++    g->status.last_ut=ut_poll_with_final_cut(g->uart,now,UT_RX_SLICE_BYTES,&final_cut);
++    /* Recoveries and terminal TX must reconcile even on unfinished RX. */
++    drain_events(g); (void)health(g,0);
++    if (g->status.last_ut==UT_POLL_DONE) (void)observe_clean_before_post(g,final_cut);
++    else ++g->status.yields;
++    checkpoint(); /* No borrowed frame or prepared bank exists here. */
++    drain_events(g); cut=health(g,0); now=clock_now(g);
++    note_obstruction(g,cut,now); backlog(g,cut,now);
++    publish_observation(g,cut);
++    if (g->status.last_ut!=UT_POLL_DONE || !clean_rx_cut(cut)) return;
++    sf_result_t closed=SF_OK;
++    if (g->safety->batch_open || g->safety->blocked) {
++        size_t discarded=g->safety->staged_count;
++        closed=rc_prepare(&g->commit);
++        if (closed==SF_OK) closed=rc_commit(&g->commit);
++        /* No checkpoint/yield between prepare and finish/abort. */
++        drain_events(g); cut=health(g,0); now=clock_now(g);
++        if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0)
++            ++g->status.batches_discarded;
++        backlog(g,cut,now); publish_observation(g,cut);
++    }
++    const grant_engine_t *e=&sf_current(g->safety)->grants;
++    if (closed==SF_OK && clean_rx_cut(cut) && g->have_hello && !g->mapped && !e->tx_busy &&
++        (!e->have_create || (uint32_t)(now-e->last_create)>=GE_PERIOD_MS) &&
++        (!e->have_start || (uint32_t)(now-e->last_start)>=GE_PERIOD_MS)) {
++        /* Recheck after all closure/reconciliation work, never use final_cut. */
++        cut=health(g,0); now=clock_now(g);
++        if (clean_rx_cut(cut)) offer_packet(g,now);
++    }
++}
++#endif
+diff --git a/firmware/stm32_controller/Core/Src/main.c b/firmware/stm32_controller/Core/Src/main.c
+index 936b33a..b8453bd 100644
+--- a/firmware/stm32_controller/Core/Src/main.c
++++ b/firmware/stm32_controller/Core/Src/main.c
+@@ -26,6 +26,7 @@
+ #include "stm32_uart2.h"
+ #include "stm32_runtime.h"
+ #include "rx_backlog_trace.h"
++#include "demo_runtime.h"
+ 
+ /* USER CODE END Includes */
+ 
+@@ -51,7 +52,9 @@ UART_HandleTypeDef huart2;
+ 
+ /* USER CODE BEGIN PV */
+ static uint32_t led_transition_ms;
++#if !STM32_DEMO_RUNTIME
+ static work_hooks_t runtime_work;
++#endif
+ static bool led_high;
+ 
+ /* USER CODE END PV */
+@@ -118,10 +121,14 @@ int main(void)
+   led_transition_ms = HAL_GetTick();
+   /* Trace RAM clearing precedes Runtime/Safety/RNG time anchors. */
+   RBT_CALL(rbt_reset());
++#if STM32_DEMO_RUNTIME
++  demo_runtime_init(&huart2);
++#else
+   stm32_runtime_init();
+   stm32_uart2_init(&huart2);
+   runtime_work = stm32_runtime_work_hooks();
+   stm32_uart2_set_work_hooks(runtime_work);
++#endif
+   GPIOA->BSRR = (1U << 5);
+   led_high = true;
+ 
+@@ -135,6 +142,13 @@ int main(void)
+ 
+     /* USER CODE BEGIN 3 */
+     const uint32_t now_ms = HAL_GetTick();
++#if STM32_DEMO_RUNTIME
++    demo_runtime_step();
++    if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
++      led_transition_ms=now_ms; led_high=!led_high;
++      GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);
++    }
++#else
+     stm32_runtime_step();
+     const uint32_t uart_start_ms = HAL_GetTick();
+     const uint32_t uart_start_cycles = DWT->CYCCNT;
+@@ -152,6 +166,7 @@ int main(void)
+       (void)work_end(&runtime_work, WB_MAIN_AUX);
+     }
+     if (!STM32_UART_DIAGNOSTIC_MODE) stm32_runtime_step(); /* Post-worker Safety checkpoint. */
++#endif
+   }
+   /* USER CODE END 3 */
+ }
+diff --git a/firmware/stm32_controller/Core/Src/stm32_app.c b/firmware/stm32_controller/Core/Src/stm32_app.c
+index 03f8752..0ce3219 100644
+--- a/firmware/stm32_controller/Core/Src/stm32_app.c
++++ b/firmware/stm32_controller/Core/Src/stm32_app.c
+@@ -1,4 +1,7 @@
+ #include "stm32_app.h"
++#if STM32_DEMO_RUNTIME
++#include "stm32_runtime.h"
++#endif
+ 
+ static safety_fsm_t control_context;
+ static bool initialized;
+@@ -100,11 +103,31 @@ bool stm32_app_attach_uart(uart_transport_t *uart)
+ bool stm32_app_runtime_uart_step(void)
+ {
+     if (!initialized || !runtime_mode || !grant_link.initialized) return false;
++#if STM32_DEMO_RUNTIME
++    gl_demo_poll(&grant_link,stm32_runtime_step);
++    g_stm32_grant_status=grant_link.status;
++    publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
++#else
+     gl_poll(&grant_link);
+     if (work_begin(&grant_link.uart->work,WB_APP_PUBLISH)==WB_ALLOW) {
+         g_stm32_grant_status=grant_link.status;
+         publish_status(grant_link.uart->port.now_ms(grant_link.uart->port.context));
+         (void)work_end(&grant_link.uart->work,WB_APP_PUBLISH);
+     }
++#endif
+     return true;
+ }
++
++#if !STM32_DEMO_RUNTIME
++bool stm32_app_runtime_uart_continue(void)
++{
++    if (!initialized || !runtime_mode || !grant_link.initialized) return false;
++    bool closure_post=grant_link.post_pending &&
++        (control_context.batch_open || control_context.blocked);
++    if ((!grant_link.close_pending && !closure_post) || !ut_idle(grant_link.uart)) return false;
++    /* CLOSE keeps precedence inside gl_poll. Pending closure POST also gets
++     * the idle window before ADMIN. Recheck idle and fresh health there;
++     * an intervening IRQ falls back to normal RX/fault/TX service. */
++    return stm32_app_runtime_uart_step();
++}
++#endif
+diff --git a/firmware/stm32_controller/Core/Src/stm32_runtime.c b/firmware/stm32_controller/Core/Src/stm32_runtime.c
+index 04a661c..a2779ea 100644
+--- a/firmware/stm32_controller/Core/Src/stm32_runtime.c
++++ b/firmware/stm32_controller/Core/Src/stm32_runtime.c
+@@ -2,14 +2,23 @@
+ #include "rx_backlog_trace.h"
+ #include "main.h"
+ #include "uart_profile.h"
++#include "prefault_trace.h"
++#if STM32_PREFAULT_TRACE
++static uint32_t trace_cycles(void *unused) { (void)unused; return DWT->CYCCNT; }
++static uint32_t trace_ms(void *unused) { (void)unused; return HAL_GetTick(); }
++#endif
+ 
+ static runtime_foundation_t runtime;
+ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use. */
+ #define rng_handle hrng
+ static bool platform_initialized;
+ volatile stm32_runtime_status_t g_stm32_runtime_status;
++#if STM32_DEMO_RUNTIME
++const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_COMM_D2_INHIBITED_V1";
++#else
+ const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
+ static work_budget_t work_budget;
++#endif
+ volatile wb_status_t g_stm32_work_status;
+ 
+ static void publish_begin(void)
+@@ -50,6 +59,7 @@ static bool scheduler_context(void)
+         __get_IPSR()==0 && __get_PRIMASK()==0;
+ }
+ 
++#if !STM32_DEMO_RUNTIME
+ static bool work_context(void *unused)
+ { (void)unused; return scheduler_context(); }
+ 
+@@ -58,6 +68,7 @@ static rt_time_check_t work_clock(void *unused)
+     (void)unused;
+     rt_time_check_t c=rt_inspect_time(&runtime);
+     bool pending=(SCB->ICSR&SCB_ICSR_PENDSTSET_Msk)!=0;
++    PFT_CALL(pft_systick(pending)); /* Cache exact pending flag used below. */
+     RBT_CALL(rbt_systick_pending(pending));
+     if (pending) c.control_due=true; /* DEFER only. */
+     return c;
+@@ -106,6 +117,8 @@ work_hooks_t stm32_runtime_work_hooks(void)
+     return (work_hooks_t){&work_budget,wb_begin,wb_end};
+ }
+ 
++#endif
++
+ static bool rng_clock_valid(void)
+ {
+     uint32_t pll=RCC->PLLCFGR;
+@@ -141,6 +154,11 @@ ut_clock_state_t stm32_runtime_commit_clock(void *context, uint32_t now_ms)
+     /* A tick may pend while PRIMASK is set. Retry, never mistake it for a
+      * timebase failure or authorize using a frozen pre-boundary HAL value. */
+     if ((SCB->ICSR & SCB_ICSR_PENDSTSET_Msk)!=0) return UT_CLOCK_RETRY;
++#if STM32_DEMO_RUNTIME
++    /* No prepared bank may publish across a due periodic Safety service.
++     * Gate returns RETRY; main dispatches Safety after abort, outside PRIMASK. */
++    if ((uint32_t)(now_ms-runtime.last_safety_tick)>=runtime.config.period_ms) return UT_CLOCK_RETRY;
++#endif
+     return UT_CLOCK_VALID;
+ }
+ 
+@@ -217,6 +235,10 @@ void stm32_runtime_init(void)
+         return;
+     }
+     platform_initialized=true;
++#if STM32_PREFAULT_TRACE
++    if (!STM32_UART_DIAGNOSTIC_MODE)
++        PFT_INIT(((pft_port_t){trace_cycles,trace_ms,NULL})); /* Before Runtime anchors. */
++#endif
+     publish_begin();
+     g_stm32_runtime_status.version=2;
+     g_stm32_runtime_status.build_tag=g_stm32_runtime_build_tag;
+diff --git a/firmware/stm32_controller/Core/Src/stm32_uart2.c b/firmware/stm32_controller/Core/Src/stm32_uart2.c
+index dfb25ef..7cab05b 100644
+--- a/firmware/stm32_controller/Core/Src/stm32_uart2.c
++++ b/firmware/stm32_controller/Core/Src/stm32_uart2.c
+@@ -1,4 +1,5 @@
+ #include "stm32_uart2.h"
++#include "prefault_trace.h"
+ #include "stm32_app.h"
+ #include "stm32_runtime.h"
+ #include "uart_profile.h"
+@@ -20,7 +21,9 @@ static bool test_diagnostics_dirty = true;
+ /* Main publishes flags/64-bit ID under PRIMASK; UART ISR consumes them. */
+ static volatile bool test_drop_tc, test_pause_rx_once, test_rx_paused;
+ static volatile uint64_t test_late_id;
++#if !STM32_DEMO_RUNTIME
+ static uint64_t applied_action_revision;
++#endif
+ static uint32_t hardware_started_at;
+ volatile stm32_uart2_status_t g_usart2_status;
+ volatile uint32_t g_usart2_loopback_command;
+@@ -187,6 +190,7 @@ static void packet_rx(void *context, const proto_packet_t *packet)
+     else lb_packet(&loopback,packet);
+ }
+ 
++#if !STM32_DEMO_RUNTIME
+ static void sync_test_actions(void)
+ {
+     if(applied_action_revision==fault_test.action_revision) return;
+@@ -211,6 +215,8 @@ static void resume_test_rx(uint32_t now)
+     port_unlock(NULL,key);
+ }
+ 
++#endif
++
+ void stm32_uart2_init(UART_HandleTypeDef *uart)
+ {
+     /* One init after HAL/Cube init per MCU reset. Re-init of a live port would
+@@ -228,7 +234,18 @@ void stm32_uart2_init(UART_HandleTypeDef *uart)
+     ut_port_t port = {NULL, port_lock, port_unlock, port_now, port_tx, port_rx, port_quiesce, port_pending};
+     /* RX may interrupt immediately when ut_init restores PRIMASK after arm. */
+     initialized = true;
++#if STM32_DEMO_RUNTIME
++    ut_result_t init=ut_init(&transport, &port, packet_rx, NULL);
++    if (init==UT_ARGUMENT || ut_set_rx_policy(&transport,UT_RX_BOUNDED)!=UT_OK) {
++        HAL_NVIC_DisableIRQ(USART2_IRQn);
++        initialized=false;
++        stm32_runtime_fatal();
++        return;
++    }
++    /* A recoverable RX-arm failure stays faulted, bounded, and inhibited. */
++#else
+     (void)ut_init(&transport, &port, packet_rx, NULL);
++#endif
+     g_usart2_status.native_counters=&transport.stats;
+     g_usart2_status.native_slice=&transport.slice;
+     ut_configure_commit_clock(&transport,stm32_runtime_commit_clock,stm32_runtime_commit_cycles);
+@@ -266,7 +283,15 @@ void stm32_uart2_set_work_hooks(work_hooks_t hooks)
+ void stm32_uart2_step(uint32_t now_ms)
+ {
+     if (!initialized) return;
++#if STM32_DEMO_RUNTIME
++    (void)now_ms;
++    (void)stm32_app_runtime_uart_step();
++#else
+     UP_CALL(up_uart_begin());
++    PFT_CALL(pft_state(&transport,PFT_UART,0,NULL));
++    if (stm32_app_runtime_uart_continue()) {
++        UP_CALL(up_uart_end()); return;
++    }
+     if (work_begin(&transport.work,WB_UART_ADMIN)!=WB_ALLOW) {
+         UP_CALL(up_uart_end()); return;
+     }
+@@ -323,6 +348,7 @@ void stm32_uart2_step(uint32_t now_ms)
+     } else lb_step(&loopback, &transport, now_ms);
+     publish();
+     UP_CALL(up_uart_end());
++#endif
+ }
+ 
+ void stm32_uart2_irq_begin(void)
+diff --git a/firmware/stm32_controller/Core/Src/uart_transport.c b/firmware/stm32_controller/Core/Src/uart_transport.c
+index c0aa469..258fda4 100644
+--- a/firmware/stm32_controller/Core/Src/uart_transport.c
++++ b/firmware/stm32_controller/Core/Src/uart_transport.c
+@@ -1,6 +1,7 @@
+ #include "uart_transport.h"
+ #include "uart_profile.h"
+ #include "rx_backlog_trace.h"
++#include "prefault_trace.h"
+ #include <string.h>
+ 
+ static uint32_t lock(uart_transport_t *u) { return u->port.lock(u->port.context); }
+@@ -263,6 +264,13 @@ static void start_pending(uart_transport_t *u)
+     unlock(u, key);
+ }
+ 
++ut_result_t ut_set_rx_policy(uart_transport_t *u, ut_rx_policy_t policy)
++{
++    if (u==NULL || (policy!=UT_RX_COMPAT && policy!=UT_RX_BOUNDED)) return UT_ARGUMENT;
++    u->rx_policy=policy;
++    return UT_OK;
++}
++
+ void ut_set_work_hooks(uart_transport_t *u, work_hooks_t hooks)
+ {
+     if (u!=NULL) u->work=hooks;
+@@ -278,6 +286,7 @@ static void budget_fault(uart_transport_t *u, bool terminal)
+ 
+ static ut_poll_result_t slice_exit(uart_transport_t *u, ut_poll_result_t result, rbt_exit_t reason)
+ {
++    PFT_CALL(pft_state(u,result==UT_POLL_DONE?PFT_DONE:result==UT_POLL_YIELD?PFT_YIELD:PFT_UT_FAULT,0,NULL));
+     RBT_CALL(rbt_exit(u,result==UT_POLL_FAULT?RBT_EXIT_FAULT:reason,result));
+     (void)reason;
+     if (result==UT_POLL_YIELD) ++u->slice.yields;
+@@ -306,10 +315,10 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+     if (final_cut!=NULL) *final_cut=(ut_rx_cut_t){0};
+     if (u==NULL) return UT_POLL_FAULT;
+     UP_CALL(up_span_begin(UP_UT));
+-    bool sliced=u->work.begin!=NULL || u->work.end!=NULL;
++    bool sliced=u->rx_policy==UT_RX_BOUNDED || u->work.begin!=NULL || u->work.end!=NULL;
+     ++u->slice.slices; u->slice.last_bytes=u->slice.last_frames=0;
+     if (rx_budget>UT_RX_BUDGET) rx_budget=UT_RX_BUDGET;
+-    if (sliced && rx_budget>8u) rx_budget=8u;
++    if (sliced && rx_budget>UT_RX_SLICE_BYTES) rx_budget=UT_RX_SLICE_BYTES;
+     wb_result_t admission=admit(u,WB_UT_SERVICE);
+     if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,RBT_EXIT_SERVICE_DEFER);
+     uint32_t key=lock(u);
+@@ -335,7 +344,9 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+         admission=admit(u,WB_RECOVERY);
+         if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,RBT_EXIT_RECOVERY_DEFER);
+         UP_CALL(up_recovery_begin(u->stats.recoveries,u->stats.faults_latched));
++        PFT_CALL(pft_state(u,PFT_REC_BEGIN,0,NULL));
+         recover(u,now);
++        PFT_CALL(pft_state(u,PFT_REC_END,0,NULL));
+         UP_CALL(up_recovery_end(u->stats.recoveries,u->offline?1u:0u));
+         if (!work_end(&u->work,WB_RECOVERY)) budget_fault(u,true);
+         return slice_exit(u,u->fault?UT_POLL_FAULT:UT_POLL_DONE,u->fault?RBT_EXIT_FAULT:RBT_EXIT_RECOVERED);

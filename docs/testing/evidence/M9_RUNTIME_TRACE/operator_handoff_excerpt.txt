@@ -1,0 +1,42 @@
+Source: user-pasted attachment in this conversation
+Original path: /home/kietnt/.codex/attachments/e6d091ee-03b5-4935-b65f-22a3a813bea1/Pasted text.txt
+
+## 4. Development strategy
+
+Quyết định từ 26/11/2026:
+
+**Demo-first, optimize later.**
+
+- Kế thừa M1–M4.2, D3/D4 và các checkpoint đã kiểm chứng.
+- Kế thừa Motor/Encoder/PI/Motion/Odometry/Motion Monitor của M6–M7.
+- Không redesign runtime, scheduling hoặc Work Budget nếu không thực sự cần.
+- Không refactor diện rộng.
+- Không tiếp tục mở rộng M8 trong lúc chờ mỏ hàn.
+- Ưu tiên implementation, build và hardware integration có bằng chứng.
+- Không tạo thêm nhiều vòng design-only review.
+
+Nếu gặp vấn đề không ảnh hưởng chức năng demo hoặc an toàn, ghi nhận limitation thay vì mở rộng task.
+
+## 5. Relevant known state
+
+Audit trước M8 software-first ghi nhận:
+
+- MPU6050 và gesture processing đã có source và hardware evidence.
+- Hand Policy và Bridge Core đã triển khai.
+- RF observation đã có Conditional Hardware PASS.
+- D4.2A-R3 là observation-only, không phải full motion control PASS.
+- V5.3.1 có evidence Wi-Fi/ESP-NOW coexistence.
+- UART HELLO/GRANT có evidence lịch sử, nhưng full control lifecycle chưa được chứng minh.
+- Hand control application từng sử dụng neutral mock tại hp_sample().
+- Observation profiles không đồng nghĩa control profiles.
+- STM32 communication runtime còn mock/output-inhibited.
+- M7.4 motion bench và communication runtime chưa kết nối thành production motion path.
+- Local ACK source chưa được xác minh đầy đủ.
+- Repeated REPORT không được biến thành repeated START.
+
+Xác minh các điểm ảnh hưởng trực tiếp đến task bằng source hiện tại.
+
+Kiểm tra blocker lịch sử UART RX_BACKLOG/D2, RF timeout/recovery và profile ownership nếu chúng ảnh hưởng đường tích hợp đang chọn.
+
+Không mặc định mọi blocker lịch sử vẫn OPEN. Cũng không mặc định chúng đã được xử lý nếu thiếu evidence.
+

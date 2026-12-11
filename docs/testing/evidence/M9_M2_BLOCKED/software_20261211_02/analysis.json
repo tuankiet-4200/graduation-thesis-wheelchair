@@ -1,0 +1,104 @@
+{
+  "resolution": "UNRESOLVED: diagnostic only, no functional correction",
+  "hardware_access": false,
+  "baseline_hardware": {
+    "ACK_edge_ms": 144424,
+    "ACK_commit_ms": 144425,
+    "M2_blocked_ms": 144535,
+    "physical_since_ms": 144543,
+    "capture_ms": 144546,
+    "ring": 1,
+    "parser": 27
+  },
+  "assessment": {
+    "ACK_failure_excluded_for_D1": true,
+    "pre_ACK_blocked_timestamp_excluded": true,
+    "physical_clean_is_not_atomic_commit": true,
+    "hardware_candidate_unknown": true,
+    "hardware_RC_reason_unknown": true,
+    "forced_host_clock_retry_is_not_hardware_root_proof": true
+  },
+  "host": {
+    "cases": [
+      "normal",
+      "retry-fault",
+      "retry-resolve",
+      "stop",
+      "physical-backlog"
+    ],
+    "normal_and_sanitized": true,
+    "variants": [
+      "archived ACK_D1",
+      "candidate diagOFF",
+      "candidate diagON"
+    ],
+    "executions": 30,
+    "signature": "M2 age11/physical age3/ring1/parser27",
+    "candidate_forced_fault_remains_detected": true
+  },
+  "next_step": "Operator review, then one separate M2 diagnostic D1 VM-OFF hardware task",
+  "build": {
+    "profile": "M9_Comm_Physical",
+    "errors": 0,
+    "warnings": 0,
+    "tag": "M9_M2_CLOSURE_DIAGNOSTIC_VM_OFF_D1",
+    "artifacts": [
+      {
+        "path": "firmware/stm32_controller/build/m9_m2_blocked/software_m2_diag_d1_final/STM32_GPIO_Register_M9_Comm_Physical.elf",
+        "bytes": 1391228,
+        "sha256": "4a8989e1421b84774de2cea662d569abb6a94974545afe31f999ac10f1604dff"
+      },
+      {
+        "path": "firmware/stm32_controller/build/m9_m2_blocked/software_m2_diag_d1_final/STM32_GPIO_Register_M9_Comm_Physical.bin",
+        "bytes": 33500,
+        "sha256": "4532bde45c2b0a242451efab3b33d2eb244f65864c35ef099d9b01eca8802de8"
+      },
+      {
+        "path": "firmware/stm32_controller/build/m9_m2_blocked/software_m2_diag_d1_final/STM32_GPIO_Register_M9_Comm_Physical.map",
+        "bytes": 398674,
+        "sha256": "c7536788f80dc730b733c1928565127bdfc5ca9ae9fe573d3a9900a602a0ea4f"
+      }
+    ],
+    "symbols_present": [
+      "gl_demo_poll",
+      "m9_local_ack_poll",
+      "g_m9_rx_diag",
+      "ut_poll_with_checkpoints",
+      "sf_ack_input",
+      "g_sf_ack_diag",
+      "sf_ack_diag_physical",
+      "g_m9_m2_diag"
+    ],
+    "symbols_absent": [
+      "wb_begin",
+      "wb_end",
+      "gl_poll",
+      "stm32_app_runtime_uart_continue"
+    ]
+  },
+  "critical_object_sections": {
+    "sf_commit_validate": {
+      "bytes": 188,
+      "sha256": "eca5eefbd2dcdfe4b58854d36d46c7e3cf09700d9ec223a8fffdf9f7e9acf1ea"
+    },
+    "sf_commit_publish": {
+      "bytes": 142,
+      "sha256": "182fe210eeb2728064308fc28e86843f098fdb114ce0398ef4df8b9d9c27444d"
+    },
+    "ut_commit_gate": {
+      "bytes": 374,
+      "sha256": "08f644c61c1b9ca9e3119ddb4fb0816440bf6c2c8967099fd3c09cb4e23bb2e5"
+    },
+    "stm32_runtime_commit_clock": {
+      "bytes": 104,
+      "sha256": "625922d7a914a58e1e4c9d6c0cec74d6ab76bf572ccce63843931427ce4e5c5a"
+    }
+  },
+  "known_open": [
+    "M2 closure hardware cause",
+    "D2 historical recovery defect",
+    "startup framing",
+    "DWT timing limitation",
+    "MOTOR-STARTUP-01"
+  ]
+}

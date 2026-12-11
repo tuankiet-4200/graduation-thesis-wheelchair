@@ -1,0 +1,64 @@
+{
+  "source": "logs/demo_and_timing.txt",
+  "normal_ASan_UBSan_equal": true,
+  "timing_vectors": 16,
+  "records": [
+    {
+      "checkpoints": 0,
+      "mode": "timing-cost",
+      "byte_cost_us": 80,
+      "timefault": 16,
+      "maxSafety": 6,
+      "first_interval": 6,
+      "epoch": 0
+    },
+    {
+      "checkpoints": 0,
+      "mode": "timing-violation",
+      "byte_cost_us": 300,
+      "timefault": 16,
+      "maxSafety": 13,
+      "first_interval": 13,
+      "epoch": 0
+    },
+    {
+      "checkpoints": 0,
+      "mode": "timing-cancel",
+      "byte_cost_us": 300,
+      "timefault": 16,
+      "maxSafety": 13,
+      "first_interval": 13,
+      "epoch": 0
+    },
+    {
+      "checkpoints": 1,
+      "mode": "timing-cost",
+      "byte_cost_us": 80,
+      "timefault": 0,
+      "maxSafety": 4,
+      "first_interval": 0,
+      "epoch": 8877665511223346
+    },
+    {
+      "checkpoints": 1,
+      "mode": "timing-violation",
+      "byte_cost_us": 300,
+      "timefault": 16,
+      "maxSafety": 6,
+      "first_interval": 6,
+      "epoch": 0
+    },
+    {
+      "checkpoints": 1,
+      "mode": "timing-cancel",
+      "byte_cost_us": 300,
+      "timefault": 16,
+      "maxSafety": 6,
+      "first_interval": 6,
+      "epoch": 0
+    }
+  ],
+  "cost_model": "synthetic80/300us per consumed RX byte, charged at next clock read; not measured MCU execution cost",
+  "idle_oracle": "1000ms/4ms =250 actual Safety services; no RX checkpoints on empty stream",
+  "normal_cost_oracle": "exactly one actual application Safety service, no fake anchor refresh"
+}

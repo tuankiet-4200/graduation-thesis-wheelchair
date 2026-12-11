@@ -1,0 +1,112 @@
+$1 = 0x20000190
+$2 = 64
+type = volatile struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t init_complete;
+/*      8      |       4 */    uint32_t steps;
+/*     12      |       4 */    uint32_t last_tick_ms;
+/*     16      |       1 */    sf_result_t init_result;
+/*     17      |       1 */    sf_state_t state;
+/*     18      |       1 */    safe_reason_t reason;
+/* XXX  1-byte hole      */
+/*     20      |       4 */    uint32_t active_faults;
+/*     24      |       8 */    uint64_t epoch;
+/*     32      |       4 */    uint32_t reserved_grants;
+/*     36      |       4 */    uint32_t armed;
+/*     40      |       4 */    uint32_t motor_enabled;
+/*     44      |       4 */    int32_t left_setpoint;
+/*     48      |       4 */    int32_t right_setpoint;
+/*     52      |       4 */    uint32_t control_context_bytes;
+/*     56      |       4 */    uint32_t motor_output_inhibited;
+/*     60      |       4 */    uint32_t decision_motion_permit;
+
+                               /* total size (bytes):   64 */
+                             }
+$3 = 0x20001ea4
+$4 = 28
+type = volatile struct {
+/*      0      |       4 */    uint32_t polls;
+/*      4      |       4 */    uint32_t presses;
+/*      8      |       4 */    uint32_t releases;
+/*     12      |       4 */    uint32_t delivered;
+/*     16      |       4 */    uint32_t rejected_context;
+/*     20      |       4 */    uint32_t state;
+/*     24      |       1 */    _Bool initialized;
+/*     25      |       1 */    _Bool held;
+/* XXX  2-byte padding   */
+
+                               /* total size (bytes):   28 */
+                             }
+$5 = 0x20000c38
+$6 = 456
+type = volatile struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t mode;
+/*      8      |       4 */    uint32_t initialized;
+/*     12      |       4 */    uint32_t platform_fatal;
+/*     16      |       4 */    uint32_t core_hz;
+/*     20      |       4 */    uint32_t systick_reload;
+/*     24      |       4 */    uint32_t rng_clock_hz;
+/*     28      |       4 */    uint32_t clock_config_valid;
+/*     32      |       4 */    uint32_t rng_hal_init_attempted;
+/*     36      |       4 */    uint32_t rng_hal_init_result;
+/*     40      |       4 */    uint32_t rng_error_flags;
+/* XXX  4-byte hole      */
+/*     48      |     160 */    rt_status_t runtime;
+/*    208      |      24 */    stm32_runtime_work_t work;
+/*    232      |      24 */    stm32_runtime_work_t first_deadline_work;
+/*    256      |       4 */    uint32_t publish_seq;
+/*    260      |       4 */    const char *build_tag;
+/*    264      |     192 */    stm32_scheduler_status_t scheduler;
+
+                               /* total size (bytes):  456 */
+                             }
+$7 = 0x20000090
+$8 = 256
+type = volatile struct {
+/*      0      |       4 */    uint32_t polls;
+/*      4      |       4 */    uint32_t safety_ticks;
+/*      8      |       4 */    uint32_t offers;
+/*     12      |       4 */    uint32_t queued;
+/*     16      |       4 */    uint32_t starts;
+/*     20      |       4 */    uint32_t completions;
+/*     24      |       4 */    uint32_t failures;
+/*     28      |       4 */    uint32_t busy;
+/*     32      |       4 */    uint32_t stale_events;
+/*     36      |       4 */    uint32_t dispatch_errors;
+/*     40      |       4 */    uint32_t cancelled;
+/*     44      |       4 */    uint32_t recovery_sessions;
+/*     48      |       4 */    uint32_t rx_hello;
+/*     52      |       4 */    uint32_t rx_stop;
+/*     56      |       4 */    uint32_t reports_staged;
+/*     60      |       4 */    uint32_t reports_rejected;
+/*     64      |       4 */    uint32_t rx_dropped;
+/*     68      |       4 */    uint32_t rx_at_ms;
+/*     72      |       4 */    uint32_t decision_at_ms;
+/*     76      |       4 */    uint32_t max_rx_age_ms;
+/*     80      |       4 */    uint32_t batches_discarded;
+/*     84      |       4 */    uint32_t backlog_events;
+/*     88      |       4 */    uint32_t no_motion_guard;
+/*     92      |       4 */    uint32_t guard_violations;
+/*     96      |       4 */    uint32_t hello_seen;
+/*    100      |       4 */    uint32_t physical_ready;
+/*    104      |       4 */    uint32_t rx_generation;
+/*    108      |       4 */    uint32_t ticket_pending;
+/*    112      |       4 */    uint32_t last_event_at_ms;
+/*    116      |       1 */    ge_result_t last_offer;
+/*    117      |       1 */    ge_result_t last_tx;
+/*    118      |       1 */    sf_result_t last_rx;
+/* XXX  1-byte hole      */
+/*    120      |      24 */    ge_token_t last_token;
+/*    144      |       8 */    uint64_t last_transfer_id;
+/*    152      |       8 */    uint64_t epoch;
+/*    160      |       8 */    uint64_t bridge_id;
+/*    168      |      72 */    rc_status_t commit;
+/*    240      |       4 */    uint32_t yields;
+/*    244      |       4 */    uint32_t work_defers;
+/*    248      |       4 */    uint32_t work_faults;
+/*    252      |       1 */    ut_poll_result_t last_ut;
+/* XXX  3-byte padding   */
+
+                               /* total size (bytes):  256 */
+                             }

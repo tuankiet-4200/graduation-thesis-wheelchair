@@ -1,0 +1,128 @@
+{
+  "fixture": "real core / fake 115200 wire and worker dispatch; no CPU cost/WCET model",
+  "normal_sanitizer_equal": true,
+  "runs": 20,
+  "unique_results": [
+    {
+      "slice": 8,
+      "mode": "rx-matrix-1ms",
+      "highwater": 31,
+      "backlog": 0,
+      "recoveries": 0,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 4,
+      "dropped": 0,
+      "state": "WAIT_ARM"
+    },
+    {
+      "slice": 8,
+      "mode": "rx-matrix-2ms",
+      "highwater": 44,
+      "backlog": 1,
+      "recoveries": 1,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 0,
+      "state": "FAULT_LATCHED"
+    },
+    {
+      "slice": 8,
+      "mode": "rx-matrix-jitter",
+      "highwater": 44,
+      "backlog": 1,
+      "recoveries": 1,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 0,
+      "state": "FAULT_LATCHED"
+    },
+    {
+      "slice": 8,
+      "mode": "rx-matrix-3p1ms",
+      "highwater": 52,
+      "backlog": 1,
+      "recoveries": 1,
+      "timefault": 16,
+      "missed": 5,
+      "maxSafety": 6,
+      "dropped": 0,
+      "state": "FAULT_LATCHED"
+    },
+    {
+      "slice": 8,
+      "mode": "rx-matrix-sustained",
+      "highwater": 98,
+      "backlog": 2,
+      "recoveries": 2,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 22,
+      "state": "FAULT_LATCHED"
+    },
+    {
+      "slice": 32,
+      "mode": "rx-matrix-1ms",
+      "highwater": 31,
+      "backlog": 0,
+      "recoveries": 0,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 4,
+      "dropped": 0,
+      "state": "WAIT_ARM"
+    },
+    {
+      "slice": 32,
+      "mode": "rx-matrix-2ms",
+      "highwater": 31,
+      "backlog": 0,
+      "recoveries": 0,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 0,
+      "state": "WAIT_ARM"
+    },
+    {
+      "slice": 32,
+      "mode": "rx-matrix-jitter",
+      "highwater": 31,
+      "backlog": 0,
+      "recoveries": 0,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 0,
+      "state": "WAIT_ARM"
+    },
+    {
+      "slice": 32,
+      "mode": "rx-matrix-3p1ms",
+      "highwater": 35,
+      "backlog": 0,
+      "recoveries": 0,
+      "timefault": 16,
+      "missed": 5,
+      "maxSafety": 6,
+      "dropped": 0,
+      "state": "FAULT_LATCHED"
+    },
+    {
+      "slice": 32,
+      "mode": "rx-matrix-sustained",
+      "highwater": 31,
+      "backlog": 1,
+      "recoveries": 1,
+      "timefault": 0,
+      "missed": 0,
+      "maxSafety": 5,
+      "dropped": 22,
+      "state": "FAULT_LATCHED"
+    }
+  ],
+  "semantics": "3.1ms periodic is expected TIMEBASE fail-closed; sustained boundary obstruction is expected RX_BACKLOG fail-closed; other rows compare normal burst closure"
+}

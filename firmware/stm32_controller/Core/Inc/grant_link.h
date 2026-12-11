@@ -35,6 +35,60 @@ typedef struct {
     gl_clean_observation_t last_clean;
 } gl_cancel_status_t;
 
+#if STM32_M9_LOCAL_ACK
+/* M9 VM-OFF observation only: first physical/M2 backlog and bounded worker
+ * timing. Native view, never copied by APP_PUBLISH or used for authorization. */
+typedef struct {
+    uint32_t valid, at_ms, backlog_since_ms, blocked_at_ms, polls;
+    uint32_t head, tail, parser_used, state, reason, faults;
+    ut_rx_cut_t cut;
+} m9_rx_fault_t;
+typedef struct {
+    uint32_t version, polls, last_ms, last_cycles, max_gap_ms, max_gap_cycles;
+    uint32_t max_poll_cycles, max_pending, closure_ok, closure_retry;
+    m9_rx_fault_t physical, m2;
+#if STM32_M9_RX_CHECKPOINTS
+    /* Main-only breadcrumbs; captured at FIRST detector observation, not a
+     * claim that this phase caused the preceding gap. No permission inputs. */
+    uint32_t timing_phase, rx_checkpoint_bytes, rx_checkpoints;
+    uint32_t first_deadline_phase, first_deadline_rx_bytes, first_deadline_rx_checkpoints;
+#endif
+} m9_rx_diag_t;
+extern volatile m9_rx_diag_t g_m9_rx_diag;
+#if STM32_M9_RX_CHECKPOINTS
+typedef enum { M9_PHASE_NONE, M9_PHASE_MAIN_ENTRY, M9_PHASE_GL_PREFIX,
+    M9_PHASE_RX_WORK, M9_PHASE_RX_SERVICE, M9_PHASE_AFTER_RX,
+    M9_PHASE_ATOMIC_CLOSE, M9_PHASE_OFFER, M9_PHASE_AFTER_UART,
+    M9_PHASE_LOCAL_ACK } m9_timing_phase_t;
+#endif
+#endif
+
+#if STM32_M9_M2_DIAGNOSTICS
+/* Main-only observations AFTER the first committed ACK. No permission inputs,
+ * no hooks inside atomic validate/publish, no saved cut usable for commit.
+ * Native reads are non-atomic while live; frozen valid is published last. */
+typedef enum { M9_M2_PREFIX, M9_M2_RX, M9_M2_POST, M9_M2_CLOSE, M9_M2_FAULT } m9_m2_stage_t;
+typedef struct {
+    uint32_t at_ms, stage, state, phase, reason, faults;
+    uint32_t blocked_at, physical_since, flags, cursor, generation, parser_used;
+    uint32_t staged, committed, rollbacks, rc_reason, commit_check, last_ut;
+    uint32_t epoch_lo, epoch_hi, candidate_epoch_lo, candidate_epoch_hi, candidate_seq;
+    uint32_t candidate_command, candidate_flags;
+} m9_m2_snapshot_t;
+typedef struct {
+    uint32_t valid, blocked_at, clean_observations, last_clean_ms;
+    uint32_t rx_yields, post_dirty, close_attempts, close_ok;
+    uint32_t rc_reason_counts[14]; /* rc_reason_t RC_IDLE..RC_MODE */
+    m9_m2_snapshot_t start, first_retry, last_retry, terminal;
+} m9_m2_episode_t;
+typedef struct {
+    uint32_t version, tracking, frozen, episodes, retired;
+    uint32_t last_retired_at, last_retired_stage;
+    m9_m2_episode_t episode;
+} m9_m2_diag_t;
+extern volatile m9_m2_diag_t g_m9_m2_diag;
+#endif
+
 /* M3.3B observation only. No ACK/ARM/debugger command inputs. */
 typedef struct {
     uint32_t polls, safety_ticks, offers, queued, starts, completions, failures;

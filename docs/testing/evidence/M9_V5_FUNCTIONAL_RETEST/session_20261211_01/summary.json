@@ -1,0 +1,186 @@
+{
+  "verdict": "FUNCTIONAL RETEST FAIL — one physical K0 press/release delivered, no committed ACK recovery/ARM_GATE observed; stopped without retry",
+  "firmware": [
+    {
+      "path": "firmware/stm32_controller/build/m9_timing/software_candidate_v5/STM32_GPIO_Register_M9_Comm_Physical.elf",
+      "bytes": 1372356,
+      "sha256": "83adf1bf91f94ff8dcf9ccaa67b3a8b589bc4c577c262e77c51167d1c5cdb2a8"
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_timing/software_candidate_v5/STM32_GPIO_Register_M9_Comm_Physical.bin",
+      "bytes": 30996,
+      "sha256": "c0a9654444fa925e8bdf9f8fb8fc7efae7d72bbaddd727ccacb36fdfe89be6ea"
+    },
+    {
+      "path": "firmware/stm32_controller/build/m9_timing/software_candidate_v5/STM32_GPIO_Register_M9_Comm_Physical.map",
+      "bytes": 396666,
+      "sha256": "f1a3c6dd06f2082009b75fc8ae335ff8a5bccf73e270da0dc983ab587e66f30d"
+    }
+  ],
+  "readback_sha256": "c0a9654444fa925e8bdf9f8fb8fc7efae7d72bbaddd727ccacb36fdfe89be6ea",
+  "baseline": {
+    "delta_tick_ms": 77353,
+    "delta_REPORT": 2544,
+    "delta_GRANT": 3597,
+    "HAL": 100,
+    "recovery": 50,
+    "DWT_over_max": 7,
+    "status": "PASS for functional baseline only; historical Test A unchanged"
+  },
+  "physical_K0": {
+    "result": "PASS",
+    "presses": 1,
+    "releases": 1,
+    "API_level_deliveries": 2,
+    "rejected_context": 0,
+    "first_observed_pressed_tick": 1031963,
+    "first_observed_released_tick": 1032464
+  },
+  "authorization_ACK": {
+    "result": "FAIL / NOT ACHIEVED on this attempt",
+    "observed_state": 5,
+    "observed_reason": 15,
+    "observed_phase": 0,
+    "epoch": "0x7b6a9b8377b291c5",
+    "samples": 203,
+    "scope": "203 sparse live snapshots; no WAIT_NEUTRAL/ARM_GATE observed, epoch unchanged. API delivery is not M2 authorization acceptance. Short-lived candidate cannot be excluded."
+  },
+  "not_run": [
+    "physical_ARM_EDGE",
+    "RUN",
+    "FORWARD",
+    "BACKWARD",
+    "TURN_LEFT",
+    "TURN_RIGHT",
+    "physical_release_to_STOP",
+    "Neutral_to_STOP",
+    "link_loss_timeout",
+    "reconnect_no_auto_resume"
+  ],
+  "communication_delta": {
+    "firmware_ms": 110571,
+    "REPORT_staged": 3710,
+    "GRANT_completed": 5155,
+    "HAL_notifications": 0,
+    "recoveries": 0,
+    "TX_failures": 0,
+    "REPORT_rejected": 0,
+    "epoch_unchanged": true
+  },
+  "final_app": {
+    "tick_ms": 1110090,
+    "state": 5,
+    "reason": 15,
+    "faults": 0,
+    "epoch": "0x7b6a9b8377b291c5",
+    "armed": 0,
+    "motor_enabled": 0,
+    "left": 0,
+    "right": 0,
+    "inhibited": 1,
+    "permit": 0
+  },
+  "final_timing": {
+    "time_faults": 0,
+    "missed_deadlines": 0,
+    "max_safety_ms": 5,
+    "first_deadline": {
+      "valid": 0,
+      "fault_bits": 0,
+      "safety_interval_ms": 0,
+      "last_safety_tick_ms": 0,
+      "now_ms": 0,
+      "poll_delta_ms": 0,
+      "poll_delta_cycles": 0,
+      "safety_delta_cycles": 0,
+      "now_cycles": 0,
+      "last_safety_cycles": 0,
+      "period_ms": 0,
+      "deadline_ms": 0,
+      "poll_number": 0,
+      "safety_runs_before": 0,
+      "words_read": 0,
+      "debug_attached": 0
+    },
+    "work": {
+      "last_poll_cycles": 1180,
+      "max_poll_cycles": 36024,
+      "last_uart_ms": 0,
+      "max_uart_ms": 0,
+      "last_uart_cycles": 0,
+      "max_uart_cycles": 0
+    },
+    "first_deadline_work": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "clock": {
+      "core_hz": 16000000,
+      "systick_reload": 15999,
+      "rng_clock_hz": 48000000,
+      "clock_config_valid": 1
+    },
+    "service": {
+      "starts": 277510,
+      "entry_ms": 1110106,
+      "entry_cycles": 581797334,
+      "last_interval_ms": 4,
+      "max_interval_ms": 5,
+      "last_interval_cycles": 61791,
+      "max_interval_cycles": 80735,
+      "over_max_cycles": 7,
+      "last_duration_cycles": 3662,
+      "max_duration_cycles": 6761,
+      "invalid_samples": 0
+    }
+  },
+  "final_uart": {
+    "rx_bytes": 1079093,
+    "rx_packets": 35515,
+    "rx_rejected": 0,
+    "rx_overflow": 0,
+    "rx_arm_errors": 0,
+    "hal_errors": 100,
+    "last_hal_error": 4,
+    "tx_queued": 52025,
+    "tx_start": 52025,
+    "tx_tc": 52024,
+    "tx_fail": 1,
+    "tx_busy": 0,
+    "stale_callbacks": 0,
+    "recoveries": 50,
+    "recovery_failures": 0,
+    "tx_event_overflow": 0,
+    "faults_latched": 1,
+    "rx_high_water": 31
+  },
+  "root_assessment": "Not confirmed. Source requires fresh ACK basis/recovery guards and atomic commit. First held sample basis age176ms suggests eligibility timing, not a captured edge/rejection reason. Candidate cancellation/closure and measurement effects unproven. No new UART recovery/TIMEBASE/backlog; do not blame D2/WB/RX slice.",
+  "operations": {
+    "firmware_edits": 0,
+    "builds": 0,
+    "flashes": 0,
+    "explicit_resets": 0,
+    "V6": false,
+    "K0_attempts": 1,
+    "Hand_press_attempts": 0
+  },
+  "limitations": [
+    "500ms HOTPLUG observer is live/non-atomic, may perturb execution; exact debounced edge timestamp unavailable",
+    "K0 delivered count confirms API path only; no dedicated ACK accepted/rejected-reason trace",
+    "No physical output/STOP latency or powered motor acceptance",
+    "DWT over-max is observation only under approved VM-OFF decision; historical Test A FAIL unchanged"
+  ],
+  "remaining_open": [
+    "ACK authorization/commit blocker",
+    "full functional direction/STOP/reconnect verification",
+    "D2",
+    "startup framing limitation",
+    "DWT timing limitation",
+    "MOTOR-STARTUP-01"
+  ],
+  "next_step": "One separate software-only ACK eligibility/clean-cut/commit review using this evidence and existing host tests; no implementation begun here."
+}

@@ -1,0 +1,18 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/m2_blocked'
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -DSTM32_DEMO_RUNTIME=1 -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 -DSF_ACK_DIAGNOSTICS=1 -DSTM32_M9_M2_DIAGNOSTICS=0 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_blocked.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/test_0
+for mode in normal retry-fault retry-resolve stop physical-backlog; do ./build/test_0 $mode || exit 1; done
+PASS M2 normal checks=625 (host scheduled events, no measured CPU time)
+REPRO forced CLOCK_RETRY: M2 age=11 physical age=3 ring=1 parser=27 retry=5; NOT a hardware root-cause proof
+PASS M2 retry-fault checks=705 (host scheduled events, no measured CPU time)
+PASS M2 retry-resolve checks=685 (host scheduled events, no measured CPU time)
+PASS M2 stop checks=717 (host scheduled events, no measured CPU time)
+PASS M2 physical-backlog checks=902 (host scheduled events, no measured CPU time)
+gcc -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -DSTM32_DEMO_RUNTIME=1 -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 -DSF_ACK_DIAGNOSTICS=1 -DSTM32_M9_M2_DIAGNOSTICS=0 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_blocked.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/test_san_0
+for mode in normal retry-fault retry-resolve stop physical-backlog; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_san_0 $mode || exit 1; done
+PASS M2 normal checks=625 (host scheduled events, no measured CPU time)
+REPRO forced CLOCK_RETRY: M2 age=11 physical age=3 ring=1 parser=27 retry=5; NOT a hardware root-cause proof
+PASS M2 retry-fault checks=705 (host scheduled events, no measured CPU time)
+PASS M2 retry-resolve checks=685 (host scheduled events, no measured CPU time)
+PASS M2 stop checks=717 (host scheduled events, no measured CPU time)
+PASS M2 physical-backlog checks=902 (host scheduled events, no measured CPU time)
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/m2_blocked'

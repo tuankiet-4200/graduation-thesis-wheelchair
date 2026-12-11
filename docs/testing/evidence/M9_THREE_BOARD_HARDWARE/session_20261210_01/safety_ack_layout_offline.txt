@@ -1,0 +1,54 @@
+$1 = 0x20000430
+type = struct {
+/*      0      |     368 */    sf_core_t live;
+/*    368      |     368 */    sf_core_t trial;
+/*    736      |    1048 */    mock_motor_t motor;
+/*   1784      |     160 */    proto_packet_t staged[4];
+/*   1944      |       4 */    size_t staged_count;
+/*   1948      |       4 */    uint32_t active_faults;
+/*   1952      |       4 */    uint32_t observed_faults;
+/*   1956      |       4 */    uint32_t blocked_at;
+/*   1960      |       8 */    uint64_t revision;
+/*   1968      |       8 */    uint64_t prepared_revision;
+/*   1976      |      16 */    sf_rx_cut_t prepared_cut;
+/*   1992      |       1 */    _Bool batch_open;
+/*   1993      |       1 */    _Bool batch_restricted;
+/*   1994      |       1 */    _Bool prepared;
+/*   1995      |       1 */    _Bool blocked;
+/*   1996      |       1 */    _Bool ack_held;
+/*   1997      |       1 */    _Bool ack_pending;
+/*   1998      |       1 */    _Bool ack_basis_valid;
+/* XXX  1-byte hole      */
+/*   2000      |       4 */    uint32_t ack_basis_at;
+/*   2004      |       4 */    uint32_t wire_rejects;
+/*   2008      |       4 */    uint32_t token_rejects;
+/*   2012      |       4 */    uint32_t order_rejects;
+/*   2016      |       4 */    uint32_t policy_rejects;
+/*   2020      |       4 */    uint32_t committed;
+/*   2024      |       4 */    uint32_t rollbacks;
+/*   2028      |       4 */    uint32_t live_bank;
+/*   2032      |       4 */    uint32_t prepared_at;
+/*   2036      |       4 */    uint32_t commit_budget_ms;
+/*   2040      |       4 */    uint32_t prepared_faults;
+/*   2044      |       4 */    uint32_t validated_at;
+/*   2048      |       1 */    _Bool atomic_commit;
+/*   2049      |       1 */    _Bool commit_validated;
+/*   2050      |       1 */    _Bool finish_pending;
+/*   2051      |       1 */    _Bool output_inhibited;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes): 2056 */
+                             }
+type = struct {
+/*      0      |       8 */    uint64_t bridge_id;
+/*      8      |       8 */    uint64_t tx_id;
+/*     16      |       4 */    uint32_t watermark;
+/*     20      |       4 */    uint32_t neutral_at;
+/*     24      |       4 */    uint32_t armed_at;
+/*     28      |       1 */    _Bool have_watermark;
+/*     29      |       1 */    _Bool have_neutral;
+/*     30      |       1 */    _Bool have_armed;
+/* XXX  1-byte padding   */
+
+                               /* total size (bytes):   32 */
+                             }

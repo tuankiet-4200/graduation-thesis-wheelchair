@@ -1,0 +1,186 @@
+type = struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t polls;
+/*      8      |       4 */    uint32_t last_ms;
+/*     12      |       4 */    uint32_t last_cycles;
+/*     16      |       4 */    uint32_t max_gap_ms;
+/*     20      |       4 */    uint32_t max_gap_cycles;
+/*     24      |       4 */    uint32_t max_poll_cycles;
+/*     28      |       4 */    uint32_t max_pending;
+/*     32      |       4 */    uint32_t closure_ok;
+/*     36      |       4 */    uint32_t closure_retry;
+/*     40      |      64 */    m9_rx_fault_t physical;
+/*    104      |      64 */    m9_rx_fault_t m2;
+/*    168      |       4 */    uint32_t timing_phase;
+/*    172      |       4 */    uint32_t rx_checkpoint_bytes;
+/*    176      |       4 */    uint32_t rx_checkpoints;
+/*    180      |       4 */    uint32_t first_deadline_phase;
+/*    184      |       4 */    uint32_t first_deadline_rx_bytes;
+/*    188      |       4 */    uint32_t first_deadline_rx_checkpoints;
+
+                               /* total size (bytes):  192 */
+                             }
+type = struct {
+/*      0      |       4 */    uint32_t valid;
+/*      4      |       4 */    uint32_t at_ms;
+/*      8      |       4 */    uint32_t backlog_since_ms;
+/*     12      |       4 */    uint32_t blocked_at_ms;
+/*     16      |       4 */    uint32_t polls;
+/*     20      |       4 */    uint32_t head;
+/*     24      |       4 */    uint32_t tail;
+/*     28      |       4 */    uint32_t parser_used;
+/*     32      |       4 */    uint32_t state;
+/*     36      |       4 */    uint32_t reason;
+/*     40      |       4 */    uint32_t faults;
+/*     44      |      20 */    ut_rx_cut_t cut;
+
+                               /* total size (bytes):   64 */
+                             }
+type = struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t mode;
+/*      8      |       4 */    uint32_t initialized;
+/*     12      |       4 */    uint32_t platform_fatal;
+/*     16      |       4 */    uint32_t core_hz;
+/*     20      |       4 */    uint32_t systick_reload;
+/*     24      |       4 */    uint32_t rng_clock_hz;
+/*     28      |       4 */    uint32_t clock_config_valid;
+/*     32      |       4 */    uint32_t rng_hal_init_attempted;
+/*     36      |       4 */    uint32_t rng_hal_init_result;
+/*     40      |       4 */    uint32_t rng_error_flags;
+/* XXX  4-byte hole      */
+/*     48      |     160 */    rt_status_t runtime;
+/*    208      |      24 */    stm32_runtime_work_t work;
+/*    232      |      24 */    stm32_runtime_work_t first_deadline_work;
+/*    256      |       4 */    uint32_t publish_seq;
+/*    260      |       4 */    const char *build_tag;
+/*    264      |     192 */    stm32_scheduler_status_t scheduler;
+
+                               /* total size (bytes):  456 */
+                             }
+type = struct {
+/*      0      |       1 */    rt_result_t rng_init;
+/*      1      |       1 */    rt_result_t epoch_result;
+/*      2      |       1 */    sf_result_t safety_init;
+/*      3      |       1 */    sf_result_t boot_result;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    uint64_t seed_material;
+/*     16      |       8 */    uint64_t active_epoch;
+/*     24      |       8 */    uint64_t elapsed_ms;
+/*     32      |       4 */    uint32_t polls;
+/*     36      |       4 */    uint32_t safety_runs;
+/*     40      |       4 */    uint32_t tick_ms;
+/*     44      |       4 */    uint32_t last_step_ms;
+/*     48      |       4 */    uint32_t max_step_ms;
+/*     52      |       4 */    uint32_t last_safety_ms;
+/*     56      |       4 */    uint32_t max_safety_ms;
+/*     60      |       4 */    uint32_t time_faults;
+/*     64      |       4 */    uint32_t timing_fault_events;
+/*     68      |       4 */    uint32_t missed_deadlines;
+/*     72      |       4 */    uint32_t reinit_rejected;
+/*     76      |       4 */    uint32_t words_read;
+/*     80      |       1 */    sf_state_t state;
+/*     81      |       1 */    safe_reason_t reason;
+/* XXX  2-byte hole      */
+/*     84      |       4 */    uint32_t fault_mask;
+/*     88      |       4 */    uint32_t motor_disabled;
+/*     92      |       4 */    uint32_t debug_attached;
+/*     96      |      64 */    rt_deadline_snapshot_t first_deadline;
+
+                               /* total size (bytes):  160 */
+                             }
+type = struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t physical_presses;
+/*      8      |       4 */    uint32_t physical_releases;
+/*     12      |       4 */    uint32_t physical_press_ms;
+/*     16      |       4 */    uint32_t api_rejected;
+/*     20      |       4 */    uint32_t input_levels;
+/*     24      |       4 */    uint32_t rising_edges;
+/*     28      |       4 */    uint32_t eligible_edges;
+/*     32      |       4 */    uint32_t rejected_edges;
+/*     36      |       4 */    uint32_t candidates;
+/*     40      |       4 */    uint32_t prepare_selected;
+/*     44      |       4 */    uint32_t retries;
+/*     48      |       4 */    uint32_t recoveries_committed;
+/*     52      |       4 */    uint32_t cancelled;
+/*     56      |       4 */    uint32_t neutral_staged;
+/*     60      |       4 */    uint32_t neutral_committed;
+/*     64      |       4 */    uint32_t staged_at;
+/*     68      |       4 */    uint32_t staged_issued_at;
+/*     72      |       4 */    uint32_t neutral_commit_ms;
+/*     76      |       4 */    uint32_t neutral_issued_at;
+/*     80      |       4 */    uint32_t neutral_seq;
+/*     84      |      64 */    uint32_t retry_reason_counts[16];
+/* XXX  4-byte hole      */
+/*    152      |      80 */    sf_ack_snapshot_t edge;
+/*    232      |      80 */    sf_ack_snapshot_t prepare;
+/*    312      |      80 */    sf_ack_snapshot_t retry;
+/*    392      |      80 */    sf_ack_snapshot_t terminal;
+/*    472      |      80 */    sf_ack_snapshot_t api_reject;
+
+                               /* total size (bytes):  552 */
+                             }
+type = struct {
+/*      0      |       4 */    uint32_t valid;
+/*      4      |       4 */    uint32_t at_ms;
+/*      8      |       4 */    uint32_t event;
+/*     12      |       4 */    uint32_t reason;
+/*     16      |       4 */    uint32_t faults;
+/*     20      |       4 */    uint32_t state;
+/*     24      |       4 */    uint32_t phase;
+/*     28      |       4 */    uint32_t flags;
+/*     32      |       4 */    uint32_t neutral_at;
+/*     36      |       4 */    uint32_t basis_at;
+/*     40      |       4 */    uint32_t neutral_age_ms;
+/*     44      |       4 */    uint32_t basis_age_ms;
+/*     48      |       8 */    uint64_t epoch;
+/*     56      |       4 */    uint32_t watermark;
+/*     60      |       4 */    uint32_t committed;
+/*     64      |       4 */    uint32_t rollbacks;
+/*     68      |       4 */    uint32_t detail0;
+/*     72      |       4 */    uint32_t detail1;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):   80 */
+                             }
+type = struct {
+/*      0      |     368 */    sf_core_t live;
+/*    368      |     368 */    sf_core_t trial;
+/*    736      |    1048 */    mock_motor_t motor;
+/*   1784      |     160 */    proto_packet_t staged[4];
+/*   1944      |       4 */    size_t staged_count;
+/*   1948      |       4 */    uint32_t active_faults;
+/*   1952      |       4 */    uint32_t observed_faults;
+/*   1956      |       4 */    uint32_t blocked_at;
+/*   1960      |       8 */    uint64_t revision;
+/*   1968      |       8 */    uint64_t prepared_revision;
+/*   1976      |      16 */    sf_rx_cut_t prepared_cut;
+/*   1992      |       1 */    _Bool batch_open;
+/*   1993      |       1 */    _Bool batch_restricted;
+/*   1994      |       1 */    _Bool prepared;
+/*   1995      |       1 */    _Bool blocked;
+/*   1996      |       1 */    _Bool ack_held;
+/*   1997      |       1 */    _Bool ack_pending;
+/*   1998      |       1 */    _Bool ack_basis_valid;
+/* XXX  1-byte hole      */
+/*   2000      |       4 */    uint32_t ack_basis_at;
+/*   2004      |       4 */    uint32_t wire_rejects;
+/*   2008      |       4 */    uint32_t token_rejects;
+/*   2012      |       4 */    uint32_t order_rejects;
+/*   2016      |       4 */    uint32_t policy_rejects;
+/*   2020      |       4 */    uint32_t committed;
+/*   2024      |       4 */    uint32_t rollbacks;
+/*   2028      |       4 */    uint32_t live_bank;
+/*   2032      |       4 */    uint32_t prepared_at;
+/*   2036      |       4 */    uint32_t commit_budget_ms;
+/*   2040      |       4 */    uint32_t prepared_faults;
+/*   2044      |       4 */    uint32_t validated_at;
+/*   2048      |       1 */    _Bool atomic_commit;
+/*   2049      |       1 */    _Bool commit_validated;
+/*   2050      |       1 */    _Bool finish_pending;
+/*   2051      |       1 */    _Bool output_inhibited;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes): 2056 */
+                             }

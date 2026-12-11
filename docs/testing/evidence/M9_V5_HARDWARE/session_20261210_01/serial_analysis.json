@@ -1,0 +1,73 @@
+{
+  "hand": {
+    "meta": {
+      "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "baud": 115200,
+      "dtr": false,
+      "rts": false,
+      "intentional_reset": false,
+      "started_at_utc": "2026-12-10T16:53:44.817499+00:00",
+      "argv": [
+        "/tmp/m9v5_serial.py",
+        "hand_01",
+        "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0"
+      ],
+      "ended_at_utc": "2026-12-10T17:00:12.948926+00:00",
+      "lines": 4230,
+      "remaining_hex": ""
+    },
+    "notable_restart_or_fault_records": [],
+    "test_A_window_lines": 600,
+    "gesture_records_in_window": 121,
+    "neutral_calibrated_records_in_window": 120,
+    "first_calibrated": {
+      "host_read_utc": "2026-12-10T16:53:45.462740+00:00",
+      "host_elapsed_s": 0.6447526160009147,
+      "line": "I (615) gesture: CONTROL_INPUT neutral: settle=200ms stable_window=1000ms deadline=3000ms; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart\r"
+    },
+    "last_record": {
+      "host_read_utc": "2026-12-10T17:00:12.747746+00:00",
+      "host_elapsed_s": 387.92977146400153,
+      "line": "I (387897) gesture: CONTROL_INPUT pitch_rel=3.0 roll_rel=1.8 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-5.3 refR=-2.2 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.62 rms=0.34 meanG=1.35 excursion=1.35\r"
+    }
+  },
+  "bridge": {
+    "meta": {
+      "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+      "baud": 115200,
+      "dtr": false,
+      "rts": false,
+      "intentional_reset": false,
+      "started_at_utc": "2026-12-10T16:53:42.760031+00:00",
+      "argv": [
+        "/tmp/m9v5_serial.py",
+        "bridge_01",
+        "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0"
+      ],
+      "ended_at_utc": "2026-12-10T17:00:12.959884+00:00",
+      "lines": 2906,
+      "remaining_hex": ""
+    },
+    "notable_restart_or_fault_records": [
+      {
+        "host_read_utc": "2026-12-10T16:57:12.003584+00:00",
+        "host_elapsed_s": 209.2431226459994,
+        "line": "I (209235) bridge_m41: boot=0f5f983701d6cbb3 online=0 fault=3 HELLO request/accepted/complete=2086/2086/2086 TXerr/timeout=0/0\r"
+      },
+      {
+        "host_read_utc": "2026-12-10T16:57:13.002131+00:00",
+        "host_elapsed_s": 210.24167583000235,
+        "line": "rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r"
+      }
+    ],
+    "test_A_window_lines": 420,
+    "gesture_records_in_window": 0,
+    "neutral_calibrated_records_in_window": 0,
+    "first_calibrated": null,
+    "last_record": {
+      "host_read_utc": "2026-12-10T17:00:12.758181+00:00",
+      "host_elapsed_s": 389.9977157659996,
+      "line": "I (179739) rf_txdiag: BRIDGE cb/queued/drop/bad/consumed=8409/8409/0/0/8409 last_ticket=8409 owner=0 cb_ms=179201 cb_latency=3 cb_result=0 lag_max=2 poll_gap_max=3 submit_delay/call=0/1 api_rc=0 obs_rx=0\r"
+    }
+  }
+}

@@ -109,6 +109,49 @@ sf_result_t sf_receive_raw_at(safety_fsm_t *f, const uint8_t *raw, size_t length
 /* ACK is a local input LEVEL, not a wire command. Every change/held sample can
  * be injected. An early rising edge is discarded, never queued for later. */
 void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now);
+#ifndef SF_ACK_DIAGNOSTICS
+#define SF_ACK_DIAGNOSTICS 0
+#endif
+#if SF_ACK_DIAGNOSTICS
+/* Main-only, observation-only ACK diagnostics. No callbacks in validate/publish,
+ * no command interface, no change to freshness or candidate lifetime. First
+ * edge/prepare/retry/terminal snapshots freeze; counters remain cumulative. */
+enum {
+    SFA_NOT_FAULT=1u, SFA_ACTIVE_FAULT=2u, SFA_NO_EPOCH=4u,
+    SFA_TRANSPORT=8u, SFA_NO_NEUTRAL=16u, SFA_NEUTRAL_STALE=32u,
+    SFA_NO_BASIS=64u, SFA_BASIS_STALE=128u, SFA_RESTRICTED=256u
+};
+enum {
+    SFA_EDGE=1u, SFA_PREPARE, SFA_RETRY, SFA_COMMIT, SFA_CANCEL, SFA_API_REJECT
+};
+enum {
+    SFA_STOP=1u, SFA_FAULT, SFA_SESSION, SFA_RESET, SFA_DISCARD,
+    SFA_NO_RECOVERY_PUBLISH, SFA_API_PENDING, SFA_API_PREPARED, SFA_RESTRICTED_TRANSITION
+};
+typedef struct {
+    uint32_t valid, at_ms, event, reason, faults, state, phase, flags;
+    uint32_t neutral_at, basis_at, neutral_age_ms, basis_age_ms;
+    uint64_t epoch;
+    uint32_t watermark, committed, rollbacks, detail0, detail1;
+} sf_ack_snapshot_t;
+typedef struct {
+    uint32_t version, physical_presses, physical_releases, physical_press_ms;
+    uint32_t api_rejected, input_levels, rising_edges, eligible_edges, rejected_edges;
+    uint32_t candidates, prepare_selected, retries, recoveries_committed, cancelled;
+    uint32_t neutral_staged, neutral_committed, staged_at, staged_issued_at;
+    uint32_t neutral_commit_ms, neutral_issued_at, neutral_seq;
+    uint32_t retry_reason_counts[16];
+    sf_ack_snapshot_t edge, prepare, retry, terminal, api_reject;
+} sf_ack_diag_t;
+extern volatile sf_ack_diag_t g_sf_ack_diag;
+void sf_ack_diag_physical(bool pressed, bool released, uint32_t now);
+void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason);
+void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
+                            uint32_t gate, uint32_t check);
+#define SFA_CALL(call) do { call; } while (0)
+#else
+#define SFA_CALL(call) do { } while (0)
+#endif
 sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
 sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
 const char *sf_state_name(sf_state_t state);

@@ -1,0 +1,77 @@
+#ifndef WHEELCHAIR_SAFETY_FSM_H
+#define WHEELCHAIR_SAFETY_FSM_H
+
+#include "command_manager.h"
+#include "mock_motor.h"
+
+#define SF_LINK_TIMEOUT_MS UINT32_C(200)
+#define SF_BACKLOG_MS UINT32_C(10)
+
+typedef enum { SF_BOOT, SF_WAIT_NEUTRAL, SF_WAIT_ARM, SF_ARMED_IDLE,
+               SF_MOVING, SF_FAULT_LATCHED } sf_state_t;
+enum {
+    SF_FAULT_ESTOP = 1u, SF_FAULT_RX_STREAM = 2u, SF_FAULT_TRANSPORT = 4u,
+    SF_FAULT_RNG = 8u, SF_FAULT_TIMEBASE = 16u, SF_FAULT_GUARD = 32u
+};
+typedef enum {
+    SF_OK, SF_STAGED, SF_REJECT_WIRE, SF_REJECT_TOKEN, SF_REJECT_ORDER,
+    SF_RESTRICTED, SF_NOT_CLOSED, SF_RETRY, SF_ARGUMENT, SF_NOT_READY
+} sf_result_t;
+
+typedef struct {
+    uint64_t generation;
+    uint32_t cursor;
+    bool bytes_pending, parser_partial, discard_partial, error_pending;
+} sf_rx_cut_t;
+
+typedef struct {
+    grant_engine_t grants;
+    command_manager_t commands;
+    sf_state_t state;
+    safe_reason_t reason;
+    uint8_t command;
+    bool stop_in_wait;
+} sf_core_t;
+
+/* Static storage; caller serializes API calls. No hidden ISR or atomic support.
+ * prepare is speculative; commit must run behind the adapter's atomic RX gate.
+ * Snapshots model a producer identity (generation,cursor), not a byte count. */
+typedef struct {
+    sf_core_t live, trial;
+    mock_motor_t motor;
+    proto_packet_t staged[GE_SLOTS];
+    size_t staged_count;
+    uint32_t active_faults, observed_faults, blocked_at;
+    uint64_t revision, prepared_revision;
+    sf_rx_cut_t prepared_cut;
+    bool batch_open, batch_restricted, prepared, blocked;
+    bool ack_held, ack_pending;
+    bool ack_basis_valid;
+    uint32_t ack_basis_at;
+    uint32_t wire_rejects, token_rejects, order_rejects, policy_rejects;
+    uint32_t committed, rollbacks;
+} safety_fsm_t;
+
+sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now);
+sf_result_t sf_boot_complete(safety_fsm_t *f, bool initialized, uint32_t now);
+/* reset requires an already initialized instance; preserves mock history and
+ * advances TX generations across resets, including injected repeated RNG seeds. */
+sf_result_t sf_reset(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now);
+void sf_tick(safety_fsm_t *f, uint32_t now);
+void sf_set_faults(safety_fsm_t *f, uint32_t active_faults, uint32_t now);
+void sf_transport_recovered(safety_fsm_t *f, uint32_t now);
+ge_result_t sf_offer_grant(safety_fsm_t *f, uint32_t now,
+                           ge_token_t *token, proto_packet_t *packet);
+ge_result_t sf_tx_start(safety_fsm_t *f, ge_token_t token, uint32_t now, ge_start_t outcome);
+ge_result_t sf_tx_tc(safety_fsm_t *f, ge_token_t token, uint32_t now);
+ge_result_t sf_tx_fail(safety_fsm_t *f, ge_token_t token, uint32_t now);
+sf_result_t sf_receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t length,
+                           proto_ingress_t ingress, uint32_t now);
+/* ACK is a local input LEVEL, not a wire command. Every change/held sample can
+ * be injected. An early rising edge is discarded, never queued for later. */
+void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now);
+sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+const char *sf_state_name(sf_state_t state);
+
+#endif

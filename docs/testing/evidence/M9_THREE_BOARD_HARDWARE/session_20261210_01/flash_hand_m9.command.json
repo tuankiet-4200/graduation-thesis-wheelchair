@@ -1,0 +1,24 @@
+{
+  "started_at_utc": "2026-12-10T09:28:48.002075+00:00",
+  "command": [
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+    "/home/kietnt/esp/esp-idf/components/esptool_py/esptool/esptool.py",
+    "--chip",
+    "esp32",
+    "--port",
+    "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "--baud",
+    "115200",
+    "--before",
+    "default_reset",
+    "--after",
+    "hard_reset",
+    "write_flash",
+    "@flash_args"
+  ],
+  "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/m9_physical_inputs",
+  "exit_code": 0,
+  "elapsed_seconds": 47.882212192000225,
+  "raw_log": "docs/testing/evidence/M9_THREE_BOARD_HARDWARE/session_20261210_01/flash_hand_m9.txt",
+  "sha256": "adca27ceaaa73aa827bafbd92dae847b9705b80ec1196c19b6bba9236a728091"
+}

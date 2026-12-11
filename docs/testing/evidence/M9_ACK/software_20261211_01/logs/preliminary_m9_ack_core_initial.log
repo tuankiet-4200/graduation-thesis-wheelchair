@@ -1,0 +1,30 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ack_diagnostic'
+mkdir -p build
+gcc -I../../firmware/common/control -I../../firmware/common/protocol -DSF_ACK_DIAGNOSTICS=1 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_core.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/core_on
+gcc -I../../firmware/common/control -I../../firmware/common/protocol -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_core.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/core_off
+for binary in build/core_on build/core_off; do for mode in fresh stale176 same-batch active-fault stop-cancel session-cancel prepare-expired commit-expired; do ./$binary $mode || exit 1; done; done
+ACKDIAG fresh edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=4/0 staged/committed=1/1
+PASS M2 ACK fresh diag=1 checks=78
+ACKDIAG stale176 edge_reason=160 edge_at=176 live_age=176 basis_age=176 terminal=5/160 staged/committed=2/2
+PASS M2 ACK stale176 diag=1 checks=96
+ACKDIAG same-batch edge_reason=80 edge_at=21 live_age=21 basis_age=21 terminal=5/80 staged/committed=2/2
+PASS M2 ACK same-batch diag=1 checks=90
+ACKDIAG active-fault edge_reason=2 edge_at=1 live_age=1 basis_age=1 terminal=5/2 staged/committed=1/1
+PASS M2 ACK active-fault diag=1 checks=61
+ACKDIAG stop-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/1 staged/committed=1/1
+PASS M2 ACK stop-cancel diag=1 checks=68
+ACKDIAG session-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/3 staged/committed=1/1
+PASS M2 ACK session-cancel diag=1 checks=68
+ACKDIAG prepare-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK prepare-expired diag=1 checks=67
+ACKDIAG commit-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK commit-expired diag=1 checks=68
+PASS M2 ACK fresh diag=0 checks=75
+PASS M2 ACK stale176 diag=0 checks=92
+PASS M2 ACK same-batch diag=0 checks=88
+PASS M2 ACK active-fault diag=0 checks=59
+PASS M2 ACK stop-cancel diag=0 checks=66
+PASS M2 ACK session-cancel diag=0 checks=66
+PASS M2 ACK prepare-expired diag=0 checks=64
+PASS M2 ACK commit-expired diag=0 checks=67
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ack_diagnostic'

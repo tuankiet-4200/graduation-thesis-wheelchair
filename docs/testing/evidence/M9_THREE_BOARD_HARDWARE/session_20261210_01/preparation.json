@@ -1,0 +1,134 @@
+{
+  "prepared_at_utc": "2026-12-10T09:22:43.952624+00:00",
+  "firmware_verification_record": "docs/testing/evidence/M9_PHYSICAL_INPUT/verification.json",
+  "firmware_verification_sha256": "eb7cd174e40e805f878546a699e5fbf361fb2072086b290696df703cebcd4816",
+  "artifacts": [
+    {
+      "target": "hand",
+      "artifacts": [
+        {
+          "path": "firmware/esp32_hand/build/m9_physical_inputs/wheelchair_hand_m4_2a.elf",
+          "sha256": "927c1c3386a0d823d077c00f619915aba1776ec91202d7ee49980bfb2dc31082",
+          "bytes": 7862384
+        },
+        {
+          "path": "firmware/esp32_hand/build/m9_physical_inputs/wheelchair_hand_m4_2a.bin",
+          "sha256": "66673093a4f0e46d72b91c2cd60cc34708d935b17e16bccee343ba59eccd9d9c",
+          "bytes": 774288
+        },
+        {
+          "path": "firmware/esp32_hand/build/m9_physical_inputs/bootloader/bootloader.bin",
+          "sha256": "b906ec760bcf61c7eaff5d9352f9923c7a0ceb4c14ff86e0172e9ded051f230f",
+          "bytes": 25984
+        },
+        {
+          "path": "firmware/esp32_hand/build/m9_physical_inputs/partition_table/partition-table.bin",
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      ],
+      "config": {
+        "path": "firmware/esp32_hand/build/m9_physical_inputs/sdkconfig",
+        "sha256": "8bc6ab4c8c8dbf01b183c6a0a839847d1d511aa20474d3b1f1d67a3735ad9522"
+      }
+    },
+    {
+      "target": "bridge",
+      "artifacts": [
+        {
+          "path": "firmware/esp32_bridge/build/m9_physical_inputs/wheelchair_bridge_m4_1.elf",
+          "sha256": "3fbcb8bbcf9c89736db816ad88202d45d14d092a8369d0e013676d66f1cb0dd9",
+          "bytes": 7677840
+        },
+        {
+          "path": "firmware/esp32_bridge/build/m9_physical_inputs/wheelchair_bridge_m4_1.bin",
+          "sha256": "f6e17d083a5772fe813c411fd6eb8e70a77ba913be2f8912ba85776816072bc6",
+          "bytes": 761920
+        },
+        {
+          "path": "firmware/esp32_bridge/build/m9_physical_inputs/bootloader/bootloader.bin",
+          "sha256": "dfa8448a255dec7311c20a2723a647d5277f8f1cca760132649c1a6507bd7986",
+          "bytes": 25984
+        },
+        {
+          "path": "firmware/esp32_bridge/build/m9_physical_inputs/partition_table/partition-table.bin",
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "bytes": 3072
+        }
+      ],
+      "config": {
+        "path": "firmware/esp32_bridge/build/m9_physical_inputs/sdkconfig",
+        "sha256": "e6f302633fa27bf53e8623e1a22342f84e2db71680b3f89256a443f548dfe3b3"
+      }
+    },
+    {
+      "target": "STM32F407VET6",
+      "artifacts": [
+        {
+          "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.elf",
+          "sha256": "2d48120a11629aabc9d83b68025bb24e9dc53fe216e1d1b714c696456ede346c",
+          "bytes": 1364612
+        },
+        {
+          "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.bin",
+          "sha256": "661187b320d4994703579107e93b87cd6d6fdeae1b0451899192cd9859e02b7c",
+          "bytes": 30376
+        },
+        {
+          "path": "firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.map",
+          "sha256": "21b0f8b833fa78b5f0d0bd7feaad46a243fd5159d9a8afccc57340df0630e3c6",
+          "bytes": 396054
+        }
+      ]
+    }
+  ],
+  "source_hashes_verified": 203,
+  "operator_confirmation": {
+    "source": "user reply in this conversation",
+    "VM_physically_disconnected": true,
+    "STM32_PA2_to_Bridge_GPIO16": true,
+    "Bridge_GPIO17_to_STM32_PA3": true,
+    "common_GND_STM32_Bridge": true,
+    "Hand_NO_button_GPIO27_to_GND": "operator confirmed wired in hardware-integration request"
+  },
+  "preliminary_device_inventory": {
+    "serial_ports": [],
+    "ST_LINK_present": false,
+    "source": "lsusb escalated and sysfs enumeration; only root hubs, webcam and wireless visible"
+  },
+  "flashed": [
+    {
+      "target": "STM32F407VET6",
+      "command_log": "flash_stm32_m9.command.json",
+      "verify": "tool reported hash/download verification success",
+      "source": "direct terminal output"
+    },
+    {
+      "target": "ESP32 Bridge",
+      "command_log": "flash_bridge_m9.command.json",
+      "verify": "tool reported hash/download verification success",
+      "source": "direct terminal output"
+    },
+    {
+      "target": "ESP32 Hand",
+      "command_log": "flash_hand_m9.command.json",
+      "verify": "tool reported hash/download verification success",
+      "source": "direct terminal output"
+    }
+  ],
+  "hardware_tests": {
+    "flash_all_three": "PASS tool verification",
+    "Hand_GPIO27_electrical": "operator measured release3.2V/press0V",
+    "STM32_PE4_K0_electrical": "operator measured release3.2V/press0V",
+    "startup_inhibit": "observed RAM inhibited1/outputs0/unarmed",
+    "Hand_calibration": "two explicit stabilized captures reach cal1/neutral; initial capture cal0 retained",
+    "control_communication": "HELLO/GRANT RF downlink and real-neutral REPORT RF/UART uplink counters progress; not stability PASS",
+    "physical_ACK": "observed transition FAULT_LATCHED→WAIT_NEUTRAL/new epoch after K0; then RX_BACKLOG relatch",
+    "full_Neutral_ACK_ARM_RUN": "NOT VERIFIED / BLOCKED BY RX_BACKLOG",
+    "four_direction_control": "NOT RUN: RUN not established",
+    "active_release_STOP_revoke": "NOT RUN: motion authorization not established",
+    "held_at_boot": "NOT RUN as a dedicated held-input test",
+    "controlled_disconnect_reconnect": "NOT RUN: full lifecycle blocked; spontaneous RF fault/restart episodes retained in logs"
+  },
+  "status": "PARTIAL HARDWARE CHECKPOINT — RX_BACKLOG blocks full authorization; operator chose evidence-only closeout with current firmware"
+}

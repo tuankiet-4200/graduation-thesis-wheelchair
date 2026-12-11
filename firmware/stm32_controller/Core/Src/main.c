@@ -27,6 +27,9 @@
 #include "stm32_runtime.h"
 #include "rx_backlog_trace.h"
 #include "demo_runtime.h"
+#if STM32_M9_LOCAL_ACK
+#include "m9_local_ack.h"
+#endif
 
 /* USER CODE END Includes */
 
@@ -123,6 +126,9 @@ int main(void)
   RBT_CALL(rbt_reset());
 #if STM32_DEMO_RUNTIME
   demo_runtime_init(&huart2);
+#if STM32_M9_LOCAL_ACK
+  m9_local_ack_init();
+#endif
 #else
   stm32_runtime_init();
   stm32_uart2_init(&huart2);
@@ -144,6 +150,9 @@ int main(void)
     const uint32_t now_ms = HAL_GetTick();
 #if STM32_DEMO_RUNTIME
     demo_runtime_step();
+#if STM32_M9_LOCAL_ACK
+    m9_local_ack_poll();
+#endif
     if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
       led_transition_ms=now_ms; led_high=!led_high;
       GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);

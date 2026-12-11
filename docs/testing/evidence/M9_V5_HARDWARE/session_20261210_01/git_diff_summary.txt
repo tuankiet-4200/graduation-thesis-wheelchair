@@ -1,0 +1,22 @@
+ PROJECT_STATUS.md                                  | 118 ++++++++-
+ docs/architecture/IMPLEMENTATION_ROADMAP.md        |  59 ++++-
+ .../esp32_hand/components/mpu6050/CMakeLists.txt   |   2 +-
+ .../esp32_hand/components/mpu6050/mpu6050_idf.c    |  50 +++-
+ firmware/esp32_hand/main/CMakeLists.txt            |   2 +-
+ firmware/esp32_hand/main/Kconfig.projbuild         |  16 ++
+ firmware/esp32_hand/main/app_main.c                |  70 +++++-
+ firmware/stm32_controller/.cproject                | 120 ++++++++++
+ firmware/stm32_controller/Core/Inc/grant_link.h    |  28 +++
+ .../stm32_controller/Core/Inc/runtime_profile.h    |  15 ++
+ firmware/stm32_controller/Core/Inc/stm32_app.h     |   3 +-
+ .../stm32_controller/Core/Inc/uart_transport.h     |  17 ++
+ firmware/stm32_controller/Core/Src/demo_runtime.c  |   6 +
+ firmware/stm32_controller/Core/Src/grant_link.c    |  91 ++++++-
+ firmware/stm32_controller/Core/Src/main.c          |   9 +
+ firmware/stm32_controller/Core/Src/stm32_app.c     |   3 +
+ firmware/stm32_controller/Core/Src/stm32_runtime.c |  11 +-
+ .../stm32_controller/Core/Src/uart_transport.c     |  29 +++
+ tests/demo_runtime/Makefile                        |  35 ++-
+ tests/demo_runtime/check_profile.py                |  25 ++
+ tests/demo_runtime/test_demo.c                     | 264 ++++++++++++++++++++-
+ 21 files changed, 956 insertions(+), 17 deletions(-)

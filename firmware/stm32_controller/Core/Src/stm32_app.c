@@ -141,6 +141,9 @@ bool stm32_app_demo_ack_input(bool held)
 {
     if (!initialized || !runtime_mode || !grant_link.initialized ||
         __get_IPSR()!=0 || __get_PRIMASK()!=0) return false;
+#if STM32_M9_RX_CHECKPOINTS
+    g_m9_rx_diag.timing_phase=M9_PHASE_LOCAL_ACK;
+#endif
     stm32_runtime_step(); /* Actual due Safety/clock faults win over local ACK. */
     bool delivered=gl_demo_ack_input(&grant_link,held);
     g_stm32_grant_status=grant_link.status;

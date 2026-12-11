@@ -4,11 +4,19 @@
 #include <stdbool.h>
 #include "uart_parser.h"
 #include "work_hooks.h"
+#include "runtime_profile.h"
 
 #define UT_RX_CAPACITY 256u
 #define UT_TX_EVENTS 4u
 #define UT_RX_BUDGET 128u
+/* Default preserves historical profiles. M9 explicitly selects32 so a31-byte
+ * REPORT fits one service; the one-closing-candidate bound still applies. */
+#ifndef UT_RX_SLICE_BYTES
 #define UT_RX_SLICE_BYTES 8u
+#endif
+#if UT_RX_SLICE_BYTES < 1 || UT_RX_SLICE_BYTES > UT_RX_BUDGET
+#error UART_RX_slice_must_fit_bounded_budget
+#endif
 #define UT_TX_DEADLINE_MS UINT32_C(10)
 #define UT_QUEUE_DEADLINE_MS UINT32_C(20)
 #define UT_RECOVERY_DEADLINE_MS UINT32_C(10)
@@ -152,6 +160,15 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget)
  * No certificate for callback clean points followed by TAIL YIELD (D2). */
 ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now_ms,
                                       size_t rx_budget, ut_rx_cut_t *final_cut);
+#if STM32_M9_RX_CHECKPOINTS
+/* Synchronous main-only safe points before each8-byte group and before a
+ * closing decode/callback. Same total byte/one-candidate bounds and final cut.
+ * Callback must not consume/recover UART, borrow a frame or prepare a bank;
+ * Runtime/Safety may revoke authority/request cancellation. No lock held. */
+ut_poll_result_t ut_poll_with_checkpoints(uart_transport_t *u, uint32_t now_ms,
+        size_t rx_budget, ut_rx_cut_t *final_cut,
+        void (*checkpoint)(void *context), void *context);
+#endif
 /* Main-only after ut_init, before polling. BOUNDED caps caller budget at8 and
  * stops after one nonempty closing candidate (valid OR rejected). Parser/callback
  * remain synchronous. This is a count bound, NOT a time/WCET guarantee.

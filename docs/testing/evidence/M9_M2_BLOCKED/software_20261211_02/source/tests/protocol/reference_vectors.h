@@ -1,0 +1,31 @@
+#ifndef PROTOCOL_REFERENCE_VECTORS_H
+#define PROTOCOL_REFERENCE_VECTORS_H
+
+/* Literal fixtures from PROTOCOL_DESIGN.md, Revision 2, section 6.
+ * Never compute expected bytes using the codec under test. */
+static const struct {
+    const char *name;
+    const char *raw;
+    const char *uart;
+} reference_vectors[] = {
+    {"HELLO",
+     "01 04 02 08 00 00 00 00 00 00 00 00 00 00 00 00 18 17 16 15 14 13 12 11 1F 59",
+     "00 05 01 04 02 08 01 01 01 01 01 01 01 01 01 01 01 0B 18 17 16 15 14 13 12 11 1F 59 00"},
+    {"GRANT RUN",
+     "01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38",
+     "00 1C 01 01 03 09 08 07 06 05 04 03 02 01 FE FF FF FF 02 18 17 16 15 14 13 12 11 CE 38 00"},
+    {"REPORT FORWARD",
+     "01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3",
+     "00 1D 01 02 01 0A 08 07 06 05 04 03 02 01 FE FF FF FF 28 27 26 25 24 23 22 21 01 01 EA E3 00"},
+    {"STOP_REQUEST",
+     "01 03 01 00 00 00 00 00 00 00 00 00 00 00 00 00 6A 5A",
+     "00 04 01 03 01 01 01 01 01 01 01 01 01 01 01 01 01 03 6A 5A 00"},
+    {"REPORT ARM_EDGE seq 0",
+     "01 02 01 0A 08 07 06 05 04 03 02 01 00 00 00 00 28 27 26 25 24 23 22 21 00 02 4A B6",
+     "00 0D 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 04 02 4A B6 00"},
+    {"REPORT neutral seq 1",
+     "01 02 01 0A 08 07 06 05 04 03 02 01 01 00 00 00 28 27 26 25 24 23 22 21 00 00 69 ED",
+     "00 0E 01 02 01 0A 08 07 06 05 04 03 02 01 01 01 01 09 28 27 26 25 24 23 22 21 01 03 69 ED 00"}
+};
+
+#endif

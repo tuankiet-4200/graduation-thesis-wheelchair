@@ -1,0 +1,192 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ack_diagnostic'
+for binary in build/core_on build/core_off; do for mode in fresh snapshot-freeze stale176 same-batch active-fault stop-cancel session-cancel prepare-expired commit-expired; do ./$binary $mode || exit 1; done; done
+ACKDIAG fresh edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=4/0 staged/committed=1/1
+PASS M2 ACK fresh diag=1 checks=78
+ACKDIAG snapshot-freeze edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=4/0 staged/committed=1/1
+PASS M2 ACK snapshot-freeze diag=1 checks=91
+ACKDIAG stale176 edge_reason=160 edge_at=176 live_age=176 basis_age=176 terminal=5/160 staged/committed=2/2
+PASS M2 ACK stale176 diag=1 checks=96
+ACKDIAG same-batch edge_reason=80 edge_at=21 live_age=21 basis_age=21 terminal=5/80 staged/committed=2/2
+PASS M2 ACK same-batch diag=1 checks=90
+ACKDIAG active-fault edge_reason=2 edge_at=1 live_age=1 basis_age=1 terminal=5/2 staged/committed=1/1
+PASS M2 ACK active-fault diag=1 checks=61
+ACKDIAG stop-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/1 staged/committed=1/1
+PASS M2 ACK stop-cancel diag=1 checks=68
+ACKDIAG session-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/3 staged/committed=1/1
+PASS M2 ACK session-cancel diag=1 checks=68
+ACKDIAG prepare-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK prepare-expired diag=1 checks=67
+ACKDIAG commit-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK commit-expired diag=1 checks=68
+PASS M2 ACK fresh diag=0 checks=75
+PASS M2 ACK snapshot-freeze diag=0 checks=87
+PASS M2 ACK stale176 diag=0 checks=92
+PASS M2 ACK same-batch diag=0 checks=88
+PASS M2 ACK active-fault diag=0 checks=59
+PASS M2 ACK stop-cancel diag=0 checks=66
+PASS M2 ACK session-cancel diag=0 checks=66
+PASS M2 ACK prepare-expired diag=0 checks=64
+PASS M2 ACK commit-expired diag=0 checks=67
+for binary in build/core_on_san build/core_off_san; do for mode in fresh snapshot-freeze stale176 same-batch active-fault stop-cancel session-cancel prepare-expired commit-expired; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$binary $mode || exit 1; done; done
+ACKDIAG fresh edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=4/0 staged/committed=1/1
+PASS M2 ACK fresh diag=1 checks=78
+ACKDIAG snapshot-freeze edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=4/0 staged/committed=1/1
+PASS M2 ACK snapshot-freeze diag=1 checks=91
+ACKDIAG stale176 edge_reason=160 edge_at=176 live_age=176 basis_age=176 terminal=5/160 staged/committed=2/2
+PASS M2 ACK stale176 diag=1 checks=96
+ACKDIAG same-batch edge_reason=80 edge_at=21 live_age=21 basis_age=21 terminal=5/80 staged/committed=2/2
+PASS M2 ACK same-batch diag=1 checks=90
+ACKDIAG active-fault edge_reason=2 edge_at=1 live_age=1 basis_age=1 terminal=5/2 staged/committed=1/1
+PASS M2 ACK active-fault diag=1 checks=61
+ACKDIAG stop-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/1 staged/committed=1/1
+PASS M2 ACK stop-cancel diag=1 checks=68
+ACKDIAG session-cancel edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/3 staged/committed=1/1
+PASS M2 ACK session-cancel diag=1 checks=68
+ACKDIAG prepare-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK prepare-expired diag=1 checks=67
+ACKDIAG commit-expired edge_reason=0 edge_at=1 live_age=1 basis_age=1 terminal=5/6 staged/committed=1/1
+PASS M2 ACK commit-expired diag=1 checks=68
+PASS M2 ACK fresh diag=0 checks=75
+PASS M2 ACK snapshot-freeze diag=0 checks=87
+PASS M2 ACK stale176 diag=0 checks=92
+PASS M2 ACK same-batch diag=0 checks=88
+PASS M2 ACK active-fault diag=0 checks=59
+PASS M2 ACK stop-cancel diag=0 checks=66
+PASS M2 ACK session-cancel diag=0 checks=66
+PASS M2 ACK prepare-expired diag=0 checks=64
+PASS M2 ACK commit-expired diag=0 checks=67
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include ../physical_input/gpio_shim.h -DSF_ACK_DIAGNOSTICS=1 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_runtime.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/runtime_on
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include ../physical_input/gpio_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_runtime.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/runtime_off
+for binary in build/runtime_on build/runtime_off; do for mode in api-pending api-prepared physical-fresh physical-stale176 candidate-stop candidate-retry candidate-expire stream-0 stream-1 stream-2 stream-3 stream-4 stream-5 stream-6 stream-7 stream-8 stream-9 stream-10 stream-11 stream-12 stream-13 stream-14 stream-15 stream-16 stream-17 stream-18 stream-19; do ./$binary $mode || exit 1; done; done
+PASS runtime ACK api-pending diag=1 checks=463 (synthetic time, no hardware)
+PASS runtime ACK api-prepared diag=1 checks=464 (synthetic time, no hardware)
+STATE t=68 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-fresh diag=1 checks=2755 (synthetic time, no hardware)
+STATE t=179 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-stale176 diag=1 checks=2943 (synthetic time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-stop diag=1 checks=635 (synthetic time, no hardware)
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-retry diag=1 checks=583 (synthetic time, no hardware)
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-expire diag=1 checks=1825 (synthetic time, no hardware)
+STREAM offset=0 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=17 saw_wait=1 recovery=0 state=2
+STREAM offset=1 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=18 saw_wait=1 recovery=0 state=2
+STREAM offset=2 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=19 saw_wait=1 recovery=0 state=2
+STREAM offset=3 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=20 saw_wait=0 recovery=1 state=5
+STREAM offset=4 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=21 saw_wait=0 recovery=1 state=5
+STREAM offset=5 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=22 saw_wait=0 recovery=1 state=5
+STREAM offset=6 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=23 saw_wait=1 recovery=0 state=2
+STREAM offset=7 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=24 saw_wait=1 recovery=0 state=2
+STREAM offset=8 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=25 saw_wait=1 recovery=0 state=2
+STREAM offset=9 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=5 saw_wait=1 recovery=0 state=2
+STREAM offset=10 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=6 saw_wait=1 recovery=0 state=2
+STREAM offset=11 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=7 saw_wait=1 recovery=0 state=2
+STREAM offset=12 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=8 saw_wait=1 recovery=0 state=2
+STREAM offset=13 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=9 saw_wait=1 recovery=0 state=2
+STREAM offset=14 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=10 saw_wait=1 recovery=0 state=2
+STREAM offset=15 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=11 saw_wait=1 recovery=0 state=2
+STREAM offset=16 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=12 saw_wait=1 recovery=0 state=2
+STREAM offset=17 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=13 saw_wait=1 recovery=0 state=2
+STREAM offset=18 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=14 saw_wait=1 recovery=0 state=2
+STREAM offset=19 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=15 saw_wait=1 recovery=0 state=2
+PASS runtime ACK api-pending diag=0 checks=460 (synthetic time, no hardware)
+PASS runtime ACK api-prepared diag=0 checks=461 (synthetic time, no hardware)
+STATE t=68 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-fresh diag=0 checks=2752 (synthetic time, no hardware)
+STATE t=179 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-stale176 diag=0 checks=2941 (synthetic time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-stop diag=0 checks=634 (synthetic time, no hardware)
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-retry diag=0 checks=581 (synthetic time, no hardware)
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-expire diag=0 checks=1822 (synthetic time, no hardware)
+STREAM offset=0 saw_wait=1 recovery=0 state=2
+STREAM offset=1 saw_wait=1 recovery=0 state=2
+STREAM offset=2 saw_wait=1 recovery=0 state=2
+STREAM offset=3 saw_wait=0 recovery=1 state=5
+STREAM offset=4 saw_wait=0 recovery=1 state=5
+STREAM offset=5 saw_wait=0 recovery=1 state=5
+STREAM offset=6 saw_wait=1 recovery=0 state=2
+STREAM offset=7 saw_wait=1 recovery=0 state=2
+STREAM offset=8 saw_wait=1 recovery=0 state=2
+STREAM offset=9 saw_wait=1 recovery=0 state=2
+STREAM offset=10 saw_wait=1 recovery=0 state=2
+STREAM offset=11 saw_wait=1 recovery=0 state=2
+STREAM offset=12 saw_wait=1 recovery=0 state=2
+STREAM offset=13 saw_wait=1 recovery=0 state=2
+STREAM offset=14 saw_wait=1 recovery=0 state=2
+STREAM offset=15 saw_wait=1 recovery=0 state=2
+STREAM offset=16 saw_wait=1 recovery=0 state=2
+STREAM offset=17 saw_wait=1 recovery=0 state=2
+STREAM offset=18 saw_wait=1 recovery=0 state=2
+STREAM offset=19 saw_wait=1 recovery=0 state=2
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include ../physical_input/gpio_shim.h -DSF_ACK_DIAGNOSTICS=1 -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_runtime.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/runtime_on_san
+gcc -DSTM32_M9_RX_CHECKPOINTS=1 -DUT_RX_SLICE_BYTES=32 -DPHYSICAL_ACK_TEST -DSTM32_M9_LOCAL_ACK=1 -DSTM32_DEMO_RUNTIME=1 -DSTM32_UART_PROFILE=0 -DSTM32_UART_DIAGNOSTIC_MODE=0 -DSTM32_PREFAULT_TRACE=0 -DSTM32_RX_BACKLOG_TRACE=0 -I../demo_runtime/fake_hal -I../../firmware/stm32_controller/Core/Inc -I../../firmware/common/control -I../../firmware/common/protocol -I../../firmware/common/input -I../../firmware/stm32_controller/M9Input/Inc -include ../physical_input/gpio_shim.h -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_runtime.c ../../firmware/stm32_controller/M9Input/Src/m9_local_ack.c ../../firmware/stm32_controller/Core/Src/demo_runtime.c ../../firmware/stm32_controller/Core/Src/stm32_runtime.c ../../firmware/stm32_controller/Core/Src/runtime_foundation.c ../../firmware/stm32_controller/Core/Src/stm32_app.c ../../firmware/stm32_controller/Core/Src/stm32_uart2.c ../../firmware/stm32_controller/Core/Src/uart_transport.c ../../firmware/stm32_controller/Core/Src/grant_link.c ../../firmware/stm32_controller/Core/Src/rx_commit.c ../../firmware/stm32_controller/Core/Src/usart2_loopback.c ../../firmware/stm32_controller/Core/Src/usart2_fault_test.c ../../firmware/common/control/command_manager.c ../../firmware/common/control/grant_engine.c ../../firmware/common/control/mock_motor.c ../../firmware/common/control/safety_fsm.c ../../firmware/common/protocol/cobs.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/uart_parser.c -o build/runtime_off_san
+for binary in build/runtime_on_san build/runtime_off_san; do for mode in api-pending api-prepared physical-fresh physical-stale176 candidate-stop candidate-retry candidate-expire stream-0 stream-1 stream-2 stream-3 stream-4 stream-5 stream-6 stream-7 stream-8 stream-9 stream-10 stream-11 stream-12 stream-13 stream-14 stream-15 stream-16 stream-17 stream-18 stream-19; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$binary $mode || exit 1; done; done
+PASS runtime ACK api-pending diag=1 checks=463 (synthetic time, no hardware)
+PASS runtime ACK api-prepared diag=1 checks=464 (synthetic time, no hardware)
+STATE t=68 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-fresh diag=1 checks=2755 (synthetic time, no hardware)
+STATE t=179 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-stale176 diag=1 checks=2943 (synthetic time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-stop diag=1 checks=635 (synthetic time, no hardware)
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-retry diag=1 checks=583 (synthetic time, no hardware)
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-expire diag=1 checks=1825 (synthetic time, no hardware)
+STREAM offset=0 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=17 saw_wait=1 recovery=0 state=2
+STREAM offset=1 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=18 saw_wait=1 recovery=0 state=2
+STREAM offset=2 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=19 saw_wait=1 recovery=0 state=2
+STREAM offset=3 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=20 saw_wait=0 recovery=1 state=5
+STREAM offset=4 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=21 saw_wait=0 recovery=1 state=5
+STREAM offset=5 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=22 saw_wait=0 recovery=1 state=5
+STREAM offset=6 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=23 saw_wait=1 recovery=0 state=2
+STREAM offset=7 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=24 saw_wait=1 recovery=0 state=2
+STREAM offset=8 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=25 saw_wait=1 recovery=0 state=2
+STREAM offset=9 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=5 saw_wait=1 recovery=0 state=2
+STREAM offset=10 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=6 saw_wait=1 recovery=0 state=2
+STREAM offset=11 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=7 saw_wait=1 recovery=0 state=2
+STREAM offset=12 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=8 saw_wait=1 recovery=0 state=2
+STREAM offset=13 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=9 saw_wait=1 recovery=0 state=2
+STREAM offset=14 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=10 saw_wait=1 recovery=0 state=2
+STREAM offset=15 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=11 saw_wait=1 recovery=0 state=2
+STREAM offset=16 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=12 saw_wait=1 recovery=0 state=2
+STREAM offset=17 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=13 saw_wait=1 recovery=0 state=2
+STREAM offset=18 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=14 saw_wait=1 recovery=0 state=2
+STREAM offset=19 edge_reason=0 terminal=4/0 committed=1 cancel=0 age=15 saw_wait=1 recovery=0 state=2
+PASS runtime ACK api-pending diag=0 checks=460 (synthetic time, no hardware)
+PASS runtime ACK api-prepared diag=0 checks=461 (synthetic time, no hardware)
+STATE t=68 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-fresh diag=0 checks=2752 (synthetic time, no hardware)
+STATE t=179 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK physical-stale176 diag=0 checks=2941 (synthetic time, no hardware)
+STATE t=6 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-stop diag=0 checks=634 (synthetic time, no hardware)
+STATE t=6 WAIT_NEUTRAL faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-retry diag=0 checks=581 (synthetic time, no hardware)
+STATE t=87 FAULT_LATCHED faults=0 inhibited=1 enable=0 left=0 right=0
+PASS runtime ACK candidate-expire diag=0 checks=1822 (synthetic time, no hardware)
+STREAM offset=0 saw_wait=1 recovery=0 state=2
+STREAM offset=1 saw_wait=1 recovery=0 state=2
+STREAM offset=2 saw_wait=1 recovery=0 state=2
+STREAM offset=3 saw_wait=0 recovery=1 state=5
+STREAM offset=4 saw_wait=0 recovery=1 state=5
+STREAM offset=5 saw_wait=0 recovery=1 state=5
+STREAM offset=6 saw_wait=1 recovery=0 state=2
+STREAM offset=7 saw_wait=1 recovery=0 state=2
+STREAM offset=8 saw_wait=1 recovery=0 state=2
+STREAM offset=9 saw_wait=1 recovery=0 state=2
+STREAM offset=10 saw_wait=1 recovery=0 state=2
+STREAM offset=11 saw_wait=1 recovery=0 state=2
+STREAM offset=12 saw_wait=1 recovery=0 state=2
+STREAM offset=13 saw_wait=1 recovery=0 state=2
+STREAM offset=14 saw_wait=1 recovery=0 state=2
+STREAM offset=15 saw_wait=1 recovery=0 state=2
+STREAM offset=16 saw_wait=1 recovery=0 state=2
+STREAM offset=17 saw_wait=1 recovery=0 state=2
+STREAM offset=18 saw_wait=1 recovery=0 state=2
+STREAM offset=19 saw_wait=1 recovery=0 state=2
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/ack_diagnostic'

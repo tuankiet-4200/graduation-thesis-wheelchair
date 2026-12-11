@@ -1,0 +1,1 @@
+Exact host helpers used in this authorized V5 VM-OFF retest. Device access only; no firmware build/flash/source edit. Do not replay without separate hardware authorization. Only ../verify.py is offline.

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import subprocess; suites=[\"usart2\",\"grant_link\",\"rx_commit\",\"control\",\"runtime\"]; [subprocess.run([\"make\",\"-C\",\"tests/\"+s,\"test\",\"sanitize\"],check=True) for s in suites]"
+  ],
+  "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+  "started_utc": "2026-12-10T15:12:26.017385+00:00",
+  "elapsed_s": 151.4604372419999,
+  "exit_code": 0,
+  "sha256": "92a3ffc70c00e604673a8205b020413ac0c1cc015969a5243f72b61b4b3418cc"
+}

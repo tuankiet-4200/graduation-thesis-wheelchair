@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gdb",
+    "-nx",
+    "-q",
+    "-batch",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/stm32_controller/build/m9_physical_inputs/artifacts/STM32_GPIO_Register_M9_Comm_Physical.elf",
+    "-ex",
+    "python import gdb,json; names=[\"g_stm32_app_status\",\"g_m9_ack_status\",\"g_stm32_runtime_status\",\"g_stm32_grant_status\"]; out={n:{\"address\":int(gdb.parse_and_eval(\"&\"+n)),\"size\":gdb.lookup_global_symbol(n).type.sizeof,\"fields\":{f.name:{\"offset\":f.bitpos//8,\"size\":f.type.sizeof} for f in gdb.lookup_global_symbol(n).type.fields() if f.name and f.bitpos is not None}} for n in names}; print(json.dumps(out,indent=2))"
+  ],
+  "exit_code": 1,
+  "scope": "offline ELF inspection only; no debugger target connection"
+}

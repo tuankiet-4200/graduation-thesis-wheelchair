@@ -1,0 +1,9 @@
+menu "D4.1A Hand MPU6050 bring-up (logging only)"
+config HAND_MPU6050_ENABLED
+    bool "Read MPU6050 on GPIO21 SDA / GPIO22 SCL, no gesture/motion mapping"
+    default n
+    help
+        Dedicated low-priority task, 100kHz I2C, approximately 50Hz samples
+        and 2Hz logs. RF input remains the existing neutral mock. Wiring and
+        external pull-ups to 3.3V must be checked on the physical board.
+endmenu

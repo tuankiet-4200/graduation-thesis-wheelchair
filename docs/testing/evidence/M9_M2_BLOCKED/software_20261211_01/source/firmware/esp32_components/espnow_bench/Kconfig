@@ -1,0 +1,12 @@
+menu "M4.2A isolated ESP-NOW bench (no UART forwarding)"
+config RF_BENCH_ENABLED
+    bool "Enable development-only unencrypted RF bench"
+    default n
+config RF_BENCH_CHANNEL
+    int "Wi-Fi STA primary channel (both boards must match)"
+    range 1 11
+    default 6
+config RF_BENCH_PEER_MAC
+    string "Other board's actual Wi-Fi STA MAC (empty = discovery only)"
+    default ""
+endmenu

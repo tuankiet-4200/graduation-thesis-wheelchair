@@ -1,0 +1,17 @@
+$1 = 0x20000348
+$2 = 224
+type = volatile struct {
+/*      0      |       4 */    uint32_t version;
+/*      4      |       4 */    uint32_t publish_seq;
+/*      8      |      16 */    uint32_t count[4];
+/*     24      |      16 */    uint32_t before_timebase[4];
+/*     40      |      16 */    uint32_t after_timebase[4];
+/*     56      |     136 */    gl_cancel_snapshot_t first;
+/*    192      |       4 */    uint32_t clean_before_post;
+/*    196      |       4 */    uint32_t post_defer_after_clean;
+/*    200      |      20 */    gl_clean_observation_t last_clean;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):  224 */
+                             }
+No symbol "gl_cancel_record_t" in current context.

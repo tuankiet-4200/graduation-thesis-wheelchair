@@ -1,0 +1,170 @@
+[
+  {
+    "source": "current_identity.command.json",
+    "command": [
+      "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+      "-c",
+      "port=SWD",
+      "sn=37FF71064E57343643E71443",
+      "mode=HOTPLUG",
+      "freq=4000",
+      "-u",
+      "0x08000000",
+      "30996",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/M9_V5_FUNCTIONAL/session_20261211_01/current_readback.bin"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:09:40.248081+00:00",
+    "elapsed_s": 0.3577050380008586,
+    "exit_code": 0,
+    "sha256": "2e31f885f32d42bccf2f3392638830079d282109dd0056a450b215994b1a892b"
+  },
+  {
+    "source": "preserve_original.command.json",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M9_THREE_BOARD_HARDWARE/session_20261210_01/verify.py"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:11:24.041031+00:00",
+    "elapsed_s": 0.281939231997967,
+    "exit_code": 0,
+    "sha256": "9a2ed4317902398e4cb3564381bac07780829e201c500d0bb260455df561564b"
+  },
+  {
+    "source": "preserve_rx_archives.command.json",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M9_RX_BACKLOG/verify_archive.py"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:11:24.028844+00:00",
+    "elapsed_s": 0.23811877499974798,
+    "exit_code": 0,
+    "sha256": "8530ff16e8fccb2e2391b198518960bbc47a921f62fcf6bb82c908fcdd333018"
+  },
+  {
+    "source": "preserve_v4_hardware.command.json",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M9_V4_HARDWARE/session_20261210_01/verify.py"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:11:24.071418+00:00",
+    "elapsed_s": 0.08422775100189028,
+    "exit_code": 0,
+    "sha256": "0898ea50efd44525f600529899af14fc8c49cd88a49012b467b8c63d853e670b"
+  },
+  {
+    "source": "preserve_v5_hardware.command.json",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M9_V5_HARDWARE/session_20261210_01/verify.py"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:11:24.056357+00:00",
+    "elapsed_s": 0.11582606299998588,
+    "exit_code": 0,
+    "sha256": "bef6d902889f1fe17169171d2dc228f3e666fe726af7137ce5198dd3b1b18070"
+  },
+  {
+    "source": "preserve_v5_software.command.json",
+    "command": [
+      "python3",
+      "docs/testing/evidence/M9_TIMEBASE/software_20261210_01/verify.py"
+    ],
+    "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+    "started_utc": "2026-12-10T23:11:24.023919+00:00",
+    "elapsed_s": 0.12627346999943256,
+    "exit_code": 0,
+    "sha256": "0f535042753a2a8292133132898d236e1f9acf073561a3498aaec1dfc7acd44f"
+  },
+  {
+    "source": "preparation_state.json",
+    "command": [
+      "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+      "-c",
+      "port=SWD",
+      "sn=37FF71064E57343643E71443",
+      "mode=HOTPLUG",
+      "freq=4000",
+      "-r32",
+      "0x20000250",
+      "64",
+      "-r32",
+      "0x2000002c",
+      "192",
+      "-r32",
+      "0x20000150",
+      "256",
+      "-r32",
+      "0x20001f64",
+      "28",
+      "-r32",
+      "0x20001ea0",
+      "72",
+      "-r32",
+      "0x20001f00",
+      "88",
+      "-r32",
+      "0x20000cf8",
+      "456",
+      "-r32",
+      "0x80077bc",
+      "40",
+      "-r32",
+      "0x20001cf0",
+      "12",
+      "-r32",
+      "0x40021010",
+      "4"
+    ],
+    "host_utc": "2026-12-10T23:09:53.010652+00:00",
+    "elapsed_s": 0.10260179999750108,
+    "observation": "HOTPLUG live non-atomic reads; no halt/reset/write"
+  },
+  {
+    "source": "preparation_followup.json",
+    "command": [
+      "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+      "-c",
+      "port=SWD",
+      "sn=37FF71064E57343643E71443",
+      "mode=HOTPLUG",
+      "freq=4000",
+      "-r32",
+      "0x20000250",
+      "64",
+      "-r32",
+      "0x2000002c",
+      "192",
+      "-r32",
+      "0x20000150",
+      "256",
+      "-r32",
+      "0x20001f64",
+      "28",
+      "-r32",
+      "0x20001ea0",
+      "72",
+      "-r32",
+      "0x20001f00",
+      "88",
+      "-r32",
+      "0x20000cf8",
+      "456",
+      "-r32",
+      "0x80077bc",
+      "40",
+      "-r32",
+      "0x20001cf0",
+      "12",
+      "-r32",
+      "0x40021010",
+      "4"
+    ],
+    "host_utc": "2026-12-10T23:10:16.553501+00:00",
+    "elapsed_s": 0.1059782689990243,
+    "observation": "HOTPLUG live non-atomic reads; no halt/reset/write"
+  }
+]

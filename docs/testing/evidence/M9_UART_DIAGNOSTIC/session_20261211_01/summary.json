@@ -1,0 +1,97 @@
+{
+  "verdict": "UART CONFIGURATION AND STEADY-STATE LINK VERIFIED IN OBSERVED WINDOW; transition-correlated FE remains unproven electrically; functional authorization NOT RUN",
+  "STM32_identity": {
+    "sha256": "c0a9654444fa925e8bdf9f8fb8fc7efae7d72bbaddd727ccacb36fdfe89be6ea",
+    "readback_bytes": 30996,
+    "byte_identical": true,
+    "tag": "M9_RX32_SAFETY_CHECKPOINT_VM_OFF_V5"
+  },
+  "ESP_identity": "Accepted full artifacts unchanged; live MACs and boot digest prefixes match. No full ESP flash readback. Both consoles readable1152008N1 in powered run.",
+  "comparison": {
+    "open_startup_window": {
+      "from": "powered_window_start",
+      "to": "powered_window_end",
+      "firmware_ms": 20410,
+      "HAL_notifications": 50,
+      "recoveries": 25,
+      "REPORT_staged": 706,
+      "HELLO": 185,
+      "GRANT_completed": 923,
+      "epoch_unchanged": false
+    },
+    "planned_steady_window": {
+      "from": "steady_window_start",
+      "to": "steady_window_end",
+      "firmware_ms": 20385,
+      "HAL_notifications": 0,
+      "recoveries": 0,
+      "REPORT_staged": 765,
+      "HELLO": 201,
+      "GRANT_completed": 951,
+      "epoch_unchanged": true
+    },
+    "post_startup_to_final": {
+      "from": "powered_window_end",
+      "to": "final_after_close",
+      "firmware_ms": 129625,
+      "HAL_notifications": 0,
+      "recoveries": 0,
+      "REPORT_staged": 4963,
+      "HELLO": 1283,
+      "GRANT_completed": 6051,
+      "epoch_unchanged": true
+    },
+    "close_window": {
+      "from": "pre_close_runtime",
+      "to": "final_after_close",
+      "firmware_ms": 22450,
+      "HAL_notifications": 0,
+      "recoveries": 0,
+      "REPORT_staged": 839,
+      "HELLO": 222,
+      "GRANT_completed": 1050,
+      "epoch_unchanged": true
+    }
+  },
+  "Hand": "Initial cal0/POSE at reference pitch-70.5deg. After authorized preparation cal1/NEUTRAL, reference near-2.6/-0.2deg,51samples,0restarts; post-Grant neutral and real REPORT progress verified; planned steady logs41/42Neutral plus1INVALID/DWELL, not continuous all-Neutral acceptance.",
+  "STM32_missing_power": "Operator explicitly confirmed missing logic power during controlled SWD failures. After power completion same SWD4MHz works; preserve failures, do not diagnose firmware/debug-auth defect.",
+  "root_assessment": {
+    "high_confidence": [
+      "No configured baud/parity/stop mismatch found; actual STM32 BRR0x8B at nominalPCLK16MHz,OVER16/8N1/AF7",
+      "Initial REPORT0 explained by explicit invalid Hand calibration; sensor/Grant/REPORT working after correct Neutral",
+      "HAL counters did increase, but no increase in observed steady windows",
+      "FE is STM32 receive-side notification, BridgeTX17->PA3"
+    ],
+    "medium_confidence": [
+      "Powered baseline HAL0/recovery0, then console-open/ESP boot window+50/+25; unchanged thereafter. Boot/console lifecycle is the leading trigger context."
+    ],
+    "not_proven": [
+      "Exact electrical FE cause or DTR/RTS/HUPCL reset mechanism",
+      "Prior undecodable console physical cause",
+      "Contact defect, absolute clock accuracy or actual Bridge UART2 bit waveform",
+      "D2 repeated-BUSY defect as cause"
+    ]
+  },
+  "final_timing": {
+    "HAL_max_ms": 5,
+    "TIMEBASE": 0,
+    "DWT_max_cycles": 80523,
+    "DWT_max_ms_nominal": 5.0326875,
+    "DWT_over_max": 6,
+    "limitation": "OPEN; not a Test A timing PASS; no deadline change"
+  },
+  "operations": {
+    "firmware_edits": 0,
+    "builds": 0,
+    "flashes": 0,
+    "V6": false,
+    "host_explicit_reset_commands": 0,
+    "operator_authorized_power_cycle_group": 1,
+    "operator_STM32_power_completion": 1,
+    "host_baud_changes_in_firmware": 0,
+    "host_scan": "Only115200 tried; stopped on readable logs. DTR/RTS false; boot events still observed; no TX bytes sent."
+  },
+  "authorization": "No ACK/ARM/RUN/motor action; all9 valid snapshots inhibited/unarmed/setpoints0. Historical Test A FAIL retained.",
+  "preservation": "205 source inputs,2029 protected files,23 historical profiles and old manifests unchanged; index empty",
+  "next_step": "Separate V5 functional VM-OFF task: initialize/settle console/calibration first, then establish stable UART counter baseline before local ACK; stop if new RX_HW errors. No firmware correction supported/implemented here."
+}

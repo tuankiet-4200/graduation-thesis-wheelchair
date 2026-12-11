@@ -1,9 +1,232 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 10/12/2026
+**Last updated:** 11/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current focus:** **M8 Software-First Checkpoint — CODE WRITTEN / HOST TESTED**;
-next priority M9 HAND/Bridge/STM32 integration with VM physically disconnected.
+**Current checkpoint:** **M9 M2 closure diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; no functional correction; hardware blocker still OPEN**.
+[M2 software closeout / reproduction / final diagnostic identities](docs/testing/M9_M2_BLOCKED_SOFTWARE_CLOSEOUT.md).
+ACK recovery clears blocked at144425; episode144535 is new. GL physical clean
+retirement does not atomically publish M2; guard10ms predates Work Budget.
+Archived D1 host reproduction with forced CLOCK_RETRY gives exact M2age11ms/
+physicalage3ms/ring1/parser27; normal closure reaches ARM_GATE. This is not proof
+of the MCU retry reason: old frozen evidence lacks post-ACK candidate/RC history.
+No policy/guard fix justified. M9-only read-only post-ACK episode/RC diagnostics
+prepared, original ACK80ms/RX32/Safety safe-points/4max5/STOP/Grant unchanged.
+New reproducer30 runs, ACK144, candidateON Demo60 and related normal+san suites
+PASS; one final isolated M9 build0errors/0warnings. Four critical object bodies
+byte-identical ACK D1. Final BIN33500bytes SHA4532bde4...8802de8; NOT FLASHED.
+2038 protected hashes/23 old configs/all old archive verifiers preserved; no
+board/serial/ST-LINK/reset/flash/operator action, no stage/commit/push,index empty.
+Next proposed single step: review then separate M2-D1 VM-OFF hardware diagnostic,
+not Motion integration. D2/startup framing/DWT/MOTOR-STARTUP-01 remain OPEN.
+
+**Previous hardware checkpoint:** **M9 ACK D1 hardware — ACK eligible/recovery COMMIT PASS to WAIT_NEUTRAL; subsequent M2 RX_BACKLOG blocks continuation; ARM_GATE NOT VERIFIED**.
+[D1 hardware closeout / frozen snapshots](docs/testing/M9_ACK_D1_HARDWARE_CLOSEOUT.md).
+One D1 flash/readback32368bytes matches a3b80710...0da161. Operator VM/wiring/
+power/Neutral/released buttons confirmed once; consoles open once. Baseline
+REPORT/Grant progress with HAL/recovery0. One K0 press/release:debounced/M2edge
+144424ms,mask0,basis_at144390/age34ms,prepare+commit144425ms,WAIT_NEUTRAL,
+epoch0250ee92f3bcf7f2→f3. No retry/cancel/API rejection; frozen double-read equal.
+Then first M2 RX_BACKLOG capture144546ms,blocked_at144535/age11ms versus current
+physical episode144543/age3ms,ring1/parser27. StateFAULT_LATCHED/RX_BACKLOG,
+epochf4; physical backlog counter/capture0 and UART recovery/HAL0. ACK80ms did
+not reject this D1 attempt; original V5 exact edge still unknown. Underlying
+M2 closure/blocked progress cause not established; no claim of durable ARM_GATE.
+Final HALmax5/TIMEBASE0,DWTmax79285/over-max0,inhibited/unarmed/outputs0.
+No Hand ARM/retry or code/build/new candidate. Captures closed;209 source/2035
+protected hashes/23profiles and all old manifests preserved,index empty,no
+stage/commit/push. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. One proposed
+next step: separate software-only M2 blocked/atomic closure reproduction after
+successful ACK,not Motion integration.
+
+**Previous software checkpoint:** **M9 ACK diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
+[ACK software closeout / diagnostic identities / hardware plan](docs/testing/M9_ACK_SOFTWARE_CLOSEOUT.md).
+V5 exact edge cause remains unconfirmed; no functional policy correction.
+Neutral basis is committed Grant issued_at,not staged/arrival/commit-now;80ms
+freshness already exists in M2. Host reproduces stale176 rejection despite fresh
+staging,valid recovery,STOP/session cancellation and expiry across commit retry.
+20normal-stream press phases recover in controlled host model,no auto-arm.
+Opt-in SF_ACK_DIAGNOSTICS only in M9:552-byte frozen edge/reject/prepare/retry/
+terminal/API-refusal snapshots plus debounced K0/staged-vs-committed anchors.
+6 related suites normal+ASan/UBSan and one isolated M9 D1 build PASS0errors/0warnings.
+32 feature-OFF ARM Safety text sections and2 atomic validate/publish functions
+even ON match V5; RX32/safe-points/4max5/80ms/Grant/STOP/HAL/main unchanged.
+D1 BIN a3b80710...0da161,32368bytes; no board/serial/ST-LINK/reset/flash/operator
+actions. V5 artifacts/evidence and2032 protected hashes/23old profiles preserved;
+209 D1 inputs archived,index empty,no stage/commit/push. Hardware root/ACK success
+not claimed. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. Stop software phase;
+one proposed next step: separate VM-OFF D1 hardware diagnostic with one K0 edge.
+
+**Previous checkpoint:** **M9 V5 functional retest — FAIL: one K0 input delivered, ACK recovery/ARM_GATE not achieved; stopped before Hand ARM**.
+[Functional retest closeout / raw evidence](docs/testing/M9_V5_FUNCTIONAL_RETEST_CLOSEOUT.md).
+Same V5 readback verified; consoles opened once/cal1Neutral/stable delta baseline.
+K0 presses1/releases1/API level deliveries2,rejected_context0.203 live samples
+allFAULT_LATCHED/GUARD,PROBE,command0,unarmed,epoch7b6a9b8377b291c5 unchanged;
+no committed recovery observed. No Hand press or ACK retry. Basis age~176ms in
+first held sample is an eligibility clue, not exact edge/rejection proof; next
+software-only review must distinguish gating from candidate/closure cancellation.
+Baseline→final REPORT+3710/Grant+5155,deltaHAL/recovery/TXfail/rejectedREPORT0;
+TIMEBASE/backlog/overflow0. Inhibited1/outputs0; HALmax5,DWTmax80735/over-max7
+unchanged and OPEN. ARM/RUN/four directions/bothSTOP/link-loss/reconnect NOT RUN.
+No firmware edit/build/V6/flash/reset; captures closed,old manifests/205 source/
+2029 protected hashes preserved,index empty. D2/startup framing/DWT/MOTOR-STARTUP-01
+OPEN. One proposed next step: separate software-only ACK eligibility/clean-cut/
+commit review using this evidence; no Motion integration yet.
+
+**Previous checkpoint:** **M9 V5 UART diagnostic — configurations/identities and observed steady REPORT link verified; boot-correlated FE electrical root cause OPEN**.
+[UART diagnostic closeout / raw evidence](docs/testing/M9_UART_LINK_DIAGNOSTIC.md).
+Same V5 readback c0a96544...89be6ea, no firmware edit/build/flash/V6. Console UART0
+and Bridge UART2 independently1152008N1; actual STM32 HSI/PCLK1 nominal16MHz,
+BRR0x8B,AF7/OVER16 correct. MAC/digest prefixes identify Hand/Bridge at stable
+by-paths; ttyUSB numbering changed after reconnect. Initial Hand cal0/POSE at
+reference-70.5deg explains REPORT0. Authorized power/contact/Neutral preparation
+restores cal1/Neutral; operator confirms missing STM32 logic power during failed
+SWD reads, then powers it and same SWD4MHz works. No firmware/debug-auth diagnosis
+from unpowered target. Console-open/ESP boot window adds50 HAL notifications/
+25 RX_HW recoveries; subsequent20385ms planned steady window adds765 REPORT/
+951 Grant with0 new errors/recovery. From post-startup to final129625ms counters
+stay50/25,REPORT+4963/Grant+6051; exact electrical/control-line trigger unproven.
+One INVALID/DWELL among42 steady classifier records; not all-Neutral continuity.
+Final HALmax5/TIMEBASE0/backlog0/overflow0,inhibited/unarmed/outputs0; DWTmax80523/
+over-max6 remains OPEN. No ACK/ARM/RUN/direction/STOP functional verification.
+Old manifests/205 source/2029 protected hashes preserved,index empty,captures
+closed. D2/MOTOR-STARTUP-01/DWT OPEN. One proposed next task: functional V5 VM-OFF
+with console/calibration settled before UART baseline/local ACK; not started here.
+
+**Previous checkpoint:** **M9 V5 functional integration VM-OFF — PRECONDITION FAIL / BLOCKED: UART FE/RX_HW recovery; stopped before ACK/ARM**.
+[Operator-approved decision / functional test record](docs/testing/M9_V5_FUNCTIONAL_INTEGRATION.md).
+Current V5 readback30996 bytes matches accepted c0a96544...89be6ea; no flash/reset.
+At ticks112555→136337, HAL error notifications1900→1950(last4/FE), recovery950→975,
+RX_HW causes+25, HELLO+224/Grant TC+1098,REPORT0. App active faults0 but latched
+state5/GUARD persists; epoch changes with recovery. Backlog/overflow/TIMEBASE0;
+HAL max5,DWT max78621/over-max0,inhibited/unarmed/outputs0. ESP console captures
+undecodable at115200; live Hand/Bridge identity/calibration/fresh Neutral not
+confirmed. Functional ACK/ARM/RUN/directions/both STOP/link-loss tests NOT RUN.
+No code/build/V6/reset/ACK retry; raw captures closed, all old manifests/205
+source hashes/2029 protected files preserved,index empty. One proposed next step:
+separate focused UART link/baud/clock/signal verification with existing V5.
+
+**Decision retained:**
+Recommendation A approved11/12: keep V5, allow functional ACK/ARM/RUN/directions/
+STOP/reconnect testing with VM physically disconnected and backend inhibited.
+Historical Test A remains FAIL; DWT timing limitation OPEN. No deadline/guard
+change, no powered motor acceptance. No mandatory repeat60s Test A; firmware
+TIMEBASE/backlog/unexpected recovery and authorization/output/STOP violations
+still stop affected testing. No firmware edits/rebuild/V6 or timing optimization.
+
+**Previous hardware checkpoint:** **M9 V5 hardware-only — FLASHED / IDENTITY VERIFIED; Test A FAIL — DWT Safety timing acceptance; no TIMEBASE observed**.
+[V5 hardware closeout / raw evidence](docs/testing/M9_V5_HARDWARE_CLOSEOUT.md).
+One STM32 V5 flash/readback30996 bytes matches accepted BIN SHA c0a96544...89be6ea.
+Hand/Bridge runtime identities match retained images; no ESP flash/intentional reset.
+REPORT327→2349 and Grant472→3291 across60641ms firmware; backlog/recovery/HAL/
+overflow0,high-water29. HAL maxSafety5ms,timefault0/missed0/first-deadline invalid,
+but DWT max81064 cycles at configured16MHz=5.0665ms,over-max1 at tick71153;
+runbook requires over-max0. Final passive evidence count2, same maximum; no
+TIMEBASE latch. Exact causative path/event timestamp unknown; sparse live SWD
+reads are non-atomic and may perturb execution. One INVALID/ACCEL among121
+classifier records, otherwise Neutral/cal1; no continuous all-Neutral acceptance.
+All9 snapshots inhibited/unarmed/outputs0,ACK0. Test B ACK/ARM/RUN/directions/
+release-STOP/link-loss NOT RUN. Captures closed; no source edit/rebuild/V6 or
+reset/ACK retry.205 source/2029 protected files,23 historical profiles and old
+archive manifests preserved. Index empty; no stage/commit/push. D2 and
+MOTOR-STARTUP-01 OPEN; no motor/Motion/M8/PI/startup changes. Stop for review;
+one proposed next step is a separate software-only review of V5 timing evidence.
+
+**Previous software checkpoint:** **M9 Safety timing V5 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
+[V5 software closeout / identities / timing assessment](docs/testing/M9_SAFETY_TIMING_SOFTWARE_CLOSEOUT.md).
+M9-only opt-in keeps RX32/one closing candidate, adds real Runtime safe-points
+before8-byte work groups/closing decode; no callbacks on empty RX, at most5/poll.
+Safety remains nominal4/max5ms; no fake Safety anchor, WB or deadline extension.
+Synthetic workload reproduces V4-like6ms crossing with feature OFF and max4ms
+with V5; genuine long units/slow dispatch still TIMEBASE, sustained RX still
+backlog.7 relevant suites normal+ASan/UBSan and isolated V5 build0errors/0warnings
+PASS. Phase/byte-offset first-deadline breadcrumbs added; physical source of
+V4's2.392ms gap is not proven. V5 has no MCU timing/hardware acceptance yet.
+23 historical profile blocks,2029 protected files and V2/V3/V4 evidence preserved;
+no board/serial/ST-LINK/reset/flash or operator hardware requests in this task.
+Runtime Foundation/HAL/IRQ/main/D2 bodies unchanged. D2/MOTOR-STARTUP-01 OPEN;
+no Motion/M8/PI/startup changes. Index empty, no stage/commit/push. Stop for review
+before a separate V5 VM-OFF hardware retest.
+
+**Previous hardware checkpoint:** **M9 V4 hardware-only — FLASHED / IDENTITY VERIFIED; TEST A FAIL — TIMEBASE**.
+[Hardware closeout / raw evidence](docs/testing/M9_V4_HARDWARE_CLOSEOUT.md).
+One STM32 V4 flash verified;30812-byte flash readback exactly matches accepted
+BIN SHA6155bca3...ce31510. Hand app digest verified/unchanged, one neutral
+calibration boot; Bridge runtime identity matches previous control image.
+Boot tick146 inhibited/unarmed/outputs0. First deadline at10709ms vs previous
+Safety10703:6ms >5ms, RT_TIME_DEADLINE16; observed at tick40943 with active
+TIMEBASE16+GUARD32,epoch0,inhibited1/output0. Real328 staged REPORT/472 Grant TC,
+backlog/recovery/HAL/overflow0,high-water25 within limited window; no60s valid
+REPORT acceptance. Test B ACK/ARM/RUN/directions/release-STOP/link-loss NOT RUN.
+Stopped before authorization; no source fix/rebuild/V5/reset-or-ACK retry.
+Captures closed;204 source hashes,2026 protected files and old evidence manifests
+preserved; index empty, no stage/commit/push. Next proposed single step: review
+the V4 first-deadline episode in a separate software-only task, not started here.
+MOTOR-STARTUP-01 and D2 remain OPEN; no motor/Motion/M8/PI/startup changes.
+
+**Previous software checkpoint:** **M9 RX32 software candidate — IMPLEMENTED / HOST TESTED / BUILT**.
+[Software closeout / identities / next hardware plan](docs/testing/M9_RX_BACKLOG_SOFTWARE_CLOSEOUT.md).
+M9_Comm_Physical alone selects bounded32 bytes/one closing candidate; historical
+profiles retain8. Seven relevant suites PASS normal+ASan/UBSan;8-vs32 matrix
+reproduces backlog at2ms/jitter with8 and closes with32; genuine unclosed stream
+still faults. No WB, protocol, Safety, cadence or D2 recovery change. One isolated
+V4 build0errors/0warnings, not flashed or hardware-tested.23 old profile blocks
+and2026 protected artifact/config/metadata hashes preserved. Software-only phase
+has no new board access, reset/flash or physical-input requests; captures closed.
+Earlier mixed-phase V2 captures backlog with HAL0/overflow0; V3 slice32 experiment
+records Safety6ms/TIMEBASE before any REPORT, so MCU timing acceptance remains
+OPEN. V4 does not establish hardware RX_BACKLOG resolution or full ACK/ARM/RUN.
+D2 and MOTOR-STARTUP-01 remain OPEN; no Motion/M8/PI/startup changes. Index empty;
+no stage/commit/push. Stop for operator review before a separate hardware task.
+
+**Previous closed hardware checkpoint:** **M9 Three-board hardware — PARTIAL; RX_BACKLOG blocks full authorization**.
+[Hardware closeout/raw evidence](docs/testing/M9_THREE_BOARD_HARDWARE_CLOSEOUT.md).
+Accepted3 firmware artifacts/configs/203 source hashes matched; flashed and tool-
+verified on MAC-identified Hand/Bridge and ST-LINK-identified STM32, no rebuild.
+Operator confirms VM disconnected/UART wiring; GPIO27 and K0/PE4 each measured
+released3.2V/pressed0V. Real MPU calibration/neutral REPORT and bidirectional
+HELLO/GRANT/RF/UART counter progress observed. Physical K0 clear reaches WAIT_NEUTRAL
+at tick1414172ms, followed by FAULT_LATCHED/RX_BACKLOG at next sample1414423ms;
+251ms is sample spacing, not measured response latency.1060 live samples retain
+inhibited1/motor_enabled0/setpoints0; no ARM/RUN or full motion-control PASS.
+Four-direction control, active release-STOP and dedicated held-boot/reconnect
+tests remain unverified. Final FAULT_LATCHED/RX_BACKLOG, GUARD32,unarmed/inhibited.
+Operator chose evidence-only closeout with current firmware; no source/profile
+fix, rebuild, further flash, stage/commit/push. Captures closed.
+[Read-only runtime trace](docs/testing/M9_DEMO_RUNTIME_TRACE.md) confirms
+M9_Comm_Physical inherits simplified Demo_Comm D3.2, with no linked WB engine;
+RX bounded slicing/backlog/recovery remain. No evidence proves D2 BUSY caused
+the M9 backlog. No fix/rebuild/flash authorized in that trace. Any next fix must
+target this actual Demo path before repeating VM-OFF authorization.
+D2 remains OPEN; not established as the cause of every backlog/recovery.
+
+**Previous software checkpoint:** **M9 Physical Hand input / STM32 local ACK — IMPLEMENTED / HOST TESTED / BUILT**;
+[implementation/evidence/three-board runbook](docs/testing/M9_PHYSICAL_INPUT_ACK.md).
+Operator confirms Hand GPIO27 momentary NO active-low and K0/PE4 active-low
+continuity. Both bindings use internal pull-up; external Hand10k not confirmed
+installed, powered input voltages remain hardware-test pending. NEED_RELEASE /
+RELEASED / HELD,20ms qualification, first raw HIGH stops immediately; current-Grant
+ARM edge cannot migrate to another Grant/session. PE4 polling is main-only through
+existing ACK API in isolated `M9_Comm_Physical`, with permanent output inhibition.
+13 focused suites normal+ASan/UBSan PASS; Hand/Bridge ESP-IDF5.4.1 builds and one
+isolated STM32 communication build PASS.23 old XML configuration blocks and2005
+artifact/config files remain unchanged. No flash/reset, hardware or motor test.
+Next: operator three-board VM-OFF input/authorization/STOP/recovery verification.
+ACK during active Grant can cause existing UART cancellation/recovery/session GUARD;
+held ACK is never retried automatically. D2/RX_BACKLOG stability remains open.
+
+**Previous M9 software checkpoint:** Hand control input / RF profiles,
+[original report](docs/testing/M9_HAND_CONTROL_INPUT_RF.md), before physical binding.
+Real MPU6050/classifier feeds existing Hand Policy through a separate synchronized
+mailbox with post-Grant acquisition and session-neutral barriers. New isolated
+Hand/Bridge `sdkconfig.m9_hand_control` profiles use existing fixed-channel6 RF
+policy and confirmed peer/UART mapping; AP/UDP/observation are OFF.11 focused host
+suites PASS normal+ASan/UBSan; new adapter8groups/808checks per mode; both ESP-IDF5.4.1
+esp32 builds exit0. That earlier profile keeps ARM/enable false; its accepted
+artifacts/evidence remain preserved. New physical-input builds use separate
+`build/m9_physical_inputs` directories and the opt-in button overlay. No STM32
+Motion integration or full RF control Hardware PASS follows from either build.
+
+**Previous checkpoint:** **M8 Software-First — CODE WRITTEN / HOST TESTED**.
 [M8 closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md): portable Sensor Measurement
 and Obstacle Monitor cores complete offline; 14 groups/539 and22 groups/639 checks
 per mode PASS, normal + ASan/UBSan; Motion Monitor16/2600 and Control25/22132

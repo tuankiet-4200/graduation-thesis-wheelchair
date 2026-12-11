@@ -1,0 +1,250 @@
+--- ACK_D1/firmware/stm32_controller/.cproject
++++ M2_D1/firmware/stm32_controller/.cproject
+@@ -500,6 +500,7 @@
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
+ 								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++								<listOptionValue builtIn="false" value="STM32_M9_M2_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+@@ -522,6 +523,7 @@
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
+ 								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++								<listOptionValue builtIn="false" value="STM32_M9_M2_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+@@ -553,6 +555,7 @@
+ 								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
+ 								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
+ 								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++								<listOptionValue builtIn="false" value="STM32_M9_M2_DIAGNOSTICS=1"/>
+ 									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
+ 									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
+ </option>
+--- ACK_D1/firmware/stm32_controller/Core/Inc/grant_link.h
++++ M2_D1/firmware/stm32_controller/Core/Inc/grant_link.h
+@@ -63,6 +63,32 @@
+ #endif
+ #endif
+ 
++#if STM32_M9_M2_DIAGNOSTICS
++/* Main-only observations AFTER the first committed ACK. No permission inputs,
++ * no hooks inside atomic validate/publish, no saved cut usable for commit.
++ * Native reads are non-atomic while live; frozen valid is published last. */
++typedef enum { M9_M2_PREFIX, M9_M2_RX, M9_M2_POST, M9_M2_CLOSE, M9_M2_FAULT } m9_m2_stage_t;
++typedef struct {
++    uint32_t at_ms, stage, state, phase, reason, faults;
++    uint32_t blocked_at, physical_since, flags, cursor, generation, parser_used;
++    uint32_t staged, committed, rollbacks, rc_reason, commit_check, last_ut;
++    uint32_t epoch_lo, epoch_hi, candidate_epoch_lo, candidate_epoch_hi, candidate_seq;
++    uint32_t candidate_command, candidate_flags;
++} m9_m2_snapshot_t;
++typedef struct {
++    uint32_t valid, blocked_at, clean_observations, last_clean_ms;
++    uint32_t rx_yields, post_dirty, close_attempts, close_ok;
++    uint32_t rc_reason_counts[14]; /* rc_reason_t RC_IDLE..RC_MODE */
++    m9_m2_snapshot_t start, first_retry, last_retry, terminal;
++} m9_m2_episode_t;
++typedef struct {
++    uint32_t version, tracking, frozen, episodes, retired;
++    uint32_t last_retired_at, last_retired_stage;
++    m9_m2_episode_t episode;
++} m9_m2_diag_t;
++extern volatile m9_m2_diag_t g_m9_m2_diag;
++#endif
++
+ /* M3.3B observation only. No ACK/ARM/debugger command inputs. */
+ typedef struct {
+     uint32_t polls, safety_ticks, offers, queued, starts, completions, failures;
+--- ACK_D1/firmware/stm32_controller/Core/Inc/runtime_profile.h
++++ M2_D1/firmware/stm32_controller/Core/Inc/runtime_profile.h
+@@ -8,6 +8,15 @@
+ #endif
+ #ifndef STM32_M9_RX_CHECKPOINTS
+ #define STM32_M9_RX_CHECKPOINTS 0
++#endif
++#ifndef STM32_M9_M2_DIAGNOSTICS
++#define STM32_M9_M2_DIAGNOSTICS 0
++#endif
++#if STM32_M9_M2_DIAGNOSTICS != 0 && STM32_M9_M2_DIAGNOSTICS != 1
++#error M9_M2_diagnostics_must_be_0_or_1
++#endif
++#if STM32_M9_M2_DIAGNOSTICS && (!STM32_DEMO_RUNTIME || !STM32_M9_LOCAL_ACK || !SF_ACK_DIAGNOSTICS)
++#error M9_M2_diagnostics_require_M9_ACK_diagnostics
+ #endif
+ #ifndef SF_ACK_DIAGNOSTICS
+ #define SF_ACK_DIAGNOSTICS 0
+--- ACK_D1/firmware/stm32_controller/Core/Src/grant_link.c
++++ M2_D1/firmware/stm32_controller/Core/Src/grant_link.c
+@@ -11,6 +11,92 @@
+ {
+     return g->uart->port.now_ms(g->uart->port.context);
+ }
++
++#if STM32_M9_M2_DIAGNOSTICS
++volatile m9_m2_diag_t g_m9_m2_diag;
++static m9_m2_snapshot_t m2_snapshot(grant_link_t *g, m9_m2_stage_t stage,
++                                   ut_rx_cut_t cut, uint32_t now)
++{
++    const safety_fsm_t *f=g->safety;
++    const sf_core_t *c=sf_current_const(f);
++    m9_m2_snapshot_t s={.at_ms=now,.stage=(uint32_t)stage,.state=(uint32_t)c->state,
++        .phase=c->grants.phase,.reason=(uint32_t)c->reason,.faults=f->active_faults,
++        .blocked_at=f->blocked_at,.physical_since=g->rx_backlog_since,
++        .flags=(cut.bytes_pending?1u:0u)|(cut.parser_partial?2u:0u)|
++            (cut.discard_partial?4u:0u)|(cut.active_fault?8u:0u)|(cut.ready?16u:0u)|
++            (cut.offline?32u:0u)|(g->rx_backlog_active?64u:0u)|
++            (f->blocked?128u:0u)|(f->batch_open?256u:0u)|(f->batch_restricted?512u:0u)|
++            (f->prepared?1024u:0u)|(f->ack_pending?2048u:0u),
++        .cursor=cut.cursor,.generation=cut.generation,.parser_used=(uint32_t)g->uart->parser.used,
++        .staged=(uint32_t)f->staged_count,.committed=f->committed,.rollbacks=f->rollbacks,
++        .rc_reason=(uint32_t)g->status.commit.reason,.commit_check=(uint32_t)g->commit.check,
++        .last_ut=(uint32_t)g->status.last_ut,.epoch_lo=(uint32_t)c->grants.epoch,
++        .epoch_hi=(uint32_t)(c->grants.epoch>>32)};
++    if (f->staged_count!=0) {
++        const proto_packet_t *p=&f->staged[0];
++        s.candidate_epoch_lo=(uint32_t)p->epoch;
++        s.candidate_epoch_hi=(uint32_t)(p->epoch>>32);
++        s.candidate_seq=p->seq; s.candidate_command=p->body.report.command_id;
++        s.candidate_flags=p->body.report.flags;
++    }
++    return s;
++}
++static void m2_observe(grant_link_t *g, m9_m2_stage_t stage, ut_rx_cut_t cut, uint32_t now)
++{
++    volatile m9_m2_diag_t *d=&g_m9_m2_diag;
++    if (d->frozen || g_sf_ack_diag.recoveries_committed==0) return;
++    d->version=1; d->tracking=1;
++    volatile m9_m2_episode_t *e=&d->episode;
++    if (!g->safety->blocked) {
++        if (e->valid) {
++            /* Publication has already retired the REAL M2 episode. Record
++             * that successful closing attempt before retiring this trace. */
++            if (stage==M9_M2_CLOSE) {
++                uint32_t reason=(uint32_t)g->status.commit.reason;
++                ++e->close_attempts;
++                if (reason<14u) ++e->rc_reason_counts[reason];
++                if (reason==RC_ACCEPTED) ++e->close_ok;
++            }
++            e->terminal=m2_snapshot(g,stage,cut,now);
++            ++d->retired; d->last_retired_at=now; d->last_retired_stage=(uint32_t)stage;
++            e->valid=0;
++        }
++        return;
++    }
++    if (!e->valid || e->blocked_at!=g->safety->blocked_at) {
++        *e=(m9_m2_episode_t){.blocked_at=g->safety->blocked_at};
++        e->start=m2_snapshot(g,stage,cut,now); e->valid=1; ++d->episodes;
++    }
++    if (stage==M9_M2_RX) {
++        if (g->status.last_ut==UT_POLL_YIELD) ++e->rx_yields;
++        if (cut.ready && !cut.offline && !cut.active_fault && !cut.bytes_pending &&
++            !cut.parser_partial && !cut.discard_partial) {
++            ++e->clean_observations; e->last_clean_ms=now;
++        }
++    }
++    if (stage==M9_M2_POST && (cut.bytes_pending || cut.parser_partial || cut.discard_partial))
++        ++e->post_dirty;
++    if (stage==M9_M2_CLOSE) {
++        ++e->close_attempts;
++        uint32_t reason=(uint32_t)g->status.commit.reason;
++        if (reason<14u) ++e->rc_reason_counts[reason];
++        if (reason==RC_ACCEPTED) ++e->close_ok;
++        else {
++            m9_m2_snapshot_t s=m2_snapshot(g,stage,cut,now);
++            if (e->close_attempts==1u) e->first_retry=s;
++            e->last_retry=s;
++        }
++    }
++    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG) {
++        e->terminal=m2_snapshot(g,stage,cut,now);
++        atomic_thread_fence(memory_order_release);
++        d->frozen=1; /* Immutable evidence, never read by permission code. */
++    }
++}
++#define M2_OBSERVE(g,stage,cut,now) m2_observe(g,stage,cut,now)
++#else
++#define M2_OBSERVE(g,stage,cut,now) ((void)0)
++#endif
+ 
+ #if STM32_M9_LOCAL_ACK
+ volatile m9_rx_diag_t g_m9_rx_diag;
+@@ -30,8 +116,10 @@
+ }
+ static void m9_rx_m2(grant_link_t *g)
+ {
+-    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG)
++    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG) {
++        M2_OBSERVE(g,M9_M2_FAULT,ut_rx_cut(g->uart),clock_now(g));
+         m9_rx_fault(g,&g_m9_rx_diag.m2);
++    }
+ }
+ #endif
+ 
+@@ -635,6 +723,7 @@
+     uint32_t now=clock_now(g);
+     observe_rx_backlog(g,cut,now);
+     note_obstruction(g,cut,now);
++    M2_OBSERVE(g,M9_M2_PREFIX,cut,now);
+ #if STM32_M9_RX_CHECKPOINTS
+     rx_service_t service={g,checkpoint};
+     g_m9_rx_diag.timing_phase=M9_PHASE_RX_WORK;
+@@ -642,6 +731,7 @@
+ #else
+     g->status.last_ut=ut_poll_with_final_cut(g->uart,now,UT_RX_SLICE_BYTES,&final_cut);
+ #endif
++    M2_OBSERVE(g,M9_M2_RX,final_cut,clock_now(g));
+ #if STM32_M9_LOCAL_ACK
+     uint32_t duration=diag_clock?g->uart->commit_cycles(g->uart->port.context)-diag_cycles:0;
+     if (duration>g_m9_rx_diag.max_poll_cycles) g_m9_rx_diag.max_poll_cycles=duration;
+@@ -657,6 +747,7 @@
+     checkpoint(); /* No borrowed frame or prepared bank exists here. */
+     drain_events(g); cut=health(g,0); now=clock_now(g);
+     note_obstruction(g,cut,now); backlog(g,cut,now);
++    M2_OBSERVE(g,M9_M2_POST,cut,now);
+     publish_observation(g,cut);
+     if (g->status.last_ut!=UT_POLL_DONE || !clean_rx_cut(cut)) return;
+     sf_result_t closed=SF_OK;
+@@ -667,6 +758,7 @@
+ #endif
+         closed=rc_prepare(&g->commit);
+         if (closed==SF_OK) closed=rc_commit(&g->commit);
++        M2_OBSERVE(g,M9_M2_CLOSE,ut_rx_cut(g->uart),clock_now(g));
+ #if STM32_M9_LOCAL_ACK
+         if (closed==SF_OK) ++g_m9_rx_diag.closure_ok;
+         else ++g_m9_rx_diag.closure_retry;
+--- ACK_D1/firmware/stm32_controller/Core/Src/stm32_runtime.c
++++ M2_D1/firmware/stm32_controller/Core/Src/stm32_runtime.c
+@@ -13,7 +13,9 @@
+ #define rng_handle hrng
+ static bool platform_initialized;
+ volatile stm32_runtime_status_t g_stm32_runtime_status;
+-#if SF_ACK_DIAGNOSTICS
++#if STM32_M9_M2_DIAGNOSTICS
++const char g_stm32_runtime_build_tag[]="M9_M2_CLOSURE_DIAGNOSTIC_VM_OFF_D1";
++#elif SF_ACK_DIAGNOSTICS
+ const char g_stm32_runtime_build_tag[]="M9_ACK_EDGE_DIAGNOSTIC_VM_OFF_D1";
+ #elif STM32_M9_RX_CHECKPOINTS
+ const char g_stm32_runtime_build_tag[]="M9_RX32_SAFETY_CHECKPOINT_VM_OFF_V5";
+--- ACK_D1/tests/demo_runtime/check_profile.py
++++ M2_D1/tests/demo_runtime/check_profile.py
+@@ -65,3 +65,16 @@
+                        input='#include "runtime_profile.h"\n', text=True, capture_output=True)
+     assert p.returncode != 0 and "ACK_diagnostics" in p.stderr
+ print("PASS ACK diagnostic opt-in isolated to inhibited M9; historical profiles OFF")
++
++assert values.count("STM32_M9_M2_DIAGNOSTICS=1") == 3
++for c in configs:
++    if c is not m9:
++        assert not any(v.get("value", "").startswith("STM32_M9_M2_DIAGNOSTICS=")
++                       for v in c.findall(".//listOptionValue"))
++for flags in (["-DSTM32_M9_M2_DIAGNOSTICS=1"],
++              ["-DSTM32_M9_M2_DIAGNOSTICS=1", "-DSTM32_DEMO_RUNTIME=1", "-DSTM32_M9_LOCAL_ACK=1"],
++              ["-DSTM32_M9_M2_DIAGNOSTICS=2"]):
++    p = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(core / "Inc"), *flags],
++                       input='#include "runtime_profile.h"\n', text=True, capture_output=True)
++    assert p.returncode != 0 and "M9_M2_diagnostics" in p.stderr
++print("PASS M2 closure diagnostic opt-in requires M9 Demo + ACK diagnostics; 23 profiles OFF")

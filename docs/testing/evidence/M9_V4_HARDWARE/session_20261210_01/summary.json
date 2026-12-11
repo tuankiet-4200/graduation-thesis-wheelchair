@@ -1,0 +1,150 @@
+{
+  "closed_utc": "2026-12-10T16:03:13.341902+00:00",
+  "verdict": "V4 FLASHED / IDENTITY VERIFIED; TEST A FAIL — TIMEBASE; TEST B NOT RUN",
+  "firmware": {
+    "profile": "M9_Comm_Physical",
+    "errors": 0,
+    "warnings": 0,
+    "tag": "M9_RX32_SW_CANDIDATE_VM_OFF_V4",
+    "artifacts": [
+      {
+        "path": "firmware/stm32_controller/build/m9_rx_backlog/software_candidate_v4/STM32_GPIO_Register_M9_Comm_Physical.elf",
+        "bytes": 1368176,
+        "sha256": "f6f7283bda338bed6376d48b35d408483c4ce5e310bfea0d7d01f3e958c8eb78"
+      },
+      {
+        "path": "firmware/stm32_controller/build/m9_rx_backlog/software_candidate_v4/STM32_GPIO_Register_M9_Comm_Physical.bin",
+        "bytes": 30812,
+        "sha256": "6155bca3a712c010c1eca9d6247b3f0c07b0baf1094773ebb0187ac0bce31510"
+      },
+      {
+        "path": "firmware/stm32_controller/build/m9_rx_backlog/software_candidate_v4/STM32_GPIO_Register_M9_Comm_Physical.map",
+        "bytes": 396434,
+        "sha256": "1341cea5e5716b2526d4725f0e97951ba9932ef57f2183bcf697248a5dc1a142"
+      }
+    ],
+    "symbols_present": [
+      "gl_demo_poll",
+      "m9_local_ack_poll",
+      "g_m9_rx_diag",
+      "ut_poll_with_final_cut",
+      "sf_ack_input"
+    ],
+    "symbols_absent": [
+      "wb_begin",
+      "wb_end",
+      "gl_poll",
+      "stm32_app_runtime_uart_continue"
+    ]
+  },
+  "STM32_flash_count": 1,
+  "STM32_reset_commands_after_fault": 0,
+  "new_builds": 0,
+  "firmware_source_edits": 0,
+  "V5_created": false,
+  "operator_confirmation": {
+    "source": "user reply this hardware-only task",
+    "raw": "Đúng tất cả, cho phép flash STM32 V4 và hardware test",
+    "VM_physically_disconnected": true,
+    "UART_PA2_to_G16_G17_to_PA3": true,
+    "common_GND": true,
+    "Hand_K0_released": true,
+    "boards_connected": true
+  },
+  "identity": {
+    "Hand": "verify_flash app digest matched; MAC38:18:2b:2e:e9:d4; boot ELF prefix927c1c338",
+    "Bridge": "runtime boot ELF prefix3fbcb8bbc, project/SDK/MAC38:3e:51:cb:11:dc matched previous identity; no full flash readback",
+    "STM32": "V4 tag and exact30812-byte BIN readback SHA6155bca3a712c010c1eca9d6247b3f0c07b0baf1094773ebb0187ac0bce31510"
+  },
+  "Test_A": {
+    "status": "FAIL",
+    "reason": "RT_TIME_DEADLINE16 / SF_FAULT_TIMEBASE16 at firmware tick10709ms; interval6ms >5ms",
+    "minimum_60s_valid_REPORT_window_completed": false,
+    "first_fault_firmware_ms": 10709,
+    "observed_at_snapshot_firmware_ms": 40943,
+    "REPORT_staged": 328,
+    "REPORT_rejected": 1,
+    "GRANT_TX_TC": 472,
+    "backlog_events": 0,
+    "physical_capture_valid": 0,
+    "M2_capture_valid": 0,
+    "recoveries": 0,
+    "HAL_errors": 0,
+    "overflow": 0,
+    "rx_high_water": 25,
+    "max_entry_pending": 22,
+    "max_slice_bytes": 31,
+    "first_deadline": {
+      "valid": 1,
+      "fault_bits": 16,
+      "safety_interval_ms": 6,
+      "last_safety_tick_ms": 10703,
+      "now_ms": 10709,
+      "poll_delta_ms": 3,
+      "poll_delta_cycles": 38267,
+      "safety_delta_cycles": 91116,
+      "now_cycles": 731584408,
+      "last_safety_cycles": 731493292,
+      "period_ms": 4,
+      "deadline_ms": 5,
+      "poll_number": 31151,
+      "safety_runs_before": 2658,
+      "words_read": 3,
+      "debug_attached": 0
+    },
+    "final_observed_app": {
+      "tick_ms": 40943,
+      "state": 5,
+      "reason": 15,
+      "faults": 48,
+      "epoch": "0x0",
+      "armed": 0,
+      "motor_enabled": 0,
+      "left": 0,
+      "right": 0,
+      "inhibited": 1,
+      "permit": 0
+    },
+    "limits": "Limited pre-fault window; no continuous healthy60s run and no hardware RX_BACKLOG resolution claim"
+  },
+  "Test_B": {
+    "ACK": "NOT RUN",
+    "ARM_GATE_ARM_RUN": "NOT RUN",
+    "four_directions": "NOT RUN",
+    "release_to_STOP": "NOT RUN",
+    "link_loss_reconnect": "NOT RUN",
+    "reason": "Test A timing gate failed; no ACK/reset retry to bypass"
+  },
+  "pass_observations": [
+    "Artifact/readback identity",
+    "Boot and fault snapshot output inhibition/zero/unarmed",
+    "Hand calibration cal1 neutral,51 samples,0 restarts",
+    "Bidirectional GRANT/REPORT counters progress before timing fault"
+  ],
+  "other_events": [
+    "Bridge fault3/SW_CPU_RESET co-occurred with STM32 flash; raw retained, no physical root-cause claim",
+    "Hand automatic watchdog STOP1 after grants cease; not a physical release-to-STOP test",
+    "Initial Hand console undecodable stream retained; one verify/calibration boot, no flash image change"
+  ],
+  "boot_snapshot": "boot_snapshot.json",
+  "fault_snapshot": "test_A_check01.json",
+  "final_ring": {
+    "source": "stm32_final_identity.txt",
+    "address": "V4 transport symbol0x20001438 + head offset2208, layout verified",
+    "head": 39829,
+    "tail": 39829,
+    "generation": 1,
+    "occupancy": 0,
+    "observation": "one live native head/tail block; not a packet-level atomic trace"
+  },
+  "source_inputs_verified_unchanged": 204,
+  "protected_artifact_config_metadata_verified_unchanged": 2026,
+  "historical_evidence_integrity": "original2210 files and prior V2/V3/software manifests PASS",
+  "source_preservation_manifest": "../../M9_RX_BACKLOG/software_20261210_02/verification.json",
+  "git": {
+    "branch": "feature/demo-runtime",
+    "head": "9cb448cf9207a9c22be73265051849882dacc8c2",
+    "index_empty": true
+  },
+  "next_step": "Review one focused software-only task for the V4 first-deadline episode at10709ms before any further hardware retest; not executed here"
+}

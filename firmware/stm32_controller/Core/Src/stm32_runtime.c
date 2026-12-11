@@ -13,7 +13,15 @@ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use.
 #define rng_handle hrng
 static bool platform_initialized;
 volatile stm32_runtime_status_t g_stm32_runtime_status;
-#if STM32_DEMO_RUNTIME
+#if STM32_M9_M2_DIAGNOSTICS
+const char g_stm32_runtime_build_tag[]="M9_M2_CLOSURE_DIAGNOSTIC_VM_OFF_D1";
+#elif SF_ACK_DIAGNOSTICS
+const char g_stm32_runtime_build_tag[]="M9_ACK_EDGE_DIAGNOSTIC_VM_OFF_D1";
+#elif STM32_M9_RX_CHECKPOINTS
+const char g_stm32_runtime_build_tag[]="M9_RX32_SAFETY_CHECKPOINT_VM_OFF_V5";
+#elif STM32_M9_LOCAL_ACK
+const char g_stm32_runtime_build_tag[]="M9_RX32_SW_CANDIDATE_VM_OFF_V4";
+#elif STM32_DEMO_RUNTIME
 const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_RECOVERY_MOCK_D3_2_V1";
 #else
 const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
@@ -48,6 +56,11 @@ static void publish_scheduler(void)
 static void freeze_first_work(bool first_pending)
 {
     if (first_pending && runtime.status.first_deadline.valid!=0) {
+#if STM32_M9_RX_CHECKPOINTS
+        g_m9_rx_diag.first_deadline_phase=g_m9_rx_diag.timing_phase;
+        g_m9_rx_diag.first_deadline_rx_bytes=g_m9_rx_diag.rx_checkpoint_bytes;
+        g_m9_rx_diag.first_deadline_rx_checkpoints=g_m9_rx_diag.rx_checkpoints;
+#endif
         g_stm32_runtime_status.first_deadline_work=g_stm32_runtime_status.work;
         UP_CALL(up_freeze(runtime.status.first_deadline.now_ms,runtime.status.first_deadline.now_cycles));
     }

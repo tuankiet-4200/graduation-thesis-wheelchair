@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+    "/home/kietnt/esp/esp-idf/components/esptool_py/esptool/esptool.py",
+    "--chip",
+    "esp32",
+    "--port",
+    "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "--baud",
+    "115200",
+    "--after",
+    "no_reset",
+    "verify_flash",
+    "0x10000",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/m9_physical_inputs/wheelchair_hand_m4_2a.bin"
+  ],
+  "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+  "started_utc": "2026-12-10T15:56:03.201928+00:00",
+  "elapsed_s": 2.748754956999619,
+  "exit_code": 0,
+  "sha256": "e32eedb372237713281285363a2550fdcb7e564268db23541f488085d2a164b9"
+}

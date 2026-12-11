@@ -1,0 +1,30 @@
+{
+  "root_cause": "V5 exact edge/reject/commit cause remains unconfirmed; this is diagnostic only",
+  "V5_hardware_basis": "First held sample176ms is not exact debounced edge; no new UART/TIMEBASE/backlog; rejection vs cancellation unresolved",
+  "host_stale176": "Fresh neutral staged while prior live basis176ms; rising edge rejected mask160=NEUTRAL_STALE|BASIS_STALE. Later neutral commit does not replay held ACK.",
+  "host_stream": "20phase offsets normal+sanitizers, diagnostics ON/OFF; all reach WAIT_ARM without ARM/motion in this controlled fake-time model. Does not prove MCU cost/cadence.",
+  "candidate_retries": "Pending SysTick injected as fake atomic clock retry; fresh candidate later commits, expired candidate remains FAULT. This is synthetic, not identification of V5 physical cause.",
+  "V5_BIN": {
+    "path": "firmware/stm32_controller/build/m9_timing/software_candidate_v5/STM32_GPIO_Register_M9_Comm_Physical.bin",
+    "bytes": 30996,
+    "sha256": "c0a9654444fa925e8bdf9f8fb8fc7efae7d72bbaddd727ccacb36fdfe89be6ea"
+  },
+  "D1_BIN": {
+    "path": "firmware/stm32_controller/build/m9_ack/software_ack_diag_d1/STM32_GPIO_Register_M9_Comm_Physical.bin",
+    "bytes": 32368,
+    "sha256": "a3b807106ecc80873383c4e9fa405b696b3d287d391dbb4545adcf28a40da161"
+  },
+  "flash_bytes_added": 1372,
+  "sf_ack_diag_bytes": 552,
+  "FSM_bytes": 2056,
+  "diagnostic_location": "0x20001fc0 for this ELF only; derive from ELF for hardware task",
+  "flags_unchanged": [
+    "UT_RX_SLICE_BYTES=32",
+    "STM32_M9_RX_CHECKPOINTS=1",
+    "period4ms/max5ms",
+    "backlog10ms",
+    "GE_TTL_MS80",
+    "STOP/session/fault recovery guards"
+  ],
+  "critical_proof": "codecheck.json:32 feature-OFF ARM text sections identical; validate/publish identical even ON"
+}

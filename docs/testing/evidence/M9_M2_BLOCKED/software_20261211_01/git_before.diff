@@ -1,0 +1,1989 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 1679573..c9dd376 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,9 +1,215 @@
+ # GRADUATION THESIS — PROJECT STATUS
+ 
+-**Last updated:** 10/12/2026
++**Last updated:** 11/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+-**Current focus:** **M8 Software-First Checkpoint — CODE WRITTEN / HOST TESTED**;
+-next priority M9 HAND/Bridge/STM32 integration with VM physically disconnected.
++**Current checkpoint:** **M9 ACK D1 hardware — ACK eligible/recovery COMMIT PASS to WAIT_NEUTRAL; subsequent M2 RX_BACKLOG blocks continuation; ARM_GATE NOT VERIFIED**.
++[D1 hardware closeout / frozen snapshots](docs/testing/M9_ACK_D1_HARDWARE_CLOSEOUT.md).
++One D1 flash/readback32368bytes matches a3b80710...0da161. Operator VM/wiring/
++power/Neutral/released buttons confirmed once; consoles open once. Baseline
++REPORT/Grant progress with HAL/recovery0. One K0 press/release:debounced/M2edge
++144424ms,mask0,basis_at144390/age34ms,prepare+commit144425ms,WAIT_NEUTRAL,
++epoch0250ee92f3bcf7f2→f3. No retry/cancel/API rejection; frozen double-read equal.
++Then first M2 RX_BACKLOG capture144546ms,blocked_at144535/age11ms versus current
++physical episode144543/age3ms,ring1/parser27. StateFAULT_LATCHED/RX_BACKLOG,
++epochf4; physical backlog counter/capture0 and UART recovery/HAL0. ACK80ms did
++not reject this D1 attempt; original V5 exact edge still unknown. Underlying
++M2 closure/blocked progress cause not established; no claim of durable ARM_GATE.
++Final HALmax5/TIMEBASE0,DWTmax79285/over-max0,inhibited/unarmed/outputs0.
++No Hand ARM/retry or code/build/new candidate. Captures closed;209 source/2035
++protected hashes/23profiles and all old manifests preserved,index empty,no
++stage/commit/push. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. One proposed
++next step: separate software-only M2 blocked/atomic closure reproduction after
++successful ACK,not Motion integration.
++
++**Previous software checkpoint:** **M9 ACK diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
++[ACK software closeout / diagnostic identities / hardware plan](docs/testing/M9_ACK_SOFTWARE_CLOSEOUT.md).
++V5 exact edge cause remains unconfirmed; no functional policy correction.
++Neutral basis is committed Grant issued_at,not staged/arrival/commit-now;80ms
++freshness already exists in M2. Host reproduces stale176 rejection despite fresh
++staging,valid recovery,STOP/session cancellation and expiry across commit retry.
++20normal-stream press phases recover in controlled host model,no auto-arm.
++Opt-in SF_ACK_DIAGNOSTICS only in M9:552-byte frozen edge/reject/prepare/retry/
++terminal/API-refusal snapshots plus debounced K0/staged-vs-committed anchors.
++6 related suites normal+ASan/UBSan and one isolated M9 D1 build PASS0errors/0warnings.
++32 feature-OFF ARM Safety text sections and2 atomic validate/publish functions
++even ON match V5; RX32/safe-points/4max5/80ms/Grant/STOP/HAL/main unchanged.
++D1 BIN a3b80710...0da161,32368bytes; no board/serial/ST-LINK/reset/flash/operator
++actions. V5 artifacts/evidence and2032 protected hashes/23old profiles preserved;
++209 D1 inputs archived,index empty,no stage/commit/push. Hardware root/ACK success
++not claimed. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. Stop software phase;
++one proposed next step: separate VM-OFF D1 hardware diagnostic with one K0 edge.
++
++**Previous checkpoint:** **M9 V5 functional retest — FAIL: one K0 input delivered, ACK recovery/ARM_GATE not achieved; stopped before Hand ARM**.
++[Functional retest closeout / raw evidence](docs/testing/M9_V5_FUNCTIONAL_RETEST_CLOSEOUT.md).
++Same V5 readback verified; consoles opened once/cal1Neutral/stable delta baseline.
++K0 presses1/releases1/API level deliveries2,rejected_context0.203 live samples
++allFAULT_LATCHED/GUARD,PROBE,command0,unarmed,epoch7b6a9b8377b291c5 unchanged;
++no committed recovery observed. No Hand press or ACK retry. Basis age~176ms in
++first held sample is an eligibility clue, not exact edge/rejection proof; next
++software-only review must distinguish gating from candidate/closure cancellation.
++Baseline→final REPORT+3710/Grant+5155,deltaHAL/recovery/TXfail/rejectedREPORT0;
++TIMEBASE/backlog/overflow0. Inhibited1/outputs0; HALmax5,DWTmax80735/over-max7
++unchanged and OPEN. ARM/RUN/four directions/bothSTOP/link-loss/reconnect NOT RUN.
++No firmware edit/build/V6/flash/reset; captures closed,old manifests/205 source/
++2029 protected hashes preserved,index empty. D2/startup framing/DWT/MOTOR-STARTUP-01
++OPEN. One proposed next step: separate software-only ACK eligibility/clean-cut/
++commit review using this evidence; no Motion integration yet.
++
++**Previous checkpoint:** **M9 V5 UART diagnostic — configurations/identities and observed steady REPORT link verified; boot-correlated FE electrical root cause OPEN**.
++[UART diagnostic closeout / raw evidence](docs/testing/M9_UART_LINK_DIAGNOSTIC.md).
++Same V5 readback c0a96544...89be6ea, no firmware edit/build/flash/V6. Console UART0
++and Bridge UART2 independently1152008N1; actual STM32 HSI/PCLK1 nominal16MHz,
++BRR0x8B,AF7/OVER16 correct. MAC/digest prefixes identify Hand/Bridge at stable
++by-paths; ttyUSB numbering changed after reconnect. Initial Hand cal0/POSE at
++reference-70.5deg explains REPORT0. Authorized power/contact/Neutral preparation
++restores cal1/Neutral; operator confirms missing STM32 logic power during failed
++SWD reads, then powers it and same SWD4MHz works. No firmware/debug-auth diagnosis
++from unpowered target. Console-open/ESP boot window adds50 HAL notifications/
++25 RX_HW recoveries; subsequent20385ms planned steady window adds765 REPORT/
++951 Grant with0 new errors/recovery. From post-startup to final129625ms counters
++stay50/25,REPORT+4963/Grant+6051; exact electrical/control-line trigger unproven.
++One INVALID/DWELL among42 steady classifier records; not all-Neutral continuity.
++Final HALmax5/TIMEBASE0/backlog0/overflow0,inhibited/unarmed/outputs0; DWTmax80523/
++over-max6 remains OPEN. No ACK/ARM/RUN/direction/STOP functional verification.
++Old manifests/205 source/2029 protected hashes preserved,index empty,captures
++closed. D2/MOTOR-STARTUP-01/DWT OPEN. One proposed next task: functional V5 VM-OFF
++with console/calibration settled before UART baseline/local ACK; not started here.
++
++**Previous checkpoint:** **M9 V5 functional integration VM-OFF — PRECONDITION FAIL / BLOCKED: UART FE/RX_HW recovery; stopped before ACK/ARM**.
++[Operator-approved decision / functional test record](docs/testing/M9_V5_FUNCTIONAL_INTEGRATION.md).
++Current V5 readback30996 bytes matches accepted c0a96544...89be6ea; no flash/reset.
++At ticks112555→136337, HAL error notifications1900→1950(last4/FE), recovery950→975,
++RX_HW causes+25, HELLO+224/Grant TC+1098,REPORT0. App active faults0 but latched
++state5/GUARD persists; epoch changes with recovery. Backlog/overflow/TIMEBASE0;
++HAL max5,DWT max78621/over-max0,inhibited/unarmed/outputs0. ESP console captures
++undecodable at115200; live Hand/Bridge identity/calibration/fresh Neutral not
++confirmed. Functional ACK/ARM/RUN/directions/both STOP/link-loss tests NOT RUN.
++No code/build/V6/reset/ACK retry; raw captures closed, all old manifests/205
++source hashes/2029 protected files preserved,index empty. One proposed next step:
++separate focused UART link/baud/clock/signal verification with existing V5.
++
++**Decision retained:**
++Recommendation A approved11/12: keep V5, allow functional ACK/ARM/RUN/directions/
++STOP/reconnect testing with VM physically disconnected and backend inhibited.
++Historical Test A remains FAIL; DWT timing limitation OPEN. No deadline/guard
++change, no powered motor acceptance. No mandatory repeat60s Test A; firmware
++TIMEBASE/backlog/unexpected recovery and authorization/output/STOP violations
++still stop affected testing. No firmware edits/rebuild/V6 or timing optimization.
++
++**Previous hardware checkpoint:** **M9 V5 hardware-only — FLASHED / IDENTITY VERIFIED; Test A FAIL — DWT Safety timing acceptance; no TIMEBASE observed**.
++[V5 hardware closeout / raw evidence](docs/testing/M9_V5_HARDWARE_CLOSEOUT.md).
++One STM32 V5 flash/readback30996 bytes matches accepted BIN SHA c0a96544...89be6ea.
++Hand/Bridge runtime identities match retained images; no ESP flash/intentional reset.
++REPORT327→2349 and Grant472→3291 across60641ms firmware; backlog/recovery/HAL/
++overflow0,high-water29. HAL maxSafety5ms,timefault0/missed0/first-deadline invalid,
++but DWT max81064 cycles at configured16MHz=5.0665ms,over-max1 at tick71153;
++runbook requires over-max0. Final passive evidence count2, same maximum; no
++TIMEBASE latch. Exact causative path/event timestamp unknown; sparse live SWD
++reads are non-atomic and may perturb execution. One INVALID/ACCEL among121
++classifier records, otherwise Neutral/cal1; no continuous all-Neutral acceptance.
++All9 snapshots inhibited/unarmed/outputs0,ACK0. Test B ACK/ARM/RUN/directions/
++release-STOP/link-loss NOT RUN. Captures closed; no source edit/rebuild/V6 or
++reset/ACK retry.205 source/2029 protected files,23 historical profiles and old
++archive manifests preserved. Index empty; no stage/commit/push. D2 and
++MOTOR-STARTUP-01 OPEN; no motor/Motion/M8/PI/startup changes. Stop for review;
++one proposed next step is a separate software-only review of V5 timing evidence.
++
++**Previous software checkpoint:** **M9 Safety timing V5 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
++[V5 software closeout / identities / timing assessment](docs/testing/M9_SAFETY_TIMING_SOFTWARE_CLOSEOUT.md).
++M9-only opt-in keeps RX32/one closing candidate, adds real Runtime safe-points
++before8-byte work groups/closing decode; no callbacks on empty RX, at most5/poll.
++Safety remains nominal4/max5ms; no fake Safety anchor, WB or deadline extension.
++Synthetic workload reproduces V4-like6ms crossing with feature OFF and max4ms
++with V5; genuine long units/slow dispatch still TIMEBASE, sustained RX still
++backlog.7 relevant suites normal+ASan/UBSan and isolated V5 build0errors/0warnings
++PASS. Phase/byte-offset first-deadline breadcrumbs added; physical source of
++V4's2.392ms gap is not proven. V5 has no MCU timing/hardware acceptance yet.
++23 historical profile blocks,2029 protected files and V2/V3/V4 evidence preserved;
++no board/serial/ST-LINK/reset/flash or operator hardware requests in this task.
++Runtime Foundation/HAL/IRQ/main/D2 bodies unchanged. D2/MOTOR-STARTUP-01 OPEN;
++no Motion/M8/PI/startup changes. Index empty, no stage/commit/push. Stop for review
++before a separate V5 VM-OFF hardware retest.
++
++**Previous hardware checkpoint:** **M9 V4 hardware-only — FLASHED / IDENTITY VERIFIED; TEST A FAIL — TIMEBASE**.
++[Hardware closeout / raw evidence](docs/testing/M9_V4_HARDWARE_CLOSEOUT.md).
++One STM32 V4 flash verified;30812-byte flash readback exactly matches accepted
++BIN SHA6155bca3...ce31510. Hand app digest verified/unchanged, one neutral
++calibration boot; Bridge runtime identity matches previous control image.
++Boot tick146 inhibited/unarmed/outputs0. First deadline at10709ms vs previous
++Safety10703:6ms >5ms, RT_TIME_DEADLINE16; observed at tick40943 with active
++TIMEBASE16+GUARD32,epoch0,inhibited1/output0. Real328 staged REPORT/472 Grant TC,
++backlog/recovery/HAL/overflow0,high-water25 within limited window; no60s valid
++REPORT acceptance. Test B ACK/ARM/RUN/directions/release-STOP/link-loss NOT RUN.
++Stopped before authorization; no source fix/rebuild/V5/reset-or-ACK retry.
++Captures closed;204 source hashes,2026 protected files and old evidence manifests
++preserved; index empty, no stage/commit/push. Next proposed single step: review
++the V4 first-deadline episode in a separate software-only task, not started here.
++MOTOR-STARTUP-01 and D2 remain OPEN; no motor/Motion/M8/PI/startup changes.
++
++**Previous software checkpoint:** **M9 RX32 software candidate — IMPLEMENTED / HOST TESTED / BUILT**.
++[Software closeout / identities / next hardware plan](docs/testing/M9_RX_BACKLOG_SOFTWARE_CLOSEOUT.md).
++M9_Comm_Physical alone selects bounded32 bytes/one closing candidate; historical
++profiles retain8. Seven relevant suites PASS normal+ASan/UBSan;8-vs32 matrix
++reproduces backlog at2ms/jitter with8 and closes with32; genuine unclosed stream
++still faults. No WB, protocol, Safety, cadence or D2 recovery change. One isolated
++V4 build0errors/0warnings, not flashed or hardware-tested.23 old profile blocks
++and2026 protected artifact/config/metadata hashes preserved. Software-only phase
++has no new board access, reset/flash or physical-input requests; captures closed.
++Earlier mixed-phase V2 captures backlog with HAL0/overflow0; V3 slice32 experiment
++records Safety6ms/TIMEBASE before any REPORT, so MCU timing acceptance remains
++OPEN. V4 does not establish hardware RX_BACKLOG resolution or full ACK/ARM/RUN.
++D2 and MOTOR-STARTUP-01 remain OPEN; no Motion/M8/PI/startup changes. Index empty;
++no stage/commit/push. Stop for operator review before a separate hardware task.
++
++**Previous closed hardware checkpoint:** **M9 Three-board hardware — PARTIAL; RX_BACKLOG blocks full authorization**.
++[Hardware closeout/raw evidence](docs/testing/M9_THREE_BOARD_HARDWARE_CLOSEOUT.md).
++Accepted3 firmware artifacts/configs/203 source hashes matched; flashed and tool-
++verified on MAC-identified Hand/Bridge and ST-LINK-identified STM32, no rebuild.
++Operator confirms VM disconnected/UART wiring; GPIO27 and K0/PE4 each measured
++released3.2V/pressed0V. Real MPU calibration/neutral REPORT and bidirectional
++HELLO/GRANT/RF/UART counter progress observed. Physical K0 clear reaches WAIT_NEUTRAL
++at tick1414172ms, followed by FAULT_LATCHED/RX_BACKLOG at next sample1414423ms;
++251ms is sample spacing, not measured response latency.1060 live samples retain
++inhibited1/motor_enabled0/setpoints0; no ARM/RUN or full motion-control PASS.
++Four-direction control, active release-STOP and dedicated held-boot/reconnect
++tests remain unverified. Final FAULT_LATCHED/RX_BACKLOG, GUARD32,unarmed/inhibited.
++Operator chose evidence-only closeout with current firmware; no source/profile
++fix, rebuild, further flash, stage/commit/push. Captures closed.
++[Read-only runtime trace](docs/testing/M9_DEMO_RUNTIME_TRACE.md) confirms
++M9_Comm_Physical inherits simplified Demo_Comm D3.2, with no linked WB engine;
++RX bounded slicing/backlog/recovery remain. No evidence proves D2 BUSY caused
++the M9 backlog. No fix/rebuild/flash authorized in that trace. Any next fix must
++target this actual Demo path before repeating VM-OFF authorization.
++D2 remains OPEN; not established as the cause of every backlog/recovery.
++
++**Previous software checkpoint:** **M9 Physical Hand input / STM32 local ACK — IMPLEMENTED / HOST TESTED / BUILT**;
++[implementation/evidence/three-board runbook](docs/testing/M9_PHYSICAL_INPUT_ACK.md).
++Operator confirms Hand GPIO27 momentary NO active-low and K0/PE4 active-low
++continuity. Both bindings use internal pull-up; external Hand10k not confirmed
++installed, powered input voltages remain hardware-test pending. NEED_RELEASE /
++RELEASED / HELD,20ms qualification, first raw HIGH stops immediately; current-Grant
++ARM edge cannot migrate to another Grant/session. PE4 polling is main-only through
++existing ACK API in isolated `M9_Comm_Physical`, with permanent output inhibition.
++13 focused suites normal+ASan/UBSan PASS; Hand/Bridge ESP-IDF5.4.1 builds and one
++isolated STM32 communication build PASS.23 old XML configuration blocks and2005
++artifact/config files remain unchanged. No flash/reset, hardware or motor test.
++Next: operator three-board VM-OFF input/authorization/STOP/recovery verification.
++ACK during active Grant can cause existing UART cancellation/recovery/session GUARD;
++held ACK is never retried automatically. D2/RX_BACKLOG stability remains open.
++
++**Previous M9 software checkpoint:** Hand control input / RF profiles,
++[original report](docs/testing/M9_HAND_CONTROL_INPUT_RF.md), before physical binding.
++Real MPU6050/classifier feeds existing Hand Policy through a separate synchronized
++mailbox with post-Grant acquisition and session-neutral barriers. New isolated
++Hand/Bridge `sdkconfig.m9_hand_control` profiles use existing fixed-channel6 RF
++policy and confirmed peer/UART mapping; AP/UDP/observation are OFF.11 focused host
++suites PASS normal+ASan/UBSan; new adapter8groups/808checks per mode; both ESP-IDF5.4.1
++esp32 builds exit0. That earlier profile keeps ARM/enable false; its accepted
++artifacts/evidence remain preserved. New physical-input builds use separate
++`build/m9_physical_inputs` directories and the opt-in button overlay. No STM32
++Motion integration or full RF control Hardware PASS follows from either build.
++
++**Previous checkpoint:** **M8 Software-First — CODE WRITTEN / HOST TESTED**.
+ [M8 closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md): portable Sensor Measurement
+ and Obstacle Monitor cores complete offline; 14 groups/539 and22 groups/639 checks
+ per mode PASS, normal + ASan/UBSan; Motion Monitor16/2600 and Control25/22132
+diff --git a/docs/architecture/IMPLEMENTATION_ROADMAP.md b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+index 6d2785a..d57a2da 100644
+--- a/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -1,6 +1,6 @@
+ # Roadmap triển khai hiện hành
+ 
+-10/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
++11/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·
+ [trạng thái/evidence](../../PROJECT_STATUS.md) · [BOM](../hardware/CURRENT_HARDWARE_BOM.md).
+ 
+ Các mốc dưới đây là mốc kỹ thuật nội bộ, không phải số tuần học thuật. M1–M6.4B
+@@ -220,6 +220,116 @@ cụ hàn quay lại M8.1–M8.4 theo gate hiện có, VM vẫn ngắt vật lý
+ 
+ ## M9 — Full System Integration
+ 
++11/12/2026 ACK D1 hardware:
++[Frozen ACK / subsequent M2 fault closeout](../testing/M9_ACK_D1_HARDWARE_CLOSEOUT.md).
++One verified D1 flash,one K0. Edge144424/basis34ms/mask0; recovery commit144425
++toWAIT_NEUTRAL/new epoch,no retry/cancel. First M2 RX_BACKLOG capture144546:
++blocked11ms,physical episode3ms,ring1/parser27; UART/HAL/recovery0. ARM_GATE not
++verified,stopped before Hand ARM. V5 exact edge failure not retrospectively proven.
++No source/build/new candidate; next proposed software-only task targets M2
++blocked/clean-cut closure after ACK. All old evidence preserved; D2/startup
++framing/DWT/MOTOR-STARTUP-01 remain OPEN. No Motion/powered integration.
++
++11/12/2026 ACK software-only follow-up:
++[ACK diagnostic D1 closeout](../testing/M9_ACK_SOFTWARE_CLOSEOUT.md),
++IMPLEMENTED/HOST TESTED/BUILT,not flashed. No proven functional bug/relaxed guard:
++80ms remains issued-at freshness,staging is not committed neutral. Diagnostic
++freezes exact debounced/M2 edge,eligibility and first candidate lifecycle/retry.
++New host cases reproduce stale176 reject and distinguish commit/cancel/expiry;
++6 related normal/sanitized suites and isolated build PASS.32OFF ARM sections/
++2ON atomic functions unchanged,2032 protected hashes/23profiles preserved.
++Hardware ACK blocker/D2/startup framing/DWT/MOTOR-STARTUP-01 remain OPEN;
++one proposed next task is VM-OFF D1 diagnostic hardware,not Motion integration.
++
++11/12/2026 V5 functional retest:
++[Retest closeout](../testing/M9_V5_FUNCTIONAL_RETEST_CLOSEOUT.md).
++One K0 press/release/API2 deliveries observed, but203 live samples remainFAULT/
++PROBE with unchanged epoch; ACK recovery/ARM_GATE not achieved. Functional FAIL,
++stopped before Hand ARM; directions/STOP/reconnect NOT RUN. Communication deltas
++healthy, no TIMEBASE/backlog/new UART recovery. First held sample basis age176ms
++is a clue, not a captured rejection cause. No firmware edit/build/V6/flash/reset;
++next proposed separate software-only review is ACK eligibility/clean-cut/commit,
++not Motion integration. D2/startup framing/DWT/MOTOR-STARTUP-01 remain OPEN.
++
++11/12/2026 UART diagnostic, V5 unchanged:
++[Diagnostic closeout](../testing/M9_UART_LINK_DIAGNOSTIC.md).
++No config mismatch found; STM32 live BRR/clock/8N1/AF7 and V5 readback verified,
++both ESP identities/115200 consoles decoded. Initial Hand POSE calibration
++failure explains REPORT0; correct Neutral/power restores real REPORT. Failed
++SWD after preparation traced to operator-confirmed missing STM32 logic power.
++FE+50/recovery+25 in console-open/boot window, then unchanged through129625ms
++withREPORT+4963/Grant+6051. Electrical/control-line mechanism not proven;
++D2/DWT/MOTOR-STARTUP-01 OPEN. No firmware edits/build/flash/V6/authorization.
++Next proposed separate task: V5 VM-OFF functional testing with captures/calibration
++settled before ACK. Historical Test A FAIL remains; no powered acceptance.
++
++11/12/2026 functional V5 VM-OFF decision/retest:
++[Functional closeout](../testing/M9_V5_FUNCTIONAL_INTEGRATION.md).
++Operator approved A while preserving historical DWT Test A FAIL/limitation OPEN.
++Current V5 readback verified, no reflash/reset. Preparation HAL FE notifications
+++50 and RX_HW recoveries+25 across23782ms,REPORT0; stopped before ACK/ARM.
++No TIMEBASE/backlog/overflow,output inhibited; live ESP logs undecodable.
++All functional direction/STOP/reconnect tests NOT RUN. No source/build/V6;
++next proposed single task is focused UART link verification with existing V5,
++not Motion integration. D2/MOTOR-STARTUP-01/DWT limitation remain OPEN.
++
++10–11/12/2026 V5 hardware-only follow-up:
++[V5 closeout](../testing/M9_V5_HARDWARE_CLOSEOUT.md).
++One flash/exact30996-byte readback PASS. REPORT/Grant progress across60641ms,
++backlog/recovery/HAL/overflow0; HAL max5ms and no TIMEBASE, but DWT max81064
++cycles=5.0665ms at configured16MHz, over-max1 at Test A stop. **Test A FAIL**
++under V5 runbook DWT criterion; Test B NOT RUN. Single INVALID/ACCEL classifier
++record also prevents claiming all-Neutral window. No source edits/rebuild/V6;
++all prior artifacts/evidence preserved. Stop; one proposed next step is separate
++software-only review of cycle-versus-millisecond timing evidence. D2 and
++MOTOR-STARTUP-01 OPEN; no motor/Motion/M8 integration.
++
++10/12/2026 Safety timing software-only follow-up:
++[V5 candidate closeout](../testing/M9_SAFETY_TIMING_SOFTWARE_CLOSEOUT.md),
++IMPLEMENTED/HOST TESTED/BUILT, not flashed. M9 RX32 preserved with bounded
++Runtime safe-points and first-deadline phase breadcrumbs; nominal4/max5 and
++backlog10 unchanged, no WB.7 focused suites normal/sanitizers and one selective
++build PASS; physical V4 gap source and V5 timing acceptance remain OPEN.
++Stop for review before separate hardware verification; no Motion/M8 integration.
++
++10/12/2026 V4 hardware-only follow-up:
++[V4 Test A closeout](../testing/M9_V4_HARDWARE_CLOSEOUT.md).
++One V4 flash/exact BIN readback verified. Real REPORT/Grant progress, no observed
++backlog/recovery/HAL/overflow before timing blocker; Safety6ms/TIMEBASE at10709ms.
++Test A FAIL, no60s nominal REPORT acceptance; Test B NOT RUN. No source changes,
++rebuild/V5 or attempt to bypass fault. Stop for review; full M9 remains incomplete.
++
++10/12/2026 software-only RX follow-up:
++[RX32 candidate closeout](../testing/M9_RX_BACKLOG_SOFTWARE_CLOSEOUT.md),
++IMPLEMENTED / HOST TESTED / BUILT. M9-only bounded32/one closing candidate;
++7 relevant suites normal/sanitizers and selective V4 build PASS, not flashed.
++23 historical profile blocks preserved. Prior V3 Safety6ms remains an OPEN MCU
++timing limitation; no hardware RX_BACKLOG or full ACK/ARM/RUN acceptance.
++Stop for review before a separate VM-OFF hardware task; no Motion/PI/M8 changes.
++
++10/12/2026 hardware follow-up: [three-board partial closeout](../testing/M9_THREE_BOARD_HARDWARE_CLOSEOUT.md).
++All3 accepted images FLASHED/VERIFIED, GPIO27/PE4 voltage/input binding and real
++neutral RF/UART path observed; physical ACK reaches WAIT_NEUTRAL then RX_BACKLOG
++relatches. No ARM/RUN/full control PASS; operator chooses current-firmware
++evidence-only closure. Next scoped work is STM32 communication RX_BACKLOG fix /
++VM-OFF authorization retest. No Motion/powered integration or full M9 acceptance.
++
++10/12/2026, follow-up working task **Physical Hand Input / STM32 Local ACK**:
++[implementation/runbook](../testing/M9_PHYSICAL_INPUT_ACK.md), GPIO27 dead-man
++and PE4 K0 ACK, host-tested and built as isolated M9 profiles. Output inhibit
++remains permanent; no flash/hardware test, Motion/Voice/obstacle integration or
++full M9 acceptance. Next: operator three-board input/authorization/STOP/recovery
++verification with VM disconnected;23 old configuration blocks preserved.
++
++Earlier10/12/2026, working task **Hand control input and RF path** (internal breakdown,
++not a new milestone): [implementation/runbook](../testing/M9_HAND_CONTROL_INPUT_RF.md)
++is IMPLEMENTED / HOST TESTED / BUILT for isolated Hand/Bridge control profiles.
++Real gesture samples replace the neutral mock only in the new opt-in Hand profile;
++ARM/enable remain false per operator pending physical input decisions. No flash,
++RF hardware verification, local ACK binding or STM32 Motion integration yet.
++Next single step: operator neutral/RF test with VM disconnected and existing
++output-inhibited STM32 as Grant authority. Full M9 remains incomplete.
++
+ Ưu tiên tiếp theo sau review checkpoint: HAND + Bridge + STM32, **VM physically
+ disconnected**. Chưa triển khai M9 trong closeout này; MOTOR-STARTUP-01 và đánh
+ giá source/load vẫn chặn ground/full powered integration. Sensor chưa có dữ liệu
+diff --git a/firmware/common/control/safety_fsm.c b/firmware/common/control/safety_fsm.c
+index fe4396c..bc6f7f4 100644
+--- a/firmware/common/control/safety_fsm.c
++++ b/firmware/common/control/safety_fsm.c
+@@ -3,6 +3,127 @@
+ #define LIVE(f) ((f)->live_bank==0u ? &(f)->live : &(f)->trial)
+ #define TRIAL(f) ((f)->live_bank==0u ? &(f)->trial : &(f)->live)
+ 
++#if SF_ACK_DIAGNOSTICS
++#include <stdatomic.h>
++volatile sf_ack_diag_t g_sf_ack_diag;
++static bool diag_tracking, diag_selected;
++static uint32_t diag_live_neutral_at;
++static uint64_t diag_live_epoch;
++static bool diag_live_have_neutral;
++static uint32_t ack_reject_mask(const safety_fsm_t *f, uint32_t now)
++{
++    const sf_core_t *c=LIVE(f);
++    uint32_t mask=0;
++    if (c->state!=SF_FAULT_LATCHED) mask|=SFA_NOT_FAULT;
++    if (f->active_faults!=0) mask|=SFA_ACTIVE_FAULT;
++    if (c->grants.epoch==0) mask|=SFA_NO_EPOCH;
++    if (!c->grants.transport_ok) mask|=SFA_TRANSPORT;
++    if (!c->commands.have_neutral) mask|=SFA_NO_NEUTRAL;
++    else if ((uint32_t)(now-c->commands.neutral_at)>=GE_TTL_MS) mask|=SFA_NEUTRAL_STALE;
++    if (!f->ack_basis_valid) mask|=SFA_NO_BASIS;
++    else if ((uint32_t)(now-f->ack_basis_at)>=GE_TTL_MS) mask|=SFA_BASIS_STALE;
++    if (f->batch_restricted) mask|=SFA_RESTRICTED;
++    return mask;
++}
++static void ack_snapshot(volatile sf_ack_snapshot_t *out, const safety_fsm_t *f,
++                         uint32_t now, uint32_t event, uint32_t reason,
++                         uint32_t detail0, uint32_t detail1)
++{
++    if (out->valid || f==NULL) return;
++    const sf_core_t *c=LIVE(f);
++    sf_ack_snapshot_t d={.at_ms=now,.event=event,.reason=reason,.faults=f->active_faults,
++        .state=(uint32_t)c->state,.phase=c->grants.phase,
++        .flags=(c->commands.have_neutral?1u:0u)|(f->ack_basis_valid?2u:0u)|
++            (f->batch_open?4u:0u)|(f->batch_restricted?8u:0u)|(f->prepared?16u:0u)|
++            (f->blocked?32u:0u)|(f->ack_held?64u:0u)|(f->ack_pending?128u:0u)|
++            (c->grants.transport_ok?256u:0u)|(f->output_inhibited?512u:0u),
++        .neutral_at=c->commands.neutral_at,.basis_at=f->ack_basis_at,
++        .neutral_age_ms=now-c->commands.neutral_at,.basis_age_ms=now-f->ack_basis_at,
++        .epoch=c->grants.epoch,.watermark=c->commands.watermark,
++        .committed=f->committed,.rollbacks=f->rollbacks,.detail0=detail0,.detail1=detail1};
++    *out=d;
++    atomic_thread_fence(memory_order_release);
++    out->valid=1; /* Immutable once valid; debugger must check valid twice. */
++}
++static void ack_diag_init(void)
++{
++    g_sf_ack_diag=(sf_ack_diag_t){.version=1};
++    diag_tracking=diag_selected=diag_live_have_neutral=false;
++    diag_live_neutral_at=0;
++    diag_live_epoch=0;
++}
++void sf_ack_diag_physical(bool pressed, bool released, uint32_t now)
++{
++    if (pressed) {
++        ++g_sf_ack_diag.physical_presses;
++        if (g_sf_ack_diag.physical_presses==1u) g_sf_ack_diag.physical_press_ms=now;
++    }
++    if (released) ++g_sf_ack_diag.physical_releases;
++}
++void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason)
++{
++    ++g_sf_ack_diag.api_rejected;
++    ack_snapshot(&g_sf_ack_diag.api_reject,f,now,SFA_API_REJECT,reason,0,0);
++}
++static void ack_diag_edge(safety_fsm_t *f, uint32_t now)
++{
++    ++g_sf_ack_diag.input_levels;
++    if (!f->ack_held) return; /* Called only with a detected rising edge below. */
++    ++g_sf_ack_diag.rising_edges;
++    uint32_t reject=ack_reject_mask(f,now);
++    if (reject) ++g_sf_ack_diag.rejected_edges;
++    else { ++g_sf_ack_diag.eligible_edges; ++g_sf_ack_diag.candidates; }
++    if (g_sf_ack_diag.rising_edges!=1u) return;
++    diag_tracking=reject==0;
++    ack_snapshot(&g_sf_ack_diag.edge,f,now,SFA_EDGE,reject,0,0);
++    if (reject) ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reject,SFA_EDGE,0);
++}
++static void ack_diag_cancel(safety_fsm_t *f, uint32_t now, uint32_t reason)
++{
++    if (!diag_tracking) return;
++    ++g_sf_ack_diag.cancelled;
++    ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reason,
++                 ack_reject_mask(f,now),diag_selected?1u:0u);
++    diag_tracking=diag_selected=false;
++}
++static void ack_diag_prepare(safety_fsm_t *f, uint32_t now, bool selected)
++{
++    if (!diag_tracking) return;
++    diag_selected=selected;
++    if (selected) ++g_sf_ack_diag.prepare_selected;
++    ack_snapshot(&g_sf_ack_diag.prepare,f,now,SFA_PREPARE,ack_reject_mask(f,now),
++                 selected?1u:0u,(uint32_t)f->staged_count);
++}
++void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
++                            uint32_t gate, uint32_t check)
++{
++    if (!diag_tracking) return;
++    ++g_sf_ack_diag.retries;
++    if (reason<16u) ++g_sf_ack_diag.retry_reason_counts[reason];
++    ack_snapshot(&g_sf_ack_diag.retry,f,now,SFA_RETRY,reason,gate,check);
++}
++static void ack_diag_committed(safety_fsm_t *f, uint32_t now)
++{
++    const sf_core_t *c=LIVE(f);
++    if (c->commands.have_neutral && (!diag_live_have_neutral ||
++        c->commands.neutral_at!=diag_live_neutral_at || c->grants.epoch!=diag_live_epoch)) {
++        ++g_sf_ack_diag.neutral_committed;
++        g_sf_ack_diag.neutral_commit_ms=now;
++        g_sf_ack_diag.neutral_issued_at=c->commands.neutral_at;
++        g_sf_ack_diag.neutral_seq=c->commands.watermark;
++    }
++    diag_live_have_neutral=c->commands.have_neutral;
++    diag_live_neutral_at=c->commands.neutral_at;
++    diag_live_epoch=c->grants.epoch;
++    if (!diag_tracking) return;
++    if (diag_selected && c->state==SF_WAIT_NEUTRAL) {
++        ++g_sf_ack_diag.recoveries_committed;
++        ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_COMMIT,0,0,0);
++        diag_tracking=diag_selected=false;
++    } else ack_diag_cancel(f,now,SFA_NO_RECOVERY_PUBLISH);
++}
++#endif
++
+ static bool armed(sf_state_t state)
+ {
+     return state == SF_ARMED_IDLE || state == SF_MOVING;
+@@ -57,6 +178,7 @@ static bool rotate(sf_core_t *c)
+ 
+ static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_RESTRICTED_TRANSITION));
+     apply_output(f, PROTO_STOP, false, reason, now);
+     LIVE(f)->command = PROTO_STOP;
+     LIVE(f)->state = SF_WAIT_NEUTRAL;
+@@ -70,6 +192,7 @@ static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now
+ 
+ static void latch(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_FAULT));
+     bool first = LIVE(f)->state != SF_FAULT_LATCHED;
+     if (first) LIVE(f)->reason = reason;
+     apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -138,6 +261,7 @@ void sf_tick(safety_fsm_t *f, uint32_t now)
+ sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now)
+ {
+     if (f == NULL) return SF_ARGUMENT;
++    SFA_CALL(ack_diag_init());
+     *f = (safety_fsm_t){0};
+     LIVE(f)->state = SF_BOOT;
+     LIVE(f)->reason = SAFE_BOOT;
+@@ -156,6 +280,7 @@ sf_result_t sf_reset(safety_fsm_t *f, uint64_t seed, uint32_t now)
+     uint32_t faults;
+     bool inhibit, atomic;
+     if (f == NULL) return SF_ARGUMENT;
++    SFA_CALL(ack_diag_cancel(f,now,SFA_RESET));
+     /* Publish safe before clearing any other state. */
+     apply_output(f, PROTO_STOP, false, SAFE_BOOT, now);
+     generation = LIVE(f)->grants.next_generation;
+@@ -199,6 +324,7 @@ void sf_set_faults(safety_fsm_t *f, uint32_t active_faults, uint32_t now)
+ void sf_transport_recovered(safety_fsm_t *f, uint32_t now)
+ {
+     if (f == NULL) return;
++    SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+     ge_transport_recovered(&LIVE(f)->grants);
+     /* Quiescence retires the entire old stream, including TC-completed grants.
+      * Retain the fault latch and Bridge identity, never old neutral/freshness. */
+@@ -276,6 +402,7 @@ static bool neutral(const proto_packet_t *p)
+ 
+ static void stop(safety_fsm_t *f, uint32_t now)
+ {
++    SFA_CALL(ack_diag_cancel(f,now,SFA_STOP));
+     if (LIVE(f)->state == SF_FAULT_LATCHED) {
+         apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+         LIVE(f)->commands.have_neutral = false;
+@@ -309,6 +436,7 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
+     if (LIVE(f)->state == SF_BOOT) return SF_NOT_READY;
+     if (p.type == PROTO_BRIDGE_HELLO) {
+         if (cm_observe_bridge(&LIVE(f)->commands, &p) == CM_BRIDGE_CHANGED) {
++            SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+             if (armed(LIVE(f)->state)) latch(f, SAFE_BRIDGE_RESET, now);
+             else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+                 apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -332,6 +460,7 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
+         return SF_REJECT_TOKEN;
+     }
+     if (cm_source(&LIVE(f)->commands, &p, &record) == CM_SOURCE_RESET) {
++        SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
+         if (armed(LIVE(f)->state)) latch(f, SAFE_TX_RESET, now);
+         else if (LIVE(f)->state == SF_FAULT_LATCHED) {
+             apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
+@@ -356,6 +485,9 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
+             ++f->order_rejects;
+             return SF_REJECT_ORDER;
+         }
++#if SF_ACK_DIAGNOSTICS
++    uint32_t incoming_issued_at=record.issued_at;
++#endif
+     /* Prune candidates whose tokens expired between slices. */
+     for (size_t i = 0; i < f->staged_count;) {
+         if (cm_check(&LIVE(f)->commands, &LIVE(f)->grants, &f->staged[i], now, &record) != CM_OK) {
+@@ -367,6 +499,13 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
+         latch(f, SAFE_RX_STREAM, now);
+         return SF_RESTRICTED;
+     }
++#if SF_ACK_DIAGNOSTICS
++    if (neutral(&p)) {
++        ++g_sf_ack_diag.neutral_staged;
++        g_sf_ack_diag.staged_at=now;
++        g_sf_ack_diag.staged_issued_at=incoming_issued_at;
++    }
++#endif
+     f->staged[f->staged_count++] = p;
+     return SF_STAGED;
+ }
+@@ -400,6 +539,7 @@ void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now)
+     begin_batch(f);
+     edge = held && !f->ack_held;
+     f->ack_held = held;
++    SFA_CALL(if (edge) ack_diag_edge(f,now); else ++g_sf_ack_diag.input_levels);
+     ++f->revision;
+     if (edge && !f->batch_restricted && f->ack_basis_valid &&
+         (uint32_t)(now - f->ack_basis_at) < GE_TTL_MS && recovery_ready(f, now))
+@@ -423,6 +563,7 @@ sf_result_t sf_discard_rx(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
+     sf_tick(f, now);
+     if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
+     if (!cut_clean(cut)) { blocked(f, now); return SF_NOT_CLOSED; }
++    SFA_CALL(ack_diag_cancel(f,now,SFA_DISCARD));
+     clear_candidates(f);
+     f->batch_open = f->batch_restricted = f->blocked = false;
+     ++f->revision;
+@@ -539,6 +680,7 @@ sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
+         for (size_t i = 0; i < f->staged_count; ++i)
+             ordinary(TRIAL(f), &f->staged[i], now, LIVE(f)->state, &f->policy_rejects);
+     }
++    SFA_CALL(ack_diag_prepare(f,now,f->ack_pending && TRIAL(f)->state==SF_WAIT_NEUTRAL));
+     f->prepared_cut = cut;
+     f->prepared_revision = f->revision;
+     f->prepared = true;
+@@ -584,6 +726,7 @@ void sf_commit_finish(safety_fsm_t *f, uint32_t now)
+     f->finish_pending=false;
+     const sf_core_t *c=LIVE(f);
+     apply_output(f,c->command,c->state==SF_MOVING,c->reason,now);
++    SFA_CALL(ack_diag_committed(f,now));
+ }
+ 
+ void sf_commit_cancel(safety_fsm_t *f)
+@@ -642,6 +785,7 @@ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
+         return SF_RETRY;
+     }
+     *LIVE(f) = *TRIAL(f);
++    SFA_CALL(ack_diag_committed(f,now));
+     apply_output(f, LIVE(f)->command, LIVE(f)->state == SF_MOVING,
+                      LIVE(f)->reason, now);
+     ++f->committed;
+diff --git a/firmware/common/control/safety_fsm.h b/firmware/common/control/safety_fsm.h
+index 7656306..be73b62 100644
+--- a/firmware/common/control/safety_fsm.h
++++ b/firmware/common/control/safety_fsm.h
+@@ -109,6 +109,49 @@ sf_result_t sf_receive_raw_at(safety_fsm_t *f, const uint8_t *raw, size_t length
+ /* ACK is a local input LEVEL, not a wire command. Every change/held sample can
+  * be injected. An early rising edge is discarded, never queued for later. */
+ void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now);
++#ifndef SF_ACK_DIAGNOSTICS
++#define SF_ACK_DIAGNOSTICS 0
++#endif
++#if SF_ACK_DIAGNOSTICS
++/* Main-only, observation-only ACK diagnostics. No callbacks in validate/publish,
++ * no command interface, no change to freshness or candidate lifetime. First
++ * edge/prepare/retry/terminal snapshots freeze; counters remain cumulative. */
++enum {
++    SFA_NOT_FAULT=1u, SFA_ACTIVE_FAULT=2u, SFA_NO_EPOCH=4u,
++    SFA_TRANSPORT=8u, SFA_NO_NEUTRAL=16u, SFA_NEUTRAL_STALE=32u,
++    SFA_NO_BASIS=64u, SFA_BASIS_STALE=128u, SFA_RESTRICTED=256u
++};
++enum {
++    SFA_EDGE=1u, SFA_PREPARE, SFA_RETRY, SFA_COMMIT, SFA_CANCEL, SFA_API_REJECT
++};
++enum {
++    SFA_STOP=1u, SFA_FAULT, SFA_SESSION, SFA_RESET, SFA_DISCARD,
++    SFA_NO_RECOVERY_PUBLISH, SFA_API_PENDING, SFA_API_PREPARED, SFA_RESTRICTED_TRANSITION
++};
++typedef struct {
++    uint32_t valid, at_ms, event, reason, faults, state, phase, flags;
++    uint32_t neutral_at, basis_at, neutral_age_ms, basis_age_ms;
++    uint64_t epoch;
++    uint32_t watermark, committed, rollbacks, detail0, detail1;
++} sf_ack_snapshot_t;
++typedef struct {
++    uint32_t version, physical_presses, physical_releases, physical_press_ms;
++    uint32_t api_rejected, input_levels, rising_edges, eligible_edges, rejected_edges;
++    uint32_t candidates, prepare_selected, retries, recoveries_committed, cancelled;
++    uint32_t neutral_staged, neutral_committed, staged_at, staged_issued_at;
++    uint32_t neutral_commit_ms, neutral_issued_at, neutral_seq;
++    uint32_t retry_reason_counts[16];
++    sf_ack_snapshot_t edge, prepare, retry, terminal, api_reject;
++} sf_ack_diag_t;
++extern volatile sf_ack_diag_t g_sf_ack_diag;
++void sf_ack_diag_physical(bool pressed, bool released, uint32_t now);
++void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason);
++void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
++                            uint32_t gate, uint32_t check);
++#define SFA_CALL(call) do { call; } while (0)
++#else
++#define SFA_CALL(call) do { } while (0)
++#endif
+ sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now);
+ const char *sf_state_name(sf_state_t state);
+diff --git a/firmware/esp32_hand/components/mpu6050/CMakeLists.txt b/firmware/esp32_hand/components/mpu6050/CMakeLists.txt
+index 23f3ffb..d4c1b2e 100644
+--- a/firmware/esp32_hand/components/mpu6050/CMakeLists.txt
++++ b/firmware/esp32_hand/components/mpu6050/CMakeLists.txt
+@@ -6,4 +6,4 @@ if(CONFIG_RF_OBSERVATION_ENABLED)
+     list(APPEND srcs "mpu_observation.c")
+ endif()
+ idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+-                       PRIV_REQUIRES esp_driver_i2c esp_timer hand_gesture gesture_observation)
++                       PRIV_REQUIRES esp_driver_i2c esp_timer hand_gesture gesture_observation hand_control_input)
+diff --git a/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c b/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c
+index 7bd1439..5bbec01 100644
+--- a/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c
++++ b/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c
+@@ -5,6 +5,17 @@
+ #include "esp_log.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++#include "freertos/queue.h"
++#include "hand_control_input.h"
++static StaticQueue_t control_queue_control;
++static uint8_t control_storage[sizeof(hc_snapshot_t)];
++static QueueHandle_t control_queue;
++bool mpu6050_control_read(hc_snapshot_t *out)
++{
++    return out && control_queue && xQueuePeek(control_queue,out,0)==pdTRUE;
++}
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+ #include "freertos/queue.h"
+ #include "mpu_observation.h"
+@@ -19,8 +30,21 @@ bool mpu6050_observation_read(go_snapshot_t *out)
+ #ifdef CONFIG_HAND_GESTURE_ENABLED
+ #include "hand_gesture.h"
+ #include "esp_timer.h"
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++#define GESTURE_ROLE "CONTROL_INPUT"
++#else
++#define GESTURE_ROLE "LOG_ONLY"
++#endif
+ static hand_gesture_t gesture;
+ static bool calibration_started;
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++static void control_publish(bool have_sample,uint32_t at)
++{
++    if (!control_queue) return;
++    hc_snapshot_t s=hc_capture(&gesture,have_sample,at);
++    (void)xQueueOverwrite(control_queue,&s);
++}
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+ static uint32_t gesture_ms(void);
+ static void observation_publish(bool have_sample,uint32_t at)
+@@ -66,7 +90,7 @@ static void gesture_log(bool force)
+ {
+     uint32_t now=gesture_ms(),age=now-gesture_logged_ms;
+     if(force || age>=500u || (gesture.state!=gesture_logged_state && age>=200u)) {
+-        ESP_LOGI("gesture","LOG_ONLY pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f",
++        ESP_LOGI("gesture",GESTURE_ROLE " pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f",
+             (double)gesture.pitch_deg,(double)gesture.roll_deg,hg_state_name(gesture.state),
+             hg_reason_name(gesture.reason),(unsigned)gesture.calibrated,(unsigned)gesture.need_neutral,
+             gesture.config.mapping_verified?"VERIFIED":"UNVERIFIED",
+@@ -145,6 +169,9 @@ static void imu_task(void *unused)
+         e=i2c_master_bus_add_device(bus,&device,&devices[i]);
+     }
+     if(e!=ESP_OK) {
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++        control_publish(false,0);
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+         observation_publish(false,0);
+ #endif
+@@ -168,7 +195,11 @@ static void imu_task(void *unused)
+         if(!imu.ready) {
+             if(!discover(&imu)) {
+ #ifdef CONFIG_HAND_GESTURE_ENABLED
+-                hg_invalidate(&gesture,HG_IO); gesture_log(true);
++                hg_invalidate(&gesture,HG_IO);
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++                control_publish(false,0);
++#endif
++                gesture_log(true);
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+                 observation_publish(false,0);
+ #endif
+@@ -180,7 +211,7 @@ static void imu_task(void *unused)
+ #ifdef CONFIG_HAND_GESTURE_ENABLED
+             if(!calibration_started && gesture.initialized) {
+                 calibration_started=hg_begin_calibration(&gesture,gesture_ms());
+-                ESP_LOGI("gesture","LOG_ONLY neutral: settle=%lums stable_window=%lums deadline=%lums; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart",
++                ESP_LOGI("gesture",GESTURE_ROLE " neutral: settle=%lums stable_window=%lums deadline=%lums; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart",
+                          (unsigned long)gesture.config.cal_settle_ms,
+                          (unsigned long)gesture.config.cal_window_ms,
+                          (unsigned long)gesture.config.cal_deadline_ms);
+@@ -197,7 +228,11 @@ static void imu_task(void *unused)
+         if(result==MPU_OK) result=mpu6050_read(&imu,&sample);
+         if(result!=MPU_OK) {
+ #ifdef CONFIG_HAND_GESTURE_ENABLED
+-            hg_invalidate(&gesture,HG_IO); gesture_log(true);
++            hg_invalidate(&gesture,HG_IO);
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++            control_publish(false,0);
++#endif
++            gesture_log(true);
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+             observation_publish(false,0);
+ #endif
+@@ -214,6 +249,9 @@ static void imu_task(void *unused)
+             input.accel_g[i]=sample.accel_g[i]; input.gyro_dps[i]=sample.gyro_dps[i];
+         }
+         (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++        control_publish(true,acquired_ms);
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+         observation_publish(true,acquired_ms);
+ #endif
+@@ -236,6 +274,10 @@ void mpu6050_bringup_start(void)
+ {
+     if(started) return;
+     started=true;
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++    control_queue=xQueueCreateStatic(1,sizeof(hc_snapshot_t),control_storage,&control_queue_control);
++    if(!control_queue) ESP_LOGE(TAG,"control mailbox unavailable; no valid control samples");
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+     observation_queue=xQueueCreateStatic(1,sizeof(go_snapshot_t),observation_storage,&observation_control);
+     if(!observation_queue) ESP_LOGW(TAG,"observation mailbox unavailable; IMU and neutral RF continue");
+diff --git a/firmware/esp32_hand/main/CMakeLists.txt b/firmware/esp32_hand/main/CMakeLists.txt
+index b072889..dce8fe9 100644
+--- a/firmware/esp32_hand/main/CMakeLists.txt
++++ b/firmware/esp32_hand/main/CMakeLists.txt
+@@ -4,4 +4,4 @@ if(CONFIG_HAND_AP_STA_OBSERVATION)
+ endif()
+ idf_component_register(SRCS ${hand_sources} INCLUDE_DIRS "."
+                        REQUIRES espnow_bench espnow_link hand_policy esp_hw_support bootloader_support mpu6050
+-                                gesture_observation hand_gesture ap_sta)
++                                gesture_observation hand_gesture hand_control_input ap_sta esp_driver_gpio)
+diff --git a/firmware/esp32_hand/main/Kconfig.projbuild b/firmware/esp32_hand/main/Kconfig.projbuild
+index d20104f..43d3fdb 100644
+--- a/firmware/esp32_hand/main/Kconfig.projbuild
++++ b/firmware/esp32_hand/main/Kconfig.projbuild
+@@ -1,3 +1,19 @@
++menu "M9 Hand gesture control input (VM physically disconnected)"
++config HAND_CONTROL_GESTURE_INPUT
++    bool "Feed real gesture samples into the existing Hand policy"
++    depends on RF_POLICY_ENABLED && HAND_MPU6050_ENABLED && HAND_GESTURE_ENABLED && HAND_GESTURE_MAPPING_VERIFIED
++    depends on !RF_OBSERVATION_ENABLED && !HAND_AP_STA_OBSERVATION && !RF_BENCH_ENABLED
++    default n
++    help
++        Separate local mailbox; no observation packet conversion. Operator
++        inputs remain false unless the separate physical-button option is ON.
++        Does not enable STM32 outputs or authorize motors.
++config HAND_CONTROL_BUTTON
++    bool "M9 confirmed GPIO27 active-low momentary dead-man (internal pull-up)"
++    depends on HAND_CONTROL_GESTURE_INPUT
++    default n
++endmenu
++
+ menu "V5.3.1 Hand AP channel observation (NO-MOTOR)"
+ config HAND_AP_STA_OBSERVATION
+     bool "AP-aligned STA + ESP-NOW observation ONLY, no control"
+diff --git a/firmware/esp32_hand/main/app_main.c b/firmware/esp32_hand/main/app_main.c
+index 6e558b7..ae19d8c 100644
+--- a/firmware/esp32_hand/main/app_main.c
++++ b/firmware/esp32_hand/main/app_main.c
+@@ -9,6 +9,18 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+ #include "freertos/queue.h"
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++#if !defined(CONFIG_HAND_GESTURE_ENABLED) || !defined(CONFIG_HAND_MPU6050_ENABLED) || !defined(CONFIG_RF_POLICY_ENABLED) || defined(CONFIG_RF_OBSERVATION_ENABLED) || defined(CONFIG_HAND_AP_STA_OBSERVATION)
++#error "M9 control requires real gesture + RF policy, exclusive of observation/AP"
++#endif
++#include "hand_control_input.h"
++static hand_control_input_t control_input;
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++#include "driver/gpio.h"
++#include "hand_button.h"
++static hand_button_t button;
++#endif
++#endif
+ #ifdef CONFIG_HAND_MPU6050_ENABLED
+ #include "mpu6050.h"
+ #endif
+@@ -23,6 +35,12 @@ static go_sender_t observation;
+ static hand_policy_t hand;
+ volatile hp_status_t g_hand_status;
+ typedef struct { hp_status_t hand; rl_status_t link;
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++    hand_control_input_t input;
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++    hand_button_t physical;
++#endif
++#endif
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+     bool observation_only;proto_packet_t observation;
+ #endif
+@@ -61,12 +79,30 @@ static void logger(void *unused)
+             s.link.ready,s.link.fault,(unsigned long)s.link.bad_peer,
+             (unsigned long)s.link.bad_length,(unsigned long)s.link.stale);
+         rl_log_diagnostics("HAND",&s.link,&timeout_logged);
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++        ESP_LOGI("hand_m9","input accepted/rejected/waiting=%lu/%lu/%lu sample_ms=%lu neutral=%u",
++            (unsigned long)s.input.accepted,(unsigned long)s.input.rejected,
++            (unsigned long)s.input.waiting,(unsigned long)s.input.last_sample_ms,s.input.neutral_seen);
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++        ESP_LOGI("hand_m9","GPIO27 state=%u presses/rejected/releases=%lu/%lu/%lu logical_arm=%u",
++            (unsigned)s.physical.physical.state,(unsigned long)s.physical.presses,
++            (unsigned long)s.physical.rejected,(unsigned long)s.physical.releases,s.physical.arm_level);
++#endif
++#endif
+     }
+ }
+ static void policy_main(uint64_t id)
+ {
+     uint8_t peer[6];
+     if (!rl_init(peer) || !hp_init(&hand,id,peer)) { ESP_LOGE("hand_m42b","HOLD: peer/init not ready"); return; }
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++    const gpio_config_t button_config={.pin_bit_mask=UINT64_C(1)<<GPIO_NUM_27,
++        .mode=GPIO_MODE_INPUT,.pull_up_en=GPIO_PULLUP_ENABLE,
++        .pull_down_en=GPIO_PULLDOWN_DISABLE,.intr_type=GPIO_INTR_DISABLE};
++    if (gpio_config(&button_config)!=ESP_OK) {
++        hp_fault(&hand); ESP_LOGE("hand_m9","HOLD: GPIO27 init failed"); return;
++    }
++#endif
+     logs=xQueueCreateStatic(1,sizeof(snapshot_t),log_storage,&log_control);
+     if (logs==NULL || xTaskCreateStatic(logger,"hand_log",sizeof log_stack,NULL,1,log_stack,&log_task)==NULL) {
+         hp_fault(&hand); ESP_LOGE("hand_m42b","HOLD: logger init failed"); return;
+@@ -88,12 +124,28 @@ static void policy_main(uint64_t id)
+                 else ++observation.failed;
+ #endif
+             }
+-            else (void)hp_grant(&hand,e.peer,e.raw,e.length,e.at_ms,ms());
++            else if (hp_grant(&hand,e.peer,e.raw,e.length,e.at_ms,ms())) {
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++                hc_after_grant(&control_input,&hand,ms());
++#endif
++            }
+         }
+         if (!rl_healthy() && !hand.status.fault) hp_fault(&hand);
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++        hc_snapshot_t sample;
++        bool available=mpu6050_control_read(&sample);
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++        hb_step(&button,&control_input,&hand,available?&sample:NULL,
++                gpio_get_level(GPIO_NUM_27)!=0,ms());
++#else
++        /* Prior M9 input profile intentionally keeps operator inputs unbound. */
++        hc_step(&control_input,&hand,available?&sample:NULL,(hc_operator_t){0},ms());
++#endif
++#else
+         /* Fresh neutral mock only. IMU bring-up logs have no input/motion path,
+          * ARM edge, debugger motion command or periodic bench REPORT. */
+         hp_sample(&hand,(hp_input_t){.valid=true,.command=PROTO_STOP},ms());
++#endif
+         proto_packet_t p;
+         if (rl_idle() && hp_take(&hand,ms(),&p,&active)) hp_sent(&hand,active,rl_send(&p,ms()));
+ #ifdef CONFIG_RF_OBSERVATION_ENABLED
+@@ -114,6 +166,12 @@ static void policy_main(uint64_t id)
+         g_hand_status=hand.status;
+         if ((uint32_t)(ms()-logged)>=1000u) {
+             snapshot_t s={.hand=hand.status,.link=g_rf_link_status};
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++            s.input=control_input;
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++            s.physical=button;
++#endif
++#endif
+             (void)xQueueOverwrite(logs,&s); logged=ms();
+         }
+         vTaskDelay(1);
+@@ -133,7 +191,17 @@ void app_main(void)
+ #endif
+     if (id==0) { ESP_LOGE("hand_m42a","RF HOLD: nonzero boot ID unavailable"); return; }
+ #ifdef CONFIG_RF_POLICY_ENABLED
++#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
++#ifdef CONFIG_HAND_CONTROL_BUTTON
++    ESP_LOGI("hand_m9","boot=%016llx REAL GESTURE + GPIO27 DEAD-MAN; VM OFF",
++             (unsigned long long)id);
++#else
++    ESP_LOGI("hand_m9","boot=%016llx REAL GESTURE CONTROL; ARM/ENABLE/OPERATOR_STOP=UNBOUND; VM OFF",
++             (unsigned long long)id);
++#endif
++#else
+     ESP_LOGI("hand_m42b","boot=%016llx NEUTRAL MOCK ONLY",(unsigned long long)id);
++#endif
+     policy_main(id);
+ #else
+     rf_bench_start(true,id);
+diff --git a/firmware/stm32_controller/.cproject b/firmware/stm32_controller/.cproject
+index eea8b01..b23659d 100644
+--- a/firmware/stm32_controller/.cproject
++++ b/firmware/stm32_controller/.cproject
+@@ -462,6 +462,129 @@
+ 			</storageModule>
+ 			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+ 		</cconfiguration>
++		<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m9_comm_physical">
++			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m9_comm_physical" moduleId="org.eclipse.cdt.core.settings" name="M9_Comm_Physical">
++				<externalSettings/>
++				<extensions>
++					<extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser"/>
++					<extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++				</extensions>
++			</storageModule>
++			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
++				<configuration artifactExtension="elf" artifactName="${ProjName}_M9_Comm_Physical" buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" cleanCommand="rm -rf" description="M9 GPIO PE4 local ACK; communication only; permanent output inhibit" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m9_comm_physical" name="M9_Comm_Physical" parent="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug">
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m9_comm_physical." name="/" resourcePath="">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.326315292.m9_comm_physical" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.663710346.m9_comm_physical" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu" useByScannerDiscovery="true" value="STM32F407VETx" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.26677301.m9_comm_physical" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.1529941761.m9_comm_physical" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.798284653.m9_comm_physical" name="Floating-point unit" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.value.fpv4-sp-d16" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.839918237.m9_comm_physical" name="Floating-point ABI" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.value.hard" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.512811379.m9_comm_physical" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="genericBoard" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.487797476.m9_comm_physical" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || M9_Comm_Physical || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || STM32F407VETx || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F4xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F407xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  ||  || ::" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.1435840901.m9_comm_physical" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="16" valueType="string"/>
++							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.551320396.m9_comm_physical" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
++							<builder buildPath="${workspace_loc:/STM32_GPIO_Register}/M9_Comm_Physical" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.595562795.m9_comm_physical" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.47202269.m9_comm_physical" name="MCU/MPU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.2073607215.m9_comm_physical" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols.1755206199.m9_comm_physical" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++									<listOptionValue builtIn="false" value="STM32_DEMO_RUNTIME=1"/>
++									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
++								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
++								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input.1204233051.m9_comm_physical" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1577578727.m9_comm_physical" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.2006998093.m9_comm_physical" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.953241768.m9_comm_physical" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1431278842.m9_comm_physical" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++
++
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++									<listOptionValue builtIn="false" value="STM32_DEMO_RUNTIME=1"/>
++									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
++								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
++								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1268995760.m9_comm_physical" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
++									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../M9Input/Inc"/>
++									<listOptionValue builtIn="false" value="../../common/input"/>
++									<listOptionValue builtIn="false" value="../../common/protocol"/>
++									<listOptionValue builtIn="false" value="../../common/control"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F4xx/Include"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++								</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1093303347.m9_comm_physical" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1657130411.m9_comm_physical" name="MCU/MPU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.1780927227.m9_comm_physical" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.959731493.m9_comm_physical" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols.m9_comm_physical" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++									<listOptionValue builtIn="false" value="STM32_DEMO_RUNTIME=1"/>
++									<listOptionValue builtIn="false" value="STM32_M9_LOCAL_ACK=1"/>
++								<listOptionValue builtIn="false" value="UT_RX_SLICE_BYTES=32"/>
++								<listOptionValue builtIn="false" value="STM32_M9_RX_CHECKPOINTS=1"/>
++								<listOptionValue builtIn="false" value="SF_ACK_DIAGNOSTICS=1"/>
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.171133953.m9_comm_physical" name="MCU/MPU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.994945105.m9_comm_physical" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld}" valueType="string"/>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1204885836.m9_comm_physical" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
++									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
++									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
++								</inputType>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1053638351.m9_comm_physical" name="MCU/MPU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.632982747.m9_comm_physical" name="MCU/MPU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1616500374.m9_comm_physical" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1970990666.m9_comm_physical" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1502456206.m9_comm_physical" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1105312155.m9_comm_physical" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.1407385109.m9_comm_physical" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1542713542.m9_comm_physical" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479277766.m9_comm_physical" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
++						</toolChain>
++					</folderInfo>
++					<sourceEntries>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M9Input"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" excluding="Src/work_budget.c|Src/prefault_trace.c|Src/rx_backlog_trace.c|Src/uart_profile.c" kind="sourcePath" name="Core"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++					</sourceEntries>
++				</configuration>
++			</storageModule>
++			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
++		</cconfiguration>
+ 		<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m41_trace_on">
+ 			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.m41_trace_on" moduleId="org.eclipse.cdt.core.settings" name="Profile_Os_Trace_ON">
+ 				<externalSettings/>
+diff --git a/firmware/stm32_controller/Core/Inc/grant_link.h b/firmware/stm32_controller/Core/Inc/grant_link.h
+index 4ae8361..4373a20 100644
+--- a/firmware/stm32_controller/Core/Inc/grant_link.h
++++ b/firmware/stm32_controller/Core/Inc/grant_link.h
+@@ -35,6 +35,34 @@ typedef struct {
+     gl_clean_observation_t last_clean;
+ } gl_cancel_status_t;
+ 
++#if STM32_M9_LOCAL_ACK
++/* M9 VM-OFF observation only: first physical/M2 backlog and bounded worker
++ * timing. Native view, never copied by APP_PUBLISH or used for authorization. */
++typedef struct {
++    uint32_t valid, at_ms, backlog_since_ms, blocked_at_ms, polls;
++    uint32_t head, tail, parser_used, state, reason, faults;
++    ut_rx_cut_t cut;
++} m9_rx_fault_t;
++typedef struct {
++    uint32_t version, polls, last_ms, last_cycles, max_gap_ms, max_gap_cycles;
++    uint32_t max_poll_cycles, max_pending, closure_ok, closure_retry;
++    m9_rx_fault_t physical, m2;
++#if STM32_M9_RX_CHECKPOINTS
++    /* Main-only breadcrumbs; captured at FIRST detector observation, not a
++     * claim that this phase caused the preceding gap. No permission inputs. */
++    uint32_t timing_phase, rx_checkpoint_bytes, rx_checkpoints;
++    uint32_t first_deadline_phase, first_deadline_rx_bytes, first_deadline_rx_checkpoints;
++#endif
++} m9_rx_diag_t;
++extern volatile m9_rx_diag_t g_m9_rx_diag;
++#if STM32_M9_RX_CHECKPOINTS
++typedef enum { M9_PHASE_NONE, M9_PHASE_MAIN_ENTRY, M9_PHASE_GL_PREFIX,
++    M9_PHASE_RX_WORK, M9_PHASE_RX_SERVICE, M9_PHASE_AFTER_RX,
++    M9_PHASE_ATOMIC_CLOSE, M9_PHASE_OFFER, M9_PHASE_AFTER_UART,
++    M9_PHASE_LOCAL_ACK } m9_timing_phase_t;
++#endif
++#endif
++
+ /* M3.3B observation only. No ACK/ARM/debugger command inputs. */
+ typedef struct {
+     uint32_t polls, safety_ticks, offers, queued, starts, completions, failures;
+diff --git a/firmware/stm32_controller/Core/Inc/runtime_profile.h b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+index d8b7275..2958af3 100644
+--- a/firmware/stm32_controller/Core/Inc/runtime_profile.h
++++ b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+@@ -3,6 +3,30 @@
+ #ifndef STM32_DEMO_RUNTIME
+ #define STM32_DEMO_RUNTIME 0
+ #endif
++#ifndef STM32_M9_LOCAL_ACK
++#define STM32_M9_LOCAL_ACK 0
++#endif
++#ifndef STM32_M9_RX_CHECKPOINTS
++#define STM32_M9_RX_CHECKPOINTS 0
++#endif
++#ifndef SF_ACK_DIAGNOSTICS
++#define SF_ACK_DIAGNOSTICS 0
++#endif
++#if SF_ACK_DIAGNOSTICS != 0 && SF_ACK_DIAGNOSTICS != 1
++#error ACK_diagnostics_must_be_0_or_1
++#endif
++#if SF_ACK_DIAGNOSTICS && (!STM32_DEMO_RUNTIME || !STM32_M9_LOCAL_ACK)
++#error ACK_diagnostics_require_inhibited_M9_Demo_profile
++#endif
++#if STM32_M9_RX_CHECKPOINTS != 0 && STM32_M9_RX_CHECKPOINTS != 1
++#error M9_RX_CHECKPOINTS_must_be_0_or_1
++#endif
++#if STM32_M9_RX_CHECKPOINTS && (!STM32_DEMO_RUNTIME || !STM32_M9_LOCAL_ACK)
++#error M9_RX_CHECKPOINTS_requires_inhibited_M9_Demo_profile
++#endif
++#if STM32_M9_LOCAL_ACK && !STM32_DEMO_RUNTIME
++#error M9_ACK_requires_inhibited_Demo_runtime
++#endif
+ #if STM32_DEMO_RUNTIME != 0 && STM32_DEMO_RUNTIME != 1
+ #error STM32_DEMO_RUNTIME_must_be_0_or_1
+ #endif
+diff --git a/firmware/stm32_controller/Core/Inc/stm32_app.h b/firmware/stm32_controller/Core/Inc/stm32_app.h
+index 4abbfea..676ea78 100644
+--- a/firmware/stm32_controller/Core/Inc/stm32_app.h
++++ b/firmware/stm32_controller/Core/Inc/stm32_app.h
+@@ -56,7 +56,8 @@ extern const volatile gl_cancel_status_t * volatile g_stm32_grant_cancel_status;
+ bool stm32_app_attach_uart(uart_transport_t *uart);
+ bool stm32_app_runtime_uart_step(void);
+ #if STM32_DEMO_RUNTIME
+-/* Host/mock local LEVEL only. No firmware/ISR/wire/debugger-command caller.
++/* Local LEVEL: host fixture or isolated M9 PE4 main-loop binding. No ISR/wire
++ * or debugger-command caller. Original Demo_Comm has no physical producer.
+  * true = input delivered; M2 alone decides ACK validity at fresh atomic commit.
+  * Never queued or synthesized by HELLO, neutral, readiness or elapsed time. */
+ bool stm32_app_demo_ack_input(bool held);
+diff --git a/firmware/stm32_controller/Core/Inc/uart_transport.h b/firmware/stm32_controller/Core/Inc/uart_transport.h
+index b99c5bc..29ae513 100644
+--- a/firmware/stm32_controller/Core/Inc/uart_transport.h
++++ b/firmware/stm32_controller/Core/Inc/uart_transport.h
+@@ -4,11 +4,19 @@
+ #include <stdbool.h>
+ #include "uart_parser.h"
+ #include "work_hooks.h"
++#include "runtime_profile.h"
+ 
+ #define UT_RX_CAPACITY 256u
+ #define UT_TX_EVENTS 4u
+ #define UT_RX_BUDGET 128u
++/* Default preserves historical profiles. M9 explicitly selects32 so a31-byte
++ * REPORT fits one service; the one-closing-candidate bound still applies. */
++#ifndef UT_RX_SLICE_BYTES
+ #define UT_RX_SLICE_BYTES 8u
++#endif
++#if UT_RX_SLICE_BYTES < 1 || UT_RX_SLICE_BYTES > UT_RX_BUDGET
++#error UART_RX_slice_must_fit_bounded_budget
++#endif
+ #define UT_TX_DEADLINE_MS UINT32_C(10)
+ #define UT_QUEUE_DEADLINE_MS UINT32_C(20)
+ #define UT_RECOVERY_DEADLINE_MS UINT32_C(10)
+@@ -152,6 +160,15 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now_ms, size_t rx_budget)
+  * No certificate for callback clean points followed by TAIL YIELD (D2). */
+ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now_ms,
+                                       size_t rx_budget, ut_rx_cut_t *final_cut);
++#if STM32_M9_RX_CHECKPOINTS
++/* Synchronous main-only safe points before each8-byte group and before a
++ * closing decode/callback. Same total byte/one-candidate bounds and final cut.
++ * Callback must not consume/recover UART, borrow a frame or prepare a bank;
++ * Runtime/Safety may revoke authority/request cancellation. No lock held. */
++ut_poll_result_t ut_poll_with_checkpoints(uart_transport_t *u, uint32_t now_ms,
++        size_t rx_budget, ut_rx_cut_t *final_cut,
++        void (*checkpoint)(void *context), void *context);
++#endif
+ /* Main-only after ut_init, before polling. BOUNDED caps caller budget at8 and
+  * stops after one nonempty closing candidate (valid OR rejected). Parser/callback
+  * remain synchronous. This is a count bound, NOT a time/WCET guarantee.
+diff --git a/firmware/stm32_controller/Core/Src/demo_runtime.c b/firmware/stm32_controller/Core/Src/demo_runtime.c
+index 91a7470..b3dacdc 100644
+--- a/firmware/stm32_controller/Core/Src/demo_runtime.c
++++ b/firmware/stm32_controller/Core/Src/demo_runtime.c
+@@ -9,8 +9,14 @@ void demo_runtime_init(UART_HandleTypeDef *uart)
+ void demo_runtime_step(void)
+ {
+     if (__get_IPSR()!=0 || __get_PRIMASK()!=0) return;
++#if STM32_M9_RX_CHECKPOINTS
++    g_m9_rx_diag.timing_phase=M9_PHASE_MAIN_ENTRY;
++#endif
+     stm32_runtime_step();
+     stm32_uart2_step(HAL_GetTick());
++#if STM32_M9_RX_CHECKPOINTS
++    g_m9_rx_diag.timing_phase=M9_PHASE_AFTER_UART;
++#endif
+     stm32_runtime_step();
+ }
+ #endif
+diff --git a/firmware/stm32_controller/Core/Src/grant_link.c b/firmware/stm32_controller/Core/Src/grant_link.c
+index 78fe9ab..67940ba 100644
+--- a/firmware/stm32_controller/Core/Src/grant_link.c
++++ b/firmware/stm32_controller/Core/Src/grant_link.c
+@@ -12,6 +12,29 @@ static uint32_t clock_now(grant_link_t *g)
+     return g->uart->port.now_ms(g->uart->port.context);
+ }
+ 
++#if STM32_M9_LOCAL_ACK
++volatile m9_rx_diag_t g_m9_rx_diag;
++static void m9_rx_fault(grant_link_t *g, volatile m9_rx_fault_t *d)
++{
++    if (d->valid) return;
++    m9_rx_fault_t s={.at_ms=clock_now(g),.backlog_since_ms=g->rx_backlog_since,
++        .blocked_at_ms=g->safety->blocked_at,.polls=g->status.polls,
++        .state=(uint32_t)sf_current(g->safety)->state,
++        .reason=(uint32_t)sf_current(g->safety)->reason,.faults=g->safety->active_faults,
++        .cut=ut_rx_cut(g->uart)};
++    uint32_t key=g->uart->port.lock(g->uart->port.context);
++    s.head=g->uart->head; s.tail=g->uart->tail;
++    s.parser_used=(uint32_t)g->uart->parser.used;
++    g->uart->port.unlock(g->uart->port.context,key);
++    *d=s; d->valid=1;
++}
++static void m9_rx_m2(grant_link_t *g)
++{
++    if (sf_current(g->safety)->reason==SAFE_RX_BACKLOG)
++        m9_rx_fault(g,&g_m9_rx_diag.m2);
++}
++#endif
++
+ static ge_token_t token(ut_ticket_t t)
+ {
+     return (ge_token_t){t.epoch,t.application_generation,t.seq};
+@@ -311,6 +334,9 @@ void gl_safety_tick(grant_link_t *g, uint32_t additional_faults)
+     drain_events(g);
+     (void)health(g,additional_faults);
+     sf_tick(g->safety,clock_now(g));
++#if STM32_M9_LOCAL_ACK
++    m9_rx_m2(g);
++#endif
+ }
+ 
+ static void offer_packet(grant_link_t *g, uint32_t now)
+@@ -358,6 +384,9 @@ static void backlog(grant_link_t *g, ut_rx_cut_t cut, uint32_t now)
+ {
+     observe_rx_backlog(g,cut,now);
+     if (g->rx_backlog_active && (uint32_t)(now-g->rx_backlog_since)>=SF_BACKLOG_MS) {
++#if STM32_M9_LOCAL_ACK
++        m9_rx_fault(g,&g_m9_rx_diag.physical);
++#endif
+         ++g->status.backlog_events;
+         RBT_CALL(rbt_freeze(g->uart,now,g->rx_backlog_since));
+         request_cancel(g,GL_CANCEL_RX_BACKLOG,&cut,GE_OK,0);
+@@ -537,10 +566,28 @@ done:
+     UP_CALL((void)up_span_end(UP_GL));
+ }
+ #else
++#if STM32_M9_RX_CHECKPOINTS
++typedef struct { grant_link_t *link; void (*service)(void); } rx_service_t;
++static void service_rx(void *context)
++{
++    rx_service_t *s=context;
++    g_m9_rx_diag.timing_phase=M9_PHASE_RX_SERVICE;
++    g_m9_rx_diag.rx_checkpoint_bytes=s->link->uart->slice.last_bytes;
++    ++g_m9_rx_diag.rx_checkpoints;
++    s->service(); /* No RX borrow or prepared bank exists at this boundary. */
++    g_m9_rx_diag.timing_phase=M9_PHASE_RX_WORK;
++}
++#endif
++
+ bool gl_demo_ack_input(grant_link_t *g, bool held)
+ {
+     if (g==NULL || !g->initialized || g->commit.pending || g->safety->prepared)
++    {
++        if (g!=NULL && g->initialized)
++            SFA_CALL(sf_ack_diag_api_reject(g->safety,clock_now(g),
++                g->commit.pending?SFA_API_PENDING:SFA_API_PREPARED));
+         return false;
++    }
+     drain_events(g);
+     (void)health(g,0);
+     /* Synchronous local LEVEL, never a queued ACK. M2 rejects early/held/stale
+@@ -553,24 +600,60 @@ bool gl_demo_ack_input(grant_link_t *g, bool held)
+ void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
+ {
+     if (g==NULL || !g->initialized) return;
+-    /* Fail closed for misbinding. Demo never installs an admission shim. */
++    /* Reject a misbinding before optional diagnostics call any port clock. */
+     if (checkpoint==NULL || g->uart->rx_policy!=UT_RX_BOUNDED ||
+         g->uart->work.begin!=NULL || g->uart->work.end!=NULL) {
+         enforce_guard(g,g->safety->active_faults | SF_FAULT_TIMEBASE,clock_now(g));
+         ++g->status.dispatch_errors;
+         return;
+     }
++#if STM32_M9_LOCAL_ACK
++    uint32_t diag_ms=clock_now(g);
++    bool diag_clock=g->uart->commit_cycles!=NULL;
++    uint32_t diag_cycles=diag_clock?g->uart->commit_cycles(g->uart->port.context):0;
++    if (g_m9_rx_diag.polls) {
++        uint32_t gap=diag_ms-g_m9_rx_diag.last_ms;
++        if (gap>g_m9_rx_diag.max_gap_ms) g_m9_rx_diag.max_gap_ms=gap;
++        if (diag_clock) {
++            gap=diag_cycles-g_m9_rx_diag.last_cycles;
++            if (gap>g_m9_rx_diag.max_gap_cycles) g_m9_rx_diag.max_gap_cycles=gap;
++        }
++    }
++    g_m9_rx_diag.version=1; ++g_m9_rx_diag.polls;
++    g_m9_rx_diag.last_ms=diag_ms; g_m9_rx_diag.last_cycles=diag_cycles;
++    uint32_t key=g->uart->port.lock(g->uart->port.context);
++    uint32_t pending=g->uart->head-g->uart->tail;
++    g->uart->port.unlock(g->uart->port.context,key);
++    if (pending>g_m9_rx_diag.max_pending) g_m9_rx_diag.max_pending=pending;
++#endif
+     ++g->status.polls;
++#if STM32_M9_RX_CHECKPOINTS
++    g_m9_rx_diag.timing_phase=M9_PHASE_GL_PREFIX;
++#endif
+     drain_events(g);
+     ut_rx_cut_t cut=health(g,0), final_cut;
+     uint32_t now=clock_now(g);
+     observe_rx_backlog(g,cut,now);
+     note_obstruction(g,cut,now);
++#if STM32_M9_RX_CHECKPOINTS
++    rx_service_t service={g,checkpoint};
++    g_m9_rx_diag.timing_phase=M9_PHASE_RX_WORK;
++    g->status.last_ut=ut_poll_with_checkpoints(g->uart,now,UT_RX_SLICE_BYTES,&final_cut,service_rx,&service);
++#else
+     g->status.last_ut=ut_poll_with_final_cut(g->uart,now,UT_RX_SLICE_BYTES,&final_cut);
++#endif
++#if STM32_M9_LOCAL_ACK
++    uint32_t duration=diag_clock?g->uart->commit_cycles(g->uart->port.context)-diag_cycles:0;
++    if (duration>g_m9_rx_diag.max_poll_cycles) g_m9_rx_diag.max_poll_cycles=duration;
++    m9_rx_m2(g);
++#endif
+     /* Recoveries and terminal TX must reconcile even on unfinished RX. */
+     drain_events(g); (void)health(g,0);
+     if (g->status.last_ut==UT_POLL_DONE) (void)observe_clean_before_post(g,final_cut);
+     else ++g->status.yields;
++#if STM32_M9_RX_CHECKPOINTS
++    g_m9_rx_diag.timing_phase=M9_PHASE_AFTER_RX;
++#endif
+     checkpoint(); /* No borrowed frame or prepared bank exists here. */
+     drain_events(g); cut=health(g,0); now=clock_now(g);
+     note_obstruction(g,cut,now); backlog(g,cut,now);
+@@ -579,8 +662,16 @@ void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
+     sf_result_t closed=SF_OK;
+     if (g->safety->batch_open || g->safety->blocked) {
+         size_t discarded=g->safety->staged_count;
++#if STM32_M9_RX_CHECKPOINTS
++        g_m9_rx_diag.timing_phase=M9_PHASE_ATOMIC_CLOSE;
++#endif
+         closed=rc_prepare(&g->commit);
+         if (closed==SF_OK) closed=rc_commit(&g->commit);
++#if STM32_M9_LOCAL_ACK
++        if (closed==SF_OK) ++g_m9_rx_diag.closure_ok;
++        else ++g_m9_rx_diag.closure_retry;
++        m9_rx_m2(g);
++#endif
+         /* No checkpoint/yield between prepare and finish/abort. */
+         drain_events(g); cut=health(g,0); now=clock_now(g);
+         if (closed==SF_OK && discarded!=0 && (g->safety->active_faults&SF_FAULT_TRANSPORT)!=0)
+@@ -592,6 +683,9 @@ void gl_demo_poll(grant_link_t *g, void (*checkpoint)(void))
+         (!e->have_create || (uint32_t)(now-e->last_create)>=GE_PERIOD_MS) &&
+         (!e->have_start || (uint32_t)(now-e->last_start)>=GE_PERIOD_MS)) {
+         /* Recheck after all closure/reconciliation work, never use final_cut. */
++#if STM32_M9_RX_CHECKPOINTS
++        g_m9_rx_diag.timing_phase=M9_PHASE_OFFER;
++#endif
+         cut=health(g,0); now=clock_now(g);
+         if (clean_rx_cut(cut)) offer_packet(g,now);
+     }
+diff --git a/firmware/stm32_controller/Core/Src/main.c b/firmware/stm32_controller/Core/Src/main.c
+index b8453bd..e68b3ba 100644
+--- a/firmware/stm32_controller/Core/Src/main.c
++++ b/firmware/stm32_controller/Core/Src/main.c
+@@ -27,6 +27,9 @@
+ #include "stm32_runtime.h"
+ #include "rx_backlog_trace.h"
+ #include "demo_runtime.h"
++#if STM32_M9_LOCAL_ACK
++#include "m9_local_ack.h"
++#endif
+ 
+ /* USER CODE END Includes */
+ 
+@@ -123,6 +126,9 @@ int main(void)
+   RBT_CALL(rbt_reset());
+ #if STM32_DEMO_RUNTIME
+   demo_runtime_init(&huart2);
++#if STM32_M9_LOCAL_ACK
++  m9_local_ack_init();
++#endif
+ #else
+   stm32_runtime_init();
+   stm32_uart2_init(&huart2);
+@@ -144,6 +150,9 @@ int main(void)
+     const uint32_t now_ms = HAL_GetTick();
+ #if STM32_DEMO_RUNTIME
+     demo_runtime_step();
++#if STM32_M9_LOCAL_ACK
++    m9_local_ack_poll();
++#endif
+     if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
+       led_transition_ms=now_ms; led_high=!led_high;
+       GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);
+diff --git a/firmware/stm32_controller/Core/Src/rx_commit.c b/firmware/stm32_controller/Core/Src/rx_commit.c
+index ea287a4..43da51d 100644
+--- a/firmware/stm32_controller/Core/Src/rx_commit.c
++++ b/firmware/stm32_controller/Core/Src/rx_commit.c
+@@ -47,12 +47,15 @@ sf_result_t rc_prepare(rx_commit_t *r)
+     ++r->status->attempts;
+     r->prepared_cut=ut_rx_cut(r->uart);
+     r->status->cut_generation=r->prepared_cut.generation;
+-    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now_ms(r));
++    uint32_t now=now_ms(r);
++    sf_result_t result=sf_prepare(r->safety,safety_cut(r->prepared_cut),now);
+     r->pending=result==SF_OK;
+     if (!r->pending) {
+         ++r->status->rejected;
+         r->status->reason=r->prepared_cut.active_fault || r->prepared_cut.offline ||
+             !r->prepared_cut.ready ? RC_STREAM : RC_NOT_CLOSED;
++        SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)r->status->reason,
++                                       UINT32_MAX,UINT32_MAX));
+     }
+     observe(r);
+     return result;
+@@ -114,6 +117,8 @@ sf_result_t rc_commit(rx_commit_t *r)
+         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_RX_STREAM,now);
+     if (s->reason==RC_TIMEBASE)
+         sf_set_faults(r->safety,r->safety->active_faults | SF_FAULT_TIMEBASE,now);
++    SFA_CALL(sf_ack_diag_gate_retry(r->safety,now,(uint32_t)s->reason,
++                                   (uint32_t)o.result,(uint32_t)r->check));
+     if (s->reason==RC_CONTEXT) sf_commit_cancel(r->safety);
+     else sf_commit_abort(r->safety,now);
+     observe(r);
+diff --git a/firmware/stm32_controller/Core/Src/stm32_app.c b/firmware/stm32_controller/Core/Src/stm32_app.c
+index c99c738..b2d6181 100644
+--- a/firmware/stm32_controller/Core/Src/stm32_app.c
++++ b/firmware/stm32_controller/Core/Src/stm32_app.c
+@@ -141,6 +141,9 @@ bool stm32_app_demo_ack_input(bool held)
+ {
+     if (!initialized || !runtime_mode || !grant_link.initialized ||
+         __get_IPSR()!=0 || __get_PRIMASK()!=0) return false;
++#if STM32_M9_RX_CHECKPOINTS
++    g_m9_rx_diag.timing_phase=M9_PHASE_LOCAL_ACK;
++#endif
+     stm32_runtime_step(); /* Actual due Safety/clock faults win over local ACK. */
+     bool delivered=gl_demo_ack_input(&grant_link,held);
+     g_stm32_grant_status=grant_link.status;
+diff --git a/firmware/stm32_controller/Core/Src/stm32_runtime.c b/firmware/stm32_controller/Core/Src/stm32_runtime.c
+index 531b778..2db9b13 100644
+--- a/firmware/stm32_controller/Core/Src/stm32_runtime.c
++++ b/firmware/stm32_controller/Core/Src/stm32_runtime.c
+@@ -13,7 +13,13 @@ extern RNG_HandleTypeDef hrng; /* CubeMX owns declaration/MSP, runtime owns use.
+ #define rng_handle hrng
+ static bool platform_initialized;
+ volatile stm32_runtime_status_t g_stm32_runtime_status;
+-#if STM32_DEMO_RUNTIME
++#if SF_ACK_DIAGNOSTICS
++const char g_stm32_runtime_build_tag[]="M9_ACK_EDGE_DIAGNOSTIC_VM_OFF_D1";
++#elif STM32_M9_RX_CHECKPOINTS
++const char g_stm32_runtime_build_tag[]="M9_RX32_SAFETY_CHECKPOINT_VM_OFF_V5";
++#elif STM32_M9_LOCAL_ACK
++const char g_stm32_runtime_build_tag[]="M9_RX32_SW_CANDIDATE_VM_OFF_V4";
++#elif STM32_DEMO_RUNTIME
+ const char g_stm32_runtime_build_tag[]="M4.2C_DEMO_RECOVERY_MOCK_D3_2_V1";
+ #else
+ const char g_stm32_runtime_build_tag[]="M4.1_UART_SLICING_EXPERIMENT_V1";
+@@ -48,6 +54,11 @@ static void publish_scheduler(void)
+ static void freeze_first_work(bool first_pending)
+ {
+     if (first_pending && runtime.status.first_deadline.valid!=0) {
++#if STM32_M9_RX_CHECKPOINTS
++        g_m9_rx_diag.first_deadline_phase=g_m9_rx_diag.timing_phase;
++        g_m9_rx_diag.first_deadline_rx_bytes=g_m9_rx_diag.rx_checkpoint_bytes;
++        g_m9_rx_diag.first_deadline_rx_checkpoints=g_m9_rx_diag.rx_checkpoints;
++#endif
+         g_stm32_runtime_status.first_deadline_work=g_stm32_runtime_status.work;
+         UP_CALL(up_freeze(runtime.status.first_deadline.now_ms,runtime.status.first_deadline.now_cycles));
+     }
+diff --git a/firmware/stm32_controller/Core/Src/uart_transport.c b/firmware/stm32_controller/Core/Src/uart_transport.c
+index 258fda4..85eb924 100644
+--- a/firmware/stm32_controller/Core/Src/uart_transport.c
++++ b/firmware/stm32_controller/Core/Src/uart_transport.c
+@@ -309,8 +309,14 @@ ut_poll_result_t ut_poll(uart_transport_t *u, uint32_t now, size_t rx_budget)
+     return ut_poll_with_final_cut(u,now,rx_budget,NULL);
+ }
+ 
++#if STM32_M9_RX_CHECKPOINTS
++static ut_poll_result_t poll_checkpointed(uart_transport_t *u, uint32_t now,
++        size_t rx_budget, ut_rx_cut_t *final_cut,
++        void (*checkpoint)(void *context), void *context)
++#else
+ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+                                       size_t rx_budget, ut_rx_cut_t *final_cut)
++#endif
+ {
+     if (final_cut!=NULL) *final_cut=(ut_rx_cut_t){0};
+     if (u==NULL) return UT_POLL_FAULT;
+@@ -363,6 +369,14 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+         /* Empty/opening sync delimiters cannot decode/callback. A delimiter
+          * with a collected candidate reserves the ENTIRE expensive path. */
+         wb_phase_t phase=byte.byte==0 && u->parser.used!=0?WB_RX_FRAME:WB_RX_BYTE;
++#if STM32_M9_RX_CHECKPOINTS
++        /* Only when there is real RX work, outside the lock and any borrowed
++         * frame/prepared bank. At most5 checkpoints for32 bytes/one candidate.
++         * Runtime retains its real4ms due/5ms deadline and samples fresh time. */
++        if (checkpoint!=NULL && (i%8u==0 || phase==WB_RX_FRAME)) checkpoint(context);
++        /* A checkpoint can fault/revoke the session. The existing locked
++         * intact check below refuses dequeue/callback after UT cancellation. */
++#endif
+         admission=admit(u,phase);
+         if (admission!=WB_ALLOW) return slice_exit(u,admission==WB_DEFER?UT_POLL_YIELD:UT_POLL_FAULT,
+             phase==WB_RX_FRAME?RBT_EXIT_RX_FRAME_DEFER:RBT_EXIT_RX_BYTE_DEFER);
+@@ -421,6 +435,21 @@ ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
+         u->slice.last_bytes==rx_budget?limit_reason:RBT_EXIT_CUT_PENDING);
+ }
+ 
++#if STM32_M9_RX_CHECKPOINTS
++ut_poll_result_t ut_poll_with_final_cut(uart_transport_t *u, uint32_t now,
++                                      size_t rx_budget, ut_rx_cut_t *final_cut)
++{
++    return poll_checkpointed(u,now,rx_budget,final_cut,NULL,NULL);
++}
++
++ut_poll_result_t ut_poll_with_checkpoints(uart_transport_t *u, uint32_t now,
++        size_t rx_budget, ut_rx_cut_t *final_cut,
++        void (*checkpoint)(void *context), void *context)
++{
++    return poll_checkpointed(u,now,rx_budget,final_cut,checkpoint,context);
++}
++#endif
++
+ bool ut_take_tx_event(uart_transport_t *u, ut_tx_event_t *event)
+ {
+     uint32_t key;
+diff --git a/tests/demo_runtime/Makefile b/tests/demo_runtime/Makefile
+index a86eb66..89bbd35 100644
+--- a/tests/demo_runtime/Makefile
++++ b/tests/demo_runtime/Makefile
+@@ -7,7 +7,7 @@ SANFLAGS = -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitiz
+ # Intentionally NO work_budget or optional profiling source. Link must succeed.
+ SOURCES = test_demo.c $(addprefix $(CORE)/Src/,demo_runtime.c stm32_runtime.c runtime_foundation.c stm32_app.c stm32_uart2.c uart_transport.c grant_link.c rx_commit.c usart2_loopback.c usart2_fault_test.c) $(wildcard $(COMMON)/protocol/*.c $(COMMON)/control/*.c)
+ HEADERS = $(wildcard $(CORE)/Inc/*.h $(COMMON)/protocol/*.h $(COMMON)/control/*.h) fake_hal/stm32f4xx_hal.h
+-.PHONY: test sanitize
++.PHONY: test sanitize test-rx-service test-rx-matrix test-timing
+ build:
+ 	mkdir -p $@
+ build/test_demo: $(SOURCES) $(HEADERS) Makefile | build
+@@ -26,3 +26,36 @@ test: build/test_demo
+ 	@echo 'PASS Demo link excludes WB/continuation/profiler entry points'
+ sanitize: build/test_demo_sanitize
+ 	for mode in $(MODES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_demo_sanitize $$mode || exit 1; done
++
++# M9's explicit slice selection; retain the historical8-byte targets above.
++build/test_rx_service: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 $(CFLAGS) $(SOURCES) -o $@
++build/test_rx_service_sanitize: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 $(CFLAGS) $(SANFLAGS) $(SOURCES) -o $@
++test-rx-service: build/test_rx_service build/test_rx_service_sanitize
++	for mode in $(MODES) recover-uart-burst; do ./build/test_rx_service $$mode || exit 1; done
++	for mode in $(MODES) recover-uart-burst; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_rx_service_sanitize $$mode || exit 1; done
++
++RX_MATRIX = rx-matrix-1ms rx-matrix-2ms rx-matrix-jitter rx-matrix-3p1ms rx-matrix-sustained
++build/test_rx_baseline: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 $(CFLAGS) $(SOURCES) -o $@
++build/test_rx_baseline_sanitize: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 $(CFLAGS) $(SANFLAGS) $(SOURCES) -o $@
++test-rx-matrix: build/test_rx_baseline build/test_rx_baseline_sanitize build/test_rx_service build/test_rx_service_sanitize
++	for binary in build/test_rx_baseline build/test_rx_baseline_sanitize build/test_rx_service build/test_rx_service_sanitize; do \
++	  for mode in $(RX_MATRIX); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; \
++	done
++
++# V5 preserves32 bytes/one closing candidate, adds only bounded Safety safe-points.
++build/test_timing: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 -DSTM32_M9_RX_CHECKPOINTS=1 $(CFLAGS) $(SOURCES) -o $@
++build/test_timing_sanitize: $(SOURCES) $(HEADERS) Makefile | build
++	$(CC) $(CPPFLAGS) -DSTM32_M9_LOCAL_ACK=1 -DUT_RX_SLICE_BYTES=32 -DSTM32_M9_RX_CHECKPOINTS=1 $(CFLAGS) $(SANFLAGS) $(SOURCES) -o $@
++TIMING_MODES = timing-idle timing-cost timing-violation timing-cancel
++test-timing: build/test_rx_service build/test_rx_service_sanitize build/test_timing build/test_timing_sanitize
++	for binary in build/test_rx_service build/test_rx_service_sanitize build/test_timing build/test_timing_sanitize; do \
++	  for mode in $(TIMING_MODES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; \
++	done
++	for binary in build/test_timing build/test_timing_sanitize; do \
++	  for mode in $(MODES) recover-uart-burst $(RX_MATRIX); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$$binary $$mode || exit 1; done; \
++	done
+diff --git a/tests/demo_runtime/check_profile.py b/tests/demo_runtime/check_profile.py
+index 319544a..8f95e32 100644
+--- a/tests/demo_runtime/check_profile.py
++++ b/tests/demo_runtime/check_profile.py
+@@ -27,3 +27,41 @@ for bad in ["STM32_UART_PROFILE=1", "STM32_UART_DIAGNOSTIC_MODE=1"]:
+                        input='#include "runtime_profile.h"\n', text=True, capture_output=True)
+     assert p.returncode != 0 and "Demo_Comm_requires" in p.stderr
+ print("PASS Demo_Comm config: -Os, runtime0, all traces OFF, WB excluded; incompatible flags rejected")
++
++m9 = next(c for c in configs if c.find("./storageModule").get("name") == "M9_Comm_Physical")
++values = [v.get("value", "") for v in m9.findall(".//listOptionValue")]
++assert values.count("UT_RX_SLICE_BYTES=32") == 3
++assert "STM32_M9_LOCAL_ACK=1" in values and "STM32_DEMO_RUNTIME=1" in values
++assert values.count("STM32_M9_RX_CHECKPOINTS=1") == 3
++for c in configs:
++    if c is not m9:
++        assert not any(v.get("value", "").startswith("UT_RX_SLICE_BYTES=")
++                       for v in c.findall(".//listOptionValue"))
++        assert not any(v.get("value", "").startswith("STM32_M9_RX_CHECKPOINTS=")
++                       for v in c.findall(".//listOptionValue"))
++for limit in (0, 129):
++    p = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(core / "Inc"),
++                        "-I" + str(repo / "firmware/common/protocol"),
++                        "-DUT_RX_SLICE_BYTES=" + str(limit)],
++                       input='#include "uart_transport.h"\n', text=True, capture_output=True)
++    assert p.returncode != 0 and "UART_RX_slice_must_fit_bounded_budget" in p.stderr
++print("PASS M9-only slice32; other23 profiles keep default8; invalid slice0/129 rejected")
++for flags in (["-DSTM32_M9_RX_CHECKPOINTS=1"],
++              ["-DSTM32_M9_RX_CHECKPOINTS=1", "-DSTM32_DEMO_RUNTIME=1"]):
++    p = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(core / "Inc"), *flags],
++                       input='#include "runtime_profile.h"\n', text=True, capture_output=True)
++    assert p.returncode != 0 and "M9_RX_CHECKPOINTS_requires" in p.stderr
++print("PASS V5 checkpoint opt-in requires inhibited M9 Demo; historical profiles keep it OFF")
++
++assert values.count("SF_ACK_DIAGNOSTICS=1") == 3
++for c in configs:
++    if c is not m9:
++        assert not any(v.get("value", "").startswith("SF_ACK_DIAGNOSTICS=")
++                       for v in c.findall(".//listOptionValue"))
++for flags in (["-DSF_ACK_DIAGNOSTICS=1"],
++              ["-DSF_ACK_DIAGNOSTICS=1", "-DSTM32_DEMO_RUNTIME=1"],
++              ["-DSF_ACK_DIAGNOSTICS=2"]):
++    p = subprocess.run(["gcc", "-E", "-x", "c", "-", "-I" + str(core / "Inc"), *flags],
++                       input='#include "runtime_profile.h"\n', text=True, capture_output=True)
++    assert p.returncode != 0 and "ACK_diagnostics" in p.stderr
++print("PASS ACK diagnostic opt-in isolated to inhibited M9; historical profiles OFF")
+diff --git a/tests/demo_runtime/test_demo.c b/tests/demo_runtime/test_demo.c
+index 0297d67..419e332 100644
+--- a/tests/demo_runtime/test_demo.c
++++ b/tests/demo_runtime/test_demo.c
+@@ -21,9 +21,23 @@ static uint8_t *rx_storage;
+ static const uint8_t *tx_storage;
+ static size_t tx_length;
+ static proto_packet_t last_grant;
++/* Synthetic elapsed work charged at the next clock observation, not measured
++ * MCU execution cost. Shared by every real Runtime/GL clock sample. */
++static uint32_t work_cost_us, work_paid_bytes;
++static uint64_t work_now_us;
+ #define CHECK(x) do { ++checks; if(!(x)) { fprintf(stderr,"FAIL %s:%d: %s\n",__FILE__,__LINE__,#x); exit(1); } } while(0)
+ uint32_t HAL_GetTick(void)
+ {
++#if STM32_M9_RX_CHECKPOINTS
++    if (g_m9_rx_diag.timing_phase==M9_PHASE_RX_SERVICE) CHECK(mask==0 && ipsr==0);
++#endif
++    if (work_cost_us!=0 && g_usart2_status.native_slice!=NULL) {
++        uint32_t bytes=g_usart2_status.native_slice->bytes;
++        work_now_us+=(uint64_t)(bytes-work_paid_bytes)*work_cost_us;
++        work_paid_bytes=bytes;
++        tick=(uint32_t)(work_now_us/1000u);
++        test_dwt.CYCCNT=(uint32_t)(work_now_us*16u);
++    }
+     if(rng_available) {
+         const uint32_t words[]={0xaabbccdd,0x11223344,0x88776655};
+         uint32_t i=g_stm32_runtime_status.runtime.words_read;
+@@ -86,9 +100,18 @@ static void at(uint32_t t) { tick=t; test_dwt.CYCCNT=t*16000u; }
+ static void step(void)
+ {
+     uint32_t before=g_usart2_status.native_slice->bytes;
++#if STM32_M9_RX_CHECKPOINTS
++    uint32_t checkpoints=g_m9_rx_diag.rx_checkpoints;
++#endif
+     demo_runtime_step();
+-    CHECK(g_usart2_status.native_slice->bytes-before<=8);
++#ifdef PHYSICAL_ACK_TEST
++    if (m9_test_poll_enabled) m9_local_ack_poll();
++#endif
++    CHECK(g_usart2_status.native_slice->bytes-before<=UT_RX_SLICE_BYTES);
+     CHECK(g_usart2_status.native_slice->last_frames<=1); safe();
++#if STM32_M9_RX_CHECKPOINTS
++    CHECK(g_m9_rx_diag.rx_checkpoints-checkpoints<=5);
++#endif
+ }
+ static void service(unsigned n) { for(unsigned i=0;i<n;++i) step(); }
+ static void advance_to(uint32_t end)
+@@ -214,6 +237,199 @@ static void recover_neutral(void)
+     wait_grant(PROTO_PROBE); reply(PROTO_STOP,0);
+     state_is(SF_FAULT_LATCHED); CHECK(g_stm32_app_status.active_faults==0);
+ }
++
++/* Real codec, ISR binding, Demo worker and atomic gate. A contiguous HELLO +
++ * REPORT arrives at 115200/8N1; main services every 2ms, within Safety's bound.
++ * No Work Budget engine or fabricated UART faults. The old 8-byte slice faults
++ * at high-water44; the M9 32-byte slice must close it without changing guards. */
++static void timed_pair(proto_packet_t response)
++{
++    uint8_t wire[2u*PROTO_UART_MAX]; size_t first=0,second=0;
++    proto_packet_t h=hello(UINT64_C(0x1112131415161718));
++    CHECK(proto_uart_encode(&h,wire,sizeof wire,&first)==PROTO_OK);
++    CHECK(proto_uart_encode(&response,wire+first,sizeof wire-first,&second)==PROTO_OK);
++    CHECK(first==29 && second==31);
++    size_t position=0;
++    uint32_t start=tick;
++    for (unsigned i=1;i<=20;++i) {
++        at(start+i);
++        size_t arrived=(size_t)(i*1152u/100u); /* floor(ms * 11.52 bytes/ms) */
++        if (arrived>first+second) arrived=first+second;
++        while (position<arrived) { receive(wire[position]); ++position; }
++        if (tx_storage && (uint32_t)(tick-tx_started)>=3u) {
++            tx_storage=NULL;
++            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
++        }
++        if (i%2u==0) step();
++    }
++    CHECK(position==first+second);
++}
++
++static void burst_response(uint8_t phase,uint8_t command,uint8_t flags)
++{
++    wait_grant(phase);
++    proto_packet_t p=report(UINT64_C(0x2122232425262728));
++    p.body.report.command_id=command; p.body.report.flags=flags;
++    timed_pair(p);
++    printf("RX burst slice=%u highwater=%u backlog=%u recoveries=%u state=%s\n",
++        (unsigned)UT_RX_SLICE_BYTES,g_usart2_status.native_counters->rx_high_water,
++        g_stm32_grant_status.backlog_events,g_usart2_status.native_counters->recoveries,
++        sf_state_name(g_stm32_app_status.state));
++    CHECK(g_usart2_status.native_counters->hal_errors==0);
++    CHECK(g_usart2_status.native_counters->rx_overflow==0);
++    CHECK(g_stm32_grant_status.backlog_events==0);
++    CHECK(g_usart2_status.native_counters->recoveries==0);
++    CHECK(g_stm32_runtime_status.runtime.time_faults==0);
++}
++
++/* UART wire time and worker dispatch are independent. No CPU/WCET cost is
++ * invented:3.1ms is a dispatch interval, not a claimed frame-decode duration. */
++static void rx_service_matrix(const char *mode)
++{
++    bool one_ms=!strcmp(mode,"rx-matrix-1ms");
++    bool two_ms=!strcmp(mode,"rx-matrix-2ms");
++    bool jitter=!strcmp(mode,"rx-matrix-jitter");
++    bool slow=!strcmp(mode,"rx-matrix-3p1ms");
++    bool sustained=!strcmp(mode,"rx-matrix-sustained");
++    CHECK(one_ms || two_ms || jitter || slow || sustained);
++    logical_mode=true; session(); reply(PROTO_STOP,0); valid_ack();
++    wait_grant(PROTO_PROBE);
++    uint8_t wire[256]; size_t first=0,second=0,length=sizeof wire;
++    if (sustained) memset(wire,1,sizeof wire); /* no clean boundary */
++    else {
++        proto_packet_t h=hello(UINT64_C(0x1112131415161718));
++        proto_packet_t p=report(UINT64_C(0x2122232425262728));
++        CHECK(proto_uart_encode(&h,wire,sizeof wire,&first)==PROTO_OK);
++        CHECK(proto_uart_encode(&p,wire+first,sizeof wire-first,&second)==PROTO_OK);
++        CHECK(first==29 && second==31); length=first+second;
++    }
++    uint64_t origin=(uint64_t)tick*1000u;
++    uint32_t interval=one_ms?1000u:slow?3100u:2000u;
++    uint32_t next=interval,dispatches=0,dropped=0;
++    size_t position=0;
++    uint32_t commits=g_stm32_grant_status.commit.accepted;
++    for (uint32_t us=100;us<=30000;us+=100) {
++        uint64_t absolute=origin+us;
++        tick=(uint32_t)(absolute/1000u); test_dwt.CYCCNT=(uint32_t)(absolute*16u);
++        size_t arrived=(size_t)(us*1152u/100000u); /*115200/8N1*/
++        if (arrived>length) arrived=length;
++        while (position<arrived) {
++            if (rx_storage && irq_enabled) receive(wire[position]);
++            else ++dropped; /* wire can continue during genuine recovery */
++            ++position;
++        }
++        if (tx_storage && (uint32_t)(tick-tx_started)>=3u) {
++            tx_storage=NULL;
++            stm32_uart2_irq_begin(); HAL_UART_TxCpltCallback(&uart); stm32_uart2_irq_end();
++        }
++        if (us>=next) {
++            step(); ++dispatches;
++            next+=jitter && dispatches==2u?3100u:interval;
++        }
++    }
++    CHECK(position==length);
++    CHECK(g_usart2_status.native_counters->hal_errors==0);
++    CHECK(g_usart2_status.native_counters->rx_overflow==0);
++    CHECK(g_usart2_status.native_slice->max_bytes<=UT_RX_SLICE_BYTES);
++    if (slow) {
++        CHECK(g_stm32_runtime_status.runtime.missed_deadlines>0);
++        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
++        CHECK(g_stm32_app_status.epoch==0 && !g_stm32_app_status.armed);
++    } else if (sustained || (UT_RX_SLICE_BYTES==8 && !one_ms)) {
++        CHECK(g_stm32_grant_status.backlog_events>0);
++        CHECK(g_usart2_status.native_counters->recoveries>0);
++        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
++        CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
++    } else {
++        CHECK(g_stm32_grant_status.backlog_events==0);
++        CHECK(g_usart2_status.native_counters->recoveries==0 && dropped==0);
++        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
++        CHECK(g_stm32_grant_status.commit.accepted>commits);
++        CHECK(g_stm32_app_status.state==SF_WAIT_ARM);
++    }
++    safe();
++    printf("MATRIX slice=%u mode=%s highwater=%u backlog=%u recoveries=%u "
++        "timefault=%u missed=%u maxSafety=%u dropped=%u state=%s\n",
++        (unsigned)UT_RX_SLICE_BYTES,mode,g_usart2_status.native_counters->rx_high_water,
++        g_stm32_grant_status.backlog_events,g_usart2_status.native_counters->recoveries,
++        g_stm32_runtime_status.runtime.time_faults,g_stm32_runtime_status.runtime.missed_deadlines,
++        g_stm32_runtime_status.runtime.max_safety_ms,dropped,sf_state_name(g_stm32_app_status.state));
++}
++static void timing_case(const char *mode)
++{
++    bool idle=!strcmp(mode,"timing-idle");
++    bool violation=!strcmp(mode,"timing-violation");
++    bool cancel=!strcmp(mode,"timing-cancel");
++    CHECK(idle || violation || cancel || !strcmp(mode,"timing-cost"));
++    logical_mode=true;
++    if (idle) {
++        boot(true); advance_to(1000);
++        CHECK(g_stm32_runtime_status.runtime.safety_runs==250);
++        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
++#if STM32_M9_RX_CHECKPOINTS
++        CHECK(g_m9_rx_diag.rx_checkpoints==0); /* no formal idle RX polling */
++#endif
++        safe(); return;
++    }
++    session(); reply(PROTO_STOP,0); valid_ack(); wait_grant(PROTO_PROBE);
++    /* Align to a real periodic service, not a manufactured anchor. */
++    for (unsigned bound=0;g_stm32_runtime_status.scheduler.control_stamp_ms!=tick && bound<8;++bound)
++        advance_to(tick+1u);
++    CHECK(g_stm32_runtime_status.scheduler.control_stamp_ms==tick);
++    if (cancel) {
++        uint32_t before=starts;
++        for (unsigned bound=0;starts==before && bound<30;++bound) advance_to(tick+1u);
++        CHECK(tx_storage!=NULL);
++    }
++    uint32_t anchor=g_stm32_runtime_status.scheduler.control_stamp_ms;
++    uint32_t runs=g_stm32_runtime_status.runtime.safety_runs;
++    uint32_t app_steps=g_stm32_app_status.steps;
++    work_now_us=(uint64_t)anchor*1000u+3900u;
++    work_paid_bytes=g_usart2_status.native_slice->bytes;
++    work_cost_us=violation || cancel?300u:80u;
++    tick=(uint32_t)(work_now_us/1000u); test_dwt.CYCCNT=(uint32_t)(work_now_us*16u);
++    proto_packet_t response=report(UINT64_C(0x2122232425262728));
++    send_packet(response); step();
++    work_cost_us=0;
++    CHECK(g_stm32_runtime_status.scheduler.period_ms==4);
++    CHECK(g_stm32_runtime_status.scheduler.deadline_ms==5);
++    CHECK(g_usart2_status.native_counters->hal_errors==0);
++    CHECK(g_usart2_status.native_counters->rx_overflow==0);
++    bool expect_fault=violation || cancel || !STM32_M9_RX_CHECKPOINTS;
++    if (expect_fault) {
++        CHECK(g_stm32_runtime_status.runtime.time_faults&RT_TIME_DEADLINE);
++        CHECK(g_stm32_runtime_status.runtime.first_deadline.safety_interval_ms>5);
++        CHECK(g_stm32_app_status.active_faults&SF_FAULT_TIMEBASE);
++        CHECK(g_stm32_app_status.epoch==0 && !g_stm32_app_status.armed);
++#if STM32_M9_RX_CHECKPOINTS
++        CHECK(g_m9_rx_diag.first_deadline_phase==M9_PHASE_RX_SERVICE);
++        CHECK(g_m9_rx_diag.first_deadline_rx_bytes<=UT_RX_SLICE_BYTES);
++        if (cancel) {
++            CHECK(g_usart2_status.native_slice->last_frames==0);
++            CHECK(g_usart2_status.native_counters->recoveries==0);
++            advance_to(tick+1u); service(2);
++            CHECK(g_usart2_status.native_counters->recoveries==1);
++            CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
++        }
++#endif
++    } else {
++        CHECK(g_stm32_runtime_status.runtime.time_faults==0);
++        CHECK(g_stm32_runtime_status.runtime.first_deadline.valid==0);
++        CHECK(g_stm32_runtime_status.runtime.safety_runs-runs==1);
++        CHECK(g_stm32_app_status.steps-app_steps==1); /* actual application service */
++        CHECK(g_stm32_runtime_status.runtime.max_safety_ms<=5);
++        CHECK(g_stm32_runtime_status.scheduler.service.over_max_cycles==0);
++        CHECK(g_stm32_app_status.state==SF_WAIT_ARM);
++    }
++    safe();
++    printf("TIMING checkpoints=%u mode=%s byte_cost_us=%u timefault=%u maxSafety=%u "
++        "first_interval=%u epoch=%016llx (SYNTHETIC CPU cost, not MCU WCET)\n",
++        (unsigned)STM32_M9_RX_CHECKPOINTS,mode,violation || cancel?300u:80u,
++        g_stm32_runtime_status.runtime.time_faults,g_stm32_runtime_status.runtime.max_safety_ms,
++        g_stm32_runtime_status.runtime.first_deadline.safety_interval_ms,
++        (unsigned long long)g_stm32_app_status.epoch);
++}
++
+ static void recovery_case(const char *mode)
+ {
+     if(!strcmp(mode,"recover-rng")) {
+@@ -253,6 +469,23 @@ static void recovery_case(const char *mode)
+         valid_ack(); arm_after_ack(); return;
+     }
+     valid_ack();
++    if (!strcmp(mode,"recover-uart-burst")) {
++        burst_response(PROTO_PROBE,PROTO_STOP,0); state_is(SF_WAIT_ARM);
++        burst_response(PROTO_ARM_GATE,PROTO_STOP,PROTO_ARM_EDGE); state_is(SF_ARMED_IDLE);
++        const uint8_t directions[]={PROTO_FORWARD,PROTO_REVERSE,PROTO_LEFT,PROTO_RIGHT};
++        for (unsigned round=0;round<10;++round)
++            for (unsigned i=0;i<sizeof directions;++i) {
++                burst_response(PROTO_RUN,directions[i],PROTO_ENABLE_HELD);
++                state_is(SF_MOVING);
++            }
++        bool active_tx=tx_storage!=NULL;
++        send_packet((proto_packet_t){.version=1,.type=PROTO_STOP_REQUEST,.source=PROTO_GESTURE});
++        service(8); CHECK(!g_stm32_app_status.armed && !g_stm32_app_status.decision_motion_permit);
++        CHECK(g_stm32_grant_status.backlog_events==0);
++        /* Epoch revoke while a GRANT is on wire retains the existing certified
++         * cancel/recovery policy; this is a valid STOP, not abnormal backlog. */
++        CHECK(g_usart2_status.native_counters->recoveries==(active_tx?1u:0u)); return;
++    }
+     if(!strcmp(mode,"recover-held-direction")) {
+         wait_grant(PROTO_PROBE); reply(PROTO_FORWARD,PROTO_ENABLE_HELD);
+         state_is(SF_WAIT_NEUTRAL);
+@@ -344,9 +577,29 @@ static void recovery_case(const char *mode)
+         arm_after_ack();
+     }
+ }
++#ifdef PHYSICAL_ACK_TEST
++#include "../physical_input/ack_fixture.inc"
++#endif
+ int main(int argc,char **argv)
+ {
+     CHECK(argc==2); const char *mode=argv[1];
++    if (strncmp(mode,"timing-",7)==0) {
++        timing_case(mode);
++        printf("RESULT: timing case PASS %u checks (synthetic elapsed work, no hardware)\n",checks);
++        return 0;
++    }
++    if (strncmp(mode,"rx-matrix-",10)==0) {
++        rx_service_matrix(mode);
++        printf("RESULT: RX service matrix PASS %u checks (fake wire/dispatch time, NOT WCET/hardware)\n",checks);
++        return 0;
++    }
++#ifdef PHYSICAL_ACK_TEST
++    if (strncmp(mode,"physical-",9)==0) {
++        logical_mode=true; physical_ack_case(mode); safe();
++        printf("PASS physical PE4 ACK %s: %u checks (fake HAL/time, no hardware)\n",mode,checks);
++        return 0;
++    }
++#endif
+     logical_mode=strncmp(mode,"recover-",8)==0;
+     if(logical_mode) recovery_case(mode);
+     else if(!strcmp(mode,"rng-timeout")) {
+@@ -427,7 +680,14 @@ int main(int argc,char **argv)
+             fresh.body.report.command_id=PROTO_FORWARD; fresh.body.report.flags=PROTO_ENABLE_HELD;
+             send_packet(fresh); service(4); safe();
+         } else if(!strcmp(mode,"gate-race")) {
+-            send_packet(r); service(3); uint32_t committed=g_stm32_grant_status.commit.accepted;
++            /* Stop before the closing delimiter, independently of slice size.
++             * A new IRQ byte at closure must block this commit. */
++            uint8_t wire[PROTO_UART_MAX]; size_t length=0;
++            CHECK(proto_uart_encode(&r,wire,sizeof wire,&length)==PROTO_OK);
++            for (size_t i=0;i+1u<length;++i) receive(wire[i]);
++            service((unsigned)((length-1u+UT_RX_SLICE_BYTES-1u)/UT_RX_SLICE_BYTES));
++            uint32_t committed=g_stm32_grant_status.commit.accepted;
++            receive(wire[length-1u]);
+             inject_unlock=true; service(1);
+             CHECK(!inject_unlock && g_stm32_grant_status.commit.accepted==committed);
+             service(4); CHECK(!g_stm32_app_status.decision_motion_permit);

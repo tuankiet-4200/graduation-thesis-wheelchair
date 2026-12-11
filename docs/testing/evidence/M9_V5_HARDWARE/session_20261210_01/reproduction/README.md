@@ -1,0 +1,1 @@
+Historical commands/scripts actually used in this authorized VM-OFF session. Scripts contain hardware access and flash/reset operations; do not replay without a separately authorized hardware task. Only ../verify.py is offline and safe to run for archive integrity. Original /tmp paths preserved in command records.

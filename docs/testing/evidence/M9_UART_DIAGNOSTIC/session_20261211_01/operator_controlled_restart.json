@@ -1,0 +1,22 @@
+{
+  "permission": "Cho phép lượt đối chứng; hãy hướng dẫn nhóm thao tác",
+  "purpose": "One cold-start/contact inspection and known-good Neutral to distinguish startup/console activity from steady UART errors",
+  "instructions": [
+    "Power down all3boards, VM stays physically disconnected",
+    "Reseat PA2->G16,G17->PA3,common GND only without power",
+    "Fix MPU at previously successful Neutral; release Hand/K0",
+    "Reconnect same USB ports Bridge then Hand then STM32/ST-LINK; hold still>=5s"
+  ],
+  "physical_result": "da xong",
+  "result_received_utc": "2026-12-10T23:28:37.436381+00:00",
+  "operator_contact_observation": "No loose/miswired contact explicitly reported; completion confirmation only. Do not infer a confirmed wiring defect.",
+  "operator_correction": {
+    "text": "à do nãy tôi quên cắm nguồn stm32",
+    "received_utc": "2026-12-10T23:31:58.078444+00:00",
+    "interpretation": "Operator confirms STM32 logic power was not connected during controlled SWD failures. 3.29V probe reading alone did not establish powered MCU. Pending completion of originally authorized power-up; no additional reset/flash."
+  },
+  "STM32_power_completion": {
+    "text": "da co nguon",
+    "received_utc": "2026-12-10T23:32:17.065858+00:00"
+  }
+}

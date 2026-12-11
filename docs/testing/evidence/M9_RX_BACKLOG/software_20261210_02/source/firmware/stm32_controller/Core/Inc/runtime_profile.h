@@ -1,0 +1,20 @@
+#ifndef WHEELCHAIR_RUNTIME_PROFILE_H
+#define WHEELCHAIR_RUNTIME_PROFILE_H
+#ifndef STM32_DEMO_RUNTIME
+#define STM32_DEMO_RUNTIME 0
+#endif
+#ifndef STM32_M9_LOCAL_ACK
+#define STM32_M9_LOCAL_ACK 0
+#endif
+#if STM32_M9_LOCAL_ACK && !STM32_DEMO_RUNTIME
+#error M9_ACK_requires_inhibited_Demo_runtime
+#endif
+#if STM32_DEMO_RUNTIME != 0 && STM32_DEMO_RUNTIME != 1
+#error STM32_DEMO_RUNTIME_must_be_0_or_1
+#endif
+#if STM32_DEMO_RUNTIME
+#if STM32_UART_DIAGNOSTIC_MODE || STM32_UART_PROFILE || STM32_PREFAULT_TRACE || STM32_RX_BACKLOG_TRACE
+#error Demo_Comm_requires_runtime_mode0_and_all_optional_profilers_OFF
+#endif
+#endif
+#endif

@@ -3,6 +3,127 @@
 #define LIVE(f) ((f)->live_bank==0u ? &(f)->live : &(f)->trial)
 #define TRIAL(f) ((f)->live_bank==0u ? &(f)->trial : &(f)->live)
 
+#if SF_ACK_DIAGNOSTICS
+#include <stdatomic.h>
+volatile sf_ack_diag_t g_sf_ack_diag;
+static bool diag_tracking, diag_selected;
+static uint32_t diag_live_neutral_at;
+static uint64_t diag_live_epoch;
+static bool diag_live_have_neutral;
+static uint32_t ack_reject_mask(const safety_fsm_t *f, uint32_t now)
+{
+    const sf_core_t *c=LIVE(f);
+    uint32_t mask=0;
+    if (c->state!=SF_FAULT_LATCHED) mask|=SFA_NOT_FAULT;
+    if (f->active_faults!=0) mask|=SFA_ACTIVE_FAULT;
+    if (c->grants.epoch==0) mask|=SFA_NO_EPOCH;
+    if (!c->grants.transport_ok) mask|=SFA_TRANSPORT;
+    if (!c->commands.have_neutral) mask|=SFA_NO_NEUTRAL;
+    else if ((uint32_t)(now-c->commands.neutral_at)>=GE_TTL_MS) mask|=SFA_NEUTRAL_STALE;
+    if (!f->ack_basis_valid) mask|=SFA_NO_BASIS;
+    else if ((uint32_t)(now-f->ack_basis_at)>=GE_TTL_MS) mask|=SFA_BASIS_STALE;
+    if (f->batch_restricted) mask|=SFA_RESTRICTED;
+    return mask;
+}
+static void ack_snapshot(volatile sf_ack_snapshot_t *out, const safety_fsm_t *f,
+                         uint32_t now, uint32_t event, uint32_t reason,
+                         uint32_t detail0, uint32_t detail1)
+{
+    if (out->valid || f==NULL) return;
+    const sf_core_t *c=LIVE(f);
+    sf_ack_snapshot_t d={.at_ms=now,.event=event,.reason=reason,.faults=f->active_faults,
+        .state=(uint32_t)c->state,.phase=c->grants.phase,
+        .flags=(c->commands.have_neutral?1u:0u)|(f->ack_basis_valid?2u:0u)|
+            (f->batch_open?4u:0u)|(f->batch_restricted?8u:0u)|(f->prepared?16u:0u)|
+            (f->blocked?32u:0u)|(f->ack_held?64u:0u)|(f->ack_pending?128u:0u)|
+            (c->grants.transport_ok?256u:0u)|(f->output_inhibited?512u:0u),
+        .neutral_at=c->commands.neutral_at,.basis_at=f->ack_basis_at,
+        .neutral_age_ms=now-c->commands.neutral_at,.basis_age_ms=now-f->ack_basis_at,
+        .epoch=c->grants.epoch,.watermark=c->commands.watermark,
+        .committed=f->committed,.rollbacks=f->rollbacks,.detail0=detail0,.detail1=detail1};
+    *out=d;
+    atomic_thread_fence(memory_order_release);
+    out->valid=1; /* Immutable once valid; debugger must check valid twice. */
+}
+static void ack_diag_init(void)
+{
+    g_sf_ack_diag=(sf_ack_diag_t){.version=1};
+    diag_tracking=diag_selected=diag_live_have_neutral=false;
+    diag_live_neutral_at=0;
+    diag_live_epoch=0;
+}
+void sf_ack_diag_physical(bool pressed, bool released, uint32_t now)
+{
+    if (pressed) {
+        ++g_sf_ack_diag.physical_presses;
+        if (g_sf_ack_diag.physical_presses==1u) g_sf_ack_diag.physical_press_ms=now;
+    }
+    if (released) ++g_sf_ack_diag.physical_releases;
+}
+void sf_ack_diag_api_reject(safety_fsm_t *f, uint32_t now, uint32_t reason)
+{
+    ++g_sf_ack_diag.api_rejected;
+    ack_snapshot(&g_sf_ack_diag.api_reject,f,now,SFA_API_REJECT,reason,0,0);
+}
+static void ack_diag_edge(safety_fsm_t *f, uint32_t now)
+{
+    ++g_sf_ack_diag.input_levels;
+    if (!f->ack_held) return; /* Called only with a detected rising edge below. */
+    ++g_sf_ack_diag.rising_edges;
+    uint32_t reject=ack_reject_mask(f,now);
+    if (reject) ++g_sf_ack_diag.rejected_edges;
+    else { ++g_sf_ack_diag.eligible_edges; ++g_sf_ack_diag.candidates; }
+    if (g_sf_ack_diag.rising_edges!=1u) return;
+    diag_tracking=reject==0;
+    ack_snapshot(&g_sf_ack_diag.edge,f,now,SFA_EDGE,reject,0,0);
+    if (reject) ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reject,SFA_EDGE,0);
+}
+static void ack_diag_cancel(safety_fsm_t *f, uint32_t now, uint32_t reason)
+{
+    if (!diag_tracking) return;
+    ++g_sf_ack_diag.cancelled;
+    ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_CANCEL,reason,
+                 ack_reject_mask(f,now),diag_selected?1u:0u);
+    diag_tracking=diag_selected=false;
+}
+static void ack_diag_prepare(safety_fsm_t *f, uint32_t now, bool selected)
+{
+    if (!diag_tracking) return;
+    diag_selected=selected;
+    if (selected) ++g_sf_ack_diag.prepare_selected;
+    ack_snapshot(&g_sf_ack_diag.prepare,f,now,SFA_PREPARE,ack_reject_mask(f,now),
+                 selected?1u:0u,(uint32_t)f->staged_count);
+}
+void sf_ack_diag_gate_retry(safety_fsm_t *f, uint32_t now, uint32_t reason,
+                            uint32_t gate, uint32_t check)
+{
+    if (!diag_tracking) return;
+    ++g_sf_ack_diag.retries;
+    if (reason<16u) ++g_sf_ack_diag.retry_reason_counts[reason];
+    ack_snapshot(&g_sf_ack_diag.retry,f,now,SFA_RETRY,reason,gate,check);
+}
+static void ack_diag_committed(safety_fsm_t *f, uint32_t now)
+{
+    const sf_core_t *c=LIVE(f);
+    if (c->commands.have_neutral && (!diag_live_have_neutral ||
+        c->commands.neutral_at!=diag_live_neutral_at || c->grants.epoch!=diag_live_epoch)) {
+        ++g_sf_ack_diag.neutral_committed;
+        g_sf_ack_diag.neutral_commit_ms=now;
+        g_sf_ack_diag.neutral_issued_at=c->commands.neutral_at;
+        g_sf_ack_diag.neutral_seq=c->commands.watermark;
+    }
+    diag_live_have_neutral=c->commands.have_neutral;
+    diag_live_neutral_at=c->commands.neutral_at;
+    diag_live_epoch=c->grants.epoch;
+    if (!diag_tracking) return;
+    if (diag_selected && c->state==SF_WAIT_NEUTRAL) {
+        ++g_sf_ack_diag.recoveries_committed;
+        ack_snapshot(&g_sf_ack_diag.terminal,f,now,SFA_COMMIT,0,0,0);
+        diag_tracking=diag_selected=false;
+    } else ack_diag_cancel(f,now,SFA_NO_RECOVERY_PUBLISH);
+}
+#endif
+
 static bool armed(sf_state_t state)
 {
     return state == SF_ARMED_IDLE || state == SF_MOVING;
@@ -57,6 +178,7 @@ static bool rotate(sf_core_t *c)
 
 static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
 {
+    SFA_CALL(ack_diag_cancel(f,now,SFA_RESTRICTED_TRANSITION));
     apply_output(f, PROTO_STOP, false, reason, now);
     LIVE(f)->command = PROTO_STOP;
     LIVE(f)->state = SF_WAIT_NEUTRAL;
@@ -70,6 +192,7 @@ static void restrict_to_wait(safety_fsm_t *f, safe_reason_t reason, uint32_t now
 
 static void latch(safety_fsm_t *f, safe_reason_t reason, uint32_t now)
 {
+    SFA_CALL(ack_diag_cancel(f,now,SFA_FAULT));
     bool first = LIVE(f)->state != SF_FAULT_LATCHED;
     if (first) LIVE(f)->reason = reason;
     apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
@@ -138,6 +261,7 @@ void sf_tick(safety_fsm_t *f, uint32_t now)
 sf_result_t sf_init(safety_fsm_t *f, uint64_t epoch_seed, uint32_t now)
 {
     if (f == NULL) return SF_ARGUMENT;
+    SFA_CALL(ack_diag_init());
     *f = (safety_fsm_t){0};
     LIVE(f)->state = SF_BOOT;
     LIVE(f)->reason = SAFE_BOOT;
@@ -156,6 +280,7 @@ sf_result_t sf_reset(safety_fsm_t *f, uint64_t seed, uint32_t now)
     uint32_t faults;
     bool inhibit, atomic;
     if (f == NULL) return SF_ARGUMENT;
+    SFA_CALL(ack_diag_cancel(f,now,SFA_RESET));
     /* Publish safe before clearing any other state. */
     apply_output(f, PROTO_STOP, false, SAFE_BOOT, now);
     generation = LIVE(f)->grants.next_generation;
@@ -199,6 +324,7 @@ void sf_set_faults(safety_fsm_t *f, uint32_t active_faults, uint32_t now)
 void sf_transport_recovered(safety_fsm_t *f, uint32_t now)
 {
     if (f == NULL) return;
+    SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
     ge_transport_recovered(&LIVE(f)->grants);
     /* Quiescence retires the entire old stream, including TC-completed grants.
      * Retain the fault latch and Bridge identity, never old neutral/freshness. */
@@ -276,6 +402,7 @@ static bool neutral(const proto_packet_t *p)
 
 static void stop(safety_fsm_t *f, uint32_t now)
 {
+    SFA_CALL(ack_diag_cancel(f,now,SFA_STOP));
     if (LIVE(f)->state == SF_FAULT_LATCHED) {
         apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
         LIVE(f)->commands.have_neutral = false;
@@ -309,6 +436,7 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
     if (LIVE(f)->state == SF_BOOT) return SF_NOT_READY;
     if (p.type == PROTO_BRIDGE_HELLO) {
         if (cm_observe_bridge(&LIVE(f)->commands, &p) == CM_BRIDGE_CHANGED) {
+            SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
             if (armed(LIVE(f)->state)) latch(f, SAFE_BRIDGE_RESET, now);
             else if (LIVE(f)->state == SF_FAULT_LATCHED) {
                 apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
@@ -332,6 +460,7 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
         return SF_REJECT_TOKEN;
     }
     if (cm_source(&LIVE(f)->commands, &p, &record) == CM_SOURCE_RESET) {
+        SFA_CALL(ack_diag_cancel(f,now,SFA_SESSION));
         if (armed(LIVE(f)->state)) latch(f, SAFE_TX_RESET, now);
         else if (LIVE(f)->state == SF_FAULT_LATCHED) {
             apply_output(f, PROTO_STOP, false, LIVE(f)->reason, now);
@@ -356,6 +485,9 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
             ++f->order_rejects;
             return SF_REJECT_ORDER;
         }
+#if SF_ACK_DIAGNOSTICS
+    uint32_t incoming_issued_at=record.issued_at;
+#endif
     /* Prune candidates whose tokens expired between slices. */
     for (size_t i = 0; i < f->staged_count;) {
         if (cm_check(&LIVE(f)->commands, &LIVE(f)->grants, &f->staged[i], now, &record) != CM_OK) {
@@ -367,6 +499,13 @@ static sf_result_t receive_raw(safety_fsm_t *f, const uint8_t *raw, size_t lengt
         latch(f, SAFE_RX_STREAM, now);
         return SF_RESTRICTED;
     }
+#if SF_ACK_DIAGNOSTICS
+    if (neutral(&p)) {
+        ++g_sf_ack_diag.neutral_staged;
+        g_sf_ack_diag.staged_at=now;
+        g_sf_ack_diag.staged_issued_at=incoming_issued_at;
+    }
+#endif
     f->staged[f->staged_count++] = p;
     return SF_STAGED;
 }
@@ -400,6 +539,7 @@ void sf_ack_input(safety_fsm_t *f, bool held, uint32_t now)
     begin_batch(f);
     edge = held && !f->ack_held;
     f->ack_held = held;
+    SFA_CALL(if (edge) ack_diag_edge(f,now); else ++g_sf_ack_diag.input_levels);
     ++f->revision;
     if (edge && !f->batch_restricted && f->ack_basis_valid &&
         (uint32_t)(now - f->ack_basis_at) < GE_TTL_MS && recovery_ready(f, now))
@@ -423,6 +563,7 @@ sf_result_t sf_discard_rx(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
     sf_tick(f, now);
     if (cut.error_pending) latch(f, SAFE_RX_STREAM, now);
     if (!cut_clean(cut)) { blocked(f, now); return SF_NOT_CLOSED; }
+    SFA_CALL(ack_diag_cancel(f,now,SFA_DISCARD));
     clear_candidates(f);
     f->batch_open = f->batch_restricted = f->blocked = false;
     ++f->revision;
@@ -539,6 +680,7 @@ sf_result_t sf_prepare(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
         for (size_t i = 0; i < f->staged_count; ++i)
             ordinary(TRIAL(f), &f->staged[i], now, LIVE(f)->state, &f->policy_rejects);
     }
+    SFA_CALL(ack_diag_prepare(f,now,f->ack_pending && TRIAL(f)->state==SF_WAIT_NEUTRAL));
     f->prepared_cut = cut;
     f->prepared_revision = f->revision;
     f->prepared = true;
@@ -584,6 +726,7 @@ void sf_commit_finish(safety_fsm_t *f, uint32_t now)
     f->finish_pending=false;
     const sf_core_t *c=LIVE(f);
     apply_output(f,c->command,c->state==SF_MOVING,c->reason,now);
+    SFA_CALL(ack_diag_committed(f,now));
 }
 
 void sf_commit_cancel(safety_fsm_t *f)
@@ -642,6 +785,7 @@ sf_result_t sf_commit(safety_fsm_t *f, sf_rx_cut_t cut, uint32_t now)
         return SF_RETRY;
     }
     *LIVE(f) = *TRIAL(f);
+    SFA_CALL(ack_diag_committed(f,now));
     apply_output(f, LIVE(f)->command, LIVE(f)->state == SF_MOVING,
                      LIVE(f)->reason, now);
     ++f->committed;

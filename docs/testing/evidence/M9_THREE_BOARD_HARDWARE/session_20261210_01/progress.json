@@ -1,0 +1,44 @@
+{
+  "flash": {
+    "STM32": "verified by CubeProgrammer",
+    "Bridge": "esptool hash verified",
+    "Hand": "esptool hash verified"
+  },
+  "boot_output_inhibit": {
+    "result": "observed in firmware RAM",
+    "source": "stm32_boot_state_full.decoded.json",
+    "physical_voltage_or_motor_claim": false
+  },
+  "Hand_calibration": {
+    "first_capture": "cal=0, no REPORT; raw retained in serial/hand_01.*",
+    "explicit_reset_after_operator_stabilized": "PASS, cal1 neutral 51samples no window restarts",
+    "first_observed_neutral": {
+      "host_read_utc": "2026-12-10T09:32:34.642572+00:00",
+      "host_elapsed_s": 1.9606329630005348,
+      "line": "I (1937) gesture: CONTROL_INPUT pitch_rel=-0.0 roll_rel=-0.2 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-12.0 refR=1.0 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.66 rms=0.39 meanG=1.65 excursion=1.65\r"
+    }
+  },
+  "neutral_REPORT": {
+    "result": "RF/Bridge UART counter progress observed, not full authorization PASS",
+    "first_observed_Hand_report": {
+      "host_read_utc": "2026-12-10T09:32:35.485065+00:00",
+      "host_elapsed_s": 2.8031170810008916,
+      "line": "I (2788) hand_m42b: epoch=fb5d3fb58a142191 bridge=5dd0a3be4072503a seq=48 phase=0 grant/report/stop=49/27/0 locked/blocked/fault=1/0/0\r"
+    }
+  },
+  "GPIO27": {
+    "result": "operator voltage confirmation released3.2V/pressed0V, firmware press detection observed",
+    "source": "operator_observations.json"
+  },
+  "local_ACK_PE4": {
+    "status": "waiting for operator voltage results"
+  },
+  "link_stability": {
+    "result": "NOT PASS",
+    "facts": "STM32 FE=4, repeated recoveries/backlog; Hand Grant watchdog events; Bridge RF-fault/reset episodes in raw logs",
+    "diagnostics": "stm32_link_diagnostics_01.decoded.json"
+  },
+  "ARM_RUN_gestures_release_reconnect": {
+    "status": "not yet verified; do not bypass faults"
+  }
+}

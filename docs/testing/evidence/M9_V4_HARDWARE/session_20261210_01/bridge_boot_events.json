@@ -1,0 +1,26 @@
+{
+  "source": "serial/bridge_01.lines.jsonl",
+  "events": [
+    {
+      "host_read_utc": "2026-12-10T15:54:20.746493+00:00",
+      "line": "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r"
+    },
+    {
+      "host_read_utc": "2026-12-10T15:54:21.166635+00:00",
+      "line": "I (411) app_init: ELF file SHA256:  3fbcb8bbc...\r"
+    },
+    {
+      "host_read_utc": "2026-12-10T15:57:59.289337+00:00",
+      "line": "I (218544) bridge_m41: boot=257f28bce6075187 online=0 fault=3 HELLO request/accepted/complete=2179/2179/2179 TXerr/timeout=0/0\r"
+    },
+    {
+      "host_read_utc": "2026-12-10T15:58:00.287417+00:00",
+      "line": "rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r"
+    },
+    {
+      "host_read_utc": "2026-12-10T15:58:00.707758+00:00",
+      "line": "I (411) app_init: ELF file SHA256:  3fbcb8bbc...\r"
+    }
+  ],
+  "limits": "UART fault3 and software restart co-occur with STM32 programming; exact electrical event not established"
+}

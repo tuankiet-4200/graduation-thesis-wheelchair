@@ -1,0 +1,72 @@
+make: Entering directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge'
+./build/test_bridge
+M4.1 fake clock/UART/boot ID; no physical ESP32 or UART measurements
+PASS Revision2 literal HELLO raw/UART vector
+PASS 100ms HELLO; accepted is not completed
+PASS matching PROBE and unexpected RUN observation without REPORT
+PASS wrong boot ID cannot establish peer
+PASS CRC COBS length source phase version and zero ID rejection
+PASS HELLO/STOP wrong ingress
+PASS all split boundaries with gap9
+PASS missing delimiter and gap9/10 recovery
+PASS multiple frames with128-byte bounded drain
+PASS oversize/noise resynchronization
+PASS ring overflow quarantine; reboot rejects old boot ID
+PASS no STM32 is expected silence, not UART failure
+PASS duplicate/reordered cannot extend silence timer
+PASS epoch changes and sequence wrap
+PASS one pending HELLO coalesces bounded requests
+PASS partial FIFO acceptance retains frame
+PASS TX start/error/timeout/late completion and BUSY
+PASS stream faults quarantine; time wrap/regression
+PASS arguments and live reinitialization refused
+RESULT: 19 bridge tests passed, 0 failed, 380 checks
+./build/test_link
+M4.1 Bridge + actual STM32 M1/M2/M3.3C code, deterministic fake UART/clock only
+TRACE simulated link: HELLO=4 atomic=4 PROBE=15 START/TC=16/15 mask=36 output=0
+PASS HELLO crosses parser/RC/atomic gate before real-code PROBE
+TRACE pending hardware blocks offer even after HELLO classification; closed atomic cut required
+PASS HELLO classification does not bypass atomic closure
+TRACE injected bootID/epoch resets, disconnect/silence/reconnect: no Hand, no authority or re-arm
+PASS both board resets and link loss remain inhibited
+TRACE M4.2B fake RF/real STM32: grants=20 reports=19 atomic=25 STOP=1 boundTX=0 motor=0 inhibit=1
+PASS Hand neutral REPORT and STOP cross real STM32 atomic gate; output stays inhibited
+RESULT: 4 bridge/STM32 host scenarios passed, 0 failed, 68409 checks
+./build/test_forward
+RESULT: 6 Bridge forwarding tests PASS, 466 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_bridge_sanitize
+M4.1 fake clock/UART/boot ID; no physical ESP32 or UART measurements
+PASS Revision2 literal HELLO raw/UART vector
+PASS 100ms HELLO; accepted is not completed
+PASS matching PROBE and unexpected RUN observation without REPORT
+PASS wrong boot ID cannot establish peer
+PASS CRC COBS length source phase version and zero ID rejection
+PASS HELLO/STOP wrong ingress
+PASS all split boundaries with gap9
+PASS missing delimiter and gap9/10 recovery
+PASS multiple frames with128-byte bounded drain
+PASS oversize/noise resynchronization
+PASS ring overflow quarantine; reboot rejects old boot ID
+PASS no STM32 is expected silence, not UART failure
+PASS duplicate/reordered cannot extend silence timer
+PASS epoch changes and sequence wrap
+PASS one pending HELLO coalesces bounded requests
+PASS partial FIFO acceptance retains frame
+PASS TX start/error/timeout/late completion and BUSY
+PASS stream faults quarantine; time wrap/regression
+PASS arguments and live reinitialization refused
+RESULT: 19 bridge tests passed, 0 failed, 380 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_link_sanitize
+M4.1 Bridge + actual STM32 M1/M2/M3.3C code, deterministic fake UART/clock only
+TRACE simulated link: HELLO=4 atomic=4 PROBE=15 START/TC=16/15 mask=36 output=0
+PASS HELLO crosses parser/RC/atomic gate before real-code PROBE
+TRACE pending hardware blocks offer even after HELLO classification; closed atomic cut required
+PASS HELLO classification does not bypass atomic closure
+TRACE injected bootID/epoch resets, disconnect/silence/reconnect: no Hand, no authority or re-arm
+PASS both board resets and link loss remain inhibited
+TRACE M4.2B fake RF/real STM32: grants=20 reports=19 atomic=25 STOP=1 boundTX=0 motor=0 inhibit=1
+PASS Hand neutral REPORT and STOP cross real STM32 atomic gate; output stays inhibited
+RESULT: 4 bridge/STM32 host scenarios passed, 0 failed, 68409 checks
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/test_forward_sanitize
+RESULT: 6 Bridge forwarding tests PASS, 466 checks
+make: Leaving directory '/home/kietnt/Projects/graduation-thesis-wheelchair/tests/bridge'

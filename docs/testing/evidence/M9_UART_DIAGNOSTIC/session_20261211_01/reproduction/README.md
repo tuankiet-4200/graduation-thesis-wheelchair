@@ -1,0 +1,1 @@
+Exact host helpers used. These access serial/SWD devices; replay requires a separately authorized hardware task. No builds/flashes/firmware writes. Only ../verify.py is offline. attempt01 host JSON serialization failure/raw data preserved separately.
