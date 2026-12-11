@@ -1,3 +1,12 @@
+# Current protocol selection — 11/12/2026
+
+ICR B1 uses independent [version 2 schema](ICR_B1.md), authorized by the operator
+for this implementation. Version1 Grant/Epoch and observation schemas below are
+preserved historical contracts, not the active ICR authorization requirements.
+
+---
+## Preserved version1 specification
+
 # PROTOCOL_DESIGN
 
 **DRAFT — Pending Approval**  

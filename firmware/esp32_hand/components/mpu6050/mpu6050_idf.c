@@ -5,7 +5,7 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
 #include "freertos/queue.h"
 #include "hand_control_input.h"
 static StaticQueue_t control_queue_control;
@@ -30,14 +30,14 @@ bool mpu6050_observation_read(go_snapshot_t *out)
 #ifdef CONFIG_HAND_GESTURE_ENABLED
 #include "hand_gesture.h"
 #include "esp_timer.h"
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
 #define GESTURE_ROLE "CONTROL_INPUT"
 #else
 #define GESTURE_ROLE "LOG_ONLY"
 #endif
 static hand_gesture_t gesture;
 static bool calibration_started;
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
 static void control_publish(bool have_sample,uint32_t at)
 {
     if (!control_queue) return;
@@ -90,7 +90,16 @@ static void gesture_log(bool force)
 {
     uint32_t now=gesture_ms(),age=now-gesture_logged_ms;
     if(force || age>=500u || (gesture.state!=gesture_logged_state && age>=200u)) {
-        ESP_LOGI("gesture",GESTURE_ROLE " pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f",
+#ifdef CONFIG_ICR_ENABLED
+        hc_icr_diag_t d={0};bool have_diag=hc_icr_diag_read(&d);
+        (void)d;(void)have_diag; /* Some host SDK mocks discard log arguments. */
+#define ICR_DIAG_FORMAT " btn[ok/raw/db/why/q/intent/age]=%u/%u/%u/%u/%u/%lu/%lu"
+#define ICR_DIAG_ARGS ,(unsigned)have_diag,(unsigned)d.raw_high,(unsigned)d.debounced,(unsigned)d.reason,(unsigned)d.qualified,(unsigned long)d.intent,(unsigned long)(have_diag?gesture_ms()-d.at_ms:0)
+#else
+#define ICR_DIAG_FORMAT ""
+#define ICR_DIAG_ARGS
+#endif
+        ESP_LOGI("gesture",GESTURE_ROLE " pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f" ICR_DIAG_FORMAT,
             (double)gesture.pitch_deg,(double)gesture.roll_deg,hg_state_name(gesture.state),
             hg_reason_name(gesture.reason),(unsigned)gesture.calibrated,(unsigned)gesture.need_neutral,
             gesture.config.mapping_verified?"VERIFIED":"UNVERIFIED",
@@ -102,7 +111,9 @@ static void gesture_log(bool force)
             (unsigned long)gesture.cal_rejects[HG_CAL_INVALID_ACCEL],
             (unsigned long)gesture.cal_rejects[HG_CAL_OTHER],
             (double)gesture.cal_spread_deg,(double)gesture.cal_rms_deg,
-            (double)gesture.cal_mean_gyro_dps,(double)gesture.cal_gyro_excursion_deg);
+            (double)gesture.cal_mean_gyro_dps,(double)gesture.cal_gyro_excursion_deg ICR_DIAG_ARGS);
+#undef ICR_DIAG_FORMAT
+#undef ICR_DIAG_ARGS
         gesture_logged_ms=now; gesture_logged_state=gesture.state;
     }
 }
@@ -169,7 +180,7 @@ static void imu_task(void *unused)
         e=i2c_master_bus_add_device(bus,&device,&devices[i]);
     }
     if(e!=ESP_OK) {
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
         control_publish(false,0);
 #endif
 #ifdef CONFIG_RF_OBSERVATION_ENABLED
@@ -196,7 +207,7 @@ static void imu_task(void *unused)
             if(!discover(&imu)) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
                 hg_invalidate(&gesture,HG_IO);
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
                 control_publish(false,0);
 #endif
                 gesture_log(true);
@@ -229,7 +240,7 @@ static void imu_task(void *unused)
         if(result!=MPU_OK) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
             hg_invalidate(&gesture,HG_IO);
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
             control_publish(false,0);
 #endif
             gesture_log(true);
@@ -249,7 +260,7 @@ static void imu_task(void *unused)
             input.accel_g[i]=sample.accel_g[i]; input.gyro_dps[i]=sample.gyro_dps[i];
         }
         (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
         control_publish(true,acquired_ms);
 #endif
 #ifdef CONFIG_RF_OBSERVATION_ENABLED
@@ -274,7 +285,7 @@ void mpu6050_bringup_start(void)
 {
     if(started) return;
     started=true;
-#ifdef CONFIG_HAND_CONTROL_GESTURE_INPUT
+#if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
     control_queue=xQueueCreateStatic(1,sizeof(hc_snapshot_t),control_storage,&control_queue_control);
     if(!control_queue) ESP_LOGE(TAG,"control mailbox unavailable; no valid control samples");
 #endif

@@ -10,6 +10,9 @@ hc_snapshot_t hc_capture(const hand_gesture_t *g, bool have, uint32_t at)
         s.state=g->state; s.stale_ms=g->config.stale_ms;
         s.ready=have && g->initialized && g->calibrated && !g->need_neutral &&
             g->config.mapping_verified && g->state>=HG_NEUTRAL && g->state<=HG_RIGHT;
+        s.transitioning=have && g->initialized && g->calibrated && !g->need_neutral &&
+            g->config.mapping_verified && g->state==HG_AMBIGUOUS &&
+            (g->reason==HG_DWELL || g->reason==HG_DIAGONAL);
     }
     return s;
 }

@@ -53,8 +53,12 @@ static void receive_cb(const esp_now_recv_info_t *info, const uint8_t *raw, int 
         info->rx_ctrl==NULL || info->rx_ctrl->channel!=CONFIG_RF_POLICY_CHANNEL) {
         portENTER_CRITICAL(&mux); ++bad_peer; portEXIT_CRITICAL(&mux); return;
     }
-    if (raw==NULL || n<(int)PROTO_RAW_MIN || n>(int)PROTO_RAW_MAX) {
-        portENTER_CRITICAL(&mux); ++bad_length; portEXIT_CRITICAL(&mux); return;
+    if (raw==NULL || n<(int)PROTO_RAW_MIN || n>(int)RL_RAW_MAX) {
+        portENTER_CRITICAL(&mux); ++bad_length;
+#ifdef CONFIG_ICR_ENABLED
+        overflow=true; /* Allowlisted peer schema loss may have hidden STOP. */
+#endif
+        portEXIT_CRITICAL(&mux); return;
     }
     rl_event_t e={.length=(size_t)n,.at_ms=ms()};
     memcpy(e.peer,info->src_addr,6); memcpy(e.raw,raw,(size_t)n);
@@ -163,7 +167,22 @@ void rl_poll(uint32_t now)
     bool callback_waiting=waiting;
     portEXIT_CRITICAL(&mux);
     uint32_t timeouts=tx.timeouts;
+#ifdef CONFIG_ICR_ENABLED
+    /* ICR has no per-report Grant deadline. A matching callback received
+     * before the50ms RF deadline proves physical completion, even if its
+     * FIFO event is consumed at/after that deadline. Keep ownership until
+     * rl_event validates the queued ticket; lost/duplicate callbacks still
+     * fault below. Never refresh command/session/beacon freshness here. */
+    uint32_t completion_clock=now;
+    if(tx.active && !callback_waiting &&
+        status.diagnostic.callback.ticket==tx.ticket &&
+        status.diagnostic.callback.owner==tx.owner &&
+        (uint32_t)(status.diagnostic.callback.at_ms-tx.at_ms)<RL_TX_MS)
+        completion_clock=status.diagnostic.callback.at_ms;
+    rl_tx_poll(&tx,completion_clock);
+#else
     rl_tx_poll(&tx,now);
+#endif
     if(tx.timeouts!=timeouts && !status.diagnostic.first_timeout.valid) {
         rl_timeout_diag_t *f=&status.diagnostic.first_timeout;
         f->at_ms=now;f->ticket=tx.ticket;f->owner=tx.owner;f->start_ms=tx.at_ms;
@@ -181,6 +200,10 @@ void rl_poll(uint32_t now)
     if (lost || tx.fault) status.fault=true;
     status.mac_ok=tx.completed; status.mac_fail=tx.mac_fail;
     status.timeouts=tx.timeouts; status.stale=tx.stale;
+#ifdef CONFIG_ICR_ENABLED
+    status.suspensions=tx.timeouts+status.send_errors;
+    status.tx_suspended=tx.suspended;status.recovered=tx.recovered;
+#endif
     g_rf_link_status=status;
 }
 bool rl_healthy(void) { return status.ready && !status.fault; }
@@ -218,6 +241,30 @@ static bool send_packet(const proto_packet_t *p,rl_owner_t owner,uint32_t now)
     }
     g_rf_link_status=status; return !status.fault;
 }
+#ifdef CONFIG_ICR_ENABLED
+bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
+{
+    rl_poll(now);
+    if(!raw || n!=RL_RAW_MAX || !rl_idle() || !rl_tx_start(&tx,raw,n,now)) return false;
+    uint32_t submit=ms();
+    status.diagnostic.submit_ms=submit;status.diagnostic.submit_delay_ms=submit-now;
+    status.diagnostic.message_type=raw[1];status.diagnostic.sequence=0;
+    portENTER_CRITICAL(&mux);
+    cb_ticket=tx.ticket;cb_owner=RL_CONTROL;cb_submit_ms=submit;waiting=true;
+    portEXIT_CRITICAL(&mux);
+    ++status.sends;
+    esp_err_t result=esp_now_send(peer,tx.raw,tx.length);
+    status.diagnostic.return_ms=ms();status.diagnostic.send_result=(int32_t)result;
+    status.diagnostic.call_ms=status.diagnostic.return_ms-submit;
+    if(result!=ESP_OK) {
+        /* SDK5.4.1 documents error codes, but no callback-quiescence barrier.
+         * Conservatively retain this ticket even on API rejection. Never
+         * clear waiting or fabricate a completion to retry another packet. */
+        ++status.send_errors;tx.suspended=true;
+    }
+    rl_poll(ms());return result==ESP_OK && !status.fault;
+}
+#endif
 bool rl_send(const proto_packet_t *p,uint32_t now)
 {
     return p && p->type!=PROTO_GESTURE_OBSERVATION && send_packet(p,RL_CONTROL,now);

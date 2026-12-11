@@ -9,7 +9,16 @@ typedef struct {
     hg_state_t state;
     uint32_t acquired_ms, stale_ms;
     bool ready, have_sample;
+    bool transitioning; /* Calibrated AMBIGUOUS only; no movement eligibility. */
 } hc_snapshot_t;
+/* ICR owner -> existing IMU logger, one synchronized latest-value diagnostic.
+ * debounced uses MB_*; reason uses ICR_H_*. Never used for authorization. */
+typedef struct {
+    uint32_t at_ms, intent;
+    uint8_t debounced, reason;
+    bool raw_high, qualified;
+} hc_icr_diag_t;
+bool hc_icr_diag_read(hc_icr_diag_t *out);
 /* Logical operator signals; the optional GPIO27 binding maps one physical
  * button by phase. Gesture quality alone never creates authorization. */
 typedef struct { bool enable, arm, stop; } hc_operator_t;

@@ -2,20 +2,33 @@
 #define ESPNOW_LINK_H
 #include <stdbool.h>
 #include "protocol.h"
+#ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#ifdef CONFIG_ICR_ENABLED
+#define RL_RAW_MAX 46u
+bool rl_send_raw(const uint8_t *raw,size_t length,uint32_t now);
+#else
+#define RL_RAW_MAX PROTO_RAW_MAX
+#endif
 #define RL_EVENTS 8u
 #define RL_TX_MS 50u
 typedef enum { RL_CONTROL, RL_OBSERVATION } rl_owner_t;
 typedef struct {
-    uint8_t raw[PROTO_RAW_MAX]; size_t length;
+    uint8_t raw[RL_RAW_MAX]; size_t length;
     uint32_t ticket, at_ms, completed, mac_fail, stale, timeouts;
     bool active, fault;
+#ifdef CONFIG_ICR_ENABLED
+    bool suspended; /* Keep the original active ticket until its callback. */
+    uint32_t recovered;
+#endif
     rl_owner_t owner;
 } rl_tx_t;
 bool rl_tx_start(rl_tx_t *t, const uint8_t *raw, size_t length, uint32_t now);
 void rl_tx_poll(rl_tx_t *t, uint32_t now);
 bool rl_tx_complete(rl_tx_t *t, uint32_t ticket, bool success);
 typedef struct {
-    uint8_t raw[PROTO_RAW_MAX], peer[6]; size_t length;
+    uint8_t raw[RL_RAW_MAX], peer[6]; size_t length;
     uint32_t at_ms, ticket;
     bool tx, success;
     rl_owner_t owner;
@@ -45,6 +58,14 @@ typedef struct {
 } rl_diag_t;
 typedef struct { uint32_t rx, bad_peer, bad_length, overflow, sends, send_errors;
     uint32_t mac_ok, mac_fail, timeouts, stale, observation_rx; bool ready, fault;
+#ifdef CONFIG_ICR_ENABLED
+    /* A suspension is not an integrity fault. RX remains serviceable, but no
+     * new TX is admitted until the retained ticket is actually completed.
+     * Applications observe the counter too: late completion may be consumed
+     * in the same loop that detects the interruption. */
+    uint32_t suspensions, recovered;
+    bool tx_suspended;
+#endif
     rl_diag_t diagnostic; } rl_status_t;
 extern volatile rl_status_t g_rf_link_status;
 /* Single owner, called after boot entropy is finished; blank peer discovers

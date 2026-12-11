@@ -1,3 +1,19 @@
+# Current system architecture — 11/12/2026
+
+**Integrated Control Runtime (ICR), Option B, operator-approved.**
+[Current architecture and implemented B1 path](ICR_B1.md) replaces the previous
+Grant/Epoch communication and authorization design. STM32 remains final authority;
+Hand publishes periodic valid state through ESP-NOW/Bridge/UART; STM32 validates
+session/sequence/freshness and runs one Safety owner. B1 has only an inhibited
+logical sink. B2/B4 integrate preserved motor/feedback/obstacle cores later; Voice
+ownership/confirmation is B3. No Grant per REPORT, Atomic Closure, RX Clean Barrier
+or Work Budget in the new active path. Existing pins/clocks/HAL/SDK and motor
+parameters remain unchanged. Transition reduces coupling and integration/test
+complexity to finish the thesis model without dropping its retained functions.
+
+---
+## Architecture snapshot before ICR (historical)
+
 # Kiến trúc hệ thống hiện hành
 
 **Cập nhật08/12/2026 — DR-2026-12-04 CURRENT.**

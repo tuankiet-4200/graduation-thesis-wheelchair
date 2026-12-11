@@ -47,6 +47,7 @@ void fake_unlock(void);
 QueueHandle_t xQueueCreateStatic(unsigned,unsigned,uint8_t*,StaticQueue_t*);
 int xQueueSend(QueueHandle_t,const void*,unsigned);
 int xQueueReceive(QueueHandle_t,void*,unsigned);
+int xQueuePeek(QueueHandle_t,void*,unsigned);
 int xQueueOverwrite(QueueHandle_t,const void*);
 unsigned uxQueueMessagesWaiting(QueueHandle_t);
 int64_t esp_timer_get_time(void);

@@ -22,11 +22,15 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "uart_profile.h"
+#if STM32_ICR_RUNTIME
+#include "icr_stm32.h"
+#else
 #include "stm32_app.h"
 #include "stm32_uart2.h"
 #include "stm32_runtime.h"
 #include "rx_backlog_trace.h"
 #include "demo_runtime.h"
+#endif
 #if STM32_M9_LOCAL_ACK
 #include "m9_local_ack.h"
 #endif
@@ -55,7 +59,7 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 static uint32_t led_transition_ms;
-#if !STM32_DEMO_RUNTIME
+#if !STM32_DEMO_RUNTIME && !STM32_ICR_RUNTIME
 static work_hooks_t runtime_work;
 #endif
 static bool led_high;
@@ -92,7 +96,9 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
+#if !STM32_ICR_RUNTIME
   stm32_app_init(HAL_GetTick()); /* Safe context before PLL/peripheral bring-up. */
+#endif
 
   /* USER CODE END Init */
 
@@ -123,6 +129,9 @@ int main(void)
   /* M3.1 keeps the proven PA5 diagnostic, without blocking the superloop. */
   led_transition_ms = HAL_GetTick();
   /* Trace RAM clearing precedes Runtime/Safety/RNG time anchors. */
+#if STM32_ICR_RUNTIME
+  icr_stm32_init(&huart2);
+#else
   RBT_CALL(rbt_reset());
 #if STM32_DEMO_RUNTIME
   demo_runtime_init(&huart2);
@@ -134,6 +143,7 @@ int main(void)
   stm32_uart2_init(&huart2);
   runtime_work = stm32_runtime_work_hooks();
   stm32_uart2_set_work_hooks(runtime_work);
+#endif
 #endif
   GPIOA->BSRR = (1U << 5);
   led_high = true;
@@ -148,7 +158,13 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     const uint32_t now_ms = HAL_GetTick();
-#if STM32_DEMO_RUNTIME
+#if STM32_ICR_RUNTIME
+    icr_stm32_step();
+    if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
+      led_transition_ms=now_ms; led_high=!led_high;
+      GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);
+    }
+#elif STM32_DEMO_RUNTIME
     demo_runtime_step();
 #if STM32_M9_LOCAL_ACK
     m9_local_ack_poll();
@@ -318,7 +334,11 @@ void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
+#if STM32_ICR_RUNTIME
+  icr_stm32_fatal();
+#else
   stm32_runtime_fatal();
+#endif
   __disable_irq();
   while (1)
   {

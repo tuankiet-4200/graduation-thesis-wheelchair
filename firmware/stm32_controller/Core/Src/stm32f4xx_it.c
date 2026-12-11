@@ -205,12 +205,16 @@ void SysTick_Handler(void)
 void USART2_IRQHandler(void)
 {
   /* USER CODE BEGIN USART2_IRQn 0 */
+#if !STM32_ICR_RUNTIME
   stm32_uart2_irq_begin();
+#endif
 
   /* USER CODE END USART2_IRQn 0 */
   HAL_UART_IRQHandler(&huart2);
   /* USER CODE BEGIN USART2_IRQn 1 */
+#if !STM32_ICR_RUNTIME
   stm32_uart2_irq_end();
+#endif
 
   /* USER CODE END USART2_IRQn 1 */
 }
