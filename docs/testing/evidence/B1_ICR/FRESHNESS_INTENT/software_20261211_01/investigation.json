@@ -1,0 +1,27 @@
+{
+  "status": "CONFIRMED SOFTWARE POLICY/TRANSITION DEFECTS; ORIGINAL BUTTON EPISODE NOT FULLY IDENTIFIED",
+  "evidence_read_sha256": {
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/verification.json": "d4c737a386861cf4fe5e37319efa2712d176f26cba0e056cde37a866ec6e7134",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/gestures_stop_072.json": "189fb599b2ae56b337fa3986f15aacd88ced825e13085a097e8b18a9bde30344",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/gestures_stop_073.json": "9d33631bc0519ab6cf5adac02d269f36801ac810281c7fab5976c46b52a55df5",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/neutral_press_check_173.json": "e19d73180e53abbeacd8cc92671e00e5a16d67f7fbc5ace1d7c97b897438191d",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/neutral_press_check_174.json": "e2abdb14875694c4ad3c0f88c6e5e440210758ac71383587c1f670af4a60060d",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/hand_console.txt": "ccda1790925cb55ef0bc222e1bbaab6e472d78932d6b2e97896c0309e3ab0f08",
+    "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/bridge_console.txt": "67a11a70b39f9a8f8886a44788938c82fdf37e77509d0afba784c16120c0baeb"
+  },
+  "confirmed": [
+    "Runtime rejected VALID0 before updating seq/last_rx/beacon: live schema/session/sequence-valid invalid input could expire160ms freshness and latch communication fault",
+    "Hand input treated normal calibrated classifier AMBIGUOUS/dwell as complete authorization loss even while a qualified Neutral press had never moved",
+    "Stable fresh Neutral release+press already creates intent in old host source; no separate raw GPIO/debounce defect confirmed"
+  ],
+  "beacon_protection": "Admission<=120ms, expiry<=160ms bound echoed STM32 origin and stale/delayed command/sample age without synchronized ESP clocks. Unchanged values; INVALID now proves source liveness only, never sustains RUNNING.",
+  "correction": "Admit fresh INVALID for liveness; revoke RUNNING immediately, no fault for idle gesture ambiguity. Preserve a never-moved qualified Neutral intent only across fresh calibrated normal ambiguity; sensor invalid/stale/fault/session/RF/release revoke.",
+  "unconfirmed": [
+    "Original raw GPIO27 edges/level and exact reason hardware intent remained0",
+    "Exact source fault latch instruction tick in live non-atomic snapshots",
+    "Underlying RF physical/driver cause; no new RF evidence pursued"
+  ],
+  "diagnostics": "One-entry static owner->existing gesture logger queue; raw/debounced/qualification reason/qualified/intent/age; no authorization input and no new diagnostic-only profile",
+  "software_only": true,
+  "hardware_access": false
+}

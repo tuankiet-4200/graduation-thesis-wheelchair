@@ -1,0 +1,678 @@
+{
+  "status": "B1 HARDWARE FAIL / BLOCKED; partial functional PASS",
+  "hardware_only": true,
+  "firmware": {
+    "ESP": {
+      "hand": {
+        "boot_elf_prefix": "3904812a4",
+        "expected_elf_sha256": "3904812a458ace70d7226ccaa1c176230d4d1ae86015341c45a3dfd8e1530b2e",
+        "boot_id_hex": "3507cea08718f4dc",
+        "boot_id": 3821249997703804124,
+        "flash_write_hashes_verified": true
+      },
+      "bridge": {
+        "boot_elf_prefix": "b1ea8ff4e",
+        "expected_elf_sha256": "b1ea8ff4ed3306b7daf7fbeed01769154b268bc7e177901893c1586cc95212d3",
+        "boot_id_hex": "9b8ee0e1eddeb2e3",
+        "boot_id": 11209143783534801635,
+        "flash_write_hashes_verified": true
+      }
+    },
+    "stm32": {
+      "bytes": 9872,
+      "sha256": "3350b11a94ee4c5fc87459e479d9f26ce9c00822013ac7bd141ca0120494bf0f",
+      "matches_selected_bin": true,
+      "flashed_once": true,
+      "reset": "authorized programming/reset only"
+    },
+    "bridge_reflashed_because_readback_mismatched": true
+  },
+  "bridge_initial_readback": {
+    "parts": [
+      {
+        "offset": "0x1000",
+        "name": "bootloader/bootloader.bin",
+        "bytes": 25984,
+        "sha256": "6898ce4273bb57b4ac3662b1f06e02faad2bf9e6de00d92d90563e1f75008dea",
+        "expected_sha256": "6f0b2f7212abbd0b95e0d31dca410e33fd2e1530941d402f9c15aed64cdee432",
+        "match": false
+      },
+      {
+        "offset": "0x10000",
+        "name": "wheelchair_bridge_m4_1.bin",
+        "bytes": 757920,
+        "sha256": "c203103f9e614a28f8552c2b9f8d381ece3fdf4165e723b0b94e2d481e02e31a",
+        "expected_sha256": "e15050e386c2af20659dbf2050f3e9aa87974c7b1f8d65f5cb9445d476409d39",
+        "match": false
+      },
+      {
+        "offset": "0x8000",
+        "name": "partition_table/partition-table.bin",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "expected_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "match": true
+      }
+    ],
+    "all_selected_images_match": false,
+    "flashed": false,
+    "readback_sha256": "842a5a80a5a7d5060e041ba5baed80a2ed65def91999e04a136441a3bcee775a"
+  },
+  "snapshot_count": 5158,
+  "output_inhibit_observed_all": true,
+  "runtime_two_reads_equal_count": 1136,
+  "publication_same_even_count": 0,
+  "coherence_limitation": "Live non-atomic HOTPLUG reads; no halt/reset/write for observation, no equal-even publication pair. Logs500ms/transition cadence; sub-sample causes can be missed.",
+  "phase_results": {
+    "armed_for_resets": {
+      "mode": "baseline",
+      "reason": "operator_group_complete",
+      "elapsed_s": 226.0082356119965,
+      "delta": {
+        "tick": 228045,
+        "loops": 3463428,
+        "rx_bytes": 662774,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 11268,
+        "rejected": 2,
+        "stops": 1,
+        "starts": 0
+      }
+    },
+    "baseline": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 8.317837795999367,
+      "delta": {
+        "tick": 8020,
+        "loops": 121806,
+        "rx_bytes": 23275,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 396,
+        "rejected": 0,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "bridge_active_reset": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 240.01614435899683,
+      "delta": {
+        "tick": 242106,
+        "loops": 3679124,
+        "rx_bytes": 701189,
+        "overflows": 0,
+        "uart_errors": 64,
+        "parse_errors": 2,
+        "recoveries": 1,
+        "accepted": 11913,
+        "rejected": 3,
+        "stops": 2,
+        "starts": 0
+      }
+    },
+    "bridge_reset_confirmed": {
+      "mode": "baseline",
+      "reason": "operator_group_complete",
+      "elapsed_s": 205.8600324020008,
+      "delta": {
+        "tick": 207502,
+        "loops": 3152327,
+        "rx_bytes": 600738,
+        "overflows": 0,
+        "uart_errors": 49,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 10213,
+        "rejected": 0,
+        "stops": 1,
+        "starts": 0
+      }
+    },
+    "bridge_reset": {
+      "mode": "baseline",
+      "reason": "operator_group_complete",
+      "elapsed_s": 193.6166376609981,
+      "delta": {
+        "tick": 195199,
+        "loops": 2966569,
+        "rx_bytes": 563596,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 9553,
+        "rejected": 3,
+        "stops": 13,
+        "starts": 1
+      }
+    },
+    "hand_loss_held_boot": {
+      "mode": "loss",
+      "reason": "duration_elapsed",
+      "elapsed_s": 240.16137937799795,
+      "delta": {
+        "tick": 242208,
+        "loops": 3710472,
+        "rx_bytes": 666058,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 11107,
+        "rejected": 5,
+        "stops": 86,
+        "starts": 2
+      }
+    },
+    "hand_neutral_boot_recovery": {
+      "mode": "baseline",
+      "reason": "operator_group_complete",
+      "elapsed_s": 108.22606092500064,
+      "delta": {
+        "tick": 108965,
+        "loops": 1655887,
+        "rx_bytes": 315217,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 5346,
+        "rejected": 2,
+        "stops": 6,
+        "starts": 0
+      }
+    },
+    "neutral_press": {
+      "mode": "functional",
+      "reason": "unexpected_runtime_fault",
+      "elapsed_s": 6.866718174998823,
+      "delta": {
+        "tick": 6718,
+        "loops": 102203,
+        "rx_bytes": 19307,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 325,
+        "rejected": 3,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "reconnect_recovery_fresh": {
+      "mode": "baseline",
+      "reason": "operator_group_complete",
+      "elapsed_s": 137.93728507900232,
+      "delta": {
+        "tick": 139001,
+        "loops": 2110191,
+        "rx_bytes": 404250,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 6873,
+        "rejected": 1,
+        "stops": 1,
+        "starts": 1
+      }
+    },
+    "recovery_press": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 180.29157749600563,
+      "delta": {
+        "tick": 181725,
+        "loops": 2759095,
+        "rx_bytes": 528270,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 8977,
+        "rejected": 4,
+        "stops": 3,
+        "starts": 3
+      }
+    },
+    "startup_recovery": {
+      "mode": "recovery",
+      "reason": "recovery_observed_safe_off",
+      "elapsed_s": 27.762561631003337,
+      "delta": {
+        "tick": 27799,
+        "loops": 422344,
+        "rx_bytes": 80692,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 1369,
+        "rejected": 2,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "stop_invalid": {
+      "mode": "functional",
+      "reason": "duration_elapsed",
+      "elapsed_s": 118.81379063500208,
+      "delta": {
+        "tick": 119710,
+        "loops": 1817734,
+        "rx_bytes": 347313,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 5898,
+        "rejected": 4,
+        "stops": 3,
+        "starts": 2
+      }
+    }
+  },
+  "running_commands": {
+    "1": {
+      "count": 218,
+      "first": {
+        "label": "stop_invalid_181",
+        "tick": 669284,
+        "host_utc": "2026-12-11T12:36:34.990717+00:00",
+        "session": 9298872288284720925,
+        "intent": 1,
+        "starts": 4,
+        "stops": 6
+      },
+      "last": {
+        "label": "bridge_reset_179",
+        "tick": 1414454,
+        "host_utc": "2026-12-11T12:48:52.591738+00:00",
+        "session": 9298872288284721019,
+        "intent": 1,
+        "starts": 9,
+        "stops": 96
+      }
+    },
+    "2": {
+      "count": 29,
+      "first": {
+        "label": "recovery_press_452",
+        "tick": 460089,
+        "host_utc": "2026-12-11T12:33:07.853443+00:00",
+        "session": 9298872288284720921,
+        "intent": 1,
+        "starts": 2,
+        "stops": 2
+      },
+      "last": {
+        "label": "recovery_press_480",
+        "tick": 469064,
+        "host_utc": "2026-12-11T12:33:16.745357+00:00",
+        "session": 9298872288284720921,
+        "intent": 1,
+        "starts": 2,
+        "stops": 2
+      }
+    },
+    "3": {
+      "count": 18,
+      "first": {
+        "label": "recovery_press_529",
+        "tick": 485102,
+        "host_utc": "2026-12-11T12:33:32.632939+00:00",
+        "session": 9298872288284720922,
+        "intent": 1,
+        "starts": 3,
+        "stops": 3
+      },
+      "last": {
+        "label": "recovery_press_546",
+        "tick": 490722,
+        "host_utc": "2026-12-11T12:33:38.185194+00:00",
+        "session": 9298872288284720922,
+        "intent": 1,
+        "starts": 3,
+        "stops": 3
+      }
+    },
+    "4": {
+      "count": 29,
+      "first": {
+        "label": "stop_invalid_277",
+        "tick": 700560,
+        "host_utc": "2026-12-11T12:37:05.947025+00:00",
+        "session": 9298872288284720926,
+        "intent": 1,
+        "starts": 5,
+        "stops": 7
+      },
+      "last": {
+        "label": "stop_invalid_305",
+        "tick": 709791,
+        "host_utc": "2026-12-11T12:37:15.056351+00:00",
+        "session": 9298872288284720926,
+        "intent": 1,
+        "starts": 5,
+        "stops": 7
+      }
+    }
+  },
+  "blocker": {
+    "description": "Pending qualified Neutral intent1 is revoked by STOP/session transition before first direction/START while adjacent logger observations still raw LOW and NEUTRAL",
+    "Hand_log_lines": [
+      "I (131991) gesture: CONTROL_INPUT pitch_rel=-2.1 roll_rel=-1.2 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-4.0 refR=1.1 collecting=0 cal_n=51 cal_restarts=1 reject[g/a/i/o]=0/1/0/0 spread=3.42 rms=0.78 meanG=1.25 excursion=1.29 btn[ok/raw/db/why/q/intent/age]=1/0/2/6/0/1/1",
+      "I (132499) gesture: CONTROL_INPUT pitch_rel=-2.7 roll_rel=-2.0 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-4.0 refR=1.1 collecting=0 cal_n=51 cal_restarts=1 reject[g/a/i/o]=0/1/0/0 spread=3.42 rms=0.78 meanG=1.25 excursion=1.29 btn[ok/raw/db/why/q/intent/age]=1/0/0/3/0/0/1",
+      "I (134229) gesture: CONTROL_INPUT pitch_rel=-0.5 roll_rel=-7.9 state=AMBIGUOUS reason=DIAGONAL_OR_BORDER cal=1 need_neutral=0 map=VERIFIED refP=-4.0 refR=1.1 collecting=0 cal_n=51 cal_restarts=1 reject[g/a/i/o]=0/1/0/0 spread=3.42 rms=0.78 meanG=1.25 excursion=1.29 btn[ok/raw/db/why/q/intent/age]=1/0/0/4/0/0/1",
+      "I (134729) gesture: CONTROL_INPUT pitch_rel=-1.1 roll_rel=-13.4 state=AMBIGUOUS reason=DWELL cal=1 need_neutral=0 map=VERIFIED refP=-4.0 refR=1.1 collecting=0 cal_n=51 cal_restarts=1 reject[g/a/i/o]=0/1/0/0 spread=3.42 rms=0.78 meanG=1.25 excursion=1.29 btn[ok/raw/db/why/q/intent/age]=1/0/0/4/0/0/1",
+      "I (134929) gesture: CONTROL_INPUT pitch_rel=-0.9 roll_rel=-15.0 state=FORWARD reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-4.0 refR=1.1 collecting=0 cal_n=51 cal_restarts=1 reject[g/a/i/o]=0/1/0/0 spread=3.42 rms=0.78 meanG=1.25 excursion=1.29 btn[ok/raw/db/why/q/intent/age]=1/0/0/3/0/0/1"
+    ],
+    "Hand_observation_interval_ms": 508,
+    "before_snapshot": "raw/armed_for_resets_206.json",
+    "after_snapshot": "raw/armed_for_resets_207.json",
+    "target_before": {
+      "publication": 69407177,
+      "tick": 2270906,
+      "loops": 34703589,
+      "rx_bytes": 6335053,
+      "max_slice": 13,
+      "overflows": 0,
+      "uart_errors": 2697,
+      "parse_errors": 5,
+      "recoveries": 5,
+      "runtime": {
+        "session": 9298872288284721056,
+        "bridge": 10820293486952660327,
+        "hand": 15237620614492355415,
+        "seq": 1010,
+        "intent": 1,
+        "floor": 0,
+        "last_rx": 2270898,
+        "beacon": 2270840,
+        "accepted": 107349,
+        "rejected": 36,
+        "stops": 122,
+        "starts": 9,
+        "state": 1,
+        "fault": 0,
+        "selected": 1,
+        "command": 0,
+        "have_seq": 1,
+        "have_rx": 1,
+        "released": 1,
+        "authorized": 0,
+        "output_inhibited": 1
+      },
+      "last_packet": {
+        "session": 9298872288284721056,
+        "bridge": 10820293486952660327,
+        "hand": 15237620614492355415,
+        "seq": 1010,
+        "intent": 1,
+        "beacon": 2270840,
+        "age": 6,
+        "type": 2,
+        "source": 1,
+        "flags": 7,
+        "command": 0,
+        "state": 0
+      }
+    },
+    "target_after": {
+      "publication": 69417163,
+      "tick": 2271226,
+      "loops": 34708582,
+      "rx_bytes": 6335845,
+      "max_slice": 13,
+      "overflows": 0,
+      "uart_errors": 2697,
+      "parse_errors": 5,
+      "recoveries": 5,
+      "runtime": {
+        "session": 9298872288284721057,
+        "bridge": 10820293486952660327,
+        "hand": 15237620614492355415,
+        "seq": 1,
+        "intent": 0,
+        "floor": 0,
+        "last_rx": 2271210,
+        "beacon": 2271160,
+        "accepted": 107360,
+        "rejected": 36,
+        "stops": 123,
+        "starts": 9,
+        "state": 1,
+        "fault": 0,
+        "selected": 1,
+        "command": 0,
+        "have_seq": 1,
+        "have_rx": 1,
+        "released": 1,
+        "authorized": 0,
+        "output_inhibited": 1
+      },
+      "last_packet": {
+        "session": 0,
+        "bridge": 10820293486952660327,
+        "hand": 0,
+        "seq": 0,
+        "intent": 0,
+        "beacon": 0,
+        "age": 0,
+        "type": 1,
+        "source": 2,
+        "flags": 0,
+        "command": 0,
+        "state": 0
+      }
+    },
+    "confirmed": "Raw0/debounced2/why6/intent1 -> raw0/debounced0/why3/intent0; target STOP122->123, session changes, START remains9.",
+    "unconfirmed": "Exact raw edge/bounce, acquisition freshness, RX/TX callback interruption, STOP sender, or disqualification between samples. No root cause selected."
+  },
+  "RF": {
+    "Bridge_FIRST_FAULT": false,
+    "Bridge_FIRST_TIMEOUT": false,
+    "Hand_RF_HOLD_lines": [
+      "I (62173) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=-1.4 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=-2.7 refR=-0.5 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.58 rms=0.35 meanG=1.49 excursion=1.49 btn[ok/raw/db/why/q/intent/age]=1/1/0/8/0/0/1"
+    ],
+    "permanent_TX_lock_established": false,
+    "traffic_recovered_after_disconnects": true,
+    "missing_data": "No running ESP MAC/callback/ticket FIFO counters or precise completion timestamps; RF_HOLD reason alone does not identify a ticket/cause.",
+    "observation_scope": "RF_HOLD and later traffic do not prove a specific callback timeout/recovery event or associate it with the final STOP."
+  },
+  "source_loss": {
+    "USB_absence_seconds": 17.290511,
+    "events": [
+      {
+        "kind": "armed_waiting_for_Hand_USB_disappearance",
+        "host_utc": "2026-12-11T12:39:52.994029+00:00",
+        "host_monotonic": 47781.169968591
+      },
+      {
+        "kind": "Hand_USB_disappeared",
+        "host_utc": "2026-12-11T12:42:01.093771+00:00",
+        "host_monotonic": 47909.269695913
+      },
+      {
+        "kind": "Hand_USB_reappeared",
+        "host_utc": "2026-12-11T12:42:18.384282+00:00",
+        "host_monotonic": 47926.560214492
+      }
+    ],
+    "before": {
+      "publication": 30707168,
+      "tick": 999460,
+      "loops": 15353584,
+      "rx_bytes": 2689034,
+      "max_slice": 13,
+      "overflows": 0,
+      "uart_errors": 2584,
+      "parse_errors": 3,
+      "recoveries": 2,
+      "runtime": {
+        "session": 9298872288284720931,
+        "bridge": 11209143783534801635,
+        "hand": 3821249997703804124,
+        "seq": 842,
+        "intent": 1,
+        "floor": 1,
+        "last_rx": 999455,
+        "beacon": 999400,
+        "accepted": 45635,
+        "rejected": 22,
+        "stops": 12,
+        "starts": 7,
+        "state": 2,
+        "fault": 0,
+        "selected": 1,
+        "command": 1,
+        "have_seq": 1,
+        "have_rx": 1,
+        "released": 1,
+        "authorized": 1,
+        "output_inhibited": 1
+      },
+      "last_packet": {
+        "session": 9298872288284720931,
+        "bridge": 11209143783534801635,
+        "hand": 3821249997703804124,
+        "seq": 842,
+        "intent": 1,
+        "beacon": 999400,
+        "age": 13,
+        "type": 2,
+        "source": 1,
+        "flags": 7,
+        "command": 1,
+        "state": 0
+      }
+    },
+    "after": {
+      "publication": 30718463,
+      "tick": 999795,
+      "loops": 15359232,
+      "rx_bytes": 2689309,
+      "max_slice": 13,
+      "overflows": 0,
+      "uart_errors": 2584,
+      "parse_errors": 3,
+      "recoveries": 2,
+      "runtime": {
+        "session": 9298872288284720933,
+        "bridge": 11209143783534801635,
+        "hand": 3821249997703804124,
+        "seq": 843,
+        "intent": 0,
+        "floor": 0,
+        "last_rx": 999473,
+        "beacon": 999400,
+        "accepted": 45636,
+        "rejected": 22,
+        "stops": 13,
+        "starts": 7,
+        "state": 3,
+        "fault": 1,
+        "selected": 1,
+        "command": 0,
+        "have_seq": 0,
+        "have_rx": 0,
+        "released": 0,
+        "authorized": 0,
+        "output_inhibited": 1
+      },
+      "last_packet": {
+        "session": 0,
+        "bridge": 11209143783534801635,
+        "hand": 0,
+        "seq": 0,
+        "intent": 0,
+        "beacon": 0,
+        "age": 0,
+        "type": 1,
+        "source": 2,
+        "flags": 0,
+        "command": 0,
+        "state": 0
+      }
+    },
+    "last_admitted_beacon": 999400,
+    "beacon_deadline_ms": 999560,
+    "receive_deadline_ms": 999673,
+    "scope": "Host USB event times are not physical power-cut timestamps; do not subtract ESP/host/STM clocks as motor stopping latency."
+  },
+  "acceptance": {
+    "raw_debounced_qualification_intent": "PASS observed on initial and restored consoles",
+    "four_direction_mapping": "PASS command1/2/3/4 RUNNING directly observed across independent press cycles; early failed attempts preserved",
+    "ambiguity_before_first_direction": "PASS observed raw held/why6/intent1 through normal ambiguity then START; later unexplained revocation is availability blocker",
+    "physical_release_STOP": "PASS observed in independent direction cycles",
+    "return_Neutral_STOP": "PASS safe-off on return while held; classifier ambiguity/dwell may trigger before final Neutral",
+    "INVALID_RUNNING_STOP_no_auto_resume": "PASS logical revocation observed in hand_loss_held_boot_225->226 and Hand916284 INVALID/DWELL while raw0; planned stop_invalid RIGHT cycle instead reached Neutral, so that cycle alone does not prove INVALID.",
+    "genuine_source_loss": "PASS logical safe-off/LINK_TIMEOUT during actual Hand USB absence, output inhibited",
+    "reconnect_held_boot": "Logical no-auto-resume and recovery/fresh-action PASS; post-reconnect raw diagnostic stream unreadable for a segment",
+    "Hand_reset": "Safe-off/no auto-start observed; moving EN reset led persistent VALID0 and required one Neutral boot for eligibility recovery",
+    "Bridge_reset": "Boot-ID change and safe-off observed, but valid RUNNING precondition not achieved in confirmed target attempts; PARTIAL/NOT ACCEPTED as active-reset case",
+    "STM32_reset_from_RUNNING": "NOT RUN after blocker",
+    "controlled_RF_recovery": "PARTIAL: one RF_HOLD observation followed by resumed traffic; no permanent lock established. Native callback/ticket recovery timing not directly verified.",
+    "overall": "FAIL/BLOCKED before full reset-safety acceptance; no B2"
+  },
+  "final": {
+    "publication": 74390581,
+    "tick": 2434971,
+    "loops": 37195291,
+    "rx_bytes": 6811872,
+    "max_slice": 13,
+    "overflows": 0,
+    "uart_errors": 2697,
+    "parse_errors": 5,
+    "recoveries": 5,
+    "runtime": {
+      "session": 9298872288284721057,
+      "bridge": 10820293486952660327,
+      "hand": 15237620614492355415,
+      "seq": 8097,
+      "intent": 0,
+      "floor": 0,
+      "last_rx": 2434967,
+      "beacon": 2434880,
+      "accepted": 115456,
+      "rejected": 36,
+      "stops": 123,
+      "starts": 9,
+      "state": 1,
+      "fault": 0,
+      "selected": 1,
+      "command": 0,
+      "have_seq": 1,
+      "have_rx": 1,
+      "released": 1,
+      "authorized": 0,
+      "output_inhibited": 1
+    },
+    "last_packet": {
+      "session": 9298872288284721057,
+      "bridge": 10820293486952660327,
+      "hand": 15237620614492355415,
+      "seq": 8097,
+      "intent": 0,
+      "beacon": 2434880,
+      "age": 21,
+      "type": 2,
+      "source": 1,
+      "flags": 1,
+      "command": 0,
+      "state": 0
+    }
+  },
+  "no_source_change_rebuild_candidate": true,
+  "operator_final_state": "Hand released / Neutral; captures closed; no further action",
+  "next_single_step": "Review this hardware closeout and the qualified-intent revocation trace; no software correction or further hardware action now."
+}

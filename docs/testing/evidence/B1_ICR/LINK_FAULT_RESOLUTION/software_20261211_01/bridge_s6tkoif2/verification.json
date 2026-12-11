@@ -1,0 +1,112 @@
+{
+  "started_utc": "2026-12-11T05:59:09.254118+00:00",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "source \"$1/export.sh\" >/dev/null && shift && exec \"$@\"",
+        "icr-fix-idf",
+        "/home/kietnt/esp/esp-idf",
+        "idf.py",
+        "-C",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge",
+        "-B",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_link_fault_fix_bridge_s6tkoif2",
+        "-DSDKCONFIG=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_link_fault_fix_bridge_s6tkoif2/sdkconfig",
+        "-DSDKCONFIG_DEFAULTS=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.defaults;/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.icr_b1",
+        "-DIDF_TARGET=esp32",
+        "build"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T05:59:09.262802+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/build.txt",
+      "sha256": "997673285edee2dae6df77d19c63933e96639695f2fb20ba239b6ad01678c887"
+    },
+    {
+      "argv": [
+        "/home/kietnt/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32-elf-nm",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_link_fault_fix_bridge_s6tkoif2/wheelchair_bridge_m4_1.elf"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T06:00:43.379034+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/symbols.txt",
+      "sha256": "837ee83297f194e84b62bf1565aa0cd6452ffa00903740b160c72148ba7a81d1"
+    }
+  ],
+  "status": "PASS",
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "input_config_sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c",
+  "source_before_build": {
+    "firmware/esp32_components/espnow_link/espnow_link.c": "3f375f7c848b8e1ecc439f6139e4dfde5b123b7e495849d21baf9df82eeb4245",
+    "firmware/esp32_bridge/main/app_icr.c": "c34e10b081571c6d610afbbdb1bf5e4ba29ac88d381066573a2f43e08e434006",
+    "firmware/esp32_bridge/main/CMakeLists.txt": "8084e5794efbc219667ca17cdccf96e3760935cf7947c88f7efa3713e78d32cb",
+    "firmware/esp32_bridge/CMakeLists.txt": "65d8b733e6787d6e7332202dde85329c20e1b4db603aad0b60c9750c3be439ed",
+    "firmware/esp32_bridge/sdkconfig.icr_b1": "5531c74a8150e78c28904b2165e52b42a65c08a7a7194607e73c1563639019ac"
+  },
+  "forbidden_linked_symbols": [],
+  "config_values": {
+    "CONFIG_IDF_TARGET": "\"esp32\"",
+    "CONFIG_BRIDGE_BOARD_CONFIRMED": "y",
+    "CONFIG_BRIDGE_UART_PORT": "2",
+    "CONFIG_BRIDGE_UART_TX_GPIO": "17",
+    "CONFIG_BRIDGE_UART_RX_GPIO": "16",
+    "CONFIG_FREERTOS_HZ": "1000",
+    "CONFIG_ICR_ENABLED": "y",
+    "CONFIG_RF_BENCH_CHANNEL": "6",
+    "CONFIG_RF_BENCH_PEER_MAC": "\"\"",
+    "CONFIG_RF_POLICY_ENABLED": "y",
+    "CONFIG_RF_POLICY_CHANNEL": "6",
+    "CONFIG_RF_POLICY_PEER_MAC": "\"38:18:2B:2E:E9:D4\""
+  },
+  "artifacts": [
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.elf",
+      "bytes": 7659408,
+      "sha256": "62af6ff1af715deee01aac1f42984036f27ba1195a61936f479501e6a5c8ab33"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 757536,
+      "sha256": "0e0d108d528303e6d429d7178339788c08bff64ba7a4dd3e68a3754a789343d6"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.map",
+      "bytes": 7432735,
+      "sha256": "c5c9228cbec0d268421cd1adc9387f69f30976c553f9bc08263908ffc178eebb"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/sdkconfig",
+      "bytes": 62637,
+      "sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/config__sdkconfig.h",
+      "bytes": 39599,
+      "sha256": "f536c7c4766be33fb7568a2f59d0ff3d86d4a327c4fb88c5b4a2dcace7c82d62"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/flasher_args.json",
+      "bytes": 939,
+      "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "64a03e8eb5d3684d1b50a2a7efd4823f0a2c5c95671684e81eaede0b1ba38ef4"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "build_directory": "firmware/esp32_bridge/build/icr_link_fault_fix_bridge_s6tkoif2",
+  "compiler_warnings": [
+    "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs",
+    "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs"
+  ]
+}

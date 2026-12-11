@@ -1,0 +1,302 @@
+{
+  "types": {
+    "icr_stm32_status_t": {
+      "size": 168,
+      "fields": {
+        "publication": {
+          "offset": 0,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "tick": {
+          "offset": 4,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "loops": {
+          "offset": 8,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "rx_bytes": {
+          "offset": 12,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "max_slice": {
+          "offset": 16,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "overflows": {
+          "offset": 20,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "uart_errors": {
+          "offset": 24,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "parse_errors": {
+          "offset": 28,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "recoveries": {
+          "offset": 32,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "runtime": {
+          "offset": 40,
+          "size": 72,
+          "type": "icr_runtime_t"
+        },
+        "last_packet": {
+          "offset": 112,
+          "size": 48,
+          "type": "icr_packet_t"
+        }
+      }
+    },
+    "icr_runtime_t": {
+      "size": 72,
+      "fields": {
+        "session": {
+          "offset": 0,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "bridge": {
+          "offset": 8,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "hand": {
+          "offset": 16,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "seq": {
+          "offset": 24,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "intent": {
+          "offset": 28,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "floor": {
+          "offset": 32,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "last_rx": {
+          "offset": 36,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "beacon": {
+          "offset": 40,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "accepted": {
+          "offset": 44,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "rejected": {
+          "offset": 48,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "stops": {
+          "offset": 52,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "starts": {
+          "offset": 56,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "state": {
+          "offset": 60,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "fault": {
+          "offset": 61,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "selected": {
+          "offset": 62,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "command": {
+          "offset": 63,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "have_seq": {
+          "offset": 64,
+          "size": 1,
+          "type": "_Bool"
+        },
+        "have_rx": {
+          "offset": 65,
+          "size": 1,
+          "type": "_Bool"
+        },
+        "released": {
+          "offset": 66,
+          "size": 1,
+          "type": "_Bool"
+        },
+        "authorized": {
+          "offset": 67,
+          "size": 1,
+          "type": "_Bool"
+        },
+        "output_inhibited": {
+          "offset": 68,
+          "size": 1,
+          "type": "_Bool"
+        }
+      }
+    },
+    "icr_packet_t": {
+      "size": 48,
+      "fields": {
+        "session": {
+          "offset": 0,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "bridge": {
+          "offset": 8,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "hand": {
+          "offset": 16,
+          "size": 8,
+          "type": "uint64_t"
+        },
+        "seq": {
+          "offset": 24,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "intent": {
+          "offset": 28,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "beacon": {
+          "offset": 32,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "age": {
+          "offset": 36,
+          "size": 2,
+          "type": "uint16_t"
+        },
+        "type": {
+          "offset": 38,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "source": {
+          "offset": 39,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "flags": {
+          "offset": 40,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "command": {
+          "offset": 41,
+          "size": 1,
+          "type": "uint8_t"
+        },
+        "state": {
+          "offset": 42,
+          "size": 1,
+          "type": "uint8_t"
+        }
+      }
+    },
+    "momentary_button_t": {
+      "size": 12,
+      "fields": {
+        "state": {
+          "offset": 0,
+          "size": 1,
+          "type": "mb_state_t"
+        },
+        "since_ms": {
+          "offset": 4,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "timing": {
+          "offset": 8,
+          "size": 1,
+          "type": "_Bool"
+        }
+      }
+    },
+    "icr_parser_t": {
+      "size": 68,
+      "fields": {
+        "used": {
+          "offset": 48,
+          "size": 4,
+          "type": "size_t"
+        },
+        "last_ms": {
+          "offset": 52,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "rejected": {
+          "offset": 56,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "packets": {
+          "offset": 60,
+          "size": 4,
+          "type": "uint32_t"
+        },
+        "collecting": {
+          "offset": 64,
+          "size": 1,
+          "type": "_Bool"
+        }
+      }
+    }
+  },
+  "symbols": {
+    "g_icr_stm32": 536871056,
+    "g_icr_build": 134227484,
+    "runtime": 536873416,
+    "recovery": 536873336,
+    "parser": 536873348,
+    "head": 536871286,
+    "tail": 536871284,
+    "rx_error": 536871283,
+    "tx_busy": 536871282
+  },
+  "build_length": 38,
+  "elf_sha256": "0404884884bf27649163f17aad5d8f139294c1e93f36dcdf03a6e60691450019"
+}

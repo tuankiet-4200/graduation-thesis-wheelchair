@@ -1,0 +1,89 @@
+{
+  "started_utc": "2026-12-11T12:00:09.570149+00:00",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:09.574586+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/compiler.txt",
+      "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:09.586703+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/icr.txt",
+      "sha256": "12ff8ce671a0f97569c5060b94a35e8ff1456c0500d5498cda10d7b488e391fb"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_bridge",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:14.167313+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/icr_bridge.txt",
+      "sha256": "cb6b61c7bd708513b8c2a007926fa5a75a4210773bbb51ae23074616bdf0a70b"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_hand",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:14.404880+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/icr_hand.txt",
+      "sha256": "9d16ddf1b98eff0993dd5eb12b0bd27f9d75d051d5dda788be4d65cb5c383d00"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/hand_control_input",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:14.560713+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/hand_control_input.txt",
+      "sha256": "233cb67cb90867d1b02bb6f96c649c71c0ebe452e90cb41ee3841966d2fdac63"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/hand",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T12:00:14.581869+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/host_eb3mc9a7/hand.txt",
+      "sha256": "780d041672b152a09c9c47faf5da3d93edea9967041aa320bdb2bd60705f2987"
+    }
+  ],
+  "status": "PASS",
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79"
+}

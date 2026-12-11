@@ -1,0 +1,70 @@
+{
+  "source": "Operator replies in this task; order preserved. Chat reply timestamps unavailable here; phase names are correlation labels, not proof of runtime preconditions.",
+  "events": [
+    {
+      "phase": "preparation",
+      "reported": "Đã xác nhận đầy đủ, sẵn sàng kiểm thử"
+    },
+    {
+      "phase": "startup_recovery",
+      "reported": "Đã K0 một lần; Hand vẫn nhả và Neutral"
+    },
+    {
+      "phase": "neutral_press",
+      "reported": "Đang giữ Hand tại Neutral"
+    },
+    {
+      "phase": "recovery_press",
+      "reported": "Đã recovery một lần; đang giữ Hand tại Neutral"
+    },
+    {
+      "phase": "independent_directions",
+      "reported": "Đã hoàn tất bốn hướng với các press cycle độc lập"
+    },
+    {
+      "phase": "stop_invalid",
+      "reported": "Đã hoàn tất hai chu kỳ STOP/INVALID, cuối cùng Hand nhả và Neutral"
+    },
+    {
+      "phase": "hand_loss_held_boot",
+      "reported": "Đã rút/cắm Hand; đang giữ nút tại Neutral, chưa K0"
+    },
+    {
+      "phase": "reconnect_recovery_fresh",
+      "reported": "Đã recovery khi held, rồi release/new press/FORWARD và kết thúc nhả/Neutral"
+    },
+    {
+      "phase": "bridge_reset_planned",
+      "reported": "Đã reset Bridge một lần; đang giữ Hand tại Neutral, chưa K0"
+    },
+    {
+      "phase": "reset_target_correction",
+      "reported": "ESP32 Hand có dây nối MPU6050/glove"
+    },
+    {
+      "phase": "bridge_reset_confirmed",
+      "reported": "Đã reset đúng Bridge nối UART STM32; đang giữ Hand/Neutral, chưa recovery sau reset"
+    },
+    {
+      "phase": "hand_neutral_boot_recovery",
+      "reported": "Đã Hand reset một lần tại Neutral; giữ yên/nút nhả 6s, chưa K0"
+    },
+    {
+      "phase": "bridge_active_reset",
+      "reported": "Đã reset Bridge sau FORWARD; hiện giữ Hand/Neutral, chưa recovery sau reset"
+    },
+    {
+      "phase": "console_restore_preparation",
+      "reported": "Hand đã nhả, glove giữ yên tại Neutral; chưa thao tác thêm"
+    },
+    {
+      "phase": "armed_for_resets",
+      "reported": "Đang giữ Hand và FORWARD, chưa reset"
+    },
+    {
+      "phase": "final_stop",
+      "reported": "Hand đã nhả, glove Neutral; không thao tác thêm"
+    }
+  ],
+  "caveat": "The two confirmed Bridge-reset attempts did not establish RUNNING despite the reported FORWARD pose. Initial planned Bridge reset was actually Hand reset. Use raw diagnostics for acceptance."
+}

@@ -1,0 +1,30 @@
+{
+  "software_only": true,
+  "hardware_access": false,
+  "checkpoint": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "started_utc": "2026-12-11T04:43:46.369272+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "source \"$1/export.sh\" >/dev/null && shift && exec \"$@\"",
+        "icr-idf",
+        "/home/kietnt/esp/esp-idf",
+        "idf.py",
+        "-C",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge",
+        "-B",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1",
+        "-DSDKCONFIG=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1/sdkconfig",
+        "-DSDKCONFIG_DEFAULTS=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.defaults;/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.icr_b1",
+        "-DIDF_TARGET=esp32",
+        "build"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 2,
+      "log": "docs/testing/evidence/B1_ICR/software/bridge_3bh122dg/build.txt",
+      "sha256": "2c39811cf3d54f9127dfc1b8bbe9bb32335649611f717f5131e131592b14cab8"
+    }
+  ]
+}

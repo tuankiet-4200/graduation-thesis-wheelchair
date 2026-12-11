@@ -1,0 +1,28 @@
+{
+  "received_utc": "2026-12-11T05:34:05.094185+00:00",
+  "operator_message": "ban nãy tôi lỡ  bấm 2 lần ko",
+  "physical_press_count_confirmed": 2,
+  "supersedes_one_press_assumption": "operator_k0.json",
+  "recovery_count_observed": 1,
+  "samples": [
+    {
+      "label": "k0_recovery_038",
+      "tick": 144322,
+      "PE4_high": false,
+      "button_state": 2
+    },
+    {
+      "label": "k0_recovery_041",
+      "tick": 145432,
+      "PE4_high": true,
+      "button_state": 1
+    },
+    {
+      "label": "k0_recovery_042",
+      "tick": 145812,
+      "PE4_high": false,
+      "button_state": 2
+    }
+  ],
+  "interpretation": "Two sampled debounced HELD episodes separated by RELEASED agree with operator correction. recoveries=1 counts successful fault recovery, not physical presses. Later Bridge LINK_FAULT root cause remains unconfirmed. No K0 retry or further hardware action."
+}

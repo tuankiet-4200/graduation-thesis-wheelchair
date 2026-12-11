@@ -1,0 +1,807 @@
+{
+  "finalized_utc": "2026-12-11T06:14:26.360794+00:00",
+  "scope": "SOFTWARE-ONLY; no hardware access/actions",
+  "result": "IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE RETESTED; original hardware cause UNCONFIRMED",
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "index_empty": true,
+  "no_commit_push": true,
+  "m9_archive_verified": {
+    "archive": "archives/m9_before_icr_20261211/m9_sources_tests_evidence_firmware.tar.gz",
+    "bytes": 215795449,
+    "sha256": "e9e00acdcaa6ac7147ccd496c9eec572e232d3e2b7c8c52b0b94c4be689de781",
+    "entries": 11547,
+    "archive_members_verified": true,
+    "latest_protected_hashes_verified": 2038,
+    "latest_source_snapshot_hashes_verified": 213
+  },
+  "files": {
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/icr/icr.c": {
+      "bytes": 11635,
+      "sha256": "c808a5ff7a77af906347028655bca703c7eed7779596880bbaf72db08c450363"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/icr/icr.h": {
+      "bytes": 3276,
+      "sha256": "54e16d2ae59a6cbb382054ae189d8416371a175bd9125596c12afe912b7b2f90"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/input/momentary_button.h": {
+      "bytes": 1320,
+      "sha256": "71fb32979e3acf47a666ed47a2762e679c692d420d949f53637b477c825ab4dc"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/cobs.c": {
+      "bytes": 2242,
+      "sha256": "476b46489a4e2d12207493be7526653c8d5391d577d5e12a1651b0d6da37f912"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/cobs.h": {
+      "bytes": 697,
+      "sha256": "9ff107b986df6446bda5eb15d4c6a6474e3d200982771470e308ccfd6091eaae"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/protocol.c": {
+      "bytes": 10091,
+      "sha256": "3df489ff5ee26c51f9f250873d1e13f3f2141a4306b9dd3965e062e4aa9f11a3"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/protocol.h": {
+      "bytes": 3553,
+      "sha256": "71589ea4ccc7fbe2db6da0665ba0310b51f1ca2c9de5eaa98a6535c8759c6a12"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/uart_parser.c": {
+      "bytes": 3386,
+      "sha256": "c0ce51cd632971d76354917d71e3b17a46eb297f9164f9e1361f0b8df3e0c84a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/common/protocol/uart_parser.h": {
+      "bytes": 2204,
+      "sha256": "9288723ddebfb7a1bd63430a554bbfe40d372afcdbbc04ac657246dbf65bbdfb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/CMakeLists.txt": {
+      "bytes": 541,
+      "sha256": "65d8b733e6787d6e7332202dde85329c20e1b4db603aad0b60c9750c3be439ed"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/main/CMakeLists.txt": {
+      "bytes": 1559,
+      "sha256": "8084e5794efbc219667ca17cdccf96e3760935cf7947c88f7efa3713e78d32cb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/main/Kconfig.projbuild": {
+      "bytes": 2479,
+      "sha256": "af0e960a8f0dab20a85b818d61e9af756749de5906913e5eab34f7abdd2f62ac"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/main/app_icr.c": {
+      "bytes": 6071,
+      "sha256": "d2c98eebcfd5462cbb7b50de9e88b5ff43f68bd5c58307cceecf38df20c9b268"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/sdkconfig.defaults": {
+      "bytes": 231,
+      "sha256": "d0d0837228096d708563c0d7d5fc5c7428b99997eacb2dafde461381db5fe40e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_bridge/sdkconfig.icr_b1": {
+      "bytes": 591,
+      "sha256": "5531c74a8150e78c28904b2165e52b42a65c08a7a7194607e73c1563639019ac"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/CMakeLists.txt": {
+      "bytes": 149,
+      "sha256": "3cf528ae6a18538e1c1f71e48599b26e7a04d3b5fbdbbfe49288487b977bf55c"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/Kconfig": {
+      "bytes": 570,
+      "sha256": "90bc6b7dd3ceb6f30a305baff4b6b6149055254118ecba14b9ccd6756efb5e95"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/README_M4_2B.md": {
+      "bytes": 19671,
+      "sha256": "e5b76d682bb40fafb552f00c648d6c24addd9bb4838bf0b304fba36cffc1fea7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/espnow_link.c": {
+      "bytes": 14362,
+      "sha256": "3f375f7c848b8e1ecc439f6139e4dfde5b123b7e495849d21baf9df82eeb4245"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/include/espnow_link.h": {
+      "bytes": 2949,
+      "sha256": "2cebf5a7ddb4ea3f49bf35bb69dfc35740e925d04cda8b5760b3284f1e4690ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/espnow_link/rf_tx.c": {
+      "bytes": 820,
+      "sha256": "5a87907dd5d706943cc4ef51f94ec86530d43e0798327f512a85bf7931799a89"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/icr/CMakeLists.txt": {
+      "bytes": 159,
+      "sha256": "5b82cf1a9c705d1f43a516b063439ee9843a8bea69f85ac5f66efd3f2aa673ba"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_components/icr/Kconfig": {
+      "bytes": 220,
+      "sha256": "7b4e8705d288481ccabf76eecf5e8fc93f92b042025e2e1b908da4958d9e8fdf"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/CMakeLists.txt": {
+      "bytes": 540,
+      "sha256": "184041f1c9eda54b54e3155fe2f60e37fd13747a74aac8458a90225f79d46b8f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_control_input/CMakeLists.txt": {
+      "bytes": 195,
+      "sha256": "ba1dce924666f42b99268c0079b1b21a94769f7361b8dc4d918fcec2a23477c7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_control_input/hand_button.c": {
+      "bytes": 2405,
+      "sha256": "d3ea049e8f67b3e6245dea235a27e098a4a6a8ef06e7722a99bbbdc643a52141"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_control_input/hand_control_input.c": {
+      "bytes": 2753,
+      "sha256": "05cd2fab129e652e8bcc8d45065efbd2726f2adc22abf74ab665ed7d04f37c3d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_control_input/include/hand_button.h": {
+      "bytes": 631,
+      "sha256": "f77763f2f7ae5d766b9ba5396ba804118f1944a239a314b9836dc86c7fe8a610"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_control_input/include/hand_control_input.h": {
+      "bytes": 1613,
+      "sha256": "ef2e8885378489c9791f87a338575292c6683a4602e2c6120710437987ff1ab4"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/CMakeLists.txt": {
+      "bytes": 69,
+      "sha256": "d41b5693a733e4b029b4a45463e7be4600efd83f354b935b54b41533a5827fab"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/Kconfig": {
+      "bytes": 1915,
+      "sha256": "ac52cf7cf82a67de11c7c54d8f74a1bf2931b5322721bdb8aeef82d79c5f2277"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/README_D4_1B.md": {
+      "bytes": 18968,
+      "sha256": "c5d451f675099132facb8592514a4923e885d88b9f0aee04fde5d1f3cbdfb2c6"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/README_D4_1C.md": {
+      "bytes": 8659,
+      "sha256": "20bf612f19c518f3925495084dd249e849320d2312998f41a005036f07bb4e2f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/hand_gesture.c": {
+      "bytes": 11405,
+      "sha256": "0f378996f3ffc368ae85b000e3dbe1354076340ee93d55f1e3d25cc357d749ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_gesture/include/hand_gesture.h": {
+      "bytes": 3069,
+      "sha256": "75b4a3c1ccf3ae78d7fa75f6a57b63898a697fab5f610973958c130b8f27c5ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_policy/CMakeLists.txt": {
+      "bytes": 86,
+      "sha256": "01f157a73d4346750b391e2703346e6fe81185db2ca9fab99b8fddabad0bb5f0"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_policy/hand_policy.c": {
+      "bytes": 6904,
+      "sha256": "43a54836562bff4ef22ccbc43d0a330e60b32436f0ed7095d7e4663e68906a4a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/hand_policy/include/hand_policy.h": {
+      "bytes": 1916,
+      "sha256": "35018fb4fc3df6753132a9f5a9173f4a8edbd868b22b94ee78757e087e42e076"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/CMakeLists.txt": {
+      "bytes": 358,
+      "sha256": "1d2fc436fbfb6aa398b80ec65a512abbf8dab5388747c3b71a4094d234dc89d5"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/Kconfig": {
+      "bytes": 413,
+      "sha256": "b7f19a4957e4bcc1f4393636138746d87165569f44d193e990a249eee9e6828d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/README_D4_1A.md": {
+      "bytes": 10626,
+      "sha256": "2ed6a21fc2754350dc92c312e0adca8f32702daa0fcd380048321515e49bb911"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/include/mpu6050.h": {
+      "bytes": 1627,
+      "sha256": "3bd85e67a584d35090e90e9bb20acd186fab0a2ae7d66d4260a4f8144989a5a2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/include/mpu_observation.h": {
+      "bytes": 478,
+      "sha256": "2e70c13eab1ce9b53363124fcede658d43ef9586ade50ea7ab2dd35154d12420"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/mpu6050.c": {
+      "bytes": 2948,
+      "sha256": "398f677fd7863290670635ea4c054a9b34f3500988dc7757fd513802c66e7c2e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c": {
+      "bytes": 12388,
+      "sha256": "1cba38fef7cc76900691e8618fae4a048834f9e53b7a74adc15c9ae2288096b7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/components/mpu6050/mpu_observation.c": {
+      "bytes": 1171,
+      "sha256": "bb5ab32e93f11fa57c61637a0aa9eaa574d96b2dfa25270a26ffff8cc8429503"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/main/CMakeLists.txt": {
+      "bytes": 479,
+      "sha256": "e7280f1cda7d1eaa380ac7b9177b4cd3046e4a8a53c1a16f37729ea37415fa8b"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/main/Kconfig.projbuild": {
+      "bytes": 1477,
+      "sha256": "0fa6dbbf4b2ae6079baf45ece9edaef8b49492c25e72bd9f1236e6cce4f8a96e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/main/app_icr.c": {
+      "bytes": 2359,
+      "sha256": "1fb3849ce52078098187b5750f2754ca26efb0df9812f41b4e99fc5b30e57165"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/sdkconfig.defaults": {
+      "bytes": 174,
+      "sha256": "8fbe4bf6c3645246dad60135c1939ffd06b88edd23a4fd1cc039df562dbc2d78"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/esp32_hand/sdkconfig.icr_b1": {
+      "bytes": 723,
+      "sha256": "c4f162d3963264670365301eb3ea9ced9e721761f82566ff2b39f5ebdf8be578"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/.cproject": {
+      "bytes": 414866,
+      "sha256": "89d43b4bb1cde8ef6983afe8fa221c34313b3b40d2550deedac741543af692cf"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/.project": {
+      "bytes": 1350,
+      "sha256": "b49e7c5279ea3828d541277f5b68cce3c1be22b9970f77b2657ba738b2c3f10a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/Core/Inc/runtime_profile.h": {
+      "bytes": 1794,
+      "sha256": "4649aacc118183aaec6c1b96ac77065fc31d427073a0f77eb05634c414d07150"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/Core/Src/main.c": {
+      "bytes": 9747,
+      "sha256": "98044851e3546e2c8b12492a3d6595a33501c3eebd11ca796de3a1369df65e93"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/Core/Src/stm32f4xx_it.c": {
+      "bytes": 5883,
+      "sha256": "21a89f3abe3cd29a5d2c8f3290765436268916e712c8ec3db74a7bd93df007b2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/ICR/Inc/icr_stm32.h": {
+      "bytes": 461,
+      "sha256": "81a87f36ae5c5a9bfa5a39821995cb1f31400bcdf17ec5ab3f791df2ab905787"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/ICR/Src/icr_stm32.c": {
+      "bytes": 5419,
+      "sha256": "b8ed05492c1fd7502d95986301bc6278a8425ca6ec61a56af86fd8f65463ea25"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/firmware/stm32_controller/STM32F407VETX_FLASH.ld": {
+      "bytes": 5865,
+      "sha256": "c84218e8bb60be4e69fcacc87131c073543da18409b6da9d993bd232905e624e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/hand/idf_shim.h": {
+      "bytes": 2911,
+      "sha256": "2585e71f57be0522d7fcf7aae3b5388ef9ac534362cc31e79eec9b35e7b15387"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/hand/test_idf.c": {
+      "bytes": 15912,
+      "sha256": "49db85e9925c3cca65c85cdb5361f2a237c6b4f3c667c32006f9a7f726eebaec"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/Makefile": {
+      "bytes": 2994,
+      "sha256": "8e13ddcd6c42ec4a32e744457d2f05377d482a8768a24ea08859bfe2edb355ce"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/README.md": {
+      "bytes": 2489,
+      "sha256": "2ba7bf1a90e422a0a7b58340d6c56c28b51b4630c153c2f33150835ece644deb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/shim/main.h": {
+      "bytes": 1660,
+      "sha256": "5a468390b0c3521cb68d00ad2f84700a7bdb73f9564bbedcd19ca158c6835fa0"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/test_icr.c": {
+      "bytes": 14319,
+      "sha256": "423f40b35e3ab57a2d2fc36f8edd0319164dfe6e87693db23e5e2fbc0f2cde0e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/test_rf.c": {
+      "bytes": 4920,
+      "sha256": "14e6842a4b214a80782732926c1c5bbf2d5e37547b7d9d9b710a49e0503e6b82"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr/test_stm32.c": {
+      "bytes": 5859,
+      "sha256": "e2a4c449343babe586c4fc7d3696c1c91994d5159b6a9f4f338c8e17f4c5bdc3"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr_bridge/Makefile": {
+      "bytes": 1462,
+      "sha256": "7264cb62202353526847852cb26302d40a396b55fee5b8603bbced35ef9c1d6d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr_bridge/README.md": {
+      "bytes": 1111,
+      "sha256": "417b9b122e952d4b75a9383a669cbdf6751f7341c1aaba0d385aeffa57ccc6dc"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr_bridge/idf_shim.h": {
+      "bytes": 1759,
+      "sha256": "c39a2a4b01c14acb00b221524f9f16f90ee7448606a934e0a979481558e47e56"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tests/icr_bridge/test_bridge_app.c": {
+      "bytes": 8003,
+      "sha256": "b0645d51ad18f37b702337b20ea9997e266dcfa1f80231e08f3ccfbffc05bed6"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tools/verify_icr_b1.py": {
+      "bytes": 5534,
+      "sha256": "3683da57461afba255dcad47daba7d4d2350b606c3ec08895bacceac38aeb13e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/after/tools/verify_icr_link_fault.py": {
+      "bytes": 6992,
+      "sha256": "68aaf828425aeae6dc617981e34d3e05d035d3b6112e6636dab53e6b39777935"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/baseline_reproduction.json": {
+      "bytes": 788,
+      "sha256": "6284d1b3f9ed2b25511997fd66fecdae5852420e0599e35ff436017dba44349a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/PROJECT_STATUS.md": {
+      "bytes": 123981,
+      "sha256": "23cce533a4ce88ec6dd159e29c4db179cf36b42252af578c2bc9ddadd3896ca2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/docs/architecture/ICR_B1.md": {
+      "bytes": 6208,
+      "sha256": "3b2eaa3679d3ea07e495af880a7b7df1c19376f54c14b5e2f71f796389dfc1c8"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/docs/protocols/ICR_B1.md": {
+      "bytes": 4563,
+      "sha256": "10647798edfdd36c502ff7a1e8e875dd81a1e9716121ae7c52b19cf147b8efef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/docs/testing/B1_ICR_HARDWARE_CLOSEOUT.md": {
+      "bytes": 7672,
+      "sha256": "571d83abdd9123112dafc7b42087b8a6009fe1d8858ebc4159a4178e6a86cf2d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/docs/testing/B1_ICR_SOFTWARE_CLOSEOUT.md": {
+      "bytes": 11971,
+      "sha256": "022c9359d7cfd5cff865329dfa4e37002e8ce6305e1c1866ea9296e9646d7914"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/icr/icr.c": {
+      "bytes": 11635,
+      "sha256": "c808a5ff7a77af906347028655bca703c7eed7779596880bbaf72db08c450363"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/icr/icr.h": {
+      "bytes": 3276,
+      "sha256": "54e16d2ae59a6cbb382054ae189d8416371a175bd9125596c12afe912b7b2f90"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/input/momentary_button.h": {
+      "bytes": 1320,
+      "sha256": "71fb32979e3acf47a666ed47a2762e679c692d420d949f53637b477c825ab4dc"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/cobs.c": {
+      "bytes": 2242,
+      "sha256": "476b46489a4e2d12207493be7526653c8d5391d577d5e12a1651b0d6da37f912"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/cobs.h": {
+      "bytes": 697,
+      "sha256": "9ff107b986df6446bda5eb15d4c6a6474e3d200982771470e308ccfd6091eaae"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/protocol.c": {
+      "bytes": 10091,
+      "sha256": "3df489ff5ee26c51f9f250873d1e13f3f2141a4306b9dd3965e062e4aa9f11a3"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/protocol.h": {
+      "bytes": 3553,
+      "sha256": "71589ea4ccc7fbe2db6da0665ba0310b51f1ca2c9de5eaa98a6535c8759c6a12"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/uart_parser.c": {
+      "bytes": 3386,
+      "sha256": "c0ce51cd632971d76354917d71e3b17a46eb297f9164f9e1361f0b8df3e0c84a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/common/protocol/uart_parser.h": {
+      "bytes": 2204,
+      "sha256": "9288723ddebfb7a1bd63430a554bbfe40d372afcdbbc04ac657246dbf65bbdfb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/CMakeLists.txt": {
+      "bytes": 541,
+      "sha256": "65d8b733e6787d6e7332202dde85329c20e1b4db603aad0b60c9750c3be439ed"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/main/CMakeLists.txt": {
+      "bytes": 1559,
+      "sha256": "8084e5794efbc219667ca17cdccf96e3760935cf7947c88f7efa3713e78d32cb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/main/Kconfig.projbuild": {
+      "bytes": 2479,
+      "sha256": "af0e960a8f0dab20a85b818d61e9af756749de5906913e5eab34f7abdd2f62ac"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/main/app_icr.c": {
+      "bytes": 4081,
+      "sha256": "03206d725d2adc8b88e0d48b7e402190e4e9ab74296fc2792fdf01f585a811e8"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/sdkconfig.defaults": {
+      "bytes": 231,
+      "sha256": "d0d0837228096d708563c0d7d5fc5c7428b99997eacb2dafde461381db5fe40e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_bridge/sdkconfig.icr_b1": {
+      "bytes": 591,
+      "sha256": "5531c74a8150e78c28904b2165e52b42a65c08a7a7194607e73c1563639019ac"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/CMakeLists.txt": {
+      "bytes": 149,
+      "sha256": "3cf528ae6a18538e1c1f71e48599b26e7a04d3b5fbdbbfe49288487b977bf55c"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/Kconfig": {
+      "bytes": 570,
+      "sha256": "90bc6b7dd3ceb6f30a305baff4b6b6149055254118ecba14b9ccd6756efb5e95"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/README_M4_2B.md": {
+      "bytes": 19671,
+      "sha256": "e5b76d682bb40fafb552f00c648d6c24addd9bb4838bf0b304fba36cffc1fea7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c": {
+      "bytes": 13593,
+      "sha256": "7550aebb6321794ac04569796a199356560cb26a6a2c0d9254d88a2d34fe05ba"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/include/espnow_link.h": {
+      "bytes": 2949,
+      "sha256": "2cebf5a7ddb4ea3f49bf35bb69dfc35740e925d04cda8b5760b3284f1e4690ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/rf_tx.c": {
+      "bytes": 820,
+      "sha256": "5a87907dd5d706943cc4ef51f94ec86530d43e0798327f512a85bf7931799a89"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/icr/CMakeLists.txt": {
+      "bytes": 159,
+      "sha256": "5b82cf1a9c705d1f43a516b063439ee9843a8bea69f85ac5f66efd3f2aa673ba"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/icr/Kconfig": {
+      "bytes": 220,
+      "sha256": "7b4e8705d288481ccabf76eecf5e8fc93f92b042025e2e1b908da4958d9e8fdf"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/CMakeLists.txt": {
+      "bytes": 540,
+      "sha256": "184041f1c9eda54b54e3155fe2f60e37fd13747a74aac8458a90225f79d46b8f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_control_input/CMakeLists.txt": {
+      "bytes": 195,
+      "sha256": "ba1dce924666f42b99268c0079b1b21a94769f7361b8dc4d918fcec2a23477c7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_control_input/hand_button.c": {
+      "bytes": 2405,
+      "sha256": "d3ea049e8f67b3e6245dea235a27e098a4a6a8ef06e7722a99bbbdc643a52141"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_control_input/hand_control_input.c": {
+      "bytes": 2753,
+      "sha256": "05cd2fab129e652e8bcc8d45065efbd2726f2adc22abf74ab665ed7d04f37c3d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_control_input/include/hand_button.h": {
+      "bytes": 631,
+      "sha256": "f77763f2f7ae5d766b9ba5396ba804118f1944a239a314b9836dc86c7fe8a610"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_control_input/include/hand_control_input.h": {
+      "bytes": 1613,
+      "sha256": "ef2e8885378489c9791f87a338575292c6683a4602e2c6120710437987ff1ab4"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/CMakeLists.txt": {
+      "bytes": 69,
+      "sha256": "d41b5693a733e4b029b4a45463e7be4600efd83f354b935b54b41533a5827fab"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/Kconfig": {
+      "bytes": 1915,
+      "sha256": "ac52cf7cf82a67de11c7c54d8f74a1bf2931b5322721bdb8aeef82d79c5f2277"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/README_D4_1B.md": {
+      "bytes": 18968,
+      "sha256": "c5d451f675099132facb8592514a4923e885d88b9f0aee04fde5d1f3cbdfb2c6"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/README_D4_1C.md": {
+      "bytes": 8659,
+      "sha256": "20bf612f19c518f3925495084dd249e849320d2312998f41a005036f07bb4e2f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/hand_gesture.c": {
+      "bytes": 11405,
+      "sha256": "0f378996f3ffc368ae85b000e3dbe1354076340ee93d55f1e3d25cc357d749ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_gesture/include/hand_gesture.h": {
+      "bytes": 3069,
+      "sha256": "75b4a3c1ccf3ae78d7fa75f6a57b63898a697fab5f610973958c130b8f27c5ef"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_policy/CMakeLists.txt": {
+      "bytes": 86,
+      "sha256": "01f157a73d4346750b391e2703346e6fe81185db2ca9fab99b8fddabad0bb5f0"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_policy/hand_policy.c": {
+      "bytes": 6904,
+      "sha256": "43a54836562bff4ef22ccbc43d0a330e60b32436f0ed7095d7e4663e68906a4a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/hand_policy/include/hand_policy.h": {
+      "bytes": 1916,
+      "sha256": "35018fb4fc3df6753132a9f5a9173f4a8edbd868b22b94ee78757e087e42e076"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/CMakeLists.txt": {
+      "bytes": 358,
+      "sha256": "1d2fc436fbfb6aa398b80ec65a512abbf8dab5388747c3b71a4094d234dc89d5"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/Kconfig": {
+      "bytes": 413,
+      "sha256": "b7f19a4957e4bcc1f4393636138746d87165569f44d193e990a249eee9e6828d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/README_D4_1A.md": {
+      "bytes": 10626,
+      "sha256": "2ed6a21fc2754350dc92c312e0adca8f32702daa0fcd380048321515e49bb911"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/include/mpu6050.h": {
+      "bytes": 1627,
+      "sha256": "3bd85e67a584d35090e90e9bb20acd186fab0a2ae7d66d4260a4f8144989a5a2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/include/mpu_observation.h": {
+      "bytes": 478,
+      "sha256": "2e70c13eab1ce9b53363124fcede658d43ef9586ade50ea7ab2dd35154d12420"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/mpu6050.c": {
+      "bytes": 2948,
+      "sha256": "398f677fd7863290670635ea4c054a9b34f3500988dc7757fd513802c66e7c2e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c": {
+      "bytes": 12388,
+      "sha256": "1cba38fef7cc76900691e8618fae4a048834f9e53b7a74adc15c9ae2288096b7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/components/mpu6050/mpu_observation.c": {
+      "bytes": 1171,
+      "sha256": "bb5ab32e93f11fa57c61637a0aa9eaa574d96b2dfa25270a26ffff8cc8429503"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/main/CMakeLists.txt": {
+      "bytes": 479,
+      "sha256": "e7280f1cda7d1eaa380ac7b9177b4cd3046e4a8a53c1a16f37729ea37415fa8b"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/main/Kconfig.projbuild": {
+      "bytes": 1477,
+      "sha256": "0fa6dbbf4b2ae6079baf45ece9edaef8b49492c25e72bd9f1236e6cce4f8a96e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/main/app_icr.c": {
+      "bytes": 2359,
+      "sha256": "1fb3849ce52078098187b5750f2754ca26efb0df9812f41b4e99fc5b30e57165"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/sdkconfig.defaults": {
+      "bytes": 174,
+      "sha256": "8fbe4bf6c3645246dad60135c1939ffd06b88edd23a4fd1cc039df562dbc2d78"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_hand/sdkconfig.icr_b1": {
+      "bytes": 723,
+      "sha256": "c4f162d3963264670365301eb3ea9ced9e721761f82566ff2b39f5ebdf8be578"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/.cproject": {
+      "bytes": 414866,
+      "sha256": "89d43b4bb1cde8ef6983afe8fa221c34313b3b40d2550deedac741543af692cf"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/.project": {
+      "bytes": 1350,
+      "sha256": "b49e7c5279ea3828d541277f5b68cce3c1be22b9970f77b2657ba738b2c3f10a"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/Core/Inc/runtime_profile.h": {
+      "bytes": 1794,
+      "sha256": "4649aacc118183aaec6c1b96ac77065fc31d427073a0f77eb05634c414d07150"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/Core/Src/main.c": {
+      "bytes": 9747,
+      "sha256": "98044851e3546e2c8b12492a3d6595a33501c3eebd11ca796de3a1369df65e93"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/Core/Src/stm32f4xx_it.c": {
+      "bytes": 5883,
+      "sha256": "21a89f3abe3cd29a5d2c8f3290765436268916e712c8ec3db74a7bd93df007b2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/ICR/Inc/icr_stm32.h": {
+      "bytes": 461,
+      "sha256": "81a87f36ae5c5a9bfa5a39821995cb1f31400bcdf17ec5ab3f791df2ab905787"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/ICR/Src/icr_stm32.c": {
+      "bytes": 5419,
+      "sha256": "b8ed05492c1fd7502d95986301bc6278a8425ca6ec61a56af86fd8f65463ea25"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/stm32_controller/STM32F407VETX_FLASH.ld": {
+      "bytes": 5865,
+      "sha256": "c84218e8bb60be4e69fcacc87131c073543da18409b6da9d993bd232905e624e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/hand/idf_shim.h": {
+      "bytes": 2911,
+      "sha256": "2585e71f57be0522d7fcf7aae3b5388ef9ac534362cc31e79eec9b35e7b15387"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/hand/test_idf.c": {
+      "bytes": 15912,
+      "sha256": "49db85e9925c3cca65c85cdb5361f2a237c6b4f3c667c32006f9a7f726eebaec"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/Makefile": {
+      "bytes": 2702,
+      "sha256": "d03759567dbde73728e614403299d63c80db83c11031368731e1dcc5fa74be67"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/README.md": {
+      "bytes": 1810,
+      "sha256": "af131616009782bd5b4eac0487315daee037964ca7fce51ecc7ac10d59ee8d26"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/shim/main.h": {
+      "bytes": 1660,
+      "sha256": "5a468390b0c3521cb68d00ad2f84700a7bdb73f9564bbedcd19ca158c6835fa0"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/test_icr.c": {
+      "bytes": 13113,
+      "sha256": "cd850de175a3c23c9bc19eb41c45618be77baa79a0540a8bc211f296f7a1dfb6"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/test_rf.c": {
+      "bytes": 2061,
+      "sha256": "39fefbabe65645fa0b0d5d730a25e8d321cd9f5add29ca657201dbfc1d666f01"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tests/icr/test_stm32.c": {
+      "bytes": 5046,
+      "sha256": "648b158691dad3fd5ce3ef675cbd4a9aa3bd1b412cac38623c816fe8246866c3"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/tools/verify_icr_b1.py": {
+      "bytes": 5534,
+      "sha256": "3683da57461afba255dcad47daba7d4d2350b606c3ec08895bacceac38aeb13e"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/bootloader__bootloader.bin": {
+      "bytes": 25984,
+      "sha256": "506c581d1582c89c49695f789e62eea965af8e88acdcb0acfe040673362597a5"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/config__sdkconfig.h": {
+      "bytes": 39599,
+      "sha256": "f536c7c4766be33fb7568a2f59d0ff3d86d4a327c4fb88c5b4a2dcace7c82d62"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/flasher_args.json": {
+      "bytes": 939,
+      "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/partition_table__partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/sdkconfig": {
+      "bytes": 62637,
+      "sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/wheelchair_bridge_m4_1.bin": {
+      "bytes": 757568,
+      "sha256": "db3da50514819ab9b4bb4bbf390f2f52f2b7fdbcc1e4a7a3ee63f12df827d326"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/wheelchair_bridge_m4_1.elf": {
+      "bytes": 7659416,
+      "sha256": "7e58ab9f43358891783a0260920508aa3d767047cf0b0e8693ccf7130f9f47a0"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/artifacts/wheelchair_bridge_m4_1.map": {
+      "bytes": 7432696,
+      "sha256": "60f0024ac9283a7a2b0047aea56d378a3947cc1cc13e786e8e79145124dc4692"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/build.txt": {
+      "bytes": 131147,
+      "sha256": "bc588c4fb09df3c5979be106e101860d210693710e2b69addaade9790b903181"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/symbols.txt": {
+      "bytes": 202061,
+      "sha256": "4b569450bcdd127439bb7e7eca80c7d6b766b1457cafe51f90c90c18f794f7ff"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_axdcs_sb/verification.json": {
+      "bytes": 5869,
+      "sha256": "3d65edb4cc1c5d7b238fa36a42d8f8c17e32155594ba15fc6962af503955f552"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/bootloader__bootloader.bin": {
+      "bytes": 25984,
+      "sha256": "64a03e8eb5d3684d1b50a2a7efd4823f0a2c5c95671684e81eaede0b1ba38ef4"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/config__sdkconfig.h": {
+      "bytes": 39599,
+      "sha256": "f536c7c4766be33fb7568a2f59d0ff3d86d4a327c4fb88c5b4a2dcace7c82d62"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/flasher_args.json": {
+      "bytes": 939,
+      "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/partition_table__partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/sdkconfig": {
+      "bytes": 62637,
+      "sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.bin": {
+      "bytes": 757536,
+      "sha256": "0e0d108d528303e6d429d7178339788c08bff64ba7a4dd3e68a3754a789343d6"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.elf": {
+      "bytes": 7659408,
+      "sha256": "62af6ff1af715deee01aac1f42984036f27ba1195a61936f479501e6a5c8ab33"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/artifacts/wheelchair_bridge_m4_1.map": {
+      "bytes": 7432735,
+      "sha256": "c5c9228cbec0d268421cd1adc9387f69f30976c553f9bc08263908ffc178eebb"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/build.txt": {
+      "bytes": 131148,
+      "sha256": "997673285edee2dae6df77d19c63933e96639695f2fb20ba239b6ad01678c887"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/symbols.txt": {
+      "bytes": 202061,
+      "sha256": "837ee83297f194e84b62bf1565aa0cd6452ffa00903740b160c72148ba7a81d1"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/bridge_s6tkoif2/verification.json": {
+      "bytes": 5869,
+      "sha256": "aa1f66a214a36385f9ec7c83234f3534c359965a26c01d70fc5fa769263cea5f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/final_bridge_trace_tests.json": {
+      "bytes": 309,
+      "sha256": "7dcf003bbbefee964dbad6bce23a962ef9041e5185dd970b8a5d5082c4a475c1"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/final_manifest.json": {
+      "bytes": 12879,
+      "sha256": "badb18b52bd45ff4205e44aff4cba70dff7d23cc09c7cbf4e1e01c4837276ce8"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/finalize.py": {
+      "bytes": 4941,
+      "sha256": "364a5027aaf53f6f9f6a77901d0979eded67aac63de28c95c80c70fad180bf1f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/git_status_after.txt": {
+      "bytes": 2762,
+      "sha256": "ef779a31f30b4d552b43c2dab3f7740041d652b8d26e605fad274060d3eaaee7"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/git_status_before.txt": {
+      "bytes": 2659,
+      "sha256": "752543bba02ab5f73a7ec0da555dd42213c826d61be5e84c4bab0ca94986014f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/bootloader__bootloader.bin": {
+      "bytes": 25984,
+      "sha256": "64a03e8eb5d3684d1b50a2a7efd4823f0a2c5c95671684e81eaede0b1ba38ef4"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/config__sdkconfig.h": {
+      "bytes": 40069,
+      "sha256": "de98b03abe729639cf70f356079c4e016fa61f1a8f7c9205f61289e40bf14a49"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/flasher_args.json": {
+      "bytes": 937,
+      "sha256": "7c0a84fea2aa7021325764087bd7bc6490c1edf39388f68d1440c5292b72c1bf"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/partition_table__partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/sdkconfig": {
+      "bytes": 63471,
+      "sha256": "473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/wheelchair_hand_m4_2a.bin": {
+      "bytes": 769840,
+      "sha256": "1d150c37f0ac83abdc1280f27601d4e9ea9ba10e0529e944c5125ff057c5ccdc"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/wheelchair_hand_m4_2a.elf": {
+      "bytes": 7853204,
+      "sha256": "58025790f99f824ad5250be38805ab93cc74602af38b73a302f79b0adf84a8b2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/artifacts/wheelchair_hand_m4_2a.map": {
+      "bytes": 7544400,
+      "sha256": "eea90299498a60e28ac6f8959c676218b596de80ce8bffe514e023dcaab23101"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/build.txt": {
+      "bytes": 132116,
+      "sha256": "d25b0461844605b73ee1661ea1c0684743f90fad15b2732487e83d1a2bca6c9f"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/symbols.txt": {
+      "bytes": 203825,
+      "sha256": "5a7e68f589769d3d4f8144b1d518d5d039029fef5d7d81789dbdb6f88520739d"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/hand_myzjuu6d/verification.json": {
+      "bytes": 6305,
+      "sha256": "4ce8370ee25c356603d8d4481de9e9245cc19f3913d1a2331c1c20aa68f1bad5"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/compiler.txt": {
+      "bytes": 239,
+      "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/hand.txt": {
+      "bytes": 8615,
+      "sha256": "bbcfaafb25197f91a62f34e90052e80920a2398bf4c17ebf64dc3782b44e52d2"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/icr.txt": {
+      "bytes": 5436,
+      "sha256": "053f8b600809f687e488ae09a7f4a4b5568c94c30d4acef6670c154ddca55d89"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/icr_bridge.txt": {
+      "bytes": 3365,
+      "sha256": "f2a1731d7be4a2026f2502b608544d9d8fc455d371b32d8066f2959cf0b77d83"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/verification.json": {
+      "bytes": 2000,
+      "sha256": "39e7244ad34f169a0e47711d4adb4c928644d3bfa4898bcb7504e48122719c7b"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/legacy_preprocess_preservation.json": {
+      "bytes": 2466,
+      "sha256": "5d6a24efa7afa50594dde0de1b4d58de50819cefe3e5085461fd0632003e56f9"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/logs/baseline_rf_build.txt": {
+      "bytes": 862,
+      "sha256": "bfffda3392ca8534cc252e572399a2572635cbbc4017c128ee435c94a06474a9"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/logs/baseline_timely_completion_boundary.txt": {
+      "bytes": 122,
+      "sha256": "a2de01d71cf145abbc0ffa69384765941580932a67e4d9c7d1e5449515b3b836"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/logs/final_bridge_trace_tests.txt": {
+      "bytes": 4279,
+      "sha256": "5f0ebf32a4912ea80dcafb8892b2b75b122c70a45e118c22bed8fdf898702aa9"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/preservation_before.json": {
+      "bytes": 1118081,
+      "sha256": "46845115af337723601031704d10d593917da5c44c50b76781d1a38ffde2af07"
+    },
+    "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/task_source_delta.patch": {
+      "bytes": 16834,
+      "sha256": "9734baa7f24a6087f7394f5a42e652542c25fe7bddd07f56de536924f5aeadfa"
+    }
+  },
+  "documents": {
+    "docs/testing/B1_ICR_LINK_FAULT_RESOLUTION.md": "cc4bb548e47b8d4ff9a4bd5887ec41b194484b9ef03e9285fbddb9915ceda109",
+    "PROJECT_STATUS.md": "8d1a71acd2526f9eb258d12d995cd9506f51a8b1ec0fb017df16347480cb8cad"
+  }
+}

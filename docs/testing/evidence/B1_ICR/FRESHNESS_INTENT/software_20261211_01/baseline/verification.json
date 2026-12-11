@@ -1,0 +1,48 @@
+{
+  "status": "EXPECTED FAILURES REPRODUCED",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/icr",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/input",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/protocol",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/reproduce.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/icr/icr.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/protocol/protocol.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/protocol/cobs.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/reproduce"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/compile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/reproduce",
+        "invalid_liveness"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/invalid_liveness.txt",
+      "sha256": "2504441d7f8ed2e38f46199219d1ad7b34e173d9825512da9768b72925cfa072"
+    },
+    {
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/reproduce",
+        "intent_wait"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/baseline/intent_wait.txt",
+      "sha256": "2b6229f91282e110fa431f75cd101c5f3b9a3568bb4978ce167b3def4af9fa77"
+    }
+  ],
+  "scope": "Host source reproduction, not proof of original button/RF hardware cause"
+}

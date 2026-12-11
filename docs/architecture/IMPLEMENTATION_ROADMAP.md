@@ -1,3 +1,31 @@
+# Active implementation roadmap — ICR, 11/12/2026
+
+Operator approved Option B / Integrated Control Runtime. `develop` is the active
+integration branch; `feature/demo-runtime` preserves Grant/Epoch M9 at
+`277d4c2808ea805b6dc410d36273b3fb15e14f79`. No further M2-D1 work/flash.
+Reduce communication/command/runtime coupling and complete the thesis model:
+**Demo-first, Optimize-later.** Historical milestone definitions below are retained.
+
+| Internal stage | Scope / current verification |
+|---|---|
+| B1 Communication & Safety | **Conditional Hardware PASS — Core Hand Control (VM-OFF)**; original FAIL/BLOCKED and limitations retained in separate decision record |
+| B2 Hand Motor Integration | **Next: SOFTWARE-ONLY** Motion adapter/PI/Encoder/Motor; operator-led VM-OFF must cover missing active Bridge/STM32 reset safety before powered testing; MOTOR-STARTUP-01 OPEN |
+| B3 Voice Integration | Existing PC/Whisper, English, Wi-Fi/UDP,10s confirmation, exclusive HAND/VOICE, STOP/timeout |
+| B4 Obstacle & System Integration | Real VL53L0X acquisition, preserved M8 cores, faults, integrated model |
+| B5 Final Demo & Closeout | Functional demonstration, measured experiments/evidence, technical documentation and thesis |
+
+[Architecture](ICR_B1.md), [B1 software closeout](../testing/B1_ICR_SOFTWARE_CLOSEOUT.md).
+[Conditional operator decision](../testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md): pending-intent
+revocation/early LINK_TIMEOUT unexplained; RF callback recovery and exact STOP latency
+unverified; no full B1 or powered safety PASS. From B2 use
+[software → operator-led hardware → offline closeout](../testing/OPERATOR_LED_HARDWARE_WORKFLOW.md).
+Motion/sensor cores and approved engineering parameters remain unchanged. No
+powered/ground action without actual safety prerequisites. B1–B5 do not redefine
+M1–M10 or convert historical partial acceptance to whole-system acceptance.
+
+---
+## Roadmap snapshot before ICR (historical constraints below)
+
 # Roadmap triển khai hiện hành
 
 11/12/2026 · [quyết định thiết kế](DESIGN_DECISIONS.md) ·

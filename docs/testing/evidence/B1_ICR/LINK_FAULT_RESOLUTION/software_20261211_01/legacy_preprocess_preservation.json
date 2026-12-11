@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "legacy_ICR_OFF_token_stream_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-Itests/hand/build/sdk_stubs",
+        "-Ifirmware/esp32_components/espnow_link/include",
+        "-Ifirmware/common/protocol",
+        "-include",
+        "tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "output_sha256": "073c10dbb69f7b1d861d64b26ee2ad60a5a82c1ade0ea76e212bf268f2378aa1",
+      "observation_enabled": false
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-Itests/hand/build/sdk_stubs",
+        "-Ifirmware/esp32_components/espnow_link/include",
+        "-Ifirmware/common/protocol",
+        "-include",
+        "tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "output_sha256": "073c10dbb69f7b1d861d64b26ee2ad60a5a82c1ade0ea76e212bf268f2378aa1",
+      "observation_enabled": false
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-Itests/hand/build/sdk_stubs",
+        "-Ifirmware/esp32_components/espnow_link/include",
+        "-Ifirmware/common/protocol",
+        "-include",
+        "tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "output_sha256": "42026199a6f29535dae3b6e51c1e88f7615a6ea811d6710c84b843e7115d83af",
+      "observation_enabled": true
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-Itests/hand/build/sdk_stubs",
+        "-Ifirmware/esp32_components/espnow_link/include",
+        "-Ifirmware/common/protocol",
+        "-include",
+        "tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "output_sha256": "42026199a6f29535dae3b6e51c1e88f7615a6ea811d6710c84b843e7115d83af",
+      "observation_enabled": true
+    }
+  ]
+}

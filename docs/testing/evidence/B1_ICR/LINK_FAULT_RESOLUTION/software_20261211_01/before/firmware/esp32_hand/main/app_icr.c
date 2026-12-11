@@ -1,0 +1,50 @@
+#include "sdkconfig.h"
+#include "icr.h"
+#include "espnow_link.h"
+#include "hand_control_input.h"
+#include "mpu6050.h"
+#include "driver/gpio.h"
+#include "esp_random.h"
+#include "bootloader_random.h"
+#include "esp_log.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#if !CONFIG_ICR_ENABLED || !CONFIG_HAND_MPU6050_ENABLED || !CONFIG_HAND_GESTURE_ENABLED || !CONFIG_HAND_GESTURE_MAPPING_VERIFIED
+#error ICR_requires_verified_physical_input
+#endif
+static icr_hand_t hand;
+volatile icr_hand_t g_icr_hand;
+static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
+void app_main(void)
+{
+    uint64_t id=0;bootloader_random_enable();
+    for(unsigned i=0;i<4 && !id;++i) esp_fill_random(&id,sizeof id);
+    bootloader_random_disable();if(!id) return;
+    const gpio_config_t c={.pin_bit_mask=UINT64_C(1)<<GPIO_NUM_27,.mode=GPIO_MODE_INPUT,
+        .pull_up_en=GPIO_PULLUP_ENABLE,.pull_down_en=GPIO_PULLDOWN_DISABLE,.intr_type=GPIO_INTR_DISABLE};
+    uint8_t peer[6];
+    if(gpio_config(&c)!=ESP_OK || !rl_init(peer)) return;
+    icr_hand_init(&hand,id);mpu6050_bringup_start();
+    ESP_LOGI("icr_hand","ICR_B1_HAND output inhibited; boot=%016llx",(unsigned long long)id);
+    for(;;) {
+        uint32_t now=ms();rl_poll(now);rl_event_t event;
+        for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i) {
+            icr_packet_t p;
+            if(!event.tx && (uint32_t)(ms()-event.at_ms)<=ICR_QUEUE_MS && icr_decode(event.raw,event.length,&p))
+                icr_hand_status(&hand,&p,ms());
+        }
+        hc_snapshot_t s={0};bool available=mpu6050_control_read(&s);
+        bool valid=available && s.ready && s.have_sample && s.state>=HG_NEUTRAL && s.state<=HG_RIGHT;
+        uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
+        now=ms();
+        if(!rl_healthy()) { /* Faulted adapter is not reused; local input cannot restart it. */
+            icr_hand_input(&hand,true,false,0,now,now);g_icr_hand=hand;vTaskDelay(1);continue;
+        }
+        icr_hand_input(&hand,gpio_get_level(GPIO_NUM_27)!=0,valid,command,s.acquired_ms,now);
+        icr_packet_t p;uint8_t raw[ICR_RAW_SIZE];
+        if(rl_idle() && icr_hand_take(&hand,ms(),s.acquired_ms,valid,&p) && icr_encode(&p,raw))
+            (void)rl_send_raw(raw,sizeof raw,ms());
+        g_icr_hand=hand;vTaskDelay(1);
+    }
+}

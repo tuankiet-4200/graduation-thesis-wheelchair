@@ -1,0 +1,189 @@
+{
+  "started_utc": "2026-12-11T05:21:35.818534+00:00",
+  "mode": "HARDWARE-ONLY; no source edits, rebuild, candidate, stage, commit or push",
+  "operator_physical_confirmation": {
+    "received_utc": "2026-12-11T05:23:24.847090+00:00",
+    "conditions": [
+      "VM physically disconnected",
+      "PA2 -> Bridge GPIO16",
+      "Bridge GPIO17 -> PA3",
+      "Common GND",
+      "Hand button GPIO27 connected",
+      "K0 onboard",
+      "Glove Neutral, both buttons released",
+      "Three USB/debug connections and logic powered"
+    ],
+    "operator_answers": [
+      "Đã xác nhận đầy đủ, sẵn sàng flash",
+      "Đã kết nối đủ ba board với host"
+    ]
+  },
+  "software_manifest": "docs/testing/evidence/B1_ICR/software/final_manifest_v2.json",
+  "manifest_sha256": "806368874865f5ecd3339d547328b01261a3f88d27cc990ad5560f353fffa120",
+  "records": {
+    "hand": {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/verification.json",
+      "sha256": "3d5c5f33a6cdf036c17da871fb3f1d389c0b23bc11a0be0eb6edb6a37b0a14c4",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/wheelchair_hand_m4_2a.elf",
+          "bytes": 7852796,
+          "sha256": "bf90991ed159a90b19471515dc0fe4edf95f9c1c201480b26d4e525ddb8987b9"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/wheelchair_hand_m4_2a.bin",
+          "bytes": 769760,
+          "sha256": "d4079e6ddd771a311ce04e60b36bebe9d74fad9582a4a5dbcff5455294b8dcca"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/wheelchair_hand_m4_2a.map",
+          "bytes": 7544478,
+          "sha256": "51588b248b8b11f0c5fb4c56414dfe0fb5c2592de1bce159322f494dbc427d03"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/sdkconfig",
+          "bytes": 63471,
+          "sha256": "473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/config__sdkconfig.h",
+          "bytes": 40069,
+          "sha256": "de98b03abe729639cf70f356079c4e016fa61f1a8f7c9205f61289e40bf14a49"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/flasher_args.json",
+          "bytes": 937,
+          "sha256": "7c0a84fea2aa7021325764087bd7bc6490c1edf39388f68d1440c5292b72c1bf"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/bootloader__bootloader.bin",
+          "bytes": 25984,
+          "sha256": "138abe0ae67bf3c5d641d2c27efc2686f467c3c80cb4652a1010ba91d658510d"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/hand_lgoap4tt/artifacts/partition_table__partition-table.bin",
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        }
+      ],
+      "configuration": {
+        "CONFIG_IDF_TARGET": "\"esp32\"",
+        "CONFIG_FREERTOS_HZ": "1000",
+        "CONFIG_ICR_ENABLED": "y",
+        "CONFIG_RF_BENCH_CHANNEL": "6",
+        "CONFIG_RF_BENCH_PEER_MAC": "\"\"",
+        "CONFIG_RF_POLICY_ENABLED": "y",
+        "CONFIG_RF_POLICY_CHANNEL": "6",
+        "CONFIG_RF_POLICY_PEER_MAC": "\"38:3E:51:CB:11:DC\"",
+        "CONFIG_HAND_GESTURE_ENABLED": "y",
+        "CONFIG_HAND_GESTURE_ENTER_DEG": "12",
+        "CONFIG_HAND_GESTURE_NEUTRAL_DEG": "6",
+        "CONFIG_HAND_GESTURE_DWELL_MS": "120",
+        "CONFIG_HAND_GESTURE_CAL_SETTLE_MS": "200",
+        "CONFIG_HAND_GESTURE_CAL_WINDOW_MS": "1000",
+        "CONFIG_HAND_GESTURE_CAL_DEADLINE_MS": "3000",
+        "CONFIG_HAND_GESTURE_CAL_SPREAD_DEG": "6",
+        "CONFIG_HAND_GESTURE_CAL_RMS_DEG": "2",
+        "CONFIG_HAND_GESTURE_CAL_MEAN_GYRO_DPS": "5",
+        "CONFIG_HAND_GESTURE_CAL_GYRO_EXCURSION_DEG": "8",
+        "CONFIG_HAND_GESTURE_MAPPING_VERIFIED": "y",
+        "CONFIG_HAND_GESTURE_FORWARD_AXIS": "1",
+        "CONFIG_HAND_MPU6050_ENABLED": "y"
+      }
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/verification.json",
+      "sha256": "3bd88031495815ead1cce79c5c359caadae0baeaa8e3b94d1952278cde94dce1",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/wheelchair_bridge_m4_1.elf",
+          "bytes": 7655820,
+          "sha256": "0e27353fa628aca99f2138c9b45a303ca0e812e72cc1e6ba2a178fcd6d39b940"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/wheelchair_bridge_m4_1.bin",
+          "bytes": 756208,
+          "sha256": "81a80a32925c6ba7549f2a28a065442f3e5ee8286914605306b9c546ab4e00ef"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/wheelchair_bridge_m4_1.map",
+          "bytes": 7431102,
+          "sha256": "ad9602516ba16cfa6e61b006a60fa742e6766f0cb6d6132a1081e663fe0f14eb"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/sdkconfig",
+          "bytes": 62637,
+          "sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/config__sdkconfig.h",
+          "bytes": 39599,
+          "sha256": "f536c7c4766be33fb7568a2f59d0ff3d86d4a327c4fb88c5b4a2dcace7c82d62"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/flasher_args.json",
+          "bytes": 939,
+          "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/bootloader__bootloader.bin",
+          "bytes": 25984,
+          "sha256": "fd1983da7fb657d8378ab88ad15bd8ddec998817a4f56e1bafcb4fc64f7e7bac"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/bridge_n51c9nkz/artifacts/partition_table__partition-table.bin",
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        }
+      ],
+      "configuration": {
+        "CONFIG_IDF_TARGET": "\"esp32\"",
+        "CONFIG_BRIDGE_BOARD_CONFIRMED": "y",
+        "CONFIG_BRIDGE_UART_PORT": "2",
+        "CONFIG_BRIDGE_UART_TX_GPIO": "17",
+        "CONFIG_BRIDGE_UART_RX_GPIO": "16",
+        "CONFIG_FREERTOS_HZ": "1000",
+        "CONFIG_ICR_ENABLED": "y",
+        "CONFIG_RF_BENCH_CHANNEL": "6",
+        "CONFIG_RF_BENCH_PEER_MAC": "\"\"",
+        "CONFIG_RF_POLICY_ENABLED": "y",
+        "CONFIG_RF_POLICY_CHANNEL": "6",
+        "CONFIG_RF_POLICY_PEER_MAC": "\"38:18:2B:2E:E9:D4\""
+      }
+    },
+    "stm32": {
+      "path": "docs/testing/evidence/B1_ICR/software/stm32_fh6n4o7q/verification.json",
+      "sha256": "f141a00d52865b66528cac0fa932bad49b08c44f2f59854d0f0590b127b542a3",
+      "status": "PASS",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/stm32_fh6n4o7q/artifacts/STM32_GPIO_Register_ICR_Communication.elf",
+          "bytes": 1121424,
+          "sha256": "0404884884bf27649163f17aad5d8f139294c1e93f36dcdf03a6e60691450019"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/stm32_fh6n4o7q/artifacts/STM32_GPIO_Register_ICR_Communication.bin",
+          "bytes": 9824,
+          "sha256": "2632ab35f2b46e12fdf0cfbb2afacdbeaba07b3b6c0acba1bf3c0f22fad9acba"
+        },
+        {
+          "path": "docs/testing/evidence/B1_ICR/software/stm32_fh6n4o7q/artifacts/STM32_GPIO_Register_ICR_Communication.map",
+          "bytes": 309778,
+          "sha256": "1f8f1c6953f75eea58ab1aa1d131f7fea6758a610890fa8e9c70707fbaccde96"
+        }
+      ],
+      "configuration": {}
+    },
+    "host": {
+      "path": "docs/testing/evidence/B1_ICR/software/host_cy7390so/verification.json",
+      "sha256": "0be53043c76b71e59c69e2e3659532125d2b7f0c910826c1a5240d65045777af",
+      "status": "PASS",
+      "artifacts": [],
+      "configuration": {}
+    }
+  },
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "branch": "develop"
+}

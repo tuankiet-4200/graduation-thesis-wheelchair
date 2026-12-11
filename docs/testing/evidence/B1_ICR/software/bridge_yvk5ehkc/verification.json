@@ -1,0 +1,99 @@
+{
+  "software_only": true,
+  "hardware_access": false,
+  "checkpoint": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "started_utc": "2026-12-11T04:50:50.328228+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "source \"$1/export.sh\" >/dev/null && shift && exec \"$@\"",
+        "icr-idf",
+        "/home/kietnt/esp/esp-idf",
+        "idf.py",
+        "-C",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge",
+        "-B",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1",
+        "-DSDKCONFIG=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1/sdkconfig",
+        "-DSDKCONFIG_DEFAULTS=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.defaults;/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/sdkconfig.icr_b1",
+        "-DIDF_TARGET=esp32",
+        "build"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/build.txt",
+      "sha256": "d228d004a7a5e3ecfa29a509e29071667afa281b0f3609aeee2043bf86c8f0c8"
+    },
+    {
+      "argv": [
+        "/home/kietnt/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32-elf-nm",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1/wheelchair_bridge_m4_1.elf"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/symbols.txt",
+      "sha256": "c007f69b53328e43d842caddfd96d0d467b2799167516603d552fbdce4e59bd7"
+    }
+  ],
+  "actual_config": {
+    "CONFIG_IDF_TARGET": "\"esp32\"",
+    "CONFIG_BRIDGE_BOARD_CONFIRMED": "y",
+    "CONFIG_BRIDGE_UART_PORT": "2",
+    "CONFIG_BRIDGE_UART_TX_GPIO": "17",
+    "CONFIG_BRIDGE_UART_RX_GPIO": "16",
+    "CONFIG_FREERTOS_HZ": "1000",
+    "CONFIG_ICR_ENABLED": "y",
+    "CONFIG_RF_BENCH_CHANNEL": "6",
+    "CONFIG_RF_BENCH_PEER_MAC": "\"\"",
+    "CONFIG_RF_POLICY_ENABLED": "y",
+    "CONFIG_RF_POLICY_CHANNEL": "6",
+    "CONFIG_RF_POLICY_PEER_MAC": "\"38:18:2B:2E:E9:D4\""
+  },
+  "forbidden_linked_symbols": [],
+  "artifacts": [
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/wheelchair_bridge_m4_1.elf",
+      "bytes": 7655812,
+      "sha256": "45eff04d1a4e3d0a4c18717ead4a91c32ea2e935dc8e8093e29a4a8b174384e5"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 756208,
+      "sha256": "7bf89ab9830f686adb8c96a6cf2fe74bcf0dff608c2b8b1036844ec88b9cb62d"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/wheelchair_bridge_m4_1.map",
+      "bytes": 7431102,
+      "sha256": "4b229549e32d9df6532b0aaa2977c6e010545a6a1e901b7741a326f9fd9f6f4c"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/sdkconfig",
+      "bytes": 62637,
+      "sha256": "5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/config__sdkconfig.h",
+      "bytes": 39599,
+      "sha256": "f536c7c4766be33fb7568a2f59d0ff3d86d4a327c4fb88c5b4a2dcace7c82d62"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/flasher_args.json",
+      "bytes": 939,
+      "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "fd1983da7fb657d8378ab88ad15bd8ddec998817a4f56e1bafcb4fc64f7e7bac"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/bridge_yvk5ehkc/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "build_work": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/build/icr_b1",
+  "status": "PASS"
+}

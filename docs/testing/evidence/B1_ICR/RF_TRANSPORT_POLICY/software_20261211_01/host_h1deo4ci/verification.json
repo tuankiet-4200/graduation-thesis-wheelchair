@@ -1,0 +1,75 @@
+{
+  "started_utc": "2026-12-11T07:03:07.543560+00:00",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T07:03:07.547920+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/host_h1deo4ci/compiler.txt",
+      "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T07:03:07.553115+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/host_h1deo4ci/icr.txt",
+      "sha256": "bf072fcc76e5f907f12d1bf69be722df7019561c9aee9c45f2a9084e22eb9a09"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_bridge",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T07:03:13.756077+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/host_h1deo4ci/icr_bridge.txt",
+      "sha256": "6d8f68ab8a0b2c81b8e1086678bb46c2d74d27edbb40551490df004df7b783a1"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_hand",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T07:03:14.016885+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/host_h1deo4ci/icr_hand.txt",
+      "sha256": "12a01240f2ce028c2aee2bff2319eb93f2c220de97775cba89842c27d975d790"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/hand",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T07:03:14.087128+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/host_h1deo4ci/hand.txt",
+      "sha256": "780d041672b152a09c9c47faf5da3d93edea9967041aa320bdb2bd60705f2987"
+    }
+  ],
+  "status": "PASS",
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79"
+}

@@ -1,0 +1,246 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "legacy_preprocessed_byte_identical": true,
+  "legacy_comparisons": 4,
+  "unchanged_controller_dependencies": {
+    "firmware/common/icr/icr.c": "c808a5ff7a77af906347028655bca703c7eed7779596880bbaf72db08c450363",
+    "firmware/common/icr/icr.h": "54e16d2ae59a6cbb382054ae189d8416371a175bd9125596c12afe912b7b2f90",
+    "firmware/common/input/momentary_button.h": "71fb32979e3acf47a666ed47a2762e679c692d420d949f53637b477c825ab4dc",
+    "firmware/common/protocol/cobs.c": "476b46489a4e2d12207493be7526653c8d5391d577d5e12a1651b0d6da37f912",
+    "firmware/common/protocol/cobs.h": "9ff107b986df6446bda5eb15d4c6a6474e3d200982771470e308ccfd6091eaae",
+    "firmware/common/protocol/protocol.c": "3df489ff5ee26c51f9f250873d1e13f3f2141a4306b9dd3965e062e4aa9f11a3",
+    "firmware/common/protocol/protocol.h": "71589ea4ccc7fbe2db6da0665ba0310b51f1ca2c9de5eaa98a6535c8759c6a12",
+    "firmware/common/protocol/uart_parser.c": "c0ce51cd632971d76354917d71e3b17a46eb297f9164f9e1361f0b8df3e0c84a",
+    "firmware/common/protocol/uart_parser.h": "9288723ddebfb7a1bd63430a554bbfe40d372afcdbbc04ac657246dbf65bbdfb",
+    "firmware/stm32_controller/.cproject": "89d43b4bb1cde8ef6983afe8fa221c34313b3b40d2550deedac741543af692cf",
+    "firmware/stm32_controller/.project": "b49e7c5279ea3828d541277f5b68cce3c1be22b9970f77b2657ba738b2c3f10a",
+    "firmware/stm32_controller/Core/Inc/runtime_profile.h": "4649aacc118183aaec6c1b96ac77065fc31d427073a0f77eb05634c414d07150",
+    "firmware/stm32_controller/Core/Src/main.c": "98044851e3546e2c8b12492a3d6595a33501c3eebd11ca796de3a1369df65e93",
+    "firmware/stm32_controller/Core/Src/stm32f4xx_it.c": "21a89f3abe3cd29a5d2c8f3290765436268916e712c8ec3db74a7bd93df007b2",
+    "firmware/stm32_controller/ICR/Inc/icr_stm32.h": "81a87f36ae5c5a9bfa5a39821995cb1f31400bcdf17ec5ab3f791df2ab905787",
+    "firmware/stm32_controller/ICR/Src/icr_stm32.c": "b8ed05492c1fd7502d95986301bc6278a8425ca6ec61a56af86fd8f65463ea25",
+    "firmware/stm32_controller/STM32F407VETX_FLASH.ld": "c84218e8bb60be4e69fcacc87131c073543da18409b6da9d993bd232905e624e"
+  },
+  "sdk_evidence": {
+    "/home/kietnt/esp/esp-idf/components/esp_wifi/include/esp_now.h": "60898cd00a2cffbe480cc009328821e6b85d33f287c6bc9e70f239e631dc7fb7",
+    "/home/kietnt/esp/esp-idf/docs/en/api-reference/network/esp_now.rst": "999f92184c03e3d62f70453701cc6b5365537a94ca1cf75cb29ef91371331f9c"
+  },
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/before_espnow_link.c.txt",
+      "sha256": "073c10dbb69f7b1d861d64b26ee2ad60a5a82c1ade0ea76e212bf268f2378aa1"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/after_espnow_link.c.txt",
+      "sha256": "073c10dbb69f7b1d861d64b26ee2ad60a5a82c1ade0ea76e212bf268f2378aa1"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/rf_tx.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/before_rf_tx.c.txt",
+      "sha256": "7dd78a6c0af95e396fd3e5388f424164a4e573465cbf7f2f8551e33a205d6aee"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/rf_tx.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/after_rf_tx.c.txt",
+      "sha256": "7dd78a6c0af95e396fd3e5388f424164a4e573465cbf7f2f8551e33a205d6aee"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/before_espnow_link.c_obs.txt",
+      "sha256": "42026199a6f29535dae3b6e51c1e88f7615a6ea811d6710c84b843e7115d83af"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/espnow_link.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/after_espnow_link.c_obs.txt",
+      "sha256": "42026199a6f29535dae3b6e51c1e88f7615a6ea811d6710c84b843e7115d83af"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/rf_tx.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/before_rf_tx.c_obs.txt",
+      "sha256": "7dd78a6c0af95e396fd3e5388f424164a4e573465cbf7f2f8551e33a205d6aee"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "-DCONFIG_RF_OBSERVATION_ENABLED=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/rf_tx.c"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/after_rf_tx.c_obs.txt",
+      "sha256": "7dd78a6c0af95e396fd3e5388f424164a4e573465cbf7f2f8551e33a205d6aee"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DCONFIG_ICR_ENABLED=1",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/components/hand_policy/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_ticket26.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/espnow_link.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/before/firmware/esp32_components/espnow_link/rf_tx.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/components/hand_policy/hand_policy.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol/protocol.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol/cobs.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_before"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/compile_reproduce_before.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_before"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/run_reproduce_before.txt",
+      "sha256": "5d4dd4efdfff4ad84c2099eca839fc2baa20bd2c5563889d8c0156b8ac0a613f"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DCONFIG_ICR_ENABLED=1",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/components/hand_policy/include",
+        "-I/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/build/sdk_stubs",
+        "-include",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/hand/idf_shim.h",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_ticket26.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/espnow_link.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_components/espnow_link/rf_tx.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/components/hand_policy/hand_policy.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol/protocol.c",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/protocol/cobs.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_after"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/compile_reproduce_after.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/reproduce_after"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/focused_checks/run_reproduce_after.txt",
+      "sha256": "dc0540be94547231c8e0001be3ada45779c874625493204912004b6d7a4ae354"
+    }
+  ],
+  "baseline_meaning": "Expected pre-correction hard fault reproduced with type4 STATUS, ESP_OK, no callback at50ms. Post-correction TX retained and healthy RX; not a physical reproduction of RF cause."
+}

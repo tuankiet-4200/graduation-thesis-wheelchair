@@ -1,0 +1,955 @@
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -2,7 +2,28 @@
+ 
+ **Last updated:** 11/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+-**Current hardware checkpoint — B1 ICR RF policy retest (11/12/2026): FLASHED / VERIFIED; HARDWARE FAIL/BLOCKED before functional authorization.**
++**Current software checkpoint — B1 ICR freshness/Hand intent (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE VERIFIED.**
++Confirmed/reproduced: VALID0 reports were rejected before liveness/beacon update,
++so ordinary idle ambiguity could latch LINK_TIMEOUT with a live packet stream.
++A qualified but never-moved Neutral intent was also revoked by normal classifier
++ambiguity/dwell before its first direction. Stable fresh Neutral press itself
++works on old host source; original raw GPIO27/qualification episode unconfirmed.
++Correction admits fresh current-session increasing-seq INVALID for liveness only;
++RUNNING revokes immediately, idle ambiguity has no spurious fault. Pending Neutral
++press may wait through fresh calibrated ambiguity; real invalid/stale/RF/session/
++release/fault revokes. Existing120/160/200/40ms bounds, Neutral/release/new press,
++STOP/no-auto-resume and RF interruption policy preserved; no threshold/pin change.
++Existing gesture log now includes synchronized raw/debounced button/why/q/intent.
++Normal+ASan/UBSan PASS: ICR15groups/37674checks, STM32adapter2441, RF19, Bridge21,
++Hand10 including4 real-classifier angle fixtures, related Hand input/legacy suites.
++Selected isolated builds: Hand770640,Bridge757920,STM329872 bytes; configs unchanged.
++11218 history files preserved. No board/USB/serial/ST-LINK/flash/reset/operator
++request, motor integration, stage/commit/push. develop HEAD/index unchanged/empty.
++[Closeout / hashes / semantics](docs/testing/B1_ICR_FRESHNESS_INTENT_RESOLUTION.md).
++Next single step: separate HARDWARE-ONLY B1 retest with final set/new runbook.
++Hardware B1 remains FAIL/BLOCKED until verified; no B2; MOTOR-STARTUP-01 OPEN.
++
++**Previous hardware checkpoint — B1 ICR RF policy retest (11/12/2026): FLASHED / VERIFIED; HARDWARE FAIL/BLOCKED before functional authorization.**
+ Selected Hand769952/Bridge757920 flashed once each;3 write hashes/boot ELF prefixes
+ match accepted RF-policy manifest. STM32 retained9824-byte readback byte-identical,
+ no STM32 reset/flash. Operator VM-OFF/logic/wiring/Neutral/buttons confirmed once.
+--- before/docs/protocols/ICR_B1.md
++++ after/docs/protocols/ICR_B1.md
+@@ -32,14 +32,25 @@
+ collision risk is retained, not a cryptographic anti-replay claim.
+ 
+ STATUS every40ms is a time beacon and diagnostic, never a command grant. Hand
+-publishes every20ms; disabled states also carry live Hand samples. STM32 accepts
+-only exact current tuple, increasing sequence and beacon age <=120ms, sample
+-age <=40ms. Thus sample age at admission is conservatively <=160ms: sampling
+-precedes publication by <=40ms and publication follows generation of the echoed
+-beacon. This does not rely on synchronized clocks or reception time to legalize
+-queued data. Deadline is min(last accepted receive+200ms, echoed beacon+160ms).
+-At expiry, the source sample is at most200ms old under this contract.
+-Duplicate, out-of-order, invalid, old-session and stale packets never renew it.
++publishes every20ms, including INVALID/AMBIGUOUS states. STM32 admits source
++liveness only from exact current tuple, increasing sequence, valid schema/CRC,
++and unchanged echoed beacon age<=120ms. VALID=1 additionally means an eligible
++fresh gesture sample, age<=40ms. VALID=0 reports link/source-publisher liveness;
++it cannot authorize movement, qualify release/Neutral, or clear a fault.
++
++Source expiry remains min(last admitted receive+200ms, echoed beacon+160ms),
++including admitted VALID=0 reports. Malformed/old-session/schema-invalid/duplicate/
++out-of-order/stale-beacon messages cannot renew it. An arriving packet is checked
++after expiry processing, so traffic cannot revive an already expired session.
++Receive time alone never proves freshness: replaying a fixed old beacon eventually
++fails admission/expiry even if sequence and arrival times advance.
++
++Movement keeps the original sample-age proof: sampling precedes publication by
++<=40ms and publication follows the echoed STM32 beacon. At admission its sample
++age is conservatively<=160ms, and if movement persists to that beacon's160ms
++expiry its sample is at most200ms old. A newer VALID=0 report revokes RUNNING
++immediately and renews session; it cannot extend an older movement's authority.
++A valid disabled report likewise revokes any active/pending intent as before.
+ Sequence UINT32_MAX is terminal: Hand requests STOP/session renewal; no wrap.
+ 
+ Bridge forwards original sequence/intent/beacon/sample-age, no fabricated state.
+@@ -57,7 +68,16 @@
+ clears release qualification and old intent. Periodic old intent cannot resume.
+ Released fresh Neutral in the new session followed by a new physically qualified
+ Neutral press is required. Neutral before first direction waits; Neutral after
+-movement ends the intent. Invalid/stale gesture and release request STOP.
++movement ends the intent. A qualified Neutral press may also wait through fresh,
++calibrated AMBIGUOUS (dwell/border) while never moved and still held. Such reports
++carry VALID=0 and no ENABLE/PRESS: no motion authority exists to resume. The same
++pending intent token can request its first direction only on a new eligible fresh
++sample. Invalid sensor/calibration/mapping, stale acquisition, release, session
++change, fault or RF interruption revoke even that pending intent. After a first
++direction was requested, any INVALID/AMBIGUOUS requests STOP/revocation; returning
++to valid gesture while held cannot resume. Ordinary idle ambiguity removes
++Neutral/release qualification but fresh invalid reports keep the link alive;
++it does not itself latch a communication fault requiring K0.
+ 
+ ICR RF fault policy (11/12/2026): a timely individual MAC failure is counted;
+ only subsequent newly sampled command states are published, never a retransmitted
+--- /dev/null
++++ after/docs/testing/B1_ICR_FRESHNESS_INTENT_RESOLUTION.md
+@@ -0,0 +1,174 @@
++# B1 ICR freshness & Hand intent — software closeout, 11/12/2026
++
++**IMPLEMENTED / HOST TESTED / BUILT. NOT FLASHED / NOT HARDWARE VERIFIED.**
++SOFTWARE-ONLY on `develop`. No board/USB/serial/ST-LINK access, flash/reset,
++operator hardware action, Motion/B2 integration, stage/commit/push. Previous B1
++hardware verdict remains FAIL/BLOCKED until a separate retest passes.
++
++1. Confirmed defects and limits of the hardware conclusion
++
++Focused paths read: existing hardware session03 verification/raw snapshots/raw
++Hand/Bridge consoles; shared ICR codec/runtime/publisher; GPIO27/debounce/session
++path; typed classifier mailbox and real classifier filter/dwell; existing RF
++interruption behavior. No repository-wide audit or new RF investigation.
++
++| Finding | Certainty |
++|---|---|
++|Runtime rejected VALID0 before updating sequence/last_rx/beacon|CONFIRMED SOURCE. Gesture validity and source liveness were coupled; new current-session reports could keep arriving while the old valid beacon expired|
++|Idle INVALID stream can latch LINK_TIMEOUT despite fresh20ms reports|REPRODUCED HOST against frozen before-source: fault1/accepted1 after180ms|
++|A qualified Neutral intent was destroyed by the next ordinary AMBIGUOUS/dwell input|REPRODUCED HOST: Neutral press creates intent1/active1, next invalidated classifier state gives active0/STOP1 before its first direction|
++|Stable released Neutral followed by fresh press cannot create intent at all|NOT CONFIRMED. The old host source does create intent1 in that case; no separate GPIO/debounce algorithm defect established|
++|Exact reason hardware session03 never STARTed or qualified intent was absent|UNRESOLVED. Raw GPIO27/edge trace was unavailable; FAULT suppression and classifier invalidity are consistent with the captures, not proof of the electrical/operator sequence|
++
++Hardware episode2 retained last_rx7584335/beacon7584280, first fault observation
++7584530: receive195ms, beacon250ms. The earlier eligible expiry was beacon+160
++at7584440. This confirms the relevant deadline condition at observation, not the
++exact latch instruction tick. Episode1 first observation follows both deadlines.
++Both correlate with AMBIGUOUS/VALID0, while source reception continues; no Bridge
++FIRST_FAULT proves an RF origin. New software tests reproduce the source-policy
++problem, not the original physical button/driver episode. No GPIO/operator blame.
++Frozen evidence references/hashes and raw read summaries are in investigation.json
++and raw_evidence_read.json under the new namespace.
++
++2. Actual correction / files
++
++Six production files changed relative to this task's before snapshot:
++
++- `firmware/common/icr/icr.c`: admit schema-valid current-session increasing-seq
++  reports with fresh echoed beacon before separating liveness from eligibility.
++  INVALID cannot authorize or qualify release/K0; RUNNING is revoked immediately.
++  Keep a never-started pending token only when its identity remains consistent.
++- `firmware/common/icr/icr.h`: explicit fresh calibrated-transition input and
++  Hand qualification reason diagnostics. No wire layout/flags/commands changed.
++- Hand `hand_control_input.[ch]`: typed `transitioning` metadata only for fresh,
++  calibrated/mapping-verified AMBIGUOUS dwell/border; legacy ready eligibility
++  unchanged. Sensor/calibration/mapping loss never becomes this transition.
++- Hand `main/app_icr.c`: feed actual raw GPIO27 and transition metadata; preserve
++  RF interruption revoke behavior; one static diagnostic mailbox for existing log.
++- Hand `mpu6050_idf.c`: append raw/debounced/reason/qualification/intent/age to the
++  existing gesture log. No extra diagnostic-only firmware/task or owner logging.
++  Logger reads a value copy; age uses logger time after the mailbox read.
++
++No classifier threshold/filter/dwell, GPIO/UART/channel/peer/clock, motor/PI/encoder,
++STM32 HAL adapter or RF adapter source changed. Documentation, focused tests and
++`tools/verify_icr_freshness_intent.py` accompany these changes.
++
++3. Freshness and intent semantics
++
++VALID0 means gesture ineligible, not malformed protocol. It can prove the Hand
++publisher/link is alive only after schema/CRC, tuple, source, increasing sequence,
++and beacon<=120ms checks. It does not refresh a cached movement: any RUNNING
++intent is revoked, session changes, and old-session direction cannot resume.
++While idle, fresh invalid reports remove release/Neutral eligibility without a
++spurious communication fault. Recovery still needs fresh valid disabled Neutral,
++local K0 if faulted, a renewed session and a new qualified Hand action.
++
++The160ms bound is retained to prove echoed STM32-origin freshness and limit stale/
++delayed publication without synchronized clocks. Admission remains beacon<=120ms;
++VALID movement sample age<=40ms. Source expiry remains the earlier of admitted
++receive+200ms or echoed beacon+160ms. Fixed/stale beacon, duplicate sequence or old
++session cannot keep the source alive. Expiry runs before admission, so a new
++arriving packet cannot revive an already expired session. INVALID may update
++liveness but cannot extend existing motion authority: motion was revoked first.
++The original conservative valid movement sample-age bound is preserved.
++
++Hand press must still follow a newly observed stable release and valid Neutral.
++A qualified Neutral press which has **never requested its first direction** may
++wait through fresh calibrated AMBIGUOUS/filter/dwell while still held. These
++reports carry VALID0, command0, no ENABLE/PRESS; there is no previous motion to
++resume. A later fresh eligible sample requests the first direction with that
++pending intent. Once a direction was requested, AMBIGUOUS/INVALID revokes and
++requires release/Neutral/new press. Stale sample, severe invalid sensor state,
++release, fault/session change or RF hold also revoke the pending intent. No
++threshold relaxation or timed grant/recovery framework was introduced.
++
++Diagnostics append `btn[ok/raw/db/why/q/intent/age]` to the existing gesture line.
++raw1=released/HIGH,0=pressed/LOW; db0=need release,1=released,2=held. Why codes and
++expected Neutral press states are documented in the retest runbook. The single
++static queue is latest-value/zero-wait; it cannot authorize, renew freshness or
++change source state. Logger runs in the existing IMU task, not the RF owner or
++Wi-Fi callback. The500ms/transition console cadence is not a complete edge trace.
++
++4. Focused host verification
++
++Final record: `host_eb3mc9a7/verification.json`. All **normal and ASan/UBSan PASS**.
++
++| Suite | Result |
++|---|---|
++|ICR core|15 groups /37674 checks:120s valid Neutral,120s INVALID, strict stale/duplicate/session rejection, real source silence, invalid RUNNING defense, K0, independent direction/STOP/new-press cycles and pending ambiguity/stale sample|
++|Actual STM32 adapter, fake HAL|2441 checks: bounded UART/parser/fault/recovery/inhibit path and local K0|
++|Actual RF adapter, fake SDK|Existing19 cases PASS unchanged: late/missing callback, wrong ownership/FIFO, MAC/API errors, recovery and sustained loss|
++|Actual Bridge entry, fake UART/RF|Existing21 cases PASS: fault branches, STOP/session fence, interruption recovery and missing callback hold|
++|Actual Hand entry + real classifier/capture + real STM32 core, fake GPIO/wire|10 cases PASS: four independent physical-angle fixtures with unchanged12°/6°/120ms config and actual filter/dwell, qualified pending intent to START, invalid after RUNNING to STOP, new press to START again, permanently ambiguous idle plus5 existing RF scenarios|
++|Typed Hand input / legacy Hand policy/RF|Normal/sanitized PASS; legacy eligibility behavior preserved; no unrelated historical suites|
++
++The4 real-classifier cases each observe pending intent without START during
++initial dwell, then START; invalid after RUNNING stops, a new release/Neutral/press
++permits the second START, then physical release STOP. Synthetic calibration is
++preset for these angle fixtures; this is not physical calibration verification.
++Old-source failures are intentionally retained in baseline/verification.json
++(expected exits0,1,1), not counted as final failures. Development harness failures
++(outdated INVALID rejection expectation, missing fake queue header) and initial
++passing records are preserved; the selected final suites pass. Existing sandbox
++sanitizer setting detect_leaks=0 retained; address/undefined checks active.
++
++Legacy STM32 exclusion preprocessed byte-identical; RF source SHA256 unchanged.
++Classifier/config/profile hashes unchanged. GPIO27 active-low/pullup, STM32F407VETx
++and installed ESP-IDF5.4.1 APIs were checked against actual project/SDK builds.
++No physical safety or hardware B1 PASS inferred from these tests.
++
++5. Builds / selected firmware identities
++
++Hand, Bridge and STM32 built successfully in fresh isolated directories. Shared
++ICR component changed: Hand/STM32 behavior changes; Bridge forwarding/RF behavior
++is unchanged but its shared-component build dependency was rebuilt for the final
++artifact set. Old artifacts/evidence were not overwritten. No compiler errors or
++warnings; each ESP build retains two existing SDK Kconfig visible-if warnings;
++STM32 build has0 warnings. Legacy/motor runtime and PWM-start symbols absent.
++
++| Selected firmware | App BIN bytes | SHA256 |
++|---|---:|---|
++|hand, `hand_cqjos47a`|770640|`3ff16a3d69d0b189a26249bd222a1cf819e0398cf858f62466ea90b467034278`|
++|bridge, `bridge_zrem02f3`|757920|`e15050e386c2af20659dbf2050f3e9aa87974c7b1f8d65f5cb9445d476409d39`|
++|stm32, `stm32_hihtv746`|9872|`3350b11a94ee4c5fc87459e479d9f26ce9c00822013ac7bd141ca0120494bf0f`|
++
++hand ELF: `3904812a458ace70d7226ccaa1c176230d4d1ae86015341c45a3dfd8e1530b2e`.
++bridge ELF: `b1ea8ff4ed3306b7daf7fbeed01769154b268bc7e177901893c1586cc95212d3`.
++stm32 ELF: `aff0d5377829fbfff4896f6625ff50ee62098d4a0676738ce72584cc3df63d74`.
++
++ESP full sdkconfig hashes remain Hand
++`473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638` and Bridge
++`5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c`.
++STM32 uses the unchanged CubeIDE `ICR_Communication` profile, copied source/HAL/
++linker inputs and isolated workspace. Motor output remains permanently inhibited.
++An intermediate Hand build is retained but not selected; the final one samples
++log age after its synchronized read. Select only the three rows above via manifest.
++
++6. Evidence / Git / retest preparation
++
++Namespace: `docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/`.
++[Final manifest](evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/final_manifest.json)
++contains exact selected images/configs, all command argv/exit/log hashes, snapshots,
++task delta, baseline reproductions and preservation check.11218 historical files
++(including all previous B1 hardware/software and M9 archive) preserved by hashes.
++Task delta compares against this task's before snapshot, not dirty Git HEAD.
++Branch `develop`, HEAD `277d4c2808ea805b6dc410d36273b3fb15e14f79`; index empty,
++pre-existing workspace modifications preserved. No stage/commit/push.
++Only current documentation/status and scoped code/tests/tool are updated.
++
++[Short separate hardware runbook](B1_ICR_FRESHNESS_INTENT_RETEST_RUNBOOK.md):
++verify the final firmware set; baseline/calibration and K0 only if faulted; inspect
++raw/debounced/qualification/intent at Neutral; then test each direction with a
++new release/Neutral/press cycle; release/Neutral STOP; genuine timeout/reset/
++reconnect/held-at-boot and no-auto-resume. Never a continuous sweep through
++unverified gesture regions under one intent. B1 remains VM-OFF/inhibited.
++No hardware action or operator request in this software task. Recheck closeout:
++
++```sh
++python3 tools/verify_icr_freshness_intent.py --check
++```
++
++7. Exactly one next step
++
++**Perform one separate HARDWARE-ONLY B1 retest using the final firmware set and
++new runbook.** This software phase is complete and stops here; no B2/Motion work.
+--- /dev/null
++++ after/docs/testing/B1_ICR_FRESHNESS_INTENT_RETEST_RUNBOOK.md
+@@ -0,0 +1,69 @@
++# B1 freshness/Hand intent — separate hardware retest runbook
++
++Prepared software-only,11/12/2026. Do not execute during the correction task.
++Use final_manifest.json under evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01.
++No continuous four-direction sweep under one intent. VM physically disconnected;
++B1 output permanently inhibited. No code edits/builds during the hardware task.
++
++1. Verify exact selected Hand/Bridge/STM32 hashes/configs; the STM32 image now
++   changes and must use the new freshness logic. Flash only in the separately
++   authorized hardware task. Use the selected STM32 ELF for addresses/layout,
++   not old snapshot addresses. Confirm physical preparation once, open consoles
++   once, settle/calibrate in the same Neutral pose. Record counter baselines.
++   Source VALID=0 may keep liveness but must never create authority. Baseline
++   should show live tuple/20ms command updates and inhibit/STBY LOW/PWM OFF.
++   Only if FAULT remains: fresh disabled valid Neutral first, one K0 press/release;
++   READY needs no K0. No reset loop to hide an availability problem.
++
++2. Inspect the existing gesture log suffix:
++   `btn[ok/raw/db/why/q/intent/age]`. ok=1 means diagnostic mailbox available;
++   raw=1 released/HIGH, raw=0 pressed/LOW. db=0 NEED_RELEASE,1 RELEASED,2 HELD.
++   q is Hand Neutral/release qualification; intent is the local token (active
++   eligibility is assessed with why, protocol flags and STM32 state). age is ms
++   since owner sampled/copied diagnostics, not a physical press timestamp.
++
++   | why | Meaning |
++   |---:|---|
++   |0|Waiting for session/status link|
++   |1|STM32 fault blocks Hand activation|
++   |2|Invalid/stale acquisition or non-transition invalid input|
++   |3|New stable release required|
++   |4|Fresh valid Neutral required|
++   |5|Released/qualified, waiting for a new press|
++   |6|Qualified press, waiting for first eligible direction|
++   |7|Direction active|
++   |8|RF hold/integrity gating; no active intent allowed|
++
++   After recovery/session sync: release at valid Neutral => raw1/db1/q1/why5.
++   Fresh press/debounce at Neutral => raw0/db2/why6/intent>0; STM32 pending intent,
++   command0/auth0, never START from Neutral alone. Verify this before tilting.
++   During FAULT expect why1/q0; disabled Neutral reception still permits local K0.
++   These diagnostic fields cannot authorize anything and are500ms/transition
++   console observations, not a full edge trace. Missing ok or raw not changing
++   must be reported; do not infer the GPIO level from disabled protocol flags.
++
++3. Test each direction independently: release+Neutral at least2s; press/hold at
++   Neutral1s; tilt only to the target and hold4s; release while tilted2s; return
++   Neutral released2s. Repeat FORWARD/BACKWARD/LEFT/RIGHT with a new press cycle
++   every time. Expected command1/2/3/4 and one START per cycle; output inhibited.
++   Initial filter/dwell AMBIGUOUS may wait without motion under the pending
++   qualified intent. Ambiguity after START must STOP and invalidate intent;
++   do not reuse that hold to continue another direction. Record blocked poses
++   and classifier reasons instead of calling the operator-reported pose a PASS.
++
++4. Fresh cycle: START one direction, then return Neutral while holding => STOP;
++   tilt again while held => no resume. Release/Neutral/new press is required.
++   Exercise invalid/ambiguous input while RUNNING and while idle: RUNNING revokes,
++   idle reports remain live without a spurious LINK_TIMEOUT/K0 demand. Release
++   always has priority. Use comparable timestamps for logical STOP only when
++   available;500ms button logs cannot prove a tight latency or physical stopping.
++
++5. Separate intentional Hand source loss, reconnect/held-at-boot and independent
++   Hand/Bridge/STM32 reset-safety cases. Verify real silence/stale-beacon timeout,
++   session renewal, no stale authority, and no auto-resume. Restore fresh valid
++   disabled Neutral, K0 only if genuinely faulted, then a new Hand action. Keep
++   existing RF interruption policy: retained ticket, controlled STOP/session
++   recovery, missing callback stays locked. Capture first fault/counters; stop
++   affected tests for persistent lock, availability blocker or safety violation.
++   No firmware correction or timeout relaxation during retest. Close captures,
++   save raw evidence/deltas and issue the B1 verdict before considering B2.
+--- before/firmware/common/icr/icr.c
++++ after/firmware/common/icr/icr.c
+@@ -107,9 +107,17 @@
+         if(p->hand!=r->hand) { revoke(r);r->hand=p->hand; }return true;
+     }
+     if(p->type!=ICR_COMMAND || !tuple(r,p) || r->selected!=ICR_HAND ||
+-        (r->have_seq && p->seq<=r->seq) || (uint32_t)(now-p->beacon)>ICR_BEACON_MS ||
+-        !(p->flags&ICR_VALID)) { ++r->rejected;return false; }
++        (r->have_seq && p->seq<=r->seq) || (uint32_t)(now-p->beacon)>ICR_BEACON_MS) { ++r->rejected;return false; }
+     r->seq=p->seq;r->have_seq=true;r->last_rx=now;r->beacon=p->beacon;r->have_rx=true;++r->accepted;
++    /* Fresh source liveness is independent of gesture eligibility. Sequence,
++     * tuple and STM32 beacon bounds still apply to INVALID messages. They can
++     * never sustain motion, qualify release, or clear a fault. A never-started
++     * Neutral intent alone may wait for the classifier's first direction. */
++    if(!(p->flags&ICR_VALID)) {
++        if(r->authorized || r->floor || (r->intent && p->intent!=r->intent)) revoke(r);
++        else if(!r->intent) { r->released=false;if(!r->fault) r->state=ICR_IDLE; }
++        return true;
++    }
+     if(!(p->flags&ICR_ENABLE)) {
+         if(r->authorized || r->intent) { revoke(r);return true; }
+         if(!p->command) { r->released=true;if(!r->fault) r->state=ICR_READY; }return true;
+@@ -150,21 +158,37 @@
+     if(p->state==ICR_FAULT) hand_revoke(h);
+     h->context=*p;h->last_status=now;h->connected=p->hand==h->id;
+ }
+-void icr_hand_input(icr_hand_t *h,bool high,bool valid,uint8_t command,uint32_t acquired,uint32_t now)
++void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t command,uint32_t acquired,uint32_t now)
+ {
+     bool fresh=valid && command<=4 && (uint32_t)(now-acquired)<=ICR_SAMPLE_MS;
++    bool waiting=transition && !valid && (uint32_t)(now-acquired)<=ICR_SAMPLE_MS;
+     if((uint32_t)(now-h->last_status)>=ICR_TIMEOUT_MS) { hand_revoke(h);h->connected=false; }
+     mb_event_t edge=mb_poll(&h->button,high,now);
+-    if(!h->connected || h->context.state==ICR_FAULT || !fresh || edge.released) { hand_revoke(h);return; }
++    if(!h->connected) { hand_revoke(h);h->reason=ICR_H_WAIT_LINK;return; }
++    if(h->context.state==ICR_FAULT) { hand_revoke(h);h->reason=ICR_H_FAULT;return; }
++    if(edge.released) { hand_revoke(h);h->reason=ICR_H_NEED_RELEASE;return; }
++    if(!fresh) {
++        if(waiting && h->active && !h->moved && !high) {
++            h->command=0;h->reason=ICR_H_WAIT_DIRECTION;return;
++        }
++        if(waiting && !h->active && !edge.pressed) {
++            /* Observe release debounce independently of classifier ambiguity,
++             * but do not qualify a press until fresh Neutral while released. */
++            h->qualified=false;h->reason=ICR_H_NEED_NEUTRAL;return;
++        }
++        hand_revoke(h);h->reason=ICR_H_INPUT_INVALID;return;
++    }
+     if(high && h->button.state==MB_RELEASED && command==0) h->qualified=true;
+     if(edge.pressed) {
+-        if(!h->qualified || command!=0 || h->intent==UINT32_MAX) { hand_revoke(h);return; }
++        if(!h->qualified || command!=0 || h->intent==UINT32_MAX) { hand_revoke(h);h->reason=ICR_H_NEED_NEUTRAL;return; }
+         ++h->intent;h->active=true;h->moved=false;h->qualified=false;
+     }
+     if(h->active) {
+-        if(!command && h->moved) { hand_revoke(h);return; }
++        if(!command && h->moved) { hand_revoke(h);h->reason=ICR_H_NEED_RELEASE;return; }
+         h->command=command;if(command) h->moved=true;
+     } else h->command=0;
++    h->reason=h->active?(h->moved?ICR_H_ACTIVE:ICR_H_WAIT_DIRECTION):
++        (h->button.state!=MB_RELEASED?ICR_H_NEED_RELEASE:(command?ICR_H_NEED_NEUTRAL:ICR_H_WAIT_PRESS));
+ }
+ bool icr_hand_take(icr_hand_t *h,uint32_t now,uint32_t acquired,bool valid,icr_packet_t *out)
+ {
+--- before/firmware/common/icr/icr.h
++++ after/firmware/common/icr/icr.h
+@@ -58,11 +58,16 @@
+     uint32_t seq, intent, last_status, last_publish;
+     uint8_t command;
+     bool connected, qualified, active, moved, stop_pending, sent;
++    uint8_t reason; /* Diagnostic only: ICR_H_* below. */
+ } icr_hand_t;
++enum { ICR_H_WAIT_LINK, ICR_H_FAULT, ICR_H_INPUT_INVALID, ICR_H_NEED_RELEASE,
++       ICR_H_NEED_NEUTRAL, ICR_H_WAIT_PRESS, ICR_H_WAIT_DIRECTION, ICR_H_ACTIVE,
++       ICR_H_RF_HOLD };
+ void icr_hand_init(icr_hand_t *h,uint64_t id);
+ void icr_hand_status(icr_hand_t *h,const icr_packet_t *p,uint32_t now);
+-/* valid/command/acquired from unchanged calibrated classifier mailbox. */
+-void icr_hand_input(icr_hand_t *h,bool high,bool valid,uint8_t command,uint32_t acquired,uint32_t now);
++/* transition is a fresh calibrated AMBIGUOUS/dwell sample, never sensor loss.
++ * Only a never-moved Neutral press may wait through it; RUNNING revokes. */
++void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t command,uint32_t acquired,uint32_t now);
+ bool icr_hand_take(icr_hand_t *h,uint32_t now,uint32_t acquired,bool valid,icr_packet_t *out);
+ typedef struct {
+     uint64_t id;
+--- before/firmware/esp32_hand/components/hand_control_input/hand_control_input.c
++++ after/firmware/esp32_hand/components/hand_control_input/hand_control_input.c
+@@ -10,6 +10,9 @@
+         s.state=g->state; s.stale_ms=g->config.stale_ms;
+         s.ready=have && g->initialized && g->calibrated && !g->need_neutral &&
+             g->config.mapping_verified && g->state>=HG_NEUTRAL && g->state<=HG_RIGHT;
++        s.transitioning=have && g->initialized && g->calibrated && !g->need_neutral &&
++            g->config.mapping_verified && g->state==HG_AMBIGUOUS &&
++            (g->reason==HG_DWELL || g->reason==HG_DIAGONAL);
+     }
+     return s;
+ }
+--- before/firmware/esp32_hand/components/hand_control_input/include/hand_control_input.h
++++ after/firmware/esp32_hand/components/hand_control_input/include/hand_control_input.h
+@@ -9,7 +9,16 @@
+     hg_state_t state;
+     uint32_t acquired_ms, stale_ms;
+     bool ready, have_sample;
++    bool transitioning; /* Calibrated AMBIGUOUS only; no movement eligibility. */
+ } hc_snapshot_t;
++/* ICR owner -> existing IMU logger, one synchronized latest-value diagnostic.
++ * debounced uses MB_*; reason uses ICR_H_*. Never used for authorization. */
++typedef struct {
++    uint32_t at_ms, intent;
++    uint8_t debounced, reason;
++    bool raw_high, qualified;
++} hc_icr_diag_t;
++bool hc_icr_diag_read(hc_icr_diag_t *out);
+ /* Logical operator signals; the optional GPIO27 binding maps one physical
+  * button by phase. Gesture quality alone never creates authorization. */
+ typedef struct { bool enable, arm, stop; } hc_operator_t;
+--- before/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c
++++ after/firmware/esp32_hand/components/mpu6050/mpu6050_idf.c
+@@ -90,7 +90,16 @@
+ {
+     uint32_t now=gesture_ms(),age=now-gesture_logged_ms;
+     if(force || age>=500u || (gesture.state!=gesture_logged_state && age>=200u)) {
+-        ESP_LOGI("gesture",GESTURE_ROLE " pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f",
++#ifdef CONFIG_ICR_ENABLED
++        hc_icr_diag_t d={0};bool have_diag=hc_icr_diag_read(&d);
++        (void)d;(void)have_diag; /* Some host SDK mocks discard log arguments. */
++#define ICR_DIAG_FORMAT " btn[ok/raw/db/why/q/intent/age]=%u/%u/%u/%u/%u/%lu/%lu"
++#define ICR_DIAG_ARGS ,(unsigned)have_diag,(unsigned)d.raw_high,(unsigned)d.debounced,(unsigned)d.reason,(unsigned)d.qualified,(unsigned long)d.intent,(unsigned long)(have_diag?gesture_ms()-d.at_ms:0)
++#else
++#define ICR_DIAG_FORMAT ""
++#define ICR_DIAG_ARGS
++#endif
++        ESP_LOGI("gesture",GESTURE_ROLE " pitch_rel=%.1f roll_rel=%.1f state=%s reason=%s cal=%u need_neutral=%u map=%s refP=%.1f refR=%.1f collecting=%u cal_n=%lu cal_restarts=%lu reject[g/a/i/o]=%lu/%lu/%lu/%lu spread=%.2f rms=%.2f meanG=%.2f excursion=%.2f" ICR_DIAG_FORMAT,
+             (double)gesture.pitch_deg,(double)gesture.roll_deg,hg_state_name(gesture.state),
+             hg_reason_name(gesture.reason),(unsigned)gesture.calibrated,(unsigned)gesture.need_neutral,
+             gesture.config.mapping_verified?"VERIFIED":"UNVERIFIED",
+@@ -102,7 +111,9 @@
+             (unsigned long)gesture.cal_rejects[HG_CAL_INVALID_ACCEL],
+             (unsigned long)gesture.cal_rejects[HG_CAL_OTHER],
+             (double)gesture.cal_spread_deg,(double)gesture.cal_rms_deg,
+-            (double)gesture.cal_mean_gyro_dps,(double)gesture.cal_gyro_excursion_deg);
++            (double)gesture.cal_mean_gyro_dps,(double)gesture.cal_gyro_excursion_deg ICR_DIAG_ARGS);
++#undef ICR_DIAG_FORMAT
++#undef ICR_DIAG_ARGS
+         gesture_logged_ms=now; gesture_logged_state=gesture.state;
+     }
+ }
+--- before/firmware/esp32_hand/main/app_icr.c
++++ after/firmware/esp32_hand/main/app_icr.c
+@@ -10,11 +10,24 @@
+ #include "esp_timer.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
++#include "freertos/queue.h"
+ #if !CONFIG_ICR_ENABLED || !CONFIG_HAND_MPU6050_ENABLED || !CONFIG_HAND_GESTURE_ENABLED || !CONFIG_HAND_GESTURE_MAPPING_VERIFIED
+ #error ICR_requires_verified_physical_input
+ #endif
+ static icr_hand_t hand;
+ volatile icr_hand_t g_icr_hand;
++static StaticQueue_t diag_control;
++static uint8_t diag_storage[sizeof(hc_icr_diag_t)];
++static QueueHandle_t diag_queue;
++bool hc_icr_diag_read(hc_icr_diag_t *out)
++{ return out && diag_queue && xQueuePeek(diag_queue,out,0)==pdTRUE; }
++static void publish_diag(bool high,uint32_t now,bool held)
++{
++    hc_icr_diag_t d={.at_ms=now,.intent=hand.intent,.raw_high=high,
++        .debounced=(uint8_t)hand.button.state,.qualified=hand.qualified,
++        .reason=held?ICR_H_RF_HOLD:hand.reason};
++    if(diag_queue) (void)xQueueOverwrite(diag_queue,&d);
++}
+ static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
+ void app_main(void)
+ {
+@@ -25,7 +38,9 @@
+         .pull_up_en=GPIO_PULLUP_ENABLE,.pull_down_en=GPIO_PULLDOWN_DISABLE,.intr_type=GPIO_INTR_DISABLE};
+     uint8_t peer[6];
+     if(gpio_config(&c)!=ESP_OK || !rl_init(peer)) return;
+-    icr_hand_init(&hand,id);mpu6050_bringup_start();
++    icr_hand_init(&hand,id);
++    diag_queue=xQueueCreateStatic(1,sizeof(hc_icr_diag_t),diag_storage,&diag_control);
++    mpu6050_bringup_start();
+     ESP_LOGI("icr_hand","ICR_B1_HAND output inhibited; boot=%016llx",(unsigned long long)id);
+     uint32_t rf_suspensions=0;
+     for(;;) {
+@@ -39,6 +54,7 @@
+         bool valid=available && s.ready && s.have_sample && s.state>=HG_NEUTRAL && s.state<=HG_RIGHT;
+         uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
+         now=ms();
++        bool high=gpio_get_level(GPIO_NUM_27)!=0;
+         bool interrupted=g_rf_link_status.suspensions!=rf_suspensions;
+         rf_suspensions=g_rf_link_status.suspensions;
+         if(interrupted) hand.stop_pending=true;
+@@ -46,12 +62,13 @@
+             /* No old intent survives a TX interruption, including a callback
+              * recovered in this very loop. STOP precedes the next publication;
+              * a new session can also revoke it. A held button cannot rearm. */
+-            icr_hand_input(&hand,true,false,0,now,now);g_icr_hand=hand;vTaskDelay(1);continue;
++            icr_hand_input(&hand,high,false,false,0,now,now);publish_diag(high,now,true);
++            g_icr_hand=hand;vTaskDelay(1);continue;
+         }
+-        icr_hand_input(&hand,gpio_get_level(GPIO_NUM_27)!=0,valid,command,s.acquired_ms,now);
++        icr_hand_input(&hand,high,valid,available && s.have_sample && s.transitioning,command,s.acquired_ms,now);
+         icr_packet_t p;uint8_t raw[ICR_RAW_SIZE];
+         if(rl_idle() && icr_hand_take(&hand,ms(),s.acquired_ms,valid,&p) && icr_encode(&p,raw))
+             (void)rl_send_raw(raw,sizeof raw,ms());
+-        g_icr_hand=hand;vTaskDelay(1);
++        publish_diag(high,ms(),false);g_icr_hand=hand;vTaskDelay(1);
+     }
+ }
+--- before/tests/hand/idf_shim.h
++++ after/tests/hand/idf_shim.h
+@@ -47,6 +47,7 @@
+ QueueHandle_t xQueueCreateStatic(unsigned,unsigned,uint8_t*,StaticQueue_t*);
+ int xQueueSend(QueueHandle_t,const void*,unsigned);
+ int xQueueReceive(QueueHandle_t,void*,unsigned);
++int xQueuePeek(QueueHandle_t,void*,unsigned);
+ int xQueueOverwrite(QueueHandle_t,const void*);
+ unsigned uxQueueMessagesWaiting(QueueHandle_t);
+ int64_t esp_timer_get_time(void);
+--- before/tests/icr/test_icr.c
++++ after/tests/icr/test_icr.c
+@@ -4,12 +4,12 @@
+ #include <stdio.h>
+ #include <string.h>
+ static unsigned checks,groups;
+-#define CHECK(c) do { ++checks;if(!(c)) { fprintf(stderr,"FAIL line %d: %s\n",__LINE__,#c);assert(c); } } while(0)
++#define CHECK(c) do { ++checks;if(!(c)) { fprintf(stderr,"FAIL line %d: %s\n",__LINE__,#c);assert(0); } } while(0)
+ static icr_runtime_t r;
+ static icr_hand_t h;
+ static icr_bridge_t b;
+ static uint32_t now,acquired;
+-static bool valid=true,high=true;
++static bool valid=true,high=true,transition;
+ static uint8_t gesture;
+ static icr_packet_t command(uint8_t c,bool enabled,uint32_t seq,uint32_t intent)
+ {
+@@ -24,7 +24,7 @@
+ }
+ static void boot(void)
+ {
+-    now=1000;icr_init(&r,10);CHECK(r.state==ICR_IDLE && !r.authorized && r.output_inhibited);session();
++    transition=false;now=1000;icr_init(&r,10);CHECK(r.state==ICR_IDLE && !r.authorized && r.output_inhibited);session();
+ }
+ static void release_state(void)
+ { icr_packet_t p=command(0,false,r.have_seq?r.seq+1u:1u,0);CHECK(icr_receive(&r,&p,now));CHECK(r.released); }
+@@ -37,7 +37,7 @@
+ static void exchange(void)
+ {
+     acquired=now;
+-    icr_hand_input(&h,high,valid,gesture,acquired,now);
++    icr_hand_input(&h,high,valid,transition,gesture,acquired,now);
+     icr_packet_t p,q;
+     if(icr_hand_take(&h,now,acquired,valid,&p)) {
+         uint8_t raw[ICR_RAW_SIZE];CHECK(icr_encode(&p,raw));CHECK(icr_decode(raw,sizeof raw,&q));
+@@ -131,7 +131,8 @@
+     p.seq=20;p.session--;CHECK(!icr_receive(&r,&p,now));p.session=r.session;
+     p.beacon=now-121;CHECK(!icr_receive(&r,&p,now));CHECK(r.last_rx==last);
+     p.beacon=now+1;CHECK(!icr_receive(&r,&p,now));
+-    p.beacon=now;p.age=41;CHECK(!icr_receive(&r,&p,now));p.age=0;p.flags=0;p.command=0;CHECK(!icr_receive(&r,&p,now));
++    p.beacon=now;p.age=41;CHECK(!icr_receive(&r,&p,now));p.age=0;p.flags=0;p.command=0;CHECK(icr_receive(&r,&p,now));CHECK(!r.authorized && !r.intent && r.state==ICR_IDLE);
++    boot();run(1);
+     p=command(3,true,UINT32_MAX,1);CHECK(icr_receive(&r,&p,now));p.seq=0;CHECK(!icr_receive(&r,&p,now));
+     CHECK(r.command==3);now+=ICR_DEADLINE_MS;icr_tick(&r,now);CHECK(!r.authorized && r.fault==ICR_LINK_TIMEOUT);
+     icr_runtime_t q;icr_init(&q,0);CHECK(q.fault==ICR_EXHAUSTED && !q.authorized);
+@@ -178,10 +179,10 @@
+     valid=true;route_status();step(100);CHECK(!h.active && !r.authorized);
+     high=true;gesture=0;step(60);high=false;step(40);gesture=1;step(40);CHECK(r.authorized);
+     // Actual stale acquisition, not just invalid flag.
+-    icr_hand_input(&h,false,true,1,now-41,now);CHECK(!h.active && h.stop_pending);
++    icr_hand_input(&h,false,true,false,1,now-41,now);CHECK(!h.active && h.stop_pending);
+     exchange();CHECK(!r.authorized);
+     end_to_end_setup();gesture=1;step(40);CHECK(r.authorized);
+-    now+=ICR_TIMEOUT_MS;icr_tick(&r,now);icr_hand_input(&h,false,true,1,now,now);
++    now+=ICR_TIMEOUT_MS;icr_tick(&r,now);icr_hand_input(&h,false,true,false,1,now,now);
+     CHECK(!r.authorized && r.state==ICR_FAULT && !h.active);
+     route_status();step(80);CHECK(!r.authorized && !h.active);
+ }
+@@ -231,8 +232,69 @@
+     momentary_button_t k;mb_reset(&k);CHECK(!mb_poll(&k,false,0).pressed);CHECK(!mb_poll(&k,false,30).pressed);
+     (void)mb_poll(&k,true,40);(void)mb_poll(&k,true,60);CHECK(!mb_poll(&k,false,70).pressed);CHECK(mb_poll(&k,false,90).pressed);
+ }
++
++static void invalid_liveness(void)
++{
++    ++groups;boot();release_state();uint64_t current=r.session;
++    for(unsigned i=0;i<6000;++i) {
++        now+=20;icr_packet_t p=command(0,false,r.seq+1u,0);
++        CHECK(icr_receive(&r,&p,now));icr_tick(&r,now);
++        CHECK(!r.fault && !r.authorized && r.released && r.state==ICR_READY && r.session==current);
++    }
++    for(unsigned i=0;i<6000;++i) {
++        now+=20;icr_packet_t p=command(0,false,r.seq+1u,0);p.flags=0;
++        CHECK(icr_receive(&r,&p,now));icr_tick(&r,now);
++        CHECK(!r.fault && !r.authorized && !r.released && r.state==ICR_IDLE && r.session==current);
++        CHECK(r.last_rx==now && r.beacon==now);
++    }
++    uint32_t last=r.last_rx;icr_packet_t p=command(0,false,r.seq+1u,0);p.flags=0;
++    now+=20;p.beacon=now-121;CHECK(!icr_receive(&r,&p,now));CHECK(r.last_rx==last);
++    p.beacon=now;p.seq=r.seq;CHECK(!icr_receive(&r,&p,now));CHECK(r.last_rx==last);
++    p.seq++;p.session--;CHECK(!icr_receive(&r,&p,now));CHECK(r.last_rx==last);
++    now=last+ICR_DEADLINE_MS;icr_tick(&r,now);CHECK(r.fault==ICR_LINK_TIMEOUT && !r.authorized);
++    /* INVALID cannot grant K0 release qualification, despite live packets. */
++    p=command(0,false,1,0);p.flags=0;CHECK(icr_receive(&r,&p,now));CHECK(!icr_recover(&r,true,true,now));
++    release_state();CHECK(icr_recover(&r,true,true,now));CHECK(!r.authorized && r.session!=current);
++}
++static void pending_ambiguity(void)
++{
++    ++groups;end_to_end_setup();CHECK(h.active && !h.moved && h.intent==1 && r.intent==1);
++    valid=false;transition=true;step(400);
++    CHECK(h.active && h.intent==1 && r.intent==1 && !r.authorized && !r.fault);
++    valid=true;transition=false;gesture=1;step(40);CHECK(r.authorized && r.starts==1);
++    valid=false;transition=true;step(1);CHECK(!h.active && !r.authorized && r.stops==1);
++    valid=true;transition=false;gesture=2;step(120);CHECK(!r.authorized && !h.active);
++    high=true;gesture=0;step(60);high=false;step(40);gesture=2;step(40);CHECK(r.authorized && r.starts==2);
++    /* A stale sample, even marked transition, cannot preserve pending intent. */
++    end_to_end_setup();icr_hand_input(&h,false,false,true,0,now-41u,now);
++    CHECK(!h.active && h.stop_pending);
++}
++static void invalid_running_defense(void)
++{
++    ++groups;boot();run(1);uint64_t old_session=r.session;
++    icr_packet_t movement=command(2,true,r.seq+2u,1),p=command(0,false,r.seq+1u,1);p.flags=0;
++    now+=20;p.beacon=now;CHECK(icr_receive(&r,&p,now));
++    CHECK(!r.authorized && !r.intent && !r.fault && r.session==old_session+1u);
++    CHECK(!icr_receive(&r,&movement,now)); /* Old movement cannot resume. */
++    p=command(2,true,1,1);CHECK(!icr_receive(&r,&p,now));CHECK(!r.authorized);
++    release_state();p=command(2,true,r.seq+1u,1);CHECK(icr_receive(&r,&p,now) && r.authorized);
++    /* Fault recovery's fresh Neutral is invalidated by a later INVALID. */
++    icr_fault(&r,ICR_TRANSPORT);release_state();now+=20;p=command(0,false,r.seq+1u,0);p.flags=0;
++    CHECK(icr_receive(&r,&p,now));CHECK(!icr_recover(&r,true,true,now));CHECK(r.fault==ICR_TRANSPORT);
++}
++static void independent_directions(void)
++{
++    ++groups;end_to_end_setup();
++    for(uint8_t direction=1;direction<=4;++direction) {
++        if(direction!=1) { high=true;gesture=0;step(80);high=false;step(40); }
++        gesture=direction;step(40);CHECK(r.authorized && r.command==direction && r.starts==direction);
++        if(direction&1u) { high=true;step(1); } else { gesture=0;step(1); }
++        CHECK(!r.authorized && !h.active);
++        gesture=direction;step(60);CHECK(!r.authorized && !h.active);
++    }
++}
+ int main(void)
+ {
+-    bootstrap_reconnect();k0_session_recovery();normal();codec_parser();sequence_freshness();stop_priority();reset_recovery_mode();held_invalid_timeout();bridge_cache();wrap_and_renewal();sustained_bounded();
++    bootstrap_reconnect();k0_session_recovery();normal();codec_parser();sequence_freshness();stop_priority();reset_recovery_mode();held_invalid_timeout();bridge_cache();wrap_and_renewal();sustained_bounded();invalid_liveness();pending_ambiguity();invalid_running_defense();independent_directions();
+     printf("ICR: %u scenario groups, %u checks PASS (synthetic host fixtures; motor always inhibited)\n",groups,checks);return 0;
+ }
+--- before/tests/icr_hand/Makefile
++++ after/tests/icr_hand/Makefile
+@@ -2,19 +2,19 @@
+ COMMON = ../../firmware/common
+ APP = ../../firmware/esp32_hand
+ RF = ../../firmware/esp32_components/espnow_link
+-SRC = test_hand_app.c $(COMMON)/icr/icr.c $(COMMON)/protocol/protocol.c $(COMMON)/protocol/cobs.c
++SRC = test_hand_app.c $(COMMON)/icr/icr.c $(COMMON)/protocol/protocol.c $(COMMON)/protocol/cobs.c $(APP)/components/hand_gesture/hand_gesture.c $(APP)/components/hand_control_input/hand_control_input.c $(APP)/components/hand_policy/hand_policy.c
+ INC = -Ibuild/stubs -I$(COMMON)/icr -I$(COMMON)/input -I$(COMMON)/protocol -I$(RF)/include -I$(APP)/components/hand_control_input/include -I$(APP)/components/hand_gesture/include -I$(APP)/components/hand_policy/include -I$(APP)/components/mpu6050/include -DCONFIG_ICR_ENABLED=1
+ FLAGS = -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
+-CASES = late same_loop missing api_failure integrity
++CASES = late same_loop missing api_failure integrity classifier_forward classifier_backward classifier_left classifier_right invalid_idle
+ .PHONY: test sanitize
+-build/stubs:
++build/stubs: Makefile
+ 	mkdir -p build/stubs/driver build/stubs/freertos
+-	for name in sdkconfig esp_random bootloader_random esp_log esp_timer freertos/FreeRTOS freertos/task driver/gpio; do touch build/stubs/$$name.h; done
++	for name in sdkconfig esp_random bootloader_random esp_log esp_timer freertos/FreeRTOS freertos/task freertos/queue driver/gpio; do touch build/stubs/$$name.h; done
+ 	touch $@
+-build/test: $(SRC) ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
+-	$(CC) $(FLAGS) $(INC) $(SRC) -o $@
+-build/sanitize: $(SRC) ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
+-	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(SRC) -o $@
++build/test: $(SRC) $(COMMON)/icr/icr.h $(APP)/components/hand_control_input/include/hand_control_input.h ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
++	$(CC) $(FLAGS) $(INC) $(SRC) -lm -o $@
++build/sanitize: $(SRC) $(COMMON)/icr/icr.h $(APP)/components/hand_control_input/include/hand_control_input.h ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
++	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(SRC) -lm -o $@
+ test: build/test
+ 	for scenario in $(CASES); do ./build/test $$scenario || exit 1; done
+ sanitize: build/sanitize
+--- before/tests/icr_hand/test_hand_app.c
++++ after/tests/icr_hand/test_hand_app.c
+@@ -18,6 +18,7 @@
+ #include <setjmp.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <math.h>
+ #include "../../firmware/esp32_hand/main/app_icr.c"
+ static jmp_buf done;
+ static const char *scenario;
+@@ -25,18 +26,54 @@
+ static unsigned checks,stops,commands,interrupt_at=100;
+ static bool emitted,radio_ok=true,api_failed;
+ static icr_runtime_t sink;
++static hand_gesture_t classifier;
++static hc_icr_diag_t diag;
++static bool diag_present;
++
+ volatile rl_status_t g_rf_link_status;
+ #define CHECK(x) do { ++checks;if(!(x)) { fprintf(stderr,"FAIL %s:%d %s tick=%lu\n",scenario,__LINE__,#x,(unsigned long)tick);assert(x); } } while(0)
++QueueHandle_t xQueueCreateStatic(unsigned n,unsigned size,uint8_t *bytes,StaticQueue_t *control)
++{ CHECK(n==1 && size==sizeof diag && bytes && control);return &diag; }
++int xQueueOverwrite(QueueHandle_t q,const void *p)
++{ CHECK(q==&diag);memcpy(&diag,p,sizeof diag);diag_present=true;return pdTRUE; }
++int xQueuePeek(QueueHandle_t q,void *p,unsigned wait)
++{ CHECK(q==&diag && !wait);if(!diag_present)return 0;memcpy(p,&diag,sizeof diag);return pdTRUE; }
+ static bool is(const char *s) { return strcmp(scenario,s)==0; }
++static bool classified(void) { return strncmp(scenario,"classifier_",11)==0; }
++static bool special(void) { return classified() || is("invalid_idle"); }
++static bool high_input(void)
++{ return classified()?(tick<200 || (tick>=1700 && tick<2200) || tick>=3000):
++    (is("invalid_idle") || tick<40 || (tick>=200 && tick<240)); }
++static uint8_t direction(void)
++{ return is("classifier_forward")?1u:is("classifier_backward")?2u:is("classifier_left")?3u:4u; }
+ int64_t esp_timer_get_time(void) { return (int64_t)tick*1000; }
+ void bootloader_random_enable(void) {}
+ void bootloader_random_disable(void) {}
+ void esp_fill_random(void *p,size_t n) { uint64_t id=30;CHECK(n==sizeof id);memcpy(p,&id,n); }
+ esp_err_t gpio_config(const gpio_config_t *c) { CHECK(c->pin_bit_mask==(UINT64_C(1)<<27));return ESP_OK; }
+-int gpio_get_level(int pin) { CHECK(pin==27);return tick<40 || (tick>=200 && tick<240); }
++int gpio_get_level(int pin) { CHECK(pin==27);return high_input(); }
+ void mpu6050_bringup_start(void) {}
+ bool mpu6050_control_read(hc_snapshot_t *s)
+ {
++    if(is("invalid_idle")) {
++        *s=(hc_snapshot_t){.state=HG_AMBIGUOUS,.acquired_ms=tick,.have_sample=true,.transitioning=true};return true;
++    }
++    if(classified()) {
++        if(tick%20u==1u) {
++            float tilt=0;
++            if(tick>=280 && tick<1100) tilt=fminf(20.0f,(float)(tick-280)*0.1f);
++            if(tick>=1100 && tick<1700) tilt=20;
++            if(tick>=2300 && tick<3000) tilt=fminf(20.0f,(float)(tick-2300)*0.1f);
++            float pitch=0,roll=0;
++            uint8_t d=direction();
++            if(d==1) roll=-tilt;else if(d==2) roll=tilt;else if(d==3) pitch=-tilt;else pitch=tilt;
++            if(tick>=1100 && tick<1700) { pitch=20;roll=20; }
++            const float rad=0.017453292519943295f;
++            hg_sample_t input={.valid=true,.accel_g={-sinf(pitch*rad),sinf(roll*rad)*cosf(pitch*rad),cosf(roll*rad)*cosf(pitch*rad)}};
++            (void)hg_update(&classifier,&input,tick,tick);
++        }
++        *s=hc_capture(&classifier,true,classifier.last_sample_ms);return true;
++    }
+     hg_state_t gesture=tick<80 || (tick>=200 && tick<280)?HG_NEUTRAL:(tick<200?HG_FORWARD:HG_BACKWARD);
+     *s=(hc_snapshot_t){.state=gesture,.acquired_ms=tick,.ready=true,.have_sample=true};return true;
+ }
+@@ -65,32 +102,52 @@
+ void vTaskDelay(unsigned n)
+ {
+     CHECK(n==1);icr_tick(&sink,tick);
++    hc_icr_diag_t d;CHECK(hc_icr_diag_read(&d) && d.at_ms==tick && d.intent==hand.intent);
++    CHECK(d.raw_high==high_input());
+     CHECK(sink.output_inhibited);
+     if(sink.fault && !first_timeout) first_timeout=tick;
+-    if(tick==99) CHECK(sink.authorized && sink.starts==1);
+-    if(tick>interrupt_at+1 && tick<280 && !is("missing") && !is("integrity")) {
++    if(classified()) {
++        if(tick==250) CHECK(hand.active && hand.intent==1 && !sink.authorized);
++        if(tick==450) CHECK(hand.active && !hand.moved && !sink.authorized);
++        if(tick==1000) CHECK(sink.authorized && sink.command==direction() && sink.starts==1);
++        if(tick==1600) CHECK(!sink.authorized && !hand.active && sink.stops>=1 && sink.starts==1);
++        if(tick==2900) CHECK(sink.authorized && sink.command==direction() && sink.starts==2);
++        if(tick==3150) CHECK(!sink.authorized && sink.stops>=2);
++    }
++    if(!special() && tick==99) CHECK(sink.authorized && sink.starts==1);
++    if(!special() && tick>interrupt_at+1 && tick<280 && !is("missing") && !is("integrity")) {
+         if(tick>=142) CHECK(!sink.authorized && sink.starts==1);
+         if(tick<240) CHECK(!hand.active);
+     }
+     ++tick;emitted=false;
+-    if(tick==100 && !is("api_failure")) {
++    if(!special() && tick==100 && !is("api_failure")) {
+         g_rf_link_status.suspensions=1;g_rf_link_status.timeouts=1;
+         g_rf_link_status.tx_suspended=!is("same_loop");
+         if(is("integrity")) { radio_ok=false;g_rf_link_status.fault=true; }
+     }
+-    if(tick==140 && !is("missing") && !is("integrity")) {
++    if(!special() && tick==140 && !is("missing") && !is("integrity")) {
+         g_rf_link_status.tx_suspended=false;g_rf_link_status.recovered=1;
+     }
+-    if(tick>=360) longjmp(done,1);
++    if(tick>=(special()?3200u:360u)) longjmp(done,1);
+ }
+ void mock_log(const char *tag,const char *fmt,...) { (void)tag;(void)fmt;CHECK(false); }
+ int main(int argc,char **argv)
+ {
+-    assert(argc==2);scenario=argv[1];icr_init(&sink,10);
++    assert(argc==2);scenario=argv[1];
++    if(classified()) {
++        hg_config_t c=hg_default_config();c.enter_deg=12;c.neutral_deg=6;c.dwell_ms=120;
++        c.forward_axis=1;c.forward_sign=-1;c.left_sign=-1;c.mapping_verified=true;
++        CHECK(hg_init(&classifier,c));classifier.calibrated=true;
++    }
++    icr_init(&sink,10);
+     icr_packet_t p={.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=20};CHECK(icr_receive(&sink,&p,0));
+     p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_HAND,.session=sink.session,.bridge=20,.hand=30};CHECK(icr_receive(&sink,&p,0));
+     if(setjmp(done)==0) app_main();
+-    if(is("missing") || is("integrity")) {
++    if(classified()) {
++        CHECK(sink.starts==2 && sink.stops>=2 && !sink.authorized && !sink.fault);
++    } else if(is("invalid_idle")) {
++        CHECK(!sink.fault && !sink.authorized && sink.accepted>100 && sink.starts==0 && !hand.active);
++    } else if(is("missing") || is("integrity")) {
+         CHECK(!sink.authorized && sink.fault==ICR_LINK_TIMEOUT && sink.starts==1 && !hand.active);
+         CHECK(first_timeout>100 && first_timeout<=280 && stops==0);
+     } else {
+--- /dev/null
++++ after/tools/verify_icr_freshness_intent.py
+@@ -0,0 +1,112 @@
++#!/usr/bin/env python3
++"""Focused ICR freshness/Hand intent verification; no device/serial/flash APIs.
++Each invocation writes a new attempt; ESP builds use fresh isolated directories.
++"""
++from pathlib import Path
++import argparse,datetime,hashlib,json,os,shutil,subprocess,tempfile
++ROOT=Path(__file__).resolve().parents[1]
++BASE=ROOT/'docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01'
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def check():
++    v=json.loads((BASE/'final_manifest.json').read_text())
++    assert v['status']=='PASS SOFTWARE / NOT HARDWARE VERIFIED'
++    saved=json.loads((BASE/'preservation_before.json').read_text())
++    assert sha(BASE/'preservation_before.json')==v['preservation_record_sha256']
++    for n,h in saved['protected_sha256'].items():assert sha(ROOT/n)==h,n
++    for n,h in saved['source_before'].items():assert sha(BASE/'before'/n)==h,n
++    for n,h in v['source_after'].items():
++        assert sha(ROOT/n)==h,n
++        assert sha(BASE/'after'/n)==h,n
++    for n,h in v['evidence_sha256'].items():assert sha(BASE/n)==h,n
++    for record in v['attempt_records']:
++        r=json.loads((ROOT/record['path']).read_text());assert sha(ROOT/record['path'])==record['sha256']
++        assert r['status']=='PASS'
++        for c in r['commands']:assert c['exit_code']==0 and sha(ROOT/c['log'])==c['sha256']
++        for a in r.get('artifacts',[]):assert sha(ROOT/a['path'])==a['sha256']
++    for board,path in v['selected_builds'].items():
++        r=json.loads((ROOT/path).read_text())
++        prefixes=('firmware/common/','firmware/stm32_controller/') if board=='stm32' else ('firmware/common/','firmware/esp32_components/','firmware/esp32_'+board+'/')
++        for n,h in r['source_before_build'].items():
++            if n.startswith(prefixes):assert sha(ROOT/n)==h,n
++    for board,path in v['selected_builds'].items():
++        r=json.loads((ROOT/path).read_text())
++        if board!='stm32':
++            cfg=next(a for a in r['artifacts'] if a['path'].endswith('/sdkconfig'))
++            assert cfg['sha256']==r['input_config_sha256']
++        else:
++            build_log=next(c for c in r['commands'] if Path(c['log']).name=='build.txt')
++            assert '-DSTM32_ICR_RUNTIME=1' in (ROOT/build_log['log']).read_text()
++    focused=json.loads((BASE/'focused_checks/verification.json').read_text())
++    for c in focused['commands']:assert c['exit_code']==0 and sha(ROOT/c['log'])==c['sha256']
++    baseline=json.loads((BASE/'baseline/verification.json').read_text())
++    assert [c['exit_code'] for c in baseline['commands']]==[0,1,1]
++    for c in baseline['commands']:assert sha(ROOT/c['log'])==c['sha256']
++    assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=ROOT)
++    assert subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()=='develop'
++    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==v['head']
++    subprocess.run(['git','diff','--check'],cwd=ROOT,check=True)
++    print('PASS: immutable historical evidence, before/after inputs, expected baseline failures, focused normal+sanitized tests, isolated firmware/config identities, unchanged Git HEAD/index. No hardware accessed.')
++def main():
++    ap=argparse.ArgumentParser();mode=ap.add_mutually_exclusive_group(required=True)
++    mode.add_argument('--host',action='store_true');mode.add_argument('--build',choices=('hand','bridge','stm32'));mode.add_argument('--check',action='store_true');args=ap.parse_args()
++    if args.check:check();return
++    folder=Path(tempfile.mkdtemp(prefix=(args.build or 'host')+'_',dir=BASE));result={'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hardware_access':False,'commands':[],'status':'IN PROGRESS','head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()}
++    def save():(folder/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
++    def run(name,argv):
++        argv=list(map(str,argv));log=folder/(name+'.txt');start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++        with log.open('w') as stream:p=subprocess.run(argv,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
++        result['commands'].append({'argv':argv,'cwd':str(ROOT),'started_utc':start,'exit_code':p.returncode,'log':str(log.relative_to(ROOT)),'sha256':sha(log)});save();print(name,'exit',p.returncode,'log',log.relative_to(ROOT),flush=True)
++        if p.returncode:result['status']='FAIL';save();raise SystemExit(p.returncode)
++        return log
++    save()
++    if args.host:
++        run('compiler',['gcc','--version'])
++        for suite in ('icr','icr_bridge','icr_hand','hand_control_input','hand'):run(suite,['make','-C','tests/'+suite,'test','sanitize'])
++    elif args.build=='stm32':
++        ide=Path('/opt/st/stm32cubeide_2.2.0')
++        work=Path(tempfile.mkdtemp(prefix='icr_freshness_intent_stm32_'))
++        project=work/'firmware/stm32_controller';project.mkdir(parents=True)
++        original=ROOT/'firmware/stm32_controller'
++        for name in ('Core','Drivers','ICR'):shutil.copytree(original/name,project/name)
++        shutil.copytree(ROOT/'firmware/common',project.parent/'common')
++        for p in [original/'.cproject',original/'.project',*original.glob('*.ld')]:shutil.copy2(p,project/p.name)
++        result['source_before_build']={n:sha(ROOT/n) for n in json.loads((BASE/'preservation_before.json').read_text())['source_before'] if n.startswith('firmware/')}
++        result['build_source_sha256']={str(p.relative_to(work)):sha(p) for p in sorted(work.rglob('*')) if p.is_file()};save()
++        log=run('build',[ide/'headless-build.sh','-no-indexer','-configuration',work/'ide_config','-data',work/'workspace','-import',project,'-cleanBuild','STM32_GPIO_Register/ICR_Communication'])
++        out=project/'ICR_Communication';elf=out/'STM32_GPIO_Register_ICR_Communication.elf'
++        toolchain=next((ide/'plugins').glob('com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*/tools/bin'))
++        run('objcopy',[toolchain/'arm-none-eabi-objcopy','-O','binary',elf,elf.with_suffix('.bin')])
++        symbols=run('symbols',[toolchain/'arm-none-eabi-nm',elf]).read_text()
++        defined={x.split()[-1] for x in symbols.splitlines() if x.split()}
++        forbidden=[s for s in defined if s.startswith(('hp_','gl_','ge_','sf_','wb_','stm32_runtime_','demo_runtime_')) or s in ('hc_step','HAL_TIM_PWM_Start','HAL_TIM_Encoder_Start')]
++        assert not forbidden,forbidden
++        assert 'g_icr_stm32' in defined and 'icr_receive' in defined
++        result['forbidden_linked_symbols']=forbidden;result['artifacts']=[]
++        artifacts=folder/'artifacts';artifacts.mkdir()
++        for f in [elf,elf.with_suffix('.bin'),elf.with_suffix('.map')]:
++            q=artifacts/f.name;shutil.copy2(f,q);result['artifacts'].append({'path':str(q.relative_to(ROOT)),'bytes':q.stat().st_size,'sha256':sha(q)})
++        result['build_directory']=str(out)
++        result['compiler_warnings']=[line for line in log.read_text().splitlines() if 'warning:' in line or 'error:' in line]
++        assert all(sha(ROOT/n)==h for n,h in result['source_before_build'].items())
++    else:
++        board=args.build;app=ROOT/('firmware/esp32_'+board);out=app/'build'/('icr_freshness_intent_'+folder.name);out.mkdir(exist_ok=False)
++        prior=json.loads((ROOT/'docs/testing/evidence/B1_ICR/software/final_manifest_v2.json').read_text())['records'][board]
++        old_config=ROOT/next(a['path'] for a in prior['artifacts'] if a['path'].endswith('/sdkconfig'));config=out/'sdkconfig';shutil.copy2(old_config,config)
++        result['input_config_sha256']=sha(config);result['source_before_build']={n:sha(ROOT/n) for n in json.loads((BASE/'preservation_before.json').read_text())['source_before'] if n.startswith('firmware/')};save()
++        idf=Path.home()/'esp/esp-idf';defaults=';'.join(map(str,[app/'sdkconfig.defaults',app/'sdkconfig.icr_b1']))
++        log=run('build',['bash','-c','source "$1/export.sh" >/dev/null && shift && exec "$@"','icr-freshness-intent-idf',idf,'idf.py','-C',app,'-B',out,'-DSDKCONFIG='+str(config),'-DSDKCONFIG_DEFAULTS='+defaults,'-DIDF_TARGET=esp32','build'])
++        elf=next(out.glob('*.elf'));nm=next((Path.home()/'.espressif/tools/xtensa-esp-elf').glob('*/xtensa-esp-elf/bin/xtensa-esp32-elf-nm'))
++        symbols=run('symbols',[nm,elf]).read_text();defined={x.split()[-1] for x in symbols.splitlines() if x.split()}
++        forbidden=[s for s in defined if s.startswith(('hp_','gl_','ge_','sf_','wb_','stm32_runtime_','demo_runtime_')) or s in ('rc_init','rc_receive','rc_prepare','rc_commit','hc_step','br_poll')];result['forbidden_linked_symbols']=forbidden
++        assert not forbidden,forbidden
++        if board=='bridge':assert 'g_icr_bridge_fault' in defined
++        text=config.read_text();assert 'CONFIG_ICR_ENABLED=y' in text and 'CONFIG_RF_POLICY_ENABLED=y' in text
++        result['config_values']={line.split('=',1)[0]:line.split('=',1)[1] for line in text.splitlines() if line.startswith(('CONFIG_ICR','CONFIG_RF_','CONFIG_HAND_','CONFIG_BRIDGE_','CONFIG_IDF_TARGET=','CONFIG_FREERTOS_HZ=')) and '=' in line}
++        files=[elf,elf.with_suffix('.bin'),elf.with_suffix('.map'),config,out/'config/sdkconfig.h',out/'flasher_args.json',out/'bootloader/bootloader.bin',out/'partition_table/partition-table.bin']
++        artifacts=folder/'artifacts';artifacts.mkdir();result['artifacts']=[]
++        for f in files:
++            q=artifacts/str(f.relative_to(out)).replace('/','__');shutil.copy2(f,q);result['artifacts'].append({'path':str(q.relative_to(ROOT)),'bytes':q.stat().st_size,'sha256':sha(q)})
++        result['build_directory']=str(out.relative_to(ROOT));result['compiler_warnings']=[line for line in log.read_text().splitlines() if 'warning:' in line or 'error:' in line]
++        assert all(sha(ROOT/n)==h for n,h in result['source_before_build'].items())
++    result['status']='PASS';save();print('RESULT',folder.relative_to(ROOT),'PASS',flush=True)
++if __name__=='__main__':main()

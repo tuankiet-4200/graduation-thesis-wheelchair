@@ -14,11 +14,29 @@ Main components:
 - ESP32 #2: ESP-NOW receiver and UART bridge.
 - PC: future voice recognition using Whisper/whisper.cpp.
 
-The current focus is firmware development and testing
-without physical motors.
+B1 has operator-accepted Conditional Hardware PASS — Core Hand Control (VM-OFF).
+Next is B2 Hand Motor Integration — SOFTWARE-ONLY; not implemented by closeout.
+B1 motor output remains permanently inhibited; no full B1/powered safety PASS. Historical motor/encoder bench
+results remain valid only within their recorded scope.
 
 Read PROJECT_STATUS.md for the latest confirmed status.
 Do not assume that planned features are implemented.
+
+## Current approved architecture — 11/12/2026
+
+Integrated Control Runtime (ICR), Option B, is the active architecture on
+`develop`. `feature/demo-runtime` preserves the pre-transition M9 checkpoint;
+`main` retains development history. Read docs/architecture/ICR_B1.md and
+PROJECT_STATUS.md. Grant per REPORT, Atomic Closure, RX Clean Barrier and
+Work Budget are not constraints on the ICR path; preserve their historical
+source/evidence/profiles. Do not resume M2-D1 diagnostics or flash M2-D1.
+B1 is communication/Safety only, HAND only, no real motion or mock sensor
+CLEAR authorizing motors. Protocol v2 implementation was authorized for B1;
+further incompatible protocol changes still need operator approval.
+Operator authorizes a local B1 checkpoint; no remote push. Read
+docs/testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md for scope and known limitations.
+MOTOR-STARTUP-01 remains OPEN; essential missing active Bridge/STM32 reset-safety
+tests must be completed in B2 VM-OFF before powered testing.
 
 ## 2. Source of Truth
 
@@ -143,7 +161,9 @@ Do not claim physical safety based only on simulation.
 
 ## 10. Current Hardware Limitations
 
-Motor and encoder hardware has not yet been integrated.
+Motor/encoder hardware has historical bench integration results documented
+in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path;
+B1 does not activate PWM/STBY. Do not generalize bench results to the model.
 
 Allowed:
 - Mock commands.
@@ -154,8 +174,8 @@ Allowed:
 - Communication tests on available boards.
 
 Not allowed:
-- Claiming motor control is hardware-tested.
-- Claiming encoder readings are verified.
+- Claiming ICR motor control is hardware-tested.
+- Claiming encoder verification beyond the recorded historical bench scope.
 - Claiming PI tuning is complete.
 - Inventing experimental measurements.
 
@@ -218,3 +238,15 @@ Symptom -> Hypothesis -> Check -> Result ->
 Conclusion -> Fix.
 
 Do not report a hypothesis as a confirmed root cause.
+
+## 14. Operator-led hardware workflow — B2 onward
+
+Default workflow is SOFTWARE-ONLY implementation/relevant host tests/firmware build/
+bounded hardware scripts and runbook, then STOP. Commands must work from a fresh
+terminal with exact cwd/environment/parameters, expected results and stop conditions.
+Operator + ChatGPT run hardware tests; scripts save raw evidence, identities,
+timestamps/results without continuous agent monitoring. Codex does not coordinate
+realtime hardware captures by default. No firmware correction during hardware tests.
+Codex receives the report/evidence for offline verification/status closeout; any
+correction is a separate software task. Explicit future operator instructions may
+change this default. See docs/testing/OPERATOR_LED_HARDWARE_WORKFLOW.md.

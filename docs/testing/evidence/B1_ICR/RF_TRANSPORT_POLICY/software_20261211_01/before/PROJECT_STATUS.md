@@ -1,0 +1,1772 @@
+# GRADUATION THESIS — PROJECT STATUS
+
+**Last updated:** 11/12/2026
+**Last confirmed schedule:** Week 10/17 (11/11/2026)  
+**Current checkpoint — corrected B1 hardware retest (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, blocked before functional input.**
+Corrected Hand769840/Bridge757568 flashed once each, write hashes/boot ELF prefixes
+match accepted correction. STM32 retained: HOTPLUG9824-byte readback matches
+2632ab35...fad9acba, no STM32 reset/flash. Operator VM-OFF/wiring/Neutral/released
+confirmed once. Hand calibration/Neutral PASS; no stable corrected-pair baseline.
+Bridge FIRST_FAULT reason9 RF_LINK: ticket26 STATUS start/submit1311ms, return1312,
+timeout1361 (50ms), queue0/waiting1, last callback ticket25 at1272; RF overflow/
+badcb/senderr/badlen/stale0, owner pollgap1/max3ms. Current callback-deadline
+condition differs from the fixed timely-callback49/owner50 case. Low-level reason
+for missing/late callback remains unconfirmed; old hardware cause not retroactively
+resolved. STM32 receives LINK_FAULT with current Bridge ID, remains inhibited.
+Preparation UART counter35→2771/parse0→5; after captured boot counters/RX freeze,
+not a healthy baseline. Current Hand ID0; cumulative accepted values are history.
+No gesture/K0/loss/reset/reconnect trials; lifetime starts0/stops0, recoveries1 is
+old session history. STBY register/input LOW, TIM4 clock OFF, no unexpected auth.
+No source edit/rebuild/candidate or retries; captures closed, evidence preserved,
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Retest closeout / frozen first-fault](docs/testing/B1_ICR_HARDWARE_RETEST_CLOSEOUT.md).
+Next single step: separate SOFTWARE-ONLY investigation of RF callback ticket26/
+reason9 from this evidence. No B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous software checkpoint — B1 ICR LINK_FAULT correction (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE RETESTED.**
+Confirmed software bug: timely RF callback49ms already queued, owner poll50ms
+incorrectly latched timeout before FIFO consumption. ICR-only fix honors matching
+callback timestamp without changing50ms deadline, ownership validation, STOP or
+command freshness. Real timeout/event loss/duplicate/ticket errors still fault.
+Original hardware LINK_FAULT's exact Bridge cause remains UNCONFIRMED because
+old firmware/logs lack first-cause data. Bridge production correction now records
+one first-fault reason/RF snapshot, logs only after safe-off notification TX or
+200ms watchdog bound if UART cannot send. No diagnostic profile/candidate chain.
+Host normal+ASan/UBSan PASS: ICR11 groups, actual STM32/RF adapters, actual Bridge
+entry15 cases and legacy Hand/RF regression. Second K0 when READY does not renew
+session or authorize movement; operator's2-press correction retained.
+Hand/Bridge rebuilt separately with identical configs; STM32 dependency hashes
+unchanged,9824-byte initial image retained. No board/serial/ST-LINK/flash/reset or
+operator action in this software phase. Initial B1/hardware/M9 evidence preserved;
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Root-cause certainty / correction / identities / retest plan](docs/testing/B1_ICR_LINK_FAULT_RESOLUTION.md).
+Next single step: operator/ChatGPT review software correction before separate
+VM-OFF retest. Hardware B1 acceptance still FAIL; no B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous hardware checkpoint — B1 ICR (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, stopped before Hand functional trials.**
+Three selected B1 images flashed once; ESP write hashes/boot identities match,
+STM32 BIN9824bytes readback matches2632ab35...fad9acba. VM physically disconnected.
+Hand calibrated Neutral; baseline4693ms received233 command updates with no new
+UART/parser/overflow errors. Startup/console window had35 UART notifications.
+K0 cleared initial TRANSPORT latch once and returned READY without START.
+**Operator correction: K0 was physically pressed TWICE**; sampled HELD→RELEASED→HELD
+agrees, while recoveries remains1. This is not proof of a one-press test or cause
+of the later fault. Before functional instructions, TRANSPORT fault recurred;
+latest validated packet LINK_FAULT(type5) from Bridge. Cause inside Bridge not
+confirmed. Final starts0/stops0/authorization0/inhibit1, STBY register/input LOW,
+TIM4 clock OFF; no waveform/physical STOP or powered safety claim.
+Four directions/dead-man/STOP/loss/reset/reconnect hardware trials NOT RUN.
+No firmware source edits/rebuild/new candidate/K0 retry after failure; captures
+closed.6015 historical files and B1 artifacts/manifests/source hashes preserved;
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Hardware closeout / corrected K0 record](docs/testing/B1_ICR_HARDWARE_CLOSEOUT.md).
+Next single step: operator/ChatGPT review LINK_FAULT evidence before any separate
+correction task; no B2. MOTOR-STARTUP-01 remains OPEN.
+
+**Previous software checkpoint — ICR B1 (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE TESTED.**
+Operator approved Integrated Control Runtime (Option B). Active branch `develop`;
+M9 preservation checkpoint `277d4c2808ea805b6dc410d36273b3fb15e14f79` remains on
+`feature/demo-runtime`; no implementation commit or remote push.
+Hand MPU6050/button → ESP-NOW → Bridge UART2 → STM32 independent ICR profile.
+Protocol v2, session handshake, sequence/freshness, sticky STOP, no-auto-resume,
+small Safety FSM and local K0 recovery. HAND only, permanent output inhibit;
+no PWM/STBY activation, no simulated obstacle CLEAR authority.
+Grant per REPORT/Epoch/Atomic Closure/RX Clean Barrier/Work Budget/M2 diagnostics
+are superseded for this path; do not flash M2-D1 or continue old-architecture debug.
+Historical results and limitations remain unchanged below.
+[ICR architecture](docs/architecture/ICR_B1.md) ·
+[B1 software closeout/results/identities](docs/testing/B1_ICR_SOFTWARE_CLOSEOUT.md) ·
+[future VM-OFF runbook](docs/testing/B1_ICR_HARDWARE_RUNBOOK.md).
+MOTOR-STARTUP-01, real obstacle hardware, powered/model integration and Voice
+end-to-end remain open. Next step: operator/ChatGPT review this software result
+before a separate VM-OFF hardware task. No hardware action in this task.
+
+**Previous checkpoint — historical M9:** **M9 M2 closure diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; no functional correction; hardware blocker still OPEN**.
+[M2 software closeout / reproduction / final diagnostic identities](docs/testing/M9_M2_BLOCKED_SOFTWARE_CLOSEOUT.md).
+ACK recovery clears blocked at144425; episode144535 is new. GL physical clean
+retirement does not atomically publish M2; guard10ms predates Work Budget.
+Archived D1 host reproduction with forced CLOCK_RETRY gives exact M2age11ms/
+physicalage3ms/ring1/parser27; normal closure reaches ARM_GATE. This is not proof
+of the MCU retry reason: old frozen evidence lacks post-ACK candidate/RC history.
+No policy/guard fix justified. M9-only read-only post-ACK episode/RC diagnostics
+prepared, original ACK80ms/RX32/Safety safe-points/4max5/STOP/Grant unchanged.
+New reproducer30 runs, ACK144, candidateON Demo60 and related normal+san suites
+PASS; one final isolated M9 build0errors/0warnings. Four critical object bodies
+byte-identical ACK D1. Final BIN33500bytes SHA4532bde4...8802de8; NOT FLASHED.
+2038 protected hashes/23 old configs/all old archive verifiers preserved; no
+board/serial/ST-LINK/reset/flash/operator action, no stage/commit/push,index empty.
+Next proposed single step: review then separate M2-D1 VM-OFF hardware diagnostic,
+not Motion integration. D2/startup framing/DWT/MOTOR-STARTUP-01 remain OPEN.
+
+**Previous hardware checkpoint:** **M9 ACK D1 hardware — ACK eligible/recovery COMMIT PASS to WAIT_NEUTRAL; subsequent M2 RX_BACKLOG blocks continuation; ARM_GATE NOT VERIFIED**.
+[D1 hardware closeout / frozen snapshots](docs/testing/M9_ACK_D1_HARDWARE_CLOSEOUT.md).
+One D1 flash/readback32368bytes matches a3b80710...0da161. Operator VM/wiring/
+power/Neutral/released buttons confirmed once; consoles open once. Baseline
+REPORT/Grant progress with HAL/recovery0. One K0 press/release:debounced/M2edge
+144424ms,mask0,basis_at144390/age34ms,prepare+commit144425ms,WAIT_NEUTRAL,
+epoch0250ee92f3bcf7f2→f3. No retry/cancel/API rejection; frozen double-read equal.
+Then first M2 RX_BACKLOG capture144546ms,blocked_at144535/age11ms versus current
+physical episode144543/age3ms,ring1/parser27. StateFAULT_LATCHED/RX_BACKLOG,
+epochf4; physical backlog counter/capture0 and UART recovery/HAL0. ACK80ms did
+not reject this D1 attempt; original V5 exact edge still unknown. Underlying
+M2 closure/blocked progress cause not established; no claim of durable ARM_GATE.
+Final HALmax5/TIMEBASE0,DWTmax79285/over-max0,inhibited/unarmed/outputs0.
+No Hand ARM/retry or code/build/new candidate. Captures closed;209 source/2035
+protected hashes/23profiles and all old manifests preserved,index empty,no
+stage/commit/push. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. One proposed
+next step: separate software-only M2 blocked/atomic closure reproduction after
+successful ACK,not Motion integration.
+
+**Previous software checkpoint:** **M9 ACK diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
+[ACK software closeout / diagnostic identities / hardware plan](docs/testing/M9_ACK_SOFTWARE_CLOSEOUT.md).
+V5 exact edge cause remains unconfirmed; no functional policy correction.
+Neutral basis is committed Grant issued_at,not staged/arrival/commit-now;80ms
+freshness already exists in M2. Host reproduces stale176 rejection despite fresh
+staging,valid recovery,STOP/session cancellation and expiry across commit retry.
+20normal-stream press phases recover in controlled host model,no auto-arm.
+Opt-in SF_ACK_DIAGNOSTICS only in M9:552-byte frozen edge/reject/prepare/retry/
+terminal/API-refusal snapshots plus debounced K0/staged-vs-committed anchors.
+6 related suites normal+ASan/UBSan and one isolated M9 D1 build PASS0errors/0warnings.
+32 feature-OFF ARM Safety text sections and2 atomic validate/publish functions
+even ON match V5; RX32/safe-points/4max5/80ms/Grant/STOP/HAL/main unchanged.
+D1 BIN a3b80710...0da161,32368bytes; no board/serial/ST-LINK/reset/flash/operator
+actions. V5 artifacts/evidence and2032 protected hashes/23old profiles preserved;
+209 D1 inputs archived,index empty,no stage/commit/push. Hardware root/ACK success
+not claimed. D2/startup framing/DWT/MOTOR-STARTUP-01 OPEN. Stop software phase;
+one proposed next step: separate VM-OFF D1 hardware diagnostic with one K0 edge.
+
+**Previous checkpoint:** **M9 V5 functional retest — FAIL: one K0 input delivered, ACK recovery/ARM_GATE not achieved; stopped before Hand ARM**.
+[Functional retest closeout / raw evidence](docs/testing/M9_V5_FUNCTIONAL_RETEST_CLOSEOUT.md).
+Same V5 readback verified; consoles opened once/cal1Neutral/stable delta baseline.
+K0 presses1/releases1/API level deliveries2,rejected_context0.203 live samples
+allFAULT_LATCHED/GUARD,PROBE,command0,unarmed,epoch7b6a9b8377b291c5 unchanged;
+no committed recovery observed. No Hand press or ACK retry. Basis age~176ms in
+first held sample is an eligibility clue, not exact edge/rejection proof; next
+software-only review must distinguish gating from candidate/closure cancellation.
+Baseline→final REPORT+3710/Grant+5155,deltaHAL/recovery/TXfail/rejectedREPORT0;
+TIMEBASE/backlog/overflow0. Inhibited1/outputs0; HALmax5,DWTmax80735/over-max7
+unchanged and OPEN. ARM/RUN/four directions/bothSTOP/link-loss/reconnect NOT RUN.
+No firmware edit/build/V6/flash/reset; captures closed,old manifests/205 source/
+2029 protected hashes preserved,index empty. D2/startup framing/DWT/MOTOR-STARTUP-01
+OPEN. One proposed next step: separate software-only ACK eligibility/clean-cut/
+commit review using this evidence; no Motion integration yet.
+
+**Previous checkpoint:** **M9 V5 UART diagnostic — configurations/identities and observed steady REPORT link verified; boot-correlated FE electrical root cause OPEN**.
+[UART diagnostic closeout / raw evidence](docs/testing/M9_UART_LINK_DIAGNOSTIC.md).
+Same V5 readback c0a96544...89be6ea, no firmware edit/build/flash/V6. Console UART0
+and Bridge UART2 independently1152008N1; actual STM32 HSI/PCLK1 nominal16MHz,
+BRR0x8B,AF7/OVER16 correct. MAC/digest prefixes identify Hand/Bridge at stable
+by-paths; ttyUSB numbering changed after reconnect. Initial Hand cal0/POSE at
+reference-70.5deg explains REPORT0. Authorized power/contact/Neutral preparation
+restores cal1/Neutral; operator confirms missing STM32 logic power during failed
+SWD reads, then powers it and same SWD4MHz works. No firmware/debug-auth diagnosis
+from unpowered target. Console-open/ESP boot window adds50 HAL notifications/
+25 RX_HW recoveries; subsequent20385ms planned steady window adds765 REPORT/
+951 Grant with0 new errors/recovery. From post-startup to final129625ms counters
+stay50/25,REPORT+4963/Grant+6051; exact electrical/control-line trigger unproven.
+One INVALID/DWELL among42 steady classifier records; not all-Neutral continuity.
+Final HALmax5/TIMEBASE0/backlog0/overflow0,inhibited/unarmed/outputs0; DWTmax80523/
+over-max6 remains OPEN. No ACK/ARM/RUN/direction/STOP functional verification.
+Old manifests/205 source/2029 protected hashes preserved,index empty,captures
+closed. D2/MOTOR-STARTUP-01/DWT OPEN. One proposed next task: functional V5 VM-OFF
+with console/calibration settled before UART baseline/local ACK; not started here.
+
+**Previous checkpoint:** **M9 V5 functional integration VM-OFF — PRECONDITION FAIL / BLOCKED: UART FE/RX_HW recovery; stopped before ACK/ARM**.
+[Operator-approved decision / functional test record](docs/testing/M9_V5_FUNCTIONAL_INTEGRATION.md).
+Current V5 readback30996 bytes matches accepted c0a96544...89be6ea; no flash/reset.
+At ticks112555→136337, HAL error notifications1900→1950(last4/FE), recovery950→975,
+RX_HW causes+25, HELLO+224/Grant TC+1098,REPORT0. App active faults0 but latched
+state5/GUARD persists; epoch changes with recovery. Backlog/overflow/TIMEBASE0;
+HAL max5,DWT max78621/over-max0,inhibited/unarmed/outputs0. ESP console captures
+undecodable at115200; live Hand/Bridge identity/calibration/fresh Neutral not
+confirmed. Functional ACK/ARM/RUN/directions/both STOP/link-loss tests NOT RUN.
+No code/build/V6/reset/ACK retry; raw captures closed, all old manifests/205
+source hashes/2029 protected files preserved,index empty. One proposed next step:
+separate focused UART link/baud/clock/signal verification with existing V5.
+
+**Decision retained:**
+Recommendation A approved11/12: keep V5, allow functional ACK/ARM/RUN/directions/
+STOP/reconnect testing with VM physically disconnected and backend inhibited.
+Historical Test A remains FAIL; DWT timing limitation OPEN. No deadline/guard
+change, no powered motor acceptance. No mandatory repeat60s Test A; firmware
+TIMEBASE/backlog/unexpected recovery and authorization/output/STOP violations
+still stop affected testing. No firmware edits/rebuild/V6 or timing optimization.
+
+**Previous hardware checkpoint:** **M9 V5 hardware-only — FLASHED / IDENTITY VERIFIED; Test A FAIL — DWT Safety timing acceptance; no TIMEBASE observed**.
+[V5 hardware closeout / raw evidence](docs/testing/M9_V5_HARDWARE_CLOSEOUT.md).
+One STM32 V5 flash/readback30996 bytes matches accepted BIN SHA c0a96544...89be6ea.
+Hand/Bridge runtime identities match retained images; no ESP flash/intentional reset.
+REPORT327→2349 and Grant472→3291 across60641ms firmware; backlog/recovery/HAL/
+overflow0,high-water29. HAL maxSafety5ms,timefault0/missed0/first-deadline invalid,
+but DWT max81064 cycles at configured16MHz=5.0665ms,over-max1 at tick71153;
+runbook requires over-max0. Final passive evidence count2, same maximum; no
+TIMEBASE latch. Exact causative path/event timestamp unknown; sparse live SWD
+reads are non-atomic and may perturb execution. One INVALID/ACCEL among121
+classifier records, otherwise Neutral/cal1; no continuous all-Neutral acceptance.
+All9 snapshots inhibited/unarmed/outputs0,ACK0. Test B ACK/ARM/RUN/directions/
+release-STOP/link-loss NOT RUN. Captures closed; no source edit/rebuild/V6 or
+reset/ACK retry.205 source/2029 protected files,23 historical profiles and old
+archive manifests preserved. Index empty; no stage/commit/push. D2 and
+MOTOR-STARTUP-01 OPEN; no motor/Motion/M8/PI/startup changes. Stop for review;
+one proposed next step is a separate software-only review of V5 timing evidence.
+
+**Previous software checkpoint:** **M9 Safety timing V5 — IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED at software closeout**.
+[V5 software closeout / identities / timing assessment](docs/testing/M9_SAFETY_TIMING_SOFTWARE_CLOSEOUT.md).
+M9-only opt-in keeps RX32/one closing candidate, adds real Runtime safe-points
+before8-byte work groups/closing decode; no callbacks on empty RX, at most5/poll.
+Safety remains nominal4/max5ms; no fake Safety anchor, WB or deadline extension.
+Synthetic workload reproduces V4-like6ms crossing with feature OFF and max4ms
+with V5; genuine long units/slow dispatch still TIMEBASE, sustained RX still
+backlog.7 relevant suites normal+ASan/UBSan and isolated V5 build0errors/0warnings
+PASS. Phase/byte-offset first-deadline breadcrumbs added; physical source of
+V4's2.392ms gap is not proven. V5 has no MCU timing/hardware acceptance yet.
+23 historical profile blocks,2029 protected files and V2/V3/V4 evidence preserved;
+no board/serial/ST-LINK/reset/flash or operator hardware requests in this task.
+Runtime Foundation/HAL/IRQ/main/D2 bodies unchanged. D2/MOTOR-STARTUP-01 OPEN;
+no Motion/M8/PI/startup changes. Index empty, no stage/commit/push. Stop for review
+before a separate V5 VM-OFF hardware retest.
+
+**Previous hardware checkpoint:** **M9 V4 hardware-only — FLASHED / IDENTITY VERIFIED; TEST A FAIL — TIMEBASE**.
+[Hardware closeout / raw evidence](docs/testing/M9_V4_HARDWARE_CLOSEOUT.md).
+One STM32 V4 flash verified;30812-byte flash readback exactly matches accepted
+BIN SHA6155bca3...ce31510. Hand app digest verified/unchanged, one neutral
+calibration boot; Bridge runtime identity matches previous control image.
+Boot tick146 inhibited/unarmed/outputs0. First deadline at10709ms vs previous
+Safety10703:6ms >5ms, RT_TIME_DEADLINE16; observed at tick40943 with active
+TIMEBASE16+GUARD32,epoch0,inhibited1/output0. Real328 staged REPORT/472 Grant TC,
+backlog/recovery/HAL/overflow0,high-water25 within limited window; no60s valid
+REPORT acceptance. Test B ACK/ARM/RUN/directions/release-STOP/link-loss NOT RUN.
+Stopped before authorization; no source fix/rebuild/V5/reset-or-ACK retry.
+Captures closed;204 source hashes,2026 protected files and old evidence manifests
+preserved; index empty, no stage/commit/push. Next proposed single step: review
+the V4 first-deadline episode in a separate software-only task, not started here.
+MOTOR-STARTUP-01 and D2 remain OPEN; no motor/Motion/M8/PI/startup changes.
+
+**Previous software checkpoint:** **M9 RX32 software candidate — IMPLEMENTED / HOST TESTED / BUILT**.
+[Software closeout / identities / next hardware plan](docs/testing/M9_RX_BACKLOG_SOFTWARE_CLOSEOUT.md).
+M9_Comm_Physical alone selects bounded32 bytes/one closing candidate; historical
+profiles retain8. Seven relevant suites PASS normal+ASan/UBSan;8-vs32 matrix
+reproduces backlog at2ms/jitter with8 and closes with32; genuine unclosed stream
+still faults. No WB, protocol, Safety, cadence or D2 recovery change. One isolated
+V4 build0errors/0warnings, not flashed or hardware-tested.23 old profile blocks
+and2026 protected artifact/config/metadata hashes preserved. Software-only phase
+has no new board access, reset/flash or physical-input requests; captures closed.
+Earlier mixed-phase V2 captures backlog with HAL0/overflow0; V3 slice32 experiment
+records Safety6ms/TIMEBASE before any REPORT, so MCU timing acceptance remains
+OPEN. V4 does not establish hardware RX_BACKLOG resolution or full ACK/ARM/RUN.
+D2 and MOTOR-STARTUP-01 remain OPEN; no Motion/M8/PI/startup changes. Index empty;
+no stage/commit/push. Stop for operator review before a separate hardware task.
+
+**Previous closed hardware checkpoint:** **M9 Three-board hardware — PARTIAL; RX_BACKLOG blocks full authorization**.
+[Hardware closeout/raw evidence](docs/testing/M9_THREE_BOARD_HARDWARE_CLOSEOUT.md).
+Accepted3 firmware artifacts/configs/203 source hashes matched; flashed and tool-
+verified on MAC-identified Hand/Bridge and ST-LINK-identified STM32, no rebuild.
+Operator confirms VM disconnected/UART wiring; GPIO27 and K0/PE4 each measured
+released3.2V/pressed0V. Real MPU calibration/neutral REPORT and bidirectional
+HELLO/GRANT/RF/UART counter progress observed. Physical K0 clear reaches WAIT_NEUTRAL
+at tick1414172ms, followed by FAULT_LATCHED/RX_BACKLOG at next sample1414423ms;
+251ms is sample spacing, not measured response latency.1060 live samples retain
+inhibited1/motor_enabled0/setpoints0; no ARM/RUN or full motion-control PASS.
+Four-direction control, active release-STOP and dedicated held-boot/reconnect
+tests remain unverified. Final FAULT_LATCHED/RX_BACKLOG, GUARD32,unarmed/inhibited.
+Operator chose evidence-only closeout with current firmware; no source/profile
+fix, rebuild, further flash, stage/commit/push. Captures closed.
+[Read-only runtime trace](docs/testing/M9_DEMO_RUNTIME_TRACE.md) confirms
+M9_Comm_Physical inherits simplified Demo_Comm D3.2, with no linked WB engine;
+RX bounded slicing/backlog/recovery remain. No evidence proves D2 BUSY caused
+the M9 backlog. No fix/rebuild/flash authorized in that trace. Any next fix must
+target this actual Demo path before repeating VM-OFF authorization.
+D2 remains OPEN; not established as the cause of every backlog/recovery.
+
+**Previous software checkpoint:** **M9 Physical Hand input / STM32 local ACK — IMPLEMENTED / HOST TESTED / BUILT**;
+[implementation/evidence/three-board runbook](docs/testing/M9_PHYSICAL_INPUT_ACK.md).
+Operator confirms Hand GPIO27 momentary NO active-low and K0/PE4 active-low
+continuity. Both bindings use internal pull-up; external Hand10k not confirmed
+installed, powered input voltages remain hardware-test pending. NEED_RELEASE /
+RELEASED / HELD,20ms qualification, first raw HIGH stops immediately; current-Grant
+ARM edge cannot migrate to another Grant/session. PE4 polling is main-only through
+existing ACK API in isolated `M9_Comm_Physical`, with permanent output inhibition.
+13 focused suites normal+ASan/UBSan PASS; Hand/Bridge ESP-IDF5.4.1 builds and one
+isolated STM32 communication build PASS.23 old XML configuration blocks and2005
+artifact/config files remain unchanged. No flash/reset, hardware or motor test.
+Next: operator three-board VM-OFF input/authorization/STOP/recovery verification.
+ACK during active Grant can cause existing UART cancellation/recovery/session GUARD;
+held ACK is never retried automatically. D2/RX_BACKLOG stability remains open.
+
+**Previous M9 software checkpoint:** Hand control input / RF profiles,
+[original report](docs/testing/M9_HAND_CONTROL_INPUT_RF.md), before physical binding.
+Real MPU6050/classifier feeds existing Hand Policy through a separate synchronized
+mailbox with post-Grant acquisition and session-neutral barriers. New isolated
+Hand/Bridge `sdkconfig.m9_hand_control` profiles use existing fixed-channel6 RF
+policy and confirmed peer/UART mapping; AP/UDP/observation are OFF.11 focused host
+suites PASS normal+ASan/UBSan; new adapter8groups/808checks per mode; both ESP-IDF5.4.1
+esp32 builds exit0. That earlier profile keeps ARM/enable false; its accepted
+artifacts/evidence remain preserved. New physical-input builds use separate
+`build/m9_physical_inputs` directories and the opt-in button overlay. No STM32
+Motion integration or full RF control Hardware PASS follows from either build.
+
+**Previous checkpoint:** **M8 Software-First — CODE WRITTEN / HOST TESTED**.
+[M8 closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md): portable Sensor Measurement
+and Obstacle Monitor cores complete offline; 14 groups/539 and22 groups/639 checks
+per mode PASS, normal + ASan/UBSan; Motion Monitor16/2600 and Control25/22132
+regressions PASS. Existing source/config hashes still match the recorded evidence;
+closeout does not rerun tests or rebuild STM32. All23 profiles exclude the new cores.
+M8 hardware and Safety/Motion integration remain pending. No soldering iron yet;
+two GY-530 VL53L0X headers remain unsoldered, never powered/I2C-tested. Defer M8
+hardware until the HAND branch is completed and soldering tools are available.
+No mock CLEAR may authorize real motors. M8 is not complete or Hardware PASS.
+
+**Latest closed hardware milestone:** **M7.4 — Conditional Hardware PASS:
+Motion Monitoring & Fault Handling; Motor Startup Reliability Blocker Open.**
+[Primary closeout / MOTOR-STARTUP-01 / M8 handoff](docs/testing/M7_4_MOTION_MONITOR_CLOSEOUT.md),
+[independent verification](docs/testing/evidence/M7_4E_CLOSEOUT/verification.json).
+Offline audit confirms8 unique traces/585records: Stage A5/395 VM-OFF synthetic,
+Stage B3/190 powered real encoders;69 frozen snapshots. All8 traces complete,
+no drops,ACKs verified. Stage A startup/no-motion/mismatch/wrong-direction trips
+440/1100/1321/120ms,global safe-off/latch,4 CLEAR successes and3 STOP-blocked clears
+(selectors2,3,5;no separate selector4 denied test);healthy synthetic left90.45°.
+Stage B FORWARD real dual rotation,RUNNING/confirmed3,active STOP initiated936ms
+from START before2000ms deadline,final positions411/448,RPM0/CCR0/faults0. Right
+startup later than left per operator;strong confirmationA280/B140ms. Two powered
+TURN_LEFT attempts FAIL to start right motor;both STARTUP_FAILURE A at440ms,
+mask1/confirmed2,trip counts+1/−158,global commanded outputs/PI/authority off.
+Peak A duty198‰ then197‰ (second trace independently checked),cap200 unchanged.
+One powered CLEAR succeeds and leaves DISABLED/no auto resume;third powered run
+ends FAULT_LATCHED/ACK3 with no subsequent CLEAR/movement per archive/operator.
+Only startup failure has physical powered fault coverage;other detectors synthetic/
+host. STOP936ms is START-to-STOP initiation,not response latency;software off ticks
+are not electrical/mechanical measurements. No powered pivot completion or ground
+acceptance. Unloaded only,nominal43mm/1400CPR,track≈0.120m operator-measured;source
+capacity/dynamics,BMS thresholds,physical angle,Gen12 and production integration open.
+**MOTOR-STARTUP-01 OPEN:** delayed/failed right starts from M7.2/M7.3 and two current
+pivot failures. Root cause unverified. No gain/cap/440ms threshold/boost changes.
+Resolve before ground/full powered system tests;M8 offline cores are now host-tested,
+while sensor hardware is deferred and M9 HAND logic/communication remains VM-OFF.
+Fuse timeline: no external fuse in M6–M7.3/Stage A;operator confirms installation
+before Stage B,rating/type/coordination still unverified. Raw history retained.
+Latest regression: core/integration/control normal+sanitizers and compiled-C replay
+pass;PI units pass directly,legacy21-profile PI wrapper limitation reported. Two
+M74 isolation checks pin M7.3 baseline and preserve21 accepted profiles+2 additions;
+no firmware rebuild/device/SWD/flash/reset/motor operation in E. Exact tested ELFs/
+BINs and full1554-file local archive preserved;curated8traces/thesisCSV/logs retained.
+Checkpoint authorized by closeout task,focused selective staging only,no push.
+
+**M8.1 hardware update — 10/12/2026, operator-confirmed:** two Stem A-Z GY-530
+VL53L0X modules received, same PCB/pinout; latest operator reading CJVL53LxX V2
+(one character unclear). Six pins
+VCC/GND/SCL/SDA/GPIO1/XSHUT; headers unsoldered, never powered/I2C-tested.
+Front/rear deployment proposed: shared I2C, independent open-drain XSHUT,
+polling, 7-bit addresses0x30/0x31 after default0x29. Electrical topology,
+regulator/pull-ups/XSHUT rail remain UNVERIFIED; auxiliary IC has10 pins, marking
+unreadable/function unknown. Operator confirms STM32_F4VE/F407VET6, PB8/PB9 on
+right J3 and PC4/PC5 on left J2 below PA6/PA7, no visible external wires on these
+four pins. Firmware allocation remains feasible. Reference schematic shares PB8
+with nRF IRQ and PC5 with TFT touch PEN via R17 marked1.5kΩ; socket population,
+actual resistors/loading and electrical continuity still need checking. Published
+header numbers disagree; use board GPIO labels, not assumed numeric positions.
+[M8.1 proposed wiring and verification gates](docs/hardware/CURRENT_HARDWARE_BOM.md#m81--hai-module-vl53l0x-confirmed-hardware-proposed-interface).
+No real distance acquisition or STM32 sensor integration; VM remains physically disconnected.
+
+**Historical C/D pre-hardware readiness phase:** **M7.4C/D — INTEGRATION / HOST / BUILD VERIFIED; awaiting
+operator-assisted hardware verification.**
+[Integration/runbook](docs/testing/M7_4CD_MOTION_FAULT_INTEGRATION.md),
+[software/build evidence](docs/testing/evidence/M7_4CD_INTEGRATION/verification.json).
+Two isolated M74 profiles reuse the approved core/thresholds and M73 pipeline;
+monitor faults inhibit both outputs/CCR/STBY,stop PI,revoke authority and latch
+reason/wheel before further output. Explicit sequenced CLEAR only for qualified
+monitor faults,complete saved trace,fresh stationary200ms and no other source;
+DISABLED after clear,new ARM/START required. VM0 synthetic scenarios1..5 require
+explicit commands;VM1 compiles them out. No boot movement or production integration.
+Targeted normal/sanitizer integration passes:VM0 24390 and VM1 fake-HAL3909 checks,
+plus5 helper tests;approved core/replay,control and previous motion/bench tests pass.
+Both new STM32 profiles build0 errors/0 warnings;all21 previous profile XML/source/
+ioc and original artifacts remain unchanged. No old firmware profile rebuild.
+Version0x70401,status528B,record336B,trace101008B;host adapter6336B. RAM sizing is
+not WCET/peak-stack or physical shutdown proof. Full identities and actual ELF
+symbols retained. No device contact,flash/reset,motor command,stage,commit or push.
+Stage A VM physically OFF: safe boot,four injected faults,latch/clear and healthy
+completion PENDING operator evidence. Stage B powered requires Stage A review,
+reviewed source-protection arrangement and explicit readiness;not authorized yet.
+Operator correction09/12/2026: **no external fuse has ever been installed**,including
+M6–M7.3 trials;planned for full assembly. Incorrect BOM/M7.2 prose corrected,raw
+historical bytes/manifests retained. [Current power gate](docs/hardware/POWER_PROTECTION_STATUS.md).
+Battery supplier protection exists as advertised;discharge-current threshold/response
+and full-path adequacy remain unverified. Install suitable fuse/verify supply before
+loaded/ground motion;M6.3C deviation and source gate remain. No ground/M8/M9 work.
+
+**Previous software phase:** **M7.4B — CODE / HOST / REPLAY VERIFIED.** Not Hardware PASS;
+STM32 integration awaits review/authorization for M7.4C.
+[Core implementation and verification](docs/testing/M7_4B_MOTION_MONITOR_CORE.md),
+[machine summary](docs/testing/evidence/M7_4B_MOTION_MONITOR/verification.json).
+The approved [M7.4A design](docs/design/M7_4_MOTION_FAULT_MONITORING_DESIGN.md) and
+original replay remain unchanged. New isolated pure-C MotionMonitor: four detector
+reasons, per-wheel attribution, global inhibit request, first-fault latch, explicit
+owner-qualified clear/new generation; no output/PI/Grant authority. No runtime wiring.
+16 host scenario groups / 2600 checks per normal/sanitized mode pass, plus actual C
+replay 234 trial/configuration cases / 936 parity checks per mode: 26 independent traces,
+2861 original records. Gen9 A hypothetically trips at 440 ms before its 500 ms historical
+motion deadline (60 ms margin); 21 powered controls do not trip, 19 startup-confirmed,
+two short trials censored. Candidate 500 ms remains unable to detect before termination.
+Startup defaults: 5 RPM / 60 ms + 6 counts / 440 ms; running-loss 2 RPM / 200 ms,
+mismatch 8 RPM / 300 ms
+with 1000 ms grace, wrong-direction −2 RPM / 100 ms + 4 counts; owner stationary
+recovery 200 ms.
+Eight related suites pass normal/sanitizer. All 21 STM32 profiles/ioc remain unchanged;
+no firmware profile rebuild, hardware interaction, flash/reset or motion command.
+Host context 296 B, input 72 B, output 52 B; not target WCET/stack/physical shutdown evidence.
+Slowest healthy startup confirmation 420 ms leaves only 20 ms margin:bench thresholds
+are not loaded/ground approval. Positive hardware running-loss/mismatch/wrong-direction
+validation, Gen9 root cause, Gen12, loaded/source/ground/production assessment remain open.
+Source fuse/main-switch statements in M7.2C-C and M7.3 conflict; current wiring must
+be reconciled before powered approval. Prior evidence/artifacts/IDE metadata preserved.
+No staging, commit or push; stop before M7.4C integration.
+
+**Previous closed milestone:** **M7.3 CLOSED — Conditional Hardware PASS — Unloaded Bench,
+Encoder-derived Motion Verification.** M7.3F checkpoint review approved;checkpoint
+commit authorized. Historical phase reports retain their pre-commit review status.
+[Final verification/readiness](docs/testing/M7_3F_FINAL_VERIFICATION.md),
+[1053-record thesis data](docs/testing/evidence/M7_3F_CLOSURE/timeseries.csv),
+[reproducible metrics](docs/testing/evidence/M7_3F_CLOSURE/verification.json).
+Eleven unique hardware traces:4 VM-OFF/333 records preserved and7 powered/720 records
+across2 MCU boot sessions. P1-G1 verifies500ms deadline shutdown,TIMEOUT5/FAULT7,
+fault512;it is not active-STOP success. Operator VM-disconnected software reset
+recovery24/24 PASS;no external runtime fault-clear command exists. P2-G1..G4 verify
+forward/backward/short pivots with STOP. Full LEFT/RIGHT crossed encoder-derived90°
+automatically at1842/1833ms and settled at+93.2946°/−93.2486°,overshoot3.2946°/3.2486°.
+Each wheel meets50% contribution at crossing/final. Final safety39/39 PASS;trace6
+COMPLETED is preserved despite later live STOPPED,position−56/+93 stable for3005ms.
+Encoder-derived angle is not independently measured physical vehicle orientation;
+physical automatic-stop confirmation has not explicitly been supplied. One full
+trial/direction,no statistical repeatability or ground/loaded accuracy claim.
+A reaches signed5RPM later than B in5/7 trials;startup mismatch/root cause and M7.2
+one-wheel failure remain unresolved. Accepted M7.3 has no early no-motion/startup protection.
+Before ground motion require M7.4 bounded startup/no-motion/mismatch monitoring,
+global shutdown,explicit recovery/rearm and source/loaded assessment. accepted M73 artifacts lack this protection;M74 integration is software/build
+verified only,hardware pending;no ground motion authorized. Effective rolling geometry uncalibrated.
+Powered track0.120m operator-measured;43mm/1400CPR nominal;Logic0.172m synthetic.
+Exact archived Logic/Powered ELF/BINs unchanged;F offline only,no firmware tuning,
+build or hardware commands. Compact evidence plus full local acquisitions retained.
+Production integration,source dynamics,Gen12 and WCET/peak-stack limits remain.
+M7.3 checkpoint committed at `ab0494c6877bf87784436733383d42da0b1ad468`; no push
+authorized. M7.4A design is approved; M7.4B core is host/replay verified, not runtime integrated.
+
+**Previous closed checkpoint (historical M7.2 validation summary):** **M7.2 — Conditional Hardware PASS (Closed-Loop PI Speed
+Control, Single and Dual Motor, Unloaded Bench)**, commit
+`9294c9953d1175d6d5cd53c6bac09caa99a1455a`. M7.2D validation completed before commit.
+No startup reliability, loaded tracking, ground-motion safety or production
+integration acceptance is implied.
+30 host suites pass normal and ASan/UBSan targets (PI additionally
+float-cast-overflow); all 19 STM32 profiles build with zero errors/warnings.
+All 17 pre-existing and both M7.2 loadable images match accepted baselines.
+72 existing ELF/BINs were protected before isolated builds; working originals,
+including exact hardware-tested M6/M7.1/M7.2 identities, remain byte-identical.
+C-A/B/C-C evidence: 22 unique trials, 2330 records, 2387 active-wheel PI updates,
+121 coherent frozen frames. Failed/partial trials and duplicates are preserved.
+**Gen9 dual startup FAIL remains unresolved**: A lacked sustained movement despite
+near-cap effort, faults=0. Successful retries do not prove cause or reliability.
+Gen12 B672 at the trace tail versus B670 in a later capture remains an unexplained
+−2-count change across an unrecorded interval. No measured STOP/mechanical timing
+claim. Kp=4, Ki=10, target magnitude=30 RPM and cap=200 permille remain unchanged.
+Before powered ground motion require startup mitigation, bounded no-motion/mismatch
+monitoring, global shutdown and explicit recovery/rearm plus source/loaded assessment;
+these remain pending. M7.3B+C remains the accepted portable core; M7.3D adds isolated motion profiles
+without M7.4/production integration or ground-motion authorization.
+Historical reports/originals are unchanged. M7.1A's 862 embedded originals verify;
+the optional comparison to their unavailable /tmp duplicate sources cannot pass.
+Scoped archive-local rules expose exactly 668 official C-B/C-C RAM BINs; generic
+build outputs and IDE metadata remain excluded. Final allowlist and index-byte
+proof are recorded in the M7.2D report. No hardware interaction, flash, motor command,
+source/gain/cap/production change, deletion, commit or push during M7.2D.
+M7.1 remains Conditional Hardware PASS; nominal 1400 CPR/43 mm, independent RPM,
+power/current/sag/thermal, STOP latency and initialization/post-termination limits
+remain. Unloaded dual response does not establish loaded or ground acceptance.
+Previous accepted M6.4C checkpoint `a91bf3434a2f7b660902b1b94e584a5b48a686e4` retained.
+**Current design:** dual motor encoders for speed control, wheel odometry and
+Motion Fault Monitor; passive caster. Independent measuring wheel / AS5600 and
+its dedicated I2C/mechanics/discrepancy function are SUPERSEDED.
+M6.4B completed at `fc871e9711a0fcc9b247953cded885fa5541fed0` within its conditional
+VM-OFF simulated-input scope. Source gate and M6.3C deviation remain unchanged.
+
+Current references: [Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md),
+[design decision log](docs/architecture/DESIGN_DECISIONS.md),
+[technical roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md),
+[current hardware/BOM/purchase list](docs/hardware/CURRENT_HARDWARE_BOM.md),
+[requirements comparison](docs/testing/REVIEW_CHANGELOG.md#current-design-traceability).
+
+Checkpoint sources: [V5.3.1 hardware](docs/testing/V5_3_1_DYNAMIC_AP_CHANNEL.md),
+[M6 audit and test procedure](docs/hardware/M6_STM32_MOTOR_BRINGUP_AUDIT.md),
+[M6.1 implementation/bench procedure](docs/testing/M6_1_SINGLE_MOTOR_BENCH.md),
+[M6.2A encoder audit](docs/hardware/M6_2A_ENCODER_BRINGUP_AUDIT.md),
+[M6.2B VM-OFF encoder bench](docs/testing/M6_2B_ENCODER_BENCH.md),
+[M6.3A integrated bench](docs/testing/M6_3A_MOTOR_ENCODER_BENCH.md),
+[M6.3B real encoder signals](docs/testing/M6_3B_REAL_ENCODER_SIGNALS.md),
+[M6.3C powered integration bench](docs/testing/M6_3C_POWERED_MOTOR_ENCODER_BENCH.md),
+[M6.4 audit](docs/hardware/M6_4_DUAL_MOTOR_ENCODER_AUDIT.md),
+[M6.4A dual bench](docs/testing/M6_4A_DUAL_MOTOR_ENCODER_BENCH.md),
+[M6.4B hardware checkpoint](docs/testing/M6_4B_DUAL_MOTOR_ENCODER_VM_OFF.md),
+[M6.4B/C runbook](docs/testing/M6_4_HARDWARE_RUNBOOK.md),
+[M6.4C dated progress](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md),
+[M6.4C powered checkpoint](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md),
+[M7.1A calibration bench](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md),
+[M7.1B speed estimation](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md),
+[M7.1C-B powered speed bench and C-A evidence](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md),
+[M7.1 final audit/checkpoint](docs/testing/M7_1_FINAL_AUDIT.md),
+[M7.2A PI core](docs/testing/M7_2A_PI_CONTROLLER_CORE.md),
+[M7.2B PI bench/report](docs/testing/M7_2B_PI_BENCH.md),
+[M7.2B future hardware runbook](docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md),
+[M7.2C-A VM-OFF hardware audit](docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md),
+[M7.2C-B powered single-motor audit](docs/testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md),
+[M7.2C-C dual PI/startup-limitation audit](docs/testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md),
+[M7.2D final validation/staged checkpoint](docs/testing/M7_2D_FINAL_VALIDATION.md),
+[M7.2 Git hygiene/inclusion audit](docs/testing/M7_2_GIT_HYGIENE_AUDIT.md),
+[D3.2 three-board mock evidence](tests/demo_runtime/README_D3_2.md).
+Later user-confirmed evidence below supersedes older availability/progress claims
+in historical architecture and milestone reports; their original measurements remain valid
+within their stated scope. The last confirmed schedule above has not been advanced by inference.
+
+## 1. Project
+
+**Topic:** Design of a gesture- and voice-controlled wheelchair model using STM32F407, with monitoring and fault handling.
+
+**Confirmed architecture:**
+
+ESP32 Hand ↔ ESP-NOW ↔ ESP32 Bridge ↔ UART ↔ STM32F407.
+PC Voice ↔ Wi-Fi/UDP ↔ Bridge; HAND/VOICE exclusive mode.
+
+STM32F407 retains final authority over motion permission and motor control.
+
+**Protocol:** Bidirectional Grant/Epoch, Task 01 Revision 2.
+
+**Motion architecture (current design; M7.1 calibration/speed Conditional Hardware PASS; M7.2 Conditional Hardware PASS for single/dual unloaded PI; M7.2 CLOSED at 9294c99; M7.3 isolated STM32 motion/encoder bench conditionally verified; production/M7.4/M8–M10 pending):** Dual Encoder
+Acquisition → Calibration → Speed Estimation → Dual PI → Differential Drive;
+wheel-based odometry and Motion Fault Monitor use the two drive encoders. The
+monitor reports faults into the existing Safety FSM to STOP/inhibit both outputs;
+no automatic resume. STM32/Grant Engine/Command Manager/Safety/protocol retained.
+Wheel odometry is an estimate, not independent body-motion or slip measurement.
+
+**Voice design retained:** English only, forward/backward continuous, no metre
+parameter; angle-based left/right turn default90°, movement confirmation within10s,
+immediate STOP without confirmation. Existing modules unchanged; complete physical
+Voice-to-motion integration remains unverified.
+
+**Superseded scope:** independent measuring wheel, AS5600/magnet/bracket/contact
+pressure mechanism, dedicated I2C accessories and independent discrepancy detection.
+Passive caster/support wheel remains; I2C for other modules remains. Historical
+AS5600 roadmap references in dated sections/reports are preserved as historical,
+not current purchasing/implementation requirements. Original requirements unchanged.
+
+
+## 2. Hardware Status
+
+### Available and confirmed
+
+- 1 STM32F407VET6 board (STM32_F4VE).
+- 2 ESP32 boards.
+- ST-LINK/V2 debugger.
+- Ubuntu 26.04 development environment.
+- STM32CubeIDE and STM32CubeMX installed.
+- 2 GA12-N20 geared DC motors with encoders, nominal 6 V, approximately 300 RPM.
+- 2 wheels and mechanical mounting hardware.
+- 1 TB6612FNG dual motor driver module.
+- LM2596 DC-DC converter.
+- GreatPower 2S1P 2000mAh Li-ion pack, purchased and received.
+- Main power-cut switch installed; USB Logic Analyzer available.
+- Hand MPU6050/GY-521 present per D4.1 hardware evidence; no duplicate purchase.
+- 2 Stem A-Z GY-530 VL53L0X modules received; six-pin headers unsoldered,
+  unpowered and I2C-untested; electrical compatibility still pending M8.1.
+
+**Power measurement confirmed 02/12/2026:** approximately 7 V battery voltage;
+6.8 mA through a 1 kΩ resistive load. Light-load measurement only: it does not
+establish maximum discharge/BMS current or motor startup/stall compatibility.
+On 03/12 the user confirmed one GA12-N20 on TB6612FNG Channel A with nominal5 V
+from LM2596 and VCC3.3 V: forward/reverse movement at20% and automatic pulse stop.
+At that M6.1 checkpoint encoder/motorB were disconnected. Later M6.3C connected
+the real encoder to TIM2 and observed powered counts. M6.4B later verified
+independent simulated TIM2/TIM3 counts with VM and both real AB inputs disconnected;
+at that checkpoint there was no powered motorB or real B encoder acceptance.
+M6.4C07/12 now records real B HIGH3.29V/LOW≈0.01V and dynamic quadrature, then
+B C1/C2→PA6/PA7 TIM3; A remains PA0/PA1 TIM2. Both motors connected to driver,
+VM nominal5V via LM2596, VCC/encoders3.3V, common GND, separate STM32 logic supply.
+A-only powered tests preceded B TIM3 connection; six later combinations used
+both real encoders. These phases do not constitute full chassis integration.
+Dynamic current/rail measurements and overcurrent protection adequacy unverified.
+
+**Battery clarification, user-reported supplier claims:** integrated overcharge,
+overdischarge and short-circuit protection are advertised, not independently
+verified here. Do not describe the battery as completely unprotected. Discharge
+overcurrent protection/threshold and maximum continuous discharge current remain
+unverified. As of07/12 a3A inline fuse near battery positive, main switch and
+470µF/16V near driver VM/GND are reported installed; source confirmation preceded
+powered commands. Fuse coordination and complete motor power-path
+protection adequacy remains unverified; existing source-protection gate stays.
+
+### Not yet available or not confirmed
+
+- DSN6000AUD module: receipt not confirmed; do not assume available.
+- Cell/BMS specifications, motor startup/stall current, LM2596 loaded output and
+  TB6612FNG module current/thermal capability: not verified.
+- Independent emergency-stop/interlock, current protection, wiring/accessory
+  inventory and final power arrangement: not confirmed.
+- Chassis motor mounting now confirmed A RIGHT/B LEFT; passive caster, final
+  geometry/complete chassis readiness and vehicle ground motion remain unverified.
+- Charger and full wiring/connector inventory: unverified; bulk470µF/16V reported
+  installed at bench, not proof of full final hardware inventory; see BOM.
+- Independent measuring wheel/AS5600: removed from current design, not a missing purchase.
+- Obstacle sensor regulator/pull-ups/XSHUT voltage and STM32 header mapping:
+  not verified; sensor possession/quantity now confirmed as two modules.
+
+## 3. Milestone Progress
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| Task 01 — Architecture and Protocol | DRAFT Reviewed | Revision 2 specifications and test plan |
+| M1 — Protocol Core | HOST VERIFIED | 17 host tests PASS, CRC/COBS/codec/parser |
+| M2 — Grant/Epoch and Safety FSM | HOST VERIFIED | 24 host tests PASS |
+| M3.1 — STM32 Target Integration | HARDWARE VERIFIED | Build, flash, LED PA5, debugger safe-state inspection and reset |
+| M3.2A — USART2 Configuration | BUILD VERIFIED | CubeMX configuration and STM32 build |
+| M3.2B — USART2 Adapter | HARDWARE LOOPBACK VERIFIED | Six valid protocol frames verified on STM32 |
+| M3.2C — UART Fault/Recovery | HARDWARE VERIFIED | 13/13 fault tests PASS; peripheral ORE confirmed |
+| M3.3A — RNG & Runtime Foundation | HARDWARE FUNCTIONAL VERIFIED | 4/4 startup tests PASS; UART loopback and CRC regression PASS |
+| M3.3B — Grant Scheduler & UART Integration | SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED | STM32 no-Bridge test PASS; no unauthorized GRANT or motion |
+| M3.3C — Atomic Safety Commit | SOURCE/HOST VERIFIED + SAFE-START HARDWARE VERIFIED | 27 atomic RX host tests PASS; STM32 runtime safe-start PASS with PA2–PA3 loopback, no unauthorized motion |
+| M4.1 — STM32/Bridge UART | FUNCTIONAL HARDWARE PASS / STABILITY PENDING | HELLO/GRANT(PROBE) evidence in dated progress review; later D3.2 still records errors/recoveries |
+| M4.2 / D3.2 — Hand/Bridge/STM32 mock integration | SOURCE/HOST/BUILD VERIFIED; LIMITED HARDWARE COMMUNICATION OBSERVED | Three-board snapshot at 234426 ms; inhibited zero mock outputs; full physical ACK/ARM/RUN recovery not verified |
+| M5 / D4.1 — Hand gesture | HARDWARE EVIDENCE RECORDED | MPU6050/calibration and four-way mapping per Hand D4.1 reports; not motion authorization |
+| D4.2A-R3 — Hand observation / Bridge isolation | CONDITIONAL HARDWARE PASS | 60-second observation and Hand-disconnect evidence; no STM32 UART forwarding or motor |
+| V5.2 — PC UDP inhibited profile | HARDWARE PASS, INHIBITED SCOPE | Prior probe evidence; START/KEEP inhibited, STOP local-only |
+| V5.3.1 — Dynamic AP channel + ESP-NOW + UDP | BASIC COEXISTENCE + HAND POWER-DISCONNECT/OBSERVATION RECOVERY HARDWARE PASS | Two real ESP32s on AP channel 4; counter deltas and five probes; UART_FORWARD=0 |
+| Three-board full Grant/Epoch safety integration (old M6 label) | INCOMPLETE | Communication observed; complete physical authorization/recovery and motor output not demonstrated |
+| M6.1 — One-motor STM32 bench | CONDITIONAL HARDWARE PASS — single-motor bench functionality | User-confirmed VM-enabled build/flash, logical checks, opposite motor directions at20% and automatic stop after pulses; not full Hardware PASS |
+| M6.2A — Encoder audit | AUDIT COMPLETE; PROPOSED HEADER MAP | TIM2 PA0/PA1 for A; supplier specs distinguished from actual signals/calibration |
+| M6.2B — Motor A encoder VM-OFF | CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT | User-operated PA0/PA1 cycles: final count0→4→0 without reset; real encoder disconnected, VM OFF; not real encoder acceptance |
+| M6.3A — Single motor + encoder bench | CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE | Reviewed boot/stationary/quadrature/held STOP/EXPIRED terminal states and continued counts; VM rời, real C1/C2 rời; no powered/PULSE timing claim |
+| M6.3B — Real encoder signals | CONDITIONAL HARDWARE PASS — REAL ENCODER SIGNAL VERIFICATION | User confirms real AB transitions/levels, C1/C2 rời STM32; two PulseView screenshots archived, raw captures/complete logs missing |
+| M6.3C — Powered motor + real encoder | CONDITIONAL HARDWARE PASS — POWERED SINGLE MOTOR + REAL ENCODER INTEGRATION | User real opposite rotations, TIM2 position0→103→0, stationary/post-STOP sampling; source-protection deviation, no power safety claim |
+| M6.4A — Dual motor + dual encoder bench | CODE / HOST / BUILD VERIFIED | Dual TIM4 gate, TIM2 A32bit/TIM3 B16bit, ABI60401; later VM-OFF evidence in M6.4B |
+| M6.4B — Dual VM-OFF bench | CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders | Eight logical command terminal states, independent A/B0→4→0; post-command4/4, final STOP; no real B or dual-power acceptance |
+| M6.4C — Powered dual motor + real encoders | Conditional Hardware PASS | Eight electrical combinations across phases; A-only before B TIM3, six later combinations both real encoders; signed wraps/terminal STOP, not active-motion STOP or full model acceptance |
+| M7.1 — Encoder calibration & speed estimation | CONDITIONAL HARDWARE PASS | M7.1A retained; B host/build; C-A stationary PASS;12 accepted individual C-B trials, active STOP/coasting and final stationary audit PASS; independent RPM/precision CPR and power/latency limits remain |
+| M7.2 | Conditional Hardware PASS — Closed-Loop PI Speed Control, Single and Dual Motor, Unloaded Bench | CLOSED at 9294c995; Gen9 startup failure/Gen12 discrepancy retained; loaded/ground/production unverified |
+| M7.3A | DESIGN REVIEW APPROVED | Baseline design preserved; actual B+C APIs/decisions recorded in appendix |
+| M7.3B+C | CODE/HOST VERIFIED — APPROVED | Four portable modules, normal/sanitizer regressions and Cortex-M4F compile; subsequent isolated integration and hardware scope below |
+| M7.3D | CODE/HOST/BUILD VERIFIED — APPROVED | Two isolated profiles; 21 builds and 19 historical BIN identities preserved |
+| M7.3E-A | VM-OFF Hardware PASS | Stationary feedback/logical motion only; 4 traces/333 records; no physical motion or independent PWM/STBY measurement |
+| M7.3 CLOSED (E/F) | Conditional Hardware PASS — Unloaded Bench, Encoder-derived Motion Verification | 11 traces/1053 records; deadline/reset/STOP/encoder-based90°/final safety verified; physical orientation, startup/root cause and loaded/ground limits retained |
+| M7.4 | CLOSED — Conditional Hardware PASS | Motion Monitoring & Fault Handling; c1a8396, MOTOR-STARTUP-01 OPEN; ground/full powered integration not accepted |
+| M8 software-first | CODE WRITTEN / HOST TESTED | Sensor Measurement + Obstacle Monitor offline cores; [closeout](docs/testing/M8_SOFTWARE_FIRST_CLOSEOUT.md), no hardware/integration PASS |
+| M8.1 | Hardware/interface/pin audit — electrical verification PENDING | Two GY-530 received; proposed shared bus/XSHUT/pins, actual rails/pull-ups/loading unverified |
+| M8.2 | Real distance acquisition — PENDING | Unsoldered/unpowered; no VL53L0X driver or I2C hardware evidence |
+| M8.3 | Obstacle/freshness/fault monitoring — portable core HOST TESTED | Real sensor and system-level validation pending; original milestone not declared complete |
+| M8.4 | STM32 integration — PENDING | No Safety/Motion adapter or profile linkage |
+| M9 | NEXT PRIORITY — HAND integration, VM physically disconnected | Existing partial communication evidence retained; full authorization/recovery integration still pending |
+| M10 | PLANNED | Full system validation after remaining integration/hardware gates |
+| Physical model/chassis motion | HARDWARE NOT RUN | Mounted wheel side/sign observed M7.1A; vehicle forward/backward/pivot mapping not ground-tested; production PI/odometry integration remains open |
+
+## 4. Verified Results
+
+Dated checkpoint narratives below retain results, hashes and acceptance from their
+original sessions. Old AS5600/independent-wheel reservations are **SUPERSEDED** by
+DR-2026-12-04 in section6; they do not describe the active design. Earlier statements
+of hardware not connected are historical; use section2 and M6.4C progress for current wiring.
+
+### Latest checkpoints — evidence boundaries, 02/12/2026
+
+- **V5.3.1 built/flashed/tested by user on two real ESP32s:** Hand STA
+  `38:18:2B:2E:E9:D4`, Bridge STA `38:3E:51:CB:11:DC`; common AP `FPT Telecom`,
+  observed BSSID `20:BE:B4:46:11:59`, channel 4; Hand peer channel 0 follows STA,
+  no fixed channel 4/7 peer setting. Bridge UDP port 8765. No Wi-Fi password stored.
+- **Basic RF coexistence hardware PASS:** real Hand observation (`NEUTRAL`,
+  `status=3`) accepted by Bridge. Within the same test interval, UDP rx/reply
+  48/48 → 80/80 and ESP-NOW accepted 1723 → 1852; UDP bad/send errors 0/0.
+  Five PC inhibited-probe sessions PASS. Counter window is not a per-probe raw capture.
+- **Hand power-disconnect / observation recovery hardware PASS:** Bridge stayed
+  running. Before unplug: accepted 5 → 30, available=1, NEUTRAL. Hand USB unplug:
+  accepted stopped at 31, seq stayed 604, available=0. Reconnect: accepted resumed
+  from 35, sequence restarted/increased in a new Hand session, available returned
+  to 1 with fresh observations. No claim about STM32 Grant/Epoch or motor recovery.
+- `UART_FORWARD=0` throughout; START/KEEP `INHIBITED`, STOP `LOCAL_ONLY`.
+  No STM32 motion authorization or physical actuation demonstrated by V5.3.1.
+- **Open RF limitations:** stale increases; available sometimes fluctuates 0/1
+  while accepted increases; long-run stability, AP/router reconnect and phone
+  hotspot unverified. Repeated/malformed-looking monitor output appeared briefly
+  with `--no-reset`, not in the subsequent run without it; unresolved serial/
+  monitor observation, not a confirmed firmware defect.
+- **Earlier D3.2 hardware snapshot:** three-board UART/Grant traffic observed
+  at 234426 ms, zero mock outputs and output inhibit retained. HAL errors 72,
+  recoveries 349, backlog events 313: not error-free communication or complete
+  physical safety recovery. See linked D3.2 evidence for exact counters/scope.
+- **V5.3.1/M6 audit session preceding M6.1 implementation:** no RF/STM32 firmware edits, no device
+  access/flash. Host protocol, control, stm32_app and demo_runtime suites PASS
+  normal + ASan/UBSan. Existing STM32 Demo_Comm and Profile_Os built in an isolated
+  copy with 0 errors / 0 warnings; these are mock-runtime builds, not motor builds.
+  M6 pin/power/module proposals and all motor hardware tests remain unverified.
+
+### M6.1 implementation checkpoint, 02/12/2026
+
+- Added isolated `M6_Motor_Bench` with HAL TIM4/PD12 and GPIO map from the audit,
+  all board header positions still **PROPOSED / UNVERIFIED**, as reconfirmed by user.
+  USER button pin/polarity unverified; no USER input assigned.
+- Default `M6_BENCH_ALLOW_VM=0` keeps STBY LOW even during signal-only PWM pulses.
+  Local bench-only SWD mailbox requires explicit ENABLE plus a fresh direction,
+  uses 10% PWM/100 ms max pulse, STOP/disable disarm; reset never auto-runs.
+- M6 host tests normal + ASan/UBSan PASS; protocol/control/stm32_app/demo_runtime
+  regressions PASS. M6/Demo_Comm/Profile_Os target builds PASS with 0 errors/0 warnings
+  in an isolated copy. The old profiles' loadable images match pre-M6 audit builds.
+- Existing `.ioc`, Core, M1–M4.2 runtime/FSM/inhibit and RF firmware unchanged.
+  Bench is not production motion authorization or a complete safety integration.
+- No flash, hardware PASS or motor actuation claim. Before any VM: verify headers,
+  default STBY and power/current/protection checks in the linked M6.1 procedure.
+
+### M6.1 Conditional Hardware PASS checkpoint, 03/12/2026
+
+- **User-confirmed hardware:** STM32F407VET6, TB6612FNG Channel A, GA12-N20;
+  battery2S1P → LM2596 nominal5 V → VM; VCC3.3 V. PD0=AIN1, PD1=AIN2,
+  PD2=STBY with external10kΩ pull-down, PD12=TIM4_CH1/AF2/PWMA. MotorB and
+  encoder not connected; board header index/revision mapping not supplied.
+- VM-enabled `M6_Motor_Bench` build (`M6_BENCH_ALLOW_VM=1`) PASS, 0 errors and
+  warnings; user flashed with VM disconnected. Safe boot/reset logical state,
+  powered idle, ENABLE/FORWARD/REVERSE/STOP logical checks and duplicate rejection PASS.
+- STM32CubeProgrammer CLI v2.23.0 HOTPLUG read/write PASS, `tick_ms` advanced
+  between reads. This proves execution between accesses, not zero transient interruption.
+- No movement observed at10%; user changed `M6_DUTY_PERMILLE`100→200, rebuilt/
+  flashed successfully and observed opposite FORWARD/REVERSE rotation and automatic
+  stopping after each pulse. No confirmed cause for the lack of movement at10%.
+- PWM20kHz, PSC0/ARR799, CCR160 during20%, pulse100ms and ENABLE timeout5000ms
+  are **configured/expected**, not instrumentally measured; maximum duty remains20%.
+  LED external removed by user; do not require or infer current LED observations.
+- **Open:** STOP during active powered pulse, actual waveform/duty/pulse duration,
+  motor current/dynamic voltage, startup/stall and protection adequacy, encoder,
+  dual-motor and production safety integration. No full Hardware PASS claim.
+- Checkpoint runs host regressions/builds only; Codex does not flash/connect SWD
+  or trigger motion. The source implementation and updated tests are included in
+  this M6.1 checkpoint; unrelated IDE metadata/old-profile formatting stay uncommitted.
+
+### M6.2 encoder bench checkpoint, 03/12/2026
+
+- **CONDITIONAL HARDWARE PASS — SIMULATED QUADRATURE INPUT**, based on completed
+  user-operated tests, not a real encoder or powered integration PASS. User flashed
+  `M6_Encoder_Bench`, version0x00060201; Codex does not flash or access hardware in
+  this checkpoint task. VM remained OFF, real C1/C2 disconnected and STBY external
+  10kΩ pull-down installed throughout the reported test.
+- Tested-ELF-only symbols: status0x20000160, snapshot0x20000128,
+  snapshot_request0x20000120; resolve symbols again for any other ELF.
+- Initialization: init_state1, raw_count0, position_count0, error0,
+  sample_gap_ms10, position_valid1, motor_disabled1. Two stationary reads gave
+  Δtick1110ms and Δsamples111, observed average10ms/sample; no jitter bound or
+  individual sample timing measurement is established.
+- PA0/PA1 before encoder flash≈0.8–1V; after GPIO_PULLUP firmware≈3.3V.
+  Temporary1kΩ to GND generated sequence11→01→00→10→11: observed final raw/position4.
+  Reverse11→10→00→01→11 without reset: observed final raw/position0. Error0,
+  position_valid1 and motor_disabled1 in both reported tests. Individual edge counts
+  were not observed/measured; final counts support net+4 then−4 only.
+- External encoder pull-ups were unnecessary for this simulated-input test; that
+  does not establish pull-up adequacy with the real encoder. Live SWD status is
+  not atomic, motor_disabled is commanded state, not physical feedback. Real
+  encoder topology/HIGH/transitions/counts per revolution and scope waveforms
+  remain unverified; powered motor/encoder integration is not implemented/tested.
+
+- Added isolated `M6_Encoder_Bench`, TIM2 32bit PA0/PA1 AF1, TI12 x4,
+  PSC0/ARR0xFFFFFFFF, non-inverted inputs, filter0. PA0/PA1 now use provisional
+  GPIO_PULLUP per user request; onboard loading, C1/C2 HIGH/topology/pull-up
+  adequacy remain unverified. TIM2/counter logic and motor isolation unchanged.
+- User reports encoder VCC3.29V; stationary C1/C2 each0.01V both without external
+  pull-up and with10kΩ external pull-up. PA0/PA1 headers are accessible; manual
+  rotation is difficult due to gearbox. These readings do not establish topology,
+  HIGH level or real encoder count functionality. Simulated-input result is above;
+  external STBY10kΩ pull-down remains unchanged. Do not force the gearbox or
+  substitute powered testing; no real encoder hardware PASS.
+- Portable16/32bit modulo delta and int64 position with half-range/overflow
+  rejection;10ms acquisition,100ms software gap guard, errors latch until reset.
+  No1400counts/rev calibration constant, RPM, PI, odometry or powered encoder test.
+- Hard VM-OFF profile: STBY LOW, TIM4 CCR1/CCR2 zero, no movement mailbox or
+  enable/run symbols. Existing M6.1 C/H, Core/.ioc and production runtime unchanged.
+- SWD live/frozen status includes timestamp, error/valid, signed delta/position;
+  dedicated capture request only freezes diagnostics, never motion or zeroing.
+- Host counter and fake-HAL app tests normal +ASan/UBSan PASS; M6.1/protocol/control/
+  stm32_app/demo_runtime regressions PASS. Encoder/Motor/Demo_Comm/Profile_Os builds
+  PASS in an isolated source copy. Simulated hardware evidence is above; real
+  encoder tests remain NOT RUN. See M6.2B report/logs.
+- Pull-up adjustment recheck: encoder host normal+ASan/UBSan60069 counter/490
+  adapter checks, motor regression805 checks per run all PASS. All four profiles
+  rebuilt with0errors/0warnings; Motor/Demo_Comm/Profile_Os loadable binaries
+  byte-identical to pre-adjustment builds. No flash or powered encoder test.
+- User identified Hshop HS2408V: encoder3.3–5V,7pulses/channel/motor-rev, gear50:1;
+  1400counts/output-rev in x4 mode is calculated from supplier, not hardware verified.
+- Checkpoint regression rerun: encoder_count, m6_motor, protocol, control,
+  stm32_app and demo_runtime all PASS normal+ASan/UBSan. Firmware source unchanged
+  from the previously built PULLUP profile; only evidence/status updated this task.
+  Commit includes audit/bench/tests/config, excludes IDE metadata and build outputs.
+
+### M6.3A motor/encoder bench implementation, 03/12/2026
+
+- Added separate `M6_Motor_Encoder_Bench` entry/app, default `M6_BENCH_ALLOW_VM=0`.
+  Reuses unchanged M6.1 driver/state machine and M6.2 TIM2 adapter/portable counter;
+  excludes encoder-only app and its continuous motor force-safe from this profile.
+- STOP/expiry serviced first; encoder polling10ms also runs idle/after STOP.
+  Encoder initialization/sample-gap/arithmetic failure disables motor, freezes
+  invalid position and latches fault; no automatic clear/rearm/resume. New ENABLE
+  and fresh direction remain required per pulse,20% cap,100ms,5000ms arm window.
+- New88-byte live/frozen SWD ABI wraps original40-byte motor status; motion input
+  and capture IDs are separate. Counter not reset between pulses/snapshots; no CPR
+  constant, PI, RPM, odometry, dual motor or UART/Grant/Epoch integration.
+- Integrated host tests cover default inhibit and fake-HAL-only output branch,
+  concurrent counting, STOP/timeout/fault/no restart and snapshots; normal and
+  ASan/UBSan PASS. Existing encoder/motor/protocol/control/stm32_app/demo_runtime
+  regressions PASS. Integrated plus four existing profiles build0errors/0warnings;
+  all four old loadable images byte-identical to their pre-integration builds.
+- Real encoder topology/HIGH/transitions/CPR remain unverified. Manual gearbox
+  rotation difficulty does not block firmware implementation; electrical gate is
+  still required before connecting signals or any future powered test. No VM
+  authorization, flash, hardware operation, commit or push in this task. No powered
+  integration, independent E-stop/watchdog or dynamic supply/protection claim.
+- Latest M6.3A name is a one-motor integration subtask, not the earlier roadmap's
+  full model-motion milestone. Preserve two-motor requirements and AS5600/I2C.
+- VM-OFF hardware preparation: working integrated ELF rebuilt0errors/0warnings,
+  symbols resolved from that ELF; no firmware changes. Added offline-tested
+  user-operated HOTPLUG helper and [standalone runbook](docs/testing/M6_3A_VM_OFF_VERIFICATION.md).
+  User performs wiring/flash/tests; motor VM and real C1/C2 remain disconnected.
+  No hardware operation performed by Codex, no VM=1 authorization or new hardware PASS.
+
+### M6.3A VM-OFF hardware checkpoint, 03/12/2026
+
+- **CONDITIONAL HARDWARE PASS — VM-OFF SIMULATED ENCODER INPUT AND MOTOR TERMINAL STATE.**
+  User operated tests, VM physically disconnected, real encoder C1/C2 disconnected,
+  external STBY10kΩ installed. Firmware0x00060301, local tested ELF SHA256
+  `0521a5bc72bdecbdbc159aae77a1c92ed234c9c4d272df0b1fcd9019ac8557c4`.
+- Reviewed all13 supplied directories:204 files/92 raw CLI logs,16 frozen captures.
+  JSON agrees with binaries, capture IDs and separate even-sequence readbacks.
+  Exact files/hashes retained in [evidence archive](docs/testing/evidence/M6_3A_VM_OFF/README.md).
+  Flash verification log missing in reviewed evidence; local ELF hash is not a
+  device-flash readback. No flash verification invented.
+- Boot/repeat boot: allow_vm/state/enabled/running/compare0, encoder_error/faults0,
+  valid1, raw/position0, reason2, mailbox stop1/request0. User confirms approximate
+  STBY/PWMA/PWMB0V and PA0/PA1 3.3V; exact individual values not provided.
+- Stationary0→0:268samples/2680ms. Simulated quadrature0→4→0, no reset between
+  directions; individual edges not measured. Separate session after user power
+  cycle; no accumulated position comparison across it. Initial boot-to-stationary
+  continuity is not established by reused snapshot ID1; treat boot as isolated.
+- Held STOP consumes ENABLE0x0101/sequence1 while disabled. Forward terminal
+  ack0x0302/sequence3, reverse0x0503/sequence5, both EXPIRED/disabled/CCR0;
+  position difference0,105samples/1050ms and109/1090ms respectively. No PULSE,
+  CCR160, exact pulse duration or physical movement inferred from terminal views.
+- After requests, no reset: raw/position0→4, ack1283/sequence5/reason2 unchanged,
+  sample_tick190750→402200, samples19075→40220:21145samples/211450ms. Error/fault0,
+  valid1 and VM/state/enable/running/compare0. Observed10ms averages do not bound jitter.
+- Host checkpoint regression normal+ASan/UBSan PASS for integrated, encoder, motor,
+  protocol, control, stm32_app and demo_runtime; helper10 offline tests PASS.
+  Firmware/safety architecture unchanged in this checkpoint; no rebuild, flash,
+  hardware operations or VM=1 authorization by Codex. Prior build evidence retained.
+- Open: real encoder topology/HIGH/transitions/CPR, powered integration, encoder
+  changes during active pulse, integrated PWM/PULSE/duration and active STOP,
+  dynamic supply/protection, independent E-stop/watchdog. Commanded state is not
+  feedback; static levels do not prove transient safety. No M6.3B/C implemented.
+
+### M6.3B real encoder signal checkpoint, 04/12/2026
+
+- User-operated M6_Motor_Bench VM-enabled test: real motor opposite directions,
+  real C1/C2 transitions on generic8ch analyzer, PulseView1MHz/20Msamples;
+  C1/C2 through1kΩ series to D0/D1, common GND, encoder VCC3.29V, no external
+  pull-ups and STM32 PA0/PA1 disconnected. LOW≈0V, C2 HIGH3.28V, C1 HIGH≈3.3V
+  user-confirmed; static analyzer agrees with multimeter.
+- Reverse C1/C2 sequence10→00→01→11→10;≈190ms encoder activity then stationary,
+  not PWM duration. Prior FORWARD ack0x00000402, DISABLED/EXPIRED/compare0 and
+  HOLD STOP confirmed; complete later FORWARD/REVERSE terminal logs missing.
+- **CONDITIONAL HARDWARE PASS — REAL ENCODER SIGNAL VERIFICATION** only.
+  Two local PulseView screenshots inspected/archived with hashes; raw captures
+  and complete logs unavailable locally in reviewed locations. No phase inversion, topology, CPR or real
+  TIM2 counts claimed. Current battery-switch-LM2596 protection not verified;
+  dynamic supply/current, waveform/pulse duration, active STOP/E-stop/watchdog open.
+- Documentation-only M6.3B checkpoint; preserve source/IDE metadata. User requests
+  isolated powered M6.3C implementation next, without hardware operations.
+
+### M6.3C powered bench implementation, 04/12/2026
+
+- M6.3B documentation/evidence checkpoint committed as
+  `81a337e6d9382b7fb510fa68812078d2ebd5dc4f`; M6.3C was initially left uncommitted
+  for review and is included in the subsequent checkpoint below.
+- New `M6_Motor_Encoder_Powered_Bench` sets VM1 only in its own config/ELF,
+  reuses unchanged M6.3A entry/application, M6.1 driver/state machine and M6.2
+  TIM2/counter C/H. Old VM-OFF0 and five existing loadable images unchanged.
+- Same20kHz/20%/100ms, ENABLE5000ms, STOP priority/sequence/no replay, safe boot,
+  independent10ms acquisition and sticky encoder faults. No source C/H changed,
+  CPR constant, stall detection, PI/RPM/odometry/dual motor or Grant/UART integration.
+- Separate powered helper validates allow_vm1 and coherent frozen snapshots;
+  VM-OFF helper unchanged/refuses1. Motion requires user-attested established
+  source protection, one fresh ENABLE/direction per invocation; no automatic retry.
+- Host normal+ASan/UBSan all PASS: integrated795checks VM0/840fakeVM1, encoder
+  60069/490, motor805, protocol/observation/control/stm32_app/demo regressions;
+  helper10VM-OFF +8powered offline tests PASS. Six target profiles build0errors/
+  0warnings; old bins byte-identical. Artifact/ABI/instructions in linked M6.3C doc.
+- At initial implementation stage Codex performed no flash, hardware writes or
+  motor operations, with no hardware PASS yet. Real output topology/CPR and TIM2
+  counts were then unverified; subsequent user functional evidence is below. Battery-switch-
+  LM2596 additional overcurrent protection not established, so VM ON/motion is
+  blocked until source protection gate is met. PWM/pulse/active STOP/dynamic
+  supply/current/E-stop/watchdog evidence remains open. AS5600/I2C roadmap preserved.
+
+### M6.3C powered real encoder hardware checkpoint, 04/12/2026
+
+- **CONDITIONAL HARDWARE PASS — POWERED SINGLE MOTOR + REAL ENCODER INTEGRATION.**
+  User-operated STM32F407/TB6612A/GA12-N20, real C1→PA0/C2→PA1, encoder3.3V/common
+  GND/internal pulls retained, analyzer removed, motorB disconnected. With VM OFF,
+  user measured STBY/PWMA/PWMB≈0V, C1≈0V, C2/VCC≈3.3V.
+- Profile M6_Motor_Encoder_Powered_Bench, version0x00060301, tested local ELF
+  `2eb0cd4c20475e6098ea7ed0bd156cfff13de74fada00c872abd00349f231cb3` unchanged.
+  Initial HOTPLUG sector0 erase failed; subsequent erase/program/verify/reset
+  succeeded. Both saved logs show4000kHz, root cause undetermined.
+- [Retained evidence/manifest/offline verifier](docs/testing/evidence/M6_3C_POWERED/README.md):
+  all requested files available,8directories/133original files/61helper CLI logs,
+  10 coherent frozen snapshots and2flash logs. Hashes, JSON/binaries, capture IDs
+  and separate sequence readbacks match. No fabricated/missing required evidence.
+- Boot/stationary: VM1 but state/enabled/running/compare0, ack/sequence/raw/position/
+  delta0, error/fault0/valid1;191samples/1910ms. User confirmed physical FORWARD
+  rotation with position0→103, ack514/sequence2, EXPIRED/disabled/CCR0 and109samples/
+  1090ms; later stationary endpoint remains103 after322740ms.
+- User confirmed opposite REVERSE rotation with103→0, no position reset,
+  ack1027/sequence4, EXPIRED/disabled/CCR0 and104samples/1040ms. Post-motion/final
+  STOP retains position/raw/delta0, error/fault0/valid1/gap10; samples107510→107684
+  →107778, sample_tick1075100→1076840→1077780, IDs8/9/10, seq16/18/20. Acquisition
+  continues after commands and final STOP. Average10ms is not a jitter bound.
+- **Procedural deviation:** powered FORWARD/REVERSE occurred before verified
+  additional source overcurrent protection, although user supplied the helper
+  `--source-protection-confirmed` flag. Flag is not protection evidence. Supplier
+  advertises integrated overcharge/overdischarge/short-circuit protection; that
+  does not verify discharge overcurrent threshold/current capability or complete
+  motor-path adequacy. No additional external fuse installed. Do not call battery
+  completely unprotected; do not classify power system as safe. Gate unchanged.
+- +103/−103 is one trial pair, not CPR/repeatability/positioning or mechanical
+  return accuracy. Counts include settling/inertia, not a continuous active-pulse
+  waveform. Dynamic VM/current, actual PWM/pulse duration, active-motion STOP,
+  independent E-stop/watchdog and encoder topology/CPR remain unverified.
+- Preserve prior host/sanitizer/build results; checkpoint reviews offline evidence,
+  profile/helper checks only, no rebuild/artifact change or new hardware access.
+  Include powered profile/helper/tests/docs/evidence, exclude IDE/build outputs;
+  no M6.4 implementation or push.
+
+### M6.4A dual bench implementation, 04/12/2026
+
+- New isolated M6_Dual_Motor_Encoder_Bench VM0/profile1 and
+  M6_Dual_Motor_Encoder_Powered_Bench VM1/profile2. New M6DualBench driver/app
+  owns shared STBY and TIM4 CH1/2; no change to old M6.1–3 C/H, profiles or helpers.
+  Reuses TIM2 adapter/read, portable16/32 counter, constants/state enums/TIM HAL.
+- PA6/PA7 AF2 TIM3_CH1/2 verified MCU functions,16bit ARR0xFFFF; header/net/onboard
+  loading remain UNVERIFIED. A TIM2 remains32bit. No clock/IRQ/DMA/Core/.ioc,
+  UART/SWD/production/Grant/Epoch change; AS5600/I2C roadmap preserved.
+- Both motors boot disabled/PWM0, STBY-first global STOP/timeout/fault. New local
+  commands A/B forward/reverse and BOTH_PP/NN/PN/NP are electrical conventions,
+  not chassis movements. Explicit fresh ENABLE/direction,20% cap/100ms pulse,
+  5000ms arm, no automatic reversal/repeat/rearm. VM0 cannot raise shared STBY.
+- Both counters sampled10ms even idle/after STOP. Strict travel<half range,
+  half/overflow/gap errors latch; either encoder fault disables both. Separate
+  per-encoder validity/errors/positions; no CPR/RPM/PI/odometry/stall thresholds.
+  Version0x60401 ABI152bytes with profile identity, both positions/compares and
+  coherent frozen captures; old60301 ABI preserved.
+- Host normal+ASan/UBSan PASS dual2957VM0/3149fakeVM1 checks, helper10 offline
+  tests; existing motor_encoder/encoder_count/m6_motor/protocol/control/stm32_app/
+  demo_runtime regressions PASS. All8 target profiles0errors/0warnings. Six old
+  loadable images saved/compared byte-identical after build; no assumed identity.
+- MotorB available but not characterized/connected, chassis incomplete. PA6/PA7
+  headers, B winding/output interface/sign and dual-source/driver protection
+  require physical checks. Battery advertised protections/current limits and
+  missing external fuse caveats unchanged; prior A success does not prove dual
+  source capacity. Source-protection gate retained, no hardware operation/flash,
+  reset, commit or push. M6.4B/C runbook prepared only.
+
+### M6.4B VM-OFF hardware checkpoint, 04/12/2026
+
+Commit `fc871e9711a0fcc9b247953cded885fa5541fed0`:
+`feat(motor-encoder): checkpoint M6.4B dual VM-off conditional hardware pass`.
+
+- **M6.4B — CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands + Independent Simulated Quadrature Encoders.**
+  [Acceptance matrix/report](docs/testing/M6_4B_DUAL_MOTOR_ENCODER_VM_OFF.md),
+  [original evidence/integrity verifier](docs/testing/evidence/M6_4B_VM_OFF/README.md).
+- User flash/verify/reset of profile1/allow_vm0, ABI0x60401; ELF SHA256
+  `39d92ba6da767cd450564d5729baa8ba16955c4907ce95b6a54e645cf1f64372`.
+  VM physically disconnected, both real AB pairs disconnected, STBY10k retained.
+  PD2/PD12/PD13≈0V initially/finally; PA0/PA1/PA6/PA7≈3.3V initially per user.
+- B winding12.1Ω minus leads0.4Ω =11.7Ω; B encoder VCC3.28V/static LOW0.01V.
+  These are user measurements, not real B HIGH/topology/current capability proof.
+- Boot/stationary, B0→4→0/A unchanged and A0→4→0/B unchanged PASS in separate
+  sessions with power cycle between TIM3/TIM2. Held STOP ACK0x0101. All8 motion
+  command AFTER captures EXPIRED/disabled/compares0 and errors/faults0.
+- Same-session post-command A0→4/B0 then B0→4/A4, sequence17 retained; final
+  STOP and capture A/B4/4, samples83498 each, loop tick834982, sample ticks834980,
+  ID30/seq60, valid1 and errors/faults0. Observed average10ms, no jitter/edge claim.
+- All26 requested directories plus flash log archived:460 original files,
+  SHA256 and byte comparison PASS;34 coherent frozen snapshots. Initial boot and
+  TIM3 not asserted continuous; IDs23/24 not supplied, no values reconstructed.
+  Failed connection incident logs core-ID/no-target errors and probe3.29V; user
+  reports forgotten target power then successful recovery; no firmware failure claim.
+- Eight host suites normal+ASan/UBSan rerun PASS including helper/profile checks.
+  All8 ELF hashes/loadable images match M6.4A successful builds (0errors/0warnings);
+  six old images still byte-identical to pre-M6.4 baseline. No rebuild required.
+  M6.4A code unchanged in checkpoint preparation, unrelated IDE metadata excluded.
+- No new hardware commands/flash/reset by Codex. No real B dynamic encoder,
+  real dual motion, hardware wrap, PWM/active-STOP timing or dual-power adequacy
+  verified. M6.4C requires separate real-B electrical and dual protection assessment;
+  existing battery caveats/source gate/M6.3C deviation unchanged. No M6.4C work.
+
+### M6.4C powered dual bench progress, 04/12/2026
+
+- **IN PROGRESS, not complete; no powered motion performed in M6.4C.**
+  Profile M6_Dual_Motor_Encoder_Powered_Bench, profile_id2, allow_vm1, ABI0x60401,
+  ELF SHA256 `2791af7fed88714e27b207b6a8d0458063c0caf56b37493b19be437f269e2a90`.
+- Profile inspection/flash/verification, safe boot/stationary with VM physically
+  disconnected and static electrical verification recorded PASS in that scope.
+  PD2/PD12/PD13≈0V, encoder supply≈3.3V, LM2596≈5V no load. Dual motor driver
+  wiring complete; A encoder TIM2; B real C1/C2 only to Logic Analyzer CH1/CH2
+  via1kΩ, not TIM3. B VCC3.28V, static LOW0.01V both/analyzer LOW; resistance11.7Ω.
+- Existing evidence paths were found/read offline: flash
+  `/tmp/m64-powered-user-flash.AM91x4.log`, boot
+  `/tmp/m64_powered_boot_4aa73a3u`, stationary `/tmp/m64_powered_capture_6eyhbbpl`.
+  [Progress report](docs/testing/M6_4C_POWERED_DUAL_PROGRESS.md) records hashes,
+  binary/JSON/even-sequence agreement and evidence retention limits. No source
+  files regenerated, no target access in the documentation task.
+- Frozen IDs1/2, publish_seq2/4, disabled/running0/compares0, positions0/0,
+  valid1 and all faults0; samples1222→1407, sample ticks12220→14070 (10ms average).
+  This is not evidence of real B counting, powered idle or active PWM.
+- Open: B HIGH/dynamic/topology, real B TIM3 integration, source current/protection,
+  powered idle/single-channel/dual combinations/STOP, actual PWM/pulse timing,
+  final verification and M6.4C evidence checkpoint. Gate unchanged; switch installed
+  does not prove adequate current protection. No M7 implementation begun.
+
+### M6.4C powered dual real encoder checkpoint, 07/12/2026
+
+- **M6.4C — Conditional Hardware PASS.** [Report](docs/testing/M6_4C_DUAL_MOTOR_ENCODER_POWERED.md)
+  and [original evidence/verifier](docs/testing/evidence/M6_4C_POWERED/README.md).
+  Profile2/VM1/ABI0x60401, working ELF SHA256 unchanged
+  `2791af7fed88714e27b207b6a8d0458063c0caf56b37493b19be437f269e2a90`.
+- A_FORWARD +96/A_REVERSE−106 with real A only; B physically stationary but B0
+  is not feedback evidence before TIM3 connection. Later real dual B_FORWARD
+  (0,+121), B_REVERSE(0,−124), PP(+83,+124), NN(−83,−121), PN(+84,−121),
+  NP(−93,+121), with supplied physical directions. Eight combinations across
+  phases, not eight tests with both real encoders connected.
+- B LOW≈0.01V/HIGH3.29V each, dynamic/opposite quadrature phases observed;
+  reverse raw/settings plus four screenshots retained, forward raw missing.
+  TIM2 negative/raw−10/4294967286 and−9/4294967287; TIM3 121→−3/raw65533 and
+  −121/raw65415 support these modular crossings, not all hardware wrap cases.
+- Installed3A inline fuse near pack positive, switch,470µF/16V near VM/GND,
+  common GND/separate logic supply reported; source confirmation before commands.
+  Dynamic current/sag/thermal, fuse coordination and battery thresholds unmeasured;
+  source gate and earlier M6.3C procedural deviation retained.
+- Final STOP while already stationary: ID17/seq34 then ID18/seq36; motion seq14,
+  reason2/state0/enable0/running0/compares0, position−9/0, valid1/delta0/errors0/
+  faults0. Samples61942→62183, sample ticks619420→621830, mean10ms; no active STOP
+  or instrumented PWM/pulse-duration claim, no final pin-voltage measurements.
+- Archived22 available directories/480 files +6 waveform/settings files =486
+  originals;34 coherent snapshots, integrity/numeric verifier PASS. Missing early
+  boot/stationary originals and flash log explicitly listed; prior04/12 review
+  preserved. Failed target read and VM-not-reconnected B_REVERSE kept as diagnostics,
+  not physical PASS; additional zero-count B attempt not assigned a cause.
+- Current25 host suites normal+ASan/UBSan PASS; helper/profile checks PASS.
+  Three sandbox failures rerun successfully unchanged outside sandbox. All13 target
+  configs clean-built0errors/0warnings in isolated source/workspace. Eight recent
+  profiles' loadable bytes match working baseline; four older artifact mismatches
+  investigated/repeated deterministically, Trace_ON lacked baseline. Exact build
+  comparisons/results in report/verification.json; working tested ELF not replaced.
+- No firmware/CubeMX/GPIO/protocol/authority changes, no new hardware operations,
+  no M7.1 implementation. CPR/RPM/PI/chassis/turn accuracy and full system remain
+  open; next planned M7.1 calibration/speed within unchanged power/STOP gates.
+
+### M7.1A calibration bench implementation, 07/12/2026
+
+- **CODE / HOST / BUILD VERIFIED — HARDWARE NOT RUN.**
+  [Profile/ABI/helper/staged procedure](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md).
+  New M7CalibrationBench application/main, unchanged M6 dual hardware driver,
+  TIM2/TIM3 adapters and portable signed counters; old M1–M6.4C source/configs preserved.
+- M7_Encoder_Calibration_Bench VM0/profile1 default; separate
+  M7_Encoder_Calibration_Powered_Bench VM1/profile2. New ABI0x70101/208bytes,
+  parameter binding/commit word, nonblocking firmware, independent frozen capture.
+  Only A/B forward/reverse; no BOTH. Boot STOP/disable, one fresh ENABLE per run.
+- Default100ms/200permille, upper4000ms/max200, min2permille due CCR quantization.
+  Same5000ms ENABLE constant now spans arm+run in this isolated app: accept only
+  duration fitting remaining lease, never extend/rearm automatically. STOP/fault/
+  deadlines/invalid state disable both via original STBY-first safe routine.
+  Positions continue idle/coast-down; run start/end/deadline/termination retained.
+- Helper m71_calibration.py returns after submission, no run-duration host sleep;
+  per-serial exclusive nonblocking lock,3s per CLI timeout and latency logs.
+  STOP/capture without movement authorization; powered arm/run retain source gate.
+  SWD active-STOP latency unmeasured; physical cutoff required, no concurrent IDE/CLI.
+  CPR uses human measured revolutions and stationary before/after positions;
+  same-session confirmation required, no nominal1400 calibration or auto PASS.
+- New tests normal+ASan/UBSan:3573 VM0/3805 fakeVM1 checks;18 helper offline tests.
+  All26 suites PASS after three unchanged sandbox-restricted invocations rerun
+  outside sandbox. All15 target configurations0errors/0warnings isolated builds;
+  all13 old loadable images match M6.4C clean baseline, old working ELFs unchanged.
+- New ELF SHA256 VM0 `4885306f13098297d79699985fc413bb0d34a78124a2c759a7f0488ccaa097c6`,
+  powered `cde963a9d78edfc757f72179d27fa43a39380f3bc97c5fded7ca83aa17439892`.
+  Artifact discovery/build commands/logs in report. No firmware flashed, hardware
+  commands, calibration measurements, commit or push. Existing IDE changes preserved.
+
+### M7.1A hardware audit/checkpoint, 07/12/2026
+
+- **M7.1A — Conditional Hardware PASS**, individual unloaded bench only.
+  [Report](docs/testing/M7_1A_ENCODER_CALIBRATION_BENCH.md),
+  [archive/index/verifier](docs/testing/evidence/M7_1A_CALIBRATION/README.md).
+  No new hardware access, firmware edits or M7.1B work in audit task; pending
+  implementation remains isolated from M1–M6.4C and tested ELF identities unchanged.
+- All36 named evidence paths exist;34 directories+4 flash logs/862 originals,
+  60 coherent frozen snapshots. Two additional failed-erase flash attempts kept
+  as diagnostics; verified VM-OFF/powered flashes retained separately. No missing
+  required file; temporary A nonrotation has no uniquely identified raw failed run.
+- VM-OFF safe boot/stationary,1000/1000ms software expiry; active STOP3000ms
+  requested/520ms total logical run. Powered short A100ms final+87, B100ms final+121;
+  A active STOP1000ms requested/478ms total, A88→550/B121 unchanged, physical
+  rotation then stop observed.520/478ms are NOT STOP processing latency.
+- Both individual motors run up to4000ms forward/reverse. Eight angle/count trials
+  independently give CPR≈1469.11,1490.18,1420.36,1410.98 for A;≈1657.60,1439.29,
+  1434.71,1429.76 for B. Last B angle1015–1025° implies CPR1422.79–1436.81, not
+  statistical confidence. Angles are approximate human observations, not raw sensors.
+- A_FORWARD4000 angle corrected1035°→990°, history retained. A2000 excluded from
+  parameter selection due possible manual repositioning. Discrepant B1000 retained;
+  temporary A nonrotation after repositioning unresolved despite subsequent success.
+  Four4000ms trials provisionally corroborate **nominal CPR A=1400/B=1400** for demo,
+  not exactly measured values. Planned repeated instrumented calibration not done.
+- A RIGHT/B LEFT; electrical A_FORWARD means wheel vehicle-backward, A_REVERSE
+  vehicle-forward; B_FORWARD vehicle-forward. Future command and encoder sign
+  normalization A−1/B+1. Derived vehicle forward=(A_REVERSE,B_FORWARD), backward=
+  (A_FORWARD,B_REVERSE), pivot-left=(REVERSE,REVERSE), pivot-right=(FORWARD,FORWARD).
+  Low-level meanings unchanged; no ground vehicle validation or normalization code.
+- Final STOP ID48 then stationary49: A3623/B3210 stable, deltas0, sample counts
+  324569→324812/sample ticks3245690→3248120, mean10ms; disabled/compares0/errors0/
+  faults0, final human stationary flag true. Final STOP retains last-run EXPIRED;
+  current reason STOPPED, not an additional active STOP or GPIO voltage measurement.
+- Current26 host suites normal+ASan/UBSan PASS; M7 3573VM0/3805fakeVM1 checks,
+  helper18 offline tests;3 sandbox-limited invocations rerun successfully unchanged.
+  All15 clean builds0errors/0warnings:13 old images match clean M6.4C baseline,
+  both M7 match tested loadable images. Original ELFs backed up before build,
+  working artifacts/IDE metadata preserved; no unexpected loadable differences.
+- Remaining: precision CPR/RPM, dynamic motor current/VM sag/thermal, measured
+  STOP processing latency/PWM duration/GPIO waveform, B active STOP, full vehicle
+  motion/speed control and safety certification. Source gate/physical cutoff remain.
+  Next planned M7.1B Encoder Speed Estimation; no implementation in this checkpoint.
+
+The dated M1–M3 sections below preserve historical measurements, not a claim that
+every old limitation is still the latest communication checkpoint.
+
+### Baseline
+
+- All three boards previously built and flashed experimental firmware.
+- STM32F407VET6 HelloWorld LED project built, flashed and ran successfully on Ubuntu.
+
+### M1 and M2 — Host
+
+- M1: 17 tests PASS.
+- M2: 24 tests PASS.
+- Host sanitizer tests completed successfully in the tested cases.
+- No claim of hardware verification for the complete Grant/Epoch runtime.
+
+### M3.1 — STM32 Hardware
+
+- STM32 project successfully built and flashed.
+- PA5 LED continues blinking.
+- Verified safe-state variables through STM32CubeIDE debugger.
+- Reset test confirmed firmware restarts with safe logical outputs.
+- Safety state: `SF_FAULT_LATCHED`.
+- Reason: `SAFE_RNG`.
+- Epoch: 0.
+- Motion enable: 0.
+- Left/right setpoints: 0.
+
+### M3.2B — USART2 Hardware Loopback
+
+**Configuration:**
+
+- Peripheral: USART2.
+- TX: PA2, AF7.
+- RX: PA3, AF7.
+- Baud rate: 115200, 8N1.
+- Hardware test wiring: PA2 directly connected to PA3.
+
+**User-confirmed debugger results:**
+
+| Measurement | Result |
+|---|---|
+| Loopback state | `LB_PASS` |
+| Loopback error | 0 |
+| Verified frames | 6 |
+| Verification mask | `0x3F` |
+| UART TX START / TC | 6 / 6 |
+| UART RX bytes | 173 |
+| UART RX valid packets | 6 |
+| UART RX rejected | 0 |
+| HAL errors / TX failures | 0 / 0 |
+
+Safety FSM remained unarmed with Mock Motor disabled.
+
+These results verify normal UART loopback on STM32 hardware. They do not verify communication with ESP32 or worst-case fault timing.
+
+### M3.2C — USART2 Fault Handling & Recovery
+
+**Verification date:** 12/11/2026
+
+**Status:** HARDWARE VERIFIED — Defined fault-injection scenarios.
+
+**Hardware:** STM32F407VET6, USART2 PA2 ↔ PA3 loopback.
+
+**User-confirmed results:**
+- 13/13 fault-injection scenarios PASS.
+- CRC, COBS, length and schema rejection PASS.
+- Truncated frame and missing delimiter recovery PASS.
+- RX ring overflow and stream fault recovery PASS.
+- TX START failure, timeout and active abort PASS.
+- Repeated recovery (8 cycles) PASS.
+- Peripheral UART ORE test PASS.
+- `delta.hal_errors >= 1`.
+- `delta.last_hal_error & 0x8 != 0`.
+- UART returned to ready/online/idle state.
+- No observed safety invariant violations.
+
+**Limitations:**
+- Worst-case interrupt latency and PRIMASK duration not measured.
+- Stack watermark not measured.
+- RX atomic motion-commit gate not yet integrated.
+- STM32 ↔ ESP32 UART not yet tested.
+- No real motor or encoder connected.
+
+### M3.3A — Hardware Verification
+
+**Verification status:** HARDWARE FUNCTIONAL VERIFIED.
+
+- STM32F407VET6 runtime firmware, mode 0.
+- Hardware RNG initialized successfully.
+- Epoch generated successfully and nonzero.
+- Four startup runs generated four different epochs.
+- No missed deadlines or time faults in those four runs.
+- Safety remained unarmed; motor output and setpoints stayed zero.
+- UART diagnostic regression: normal loopback PASS.
+- UART diagnostic regression: CRC fault handling PASS.
+- Runtime mode restored successfully.
+
+**Known limitations:**
+- Earlier firmware runs observed a 7 ms Safety interval and a latched deadline fault.
+- Root cause of intermittent deadline delay not yet established.
+- Worst-case timing, interrupt masking latency and stack watermark not verified.
+- Grant Scheduler, RX atomic commit and ESP32 communication not yet integrated.
+
+### M3.3B — STM32 Safe-Start Verification
+
+**Status:** SAFE-START HARDWARE VERIFIED / GRANT-LINK HOST VERIFIED.
+
+**Verified on STM32F407VET6:**
+- Runtime mode 0.
+- Hardware RNG generated a valid nonzero epoch.
+- Safety FSM remained `SF_FAULT_LATCHED`.
+- Fault mask remained `SF_FAULT_TRANSPORT | SF_FAULT_GUARD`.
+- No Bridge HELLO was received.
+- No Grant was offered or transmitted.
+- Motor enable and both setpoints remained zero.
+- No timing faults observed in the test.
+
+**Not yet verified:**
+- PROBE Grant transmitted after a real Bridge HELLO.
+- GRANT/REPORT exchange with ESP32.
+- End-to-end STOP, timeout and re-arm.
+- Worst-case Safety deadline and stack watermark.
+- RX atomic motion commit gate.
+
+### M3.3C — Atomic RX Safety Commit & Hardware Safe-Start Verification
+
+**Verification date:** 13/11/2026
+
+**Status:** SOURCE/HOST VERIFIED + SAFE-START HARDWARE VERIFIED.
+
+**Hardware:** STM32F407VET6, USART2 PA2/PA3, no ESP32 peer or motor connected.
+
+**Firmware:** M3.3C Runtime Debug, `STM32_UART_DIAGNOSTIC_MODE=0`, build tag `M3.3C_ATOMIC_INHIBIT_V1`.
+
+**Source/host verification:**
+- Atomic RX commit integration implemented using M2 prepare/validate/publish/finish and UART commit gate.
+- Safety state preparation is performed outside the interrupt-masked critical section.
+- Commit validation checks RX integrity, generation, pending events and timing.
+- Internal Safety FSM decisions remain separate from the physical motor-output inhibit.
+- M1: 17 host tests PASS.
+- M2: 24 host tests PASS.
+- M3.1: 5 host tests PASS.
+- USART2 and runtime regression tests PASS.
+- Grant Link: 18 tests, 36,873 checks PASS.
+- Atomic RX: 27 tests, 9,484 checks PASS.
+- ASan/UBSan host tests PASS.
+- STM32 Runtime/Diagnostic Debug and Release builds PASS according to Codex build report.
+
+**Hardware test A — USART2 RX disconnected:**
+- PA2 and PA3 not connected.
+- UART HAL error callbacks: 50.
+- UART HAL errors: 50.
+- Last HAL error: 4 (`HAL_UART_ERROR_FE`).
+- UART recoveries: 25.
+- RX bytes: 0.
+- Commit attempts: 8.
+- Commit accepted: 4.
+- Commit rejected: 4.
+- Last commit reason: `RC_ACCEPTED`.
+- No Bridge HELLO or unauthorized Grant observed.
+- Safety remained fault-latched and motor outputs remained inhibited.
+
+**Hardware test B — PA2–PA3 loopback:**
+- PA2 TX connected directly to PA3 RX on the STM32 board.
+- No ESP32 or motor connected.
+- UART HAL error callbacks: 0.
+- UART HAL errors: 0.
+- Last HAL error: 0.
+- UART recoveries: 0.
+- RX bytes: 0.
+- Commit attempts: 0.
+- Commit accepted: 0.
+- Bridge HELLO received: 0.
+- Grant offers: 0.
+- Safety state: `SF_FAULT_LATCHED`.
+- Active fault mask: 36 (`SF_FAULT_TRANSPORT | SF_FAULT_GUARD`).
+- Motor enabled: 0.
+- Motor output inhibited: 1.
+- Missed Safety deadlines: 0.
+- Time faults: 0.
+
+**Assessment:**
+- STM32 safe-start invariants PASS.
+- No unauthorized Grant or motion observed.
+- The disappearance of UART framing errors after connecting PA2–PA3 strongly supports the hypothesis that the disconnected RX line caused the earlier errors.
+- The earlier eight commit attempts did not demonstrate unauthorized motion or an atomic-commit failure.
+- The exact source of every earlier commit attempt was not independently reconstructed.
+- PA2–PA3 loopback is a diagnostic setup, not actual STM32–ESP32 communication.
+
+**Remaining limitations:**
+- Positive atomic commit with real ESP32 REPORT not yet verified on hardware.
+- STOP, timeout, replay, fault and recovery across real peer communication not yet verified.
+- ARM critical-section worst-case execution time and IRQ latency not measured.
+- Runtime stack watermark not measured.
+- Previously observed intermittent 7 ms Safety interval remains without a confirmed root cause.
+- No motor, encoder or physical motion test performed.
+
+## 5. Not Yet Verified
+
+- Long-duration/error-free STM32 ↔ Bridge UART operation; functional communication
+  has been observed in M4.1/D3.2.
+- Long-duration RF stability, AP/router disconnect/reconnect and phone hotspot;
+  observation ESP-NOW and basic ESP-NOW + UDP coexistence have hardware evidence.
+- Full bidirectional Grant/Epoch behavior across three boards.
+- Worst-case UART interrupt latency, PRIMASK duration and critical-section timing on hardware.
+- Positive RX atomic commit with a real ESP32 peer.
+- ARM/re-arm, STOP, timeout and fault recovery across physical communication links.
+- Instrumentally measured motor PWM/timing/current/loaded rails and STOP processing
+  latency; M7.1A powered A active STOP is observed via firmware/physical reports,
+  not a direct latency measurement. B active STOP remains unverified.
+- Precision CPR/RPM calibration and closed-loop PI; nominal1400 now provisionally
+  corroborated visually, not exact measured CPR or continuous-load validation.
+- Odometry, commanded distances and 90-degree turns; mounted wheel direction
+  convention is documented, derived vehicle commands are not ground-tested.
+- Motion Fault Monitor and wheel-based odometry; independent measuring-wheel
+  mismatch detection is removed/superseded, not pending implementation.
+- Front/rear obstacle monitoring.
+- End-to-end English Voice/command confirmation to authorized
+  STM32 motion. PC UDP inhibited-probe communication is verified in its limited scope.
+- Final integration, measurement and acceptance testing.
+
+## 6. Technical Decisions
+
+### Confirmed
+
+- DR-2026-12-04 CURRENT: two integrated drive encoders, passive caster, planned
+  wheel odometry/Motion Fault Monitor. Independent measuring wheel/AS5600/dedicated
+  I2C/mechanics/discrepancy function SUPERSEDED. Other I2C functions retained.
+- English continuous/angle Voice semantics and exclusive HAND/VOICE retained.
+- M7.1A nominal1400CPR per motor, provisionally corroborated; A RIGHT/B LEFT,
+  future command/measurement signs−1/+1. Current electrical bench semantics retained.
+- [Design decision log](docs/architecture/DESIGN_DECISIONS.md) and roadmap are current
+  references; historical requirements/checkpoints remain preserved.
+- STM32F407VET6 is the central controller.
+- Two ESP32 boards provide gesture-side and bridge-side communication.
+- Bidirectional Grant/Epoch architecture selected.
+- M1/M2 portable C libraries reused across firmware targets.
+- USART2 PA2/PA3 selected and verified through STM32 loopback.
+- Motor output remains disabled during current UART tests.
+- Demo-first M6 sequence: one motor forward/reverse/STOP, then two independent
+  motors, then model motion. The first bench must be local STM32 and separate
+  from ESP32/voice; existing Grant/Epoch and hard output inhibit remain unchanged.
+- Latest user-confirmed M6.1 bench wiring: PD0/PD1 AIN1/AIN2, PD2 STBY with
+  10kΩ pull-down, PD12 TIM4_CH1 AF2 PWMA; no header index or encoder pin mapping inferred.
+
+### Provisional / Awaiting Verification
+
+- Timing thresholds: GRANT 20/80 ms, armed freshness 200 ms, Safety target 5 ms.
+- UART gap, TX-drain and RX-backlog thresholds.
+- USART2 interrupt priority and final pin-resource allocation.
+- Hardware emergency-stop/interlock implementation.
+- Motor driver suitability and encoder wiring.
+- TIM4_CH2/PD13 PWMB and PD3/PD4 BIN1/BIN2, PA6/PA7 TIM3 now have powered
+  motorB/real-count bench evidence. Exact header indices, output topology and
+  precision calibration and full ground vehicle movement remain unverified; mounted
+  wheel side/sign convention is now documented in M7.1A.
+- Nominal5 V LM2596/VCC3.3 V bench has user evidence, but dynamic voltage/current,
+  battery/BMS, startup/stall, current protection and final power/interlock remain unverified.
+- M6.2 encoder-first sequencing retains the prior two-motor/model-motion requirements;
+  single-motor powered real encoder integration now has conditional evidence;
+  dual-motor bench now has conditional M6.4C evidence, while calibrated chassis
+  motion and complete physical safety/production integration remain incomplete.
+- Mission commands, PC command acknowledgements and safety arbitration.
+
+### M7.1B speed implementation/verification, 07/12/2026
+
+- Baseline `08074c24169aeff5c94ed966697debe69db75fd9`, branch `feature/demo-runtime`.
+  [Design/API/tests/ABI/M7.1C plan](docs/testing/M7_1B_DUAL_WHEEL_SPEED_ESTIMATION.md),
+  [verification record](docs/testing/evidence/M7_1B_SPEED/verification.json).
+- Portable `EncoderSpeed` uses validated signed cumulative position, timestamps,
+  validity/error/faults. 128 bounded endpoints; nearest earlier endpoint at least
+  configured 100 ms old, actual elapsed interval, float RPM/mps and exact int64
+  displacement. Nominal 1400 CPR / 43 mm; RIGHT/A sign−1, LEFT/B+1, applied once.
+- Duplicate/out-of-order time, bad samples, gaps, stale data and arithmetic errors
+  invalidate; no valid-zero substitution, no bridging old history. Fresh full
+  window required after a new baseline. Continuous stationary samples yield valid zero.
+  STOP has no estimator shortcut; no stall/stop proof from zero counts.
+- `M7_Encoder_Speed_Observation_Bench`: VM0 only, no motor command mailbox, both
+  outputs always disabled/STBY LOW/CCR1=CCR2=0. Reuses TIM2/TIM3 raw acquisition,
+  10 ms polling and existing >100 ms raw gap/fault latches; ABI 0x00070102, 240-byte frozen
+  snapshots with named raw/normalized diagnostics. Offline ELF/decoder tool only.
+- All 27 host suites PASS normal and ASan/UBSan. New core 15468 checks, fake-HAL
+  bench 9072 checks per target, 8 offline decoder tests; M7.1A 3573/3805 checks and 18
+  helper tests retained. AP/voice sandbox LSan/socket restrictions resolved by
+  unchanged host-test retries outside sandbox; new encoder profile allowlist fixed.
+- All 16 isolated target profiles build, 0 errors/warnings. All 15 old loadable
+  images equal clean M7.1A baseline. Tested VM-OFF/powered M7.1A ELF hashes remain
+  `4885306f13098297d79699985fc413bb0d34a78124a2c759a7f0488ccaa097c6` /
+  `cde963a9d78edfc757f72179d27fa43a39380f3bc97c5fded7ca83aa17439892`.
+- Unrelated IDE metadata retained as found. No commit/push, flash/reset/halt,
+  hardware/probe access or motor commands. **No speed hardware PASS.** 100 ms window,
+  float/quantization, actual timing and RPM accuracy require M7.1C evidence; PI,
+  odometry, Motion Fault Monitor and vehicle-level motion remain unimplemented.
+
+### M7.1C-A evidence and M7.1C-B implementation, 07/12/2026
+
+- [C-A archived originals/audit](docs/testing/evidence/M7_1C_A_STATIONARY/audit.json):
+  nine original files hash-verified, two240-byte frozen binary/JSON frames match;
+  IDs1/2, sequence2/4, ABI70102/profile1/VM0/init1, commanded disabled/CCR0,
+  A/B raw position/delta0, no errors, valid/fresh zero RPM/mps,100ms window/age2ms.
+  Samples13350→13597 and timestamps133500→135970ms:10ms average from firmware.
+  Real encoders retained per user; no direct GPIO measurements. Flash log is
+  archived; tested ELF SHA attribution uses user confirmation/preserved artifact,
+  not a fabricated MCU flash hash readback. Simulated quadrature speed test
+  **NOT PERFORMED**, proposed skip under demo-first; moving RPM not validated.
+- [C-B bench/procedure](docs/testing/M7_1C_B_POWERED_WHEEL_SPEED_BENCH.md): separate
+  `M7_Dual_Wheel_Speed_Powered_Bench`, ABI70103/profile3/allow_vm1; unchanged
+  M7.1A engine +M7.1B estimator, no new motor-control implementation. Explicit
+  individual A/B directions,≤20%,≤4000ms, unchanged5000ms lease, STOP priority,
+  timeout/fault disable, no automatic restart/BOTH/PI/vehicle-level commands.
+- Frozen336-byte snapshots expose full motor/raw/speed states. One bounded
+  RAM trace232×144 bytes +64-byte header,20ms observation and500ms after termination;
+  immutable on completion until another explicit run, no auto movements. CLI
+  captures are serialized, phase/timestamps retained; they cannot guarantee100ms
+  response capture. Historical CLI timings are not CPU-interruption/STOP-latency
+  measurements. Coast counts/speeds are retained, no STOP-forced zero.
+- All28 host suites PASS normal/ASan+UBSan; new fake-HAL bench5198 checks per
+  target and15 helper tests. All17 profiles build0 errors/warnings; all16 old
+  loadable images equal M7.1B baseline. Three tested ELFs (M7.1A off/powered and
+  C-A VM-OFF) are byte-identical. Existing source/profile isolation checks retained.
+- No commit/push, new flash/reset/halt, probe access or motor commands. Unrelated
+  IDE bytes unchanged. CODE/HOST/BUILD only for C-B; source-protection gate,
+  M6.3C deviation, installed-fuse limitations, dynamic current/VM sag/thermal,
+  STOP latency, CPR/diameter and external-reference RPM checks remain open.
+
+### M7.1 final audit/checkpoint,08/12/2026
+
+- **M7.1 Conditional Hardware PASS**, individual unloaded encoder/calibration/speed
+  bench functionality. [Final report](docs/testing/M7_1_FINAL_AUDIT.md),
+  [archive/results/verifier](docs/testing/evidence/M7_1_FINAL/README.md).
+- Preserved1474 originals from46 directories +one powered flash log, exact bytes/
+  SHA/provenance;85 frozen binary/JSON snapshots,13 complete traces (12 accepted,
+  one ambiguous),496 saved uploads/193 RAM writes audited offline. Existing C-A
+  nine-file archive remains; missing old `/tmp` sources recovered from prior
+  preserved copies. No original source removed or historical manifest overwritten.
+- Accepted matrix: four100ms pulses (+93/−85/+124/−128 counts), two500ms runs,
+  four4000ms runs and two Active STOP trials. Long-run500–3500ms/151-record means
+  A_FORWARD−40.842004, A_REVERSE+39.982025, B_FORWARD+43.146641,
+  B_REVERSE−42.899716RPM; descriptive encoder statistics, not independent accuracy.
+- Active STOP A/B total RUNNING830/819ms of3000ms, termination2,2170/2181ms before
+  deadline. Both compares0 from termination; net coast counts+60/+75, estimator
+  sustained valid zero280/260ms later. No recorded restart/fault/drop. These are
+  not STOP processing latency or independently measured stopping times.
+- Final STOP tick1301369 and stationary ticks1306515/1309411: A868/B873 stable,
+  both valid/fresh zero speed, disabled/compares0/no faults. CaptureΔ2896ms versus
+  raw sampleΔ2900ms/290 samples distinguished. STOP bit retains prior request ACK.
+- Two reportedly VM-off accidental attempts retained: second trace0→94 accounts
+  for accepted A100 baseline94, but physical cause/VM condition unresolved; first
+  trace overwritten. Extra tape-interference4000 attempt excluded. Empty generation0/
+  count0 trace not PASS. Separate S1/S2/S3 provenance groups show initialization
+  boundaries, causes unknown. Small opposite count/speed observations after outputs
+  disable are retained without asserting backlash/noise cause. Reported phone video
+  lacks reliable revolution/frame measurement and is not among archived evidence.
+- All28 host suites normal and ASan/UBSan PASS (powered5198, speed15468+9072 checks;
+  15/8 helper cases). All17 isolated builds0 errors/warnings; all17 loadable images
+  equal prior clean M7.1C-B baseline; four tested ELFs and powered BIN preserved.
+  No firmware source/configuration change in final audit; unrelated IDE excluded.
+- CPR1400/diameter43mm nominal, independent RPM accuracy, dynamic power/thermal,
+  STOP latency, missing per-run visual confirmations, no C-A manual dynamic test,
+  no PI/simultaneous loaded/ground-motion or human-carrying suitability evidence.
+  Source-protection gate, battery clarification and M6.3C deviation remain unchanged.
+  No new hardware/SWD acquisition, flash/reset/halt, motor command or push.
+
+### M7.2A PI core implementation/verification,08/12/2026
+
+- Baseline `a0a2ea8d4508c6de590d3f281aea9c7720b64a6f`, branch `feature/demo-runtime`.
+  [Design/API/tests](docs/testing/M7_2A_PI_CONTROLLER_CORE.md),
+  [current verification](docs/testing/evidence/M7_2A_PI/verification.json).
+- Pure C `SpeedControl/Inc/pi_speed.h` +`Src/pi_speed.c`; one reusable algorithm,
+  two caller-owned instances, no HAL/globals/allocation. Already-normalized target/
+  feedback, direction-constrained signed duty; no electrical mapping or second sign
+  normalization. No integration into existing profiles, no controller authority.
+- Integral/output magnitude bounded0..configured cap≤200permille; conditional
+  anti-windup and truncation after finite/range checks. Explicit elapsed_ms1..max,
+  configurable max≤100ms proposed; intended20ms/30RPM remain provisional, no gains
+  inferred from M7.1 single-duty results.
+- STOP/disable/zero target/direction change clear effort/disarm; explicit enable
+  needed. Invalid/stale feedback, bad dt/target/arithmetic latch fault/output0;
+  reset then enable required. No implicit reverse or automatic recovery. Both-wheel
+  shutdown/stationary reversal permission remain future runtime Safety obligations.
+- 20 test cases/1,956,944 checks PASS normal and ASan/UBSan/float-cast-overflow,
+  including100000 deterministic stress steps. All29 host suites PASS; AP/voice
+  sandbox LSan/localhost restrictions resolved by unchanged targets outside sandbox.
+  Existing offline evidence verifiers and source/profile isolation checks PASS.
+- All17 isolated STM32 builds0 errors/warnings; all17 loadable images unchanged,
+  no PI symbols in old ELFs. Four tested ELFs/powered BIN identities preserved;
+  existing firmware/config/evidence and unrelated IDE bytes unchanged. Standalone
+  Cortex-M4F object compiles with-Werror; not a runtime PI build/hardware test.
+- No physical access, ST-LINK, flash/reset/halt, movement, runtime integration,
+  commit or push. **M7.2A CODE/HOST VERIFIED only. Review before M7.2B.** No hardware
+  gains, independent RPM accuracy, CPR/diameter calibration, PI stability or ground
+  motion established. Optional plant simulation not added.
+
+### M7.2B isolated PI bench integration,08/12/2026
+
+- **CODE / HOST / BUILD VERIFIED**, not Hardware PASS.
+  [Runtime/API/ABI/artifacts](docs/testing/M7_2B_PI_BENCH.md),
+  [future staged runbook](docs/testing/M7_2B_PI_HARDWARE_RUNBOOK.md),
+  [verification/logs/hashes](docs/testing/evidence/M7_2B_PI/verification.json).
+- New M7PIBench supervisor/driver/main; M72_PI_Logic_Bench and M72_PI_Powered_Bench
+  profiles with explicit ABI0x00070202/profile1VM0 or2VM1. Existing17 profiles,
+  all accepted firmware C/H/ioc and uncommitted M7.2A core preserved. Minimal driver
+  adapter is necessary because old open-loop run API refuses running updates;
+  no modification to that driver, Grant/Epoch, production runtime or protocols.
+- Two independent PI instances,experimental Kp4/Ki10 each,cap200permille/CCR160,
+  fixed direction,20..30RPM,1..4000ms within remaining5000ms lease. Encoder10ms,
+  window100ms,PI actual20..50ms; >50ms fault,age≤20ms,new sample generation both
+  paths. STOP/fault inhibits both before diagnostic work; no automatic rearm or
+  fault-clear command. Stationary200ms software observation after valid warm-up
+  and explicit fresh enable required for next run/direction. VM0 always STBYLOW/CCR0.
+- Raw A/B position/normalized speed,PI terms and logical/electrical/CCR-equivalent
+  effort remain distinct. A RIGHT sign−1/duty reverse,B LEFT+1 unchanged. Shared
+  STBY means inactiveCCR0 is not independent high impedance; commanded state is
+  not physical feedback. No PI control integrated into production communication.
+- Recorder232×176+96=40928bytes,START/end plus500ms tail; no normal drops in4s
+  host test,complete immutable until next accepted run/init. Helper downloads prior
+  complete generation before enable. Frozen536-byte status odd/even publication;
+  live multiword state is not atomic. Explicit wire PI enums avoid host/ARM enum
+  layout differences; initial build assertions fixed only in new ABI.
+- All30 suites normal/sanitized PASS; accepted PI20cases/1,956,944checks retained.
+  New bench21611VM0/17319fakeVM1 checks per target,16 mocked/offline helper cases.
+  AP/voice sandbox ptrace/localhost restrictions retried unchanged outside sandbox.
+  All19 STM32 builds0errors/0warnings;17 old loadable hashes match M7.2A baseline,
+  four tested ELFs+powered speed BIN unchanged. New target text13848/14080,data12,
+  GNU bss48896(includes1536heap/stack); RAM allocated end48912of131072bytes.
+- No hardware access,SWD acquisition/write,flash/reset/halt,motor activation,
+  M7.2C tuning/testing,commit or push. Historical evidence and unrelated IDE
+  metadata preserved. Source/current/sag/thermal,independent RPM,physical STOP
+  latency and mechanical stationary limits remain; gains not hardware tuned.
+
+### M7.2C-A VM-OFF hardware evidence audit,08/12/2026
+
+- **M7.2C-A — VM-OFF Hardware PASS**,not full M7.2 or powered PI Hardware PASS.
+  [Report](docs/testing/M7_2C_A_VM_OFF_HARDWARE_VERIFICATION.md),
+  [archive/provenance/verifier](docs/testing/evidence/M7_2C_A_VM_OFF/README.md).
+  Tested logic ELF SHA `aedaa60a477ad53b802436915426f31a9916559357a0bb858b3e852e10383df9`,
+  matching BIN `a47cfe75d0abce5f3741b9b2002606d94779f45757fbd68f4f9e39cb581e2503`.
+  Prepared powered ELF/BIN retained,not hardware-tested for M7.2.
+- 722 originals/2,311,179bytes from27 directories+one flash log preserved with
+  source paths/SHA and byte comparisons.36 frozen536-byte frames IDs1..36/seq2..72
+  match original JSON and request/sequence uploads.13 complete trace acquisitions
+  include6 exact previous-trace duplicates;7 unique trials/522 records fully audited.
+- Six normalized RIGHT/LEFT/BOTH forward/backward deadline trials each1000ms,
+  reason4,76records,500ms tail; active STOP requested3000ms,actual785ms,reason3,
+  66records,500ms tail. Faults/dropped0 throughout. All positions/measured speeds0,
+  compares/applied duty/STBY command0. Logical active effortplateau±198,RIGHT
+  electrical sign opposite/LEFT same. Inactive controller remains disarmed/zero;
+  equal zero-feedback responses do not prove unequal-load tracking.
+- All470 active-wheel PI updates match binary32 arithmetic;130 accepted/340
+  blocked integral increments,P120,I78.00000762939453,output198. Conditional
+  anti-windup rejects next≈204 candidate;actual saturation stays NONE0.333 recorded
+  PI cycles20ms;max trace feedback age9ms. Raw sampling10ms by firmware time.
+- Active STOP start862230/end863015ms,2215ms before deadline;STOP-after863353,
+  later864125 and877161 remain disabled. MR_STOP3 is termination reason;MC_STOP2
+  is a separate command. Actual level STOP writes mailbox.stop1,leaving prior
+  ACK3598=(14<<8)|BOTH_FORWARD14 and run sequence14 unchanged. Not STOP latency.
+- Final STOP1068041,stationary1068899/1071818ms,positions0,valid/fresh0RPM,
+  both PI/I/duty/driver/STBY/CCRs0,no restart observed. CaptureΔ2919ms differs from
+  rawΔ2920ms/292samples,exact10ms average. Operator reports acceptable static GPIO
+  checks but no numerical GPIO/waveform readings. Flash reports probe3.30V;one
+  later RAM CLI reports3.29V,not VM/GPIO measurement.
+- Offline archive+artifact+preservation verifier and16 existing decoder/helper
+  tests PASS;no firmware rebuild or full regression/sanitizer rerun.779 entry
+  files including483 firmware files/173 build artifacts unchanged outside four
+  status documents;historical evidence and unrelated IDE metadata retained.
+  No hardware/ST-LINK/SWD,flash/reset/halt,VM enable,motor command,firmware edit,
+  stage,commit or push. Next C-B needs separate physical power review;initial
+  single wheel30RPM/100ms,Kp4/Ki10/cap200. No simultaneous powered trial authorized.
+
+### M7.2C-B powered single-motor evidence audit,08/12/2026
+
+- **Conditional Hardware PASS — Single Motor Closed-Loop PI,Unloaded Bench**.
+  [Report](docs/testing/M7_2C_B_POWERED_SINGLE_MOTOR_VERIFICATION.md),
+  [originals/manifests/verifier](docs/testing/evidence/M7_2C_B_POWERED_SINGLE/README.md),
+  [Git hygiene](docs/testing/M7_2_GIT_HYGIENE_AUDIT.md). Exact tested powered ELF
+  SHA `12a1b882f21ec2ad1dcd97ece66fda44ebeadce9382770685685bc2d8c9a6638`,
+  BIN `708045088042119b048e63d4d9a8e565cbc18a883c4ef2d27b2aba44d954834e` retained;
+  logic identities unchanged,no rebuild. ABI0x70202/profile2/allow_vm1.
+- 27 directories+flash+auxiliary script,827 files/4,175,066bytes copied and SHA
+  verified;826 hardware files/4,167,230bytes plus7836-byte helper(not executed as
+  audit truth).44 coherent536-byte frames,IDs1..44/seq2..88;13 trace acquisitions
+  include6 previous-trace duplicates,7 unique traces/1054records fully audited.
+- 100ms RIGHT_FORWARD:partial PI/PWM/deadline verification,no visible rotation;
+  one-count excursion−1..0/final0 has no proven mechanical cause.500ms rotation
+  observed,A0→−131→−149;measured speed/output adjust dynamically,not steady-state
+  acceptance. Four4s directions run exact4000ms/reason4/226records/tail500ms each;
+  signed running counts−2449,+2469,+2482,−2478;post−30,+27,+38,−35. Inactive motor
+  stays uncommanded and its observed counts fixed;shared STBY is not independent HiZ.
+- Four100-sample windows2000..3980ms:mean normalized RPM29.717143,−29.562857,
+  29.515714,−29.451428;RMSE.402036,.652781,.639994,.669450RPM;100% within27..33RPM.
+  Observed settling1120/1380/1320/1360ms with≥25remaining samples.±10% is provisional
+  engineering/demo criterion,not official assignment requirement or independent RPM
+  accuracy. Gains Kp4/Ki10 provisionally retained only for single-motor unloaded scope.
+- All865 active PI updates match binary32 arithmetic(864 accepted/one blocked,
+  no integral clamp);all1054 records validate feedback,normalized/electrical sign,
+  CCR=floor(800×abs(duty)/1000),cap200/CCR160,command-equivalent applied effort,
+  shutdown.1014 available100ms position pairs reconstruct RPM;early/unrecorded10ms
+  history not fabricated. Recorded registers are not electrical waveform measurements.
+- Active STOP run14:1143737→1144560ms(actual823ms),2177ms before deadline,
+  68records/tail500ms. MR_STOP3 from level mailbox.stop1 retains ACK3594=
+  (14<<8)|RIGHT_FORWARD10. FinalA−482/B7;post−21counts. Sustained zero estimated
+  RPM180ms after termination is not independent mechanical stopping time or STOP
+  latency. Final STOP1228037,stationary1228923/1231783ms;Δ2860ms/286samples,
+  disabled/PI-I-duty-CCR-STBY0,valid/fresh0RPM,no restart observed.
+- Evidence/artifact/preservation verifier and16 offline helper tests PASS;
+  git diff --check PASS.1509 entry files including483 firmware/173 build files,
+  accepted A/B/C-A evidence and IDE bytes unchanged outside status docs. No full
+  builds/regression/sanitizer rerun,hardware/SWD,flash,commands,implementation change,
+  stage,commit or push.831 entry Git files classified;797 official evidence/verification,
+  not disposable junk. No existing .gitignore modified,no deletion/revert/clean.
+- Next C-C requires separate practical source/protection/dynamic current/sag/thermal
+  review and lifted wheels/power cut/exact artifact/evidence plan before any bounded
+  dual trial. No simultaneous powered motion authorized;no C-C implementation here.
+
+### M7.2C-C dual PI/startup-limitation evidence audit,08/12/2026
+
+- **Conditional Hardware PASS — Dual Motor Closed-Loop PI,Unloaded Bench,with
+  Known Intermittent Startup Limitation**. [Report](docs/testing/M7_2C_C_POWERED_DUAL_MOTOR_VERIFICATION.md),
+  [originals/manifests/verifier](docs/testing/evidence/M7_2C_C_POWERED_DUAL/README.md).
+  Exact powered/logic ELF/BIN identities unchanged,no new C-C flash per operator.
+- 812 originals/3,303,404bytes from26 directories+8860-byte auxiliary helper;
+  811hardware files/3,294,544bytes,all copied and SHA verified.41 frozen frames
+  IDs45..85/seq90..170.15 trace acquisitions contain8 unique C-C trials754records,
+  one prior C-B gen7 carryover and6 duplicates;1458 total acquired records.
+  Gen11 full51record binary/JSON/publication recovered from gen12 previous_trace.
+- Gen8 dual100ms encoder movement PASS,not tracking. **Gen9 dual500ms startup FAIL**:
+  A running−2/post+2,total0;operator onlyleft wheel rotation,Apeak.428571RPM,
+  maxeffort197/CCR157,11blocked updates;faults0 means no-motion coverage gap,
+  not successful stall detection. PI/deadline/output shutdown independently PASS.
+  Gen10 diagnostic A rotates independently;gen11/12 retry successes do not resolve
+  root cause or prove reliability. Torque/rotor/friction/transient/electrical causes
+  remain possibilities,not conclusions;no implementation or gain change.
+- Gen13 forward/14backward4s:400steady-window wheel samples,allwithin27..33RPM
+  provisional demo criterion,not official requirement. MeanRPM29.618571/29.511428
+  and−29.700000/−29.515714;RMSE.576584/.641427/.445385/.662556. Meanabsolute wheel
+  mismatch.287143/.330000RPM;first5RPM A/B200/80 and300/80ms,not mechanical startup
+  instants. Speed agreement is not position synchronization or ground validation.
+- Full754records/1052 PI updates match binary32(1037 accepted/15blocked,no integral
+  clamp),A−1/B+1 feedback,electrical mapping,cap200/CCR160,applied conversion,
+  both-controller lifecycle/shutdown. Alltraces complete1,dropped/faults0,500ms tail.
+  Gen12 trace-tail B672 at4078564ms,later frozenB670 at4165110ms;−2count change
+  outside tail,86,546ms gap,unknown cause. Both originals retained,not normalized.
+- Dual STOP gen15/run30:4701632→4702441ms(actual809),2191ms before deadline,
+  reason3,67records/tail500ms. Level mailbox.stop1 retains ACK7694=(30<<8)|14.
+  Counts running−338/+356,post−20/+24,finalA−1260/B1053;zero estimated RPM after
+  200/180ms is not measured mechanical stopping time or STOP latency. Final captures
+  4786577/4789456Δ2879ms;rawΔ2880ms/288samples,disabled/PI-I-duty-CCR-STBY0,
+  valid/fresh0RPM,no observed restart. Unrecorded gaps are not continuous monitoring.
+- Operator static/source readiness accepted,nominal2S1P7.4V2000mAh/3Afuse/switch/
+  LM2596VM5V/common ground/bulk cap retained;no significant observed sag reported
+  on retries. No exact rail/current/BMS/waveform/thermal data;short transients not
+  excluded. Source/protection and M6.3C deviation gates remain.
+- Offline verifier,16 helper tests and git diff --check PASS;no full rebuild or
+  comprehensive regression(M7.2D later).2349 entry files including483 firmware/
+  173 build artifacts,C-A/B historical evidence/docs andIDEbytes unchanged outside
+  five current documents. Git inventory/allowlist refreshed,new330 RAMbins plus
+  prior338 C-Bbins hidden byexisting root*.bin explicitly listed;no ignore edit,
+  delete/clean/revert,stage,commit or push. No hardware/SWD/commands/firmware changes.
+- Ground-motion gate pending:resolve/adequately mitigate startup failure,bounded
+  startup/no-motion and persistent mismatch detection where appropriate,global
+  safe shutdown if one commanded wheel fails,explicit recovery/rearm,further
+  source/loaded assessment. No M7.3/M7.4 implementation;review before M7.2D.
+
+## 7. Current Roadmap and Next Task
+
+**Next priority after operator review: M9 HAND/Bridge/STM32 integration with VM
+physically disconnected.** M8 software-first cores are CODE WRITTEN / HOST TESTED;
+real acquisition, electrical verification and Safety/Motion integration are pending.
+Return to M8 hardware after the HAND branch and soldering-tool availability.
+M7.2/M7.3/M7.4 unloaded bench checkpoints remain closed within their recorded
+conditional scopes. MOTOR-STARTUP-01 stays OPEN: cap200‰, startup timeout440ms,
+Kp4/Ki10 unchanged. No ground/full powered integration; retain source/load,
+calibration, fault/recovery and STOP limitations. No synthetic sensor CLEAR may
+grant authority to real motors.
+
+| Internal milestone (not academic weeks) | Current plan/status |
+|---|---|
+| M6.4C | Powered dual motor + real encoders — Conditional Hardware PASS, phased bench scope |
+| M7.1 | CONDITIONAL HARDWARE PASS:12 individual C-B trials, active STOP/coasting/final stationary audited; independent accuracy and stated limitations remain |
+| M7.2 | CLOSED Conditional Hardware PASS — unloaded closed-loop PI; 9294c995, startup/ground limits retained |
+| M7.3 | CLOSED Conditional Hardware PASS — unloaded bench, encoder-derived motion; ab0494c6, external trajectory accuracy pending |
+| M7.4 | CLOSED Conditional Hardware PASS — motion monitoring/fault handling; c1a8396, MOTOR-STARTUP-01 OPEN |
+| M8 | Software-first CODE WRITTEN / HOST TESTED; original M8.1 electrical audit/M8.2 acquisition/M8.3 real validation/M8.4 integration remain open |
+| M9 | NEXT PRIORITY: HAND/Bridge/STM32, VM physically disconnected; full system integration still pending |
+| M10 | System validation — PLANNED; functional/accuracy/fault/recovery tests, evidence/thesis/demo |
+
+[Detailed roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md) defines outputs
+and acceptance.1400CPR remains nominal, now provisionally corroborated visually,
+not exact calibrated CPR; wheel≈43mm inventory versus
+supplier44mm requires actual measurement. Wheel slip/backlash/deformation and
+geometric errors limit odometry; no independent movement/slip detection remains.
+
+Demo-first, optimize later; prepare independent modules in host tests where useful
+without treating simulation as hardware PASS. Preserve all M1–M6.4B checkpoints,
+Grant/Epoch/STOP/timeout/safe boot/validation/inhibition and source-protection gate.
+Battery supplier-advertised protections do not establish discharge-current/path
+adequacy. Installed3A fuse/switch/capacitor are reported, but coordination/dynamic
+protection suitability remain unverified.
+Keep M6.3C procedural deviation and powered helpers unchanged. No automatic flash,
+SWD write, motor trigger or push. Future physical operations require separate
+authorization; ground/full powered gate remains blocked by MOTOR-STARTUP-01 and
+source/load assessment; source/gains unchanged.
+
+## 8. Evidence Rules
+
+- BUILD VERIFIED means successfully compiled for the actual target.
+- HARDWARE VERIFIED requires observed behavior on physical hardware.
+- HOST VERIFIED does not imply integration success.
+- No motor or ESP-NOW tests are considered complete without actual evidence.
+- Update milestone status only after verification and retain relevant logs or debugger records.
+
+### M7.2D final validation and staged checkpoint review, 08/12/2026
+
+- [Final report](docs/testing/M7_2D_FINAL_VALIDATION.md) and
+  [verification summary](docs/testing/evidence/M7_2D_FINAL_VALIDATION/verification.json):
+  30 suites normal/sanitized PASS; 5,546,500 / 5,546,646 explicitly printed checks.
+  19 isolated builds, zero compiler errors/warnings; 17 old + 2 M7.2 loadable
+  images match baselines. Exact original tested ELF/BINs are preserved.
+- C-A/B/C-C archives, original manifests, arithmetic and publication identity PASS.
+  22 unique trials / 2330 records / 121 frozen frames; failed and partial trials
+  retained. Optional historical M7.1A /tmp-source comparison unavailable; all 862
+  embedded originals verify. Environmental reruns and scanner exceptions retained.
+- M7.2 is Conditional Hardware PASS for unloaded single/dual closed-loop PI only.
+  Startup reliability/no-motion monitoring, Gen12 discrepancy, source/load margins,
+  independent RPM/STOP timing, ground motion and production integration remain open.
+- Exactly scoped 668 RAM BIN ignore exceptions and final checkpoint allowlist
+  prepared; stop after independent staged-path/blob review. **Pending commit**.
+  IDE metadata remains unchanged/unstaged. No hardware, flash, motor command,
+  tuning, production change, deletion, M7.3/M7.4 implementation, commit or push.

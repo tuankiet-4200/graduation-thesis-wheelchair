@@ -1,0 +1,6 @@
+menu "Integrated Control Runtime B1 (output inhibited)"
+config ICR_ENABLED
+    bool "Independent ICR B1 entry point"
+    depends on RF_POLICY_ENABLED && !RF_BENCH_ENABLED && !RF_OBSERVATION_ENABLED
+    default n
+endmenu

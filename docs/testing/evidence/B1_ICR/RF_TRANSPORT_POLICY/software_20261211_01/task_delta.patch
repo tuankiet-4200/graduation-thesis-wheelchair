@@ -1,0 +1,930 @@
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -2,7 +2,28 @@
+ 
+ **Last updated:** 11/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+-**Current checkpoint — corrected B1 hardware retest (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, blocked before functional input.**
++**Current software checkpoint — B1 ICR RF transport/fault policy (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE VERIFIED.**
++Frozen ticket26 is Bridge STATUS4, ESP_OK, no published callback at50ms; actual
++late/missing callback cause remains unconfirmed. Confirmed policy problem:
++callback deadline breach alone permanently latched global LINK_FAULT. ICR now
++retains/quarantines the sole TX ticket, revokes intent (Bridge sticky STOP/session
++fence; Hand release/new-press gate), services RX, and only retires TX on its real
++matching completion. No missing-callback ticket reuse or in-place SDK restart;
++permanently missing callback/API rejection without completion stays blocked until
++separately authorized restart. Hard integrity/ownership/FIFO faults still latch.
++50ms detector, session validation, STOP and STM32 beacon/source timeout unchanged;
++legacy ICR-OFF preprocessed code unchanged. Normal+ASan/UBSan PASS: ICR11groups,
++STM32 adapter2441checks, RF19cases, Bridge21cases, Hand5cases, related legacy.
++Final Hand769952/Bridge757920 built separately with unchanged configs; STM32
++9824-byte image retained, common/controller dependencies unchanged.9018 historical
++evidence/archive files preserved. No board/USB/serial/ST-LINK/flash/reset/operator
++action, motor/PI/encoder change, stage/commit/push. Branch develop HEAD unchanged,
++index empty. This corrects fault policy; it does not establish a hardware RF fix.
++[Closeout / selected firmware / limitations](docs/testing/B1_ICR_RF_TRANSPORT_POLICY_RESOLUTION.md).
++Next single step: separate VM-OFF B1 hardware retest with the selected pair.
++Hardware B1 remains FAIL/BLOCKED; no B2; MOTOR-STARTUP-01 OPEN.
++
++**Previous hardware checkpoint — corrected B1 hardware retest (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, blocked before functional input.**
+ Corrected Hand769840/Bridge757568 flashed once each, write hashes/boot ELF prefixes
+ match accepted correction. STM32 retained: HOTPLUG9824-byte readback matches
+ 2632ab35...fad9acba, no STM32 reset/flash. Operator VM-OFF/wiring/Neutral/released
+--- before/docs/protocols/ICR_B1.md
++++ after/docs/protocols/ICR_B1.md
+@@ -45,7 +45,7 @@
+ Bridge forwards original sequence/intent/beacon/sample-age, no fabricated state.
+ Local RF event residence <=20ms, UART RX byte residence <=20ms, pending movement
+ residence <=20ms. One pending command, sticky STOP slot and latest STATUS slot;
+-all FIFO callbacks bounded (8 events); transport loss latches fault. In-flight
++all FIFO callbacks bounded (8 events); transport integrity loss latches fault. In-flight
+ frame cannot be recalled; a following STOP and session revocation fence it.
+ Bounded delay assumptions (radio/driver scheduling) still require hardware
+ measurement. Age beyond beacon bound fails closed even with hidden link delay.
+@@ -59,7 +59,38 @@
+ Neutral press is required. Neutral before first direction waits; Neutral after
+ movement ends the intent. Invalid/stale gesture and release request STOP.
+ 
+-FAULT: timeout/transport loss safe-off, renew session, preserve reason. K0/PE4
++ICR RF fault policy (11/12/2026): a timely individual MAC failure is counted;
++only subsequent newly sampled command states are published, never a retransmitted
++cached movement. MAC success is not application receipt or STM32 execution.
++The50ms callback detector remains enabled. A missing/late callback or send API
++error suspends the one TX slot without releasing its ticket, owner, buffer or
++callback-waiting state; RX/STOP can still be serviced. No new send is allowed until
++the original matching queued completion is validated. A late completion retires
++that original slot, not a newer one. The suspension counter remains observable
++even if detection and recovery occur within one owner loop.
++
++Bridge TX suspension discards pending movement, submits sticky STOP over UART,
++and rejects further Hand movement/HELLO until that STOP has been submitted,
++local UART TX has completed, a fresh STM32 STATUS shows a different session, and
++RF TX is no longer suspended. Hand suspension revokes intent and button
++qualification, requests STOP before its next publication unless a new session
++already revoked it, and never rearms from held input. If Hand TX cannot send STOP,
++STM32's unchanged beacon/source watchdog stops authorization. Recovery still
++requires released Neutral followed by a new Hand press. STOP is always admitted
++through the Bridge hold. No timer/callback acknowledgement renews source freshness.
++
++A permanently absent callback leaves TX suspended until a separately authorized
++board restart. API errors use this conservative rule too; SDK5.4.1 provides no
++callback-quiescence guarantee used here for in-place restart. No automatic
++unregister/deinit/reinit or ticket reuse is attempted. Unexpected/duplicate
++callbacks, wrong owner/ticket/peer, FIFO loss, malformed allowlisted lengths/Bridge RF schema and
++ticket exhaustion remain hard transport faults. Native ESP-NOW callbacks have
++MAC/status, no transaction ID: attribution relies on one outstanding send and the
++SDK's normal one-completion-per-send lifecycle. An arbitrary SDK duplicate after
++another send starts cannot be distinguished from that send's callback; no claim
++of such fault tolerance is made.
++
++FAULT: actual source timeout/transport integrity loss safe-off, renew session, preserve reason. K0/PE4
+ requires released boot qualification and20ms press debounce; clear only after
+ transport repaired and fresh disabled Neutral in current session. Recovery clears
+ fault but also renews session; it never starts movement. B1 has no VOICE selection;
+--- /dev/null
++++ after/docs/testing/B1_ICR_RF_TRANSPORT_POLICY_RESOLUTION.md
+@@ -0,0 +1,196 @@
++# B1 ICR RF transport & fault policy — software closeout, 11/12/2026
++
++**IMPLEMENTED / HOST TESTED / BUILT. NOT FLASHED / NOT HARDWARE VERIFIED.**
++Software phase complete; B1 hardware acceptance remains FAIL/BLOCKED pending a
++separate retest. This is a functional fault-policy correction and robustness
++improvement. It does not establish the electrical/RF cause of ticket26.
++SOFTWARE-ONLY on `develop`; no board/USB/serial/ST-LINK access, flash/reset,
++operator hardware action, source change to STM32/motor/PI/encoder, stage/commit/push.
++
++A. Ticket26 / actual evidence
++
++Ticket26 was Bridge→Hand **STATUS4**, sequence0, CONTROL owner. Bridge clock:
++start/submit1311ms, API return1312ms, timeout/observation1361ms. `esp_now_send`
++returned **ESP_OK0**. At50ms: FIFO0, callback waiting1; previous callback ticket25
++at1272ms, count/queued/consumed25/25/25; dropped/bad/overflow/senderr/stale0.
++Owner gap1ms/max3ms. See frozen
++[first-fault extract](evidence/B1_ICR/hardware/session_20261211_02_retest/first_fault_extract.json)
++and original `raw/bridge_console.txt` lines90–93 in that session. Console log
++prefix and Bridge esp_timer have different origins; no radio latency is inferred.
++
++B. Timeout → global fault path before this correction
++
++`rl_send_raw` takes the sole TX slot and arms callback ticket26 before the SDK
++call. `rl_poll` runs `rl_tx_poll`: no published completion at50ms sets `tx.fault`.
++That sets `status.fault`; `rl_healthy()` becomes false. Bridge calls
++`fail(BF_RF_LINK=9)` → `icr_bridge_fault` (drop pending, sticky LINK_FAULT5).
++UART sends it to STM32; `icr_receive` maps it to TRANSPORT2, revokes intent and
++renews session. There was no distinction between a STATUS TX deadline breach and
++an integrity failure at the Bridge fault boundary.
++
++C. Root cause / certainty
++
++| Finding | Assessment |
++|---|---|
++|Configured callback deadline was breached in the frozen publication state|Confirmed by hardware evidence; not the earlier callback49ms/owner50ms bug|
++|Callback arrived after50ms or never arrived|Unresolved; frozen snapshot cannot discriminate|
++|FIFO publication loss|Not supported: queue empty, dropped/overflow0 in snapshot; fields sampled separately, not an atomic radio trace|
++|Overlapping sends|No evidence; source admits only one active slot and does not release it until a queued completion is consumed|
++|Registration/lifecycle mismatch|No evidence; SDK registration returns are checked, and ICR has no unregister/deinit/reinit path; no low-level Wi-Fi implementation failure ruled out|
++|Overbroad hard fault policy|Confirmed in source and reproduced on host with STATUS/ESP_OK/no callback at50ms|
++|RF interference, power, peer/channel, driver scheduling or lost callback|Unconfirmed; no cause selected without evidence|
++
++Installed ESP-IDF5.4.1 header/doc were read directly, copied and hashed in
++`focused_checks/`. Callback supplies MAC/status, no native transaction ID.
++Documentation distinguishes MAC success from application delivery, recommends one
++send at a time and queue-based callback handling, and gives no50ms completion
++latency guarantee or callback-quiescence barrier used by this implementation.
++No fabricated claim about prebuilt Wi-Fi driver internals. The old hardware
++session's two K0 presses and the later retest's no-K0 record remain untouched;
++this task adds no K0 causal claim.
++
++D. Policy suitability
++
++ICR has periodic source state, session/sequence validation and a STM32-originated
++freshness beacon. A delayed Bridge STATUS callback alone is not proof that Hand
++commands are stale or that parser/ownership integrity was lost. The inherited
++RF hard latch applied the same terminal treatment used by legacy profiles;
++ICR does not run the Grant/Epoch engine or need a grant-per-report deadline.
++The old policy was unnecessarily terminal for ICR. The50ms detector is retained
++as a **TX interruption detector**, separate from source timeout and integrity.
++
++| Event | ICR policy now |
++|---|---|
++|Timely matching success callback|Retire ticket; MAC success never renews source freshness|
++|Timely individual MAC failure|Count failure, retire ticket; publish only subsequent newly sampled states|
++|Callback missing at50ms / later callback|Suspend TX and retain original owner/ticket/buffer/waiting; RX remains serviceable; revoke commands as below|
++|Raw send API error|Separate send_errors counter; conservative TX suspension with same retained ownership; no blind retry|
++|Original matching queued completion after suspension|Validate owner/ticket, retire exactly that slot; recovered counter increments; applications still revoke using suspension counter|
++|Permanently absent callback|TX remains suspended; only a separately authorized board restart can re-establish SDK lifecycle|
++|Unexpected/duplicate callback, wrong peer/owner/ticket, event/FIFO loss, invalid allowlisted lengths/Bridge schema, ticket exhaustion|Hard transport fault remains; Bridge reason9 (or schema8/UART reasons) still emits LINK_FAULT|
++|Actual Hand/source loss or stale/duplicate stream|Unchanged STM32 LINK_TIMEOUT and local K0 recovery contract|
++
++E. Actual correction / files
++
++Five production files changed relative to this task's `before/` snapshot:
++
++- `espnow_link/rf_tx.c`: ICR-only suspended state instead of terminal timeout;
++  no ticket is released on expiry. Matching completion can retire that slot.
++- `espnow_link/include/espnow_link.h`: ICR-only suspended/recovered/counter fields.
++- `espnow_link/espnow_link.c`: publishes suspension state/counters, conservative
++  API-error ownership retention; records actual raw-send API call duration.
++  Existing callback49/owner50 fix and owner/queue checks remain.
++- `esp32_bridge/main/app_icr.c`: interruption clears pending movement, queues
++  sticky STOP, blocks Hand COMMAND/HELLO through recovery until STOP submitted,
++  local UART TX complete, fresh different STM32 session, and TX unsuspended.
++  Hand STOP remains admissible. Hard fault first-cause path stays intact.
++- `esp32_hand/main/app_icr.c`: interruption revokes intent/release qualification,
++  schedules STOP, and blocks publications until the held ticket is resolved.
++  Counter check catches suspension and callback recovery in the same owner loop.
++
++No new diagnostic-only firmware/profile, protocol format, SDK dependency or
++recovery framework. No callback logging or long log on the recoverable owner
++path; existing hard-fault snapshot/logger is retained. Added/extended tests in
++`tests/icr`, `tests/icr_bridge`, new `tests/icr_hand`, and focused verifier
++`tools/verify_icr_rf_policy.py`. Live wire-policy prose updated in
++`docs/protocols/ICR_B1.md`; common ICR/STM32 executable code is unchanged.
++
++F. Safety invariants / limits
++
++- One outstanding RF send; no timeout-based slot release, fabricated callback,
++  cached-command retransmission, or in-place SDK reset. Original late callback
++  cannot be reassigned to a new send while that original completion is missing.
++- Native callbacks lack a transaction ID. Validation assumes normal SDK
++  one-completion-per-send lifecycle. An arbitrary duplicate native callback after
++  a later send has begun is intrinsically indistinguishable; no claim is made
++  of detecting that SDK contract violation. Queued stale tickets/owners and
++  duplicate/unexpected callbacks while not waiting still hard-fault.
++- Bridge STOP/session gate revokes existing authority. Hand holds cannot preserve
++  intent or qualify a new press. Genuine source timeout remains latched and needs
++  fresh disabled Neutral + local K0, then a new session and new Hand action.
++- If Hand cannot transmit STOP, STM32 expires at the unchanged minimum of accepted
++  receive+200ms and echoed beacon+160ms. Duplicate/old session/stale messages never
++  refresh this. Admission beacon<=120ms, sample<=40ms, RF/pending residence<=20ms.
++- B1 output inhibition remains permanent; no STBY/PWM/motor parameter changes.
++  Host results do not prove physical stopping latency or hardware acceptance.
++
++G. Host and build results
++
++All relevant normal **and ASan/UBSan PASS**, final host record
++`host_p549acv_/verification.json`:
++
++| Suite | Result / scope |
++|---|---|
++|ICR core|11 groups /5637 checks; handshake, mapping, STOP, freshness, K0, reset/reconnect/no-auto-resume|
++|Actual STM32 adapter with fake HAL|2441 checks; local button/recovery, inhibit and source timeout|
++|Actual RF adapter with fake SDK|19 cases: success, timely queued callback+wrap, late callback+wrap, missing callback, API rejection with/without completion, MAC failure, sustained MAC loss, stale/wrong ticket/owner/peer, duplicate, queue overflow/loss, bounded STOP copy, stable1000 TX|
++|Actual Bridge entry with fake UART/RF|21 cases: prior fault branches + late/missing/same-loop/repeated interruption, unchanged-session fence, later integrity fault; movement blocked while hold; STOP sent without global LINK_FAULT for a TX interruption|
++|Actual Hand entry + actual STM32 core, fake wire/input|5 cases: late/same-loop/missing/API error/integrity; held input cannot resume; fresh release/Neutral/new press permits second start only after recovery; missing/integrity source timeout at synthetic tick240|
++|Legacy Hand/RF|Policy and observation OFF/ON adapter normal/sanitized PASS;4 preprocessed source comparisons byte-identical with ICR OFF|
++
++`focused_checks/reproduce_ticket26.c` reproduces the old global-fault policy:
++before exit1 (expected), after exit0; same STATUS type/API result/50ms deadline,
++not a physical RF reproduction. Sustained timely MAC failure callbacks do not
++refresh actual STM32 state; stale duplicate stream still times out.
++Development test failures were harness assertions/compile issues, corrected and
++preserved as development logs; final suites pass. Sanitizers use existing
++`detect_leaks=0` sandbox convention; address/undefined checks active.
++
++Both affected ESP32 images built in fresh separate directories, IDF5.4.1/ESP32.
++No compiler error/warning; two existing SDK Kconfig `visible if` warnings in each
++selected build. No unrelated regression or STM32 rebuild.17 snapshotted common/
++controller dependency inputs remain byte-identical. An intermediate Bridge build
++is retained but **not selected**; the final build excludes blocking recovery logs.
++
++H. Firmware identities / evidence / Git
++
++| Selected firmware | App BIN bytes | SHA256 |
++|---|---:|---|
++|Hand `hand_stq81vxd`|769952|`45feb88c39bf8304a4790a56faa7c0a2d63ac9ef60c156fa65cfd839ea3d5865`|
++|Bridge `bridge_xedx2zih`|757920|`c203103f9e614a28f8552c2b9f8d381ece3fdf4165e723b0b94e2d481e02e31a`|
++|STM32 initial B1, retained / no rebuild|9824|`2632ab35f2b46e12fdf0cfbb2afacdbeaba07b3b6c0acba1bf3c0f22fad9acba`|
++
++Hand ELF SHA256 `b93bd678ae002f2993acc7a97a9f53fe09b9de13a8dc6e800d41b10d8a12f46f`.
++Bridge ELF SHA256 `66950278ad53f1893f1051ff76c7a38ecb19587fe50c600d1d35ee855edfc20c`.
++Full sdkconfig hashes unchanged:
++Hand `473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638`;
++Bridge `5e6b8b410a218e56ed8477797407358020dfc73e72dd05cbc37253290a0a797c`.
++Peer MACs/channel6/UART2 GPIO17/16/GPIO27/MPU mapping/tick/timing unchanged.
++Artifact manifest includes ELF/BIN/map, bootloader, partition, generated header,
++full config, flasher args, compiler/symbol logs and command argv/exit/hash.
++
++New namespace:
++`docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/`.
++[Final manifest](evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/final_manifest.json)
++selects exactly one final pair; preserves before/after inputs, task delta and
++records.9018 historical evidence/archive files are protected by before/after
++SHA256 verification, including both hardware sessions, original/corrected images
++and M9 archive. Previous closeouts and manifests are unchanged. Existing dirty
++workspace preserved; task delta is against task-start snapshot, not Git HEAD.
++`develop` HEAD `277d4c2808ea805b6dc410d36273b3fb15e14f79`, index empty.
++No stage/commit/push. Check the frozen closeout with:
++
++```sh
++python3 tools/verify_icr_rf_policy.py --check
++```
++
++I. Separate hardware retest plan (not executed here)
++
++1. Use only the final selected Hand/Bridge pair and verify exact artifact/config
++   hashes. VM physically OFF, logic/wiring/Neutral/buttons confirmation once.
++   Retain STM32 if identity/state allow; no automatic STM32 reflash/reset.
++2. Settle console/calibration and establish live tuple/periodic command deltas,
++   output inhibit/STBY LOW/PWM OFF. Startup fault uses normal K0 only if needed.
++3. Continue grouped four directions, release/Neutral STOP, real Hand loss,
++   reconnect/held-at-boot/independent resets and fresh-action recovery. Keep VM OFF.
++4. If TX interruption occurs, check actual STOP/session revocation and recovery
++   without held-intent resume; a permanently missing callback must remain blocked.
++   Hard fault: retain first-fault RF snapshot and stop affected functional tests.
++   Do not assume this policy corrected the underlying radio/driver behavior.
++5. Measure logical STOP/source timeout only when comparable timestamps support it;
++   no cross-clock radio or physical motor stopping claim. No new candidate chain
++   by default, no simultaneous code edits during retest.
++
++J. **Exactly one next step:** perform a separate VM-OFF B1 hardware retest using
++this final Hand/Bridge pair. B1 hardware is not PASS; B2 remains outside this task.
++Software phase ends here.
+--- before/firmware/esp32_bridge/main/app_icr.c
++++ after/firmware/esp32_bridge/main/app_icr.c
+@@ -28,6 +28,23 @@
+ } icr_bridge_fault_t;
+ volatile icr_bridge_fault_t g_icr_bridge_fault;
+ static bool fault_notice_submitted, fault_reported;
++/* TX interruption: one sticky STOP, then wait for the STM32 session rotation.
++ * This is not a transport integrity latch. Never forward cached movement while
++ * the callback is unknown or before the STOP has revoked the old session. */
++static uint32_t rf_suspensions;
++static uint64_t stopped_session;
++static bool rf_hold, stop_submitted;
++static void rf_interruption(void)
++{
++    uint32_t count=g_rf_link_status.suspensions;
++    if(count==rf_suspensions) return;
++    rf_suspensions=count;rf_hold=true;stop_submitted=false;
++    bridge.have_pending=false;
++    if(!bridge.fault) {
++        bridge.have_stop=true;
++        bridge.stop=(icr_packet_t){.type=ICR_STOP,.source=ICR_BRIDGE,.bridge=bridge.id};
++    }
++}
+ static void fail(uint32_t reason,int32_t detail)
+ {
+     if(!bridge.fault) {
+@@ -86,20 +103,28 @@
+             else if(result<0) fail(BF_UART_FRAME,result);
+         }
+         if(icr_expire(&parser,ms())<0) fail(BF_UART_PARTIAL,0);
+-        rl_poll(ms());rl_event_t rf;
++        rl_poll(ms());rf_interruption();rl_event_t rf;
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&rf,ms());++i) {
+             icr_packet_t p;
+             if(!rf.tx) {
+-                if(icr_decode(rf.raw,rf.length,&p)) (void)icr_bridge_receive(&bridge,&p,rf.at_ms,ms());
++                if(icr_decode(rf.raw,rf.length,&p)) {
++                    if(!rf_hold || p.type==ICR_STOP) (void)icr_bridge_receive(&bridge,&p,rf.at_ms,ms());
++                    else ++bridge.rejected;
++                }
+                 else fail(BF_RF_SCHEMA,(int32_t)rf.length);
+             }
+         }
++        rf_interruption();
+         if(!rl_healthy() && !bridge.fault) fail(BF_RF_LINK,0);
++        if(rf_hold && stop_submitted && !g_rf_link_status.tx_suspended &&
++            bridge.have_status && bridge.status.session!=stopped_session &&
++            (uint32_t)(ms()-bridge.status_at)<ICR_TIMEOUT_MS &&
++            uart_wait_tx_done(UART_NUM_2,0)==ESP_OK) rf_hold=false;
+         report_fault();
+         /* No TX ring/cache: only submit one whole frame when previous FIFO is idle. */
+         if(uart_wait_tx_done(UART_NUM_2,0)==ESP_OK) {
+             icr_packet_t p;bool send=icr_bridge_take(&bridge,ms(),&p);
+-            if(!send && !bridge.fault && (uint32_t)(ms()-hello_at)>=100u) {
++            if(!send && !bridge.fault && !rf_hold && (uint32_t)(ms()-hello_at)>=100u) {
+                 p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=id};hello_at=ms();send=true;
+             }
+             if(send) {
+@@ -107,6 +132,10 @@
+                 if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length)
+                     fail(BF_UART_TX,(int32_t)length);
+                 else if(p.type==ICR_LINK_FAULT) fault_notice_submitted=true;
++                else if(rf_hold && p.type==ICR_STOP) {
++                    stopped_session=bridge.have_status?bridge.status.session:0;
++                    stop_submitted=true;
++                }
+             }
+         }
+         if(bridge.have_status && !bridge.fault && (uint32_t)(ms()-bridge.status_at)<ICR_TIMEOUT_MS &&
+--- before/firmware/esp32_components/espnow_link/espnow_link.c
++++ after/firmware/esp32_components/espnow_link/espnow_link.c
+@@ -200,6 +200,10 @@
+     if (lost || tx.fault) status.fault=true;
+     status.mac_ok=tx.completed; status.mac_fail=tx.mac_fail;
+     status.timeouts=tx.timeouts; status.stale=tx.stale;
++#ifdef CONFIG_ICR_ENABLED
++    status.suspensions=tx.timeouts+status.send_errors;
++    status.tx_suspended=tx.suspended;status.recovered=tx.recovered;
++#endif
+     g_rf_link_status=status;
+ }
+ bool rl_healthy(void) { return status.ready && !status.fault; }
+@@ -243,15 +247,22 @@
+     rl_poll(now);
+     if(!raw || n!=RL_RAW_MAX || !rl_idle() || !rl_tx_start(&tx,raw,n,now)) return false;
+     uint32_t submit=ms();
+-    status.diagnostic.submit_ms=submit;status.diagnostic.message_type=raw[1];
++    status.diagnostic.submit_ms=submit;status.diagnostic.submit_delay_ms=submit-now;
++    status.diagnostic.message_type=raw[1];status.diagnostic.sequence=0;
+     portENTER_CRITICAL(&mux);
+     cb_ticket=tx.ticket;cb_owner=RL_CONTROL;cb_submit_ms=submit;waiting=true;
+     portEXIT_CRITICAL(&mux);
+     ++status.sends;
+     esp_err_t result=esp_now_send(peer,tx.raw,tx.length);
+     status.diagnostic.return_ms=ms();status.diagnostic.send_result=(int32_t)result;
+-    if(result!=ESP_OK) { ++status.send_errors;status.fault=true;tx.fault=true; }
+-    g_rf_link_status=status;return !status.fault;
++    status.diagnostic.call_ms=status.diagnostic.return_ms-submit;
++    if(result!=ESP_OK) {
++        /* SDK5.4.1 documents error codes, but no callback-quiescence barrier.
++         * Conservatively retain this ticket even on API rejection. Never
++         * clear waiting or fabricate a completion to retry another packet. */
++        ++status.send_errors;tx.suspended=true;
++    }
++    rl_poll(ms());return result==ESP_OK && !status.fault;
+ }
+ #endif
+ bool rl_send(const proto_packet_t *p,uint32_t now)
+--- before/firmware/esp32_components/espnow_link/include/espnow_link.h
++++ after/firmware/esp32_components/espnow_link/include/espnow_link.h
+@@ -18,6 +18,10 @@
+     uint8_t raw[RL_RAW_MAX]; size_t length;
+     uint32_t ticket, at_ms, completed, mac_fail, stale, timeouts;
+     bool active, fault;
++#ifdef CONFIG_ICR_ENABLED
++    bool suspended; /* Keep the original active ticket until its callback. */
++    uint32_t recovered;
++#endif
+     rl_owner_t owner;
+ } rl_tx_t;
+ bool rl_tx_start(rl_tx_t *t, const uint8_t *raw, size_t length, uint32_t now);
+@@ -54,6 +58,14 @@
+ } rl_diag_t;
+ typedef struct { uint32_t rx, bad_peer, bad_length, overflow, sends, send_errors;
+     uint32_t mac_ok, mac_fail, timeouts, stale, observation_rx; bool ready, fault;
++#ifdef CONFIG_ICR_ENABLED
++    /* A suspension is not an integrity fault. RX remains serviceable, but no
++     * new TX is admitted until the retained ticket is actually completed.
++     * Applications observe the counter too: late completion may be consumed
++     * in the same loop that detects the interruption. */
++    uint32_t suspensions, recovered;
++    bool tx_suspended;
++#endif
+     rl_diag_t diagnostic; } rl_status_t;
+ extern volatile rl_status_t g_rf_link_status;
+ /* Single owner, called after boot entropy is finished; blank peer discovers
+--- before/firmware/esp32_components/espnow_link/rf_tx.c
++++ after/firmware/esp32_components/espnow_link/rf_tx.c
+@@ -9,12 +9,21 @@
+ }
+ void rl_tx_poll(rl_tx_t *t, uint32_t now)
+ {
++#ifdef CONFIG_ICR_ENABLED
++    if(t->active && !t->fault && !t->suspended && (uint32_t)(now-t->at_ms)>=RL_TX_MS) {
++        ++t->timeouts;t->suspended=true;
++    }
++#else
+     if (t->active && !t->fault && (uint32_t)(now-t->at_ms)>=RL_TX_MS) {
+         ++t->timeouts; t->fault=true;
+     }
++#endif
+ }
+ bool rl_tx_complete(rl_tx_t *t, uint32_t ticket, bool success)
+ {
+     if (t->fault || !t->active || ticket!=t->ticket) { ++t->stale; t->fault=true; return false; }
++#ifdef CONFIG_ICR_ENABLED
++    if(t->suspended) { ++t->recovered;t->suspended=false; }
++#endif
+     t->active=false; if (success) ++t->completed; else ++t->mac_fail; return true;
+ }
+--- before/firmware/esp32_hand/main/app_icr.c
++++ after/firmware/esp32_hand/main/app_icr.c
+@@ -27,6 +27,7 @@
+     if(gpio_config(&c)!=ESP_OK || !rl_init(peer)) return;
+     icr_hand_init(&hand,id);mpu6050_bringup_start();
+     ESP_LOGI("icr_hand","ICR_B1_HAND output inhibited; boot=%016llx",(unsigned long long)id);
++    uint32_t rf_suspensions=0;
+     for(;;) {
+         uint32_t now=ms();rl_poll(now);rl_event_t event;
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i) {
+@@ -38,7 +39,13 @@
+         bool valid=available && s.ready && s.have_sample && s.state>=HG_NEUTRAL && s.state<=HG_RIGHT;
+         uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
+         now=ms();
+-        if(!rl_healthy()) { /* Faulted adapter is not reused; local input cannot restart it. */
++        bool interrupted=g_rf_link_status.suspensions!=rf_suspensions;
++        rf_suspensions=g_rf_link_status.suspensions;
++        if(interrupted) hand.stop_pending=true;
++        if(!rl_healthy() || g_rf_link_status.tx_suspended || interrupted) {
++            /* No old intent survives a TX interruption, including a callback
++             * recovered in this very loop. STOP precedes the next publication;
++             * a new session can also revoke it. A held button cannot rearm. */
+             icr_hand_input(&hand,true,false,0,now,now);g_icr_hand=hand;vTaskDelay(1);continue;
+         }
+         icr_hand_input(&hand,gpio_get_level(GPIO_NUM_27)!=0,valid,command,s.acquired_ms,now);
+--- before/tests/icr/Makefile
++++ after/tests/icr/Makefile
+@@ -2,6 +2,7 @@
+ INC = -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol
+ SRC = test_icr.c ../../firmware/common/icr/icr.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c
+ FLAGS = -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
++RF_CASES = copy_stop overflow length timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket stable_beacons late_recovery late_recovery_wrap api_failure api_failure_callback mac_failure sustained_mac_loss wrong_owner wrong_peer_callback
+ .PHONY: test sanitize
+ build/test: $(SRC) ../../firmware/common/icr/icr.h
+ 	mkdir -p build
+@@ -20,19 +21,19 @@
+ test: build/test build/stm32 build/rf
+ 	./build/test
+ 	./build/stm32
+-	for scenario in copy_stop overflow length timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket stable_beacons; do ./build/rf $$scenario || exit 1; done
++	for scenario in $(RF_CASES); do ./build/rf $$scenario || exit 1; done
+ sanitize: build/sanitize build/stm32_sanitize build/rf_sanitize
+ 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+ 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/stm32_sanitize
+-	for scenario in copy_stop overflow length timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket stable_beacons; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/rf_sanitize $$scenario || exit 1; done
++	for scenario in $(RF_CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/rf_sanitize $$scenario || exit 1; done
+ RF = ../../firmware/esp32_components/espnow_link
+ RF_INC = $(INC) -I../hand -I../hand/build/sdk_stubs -I../../firmware/esp32_hand/components/hand_policy/include -I$(RF)/include -include ../hand/idf_shim.h -DCONFIG_ICR_ENABLED=1
+ RF_SRC = test_rf.c $(RF)/espnow_link.c $(RF)/rf_tx.c ../../firmware/esp32_hand/components/hand_policy/hand_policy.c ../../firmware/common/icr/icr.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c
+ ../hand/build/sdk_stubs:
+ 	$(MAKE) -C ../hand build/sdk_stubs
+-build/rf: $(RF_SRC) ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
++build/rf: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
+ 	mkdir -p build
+ 	$(CC) $(FLAGS) $(RF_INC) $(RF_SRC) -o $@
+-build/rf_sanitize: $(RF_SRC) ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
++build/rf_sanitize: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
+ 	mkdir -p build
+ 	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(RF_INC) $(RF_SRC) -o $@
+--- before/tests/icr/test_rf.c
++++ after/tests/icr/test_rf.c
+@@ -9,7 +9,7 @@
+ esp_err_t esp_now_send(const uint8_t *p,const uint8_t *raw,size_t n)
+ {
+     C(!locked && memcmp(p,peer_mac,6)==0 && raw && n==ICR_RAW_SIZE);
+-    ++calls;if(inline_callback) tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);return send_result;
++    ++calls;tick+=send_delay_ms;if(inline_callback) tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);return send_result;
+ }
+ int main(int argc,char **argv)
+ {
+@@ -42,9 +42,11 @@
+     } else if(strcmp(argv[1],"late_completion_boundary")==0) {
+         C(rl_send_raw(raw,sizeof raw,0));tick=RL_TX_MS;
+         tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);rl_poll(tick);
+-        C(!rl_healthy() && g_rf_link_status.timeouts==1);
+-        icr_bridge_t bridge;icr_bridge_init(&bridge,20);icr_bridge_fault(&bridge);
+-        icr_packet_t fault;C(icr_bridge_take(&bridge,tick,&fault) && fault.type==ICR_LINK_FAULT);
++        C(rl_healthy() && !rl_idle() && g_rf_link_status.timeouts==1);
++        C(g_rf_link_status.tx_suspended && g_rf_link_status.suspensions==1);
++        C(rl_event(&e,tick) && e.tx && e.ticket==1 && rl_idle());
++        C(!g_rf_link_status.tx_suspended && g_rf_link_status.recovered==1);
++        C(g_rf_link_status.suspensions==1); /* Application must still revoke. */
+     } else if(strcmp(argv[1],"completion_queue_loss")==0) {
+         C(rl_send_raw(raw,sizeof raw,0));
+         for(unsigned i=0;i<RL_EVENTS;++i) rx_callback(&info,raw,sizeof raw);
+@@ -70,8 +72,71 @@
+     } else if(strcmp(argv[1],"length")==0) {
+         rx_callback(&info,raw,47);rl_poll(tick);C(!rl_healthy() && g_rf_link_status.bad_length==1);
+     } else if(strcmp(argv[1],"timeout")==0) {
+-        C(rl_send_raw(raw,sizeof raw,0));tick=RL_TX_MS;rl_poll(tick);C(!rl_healthy());
+-        tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);C(!rl_event(&e,tick));C(!rl_send_raw(raw,sizeof raw,tick));
++        C(rl_send_raw(raw,sizeof raw,0));tick=RL_TX_MS;rl_poll(tick);
++        C(rl_healthy() && !rl_idle() && g_rf_link_status.tx_suspended);
++        for(unsigned i=0;i<1000;++i) {
++            ++tick;rl_poll(tick);C(!rl_send_raw(raw,sizeof raw,tick));
++        }
++        C(calls==1 && g_rf_link_status.timeouts==1 && g_rf_link_status.suspensions==1);
++        rx_callback(&info,raw,sizeof raw);C(rl_event(&e,tick) && !e.tx);
++        C(!rl_idle() && rl_healthy()); /* RX/STOP service survives missing TX callback. */
++    } else if(strcmp(argv[1],"late_recovery")==0 || strcmp(argv[1],"late_recovery_wrap")==0) {
++        uint32_t start=strcmp(argv[1],"late_recovery_wrap")==0?UINT32_MAX-20u:0u;
++        tick=start;C(rl_send_raw(raw,sizeof raw,tick));tick=start+RL_TX_MS;rl_poll(tick);
++        C(!rl_send_raw(raw,sizeof raw,tick) && calls==1);
++        tick=start+137u;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);
++        C(!rl_send_raw(raw,sizeof raw,tick) && calls==1); /* FIFO consumption is required. */
++        C(rl_event(&e,tick) && e.ticket==1 && rl_idle());rl_event_t old=e;
++        C(g_rf_link_status.recovered==1 && g_rf_link_status.timeouts==1);
++        C(rl_send_raw(raw,sizeof raw,tick) && calls==2);
++        C(xQueueSend(storage,&old,0)==pdTRUE);C(!rl_event(&e,tick) && !rl_healthy());
++        C(!rl_send_raw(raw,sizeof raw,tick)); /* Wrong old ticket cannot release new owner. */
++    } else if(strcmp(argv[1],"api_failure")==0 || strcmp(argv[1],"api_failure_callback")==0) {
++        send_result=ESP_ERR_INVALID_STATE;C(!rl_send_raw(raw,sizeof raw,tick));
++        C(rl_healthy() && !rl_idle() && g_rf_link_status.send_errors==1);
++        C(g_rf_link_status.tx_suspended && g_rf_link_status.suspensions==1);
++        tick=500;rl_poll(tick);C(!rl_send_raw(raw,sizeof raw,tick) && calls==1);
++        C(g_rf_link_status.timeouts==0); /* API rejection is classified separately. */
++        if(strcmp(argv[1],"api_failure_callback")==0) {
++            tx_callback(peer_mac,ESP_NOW_SEND_FAIL);
++            C(rl_event(&e,tick) && e.ticket==1 && !e.success && rl_idle());
++            C(g_rf_link_status.recovered==1 && g_rf_link_status.mac_fail==1);
++            send_result=ESP_OK;C(rl_send_raw(raw,sizeof raw,tick) && calls==2);
++        }
++    } else if(strcmp(argv[1],"mac_failure")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=2;tx_callback(peer_mac,ESP_NOW_SEND_FAIL);
++        C(rl_event(&e,tick) && !e.success && rl_idle());
++        C(g_rf_link_status.mac_fail==1 && !g_rf_link_status.suspensions && !g_rf_link_status.fault);
++        tick=20;C(rl_send_raw(raw,sizeof raw,tick) && calls==2);
++        ++tick;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);C(rl_event(&e,tick) && rl_idle());
++    } else if(strcmp(argv[1],"sustained_mac_loss")==0) {
++        icr_runtime_t r;icr_init(&r,10);
++        icr_packet_t p={.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=20};C(icr_receive(&r,&p,0));
++        p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_HAND,.bridge=20,.hand=30,.session=r.session};
++        C(icr_receive(&r,&p,0));
++        p=(icr_packet_t){.type=ICR_COMMAND,.source=ICR_HAND,.bridge=20,.hand=30,.session=r.session,
++            .flags=ICR_VALID,.seq=1};C(icr_receive(&r,&p,0));
++        p.flags|=ICR_ENABLE|ICR_PRESS;p.seq=2;p.intent=1;p.command=1;
++        C(icr_receive(&r,&p,0) && r.authorized);C(icr_encode(&p,raw));
++        for(unsigned i=1;i<=20;++i) {
++            tick=i*ICR_PERIOD_MS;C(rl_send_raw(raw,sizeof raw,tick));
++            ++tick;tx_callback(peer_mac,ESP_NOW_SEND_FAIL);C(rl_event(&e,tick) && !e.success);
++            /* TX completion, even success, never calls icr_receive. A duplicate
++             * replay likewise cannot keep the source alive. */
++            C(!icr_receive(&r,&p,tick));icr_tick(&r,tick);C(r.output_inhibited);
++            if(tick>=ICR_DEADLINE_MS) C(!r.authorized && r.fault==ICR_LINK_TIMEOUT);
++        }
++        C(rl_healthy() && rl_idle() && g_rf_link_status.mac_fail==20);
++        C(!g_rf_link_status.suspensions && r.starts==1 && !r.authorized);
++    } else if(strcmp(argv[1],"wrong_owner")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=1;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);
++        rl_event_t wrong;C(xQueueReceive(storage,&wrong,0)==pdTRUE);wrong.owner=RL_OBSERVATION;
++        C(xQueueSend(storage,&wrong,0)==pdTRUE);C(!rl_event(&e,tick) && !rl_healthy());
++    } else if(strcmp(argv[1],"wrong_peer_callback")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=51;rl_poll(tick);
++        uint8_t other[6]={4};tx_callback(other,ESP_NOW_SEND_SUCCESS);
++        C(!rl_event(&e,tick) && !rl_healthy() && !rl_idle());
++        C(g_rf_link_status.diagnostic.callback.bad==1 && g_rf_link_status.recovered==0);
+     } else C(false);
+     printf("ICR actual RF adapter %s: %u checks PASS (fake ESP-IDF)\n",argv[1],checks);return 0;
+ }
+--- before/tests/icr_bridge/Makefile
++++ after/tests/icr_bridge/Makefile
+@@ -4,15 +4,15 @@
+ SRC = test_bridge_app.c $(COMMON)/icr/icr.c $(COMMON)/protocol/protocol.c $(COMMON)/protocol/cobs.c
+ INC = -Ibuild/stubs -I$(COMMON)/icr -I$(COMMON)/input -I$(COMMON)/protocol -I$(RF)/include -include idf_shim.h
+ FLAGS = -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DCONFIG_ICR_ENABLED=1
+-CASES = stable session stale_duplicate event_queue uart_event rx_query rx_residence rx_read uart_corrupt uart_partial rf_schema rf_link tx_short tx_broken first_cause
++CASES = stable session stale_duplicate event_queue uart_event rx_query rx_residence rx_read uart_corrupt uart_partial rf_schema rf_link tx_short tx_broken first_cause suspend_late suspend_missing suspend_same_loop suspend_no_session suspend_integrity suspend_repeated
+ .PHONY: test sanitize
+ build/stubs:
+ 	mkdir -p build/stubs/driver build/stubs/hal build/stubs/freertos
+ 	for name in sdkconfig esp_random bootloader_random esp_log esp_timer freertos/FreeRTOS freertos/task driver/uart hal/uart_ll; do touch build/stubs/$$name.h; done
+ 	touch $@
+-build/test: $(SRC) idf_shim.h ../hand/idf_shim.h ../../firmware/esp32_bridge/main/app_icr.c | build/stubs
++build/test: $(SRC) $(RF)/include/espnow_link.h idf_shim.h ../hand/idf_shim.h ../../firmware/esp32_bridge/main/app_icr.c | build/stubs
+ 	$(CC) $(FLAGS) $(INC) $(SRC) -o $@
+-build/sanitize: $(SRC) idf_shim.h ../hand/idf_shim.h ../../firmware/esp32_bridge/main/app_icr.c | build/stubs
++build/sanitize: $(SRC) $(RF)/include/espnow_link.h idf_shim.h ../hand/idf_shim.h ../../firmware/esp32_bridge/main/app_icr.c | build/stubs
+ 	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(SRC) -o $@
+ test: build/test
+ 	for scenario in $(CASES); do ./build/test $$scenario || exit 1; done
+--- before/tests/icr_bridge/test_bridge_app.c
++++ after/tests/icr_bridge/test_bridge_app.c
+@@ -11,7 +11,7 @@
+ #include "../../firmware/esp32_bridge/main/app_icr.c"
+ static jmp_buf done;
+ static const char *scenario;
+-static unsigned checks,iteration,log_count,diag_count,link_faults,commands,rf_statuses;
++static unsigned checks,iteration,log_count,diag_count,link_faults,commands,rf_statuses,stops,post_recovery_commands;
+ static uint32_t tick=1,busy_until,notice_done,log_at;
+ static uint64_t session=10;
+ static uint8_t rx[512];static size_t rx_n;
+@@ -24,6 +24,7 @@
+ volatile rl_status_t g_rf_link_status;
+ #define CHECK(x) do { ++checks;if(!(x)) { fprintf(stderr,"FAIL %s:%d %s\n",scenario,__LINE__,#x);assert(x); } } while(0)
+ static bool is(const char *s) { return strcmp(scenario,s)==0; }
++static bool suspension_case(void) { return strncmp(scenario,"suspend_",8)==0; }
+ int64_t esp_timer_get_time(void) { return (int64_t)tick*1000; }
+ void bootloader_random_enable(void) {}
+ void bootloader_random_disable(void) {}
+@@ -31,7 +32,7 @@
+ bool rl_init(uint8_t peer[6]) { memset(peer,2,6);return true; }
+ void rl_poll(uint32_t now) { (void)now; }
+ bool rl_healthy(void) { return radio_healthy; }
+-bool rl_idle(void) { return radio_healthy; }
++bool rl_idle(void) { return radio_healthy && !g_rf_link_status.tx_suspended; }
+ bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
+ { (void)now;icr_packet_t p;CHECK(icr_decode(raw,n,&p) && p.type==ICR_STATUS);++rf_statuses;return true; }
+ void rl_log_diagnostics(const char *tag,const rl_status_t *s,bool *once)
+@@ -94,7 +95,17 @@
+     if((is("tx_short") && iteration==5) || is("tx_broken")) return (int)n-1;
+     last_uart_type=packet.type;busy_until=tick+5;
+     if(packet.type==ICR_LINK_FAULT) { ++link_faults;notice_done=busy_until; }
+-    if(packet.type==ICR_COMMAND) ++commands;
++    if(packet.type==ICR_STOP) {
++        ++stops;
++        if(suspension_case() && !is("suspend_no_session")) { ++session;status_frame(false,false); }
++    }
++    if(packet.type==ICR_COMMAND) {
++        ++commands;
++        if(suspension_case()) {
++            CHECK(!rf_hold && !g_rf_link_status.tx_suspended);
++            if(iteration>95) ++post_recovery_commands;
++        }
++    }
+     return (int)n;
+ }
+ void mock_log(const char *tag,const char *fmt,...)
+@@ -117,6 +128,19 @@
+         if(is("rf_link")) { radio_healthy=false;g_rf_link_status.timeouts=1; }
+     }
+     if(is("first_cause") && iteration==10) radio_healthy=false;
++    if(suspension_case() && iteration==65) {
++        g_rf_link_status.suspensions=1;g_rf_link_status.timeouts=1;
++        g_rf_link_status.tx_suspended=!is("suspend_same_loop") && !is("suspend_no_session");
++    }
++    if(suspension_case() && iteration==95 && !is("suspend_missing")) {
++        g_rf_link_status.tx_suspended=false;g_rf_link_status.recovered=1;
++        if(is("suspend_integrity")) { radio_healthy=false;g_rf_link_status.overflow=1; }
++    }
++    if(is("suspend_repeated") && iteration==150) {
++        ++g_rf_link_status.suspensions;++g_rf_link_status.timeouts;
++        /* Already consumed late callback: counter must still force STOP. */
++        ++g_rf_link_status.recovered;
++    }
+     if(is("session") && iteration==90) { ++session;status_frame(false,false); }
+     if(tick%40u==0) status_frame(false,false);
+     if(iteration>=300) longjmp(done,1);
+@@ -134,7 +158,7 @@
+     else if(is("uart_corrupt")) expected=BF_UART_FRAME;
+     else if(is("uart_partial")) expected=BF_UART_PARTIAL;
+     else if(is("rf_schema")) expected=BF_RF_SCHEMA;
+-    else if(is("rf_link")) expected=BF_RF_LINK;
++    else if(is("rf_link") || is("suspend_integrity")) expected=BF_RF_LINK;
+     else if(is("tx_short") || is("tx_broken")) expected=BF_UART_TX;
+     if(expected) {
+         CHECK(bridge.fault && g_icr_bridge_fault.reason==expected);
+@@ -147,7 +171,13 @@
+         CHECK(!icr_bridge_receive(&bridge,&direction,tick,tick));
+     } else {
+         CHECK(!bridge.fault && !log_count && !diag_count && !link_faults);
+-        CHECK(commands>5 && rf_statuses>2);
++        if(suspension_case()) {
++            CHECK(stops==(is("suspend_repeated")?2u:1u));
++            CHECK(commands>0 && rf_statuses>0 && !bridge.have_pending);
++            if(is("suspend_missing") || is("suspend_no_session")) {
++                CHECK(rf_hold && post_recovery_commands==0);
++            } else CHECK(!rf_hold && post_recovery_commands>5);
++        } else CHECK(commands>5 && rf_statuses>2);
+         if(is("session")) CHECK(bridge.status.session==11);
+         if(is("stale_duplicate")) CHECK(bridge.rejected>0);
+     }
+--- /dev/null
++++ after/tests/icr_hand/Makefile
+@@ -0,0 +1,21 @@
++CC ?= gcc
++COMMON = ../../firmware/common
++APP = ../../firmware/esp32_hand
++RF = ../../firmware/esp32_components/espnow_link
++SRC = test_hand_app.c $(COMMON)/icr/icr.c $(COMMON)/protocol/protocol.c $(COMMON)/protocol/cobs.c
++INC = -Ibuild/stubs -I$(COMMON)/icr -I$(COMMON)/input -I$(COMMON)/protocol -I$(RF)/include -I$(APP)/components/hand_control_input/include -I$(APP)/components/hand_gesture/include -I$(APP)/components/hand_policy/include -I$(APP)/components/mpu6050/include -DCONFIG_ICR_ENABLED=1
++FLAGS = -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
++CASES = late same_loop missing api_failure integrity
++.PHONY: test sanitize
++build/stubs:
++	mkdir -p build/stubs/driver build/stubs/freertos
++	for name in sdkconfig esp_random bootloader_random esp_log esp_timer freertos/FreeRTOS freertos/task driver/gpio; do touch build/stubs/$$name.h; done
++	touch $@
++build/test: $(SRC) ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
++	$(CC) $(FLAGS) $(INC) $(SRC) -o $@
++build/sanitize: $(SRC) ../icr_bridge/idf_shim.h $(APP)/main/app_icr.c $(RF)/include/espnow_link.h | build/stubs
++	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(SRC) -o $@
++test: build/test
++	for scenario in $(CASES); do ./build/test $$scenario || exit 1; done
++sanitize: build/sanitize
++	for scenario in $(CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize $$scenario || exit 1; done
+--- /dev/null
++++ after/tests/icr_hand/test_hand_app.c
+@@ -0,0 +1,103 @@
++/* Actual Hand entry + actual ICR runtime; SDK, calibrated mailbox and wire fake.
++ * GPIO scripts exercise held input across TX interruption and fresh rearming. */
++#include "../icr_bridge/idf_shim.h"
++#define CONFIG_HAND_MPU6050_ENABLED 1
++#define CONFIG_HAND_GESTURE_ENABLED 1
++#define CONFIG_HAND_GESTURE_MAPPING_VERIFIED 1
++#define GPIO_NUM_27 27
++#define GPIO_MODE_INPUT 1
++#define GPIO_PULLUP_ENABLE 1
++#define GPIO_PULLDOWN_DISABLE 0
++#define GPIO_INTR_DISABLE 0
++typedef struct { uint64_t pin_bit_mask;int mode,pull_up_en,pull_down_en,intr_type; } gpio_config_t;
++esp_err_t gpio_config(const gpio_config_t *);
++int gpio_get_level(int);
++#include "icr.h"
++#include "hand_control_input.h"
++#include <assert.h>
++#include <setjmp.h>
++#include <stdio.h>
++#include <string.h>
++#include "../../firmware/esp32_hand/main/app_icr.c"
++static jmp_buf done;
++static const char *scenario;
++static uint32_t tick=1,first_timeout;
++static unsigned checks,stops,commands,interrupt_at=100;
++static bool emitted,radio_ok=true,api_failed;
++static icr_runtime_t sink;
++volatile rl_status_t g_rf_link_status;
++#define CHECK(x) do { ++checks;if(!(x)) { fprintf(stderr,"FAIL %s:%d %s tick=%lu\n",scenario,__LINE__,#x,(unsigned long)tick);assert(x); } } while(0)
++static bool is(const char *s) { return strcmp(scenario,s)==0; }
++int64_t esp_timer_get_time(void) { return (int64_t)tick*1000; }
++void bootloader_random_enable(void) {}
++void bootloader_random_disable(void) {}
++void esp_fill_random(void *p,size_t n) { uint64_t id=30;CHECK(n==sizeof id);memcpy(p,&id,n); }
++esp_err_t gpio_config(const gpio_config_t *c) { CHECK(c->pin_bit_mask==(UINT64_C(1)<<27));return ESP_OK; }
++int gpio_get_level(int pin) { CHECK(pin==27);return tick<40 || (tick>=200 && tick<240); }
++void mpu6050_bringup_start(void) {}
++bool mpu6050_control_read(hc_snapshot_t *s)
++{
++    hg_state_t gesture=tick<80 || (tick>=200 && tick<280)?HG_NEUTRAL:(tick<200?HG_FORWARD:HG_BACKWARD);
++    *s=(hc_snapshot_t){.state=gesture,.acquired_ms=tick,.ready=true,.have_sample=true};return true;
++}
++bool rl_init(uint8_t peer[6]) { memset(peer,2,6);return true; }
++void rl_poll(uint32_t now) { (void)now; }
++bool rl_healthy(void) { return radio_ok; }
++bool rl_idle(void) { return radio_ok && !g_rf_link_status.tx_suspended; }
++bool rl_event(rl_event_t *e,uint32_t now)
++{
++    if(emitted || !radio_ok || (tick!=1 && tick%40u)) return false;
++    emitted=true;icr_packet_t p=icr_status(&sink,now);
++    *e=(rl_event_t){.length=ICR_RAW_SIZE,.at_ms=now};CHECK(icr_encode(&p,e->raw));return true;
++}
++bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
++{
++    icr_packet_t p;CHECK(rl_idle() && icr_decode(raw,n,&p));
++    if(is("api_failure") && !api_failed && tick>=100) {
++        api_failed=true;interrupt_at=tick;++g_rf_link_status.suspensions;
++        ++g_rf_link_status.send_errors;g_rf_link_status.tx_suspended=true;return false;
++    }
++    if(p.type==ICR_STOP) ++stops;
++    if(p.type==ICR_COMMAND) ++commands;
++    (void)icr_receive(&sink,&p,now);
++    return true;
++}
++void vTaskDelay(unsigned n)
++{
++    CHECK(n==1);icr_tick(&sink,tick);
++    CHECK(sink.output_inhibited);
++    if(sink.fault && !first_timeout) first_timeout=tick;
++    if(tick==99) CHECK(sink.authorized && sink.starts==1);
++    if(tick>interrupt_at+1 && tick<280 && !is("missing") && !is("integrity")) {
++        if(tick>=142) CHECK(!sink.authorized && sink.starts==1);
++        if(tick<240) CHECK(!hand.active);
++    }
++    ++tick;emitted=false;
++    if(tick==100 && !is("api_failure")) {
++        g_rf_link_status.suspensions=1;g_rf_link_status.timeouts=1;
++        g_rf_link_status.tx_suspended=!is("same_loop");
++        if(is("integrity")) { radio_ok=false;g_rf_link_status.fault=true; }
++    }
++    if(tick==140 && !is("missing") && !is("integrity")) {
++        g_rf_link_status.tx_suspended=false;g_rf_link_status.recovered=1;
++    }
++    if(tick>=360) longjmp(done,1);
++}
++void mock_log(const char *tag,const char *fmt,...) { (void)tag;(void)fmt;CHECK(false); }
++int main(int argc,char **argv)
++{
++    assert(argc==2);scenario=argv[1];icr_init(&sink,10);
++    icr_packet_t p={.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=20};CHECK(icr_receive(&sink,&p,0));
++    p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_HAND,.session=sink.session,.bridge=20,.hand=30};CHECK(icr_receive(&sink,&p,0));
++    if(setjmp(done)==0) app_main();
++    if(is("missing") || is("integrity")) {
++        CHECK(!sink.authorized && sink.fault==ICR_LINK_TIMEOUT && sink.starts==1 && !hand.active);
++        CHECK(first_timeout>100 && first_timeout<=280 && stops==0);
++    } else {
++        CHECK(stops>=1 && !sink.fault && sink.authorized && sink.command==2 && sink.starts==2);
++        CHECK(hand.active && commands>5);
++    }
++    printf("ICR actual Hand entry %s PASS, %u checks; STOP=%u starts=%lu timeout_at=%lu (fake wire/input)\n",
++        scenario,checks,stops,(unsigned long)sink.starts,(unsigned long)first_timeout);
++    return 0;
++}
+--- /dev/null
++++ after/tools/verify_icr_rf_policy.py
+@@ -0,0 +1,84 @@
++#!/usr/bin/env python3
++"""Focused ICR RF transport policy software verification; no device/serial/flash APIs.
++Each invocation writes a new attempt; ESP builds use fresh isolated directories.
++"""
++from pathlib import Path
++import argparse,datetime,hashlib,json,os,shutil,subprocess,tempfile
++ROOT=Path(__file__).resolve().parents[1]
++BASE=ROOT/'docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01'
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def check():
++    v=json.loads((BASE/'final_manifest.json').read_text())
++    assert v['status']=='PASS SOFTWARE / HARDWARE ROOT CAUSE UNCONFIRMED'
++    assert sha(BASE/'preservation_before.json')==v['preservation_record_sha256']
++    saved=json.loads((BASE/'preservation_before.json').read_text())
++    for n,h in saved['protected_sha256'].items():assert sha(ROOT/n)==h,n
++    for n,h in saved['source_before'].items():assert sha(BASE/'before'/n)==h,n
++    for n,h in v['source_after'].items():
++        assert sha(ROOT/n)==h,n
++        assert sha(BASE/'after'/n)==h,n
++    for c in v['changed_inputs']:
++        if c.startswith(('firmware/common/','firmware/stm32_controller/')):raise AssertionError(c)
++    for record in v['attempt_records']:
++        p=ROOT/record['path'];assert sha(p)==record['sha256']
++        r=json.loads(p.read_text());assert r['status']=='PASS'
++        for c in r['commands']:assert c['exit_code']==0 and sha(ROOT/c['log'])==c['sha256']
++        for a in r.get('artifacts',[]):assert sha(ROOT/a['path'])==a['sha256']
++    for board,path in v['selected_builds'].items():
++        r=json.loads((ROOT/path).read_text())
++        other='bridge' if board=='hand' else 'hand'
++        for n,h in r['source_before_build'].items():
++            if not n.startswith('firmware/esp32_'+other+'/'):assert sha(ROOT/n)==h,n
++    for c in v['additional_checks']:
++        assert sha(ROOT/c['path'])==c['sha256']
++    for n,h in v['evidence_sha256'].items():assert sha(BASE/n)==h,n
++    focused=json.loads((BASE/'focused_checks/verification.json').read_text())
++    for c in focused['commands']:
++        assert c['exit_code']==c['expected_exit_code'] and sha(ROOT/c['log'])==c['sha256']
++    for board,path in v['selected_builds'].items():
++        r=json.loads((ROOT/path).read_text())
++        cfg=next(a for a in r['artifacts'] if a['path'].endswith('/sdkconfig'))
++        assert cfg['sha256']==r['input_config_sha256']
++    assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=ROOT)
++    assert subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()=='develop'
++    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==v['head']
++    subprocess.run(['git','diff','--check'],cwd=ROOT,check=True)
++    print('PASS: task source snapshots, all historical evidence/artifacts, normal+sanitized tests, isolated ESP builds/configs, unchanged STM32 dependencies, develop HEAD/index; no hardware access.')
++def main():
++    ap=argparse.ArgumentParser();mode=ap.add_mutually_exclusive_group(required=True)
++    mode.add_argument('--host',action='store_true');mode.add_argument('--build',choices=('hand','bridge'));mode.add_argument('--check',action='store_true');args=ap.parse_args()
++    if args.check:check();return
++    folder=Path(tempfile.mkdtemp(prefix=(args.build or 'host')+'_',dir=BASE));result={'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hardware_access':False,'commands':[],'status':'IN PROGRESS','head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()}
++    def save():(folder/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
++    def run(name,argv):
++        argv=list(map(str,argv));log=folder/(name+'.txt');start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++        with log.open('w') as stream:p=subprocess.run(argv,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
++        result['commands'].append({'argv':argv,'cwd':str(ROOT),'started_utc':start,'exit_code':p.returncode,'log':str(log.relative_to(ROOT)),'sha256':sha(log)});save();print(name,'exit',p.returncode,'log',log.relative_to(ROOT),flush=True)
++        if p.returncode:result['status']='FAIL';save();raise SystemExit(p.returncode)
++        return log
++    save()
++    if args.host:
++        run('compiler',['gcc','--version'])
++        for suite in ('icr','icr_bridge','icr_hand','hand'):run(suite,['make','-C','tests/'+suite,'test','sanitize'])
++    else:
++        board=args.build;app=ROOT/('firmware/esp32_'+board);out=app/'build'/('icr_rf_policy_'+folder.name);out.mkdir(exist_ok=False)
++        prior=json.loads((ROOT/'docs/testing/evidence/B1_ICR/software/final_manifest_v2.json').read_text())['records'][board]
++        old_config=ROOT/next(a['path'] for a in prior['artifacts'] if a['path'].endswith('/sdkconfig'));config=out/'sdkconfig';shutil.copy2(old_config,config)
++        result['input_config_sha256']=sha(config);result['source_before_build']={n:sha(ROOT/n) for n in json.loads((BASE/'preservation_before.json').read_text())['source_before'] if n.startswith('firmware/')};save()
++        idf=Path.home()/'esp/esp-idf';defaults=';'.join(map(str,[app/'sdkconfig.defaults',app/'sdkconfig.icr_b1']))
++        log=run('build',['bash','-c','source "$1/export.sh" >/dev/null && shift && exec "$@"','icr-rf-policy-idf',idf,'idf.py','-C',app,'-B',out,'-DSDKCONFIG='+str(config),'-DSDKCONFIG_DEFAULTS='+defaults,'-DIDF_TARGET=esp32','build'])
++        elf=next(out.glob('*.elf'));nm=next((Path.home()/'.espressif/tools/xtensa-esp-elf').glob('*/xtensa-esp-elf/bin/xtensa-esp32-elf-nm'))
++        symbols=run('symbols',[nm,elf]).read_text();defined={x.split()[-1] for x in symbols.splitlines() if x.split()}
++        forbidden=[s for s in defined if s.startswith(('hp_','gl_','ge_','sf_','wb_','stm32_runtime_','demo_runtime_')) or s in ('rc_init','rc_receive','rc_prepare','rc_commit','hc_step','br_poll')];result['forbidden_linked_symbols']=forbidden
++        assert not forbidden,forbidden
++        if board=='bridge':assert 'g_icr_bridge_fault' in defined
++        text=config.read_text();assert 'CONFIG_ICR_ENABLED=y' in text and 'CONFIG_RF_POLICY_ENABLED=y' in text
++        result['config_values']={line.split('=',1)[0]:line.split('=',1)[1] for line in text.splitlines() if line.startswith(('CONFIG_ICR','CONFIG_RF_','CONFIG_HAND_','CONFIG_BRIDGE_','CONFIG_IDF_TARGET=','CONFIG_FREERTOS_HZ=')) and '=' in line}
++        files=[elf,elf.with_suffix('.bin'),elf.with_suffix('.map'),config,out/'config/sdkconfig.h',out/'flasher_args.json',out/'bootloader/bootloader.bin',out/'partition_table/partition-table.bin']
++        artifacts=folder/'artifacts';artifacts.mkdir();result['artifacts']=[]
++        for f in files:
++            q=artifacts/str(f.relative_to(out)).replace('/','__');shutil.copy2(f,q);result['artifacts'].append({'path':str(q.relative_to(ROOT)),'bytes':q.stat().st_size,'sha256':sha(q)})
++        result['build_directory']=str(out.relative_to(ROOT));result['compiler_warnings']=[line for line in log.read_text().splitlines() if 'warning:' in line or 'error:' in line]
++        assert all(sha(ROOT/n)==h for n,h in result['source_before_build'].items())
++    result['status']='PASS';save();print('RESULT',folder.relative_to(ROOT),'PASS',flush=True)
++if __name__=='__main__':main()

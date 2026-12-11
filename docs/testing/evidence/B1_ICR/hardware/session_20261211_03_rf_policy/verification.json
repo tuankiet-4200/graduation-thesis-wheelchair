@@ -1,0 +1,366 @@
+{
+  "status": "B1 FAIL / BLOCKED before functional authorization",
+  "created_utc": "2026-12-11T11:38:09.359112+00:00",
+  "hardware_only": true,
+  "firmware": {
+    "boards": {
+      "hand": {
+        "boot_elf_prefix": "b93bd678a",
+        "expected_elf_sha256": "b93bd678ae002f2993acc7a97a9f53fe09b9de13a8dc6e800d41b10d8a12f46f",
+        "matching": true,
+        "boot_id_hex": "770f956f47575738",
+        "flash_hash_verified": true
+      },
+      "bridge": {
+        "boot_elf_prefix": "66950278a",
+        "expected_elf_sha256": "66950278ad53f1893f1051ff76c7a38ecb19587fe50c600d1d35ee855edfc20c",
+        "matching": true,
+        "boot_id_hex": "2007904b52bbdbe8",
+        "flash_hash_verified": true
+      }
+    },
+    "stm32": {
+      "bytes": 9824,
+      "sha256": "2632ab35f2b46e12fdf0cfbb2afacdbeaba07b3b6c0acba1bf3c0f22fad9acba",
+      "byte_identical_to_selected_bin": true,
+      "mode": "HOTPLUG read only",
+      "reset": false,
+      "flashed": false
+    },
+    "baseline_current_tuple_matches": true
+  },
+  "manifest": "docs/testing/evidence/B1_ICR/RF_TRANSPORT_POLICY/software_20261211_01/final_manifest.json",
+  "manifest_sha256": "2c5eba3d3de87ed7353c7a9f61b83b67781d7c0ed5bca72de58e2def3cc7cac1",
+  "operator_button_evidence": {
+    "electrical_Hand_GPIO27_measured": false,
+    "operator_report": "Completed gesture/STOP group; later held Hand at Neutral after K0; finally released Hand and Neutral",
+    "limitation": "ENABLE/PRESS_QUALIFIED flags are software authorization flags, not a raw electrical button level. Cannot infer GPIO27 from disabled packets."
+  },
+  "sampled_intent_zero": true,
+  "snapshot_count": 636,
+  "output_inhibit_observed_all_snapshots": true,
+  "lifetime_starts_all_zero": true,
+  "lifetime_stops_all_zero": true,
+  "runtime_two_reads_equal_count": 121,
+  "publication_same_even_count": 0,
+  "coherence_limitation": "All are live non-atomic HOTPLUG observations; no publication-same-even pair. Stable authority/START values and direct GPIO/RCC repeated; not a coherent event trace or WCET proof.",
+  "groups": {
+    "baseline_policy": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 10.185258180004894,
+      "delta": {
+        "tick": 9962,
+        "loops": 151240,
+        "rx_bytes": 28959,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 493,
+        "rejected": 0,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "startup_recovery": {
+      "mode": "recovery",
+      "reason": "recovery_observed_safe_off",
+      "elapsed_s": 28.043671358995198,
+      "delta": {
+        "tick": 28152,
+        "loops": 427464,
+        "rx_bytes": 81841,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 1388,
+        "rejected": 3,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "gestures_stop": {
+      "mode": "functional",
+      "reason": "unexpected_runtime_fault",
+      "elapsed_s": 24.412761884996144,
+      "delta": {
+        "tick": 24466,
+        "loops": 371618,
+        "rx_bytes": 71050,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 1194,
+        "rejected": 14,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "interruption_observe": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 25.314798086001247,
+      "delta": {
+        "tick": 25230,
+        "loops": 378034,
+        "rx_bytes": 73325,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 0,
+        "accepted": 282,
+        "rejected": 965,
+        "stops": 0,
+        "starts": 0
+      }
+    },
+    "neutral_press_check": {
+      "mode": "baseline",
+      "reason": "duration_elapsed",
+      "elapsed_s": 120.0231740159943,
+      "delta": {
+        "tick": 120922,
+        "loops": 1835715,
+        "rx_bytes": 351526,
+        "overflows": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "recoveries": 1,
+        "accepted": 5914,
+        "rejected": 64,
+        "stops": 0,
+        "starts": 0
+      }
+    }
+  },
+  "first_source_timeout": {
+    "path": "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/gestures_stop_073.json",
+    "host_utc": "2026-12-11T07:27:59.314149+00:00",
+    "tick": 7287891,
+    "runtime": {
+      "session": 16858809921280605046,
+      "bridge": 2307971987235658728,
+      "hand": 8579240120334899000,
+      "seq": 2286,
+      "intent": 0,
+      "floor": 0,
+      "last_rx": 7287550,
+      "beacon": 7287480,
+      "accepted": 16821,
+      "rejected": 103,
+      "stops": 0,
+      "starts": 0,
+      "state": 3,
+      "fault": 1,
+      "selected": 1,
+      "command": 0,
+      "have_seq": 0,
+      "have_rx": 0,
+      "released": 0,
+      "authorized": 0,
+      "output_inhibited": 1
+    },
+    "last_packet": {
+      "session": 16858809921280605046,
+      "bridge": 2307971987235658728,
+      "hand": 8579240120334899000,
+      "seq": 10,
+      "intent": 0,
+      "beacon": 7287800,
+      "age": 0,
+      "type": 2,
+      "source": 1,
+      "flags": 0,
+      "command": 0,
+      "state": 0
+    },
+    "deadline_from_last_valid_beacon": 7287640,
+    "deadline_from_last_valid_rx": 7287750,
+    "observation_minus_beacon_deadline_ms": 251,
+    "fault_reason": "LINK_TIMEOUT1",
+    "output_invariant_observed": true
+  },
+  "second_source_timeout": {
+    "path": "docs/testing/evidence/B1_ICR/hardware/session_20261211_03_rf_policy/raw/neutral_press_check_174.json",
+    "host_utc": "2026-12-11T07:32:52.796139+00:00",
+    "tick": 7584530,
+    "runtime": {
+      "session": 16858809921280605048,
+      "bridge": 2307971987235658728,
+      "hand": 8579240120334899000,
+      "seq": 78,
+      "intent": 0,
+      "floor": 0,
+      "last_rx": 7584335,
+      "beacon": 7584280,
+      "accepted": 28109,
+      "rejected": 3482,
+      "stops": 0,
+      "starts": 0,
+      "state": 3,
+      "fault": 1,
+      "selected": 1,
+      "command": 0,
+      "have_seq": 0,
+      "have_rx": 0,
+      "released": 0,
+      "authorized": 0,
+      "output_inhibited": 1
+    },
+    "last_packet": {
+      "session": 16858809921280605048,
+      "bridge": 2307971987235658728,
+      "hand": 8579240120334899000,
+      "seq": 3,
+      "intent": 0,
+      "beacon": 7584480,
+      "age": 0,
+      "type": 2,
+      "source": 1,
+      "flags": 0,
+      "command": 0,
+      "state": 0
+    },
+    "deadline_from_last_valid_beacon": 7584440,
+    "deadline_from_last_valid_rx": 7584535,
+    "observation_minus_beacon_deadline_ms": 90,
+    "fault_reason": "LINK_TIMEOUT1",
+    "output_invariant_observed": true
+  },
+  "hand_classifier_counts": [
+    {
+      "state": "AMBIGUOUS",
+      "reason": "DIAGONAL_OR_BORDER",
+      "log_lines": 75
+    },
+    {
+      "state": "AMBIGUOUS",
+      "reason": "DWELL",
+      "log_lines": 14
+    },
+    {
+      "state": "INVALID",
+      "reason": "ACCEL",
+      "log_lines": 5
+    },
+    {
+      "state": "INVALID",
+      "reason": "CALIBRATING",
+      "log_lines": 2
+    },
+    {
+      "state": "INVALID",
+      "reason": "CAL_SETTLING",
+      "log_lines": 1
+    },
+    {
+      "state": "INVALID",
+      "reason": "DWELL",
+      "log_lines": 66
+    },
+    {
+      "state": "INVALID",
+      "reason": "FAST_MOTION",
+      "log_lines": 3
+    },
+    {
+      "state": "NEUTRAL",
+      "reason": "OK",
+      "log_lines": 918
+    },
+    {
+      "state": "RIGHT",
+      "reason": "OK",
+      "log_lines": 57
+    }
+  ],
+  "RF_interruption": {
+    "positively_identified": false,
+    "Bridge_FIRST_FAULT_lines": 0,
+    "Bridge_FIRST_TIMEOUT_lines": 0,
+    "Bridge_STOP_packets_observed": 0,
+    "validated_packet_stream_continued": true,
+    "late_callback_A": "NOT EXERCISED/NOT DIRECTLY OBSERVED",
+    "missing_callback_B": "NOT ESTABLISHED; command stream not locked",
+    "integrity_C": "NOT OBSERVED after settling",
+    "limitation": "Recoverable TX interruptions have no console event in this build. No nonintrusive ESP RAM/debug connection available through the enumerated USB-UART surfaces; ticket/timestamps/suspended/recovered counters were not measured. Absence of console events is not proof of zero RF interruptions."
+  },
+  "safety": {
+    "final_runtime": {
+      "session": 16858809921280605048,
+      "bridge": 2307971987235658728,
+      "hand": 8579240120334899000,
+      "seq": 4058,
+      "intent": 0,
+      "floor": 0,
+      "last_rx": 7666494,
+      "beacon": 7666440,
+      "accepted": 32128,
+      "rejected": 3518,
+      "stops": 0,
+      "starts": 0,
+      "state": 3,
+      "fault": 1,
+      "selected": 1,
+      "command": 0,
+      "have_seq": 1,
+      "have_rx": 1,
+      "released": 1,
+      "authorized": 0,
+      "output_inhibited": 1
+    },
+    "final_counters": {
+      "tick": 7666510,
+      "rx_bytes": 2104702,
+      "overflows": 0,
+      "uart_errors": 5440,
+      "parse_errors": 11,
+      "recoveries": 3
+    },
+    "preparation_counter_delta": {
+      "uart_errors": 2669,
+      "parse_errors": 6,
+      "overflows": 0
+    },
+    "settled_baseline_to_final_counter_delta": {
+      "uart_errors": 0,
+      "parse_errors": 0,
+      "overflows": 0,
+      "recoveries": 2
+    },
+    "no_unexpected_authority_observed": true,
+    "no_active_motion_test_claimed": true
+  },
+  "acceptance": {
+    "four_directions": "Operator performed group; no STM32 START/command1..4; NOT VERIFIED end-to-end",
+    "deadman_STOP": "No prior RUNNING and stops0; NOT VERIFIED",
+    "Neutral_STOP": "No prior RUNNING and stops0; NOT VERIFIED",
+    "local_recovery": "Two current-session K0 recoveries, no START; second READY not sustained",
+    "source_freshness": "Two LINK_TIMEOUT1 latches observed with VALID0/classifier ambiguity; not a controlled radio-loss test",
+    "communication_loss_reconnect_reset_held_boot": "NOT RUN; stopped after blocker",
+    "controlled_RF_recovery": "NOT VERIFIED; A/B/C transport states not directly exercised/identified"
+  },
+  "root_cause_assessment": "Availability blocker at input-validity/freshness and recovery boundary. Both LINK_TIMEOUT observations correlate with AMBIGUOUS/DIAGONAL_OR_BORDER and VALID0 while transport continues. Does not prove why intent was absent, exact Hand GPIO state, publisher timing, or RF/electrical root cause; no code investigation/correction in this task.",
+  "intentional_resets": "ESP read_mac/flash reset during authorized preparation; no STM32 reset/flash and no safety-reset trials",
+  "next_single_step": "Review this hardware closeout and evidence; stop before any software investigation/correction or hardware action.",
+  "deadline_assessment": {
+    "first": {
+      "earlier_deadline": "beacon+160=7287640",
+      "receive_deadline": 7287750,
+      "first_observed_tick": 7287891,
+      "interpretation": "Observed after both deadlines; earliest eligible is beacon; exact latch condition/tick not captured"
+    },
+    "second": {
+      "earlier_deadline": "beacon+160=7584440",
+      "receive_deadline": 7584535,
+      "first_observed_tick": 7584530,
+      "receive_age_ms": 195,
+      "beacon_age_ms": 250,
+      "interpretation": "Already faulted while receive age<200 and beacon age>=160; supports beacon expiry at observation; no atomic event trace"
+    },
+    "unit": "STM32 monotonic milliseconds; no cross-clock subtraction"
+  }
+}

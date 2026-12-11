@@ -1,0 +1,27 @@
+{
+  "firmware_changed": false,
+  "actual_espnow_adapter": true,
+  "synthetic_clock_only": true,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr",
+        "build/rf"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/logs/baseline_rf_build.txt",
+      "sha256": "bfffda3392ca8534cc252e572399a2572635cbbc4017c128ee435c94a06474a9"
+    },
+    {
+      "argv": [
+        "tests/icr/build/rf",
+        "timely_completion_boundary"
+      ],
+      "exit_code": 1,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/logs/baseline_timely_completion_boundary.txt",
+      "sha256": "a2de01d71cf145abbc0ffa69384765941580932a67e4d9c7d1e5449515b3b836"
+    }
+  ]
+}

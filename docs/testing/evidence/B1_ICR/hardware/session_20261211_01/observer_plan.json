@@ -1,0 +1,17 @@
+{
+  "hardware_only": true,
+  "firmware_source_edited": false,
+  "rebuilt": false,
+  "command_plans": {
+    "snapshot": "HOTPLUG reads only, no halt/reset/write; decoded offsets from selected ELF",
+    "serial": "One exclusive115200 open per ESP, DTR/RTS false before open; no intentional reset; settle before baseline",
+    "functional": "Only after stable session/Neutral; operator actions grouped; stop affected tests at fault/output violation"
+  },
+  "tools": {
+    "reproduction/flash.py": "fd846eb97a3005c98a5bc451d63e65b43cbfa519339a902952438c184d5b86a6",
+    "reproduction/run.py": "317342498ea13c76e5ccd87837b60cc17ec6c04244c35503b5e860fd34c08b9c",
+    "reproduction/layout.py": "026145f9bb63ccfc79a7d713de1a15d9e480fc4870627dade228c5b455b65569",
+    "reproduction/serial_capture.py": "121cc70af5666e4589bce5d7719b2c818a32691adf2dabfd2c5b0327548f7ac4",
+    "reproduction/snapshot.py": "f3eca9e23339a344720514b3859c64975ddd1cd9694d01089f6ce88a0a62dcfa"
+  }
+}

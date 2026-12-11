@@ -1,0 +1,251 @@
+# B1 — Conditional Closeout & Git Organization
+
+## 1. Operator decision
+
+Sau khi review hardware closeout:
+
+`docs/testing/B1_ICR_FRESHNESS_INTENT_HARDWARE_CLOSEOUT.md`
+
+Operator quyết định chấp nhận B1 với phạm vi:
+
+**B1 — Conditional Hardware PASS — Core Hand Control (VM-OFF)**
+
+Chuyển sang B2 trong task sau.
+
+Không tiếp tục debug pending intent trong task hiện tại.
+
+Giữ nguyên kiến trúc ICR và branch `develop`.
+
+## 2. Conditional acceptance
+
+Căn cứ evidence đã có:
+
+- Hand/Bridge/STM32 firmware identity verified.
+- GPIO27 raw/debounce/qualification verified.
+- Fresh press và intent creation verified.
+- Bốn hướng RUNNING/auth1 verified.
+- Tổng9 START.
+- Physical release-to-STOP verified.
+- Neutral-to-STOP verified.
+- INVALID khi RUNNING revoke verified.
+- Genuine Hand source loss gây logical safe-off.
+- Reconnect/held button không auto-resume.
+- Fresh user action sau reconnect tạo START mới.
+- Hand reset safe-off đã quan sát.
+- K0 recovery thành công5 lần.
+- Output inhibit được duy trì.
+
+Ghi nhận các giới hạn:
+
+- Unexpected pending intent revocation/STOP: root cause chưa xác định.
+- Early unexpected LINK_TIMEOUT: chưa xác định đầy đủ.
+- Bridge reset từ RUNNING: PARTIAL.
+- STM32 reset từ RUNNING: NOT RUN.
+- Detailed RF callback recovery: NOT FULLY VERIFIED.
+- Chưa đo chính xác logical STOP latency.
+- Chưa có powered motor integration.
+
+Giữ nguyên verdict FAIL/BLOCKED trong historical hardware closeout theo acceptance ban đầu.
+
+Tạo decision record riêng giải thích Conditional Hardware PASS chỉ áp dụng cho Core Hand Control, nhằm cho phép chuyển sang B2 software integration và VM-OFF verification.
+
+Không tuyên bố full B1 acceptance hoặc powered safety PASS.
+
+Những kiểm tra reset an toàn thiết yếu còn thiếu sẽ được gộp vào B2 VM-OFF trước powered testing.
+
+## 3. Git organization
+
+Repository:
+
+`~/Projects/graduation-thesis-wheelchair`
+
+Branch: `develop`.
+
+HEAD dự kiến:
+
+`277d4c2808ea805b6dc410d36273b3fb15e14f79`
+
+Operator ghi nhận hiện có khoảng10000 file changes.
+
+Mục tiêu: tạo checkpoint B1 sạch, dễ quản lý, không mất source, firmware hoặc evidence.
+
+Thực hiện inventory ngắn gọn:
+
+- Tracked modified.
+- Tracked deleted.
+- Untracked.
+- Ignored.
+- Source/test/configuration.
+- Documentation.
+- Raw logs/snapshots.
+- Firmware artifacts.
+- Build intermediates/cache.
+- Historical evidence/archive.
+
+Thống kê số lượng và dung lượng theo nhóm.
+
+Không audit nội dung từng snapshot hoặc chạy lại toàn bộ tests.
+
+## 4. Preservation and cleanup
+
+Giữ trong Git:
+
+- Source code.
+- Relevant tests.
+- Build configurations.
+- Architecture/protocol documents.
+- PROJECT_STATUS và roadmap.
+- Hardware/software closeout.
+- Verification summaries.
+- Evidence manifests, archive inventory và reproduction scripts cần thiết.
+
+Đối với raw logs, hàng nghìn snapshots, ELF/BIN/map và generated evidence có dung lượng lớn:
+
+- Tái sử dụng cơ chế archive bền vững hiện có nếu phù hợp.
+- Lưu toàn bộ evidence cần thiết, kể cả failed attempts.
+- Bảo toàn original relative paths hoặc mapping khôi phục.
+- Tạo inventory/SHA256.
+- Kiểm chứng archive có thể đọc và khôi phục.
+- Ghi archive location và restoration instructions.
+
+Không tạo nhiều bản archive trùng lặp không cần thiết.
+
+Không di chuyển hoặc loại khỏi Git tracking nếu chưa xác minh bản lưu an toàn.
+
+Không phá đường dẫn của historical reports, manifests hoặc verification scripts. Nếu cần, cung cấp mapping/restore mechanism và kiểm tra các references liên quan.
+
+Không xóa hoặc sửa historical commits.
+
+Cập nhật .gitignore có mục tiêu để generated build files, cache và raw evidence đã được quản lý bằng archive không tiếp tục làm phình Git working tree.
+
+Không ignore diện rộng làm ẩn source, tests hoặc evidence chưa bảo toàn.
+
+Không dùng:
+
+- git clean tùy tiện.
+- git reset --hard.
+- git add -A thiếu kiểm soát.
+- Force checkout.
+- Rewrite history.
+
+Không bỏ qua bất kỳ user changes chưa được phân loại.
+
+## 5. Documentation
+
+Cập nhật:
+
+- PROJECT_STATUS.md.
+- IMPLEMENTATION_ROADMAP.md.
+- AGENTS.md nếu cần.
+- B1 conditional closeout/decision record.
+- Evidence archive documentation.
+
+Ghi rõ:
+- B1 Conditional Hardware PASS, phạm vi VM-OFF.
+- Remaining limitations.
+- B2 là bước tiếp theo.
+- MOTOR-STARTUP-01 vẫn OPEN.
+
+## 6. New hardware verification workflow
+
+Ghi nhận quyết định operator:
+
+Từ B2 trở đi, Codex không trực tiếp điều phối hardware testing realtime theo mặc định.
+
+Workflow mới:
+
+A. SOFTWARE-ONLY:
+
+- Implementation.
+- Relevant host tests.
+- Firmware build.
+- Chuẩn bị hardware test scripts.
+- Runbook với exact commands, expected results và safety stop conditions.
+- Dừng.
+
+B. OPERATOR-LED HARDWARE TEST:
+
+- Operator và ChatGPT thực hiện từng test.
+- Operator chạy terminal commands và thao tác phần cứng.
+- Scripts tự lưu raw evidence, firmware identities, timestamps và kết quả.
+- Không cần Codex duy trì live capture/interactive monitoring.
+- Không sửa firmware giữa hardware test.
+
+C. CLOSEOUT:
+
+- Codex nhận báo cáo tổng hợp và evidence.
+- Kiểm tra evidence.
+- Cập nhật project status.
+- Nếu cần correction, thực hiện trong software task riêng.
+
+Mọi hardware scripts phải bounded, có điều kiện dừng phù hợp và không phụ thuộc một agent đang liên tục theo dõi.
+
+Các lệnh trong runbook phải copy-paste được từ terminal mới, có đầy đủ working directory, environment và required parameters.
+
+Không triển khai hardware scripts B2 trong task closeout này.
+
+## 7. Git checkpoint
+
+Operator cho phép local stage/commit để chốt B1 và tổ chức Git.
+
+Chỉ stage các file đã phân loại và kiểm tra.
+
+Có thể dùng hai commit riêng:
+
+1. `Complete ICR core hand control integration`
+2. `Organize test evidence and document integration checkpoint`
+
+Hoặc một commit nếu phù hợp hơn với dependency thực tế.
+
+Xác minh:
+- Commit chứa đúng source/config/test/documentation cần thiết.
+- Historical checkpoint vẫn nguyên vẹn.
+- Selected B1 firmware artifacts vẫn khôi phục được.
+- Evidence archive integrity PASS.
+- Không còn hàng nghìn generated files xuất hiện không cần thiết trong Git status.
+
+Mục tiêu working tree clean sau checkpoint.
+
+Nếu còn thay đổi chưa thể phân loại hoặc lưu trữ an toàn, giữ nguyên và báo cáo cụ thể. Không ép clean bằng cách xóa hoặc ignore chúng.
+
+Không push remote.
+
+## 8. Scope boundaries
+
+Task này chỉ CLOSEOUT & GIT ORGANIZATION.
+
+Không sửa functional firmware.
+Không rebuild.
+Không chạy lại host regression.
+Không flash/reset.
+Không truy cập board.
+Không mở lại hardware captures.
+Không xử lý pending intent.
+Không triển khai B2.
+Không triển khai Voice hoặc obstacle integration.
+
+Tiết kiệm token và thời gian.
+
+## 9. Final report
+
+Báo cáo ngắn gọn:
+
+A. B1 conditional acceptance và limitations.
+
+B. Git inventory trước/sau, số file và dung lượng theo nhóm.
+
+C. Source/tests/config/docs đã commit.
+
+D. Evidence/artifact archive locations và integrity verification.
+
+E. .gitignore changes.
+
+F. Commit hashes và final Git status.
+
+G. Xác nhận workflow hardware testing mới.
+
+H. Đúng một bước tiếp theo: B2 Hand Motor Integration — SOFTWARE-ONLY.
+
+Dừng sau closeout.
+
+Demo-first, Optimize-later.

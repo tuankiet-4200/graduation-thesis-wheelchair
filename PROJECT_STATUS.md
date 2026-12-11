@@ -2,7 +2,201 @@
 
 **Last updated:** 11/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
-**Current checkpoint:** **M9 M2 closure diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; no functional correction; hardware blocker still OPEN**.
+
+**Current operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
+Operator accepts the demonstrated firmware identity/button/qualification/intent,
+four independent directions (9 STARTs), release/Neutral/INVALID STOP, genuine
+source-loss safe-off, reconnect/held no-auto-resume, fresh-action restart, Hand
+reset safe-off, five K0 recoveries and output inhibit. Original hardware closeout
+retains FAIL/BLOCKED under its original acceptance; this is a narrower decision.
+Pending-intent revocation and early unexpected LINK_TIMEOUT remain unexplained;
+Bridge reset from RUNNING PARTIAL, STM32 reset from RUNNING NOT RUN, detailed RF
+callback recovery and exact STOP latency unverified. No powered motor integration
+or full B1/powered safety PASS. MOTOR-STARTUP-01 remains OPEN.
+B2 SOFTWARE-ONLY may begin in the next task; essential missing reset-safety tests
+must be included in B2 VM-OFF before any powered testing. ICR/develop unchanged.
+From B2: Codex prepares software/tests/build/bounded scripts/runbook and stops;
+operator + ChatGPT execute hardware tests; Codex verifies delivered evidence and
+closes out offline. No default Codex realtime capture/coordination.
+This task organizes/preserves evidence and creates an operator-authorized local
+Git checkpoint only; no functional firmware edit, rebuild/regression rerun, board
+access/flash/reset/capture or B2 implementation; no remote push.
+[Decision](docs/testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md),
+[archive/restoration](docs/testing/B1_ICR_EVIDENCE_ARCHIVE.md),
+[hardware workflow](docs/testing/OPERATOR_LED_HARDWARE_WORKFLOW.md).
+Next single step: **B2 Hand Motor Integration — SOFTWARE-ONLY**.
+
+**Previous hardware checkpoint — B1 freshness/Hand intent retest (11/12/2026): FLASHED / VERIFIED; HARDWARE FAIL/BLOCKED, partial functional PASS.**
+Selected Hand770640/Bridge757920/STM329872 full hashes verified; each flashed once.
+Bridge readback app/bootloader mismatched selected set, so Bridge flash was necessary.
+ESP3 write hashes each/boot ELF prefixes match; STM32 BIN readback byte-identical.
+VM-OFF/wiring/Neutral/released confirmed once; calibration/session PASS. Baseline
+396 accepted/8020ms (20.253ms average), UART/parser/overflow delta0. Raw GPIO27,
+debounce/qualification/fresh Neutral press and intent1 directly observed. Commands
+1/2/3/4 RUNNING with independent press cycles; cumulative START9. Release/Neutral
+STOP, INVALID-RUNNING revoke, genuine Hand loss, held/reconnect no-auto-resume,
+release/new-press restart and5 successful local recoveries observed; output inhibit.
+Pending intent later revoked while adjacent Hand logs remain rawLOW/Neutral:
+db2/why6/intent1→db0/why3/intent0, STOP122→123/session changes, START remains9.
+Reception progresses and error deltas0 at blocker; exact STOP sender/cause unknown.
+An early unexpected LINK_TIMEOUT also remains unexplained. No Bridge FIRST_FAULT/
+FIRST_TIMEOUT; one RF_HOLD then resumed traffic, no permanent lock established.
+Do not infer GPIO bounce, RF callback cause or old bug from sampled diagnostics.
+Wrong-target reset recorded as Hand reset; confirmed Bridge resets stayed safe-off
+but did not establish RUNNING precondition. STM32 functional reset NOT RUN.
+Post-reconnect Hand console temporarily unreadable; one host-console reinit caused
+an observed Hand boot.5158 live snapshots inhibit/STBY LOW/TIM4 OFF, non-atomic.
+Operator released/Neutral, all captures CLOSED; no further hardware action.
+11468 historical files preserved; firmware/config/source unchanged in this task.
+Only new evidence/closeout and this status update; develop HEAD/index unchanged/empty.
+No source edit/rebuild/candidate/stage/commit/push or B2; MOTOR-STARTUP-01 OPEN.
+[Hardware closeout / identities / trace / limitations](docs/testing/B1_ICR_FRESHNESS_INTENT_HARDWARE_CLOSEOUT.md).
+Next single step: REVIEW hardware closeout and qualified-intent revocation trace.
+
+**Previous software checkpoint — B1 ICR freshness/Hand intent (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE VERIFIED.**
+Confirmed/reproduced: VALID0 reports were rejected before liveness/beacon update,
+so ordinary idle ambiguity could latch LINK_TIMEOUT with a live packet stream.
+A qualified but never-moved Neutral intent was also revoked by normal classifier
+ambiguity/dwell before its first direction. Stable fresh Neutral press itself
+works on old host source; original raw GPIO27/qualification episode unconfirmed.
+Correction admits fresh current-session increasing-seq INVALID for liveness only;
+RUNNING revokes immediately, idle ambiguity has no spurious fault. Pending Neutral
+press may wait through fresh calibrated ambiguity; real invalid/stale/RF/session/
+release/fault revokes. Existing120/160/200/40ms bounds, Neutral/release/new press,
+STOP/no-auto-resume and RF interruption policy preserved; no threshold/pin change.
+Existing gesture log now includes synchronized raw/debounced button/why/q/intent.
+Normal+ASan/UBSan PASS: ICR15groups/37674checks, STM32adapter2441, RF19, Bridge21,
+Hand10 including4 real-classifier angle fixtures, related Hand input/legacy suites.
+Selected isolated builds: Hand770640,Bridge757920,STM329872 bytes; configs unchanged.
+11218 history files preserved. No board/USB/serial/ST-LINK/flash/reset/operator
+request, motor integration, stage/commit/push. develop HEAD/index unchanged/empty.
+[Closeout / hashes / semantics](docs/testing/B1_ICR_FRESHNESS_INTENT_RESOLUTION.md).
+Next single step: separate HARDWARE-ONLY B1 retest with final set/new runbook.
+Hardware B1 remains FAIL/BLOCKED until verified; no B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous hardware checkpoint — B1 ICR RF policy retest (11/12/2026): FLASHED / VERIFIED; HARDWARE FAIL/BLOCKED before functional authorization.**
+Selected Hand769952/Bridge757920 flashed once each;3 write hashes/boot ELF prefixes
+match accepted RF-policy manifest. STM32 retained9824-byte readback byte-identical,
+no STM32 reset/flash. Operator VM-OFF/logic/wiring/Neutral/buttons confirmed once.
+Hand calibrated; baseline493 accepted updates/9962ms (20.207ms average), settled
+UART/parser/overflow deltas0. Two current K0 recoveries observed: cumulative1→2→3,
+sessions ...05044→45, timeout→46, recovery→47, timeout→48; starts0 throughout.
+Two LINK_TIMEOUT1 episodes correlate with AMBIGUOUS/VALID0; stream continues and
+no new UART/parser errors. Beacon+160 deadline is earlier than receive+200 in both;
+second fault observed at195ms receive age supports beacon expiry. Exact latch tick
+and reason no qualified intent appeared are not proven by non-atomic snapshots.
+No raw Hand GPIO27 trace; only operator button reports/software flags available.
+No Bridge FIRST_FAULT captured, no sustained RF TX lock established; RF counters/
+late/missing callback recovery not directly verified. Full directions/active STOP,
+controlled loss/reconnect/held-boot/reset safety not verified.636 snapshots inhibit,
+STBY latch/input LOW/TIM4 clock OFF; no physical stopping claim. Operator released
+Hand/Neutral, captures closed. No source edit/rebuild/candidate/stage/commit/push;
+pre-existing dirty develop workspace/index empty preserved.9258 history files intact.
+[Closeout / evidence / uncertainty](docs/testing/B1_ICR_RF_POLICY_HARDWARE_RETEST_CLOSEOUT.md).
+Next single step: REVIEW hardware closeout/evidence; stop before correction or retry.
+B1 not PASS; no B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous software checkpoint — B1 ICR RF transport/fault policy (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE VERIFIED.**
+Frozen ticket26 is Bridge STATUS4, ESP_OK, no published callback at50ms; actual
+late/missing callback cause remains unconfirmed. Confirmed policy problem:
+callback deadline breach alone permanently latched global LINK_FAULT. ICR now
+retains/quarantines the sole TX ticket, revokes intent (Bridge sticky STOP/session
+fence; Hand release/new-press gate), services RX, and only retires TX on its real
+matching completion. No missing-callback ticket reuse or in-place SDK restart;
+permanently missing callback/API rejection without completion stays blocked until
+separately authorized restart. Hard integrity/ownership/FIFO faults still latch.
+50ms detector, session validation, STOP and STM32 beacon/source timeout unchanged;
+legacy ICR-OFF preprocessed code unchanged. Normal+ASan/UBSan PASS: ICR11groups,
+STM32 adapter2441checks, RF19cases, Bridge21cases, Hand5cases, related legacy.
+Final Hand769952/Bridge757920 built separately with unchanged configs; STM32
+9824-byte image retained, common/controller dependencies unchanged.9018 historical
+evidence/archive files preserved. No board/USB/serial/ST-LINK/flash/reset/operator
+action, motor/PI/encoder change, stage/commit/push. Branch develop HEAD unchanged,
+index empty. This corrects fault policy; it does not establish a hardware RF fix.
+[Closeout / selected firmware / limitations](docs/testing/B1_ICR_RF_TRANSPORT_POLICY_RESOLUTION.md).
+Next single step: separate VM-OFF B1 hardware retest with the selected pair.
+Hardware B1 remains FAIL/BLOCKED; no B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous hardware checkpoint — corrected B1 hardware retest (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, blocked before functional input.**
+Corrected Hand769840/Bridge757568 flashed once each, write hashes/boot ELF prefixes
+match accepted correction. STM32 retained: HOTPLUG9824-byte readback matches
+2632ab35...fad9acba, no STM32 reset/flash. Operator VM-OFF/wiring/Neutral/released
+confirmed once. Hand calibration/Neutral PASS; no stable corrected-pair baseline.
+Bridge FIRST_FAULT reason9 RF_LINK: ticket26 STATUS start/submit1311ms, return1312,
+timeout1361 (50ms), queue0/waiting1, last callback ticket25 at1272; RF overflow/
+badcb/senderr/badlen/stale0, owner pollgap1/max3ms. Current callback-deadline
+condition differs from the fixed timely-callback49/owner50 case. Low-level reason
+for missing/late callback remains unconfirmed; old hardware cause not retroactively
+resolved. STM32 receives LINK_FAULT with current Bridge ID, remains inhibited.
+Preparation UART counter35→2771/parse0→5; after captured boot counters/RX freeze,
+not a healthy baseline. Current Hand ID0; cumulative accepted values are history.
+No gesture/K0/loss/reset/reconnect trials; lifetime starts0/stops0, recoveries1 is
+old session history. STBY register/input LOW, TIM4 clock OFF, no unexpected auth.
+No source edit/rebuild/candidate or retries; captures closed, evidence preserved,
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Retest closeout / frozen first-fault](docs/testing/B1_ICR_HARDWARE_RETEST_CLOSEOUT.md).
+Next single step: separate SOFTWARE-ONLY investigation of RF callback ticket26/
+reason9 from this evidence. No B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous software checkpoint — B1 ICR LINK_FAULT correction (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE RETESTED.**
+Confirmed software bug: timely RF callback49ms already queued, owner poll50ms
+incorrectly latched timeout before FIFO consumption. ICR-only fix honors matching
+callback timestamp without changing50ms deadline, ownership validation, STOP or
+command freshness. Real timeout/event loss/duplicate/ticket errors still fault.
+Original hardware LINK_FAULT's exact Bridge cause remains UNCONFIRMED because
+old firmware/logs lack first-cause data. Bridge production correction now records
+one first-fault reason/RF snapshot, logs only after safe-off notification TX or
+200ms watchdog bound if UART cannot send. No diagnostic profile/candidate chain.
+Host normal+ASan/UBSan PASS: ICR11 groups, actual STM32/RF adapters, actual Bridge
+entry15 cases and legacy Hand/RF regression. Second K0 when READY does not renew
+session or authorize movement; operator's2-press correction retained.
+Hand/Bridge rebuilt separately with identical configs; STM32 dependency hashes
+unchanged,9824-byte initial image retained. No board/serial/ST-LINK/flash/reset or
+operator action in this software phase. Initial B1/hardware/M9 evidence preserved;
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Root-cause certainty / correction / identities / retest plan](docs/testing/B1_ICR_LINK_FAULT_RESOLUTION.md).
+Next single step: operator/ChatGPT review software correction before separate
+VM-OFF retest. Hardware B1 acceptance still FAIL; no B2; MOTOR-STARTUP-01 OPEN.
+
+**Previous hardware checkpoint — B1 ICR (11/12/2026): FLASHED / VERIFIED; ACCEPTANCE FAIL, stopped before Hand functional trials.**
+Three selected B1 images flashed once; ESP write hashes/boot identities match,
+STM32 BIN9824bytes readback matches2632ab35...fad9acba. VM physically disconnected.
+Hand calibrated Neutral; baseline4693ms received233 command updates with no new
+UART/parser/overflow errors. Startup/console window had35 UART notifications.
+K0 cleared initial TRANSPORT latch once and returned READY without START.
+**Operator correction: K0 was physically pressed TWICE**; sampled HELD→RELEASED→HELD
+agrees, while recoveries remains1. This is not proof of a one-press test or cause
+of the later fault. Before functional instructions, TRANSPORT fault recurred;
+latest validated packet LINK_FAULT(type5) from Bridge. Cause inside Bridge not
+confirmed. Final starts0/stops0/authorization0/inhibit1, STBY register/input LOW,
+TIM4 clock OFF; no waveform/physical STOP or powered safety claim.
+Four directions/dead-man/STOP/loss/reset/reconnect hardware trials NOT RUN.
+No firmware source edits/rebuild/new candidate/K0 retry after failure; captures
+closed.6015 historical files and B1 artifacts/manifests/source hashes preserved;
+`develop` at277d4c2808ea805b6dc410d36273b3fb15e14f79, index empty, no commit/push.
+[Hardware closeout / corrected K0 record](docs/testing/B1_ICR_HARDWARE_CLOSEOUT.md).
+Next single step: operator/ChatGPT review LINK_FAULT evidence before any separate
+correction task; no B2. MOTOR-STARTUP-01 remains OPEN.
+
+**Previous software checkpoint — ICR B1 (11/12/2026): IMPLEMENTED / HOST TESTED / BUILT; NOT FLASHED / NOT HARDWARE TESTED.**
+Operator approved Integrated Control Runtime (Option B). Active branch `develop`;
+M9 preservation checkpoint `277d4c2808ea805b6dc410d36273b3fb15e14f79` remains on
+`feature/demo-runtime`; no implementation commit or remote push.
+Hand MPU6050/button → ESP-NOW → Bridge UART2 → STM32 independent ICR profile.
+Protocol v2, session handshake, sequence/freshness, sticky STOP, no-auto-resume,
+small Safety FSM and local K0 recovery. HAND only, permanent output inhibit;
+no PWM/STBY activation, no simulated obstacle CLEAR authority.
+Grant per REPORT/Epoch/Atomic Closure/RX Clean Barrier/Work Budget/M2 diagnostics
+are superseded for this path; do not flash M2-D1 or continue old-architecture debug.
+Historical results and limitations remain unchanged below.
+[ICR architecture](docs/architecture/ICR_B1.md) ·
+[B1 software closeout/results/identities](docs/testing/B1_ICR_SOFTWARE_CLOSEOUT.md) ·
+[future VM-OFF runbook](docs/testing/B1_ICR_HARDWARE_RUNBOOK.md).
+MOTOR-STARTUP-01, real obstacle hardware, powered/model integration and Voice
+end-to-end remain open. Next step: operator/ChatGPT review this software result
+before a separate VM-OFF hardware task. No hardware action in this task.
+
+**Previous checkpoint — historical M9:** **M9 M2 closure diagnostic D1 — IMPLEMENTED / HOST TESTED / BUILT; no functional correction; hardware blocker still OPEN**.
 [M2 software closeout / reproduction / final diagnostic identities](docs/testing/M9_M2_BLOCKED_SOFTWARE_CLOSEOUT.md).
 ACK recovery clears blocked at144425; episode144535 is new. GL physical clean
 retirement does not atomically publish M2; guard10ms predates Work Budget.

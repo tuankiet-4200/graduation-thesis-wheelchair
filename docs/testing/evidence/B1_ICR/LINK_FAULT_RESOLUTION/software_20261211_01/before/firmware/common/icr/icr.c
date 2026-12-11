@@ -1,0 +1,218 @@
+/* CubeIDE's historical Shared root recursively discovers new directories.
+ * Old STM32 profiles must compile no ICR code and need no new include paths.
+ * ESP-IDF selects this component explicitly; host tests compile the full core. */
+#if defined(STM32F407xx) && !STM32_ICR_RUNTIME
+typedef int icr_excluded_from_legacy_profile_t;
+#else
+#include "icr.h"
+#include "protocol.h"
+#include "cobs.h"
+#include <string.h>
+static void put(uint8_t *p,uint64_t v,unsigned n) { for(unsigned i=0;i<n;++i) p[i]=(uint8_t)(v>>(8u*i)); }
+static uint64_t get(const uint8_t *p,unsigned n) { uint64_t v=0;for(unsigned i=0;i<n;++i) v|=(uint64_t)p[i]<<(8u*i);return v; }
+static bool schema(const icr_packet_t *p)
+{
+    if(p->command>4 || p->age>ICR_SAMPLE_MS) return false;
+    switch(p->type) {
+    case ICR_COMMAND: return p->source==ICR_HAND && p->state==0 && (p->flags&~7u)==0 &&
+        (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent!=0)) &&
+        (!p->command || (p->flags&ICR_ENABLE));
+    case ICR_HELLO: return (p->source==ICR_HAND || p->source==ICR_BRIDGE) && !p->flags && !p->command && !p->state;
+    case ICR_STOP: case ICR_LINK_FAULT:
+        return (p->source==ICR_HAND || p->source==ICR_BRIDGE) && !p->flags && !p->command && !p->state &&
+            (p->type!=ICR_LINK_FAULT || p->source==ICR_BRIDGE);
+    case ICR_STATUS: return p->source==ICR_STM32 && !p->flags && p->state<=ICR_FAULT;
+    default: return false;
+    }
+}
+bool icr_encode(const icr_packet_t *p,uint8_t raw[ICR_RAW_SIZE])
+{
+    if(!p || !raw || !schema(p)) return false;
+    memset(raw,0,ICR_RAW_SIZE); raw[0]=2;raw[1]=p->type;raw[2]=p->source;raw[3]=p->flags;
+    put(raw+4,p->session,8);put(raw+12,p->bridge,8);put(raw+20,p->hand,8);
+    put(raw+28,p->seq,4);put(raw+32,p->intent,4);put(raw+36,p->beacon,4);
+    put(raw+40,p->age,2);raw[42]=p->command;raw[43]=p->state;
+    uint16_t crc=0;(void)proto_crc16(raw,44,&crc);put(raw+44,crc,2);return true;
+}
+bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p)
+{
+    uint16_t crc=0;if(!raw || !p || n!=ICR_RAW_SIZE || raw[0]!=2) return false;
+    (void)proto_crc16(raw,44,&crc);if(crc!=get(raw+44,2)) return false;
+    icr_packet_t v={.type=raw[1],.source=raw[2],.flags=raw[3],.session=get(raw+4,8),
+        .bridge=get(raw+12,8),.hand=get(raw+20,8),.seq=(uint32_t)get(raw+28,4),
+        .intent=(uint32_t)get(raw+32,4),.beacon=(uint32_t)get(raw+36,4),
+        .age=(uint16_t)get(raw+40,2),.command=raw[42],.state=raw[43]};
+    if(!schema(&v)) return false;
+    *p=v;return true;
+}
+size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE])
+{
+    uint8_t raw[ICR_RAW_SIZE];size_t n=0;if(!out || !icr_encode(p,raw)) return 0;
+    out[0]=0;if(proto_cobs_encode(raw,sizeof raw,out+1,ICR_FRAME_SIZE-2,&n)!=PROTO_OK) return 0;
+    out[n+1]=0;return n+2;
+}
+int icr_expire(icr_parser_t *p,uint32_t now)
+{
+    if(p->used && (uint32_t)(now-p->last_ms)>=10u) { p->used=0;p->collecting=false;++p->rejected;return -1; }return 0;
+}
+int icr_parse(icr_parser_t *p,uint8_t byte,uint32_t at,icr_packet_t *out)
+{
+    int expired=icr_expire(p,at);
+    if(!p->collecting) { if(!byte) p->collecting=true;return expired; }
+    if(!byte) {
+        if(!p->used) return expired;
+        uint8_t raw[ICR_RAW_SIZE];size_t n=0;
+        bool ok=proto_cobs_decode(p->encoded,p->used,raw,sizeof raw,&n)==PROTO_OK && icr_decode(raw,n,out);
+        p->used=0;if(ok) { ++p->packets;return 1; }++p->rejected;return -1;
+    }
+    if(p->used==sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return -1; }
+    p->encoded[p->used++]=byte;p->last_ms=at;return expired;
+}
+static void revoke(icr_runtime_t *r)
+{
+    r->authorized=false;r->command=0;r->released=false;r->have_seq=false;r->have_rx=false;
+    r->intent=0;r->floor=0;r->output_inhibited=true;
+    if(r->session==UINT64_MAX || !r->session) { r->session=0;r->fault=ICR_EXHAUSTED; }
+    else ++r->session;
+    r->state=r->fault?ICR_FAULT:ICR_IDLE;
+}
+void icr_init(icr_runtime_t *r,uint64_t seed)
+{
+    *r=(icr_runtime_t){.session=seed,.selected=ICR_HAND,.output_inhibited=true};
+    if(!seed || seed==UINT64_MAX) icr_fault(r,ICR_EXHAUSTED);
+}
+void icr_fault(icr_runtime_t *r,uint8_t reason)
+{ if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;revoke(r); } }
+void icr_mode(icr_runtime_t *r,uint8_t source)
+{ if(r->selected!=source) { revoke(r);r->selected=source; } }
+void icr_tick(icr_runtime_t *r,uint32_t now)
+{
+    r->output_inhibited=true;
+    if(r->have_rx && ((uint32_t)(now-r->last_rx)>=ICR_TIMEOUT_MS ||
+        (uint32_t)(now-r->beacon)>=ICR_DEADLINE_MS)) icr_fault(r,ICR_LINK_TIMEOUT);
+    if(r->fault || r->state!=ICR_RUNNING || r->selected!=ICR_HAND) { r->authorized=false;r->command=0; }
+}
+static bool tuple(const icr_runtime_t *r,const icr_packet_t *p)
+{ return r->session && p->session==r->session && p->bridge==r->bridge && r->bridge && p->hand==r->hand && r->hand; }
+bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
+{
+    icr_tick(r,now);
+    if(!schema(p)) { ++r->rejected;return false; }
+    if(p->type==ICR_STOP) { ++r->stops;revoke(r);return true; }
+    if(p->type==ICR_LINK_FAULT) { icr_fault(r,ICR_TRANSPORT);return true; }
+    if(p->type==ICR_HELLO && p->source==ICR_BRIDGE && p->bridge) {
+        if(p->bridge!=r->bridge) { revoke(r);r->bridge=p->bridge;r->hand=0; }return true;
+    }
+    if(p->type==ICR_HELLO && p->source==ICR_HAND && p->session==r->session && p->bridge==r->bridge && r->bridge && p->hand) {
+        if(p->hand!=r->hand) { revoke(r);r->hand=p->hand; }return true;
+    }
+    if(p->type!=ICR_COMMAND || !tuple(r,p) || r->selected!=ICR_HAND ||
+        (r->have_seq && p->seq<=r->seq) || (uint32_t)(now-p->beacon)>ICR_BEACON_MS ||
+        !(p->flags&ICR_VALID)) { ++r->rejected;return false; }
+    r->seq=p->seq;r->have_seq=true;r->last_rx=now;r->beacon=p->beacon;r->have_rx=true;++r->accepted;
+    if(!(p->flags&ICR_ENABLE)) {
+        if(r->authorized || r->intent) { revoke(r);return true; }
+        if(!p->command) { r->released=true;if(!r->fault) r->state=ICR_READY; }return true;
+    }
+    if(r->fault) { r->released=false;return false; }
+    if(!r->released || !p->intent || p->intent<r->floor) return false;
+    if(r->intent && p->intent!=r->intent) { revoke(r);return false; }
+    if(!r->intent) { if(p->intent<=r->floor) return false;r->intent=p->intent; }
+    if(!p->command) { if(r->authorized) revoke(r);return true; }
+    if(!r->authorized) ++r->starts;
+    r->floor=p->intent;r->command=p->command;r->authorized=true;r->state=ICR_RUNNING;return true;
+}
+bool icr_recover(icr_runtime_t *r,bool press,bool transport_ok,uint32_t now)
+{
+    icr_tick(r,now);
+    if(!press || !transport_ok || !r->fault || r->fault==ICR_EXHAUSTED || !r->released || !r->have_rx ||
+        (uint32_t)(now-r->last_rx)>ICR_SAMPLE_MS || (uint32_t)(now-r->beacon)>ICR_BEACON_MS) return false;
+    r->fault=ICR_OK;revoke(r);return true;
+}
+icr_packet_t icr_status(const icr_runtime_t *r,uint32_t now)
+{ return (icr_packet_t){.type=ICR_STATUS,.source=ICR_STM32,.session=r->session,.bridge=r->bridge,.hand=r->hand,
+    .beacon=now,.state=r->state,.intent=r->fault,.command=r->command}; }
+void icr_hand_init(icr_hand_t *h,uint64_t id)
+{ *h=(icr_hand_t){.id=id};mb_reset(&h->button); }
+static void hand_revoke(icr_hand_t *h)
+{
+    if(h->active) h->stop_pending=true;
+    h->active=false;h->moved=false;h->qualified=false;h->command=0;mb_reset(&h->button);
+}
+void icr_hand_status(icr_hand_t *h,const icr_packet_t *p,uint32_t now)
+{
+    if(!schema(p) || p->type!=ICR_STATUS || !p->session || !p->bridge) return;
+    if(p->session!=h->context.session || p->bridge!=h->context.bridge || p->hand!=h->context.hand) {
+        hand_revoke(h);h->seq=0;h->intent=0;
+        /* New session already revoked old motion; no old-session STOP storm. */
+        h->stop_pending=false;
+    }
+    if(p->state==ICR_FAULT) hand_revoke(h);
+    h->context=*p;h->last_status=now;h->connected=p->hand==h->id;
+}
+void icr_hand_input(icr_hand_t *h,bool high,bool valid,uint8_t command,uint32_t acquired,uint32_t now)
+{
+    bool fresh=valid && command<=4 && (uint32_t)(now-acquired)<=ICR_SAMPLE_MS;
+    if((uint32_t)(now-h->last_status)>=ICR_TIMEOUT_MS) { hand_revoke(h);h->connected=false; }
+    mb_event_t edge=mb_poll(&h->button,high,now);
+    if(!h->connected || h->context.state==ICR_FAULT || !fresh || edge.released) { hand_revoke(h);return; }
+    if(high && h->button.state==MB_RELEASED && command==0) h->qualified=true;
+    if(edge.pressed) {
+        if(!h->qualified || command!=0 || h->intent==UINT32_MAX) { hand_revoke(h);return; }
+        ++h->intent;h->active=true;h->moved=false;h->qualified=false;
+    }
+    if(h->active) {
+        if(!command && h->moved) { hand_revoke(h);return; }
+        h->command=command;if(command) h->moved=true;
+    } else h->command=0;
+}
+bool icr_hand_take(icr_hand_t *h,uint32_t now,uint32_t acquired,bool valid,icr_packet_t *out)
+{
+    if(!h->context.session || !h->context.bridge) return false;
+    if(h->stop_pending || h->seq==UINT32_MAX) {
+        *out=(icr_packet_t){.type=ICR_STOP,.source=ICR_HAND};h->stop_pending=false;
+        hand_revoke(h);h->stop_pending=false;h->connected=false;h->seq=0;return true;
+    }
+    if(h->sent && (uint32_t)(now-h->last_publish)<ICR_PERIOD_MS) return false;
+    *out=(icr_packet_t){.type=ICR_HELLO,.source=ICR_HAND,.session=h->context.session,.bridge=h->context.bridge,.hand=h->id};
+    if(h->connected) {
+        bool fresh=valid && (uint32_t)(now-acquired)<=ICR_SAMPLE_MS;
+        out->type=ICR_COMMAND;out->seq=++h->seq;out->intent=h->intent;out->beacon=h->context.beacon;
+        out->age=fresh?(uint16_t)(now-acquired):0;out->flags=fresh?ICR_VALID:0;
+        if(h->active && fresh) { out->flags|=ICR_ENABLE|ICR_PRESS;out->command=h->command; }
+    }
+    h->last_publish=now;h->sent=true;return true;
+}
+void icr_bridge_init(icr_bridge_t *b,uint64_t id) { *b=(icr_bridge_t){.id=id}; }
+void icr_bridge_status(icr_bridge_t *b,const icr_packet_t *p,uint32_t now)
+{
+    if(!schema(p) || p->type!=ICR_STATUS || p->bridge!=b->id || !p->session) return;
+    if(!b->have_status || p->session!=b->status.session || p->hand!=b->status.hand) { b->have_pending=false;b->have_seq=false; }
+    b->status=*p;b->status_at=now;b->have_status=true;
+}
+void icr_bridge_fault(icr_bridge_t *b)
+{
+    b->fault=true;b->have_pending=false;b->have_stop=true;
+    b->stop=(icr_packet_t){.type=ICR_LINK_FAULT,.source=ICR_BRIDGE,.bridge=b->id};
+}
+bool icr_bridge_receive(icr_bridge_t *b,const icr_packet_t *p,uint32_t arrived,uint32_t now)
+{
+    if(!schema(p) || p->source!=ICR_HAND) { ++b->rejected;return false; }
+    if(p->type==ICR_STOP) { b->stop=*p;b->have_stop=true;b->have_pending=false;return true; }
+    if(b->fault || b->have_stop || !b->have_status || (uint32_t)(now-arrived)>ICR_QUEUE_MS ||
+        (uint32_t)(now-b->status_at)>=ICR_TIMEOUT_MS || p->bridge!=b->id || p->session!=b->status.session) { ++b->rejected;return false; }
+    if(p->type!=ICR_HELLO && (p->type!=ICR_COMMAND || p->hand!=b->status.hand ||
+        (b->have_seq && p->seq<=b->seq))) { ++b->rejected;return false; }
+    if(p->type==ICR_COMMAND) { b->seq=p->seq;b->have_seq=true; }
+    b->pending=*p;b->pending_at=arrived;b->have_pending=true;return true;
+}
+bool icr_bridge_take(icr_bridge_t *b,uint32_t now,icr_packet_t *out)
+{
+    if(b->have_stop) { *out=b->stop;b->have_stop=false;++b->forwarded;return true; }
+    if(!b->have_pending) return false;
+    b->have_pending=false;
+    if((uint32_t)(now-b->pending_at)>ICR_QUEUE_MS || (uint32_t)(now-b->status_at)>=ICR_TIMEOUT_MS) { ++b->rejected;return false; }
+    *out=b->pending;++b->forwarded;return true;
+}
+
+#endif

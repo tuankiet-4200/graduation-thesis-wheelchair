@@ -1,0 +1,118 @@
+{
+  "software_only": true,
+  "hardware_access": false,
+  "checkpoint": "277d4c2808ea805b6dc410d36273b3fb15e14f79",
+  "started_utc": "2026-12-11T04:43:46.354630+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "source \"$1/export.sh\" >/dev/null && shift && exec \"$@\"",
+        "icr-idf",
+        "/home/kietnt/esp/esp-idf",
+        "idf.py",
+        "-C",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand",
+        "-B",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/icr_b1",
+        "-DSDKCONFIG=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/icr_b1/sdkconfig",
+        "-DSDKCONFIG_DEFAULTS=/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/sdkconfig.defaults;/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/sdkconfig.icr_b1",
+        "-DIDF_TARGET=esp32",
+        "build"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/build.txt",
+      "sha256": "79cd89feff7c63d9132ad8308a05facfcba1b011a6e7ba800825eb291a9f7344"
+    },
+    {
+      "argv": [
+        "/home/kietnt/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32-elf-nm",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/icr_b1/wheelchair_hand_m4_2a.elf"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/symbols.txt",
+      "sha256": "57f591bafabf12b0d281dc648cabb6cf3718fef57f6767f650d3b4f8977b0b84"
+    }
+  ],
+  "actual_config": {
+    "CONFIG_IDF_TARGET": "\"esp32\"",
+    "CONFIG_FREERTOS_HZ": "1000",
+    "CONFIG_ICR_ENABLED": "y",
+    "CONFIG_RF_BENCH_CHANNEL": "6",
+    "CONFIG_RF_BENCH_PEER_MAC": "\"\"",
+    "CONFIG_RF_POLICY_ENABLED": "y",
+    "CONFIG_RF_POLICY_CHANNEL": "6",
+    "CONFIG_RF_POLICY_PEER_MAC": "\"38:3E:51:CB:11:DC\"",
+    "CONFIG_HAND_GESTURE_ENABLED": "y",
+    "CONFIG_HAND_GESTURE_ENTER_DEG": "12",
+    "CONFIG_HAND_GESTURE_NEUTRAL_DEG": "6",
+    "CONFIG_HAND_GESTURE_DWELL_MS": "120",
+    "CONFIG_HAND_GESTURE_CAL_SETTLE_MS": "200",
+    "CONFIG_HAND_GESTURE_CAL_WINDOW_MS": "1000",
+    "CONFIG_HAND_GESTURE_CAL_DEADLINE_MS": "3000",
+    "CONFIG_HAND_GESTURE_CAL_SPREAD_DEG": "6",
+    "CONFIG_HAND_GESTURE_CAL_RMS_DEG": "2",
+    "CONFIG_HAND_GESTURE_CAL_MEAN_GYRO_DPS": "5",
+    "CONFIG_HAND_GESTURE_CAL_GYRO_EXCURSION_DEG": "8",
+    "CONFIG_HAND_GESTURE_MAPPING_VERIFIED": "y",
+    "CONFIG_HAND_GESTURE_FORWARD_AXIS": "1",
+    "CONFIG_HAND_MPU6050_ENABLED": "y"
+  },
+  "forbidden_linked_symbols": [
+    "rc_enable_trc",
+    "rc_disable_trc_by_interface",
+    "rc_set_per_conn_fix_rate",
+    "rc_disable_trc",
+    "rc_cal",
+    "rc_get_default_sched",
+    "rc_get_trc_by_index",
+    "rc_get_trc"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/wheelchair_hand_m4_2a.elf",
+      "bytes": 7852820,
+      "sha256": "ef2ac80bd5f32e5957a73b7e0b19cf3d4cba43214e73506b61fe3d95a20d9834"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 769760,
+      "sha256": "8ce6c4291aafcde8f47c6aa919887fc307bd5bc06004833fcafa179102b893c4"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/wheelchair_hand_m4_2a.map",
+      "bytes": 7544478,
+      "sha256": "21d5aac4f2a2f214b7e7335fb56b06865e299225d8b84f30f25c1ac36614e2d3"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/sdkconfig",
+      "bytes": 63471,
+      "sha256": "473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/config__sdkconfig.h",
+      "bytes": 40069,
+      "sha256": "de98b03abe729639cf70f356079c4e016fa61f1a8f7c9205f61289e40bf14a49"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/flasher_args.json",
+      "bytes": 937,
+      "sha256": "7c0a84fea2aa7021325764087bd7bc6490c1edf39388f68d1440c5292b72c1bf"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "138abe0ae67bf3c5d641d2c27efc2686f467c3c80cb4652a1010ba91d658510d"
+    },
+    {
+      "path": "docs/testing/evidence/B1_ICR/software/hand_7ny_06j4/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "build_work": "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_hand/build/icr_b1",
+  "status": "FAIL_LINKAGE"
+}

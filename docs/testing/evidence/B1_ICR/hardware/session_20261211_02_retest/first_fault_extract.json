@@ -1,0 +1,37 @@
+{
+  "fault": {
+    "reason": 9,
+    "detail": 0,
+    "at_ms": 1361,
+    "notified": 1,
+    "rf_timeouts": 1,
+    "rf_overflow": 0,
+    "bad_callback": 0,
+    "send_error": 0,
+    "bad_length": 0,
+    "stale": 0
+  },
+  "raw_lines": {
+    "FIRST_FAULT reason=": "E (1829) icr_bridge: FIRST_FAULT reason=9 detail=0 at_ms=1361 notified=1 RF timeout/overflow/badcb/senderr/badlen/stale=1/0/0/0/0/0",
+    "cb/queued/drop/bad/consumed=": "I (1830) rf_txdiag: ICR_BRIDGE_FIRST_FAULT cb/queued/drop/bad/consumed=25/25/0/0/25 last_ticket=25 owner=0 cb_ms=1272 cb_latency=2 cb_result=0 lag_max=1 poll_gap_max=3 submit_delay/call=0/0 api_rc=0 obs_rx=0",
+    "FIRST_TIMEOUT at/observed=": "W (1848) rf_txdiag: ICR_BRIDGE_FIRST_FAULT FIRST_TIMEOUT at/observed=1361/1361 ticket=26 owner=0 type/seq=4/0 start/submit/return=1311/1311/1312 gap=1 q=0 waiting=1 cb_ticket=25 cb_ms=1272 latency=2 cb_result=0 cb/queued/drop/bad/consumed=25/25/0/0/25 lag_max=1 limit=50"
+  },
+  "scope": "Frozen Bridge first-fault snapshot, independent Bridge esp_timer milliseconds; not a physical radio latency measurement",
+  "timeout": {
+    "at_ms": 1361,
+    "observed_ms": 1361,
+    "ticket": 26,
+    "owner": 0,
+    "message_type": 4,
+    "seq": 0,
+    "start_ms": 1311,
+    "submit_ms": 1311,
+    "return_ms": 1312,
+    "poll_gap_ms": 1,
+    "queue_depth": 0,
+    "waiting": 1,
+    "last_callback_ticket": 25,
+    "last_callback_ms": 1272
+  },
+  "elapsed_from_start_ms": 50
+}

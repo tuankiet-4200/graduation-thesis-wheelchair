@@ -1,0 +1,279 @@
+--- before/firmware/esp32_bridge/main/app_icr.c
++++ after/firmware/esp32_bridge/main/app_icr.c
+@@ -17,6 +17,42 @@
+ static icr_parser_t parser;
+ static QueueHandle_t events;
+ static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
++/* First cause only. Diagnostic snapshot never participates in authorization. */
++enum { BF_EVENT_QUEUE=1, BF_UART_EVENT, BF_RX_QUERY, BF_RX_RESIDENCE,
++       BF_RX_READ, BF_UART_FRAME, BF_UART_PARTIAL, BF_RF_SCHEMA,
++       BF_RF_LINK, BF_UART_TX };
++typedef struct {
++    uint32_t reason, at_ms;
++    int32_t detail;
++    rl_status_t rf;
++} icr_bridge_fault_t;
++volatile icr_bridge_fault_t g_icr_bridge_fault;
++static bool fault_notice_submitted, fault_reported;
++static void fail(uint32_t reason,int32_t detail)
++{
++    if(!bridge.fault) {
++        g_icr_bridge_fault=(icr_bridge_fault_t){.reason=reason,.at_ms=ms(),
++            .detail=detail,.rf=g_rf_link_status};
++    }
++    icr_bridge_fault(&bridge);
++}
++static void report_fault(void)
++{
++    if(!bridge.fault || fault_reported) return;
++    bool delivered=fault_notice_submitted && uart_wait_tx_done(UART_NUM_2,0)==ESP_OK;
++    /* Do not let console output delay the first safe-off notification. If UART
++     * itself is broken, allow a report only after the unchanged200ms watchdog
++     * bound; no Hand movement is forwarded after the fault was latched. */
++    if(!delivered && (uint32_t)(ms()-g_icr_bridge_fault.at_ms)<ICR_TIMEOUT_MS) return;
++    fault_reported=true;
++    icr_bridge_fault_t f=g_icr_bridge_fault;
++    ESP_LOGE("icr_bridge","FIRST_FAULT reason=%lu detail=%ld at_ms=%lu notified=%u RF timeout/overflow/badcb/senderr/badlen/stale=%lu/%lu/%lu/%lu/%lu/%lu",
++        (unsigned long)f.reason,(long)f.detail,(unsigned long)f.at_ms,(unsigned)delivered,
++        (unsigned long)f.rf.timeouts,(unsigned long)f.rf.overflow,
++        (unsigned long)f.rf.diagnostic.callback.bad,(unsigned long)f.rf.send_errors,
++        (unsigned long)f.rf.bad_length,(unsigned long)f.rf.stale);
++    bool logged=false;rl_log_diagnostics("ICR_BRIDGE_FIRST_FAULT",&f.rf,&logged);
++}
+ void app_main(void)
+ {
+     uint64_t id=0;bootloader_random_enable();
+@@ -33,31 +69,33 @@
+     uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms();
+     for(;;) {
+         uint32_t now=ms();
+-        if(uxQueueMessagesWaiting(events)>=32u) icr_bridge_fault(&bridge);
++        if(uxQueueMessagesWaiting(events)>=32u) fail(BF_EVENT_QUEUE,32);
+         uart_event_t e;
+         for(unsigned i=0;i<32 && xQueueReceive(events,&e,0)==pdTRUE;++i)
+-            if(e.type!=UART_DATA) icr_bridge_fault(&bridge);
++            if(e.type!=UART_DATA) fail(BF_UART_EVENT,(int32_t)e.type);
+         size_t pending=0;
+-        if(uart_get_buffered_data_len(UART_NUM_2,&pending)!=ESP_OK ||
+-            (pending && (uint32_t)(now-last_service)>ICR_QUEUE_MS)) icr_bridge_fault(&bridge);
++        if(uart_get_buffered_data_len(UART_NUM_2,&pending)!=ESP_OK) fail(BF_RX_QUERY,0);
++        if(pending && (uint32_t)(now-last_service)>ICR_QUEUE_MS)
++            fail(BF_RX_RESIDENCE,(int32_t)(now-last_service));
+         last_service=now;
+         uint8_t bytes[ICR_UART_SLICE];int n=uart_read_bytes(UART_NUM_2,bytes,sizeof bytes,0);
+-        if(n<0) icr_bridge_fault(&bridge);
++        if(n<0) fail(BF_RX_READ,n);
+         for(int i=0;i<n;++i) {
+             icr_packet_t p;int result=icr_parse(&parser,bytes[i],now,&p);
+             if(result>0) icr_bridge_status(&bridge,&p,now);
+-            else if(result<0) icr_bridge_fault(&bridge);
++            else if(result<0) fail(BF_UART_FRAME,result);
+         }
+-        if(icr_expire(&parser,ms())<0) icr_bridge_fault(&bridge);
++        if(icr_expire(&parser,ms())<0) fail(BF_UART_PARTIAL,0);
+         rl_poll(ms());rl_event_t rf;
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&rf,ms());++i) {
+             icr_packet_t p;
+             if(!rf.tx) {
+                 if(icr_decode(rf.raw,rf.length,&p)) (void)icr_bridge_receive(&bridge,&p,rf.at_ms,ms());
+-                else icr_bridge_fault(&bridge);
++                else fail(BF_RF_SCHEMA,(int32_t)rf.length);
+             }
+         }
+-        if(!rl_healthy() && !bridge.fault) icr_bridge_fault(&bridge);
++        if(!rl_healthy() && !bridge.fault) fail(BF_RF_LINK,0);
++        report_fault();
+         /* No TX ring/cache: only submit one whole frame when previous FIFO is idle. */
+         if(uart_wait_tx_done(UART_NUM_2,0)==ESP_OK) {
+             icr_packet_t p;bool send=icr_bridge_take(&bridge,ms(),&p);
+@@ -66,7 +104,9 @@
+             }
+             if(send) {
+                 uint8_t frame[ICR_FRAME_SIZE];size_t length=icr_frame(&p,frame);
+-                if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length) icr_bridge_fault(&bridge);
++                if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length)
++                    fail(BF_UART_TX,(int32_t)length);
++                else if(p.type==ICR_LINK_FAULT) fault_notice_submitted=true;
+             }
+         }
+         if(bridge.have_status && !bridge.fault && (uint32_t)(ms()-bridge.status_at)<ICR_TIMEOUT_MS &&
+--- before/firmware/esp32_components/espnow_link/espnow_link.c
++++ after/firmware/esp32_components/espnow_link/espnow_link.c
+@@ -167,7 +167,22 @@
+     bool callback_waiting=waiting;
+     portEXIT_CRITICAL(&mux);
+     uint32_t timeouts=tx.timeouts;
++#ifdef CONFIG_ICR_ENABLED
++    /* ICR has no per-report Grant deadline. A matching callback received
++     * before the50ms RF deadline proves physical completion, even if its
++     * FIFO event is consumed at/after that deadline. Keep ownership until
++     * rl_event validates the queued ticket; lost/duplicate callbacks still
++     * fault below. Never refresh command/session/beacon freshness here. */
++    uint32_t completion_clock=now;
++    if(tx.active && !callback_waiting &&
++        status.diagnostic.callback.ticket==tx.ticket &&
++        status.diagnostic.callback.owner==tx.owner &&
++        (uint32_t)(status.diagnostic.callback.at_ms-tx.at_ms)<RL_TX_MS)
++        completion_clock=status.diagnostic.callback.at_ms;
++    rl_tx_poll(&tx,completion_clock);
++#else
+     rl_tx_poll(&tx,now);
++#endif
+     if(tx.timeouts!=timeouts && !status.diagnostic.first_timeout.valid) {
+         rl_timeout_diag_t *f=&status.diagnostic.first_timeout;
+         f->at_ms=now;f->ticket=tx.ticket;f->owner=tx.owner;f->start_ms=tx.at_ms;
+--- before/tests/icr/Makefile
++++ after/tests/icr/Makefile
+@@ -20,11 +20,11 @@
+ test: build/test build/stm32 build/rf
+ 	./build/test
+ 	./build/stm32
+-	for scenario in copy_stop overflow length timeout; do ./build/rf $$scenario || exit 1; done
++	for scenario in copy_stop overflow length timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket stable_beacons; do ./build/rf $$scenario || exit 1; done
+ sanitize: build/sanitize build/stm32_sanitize build/rf_sanitize
+ 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+ 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/stm32_sanitize
+-	for scenario in copy_stop overflow length timeout; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/rf_sanitize $$scenario || exit 1; done
++	for scenario in copy_stop overflow length timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket stable_beacons; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/rf_sanitize $$scenario || exit 1; done
+ RF = ../../firmware/esp32_components/espnow_link
+ RF_INC = $(INC) -I../hand -I../hand/build/sdk_stubs -I../../firmware/esp32_hand/components/hand_policy/include -I$(RF)/include -include ../hand/idf_shim.h -DCONFIG_ICR_ENABLED=1
+ RF_SRC = test_rf.c $(RF)/espnow_link.c $(RF)/rf_tx.c ../../firmware/esp32_hand/components/hand_policy/hand_policy.c ../../firmware/common/icr/icr.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c
+--- before/tests/icr/README.md
++++ after/tests/icr/README.md
+@@ -7,7 +7,9 @@
+ ```
+ 
+ This records exact commands/exit codes/output hashes in a new B1 evidence folder.
+-`make -C tests/icr test sanitize` runs10 behavioral groups with complete
++For the LINK_FAULT correction use `python3 tools/verify_icr_link_fault.py --host`
++and its separate evidence namespace; initial B1 hash checks retain their old inputs.
++`make -C tests/icr test sanitize` runs11 behavioral groups with complete
+ publisher→forwarder→codec→runtime fixtures, actual STM32 adapter on fake HAL,
+ and actual ESP-NOW raw callbacks on existing fake ESP-IDF. All use synthetic
+ clocks/input. ASan/UBSan enabled; LeakSanitizer disabled because sandbox ptrace
+@@ -34,4 +36,10 @@
+ ESP build dirs `firmware/esp32_{hand,bridge}/build/icr_b1` are dedicated to B1.
+ STM32 build uses isolated copied project/workspace, profile `ICR_Communication`.
+ Every build attempt archives its own artifacts/config/hashes; no hardware access.
+-Final identities and results: `docs/testing/evidence/B1_ICR/software/final_manifest_v2.json`.
++Initial identities/results: `docs/testing/evidence/B1_ICR/software/final_manifest_v2.json`.
++Current LINK_FAULT correction identities: `docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/final_manifest.json`.
++The added K0/session group and second physical-button host test cover recovery
++followed by a READY-state press. RF cases include timely49ms completion consumed
++at50ms (including clock wrap), genuine timeout, queue loss, duplicate and wrong
++ticket handling. `tests/icr_bridge` exercises the actual Bridge entry point and
++first-fault reporting; UART/RF/clock drivers are mocked.
+--- before/tests/icr/test_icr.c
++++ after/tests/icr/test_icr.c
+@@ -67,6 +67,25 @@
+     gesture=0;step(120);CHECK(h.connected && !h.active && !r.authorized);
+     gesture=2;step(60);CHECK(!h.active && !r.authorized);
+     high=true;gesture=0;step(60);high=false;step(40);gesture=2;step(40);CHECK(r.authorized);
++}
++static void k0_session_recovery(void)
++{
++    ++groups;boot();icr_hand_init(&h,30);icr_bridge_init(&b,20);
++    high=true;gesture=0;valid=true;route_status();step(80);
++    icr_fault(&r,ICR_TRANSPORT);route_status();step(80);
++    CHECK(r.fault==ICR_TRANSPORT && r.released && !r.authorized && !h.active);
++    uint64_t prior=r.session;
++    CHECK(icr_recover(&r,true,true,now));CHECK(r.session==prior+1u && r.state==ICR_IDLE);
++    route_status();step(80);CHECK(r.state==ICR_READY && !r.fault && !h.active);
++    icr_packet_t old=command(1,true,r.seq+1u,1);old.session=prior;
++    CHECK(!icr_bridge_receive(&b,&old,now,now));CHECK(!icr_receive(&r,&old,now));
++    uint64_t ready_session=r.session;
++    CHECK(!icr_recover(&r,true,true,now));CHECK(r.session==ready_session && r.state==ICR_READY);
++    step(300);CHECK(!r.fault && !r.authorized && !r.starts && !b.fault && r.session==ready_session);
++    CHECK(h.connected && h.qualified && !h.active);
++    high=false;step(40);gesture=1;step(40);CHECK(r.authorized && r.starts==1);
++    // A genuine Hand loss still reaches the same beacon/watchdog fault.
++    now+=ICR_TIMEOUT_MS;icr_tick(&r,now);CHECK(r.fault==ICR_LINK_TIMEOUT && !r.authorized);
+ }
+ static void normal(void)
+ {
+@@ -214,6 +233,6 @@
+ }
+ int main(void)
+ {
+-    bootstrap_reconnect();normal();codec_parser();sequence_freshness();stop_priority();reset_recovery_mode();held_invalid_timeout();bridge_cache();wrap_and_renewal();sustained_bounded();
++    bootstrap_reconnect();k0_session_recovery();normal();codec_parser();sequence_freshness();stop_priority();reset_recovery_mode();held_invalid_timeout();bridge_cache();wrap_and_renewal();sustained_bounded();
+     printf("ICR: %u scenario groups, %u checks PASS (synthetic host fixtures; motor always inhibited)\n",groups,checks);return 0;
+ }
+--- before/tests/icr/test_rf.c
++++ after/tests/icr/test_rf.c
+@@ -23,6 +23,47 @@
+         icr_packet_t p;C(icr_decode(e.raw,e.length,&p) && p.type==ICR_STOP);
+         C(icr_encode(&stop,raw));inline_callback=true;C(rl_send_raw(raw,sizeof raw,tick));
+         C(!rl_idle());C(rl_event(&e,tick) && e.tx && e.success);C(rl_idle() && calls==1);
++    } else if(strcmp(argv[1],"timely_completion_boundary")==0 ||
++              strcmp(argv[1],"timely_completion_wrap")==0) {
++        /* Actual callback meets the unchanged50ms deadline. The1ms owner
++         * scheduling delay must not turn an already completed RF TX into a
++         * LINK_FAULT when main polls before draining its bounded FIFO. */
++        uint32_t start=strcmp(argv[1],"timely_completion_wrap")==0?UINT32_MAX-20u:0u;
++        tick=start;C(rl_send_raw(raw,sizeof raw,tick));
++        tick=start+49u;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);
++        tick=start+50u;rl_poll(tick);
++        icr_bridge_t bridge;icr_bridge_init(&bridge,20);
++        if(!rl_healthy()) icr_bridge_fault(&bridge);
++        printf("callback_at=%lu owner_at=%lu limit=%u healthy=%u bridge_fault=%u\n",
++            (unsigned long)(start+49u),(unsigned long)tick,(unsigned)RL_TX_MS,rl_healthy(),bridge.fault);
++        C(!bridge.fault && rl_healthy() && !rl_idle());
++        C(rl_event(&e,tick) && e.tx && e.success);C(rl_idle());
++        C(g_rf_link_status.timeouts==0);
++    } else if(strcmp(argv[1],"late_completion_boundary")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=RL_TX_MS;
++        tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);rl_poll(tick);
++        C(!rl_healthy() && g_rf_link_status.timeouts==1);
++        icr_bridge_t bridge;icr_bridge_init(&bridge,20);icr_bridge_fault(&bridge);
++        icr_packet_t fault;C(icr_bridge_take(&bridge,tick,&fault) && fault.type==ICR_LINK_FAULT);
++    } else if(strcmp(argv[1],"completion_queue_loss")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));
++        for(unsigned i=0;i<RL_EVENTS;++i) rx_callback(&info,raw,sizeof raw);
++        tick=49;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);tick=50;rl_poll(tick);
++        C(!rl_healthy() && g_rf_link_status.overflow && g_rf_link_status.diagnostic.callback.dropped==1);
++    } else if(strcmp(argv[1],"duplicate_completion")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=1;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);
++        tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);rl_poll(tick);C(!rl_healthy());
++    } else if(strcmp(argv[1],"wrong_ticket")==0) {
++        C(rl_send_raw(raw,sizeof raw,0));tick=1;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);
++        /* Transport must still match the queued event, not only callback metadata. */
++        rl_event_t wrong;C(xQueueReceive(storage,&wrong,0)==pdTRUE);++wrong.ticket;C(xQueueSend(storage,&wrong,0)==pdTRUE);
++        C(!rl_event(&e,tick) && !rl_healthy());
++    } else if(strcmp(argv[1],"stable_beacons")==0) {
++        for(unsigned i=0;i<1000;++i) {
++            tick=i*ICR_STATUS_MS;C(rl_send_raw(raw,sizeof raw,tick));
++            ++tick;tx_callback(peer_mac,ESP_NOW_SEND_SUCCESS);C(rl_event(&e,tick) && e.success && rl_idle());
++        }
++        C(rl_healthy() && g_rf_link_status.timeouts==0 && g_rf_link_status.mac_ok==1000);
+     } else if(strcmp(argv[1],"overflow")==0) {
+         for(unsigned i=0;i<RL_EVENTS+1;++i) rx_callback(&info,raw,sizeof raw);
+         rl_poll(tick);C(!rl_healthy() && g_rf_link_status.overflow);C(!rl_event(&e,tick));
+--- before/tests/icr/test_stm32.c
++++ after/tests/icr/test_stm32.c
+@@ -70,6 +70,25 @@
+     for(unsigned i=0;i<21;++i) { ++tick;icr_stm32_step(); }
+     CHECK(g_icr_stm32.recoveries==1 && g_icr_stm32.runtime.state==ICR_IDLE && !g_icr_stm32.runtime.authorized);
+     frame(command(1,true,1));CHECK(!g_icr_stm32.runtime.authorized);
++    // The actual GPIO/button adapter: a second K0 press after recovery/READY
++    // must not consume another recovery, renew session or authorize movement.
++    uint64_t ready_session=g_icr_stm32.runtime.session;
++    k0=GPIO_PIN_SET;
++    for(unsigned i=0;i<21;++i) {
++        ++tick;
++        if(i%10u==0) frame(command(0,false,g_icr_stm32.runtime.seq+1u));
++        else icr_stm32_step();
++    }
++    CHECK(g_icr_stm32.runtime.state==ICR_READY);
++    k0=GPIO_PIN_RESET;
++    for(unsigned i=0;i<21;++i) {
++        ++tick;
++        if(i%10u==0) frame(command(0,false,g_icr_stm32.runtime.seq+1u));
++        else icr_stm32_step();
++    }
++    CHECK(g_icr_stm32.recoveries==1 && g_icr_stm32.runtime.session==ready_session);
++    CHECK(g_icr_stm32.runtime.state==ICR_READY && !g_icr_stm32.runtime.authorized);
++    k0=GPIO_PIN_SET;
+     // Stale queue and prolonged main gap fail closed, independent of a beacon.
+     byte(0);tick+=21;icr_stm32_step();CHECK(g_icr_stm32.runtime.fault==ICR_TRANSPORT);
+     // ISR error before publication; driver rearm failure cannot clear the fault.

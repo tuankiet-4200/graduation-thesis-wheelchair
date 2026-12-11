@@ -1,0 +1,61 @@
+{
+  "started_utc": "2026-12-11T05:59:08.020397+00:00",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T05:59:08.024061+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/compiler.txt",
+      "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T05:59:08.028498+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/icr.txt",
+      "sha256": "053f8b600809f687e488ae09a7f4a4b5568c94c30d4acef6670c154ddca55d89"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_bridge",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T05:59:18.952911+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/icr_bridge.txt",
+      "sha256": "f2a1731d7be4a2026f2502b608544d9d8fc455d371b32d8066f2959cf0b77d83"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/hand",
+        "test",
+        "sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T05:59:19.131804+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/LINK_FAULT_RESOLUTION/software_20261211_01/host_64qvd187/hand.txt",
+      "sha256": "bbcfaafb25197f91a62f34e90052e80920a2398bf4c17ebf64dc3782b44e52d2"
+    }
+  ],
+  "status": "PASS",
+  "head": "277d4c2808ea805b6dc410d36273b3fb15e14f79"
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-DSTM32F407xx",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/before/firmware/common/icr/icr.c"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/focused_checks/before_legacy_stm32.txt",
+      "sha256": "d14c9d0ad9beaabc6475098a42c95493be1b76e6861b79f1614657632e2f426f"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-E",
+        "-P",
+        "-DSTM32F407xx",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/common/icr/icr.c"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/focused_checks/after_legacy_stm32.txt",
+      "sha256": "d14c9d0ad9beaabc6475098a42c95493be1b76e6861b79f1614657632e2f426f"
+    }
+  ],
+  "legacy_stm32_preprocessed_byte_identical": true,
+  "unchanged_RF_classifier_platform_config_sha256": {
+    "firmware/esp32_bridge/sdkconfig.icr_b1": "5531c74a8150e78c28904b2165e52b42a65c08a7a7194607e73c1563639019ac",
+    "firmware/esp32_components/espnow_link/CMakeLists.txt": "3cf528ae6a18538e1c1f71e48599b26e7a04d3b5fbdbbfe49288487b977bf55c",
+    "firmware/esp32_components/espnow_link/Kconfig": "90bc6b7dd3ceb6f30a305baff4b6b6149055254118ecba14b9ccd6756efb5e95",
+    "firmware/esp32_components/espnow_link/README_M4_2B.md": "e5b76d682bb40fafb552f00c648d6c24addd9bb4838bf0b304fba36cffc1fea7",
+    "firmware/esp32_components/espnow_link/espnow_link.c": "e1460083bb7883b42d9f77cdf3a43d4ea55746b72e4286618108f09f1f082429",
+    "firmware/esp32_components/espnow_link/include/espnow_link.h": "7dc153de6d9d5790a87ac4aed1b9226c24f5f16e561c6e1584bce876c01f14f2",
+    "firmware/esp32_components/espnow_link/rf_tx.c": "9c0d89d994d90ac610b773282b48394a0ce967b52ba34d3b97471c6f7b22bae5",
+    "firmware/esp32_hand/components/hand_gesture/hand_gesture.c": "0f378996f3ffc368ae85b000e3dbe1354076340ee93d55f1e3d25cc357d749ef",
+    "firmware/esp32_hand/components/hand_gesture/include/hand_gesture.h": "75b4a3c1ccf3ae78d7fa75f6a57b63898a697fab5f610973958c130b8f27c5ef",
+    "firmware/esp32_hand/sdkconfig.icr_b1": "c4f162d3963264670365301eb3ea9ced9e721761f82566ff2b39f5ebdf8be578",
+    "firmware/stm32_controller/.cproject": "89d43b4bb1cde8ef6983afe8fa221c34313b3b40d2550deedac741543af692cf",
+    "firmware/stm32_controller/Core/Inc/runtime_profile.h": "4649aacc118183aaec6c1b96ac77065fc31d427073a0f77eb05634c414d07150",
+    "firmware/stm32_controller/ICR/Src/icr_stm32.c": "b8ed05492c1fd7502d95986301bc6278a8425ca6ec61a56af86fd8f65463ea25"
+  },
+  "protocol": "v2 format/schema/codec/Bridge forwarding unchanged; host codec/parser suites passed",
+  "hardware_access": false
+}

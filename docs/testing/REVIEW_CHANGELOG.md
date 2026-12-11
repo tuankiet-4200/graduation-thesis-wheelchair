@@ -137,3 +137,29 @@ Derived vehicle command mapping chưa chạy trên mặt đất. R10/R11 có fre
 normal/sanitizer,15 builds và đầy đủ manifest; hai failed erase flash logs giữ riêng.
 Original requirements/history không sửa; M7.1B Encoder Speed Estimation planned,
 chưa triển khai, calibration uncertainty và source protections tiếp tục áp dụng.
+
+
+## ICR transition — operator decision 11/12/2026
+
+Option B is approved: [ICR B1](../architecture/ICR_B1.md) replaces Grant/Epoch,
+Atomic Closure and Work Budget in the new execution path. Previous entries are
+historical. This changes implementation, not the official thesis requirements.
+The original assignment XLSX/PDF is not locally available in this task; use the
+preserved R-01–R-11 table above, not a claim of re-reading or100% compliance.
+
+| Requirements | B1 / retained plan |
+|---|---|
+| R-01 roles/protocols | Hand/Bridge/STM32 C, ESP-NOW/UART implemented/host tested/built; real link test pending; PC/UDP B3 |
+| R-02 model/range | B1 no model/range measurement; B5 pending |
+| R-03 Voice | English recognition retained vs official Vietnamese description;10s movement confirmation, immediate STOP, exclusive mode planned B3 |
+| R-04 movement/measurement | Four direction requests + STOP logically tested B1; continuous F/B and default90° turns retained for motion/Voice; six distance commands absent from current Voice scope; experimental measurement pending |
+| R-05 PI/encoder/motor | Historical M6/M7 results preserved; ICR adapter B2, MOTOR-STARTUP-01 OPEN |
+| R-06 independent measurement wheel | Previous operator decision excludes independent wheel/AS5600; drive-encoder monitor does not satisfy independent slip/discrepancy measurement |
+| R-07 obstacles | M8 software cores preserved; real front/rear hardware acquisition/integration B4 pending |
+| R-08 modes/seq/validity/timeout | Session/sequence/freshness/STOP/no resume implemented and host tested; B1 rejects VOICE, full source ownership B3 pending |
+| R-09 faults/recovery/watchdog | Fault latch, K0 recovery, inhibited sink tested on host; hardware fault/timing/interlock unverified; no configured STM32 IWDG added |
+| R-10/R-11 experiments/docs | Commands, logs, configuration/source/artifact hashes, preservation and future runbook recorded; B5 evaluation/report pending |
+
+Official requirements, current operator decisions, B1 engineering thresholds and
+historical implementation choices are distinct.200ms timeout/120ms beacon/64-byte
+slice are B1 engineering settings, not new official acceptance requirements.
