@@ -1,0 +1,423 @@
+"""Host-only preparation tests. Physical gates are operator attestations, not proof."""
+from pathlib import Path
+import contextlib,io,json,sys,tempfile,unittest
+from unittest.mock import patch
+R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'tools'))
+import b_lite_powered_bench as p
+
+class Confirm:
+    def __init__(self):self.confirmed=False;self.armed=False
+    def arm(self):self.armed=True;self.confirmed=False
+    def poll(self):return self.confirmed
+
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+    def e(self,t,**changes):
+        s=dict(version=0xB2000003,profile=2,tick=int(t*1000),sample_id=int(t*100),initialized=1,feedback_valid=1,icr_state=1,icr_fault=0,faults=0,authorized=0,intent=0,command=0,drive_permit=0,pi_enabled_mask=0,duty_right=0,duty_left=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,starts=0,generation=0,comm_hold=0,comm_soft=0,comm_hard=0,comm_resyncs=0,recoveries=0,stationary_ms=1000,request=0,start_ms=0,motion_state=0,motion_reason=0,target_right_millirpm=0,target_left_millirpm=0,speed_right_millirpm=0,speed_left_millirpm=0,rx_bytes=int(t*2900),sequence=int(t*50),session_hi=1,session_lo=2,uart_errors=0,parse_errors=0,overflows=0,monitor_state=0)
+        s.update(changes);return dict(snapshot=s,host_elapsed_s=t,host_utc='HOST FIXTURE')
+    def test_missing_physical_gates_stop_before_device(self):
+        for args in [['baseline-vm-off'],['first-forward']]:
+            with self.subTest(args=args),patch.object(sys,'argv',['bench',*args]),patch.object(p.hw,'main') as hw,contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):p.main()
+                hw.assert_not_called()
+    def test_incomplete_preflight_never_opens_device(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(p.hw,'main') as hw:
+            path=Path(tmp)/'preflight.json';path.write_text(json.dumps({'gates':{k:False for k in p.GATES}}))
+            with patch.object(sys,'argv',['bench','first-forward','--vm-off-confirmed','--preflight',str(path)]),patch.object(sys.stdin,'isatty',return_value=True),self.assertRaisesRegex(AssertionError,'gates incomplete'):p.main()
+            hw.assert_not_called()
+    def test_baseline_profile2_off_and_stable_ready_gate(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image)
+            for t in [0,1,3]:c(self.e(t),Path(tmp),None)
+            self.assertTrue(c.baseline_pass())
+            self.assertFalse(c(self.e(4),Path(tmp),None))
+            bad=p.Capture('baseline-vm-off',self.image)
+            with self.assertRaisesRegex(RuntimeError,'Output/profile'):bad(self.e(0,stby=1),Path(tmp),None)
+    def test_baseline_lost_ready_or_frozen_rx_not_pass(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image)
+            for t in [0,3]:c(self.e(t,rx_bytes=0,sequence=0),Path(tmp),None)
+            self.assertFalse(c.baseline_pass());c(self.e(4,icr_state=0),Path(tmp),None);self.assertFalse(c.baseline_pass())
+    def arm(self,c,out):
+        for t in [0,2,8]:c(self.e(t,intent=int(t==8)),out,None)
+        self.assertEqual(c.phase,'WAIT_GESTURE')
+    def running(self,t,**changes):
+        s=dict(intent=1,icr_state=2,command=1,motion_state=2,motion_reason=2,authorized=1,
+               drive_permit=1,pi_enabled_mask=3,starts=1,generation=1,request=1,
+               stby=1,ccr1=150,ccr2=150,duty_right=190,duty_left=190,output_inhibited=0,
+               start_ms=9000,target_right_millirpm=30000,target_left_millirpm=30000)
+        return self.e(t,**{**s,**changes})
+    def test_first_trial_five_second_fresh_intent_then_release_cut_cue(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp)
+            for t in [0,2,6.9]:c(self.e(t,intent=int(t>2)),out,None)
+            self.assertNotIn('direction',c.op.done);c(self.e(8,intent=1),out,None)
+            c(self.e(9,intent=1),out,None);self.assertFalse(c.release_cued)
+            c(self.running(10,start_ms=10000),out,None);self.assertFalse(c.release_cued)
+            c(self.running(10.3,start_ms=10000,monitor_state=2,speed_right_millirpm=10000,speed_left_millirpm=11000),out,None)
+            self.assertTrue(c.release_cued);self.assertIn('release_cut_VM',c.op.done);self.assertTrue(c.feedback_proof)
+            for t in [11,12.4]:result=c(self.e(t,starts=1,generation=1,request=1),out,None)
+            self.assertIs(result,False);self.assertEqual(c.phase,'DONE')
+    def test_first_trial_fault_never_requests_K0_or_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image)
+            with self.assertRaisesRegex(RuntimeError,'CUT VM'):c(self.e(0,icr_fault=4,faults=8),Path(tmp),None)
+            self.assertFalse(any(e['cue'] in ['press','direction','k0'] for e in c.op.events))
+    def test_soft_incident_and_multiple_starts_abort(self):
+        for edit in [dict(comm_soft=1),dict(uart_errors=1),dict(starts=2)]:
+            with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+                c=p.Capture('first-forward',self.image);c(self.e(0),Path(tmp),None)
+                with self.assertRaises(RuntimeError):c(self.e(1,**edit),Path(tmp),None)
+    def test_no_intent_waits_up_to_thirty_seconds_then_stops(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp)
+            for t in [0,2,8,25,31]:c(self.e(t),out,None)
+            with self.assertRaisesRegex(RuntimeError,'window expired'):c(self.e(32.1),out,None)
+            self.assertNotIn('direction',c.op.done)
+    def test_mode_always_capture_powered_no_flash_or_reset(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            def fake(c):
+                self.assertIn('--capture',sys.argv);self.assertEqual(sys.argv[sys.argv.index('--phase')+1],'powered')
+                self.assertFalse(any(x in sys.argv for x in ['--flash','-rst','--case']))
+                out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
+                for t in [0,10,25,29]:c(self.e(t),out,None)
+            with patch.object(sys,'argv',['bench','baseline-vm-off','--vm-off-confirmed','--session',tmp]),patch.object(p.hw,'main',side_effect=fake),patch.object(p.policy.subprocess,'run',side_effect=AssertionError('No device')):p.main()
+            rec=json.loads(next(Path(tmp).glob('baseline-vm-off_*/operator_result.json')).read_text());self.assertTrue(rec['baseline_gate_pass']);self.assertIsNone(rec['error'])
+    def test_capture_failure_keeps_result_and_no_acceptance(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(sys,'argv',['bench','baseline-vm-off','--vm-off-confirmed','--session',tmp]),patch.object(p.hw,'main',side_effect=RuntimeError('fixture failure')):
+                with self.assertRaises(SystemExit):p.main()
+            rec=json.loads(next(Path(tmp).glob('baseline-vm-off_*/operator_result.json')).read_text());self.assertFalse(rec['baseline_gate_pass']);self.assertIn('fixture failure',rec['error'])
+    def test_preflight_validates_baseline_hashes_and_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);baseline=root/'operator_result.json';evidence=root/'physical_record.txt';evidence.write_text(json.dumps({'manifest_sha256':p.hw.sha(p.M),'combined_logical_mapping':{k:'Logical direction mapping Hardware PASS' for k in p.policy.DIRECTIONS}}))
+            good={'mode':'baseline-vm-off','manifest_sha256':p.hw.sha(p.M),'baseline_gate_pass':True,'error':None};baseline.write_text(json.dumps(good))
+            (root/'operator_manifest.json').write_text(json.dumps({'manifest_sha256':p.hw.sha(p.M),'files':{'operator_result.json':{'bytes':baseline.stat().st_size,'sha256':p.hw.sha(baseline)}}}))
+            file=root/'preflight.json';file.write_text(json.dumps({'gates':{k:True for k in p.GATES},'hand_vmoff_evidence':str(evidence),'power_protection_record':str(evidence),'powered_profile_VM_OFF_baseline':str(baseline)}))
+            self.assertTrue(p.preflight(file,p.M));baseline.write_text(json.dumps({**good,'extra':'changed'}))
+            with self.assertRaisesRegex(AssertionError,'Baseline evidence changed'):p.preflight(file,p.M)
+            baseline.write_text(json.dumps({**good,'manifest_sha256':'wrong'}))
+            with self.assertRaisesRegex(AssertionError,'not accepted'):p.preflight(file,p.M)
+    def test_stuck_authority_after_release_aborts(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            c(self.running(9),out,None);c(self.running(10),out,None)
+            self.assertTrue(c.release_cued)
+            with self.assertRaisesRegex(RuntimeError,'remains after release'):c(self.running(12.1),out,None)
+    def test_profile2_physical_gate_checks_reused(self):
+        good=self.e(0)['snapshot'];self.assertIsNone(p.hw.safe_snapshot(good,'powered',0xB2000003))
+        for edit in [dict(profile=1),dict(ccr1=161),dict(stby=1),dict(pi_enabled_mask=3)]:
+            self.assertIsNotNone(p.hw.safe_snapshot({**good,**edit},'powered',0xB2000003))
+
+    def test_delayed_press_and_gesture_no_absolute_timeline(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp)
+            c(self.e(0),out,None);c(self.e(25),out,None)
+            c(self.e(54,intent=1),out,None);self.assertIn('direction',c.op.done)
+            c(self.e(67,intent=1),out,None);self.assertFalse(c.release_cued)
+            c(self.running(68,start_ms=68000),out,None);self.assertTrue(c.start_proof);self.assertFalse(c.release_cued)
+    def test_pulse_budget_relative_to_actual_start_not_direction_cue(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            c(self.e(20,intent=1),out,None);self.assertFalse(c.release_cued)
+            c(self.running(21,start_ms=20900),out,None);self.assertAlmostEqual(c.release_at,21.9)
+            c(self.running(21.9,start_ms=20900),out,None);self.assertTrue(c.release_cued)
+            self.assertIsNone(c.feedback_proof)
+    def test_initial_wrong_profile_or_feedback_not_accepted(self):
+        for edit in [dict(profile=1),dict(feedback_valid=0),dict(duty_right=201)]:
+            with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(RuntimeError):p.Capture('first-forward',self.image)(self.e(0,**edit),Path(tmp),None)
+    def test_wrong_targets_start_or_stale_session_abort(self):
+        for edit in [dict(target_right_millirpm=-30000),dict(request=0),dict(session_lo=99),dict(intent=3),dict(command=4)]:
+            with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+                c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+                with self.assertRaises(RuntimeError):c(self.running(9,**edit),out,None)
+                self.assertFalse(c.release_cued)
+    def test_baseline_k0_once_vm_off_and_stable_after_session_change(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image);out=Path(tmp)
+            for t in [0,1,2]:c(self.e(t,icr_state=3,icr_fault=4,faults=8),out,None)
+            self.assertEqual(sum(e['cue']=='k0' for e in c.op.events),1)
+            c(self.e(3,session_lo=3),out,None)
+            self.assertIs(c(self.e(5,session_lo=3),out,None),False);self.assertTrue(c.baseline_pass())
+    def test_baseline_reset_only_fault_and_deadline_blocked(self):
+        for edit in [dict(icr_fault=3,icr_state=3),dict(icr_fault=4,faults=32,icr_state=3)]:
+            with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(RuntimeError):p.Capture('baseline-vm-off',self.image)(self.e(0,**edit),Path(tmp),None)
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image);out=Path(tmp)
+            c(self.e(0,icr_state=0),out,None)
+            with self.assertRaisesRegex(RuntimeError,'window expired'):c(self.e(31,icr_state=0),out,None)
+    def test_before_start_window_and_held_intent_requirements(self):
+        for edit in [dict(sequence=100,rx_bytes=5800),dict(session_lo=99)]:
+            with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+                c=p.Capture('first-forward',self.image);out=Path(tmp)
+                c(self.e(0),out,None);c(self.e(2),out,None)
+                if 'session_lo' in edit:
+                    with self.assertRaises(RuntimeError):c(self.e(8,intent=1,**edit),out,None)
+                else:c(self.e(8,intent=1,**edit),out,None);self.assertNotIn('direction',c.op.done)
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            with self.assertRaisesRegex(RuntimeError,'window expired'):c(self.e(24,intent=1),out,None)
+    def test_incomplete_main_cannot_claim_trial_complete(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(sys,'argv',['bench','first-forward','--vm-off-confirmed','--preflight','MOCK','--session',tmp]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main'):
+                with self.assertRaises(SystemExit):p.main()
+            result=json.loads(next(Path(tmp).glob('first-forward_*/operator_result.json')).read_text())
+            self.assertFalse(result['trial_sequence_complete'])
+    def test_verify_preflight_never_accesses_device(self):
+        with patch.object(sys,'argv',['bench','verify-preflight','--preflight','MOCK']),patch.object(p,'preflight',return_value={}) as preflight,patch.object(p.hw,'main') as device,contextlib.redirect_stdout(io.StringIO()):
+            p.main();preflight.assert_called_once();device.assert_not_called()
+    def test_stale_output_proof_not_sufficient_for_feedback_confirmation(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            c(self.running(9),out,None);self.assertTrue(c.output_proof)
+            c(self.running(9.2,stby=0,ccr1=0,ccr2=0,output_inhibited=1,monitor_state=2,speed_right_millirpm=10000,speed_left_millirpm=10000),out,None)
+            self.assertIsNone(c.feedback_proof);self.assertFalse(c.release_cued)
+    def test_main_state_driven_trial_uses_powered_capture_and_never_flash_reset(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            def fake(c):
+                self.assertEqual(sys.argv[sys.argv.index('--phase')+1],'powered')
+                self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'180')
+                self.assertEqual(sys.argv[sys.argv.index('--manifest')+1],str(p.M))
+                self.assertNotIn('--flash',sys.argv);self.assertNotIn('-rst',sys.argv)
+                out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
+                c(self.e(0),out,None);c(self.e(2),out,None)
+                c.confirm.confirmed=True;c(self.e(3),out,None);c(self.e(5),out,None)
+                c(self.e(11,intent=1),out,None);c(self.running(12,start_ms=12000),out,None)
+                c(self.running(12.3,start_ms=12000,monitor_state=2,speed_right_millirpm=15000,speed_left_millirpm=16000),out,None)
+                c(self.e(13,starts=1,generation=1,request=1,session_lo=3),out,None)
+                self.assertIs(c(self.e(14.4,starts=1,generation=1,request=1,session_lo=3),out,None),False)
+            with patch.object(sys,'argv',['bench','first-forward','--vm-off-confirmed','--preflight','MOCK','--session',tmp]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'TerminalConfirm',return_value=Confirm()),patch.object(p.hw,'main',side_effect=fake),patch.object(p.policy.subprocess,'run',side_effect=AssertionError('No device')):
+                p.main()
+            result=json.loads(next(Path(tmp).glob('first-forward_*/operator_result.json')).read_text())
+            self.assertTrue(result['trial_sequence_complete']);self.assertIsNone(result['error'])
+            self.assertIn('no automatic powered PASS',result['hardware_acceptance'])
+    def test_negative_encoder_feedback_never_completes_startup_goal(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            c(self.running(9,monitor_state=2,speed_right_millirpm=-10000,speed_left_millirpm=10000),out,None)
+            self.assertIsNone(c.feedback_proof);self.assertFalse(c.release_cued)
+            c(self.running(10,monitor_state=2,speed_right_millirpm=-10000,speed_left_millirpm=10000),out,None)
+            self.assertTrue(c.release_cued);self.assertIsNone(c.feedback_proof)
+    def test_output_without_new_start_counter_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('first-forward',self.image);out=Path(tmp);self.arm(c,out)
+            with self.assertRaisesRegex(RuntimeError,'without new START'):
+                c(self.running(9,starts=0,generation=0,request=0),out,None)
+    def test_baseline_k0_uses_fresh_proof_in_current_session_not_initial_epoch(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image);out=Path(tmp)
+            c(self.e(0,icr_state=3,icr_fault=2),out,None)
+            c(self.e(1,icr_state=3,icr_fault=2,session_lo=3,sequence=20),out,None)
+            self.assertNotIn('k0',c.op.done)
+            c(self.e(2,icr_state=3,icr_fault=2,session_lo=3,sequence=21),out,None)
+            self.assertIn('k0',c.op.done)
+            c(self.e(3,icr_state=0,session_lo=4),out,None)
+            c(self.e(4,session_lo=4),out,None)
+            self.assertIs(c(self.e(6,session_lo=4),out,None),False)
+            self.assertTrue(c.baseline_pass())
+    def test_rx_only_frozen_sequence_never_cues_k0(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image);out=Path(tmp)
+            for t in [0,1,10,29]:c(self.e(t,icr_state=3,icr_fault=2,sequence=0,comm_soft=1,comm_hard=1),out,None)
+            self.assertNotIn('k0',c.op.done);self.assertFalse(c.baseline_pass())
+            with self.assertRaisesRegex(RuntimeError,'window expired'):c(self.e(31,icr_state=3,icr_fault=2,sequence=0,comm_soft=1,comm_hard=1),out,None)
+    def test_recovery_session_change_does_not_reset_window_or_prove_freshness(self):
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            c=p.Capture('baseline-vm-off',self.image);out=Path(tmp)
+            c(self.e(0,icr_state=3,icr_fault=2),out,None)
+            c(self.e(29,icr_state=3,icr_fault=2,session_lo=3,sequence=900),out,None)
+            self.assertNotIn('k0',c.op.done)
+            c(self.e(29.5,icr_state=3,icr_fault=2,session_lo=3,sequence=900),out,None)
+            self.assertNotIn('k0',c.op.done)
+            with self.assertRaisesRegex(RuntimeError,'window expired'):c(self.e(31,icr_state=3,icr_fault=2,session_lo=3,sequence=901),out,None)
+
+class CombinedTests(unittest.TestCase):
+    e=Tests.e
+    running=Tests.running
+    @classmethod
+    def setUpClass(cls):
+        v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.out=Path(self.tmp.name)
+        redir=contextlib.redirect_stdout(io.StringIO());redir.__enter__();self.addCleanup(redir.__exit__,None,None,None)
+        self.confirm=Confirm();self.c=p.FirstForward(self.image,self.confirm)
+    def send(self,t,**changes):return self.c(self.e(t,**changes),self.out,lambda _:self.fail('No reset/flash/device command allowed'))
+    def live_ready(self):
+        self.send(0);self.send(2);self.assertEqual(self.c.phase,'WAIT_VM_ON')
+    def confirm_VM(self):
+        self.live_ready();self.confirm.confirmed=True;self.send(3);self.send(5)
+        self.assertEqual(self.c.trial.phase,'WAIT_PRESS')
+    def test_no_press_before_explicit_vm_confirmation(self):
+        self.live_ready();self.send(20)
+        self.assertNotIn('press',[e['cue'] for e in self.c.op.events]);self.assertIsNone(self.c.power_confirmation)
+    def test_early_terminal_input_cannot_skip_power_cue(self):
+        self.confirm.confirmed=True;self.live_ready();self.assertFalse(self.confirm.confirmed)
+        self.send(3);self.assertEqual(self.c.phase,'WAIT_VM_ON')
+    def test_fresh_recovery_k0_only_while_VM_OFF(self):
+        self.send(0,icr_fault=2,icr_state=3,sequence=0)
+        self.send(1,icr_fault=2,icr_state=3,sequence=0)
+        self.assertNotIn('k0',[e['cue'] for e in self.c.op.events])
+        self.send(2,icr_fault=2,icr_state=3,sequence=1)
+        self.assertIn('k0',[e['cue'] for e in self.c.op.events])
+        self.send(3,session_lo=3,recoveries=1);self.send(5,session_lo=3,recoveries=1)
+        self.assertEqual(self.c.phase,'WAIT_VM_ON');self.assertTrue(self.c.baseline.baseline_pass())
+    def test_runtime_restart_after_power_cue_aborts_before_press(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'Runtime/session changed'):
+            self.send(3,tick=100,sample_id=1,session_hi=44,icr_fault=2,icr_state=3,sequence=0)
+        self.assertTrue(self.c.abort_context['counter_rollback']);self.assertIsNone(self.c.trial.initial)
+    def test_session_change_without_reset_still_retires_power_proof(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'Runtime/session changed'):self.send(3,session_lo=3,comm_soft=1)
+        self.assertFalse(self.c.abort_context['counter_rollback'])
+    def test_fault_at_power_on_has_explicit_reason_and_no_K0(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'ICR=2'):self.send(3,icr_fault=2,icr_state=3,comm_hard=1)
+        self.assertNotIn('k0',[e['cue'] for e in self.c.op.events])
+    def test_power_confirmation_deadline_is_bounded(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'confirmation window'):self.send(33)
+    def test_no_motion_intent_during_VM_switch_phase(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'unsafe state'):self.send(3,intent=1)
+    def test_delayed_press_gesture_then_normal_stop_retirement_safe_end(self):
+        self.confirm_VM();self.send(33,intent=1);self.send(46,intent=1)
+        self.c(self.running(47,start_ms=47000),self.out,None)
+        self.c(self.running(47.3,start_ms=47000,monitor_state=2,speed_right_millirpm=12000,speed_left_millirpm=12000),self.out,None)
+        self.assertTrue(self.c.release_cued)
+        self.send(48,starts=1,generation=1,request=1,session_lo=3,comm_hold=1)
+        self.send(48.5,starts=1,generation=1,request=1,session_lo=3)
+        self.assertIs(self.send(49.8,starts=1,generation=1,request=1,session_lo=3),False)
+        self.assertEqual(self.c.phase,'DONE')
+        saved=json.loads((self.out/'operator_events.json').read_text())
+        for name in ['baseline_done','enable_VM','VM_ON_confirmed','press','direction','release_cut_VM','done']:
+            self.assertIn(name,[e['cue'] for e in saved])
+    def test_normal_stop_hold_does_not_clear_fault_or_allow_extra_start(self):
+        self.confirm_VM();self.send(11,intent=1)
+        self.c(self.running(12,start_ms=12000),self.out,None)
+        self.c(self.running(13,start_ms=12000),self.out,None)
+        with self.assertRaisesRegex(RuntimeError,'TRANSPORT'):
+            self.send(14,starts=1,generation=1,request=1,session_lo=3,comm_hold=1,icr_fault=2,icr_state=3)
+    def test_release_session_retirement_requires_inhibition_not_cached_movement(self):
+        self.confirm_VM();self.send(11,intent=1)
+        self.c(self.running(12,start_ms=12000),self.out,None)
+        self.c(self.running(13,start_ms=12000),self.out,None)
+        with self.assertRaisesRegex(RuntimeError,'Runtime/session changed'):
+            self.c(self.running(14,start_ms=12000,session_lo=3),self.out,None)
+    def test_cli_requires_VM_OFF_and_interactive_terminal_before_device(self):
+        for extra,tty in [([],True),(['--vm-off-confirmed'],False)]:
+            with self.subTest(extra=extra,tty=tty),patch.object(sys,'argv',['bench','first-forward','--preflight','MOCK',*extra]),patch.object(sys.stdin,'isatty',return_value=tty),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):p.main()
+                device.assert_not_called()
+    def test_terminal_confirmation_is_nonblocking_and_rejects_EOF(self):
+        confirm=p.TerminalConfirm()
+        with patch.object(p.select,'select',return_value=([],[],[])),patch.object(sys.stdin,'readline',side_effect=AssertionError('Must not block')):
+            self.assertFalse(confirm.poll())
+        with patch.object(p.select,'select',return_value=([sys.stdin],[],[])),patch.object(sys.stdin,'readline',return_value=''):
+            with self.assertRaises(RuntimeError):confirm.poll()
+
+class SwitchCheckTests(unittest.TestCase):
+    e=Tests.e
+    running=Tests.running
+    send=CombinedTests.send
+    live_ready=CombinedTests.live_ready
+    @classmethod
+    def setUpClass(cls):
+        v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+    def setUp(self):
+        CombinedTests.setUp(self);self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,vm_on_window=60)
+    def confirm_check(self):
+        self.live_ready();self.confirm.confirmed=True;self.send(3)
+        self.assertEqual(self.c.phase,'VM_ON_OBSERVE')
+    def test_check_only_no_press_or_motion_and_normal_early_completion(self):
+        self.confirm_check();self.send(12.9)
+        self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
+        self.assertIs(self.send(13),False);self.assertEqual(self.c.phase,'DONE')
+        self.assertTrue((self.out/'VM_switch_check.json').exists())
+        self.assertIsNone(self.c.trial.initial)
+        self.assertFalse(any(e['cue'] in ['press','direction'] for e in self.c.op.events))
+        self.assertEqual(self.c.check_pass['delta']['starts'],0)
+    def test_at_least_thirty_seconds_to_switch_default_sixty(self):
+        self.live_ready();self.send(40);self.assertEqual(self.c.phase,'WAIT_VM_ON')
+        self.confirm.confirmed=True;self.send(61.9);self.assertEqual(self.c.phase,'VM_ON_OBSERVE')
+        self.assertIs(self.send(72),False)
+    def test_check_window_expiration_stops_without_power_phase(self):
+        self.live_ready()
+        with self.assertRaisesRegex(RuntimeError,'confirmation window'):self.send(62.1)
+        self.assertIsNone(self.c.power_confirmation)
+    def test_previous_soft_renewal_signature_fails_check_without_press(self):
+        self.confirm_check()
+        with self.assertRaisesRegex(RuntimeError,'Runtime/session changed'):
+            self.send(4,session_lo=3,comm_soft=1,comm_hold=1,icr_state=0)
+        self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
+        self.assertFalse(self.c.abort_context['counter_rollback'])
+    def test_any_intent_or_error_in_observation_cannot_pass(self):
+        for edit in [dict(intent=1),dict(comm_hold=1),dict(uart_errors=1),dict(parse_errors=1),dict(overflows=1),dict(comm_resyncs=1),dict(icr_fault=2),dict(starts=1),dict(pi_enabled_mask=3)]:
+            with self.subTest(edit=edit):
+                self.confirm=Confirm();self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,vm_on_window=60)
+                self.confirm_check()
+                with self.assertRaises(RuntimeError):self.send(4,**edit)
+                self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
+    def test_stale_sequence_cannot_pass_ten_second_observation(self):
+        self.confirm_check()
+        with self.assertRaisesRegex(RuntimeError,'source progress'):self.send(13,sequence=150)
+        self.assertIsNone(self.c.check_pass)
+    def test_then_forward_requires_check_pass_then_new_press(self):
+        self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,then_forward=True,vm_on_window=60)
+        self.confirm_check();self.send(13);self.assertTrue(self.c.check_pass)
+        self.assertNotIn('press',[e['cue'] for e in self.c.op.events]);self.send(15)
+        self.assertIn('press',[e['cue'] for e in self.c.op.events]);self.send(21,intent=1)
+        self.c(self.running(22,start_ms=22000),self.out,None)
+        self.c(self.running(22.3,start_ms=22000,monitor_state=2,speed_right_millirpm=15000,speed_left_millirpm=15000),self.out,None)
+        self.send(23,starts=1,generation=1,request=1,session_lo=3)
+        self.assertIs(self.send(24.5,starts=1,generation=1,request=1,session_lo=3),False)
+        self.assertEqual(self.c.phase,'DONE');self.assertEqual(self.c.check_pass['delta']['starts'],0)
+    def test_post_pass_fault_retains_independent_check_evidence(self):
+        self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,then_forward=True,vm_on_window=60)
+        self.confirm_check();self.send(13)
+        with self.assertRaises(RuntimeError):self.send(14,session_lo=3,icr_fault=2)
+        self.assertTrue(self.c.check_pass);self.assertTrue((self.out/'VM_switch_check.json').exists())
+    def test_cli_rejects_bad_window_or_wrong_mode_before_device(self):
+        cases=[['vm-on-check','--vm-on-window','29'],['vm-on-check','--vm-on-window','61'],['first-forward','--then-forward']]
+        for args in cases:
+            with self.subTest(args=args),patch.object(sys,'argv',['bench',*args,'--vm-off-confirmed','--preflight','MOCK']),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main') as hw,contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):p.main()
+                hw.assert_not_called()
+    def test_cli_check_only_result_never_claims_motion(self):
+        def capture(c):
+            self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'240')
+            self.assertEqual(sys.argv[sys.argv.index('--phase')+1],'powered')
+            self.assertNotIn('--flash',sys.argv);self.assertNotIn('-rst',sys.argv)
+            out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
+            for t in [0,2]:c(self.e(t),out,None)
+            c.confirm.confirmed=True;c(self.e(3),out,None)
+            self.assertIs(c(self.e(13),out,None),False)
+        with patch.object(sys,'argv',['bench','vm-on-check','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'TerminalConfirm',return_value=Confirm()),patch.object(p.hw,'main',side_effect=capture):
+            p.main()
+        result=json.loads(next(self.out.glob('vm-on-check_*/operator_result.json')).read_text())
+        self.assertIsNone(result['error']);self.assertTrue(result['VM_switch_check_pass'])
+        self.assertFalse(result['trial_sequence_complete']);self.assertFalse(result['then_forward_requested'])
+    def test_cli_then_forward_preserves_independent_no_motion_check_proof(self):
+        def capture(c):
+            out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
+            for t in [0,2]:c(self.e(t),out,None)
+            c.confirm.confirmed=True;c(self.e(3),out,None);c(self.e(13),out,None)
+            self.assertTrue((out/'VM_switch_check.json').exists())
+            self.assertNotIn('press',[e['cue'] for e in c.op.events])
+            c(self.e(15),out,None);c(self.e(21,intent=1),out,None)
+            c(self.running(22,start_ms=22000),out,None)
+            c(self.running(22.3,start_ms=22000,monitor_state=2,speed_right_millirpm=12000,speed_left_millirpm=12000),out,None)
+            c(self.e(23,starts=1,generation=1,request=1,session_lo=3),out,None)
+            self.assertIs(c(self.e(24.5,starts=1,generation=1,request=1,session_lo=3),out,None),False)
+        with patch.object(sys,'argv',['bench','vm-on-check','--vm-off-confirmed','--then-forward','--vm-on-window','60','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'TerminalConfirm',return_value=Confirm()),patch.object(p.hw,'main',side_effect=capture):
+            p.main()
+        result=json.loads(next(self.out.glob('vm-on-check_*/operator_result.json')).read_text())
+        self.assertTrue(result['trial_sequence_complete']);self.assertTrue(result['then_forward_requested'])
+        self.assertFalse(result['VM_switch_check_pass']['motion_during_check'])
+        self.assertEqual(result['VM_switch_check_pass']['delta']['starts'],0)
+
+if __name__=='__main__':unittest.main()

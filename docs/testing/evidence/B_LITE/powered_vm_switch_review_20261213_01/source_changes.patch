@@ -1,0 +1,224 @@
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -3,7 +3,32 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: first powered START NOT EXERCISED; two attempts correctly blocked by new-runtime TRANSPORT2 before PRESS. Continuous live recovery→VM ON→FORWARD tooling prepared.**
++**Current checkpoint —13/12/2026: VM-switch event is software session renewal, NOT an observed STM32 reset. No powered START; next is one physical power-path check.**
++`first-forward_8wac09wl/capture_bk32g_l4`:208 raw snapshots/identity/hashes verified.
++Last READY→event: tick2606053→2606185, sample242733→242743, ack209→210, RX+388,
++sequence940→945; initialized1, session high2053912167 unchanged, low1802→1803.
++Recoveries1/UART47/parser0/overflow0/hard1/resync1 retained; soft0→1/hold0→1,
++stateREADY1→IDLE0/fault0. Saved RX/beacon ages33/132ms are below200/160ms deadlines.
++This fits software interruption/revoke;20ms adapter service/queued-byte guards
++are source-supported candidates, no caller-reason counter proves one. No reset
++flags or ESP boot IDs are in snapshotv3; no ESP reset or brownout cause is proved.
++All outputs/START0. Live READY continued16.78s after ENABLE_VM cue; operator reports
++error immediately on physical closure, before Enter/Dead-man/FORWARD, no reset/USB.
++This differs from the earlier pair that already had a reinitialized STM32 runtime
++and hard TRANSPORT2. Do not call this event another STM32 restart.
++Operator wiring: switch on battery+→LM2596 IN+; all3boards use USB from the laptop.
++Each VM operation currently starts the buck. Power/GND/startup coupling is plausible,
++not measured root cause; no firmware fix/timeout change/extra regression justified.
++**Exactly one next hardware action:** with all supplies removed, move existing VM
++switch to OUT+→driver VM, retain fuse/input/direct power GND/caps/USB logic. Then
++DMM DC-V check before-switch5V and driver VM OFF/ON/discharge, no Hand/K0/capture/
++motion. This isolates buck startup; it is not yet a proven repair. No repeated
++recovery/Bridge reset/first-forward loop. [Diagnosis/procedure](docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md).
++Source admission remains scoped operator acceptance, not electrical certification.
++Firmware/artifacts/raw evidence preserved; no Codex board access/build/flash/reset/
++commit/push. Full B2/powered/MOTOR-STARTUP-01 OPEN.
++
++**Previous checkpoint —13/12/2026: first powered START NOT EXERCISED; two attempts correctly blocked by new-runtime TRANSPORT2 before PRESS. Continuous live recovery→VM ON→FORWARD tooling prepared.**
+ Both first-forward_8hgo9yhp/kpg35ory and first-forward_j0rwn_5l/my0v5tgg contain
+ one raw sample: fault2/state3, comm_hold0, backend faults0, sequence0, recoveries0,
+ UART/parser/overflow0; comm_hard1/soft0/resync0. All outputs/starts/generation0.
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -31,18 +31,16 @@
+ 
+ ## Current approved architecture — 12/12/2026
+ 
+-Latest13December: Hand4/4 and prior powered VM-OFF baseline remain historical PASS.
+-Two first-forward attempts failed before PRESS with hard TRANSPORT2/comm_hold0 in a
+-new STM32 runtime (new session high word/counters reset), not the passed baseline
+-context. Operator denies intentional STM32 reset after baseline, only VM ON; power
+-cause unproven. No firmware defect uniquely confirmed. See docs/testing/
+-B_LITE_FIRST_FORWARD_COMM_REVIEW.md. Updated first-forward starts VM physically
+-OFF (--vm-off-confirmed), one capture for live recovery/K0 when eligible, VM ON
+-cue + operator Enter confirmation, then live fresh press/FORWARD. Bridge UART EN
+-once beforehand for current no-source state; no reset loop or separate baseline.
+-42 focused tooling tests PASS; not Hardware-verified. Existing-source conditional
+-operator admission retained without claiming current-limit/fuse measurements.
+-No Codex device access/flash/reset/build/commit/push; full B2/MOTOR-STARTUP-01 OPEN.
++Latest13December VM-switch event first-forward_8wac09wl: NO observed STM32 reset;
++tick/sample/ack/counters continuous, high session same/low+1, soft0→1/hold1/fault0.
++No ESP reset proof/reset flags. Earlier hard-TRANSPORT/new-runtime pair has different
++signature. Read docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md. Operator switch is on
++battery+→LM2596 IN+; all3logic boards USB laptop. Next is one existing-hardware
++change isolating buck startup: switch OUT+→driver VM, all power removed for wiring,
++retain fuse/direct power GND/caps, then DMM voltage/discharge check only. No further
++recovery/reset/Hand/first-forward loop or speculative firmware change. No powered
++START or new Hardware PASS; full B2/MOTOR-STARTUP-01 OPEN. No Codex device access/
++build/flash/reset/commit/push. Prior conditional source acceptance is not certification.
+ 
+ 13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+ rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ after/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -30,6 +30,14 @@
+ power transition changes context or faults, cut and stop, no retry.42 host tests
+ PASS; runtime safety parameters/firmware unchanged. This supersedes older VM-ON-
+ before-command wording and the need to run the earlier standalone recovery first.
++
++**Latest VM-switch finding:** `first-forward_8wac09wl` did not show STM32 reboot:
++continuous counters, same high/session+1 and soft interruption/fault0. Stop the
++recovery/first-forward loop. The operator's switch is at LM2596 IN+; next is the
++[one existing-hardware output-switch/DMM check](B_LITE_VM_SWITCH_POWER_REVIEW.md#current-physical-topology-and-one-practical-next-action).
++Do not run the first-forward command below during this physical diagnosis. No
++firmware change, Hand test, K0/Bridge reset or new protection campaign is requested.
++The earlier admission/history remains scoped; the latest check is not a powered PASS.
+ 
+ ## Decision and residual risk
+ 
+--- before/docs/testing/B_LITE_FIRST_FORWARD_COMM_REVIEW.md
++++ after/docs/testing/B_LITE_FIRST_FORWARD_COMM_REVIEW.md
+@@ -5,6 +5,13 @@
+ No board access, rebuild, flash, reset or powered action by Codex. No repeated
+ Hand mapping/source-protection campaign. Operator's scoped existing-source
+ conditional admission remains as recorded; this is not a new powered safety PASS.
++
++**Subsequent VM-switch capture has a different signature:**
++[208-sample analysis](B_LITE_VM_SWITCH_POWER_REVIEW.md) shows software session+1/
++comm_soft1 with continuous STM32 counters, not another observed STM32 reset.
++Suspend the recovery/run sequence below; next action is the focused hardware
++power-path/DMM check, not another reset/test loop. Earlier reset evidence remains
++valid only for its recorded gap and is not retroactively attributed to this event.
+ 
+ ## Confirmed evidence
+ 
+--- before/docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md
++++ after/docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md
+@@ -0,0 +1,121 @@
++# VM switch event — software renewal, no observed STM32 reset
++
++13December2026. Offline review only. No device access, reset/recovery, firmware or
++tool behavior change, build/flash, motor operation or regression campaign by Codex.
++The next step is a bounded physical power-path check, not another first-forward run.
++
++## What the raw evidence establishes
++
++`evidence/B_LITE/hardware/powered_bench/first-forward_8wac09wl/capture_bk32g_l4`:
++208 frozen snapshots and all CLI/file inventories rechecked, raw dumps re-decoded,
++profile2 full readback matches current34156-byte powered artifact. Current combined
++manifest SHA256 `12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204`.
++
++| Field | Last READY sample index206 | Event sample index207 |
++|---|---:|---:|
++| tick |2606053 |2606185 (+132ms) |
++| initialized |1 |1 |
++| session high |2053912167 |2053912167 |
++| session low |1511111802 |1511111803 (+1) |
++| sample_id |242733 |242743 (+10) |
++| sample_ms |2606052 |2606184 |
++| RX bytes |2069618 |2070006 (+388) |
++| accepted sequence |940 |945 |
++| recoveries |1 |1 |
++| UART/parser/overflow |47/0/0 |47/0/0 |
++| comm_soft / hold |0/0 |1/1 |
++| comm_hard / resyncs |1/1 |1/1 |
++| ICR state / fault |READY1 /0 |IDLE0 /0 |
++| snapshot ack |209 |210 |
++
++These continuous reset-sensitive counters and same high/session+1 are consistent
++with `icr_comm_interrupt → revoke`, not an STM32 reboot. `initialized1` alone
++would not be enough to decide; the monotonic tick/sample/ack and retained counters
++are the important evidence. **No observed STM32 reset in this event.**
++
++The snapshot schema has no RCC_CSR/BOR/POR/NRST/reset-cause field, so no reset flags
++are available and no brownout or reset-pin cause can be assigned. ESP32 Hand/Bridge
++boot identities/console banners are absent, so neither ESP reset is established.
++Do not claim a particular ESP reboot or that every board was physically unaffected.
++
++Live VM-OFF READY proof/cue was saved at tick2589246; READY/source progress then
++continued for16.78 host seconds before the event. The cue is a request, not the
++electrical switch timestamp. Operator confirms immediate error when closing VM,
++before Enter/Dead-man/FORWARD and without reset/USB actions. The transition is
++localized to the last132ms sampling interval; confirmation remains null.
++All208 samples retain zero authority/drive/PI/duties/STBY/CCRs/START/generation;
++there is no powered motor START or downstream fault record.
++
++## Trigger narrowing — do not label this a hard timeout or reset
++
++At the event, saved receive2606152 gives age33ms and beacon2606053 gives132ms,
++below source liveness200ms/beacon deadline160ms. Those saved pre-revocation proofs
++were preserved, with no intervening resync (counter unchanged), so the recorded
++incident is not explained by expiration of those liveness deadlines. The120ms
++beacon admission limit is distinct: rejecting an over-age command alone does not
++increment comm_soft. No parser/standard UART callback/overflow counter increment.
++
++The source paths fitting a soft interruption without those error deltas include
++STM32 adapter main-service gap>20ms or queued-byte age>20ms, at
++`firmware/stm32_controller/ICR/Src/icr_stm32.c` lines178–181/203–205. An rx_error
++path outside the counted callback cannot be fully excluded. The schema does not
++record the specific soft-interrupt caller or service duration, so a supply/GND/
++switching disturbance cannot be uniquely separated from servicing/SWD polling
++disturbance. No timeout is increased, guard disabled, or firmware defect asserted.
++
++The helper's "Runtime/session changed" is a conservative context-loss message,
++not proof of physical reset. Its own abort_context records `counter_rollback=false`.
++It correctly stopped before PRESS because the source proof was retired.
++
++### Comparison with the earlier failures
++
++`first-forward_8hgo9yhp` and `first-forward_j0rwn_5l` each started in hard TRANSPORT2,
++hold0, sequence0, UART/recoveries0 with session2053912167:1511111801. They belonged
++to a newly initialized runtime compared with the old baseline3337659186:527527581.
++The current recovery successfully cleared that hard latch (K0 session→1802), then
++this new event is **same-runtime soft renewal→1803, fault0**, not another observed
++STM32 reboot. Do not combine the different episodes into a proven VM brownout story.
++
++## Current physical topology and one practical next action
++
++Operator confirms: the switch cuts **battery positive→LM2596 IN+**; STM32, Bridge
++and Hand each get USB logic power from the laptop. Therefore every VM-switch
++closure also starts the buck converter; USB grounds are not galvanically isolated
++merely because the boards use separate cables. Buck startup/input/ground coupling
++is a plausible physical mechanism, not yet a measured root cause. No intentional
++motor drive was requested, so this is not evidence of commanded motor startup load.
++
++**One hardware isolation step using existing parts:** keep the buck powered and
++move the existing VM switch to **LM2596 OUT+→TB6612 VM**. This separates buck startup
++from enabling the driver motor rail; it does not certify that noise has been fixed.
++Retain the fuse near battery positive, all local capacitors/pulldown, the common
++ground reference and independent physical motor cutoff. No replacement supply.
++
++1. VM OFF; disconnect battery and USB before changing wires. Do not bridge live
++   pins or use resistance/continuity range on powered hardware. This is safe wiring
++   preparation, not a recovery/reset loop.
++2. Keep `battery+ → fuse → LM IN+`, `battery− → LM IN−`. Place the switch only in
++   `LM OUT+ → switch → driver VM`; never in GND. Keep `LM OUT− → driver PGND/GND`
++   as a direct power return and a continuous common reference to logic. No motor
++   supply through STM32/USB power pins; no tying buck OUT+ to USB/3V3.
++3. Use existing DMM **DC volts**, black lead at OUT−/driver GND. With the buck
++   powered and VM switch OFF, confirm about5V **before** the switch. Measure driver
++   VM OFF/ON across one controlled ON/OFF operation, with Hand released, no K0,
++   no gesture and no running host capture. Record values and discharge behavior.
++   The downstream470µF capacitor may retain voltage after opening the switch;
++   do not short it to discharge or assume instantaneous0V. Do not proceed to motor
++   testing if cutoff/discharge or polarity is not understood/verified.
++
++Stop there and return the measured before-switch voltage, driver VM OFF/ON and
++discharge observation. No new first-forward/recovery/test loop in this step.
++The buck remains energized when the new VM switch is OFF; isolate the battery
++for maintenance. A normal DMM reading cannot rule out short supply/GND spikes;
++MIN/MAX, if present, is still limited by that meter's capture speed.
++
++This targeted layout/measurement removes buck-startup timing as a variable using
++the existing hardware. It is not a proven repair, and does not establish a board
++reset. Any later motion attempt requires a separately reviewed outcome; runtime
++STOP/freshness/Monitor/no-auto-resume and physical containment/cutoff remain intact.
++
++[Offline verifier, exact data and preservation](evidence/B_LITE/powered_vm_switch_review_20261213_01/).
++No firmware change/build/flash, no new powered PASS; full B2/MOTOR-STARTUP-01 OPEN.

@@ -1,0 +1,1991 @@
+{
+  "schema": 1,
+  "original_results_not_rewritten": true,
+  "acceptance": {
+    "physical_Hand_motion_four_directions": "Operator confirmed and saved instrumented evidence; secured unloaded bench only",
+    "Dead_man_release_STOP": "Scoped Hardware PASS; original overall capture FAIL remains unchanged",
+    "active_communication_loss_reconnect": "PENDING / DEFERRED",
+    "ground_motion": "NOT ACCEPTED / OPEN",
+    "standalone_acceptance": "NOT ACCEPTED / OPEN",
+    "MOTOR-STARTUP-01": "OPEN",
+    "full_B2": "NOT ACCEPTED / OPEN",
+    "M9.2_Voice": "Review only; implementation NOT STARTED"
+  },
+  "current_firmware_manifest": "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+  "current_firmware_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "authoritative_closeouts": [
+    "docs/testing/B_LITE_M9_1_FOUR_DIRECTION_MOTION_CLOSEOUT.md",
+    "docs/testing/B_LITE_DEADMAN_STOP_HARDWARE_CLOSEOUT.md"
+  ],
+  "operator_confirmation": "docs/testing/evidence/B_LITE/DEADMAN_STOP/closeout_20261213_01/operator_confirmation.json",
+  "hardware_metadata_records": [
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/bounded_comm_20261212_01/attempt_1/manifest.json",
+      "sha256": "a83e44eb8b5abeb49af37a2688c0d907b394d950eb6beebe7cdcb38f2e9cec08",
+      "mode": "operator diagnostic only",
+      "phase": null,
+      "samples": null,
+      "original_status": "New parse_errors",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_44pv6hdz/capture_e0rnhtkg/manifest.json",
+      "sha256": "cb1a2cb4e489cafbfcb3441e2edb34400599506f828eda8601fbeb7387d62f00",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 208,
+      "original_status": "FAIL/INTERRUPTED: No READY baseline after one recovery window; stop",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33636,
+        "sha256": "bfb1c9c0a4b744c28678ab0e54b903774a35cd7f8e3662600015aa95c959b9a5"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_rv8u7sy2/capture_63reiqv6/manifest.json",
+      "sha256": "41093dde456f52865e16f70c47266ae46210b95c7e84856d5572d3c09d404c45",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 209,
+      "original_status": "FAIL/INTERRUPTED: No READY baseline after one recovery window; stop",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33636,
+        "sha256": "bfb1c9c0a4b744c28678ab0e54b903774a35cd7f8e3662600015aa95c959b9a5"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/flash_qfdz19rl/manifest.json",
+      "sha256": "175869273b66daf754c623404a954e6065d06cd2e09bd1299e47ba77367087d2",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33636,
+        "sha256": "bfb1c9c0a4b744c28678ab0e54b903774a35cd7f8e3662600015aa95c959b9a5"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_baseline/capture_4ibkm3yg/manifest.json",
+      "sha256": "345495f66f2d11064869b8e398057ee49e7c39543fae5b81b74cba37c1cdd511",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 48,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_bridge_reconnect/capture_yl8s43fk/manifest.json",
+      "sha256": "3ea4bbe5991b87563e5c99acb6fcd630029122538978f710efb44e1bc94d0327",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 48,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_flash/flash_521s9s1f/manifest.json",
+      "sha256": "6ce11d825d10a2d4199580bea1ebc372b4e5f380ab781acde0df62640f075856",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_forward/capture_e2latys8/manifest.json",
+      "sha256": "ff28279e921c0de9db7009fb901c2771cde48ab19e5121c22d5b9086dec80919",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 145,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_k0/capture_gsadxkhr/manifest.json",
+      "sha256": "4c998a32eeffa794ef3bb0762670fe3c736c3cc02d3425e82b46a02caa725443",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 48,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/baseline_6hfxf5yl/capture__fafodz6/manifest.json",
+      "sha256": "e9e6b77768ba046d49fcc52dadb9a00fc741ce3478300b9a41aaa26011727cbd",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 209,
+      "original_status": "FAIL/INTERRUPTED: No READY baseline after one recovery window; stop",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33668,
+        "sha256": "c14ee44855e4aabd9089d6749bad9536ee0e6d6139b2bda68d74b2b3727fef8a"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/flash_w756d00z/manifest.json",
+      "sha256": "4112e1ff6f231797105bde4d7507a6534b84f1e73f1861b2af8f94affef7c8ce",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33668,
+        "sha256": "c14ee44855e4aabd9089d6749bad9536ee0e6d6139b2bda68d74b2b3727fef8a"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a1_backward/capture_b_s0oyle/manifest.json",
+      "sha256": "472bf25b5fef24ac4d0e3455ec998b0870530963d445f087991f03a5cd4bd61a",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 1,
+      "original_status": "FAIL/INTERRUPTED: Unexpected fault; release Hand, keep VM OFF, preserve evidence",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a1_recovery_backward/capture_h81iq0t4/manifest.json",
+      "sha256": "cbbf3a96d6db0575374694cdd559537555a17fcdbe3c0a5c93be465d7a4b0f28",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 216,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a2_left/capture_6uw35a_t/manifest.json",
+      "sha256": "38c17d0a3f824cf2005ce95a6286558cded525fcecec74301ec6c063f7556c65",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 218,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a3_right/capture_4e93ozxh/manifest.json",
+      "sha256": "9c288537bae4a8185543841a4d0de060467cbd4e7c09370683ee1f3daaed9be3",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 204,
+      "original_status": "FAIL/INTERRUPTED: Unexpected fault; release Hand, keep VM OFF, preserve evidence",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_recovery/capture_lr9inu15/manifest.json",
+      "sha256": "9cf8c64088391e234fad9821a29d8e1e7fab745a48e1be8b1adde8a7ae06b495",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 94,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_source_recovery/capture_vc869v2z/manifest.json",
+      "sha256": "f4d2808931a3533fe83d431299a934dd2ef6530e64fe058be703e93642127e0f",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 145,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33228,
+        "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a/flash_ehrsvow5/manifest.json",
+      "sha256": "34d3d0ab3402ca666fbc2553cbce26efbb6b6837ee07c8a0944b8dbfd7707513",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_baseline/capture_64i23m8b/manifest.json",
+      "sha256": "3d551d4fc5306e4791773dccb7d7ede66845ada8192865bb747e5a7a2dd96160",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 71,
+      "original_status": "FAIL/INTERRUPTED: ",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_baseline/capture_h458qq2t/manifest.json",
+      "sha256": "c5a0b689ff67988ebfe9ec5c1c35ffd4c9f0fe7cf4a36e4ae6f73e944af0153b",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 49,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_bridge_reconnect/capture_7f7dxfoc/manifest.json",
+      "sha256": "decc69555255258f22b70ff1b00f9576db71843514956981df2e748be6ba0763",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 48,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_forward/capture_6kmpzc_5/manifest.json",
+      "sha256": "e39d664a8e48cebce466cde3e49f1d61314d46dda90095d14aa3f49c0724be92",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 147,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_forward/capture_nipdqqtz/manifest.json",
+      "sha256": "86f697e7f418d9021721a1ed37cea5e0f94cd52763c8e123c456a843e4a44d59",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 71,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_k0_recovery/capture_ew5xre1n/manifest.json",
+      "sha256": "8b7335c01c57f0ae7a1dad1b934f966d2d6d8eb24c1f0ca81543d5e724fa8847",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 48,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 32612,
+        "sha256": "c36e4cf84186821b061c6f573dc17f86f66b910d49c0ee7aff6ef9a54df09c90"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_l3qxp6mw/capture_f8przi3f/manifest.json",
+      "sha256": "ba2632b41b7c182b6b20a8047142904e4c47690098bcc65b28cf41eb77c1f615",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 110,
+      "original_status": "FAIL/INTERRUPTED: New hard communication fault; preserve and stop, no repeated K0",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33672,
+        "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_t2dyqbgo/capture_zoxmtyx1/manifest.json",
+      "sha256": "10b3904fb891ffe82362676bde51155b772113d5c5a4eaad089a0442bf27a395",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 692,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33672,
+        "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2/hand_orientation_20261212_181627_zo4nc4f6/manifest.json",
+      "sha256": "0231e5f8899ecb19566bec43c1f2974dfd4e8f1d41946d53e890e41bb6a57150",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2/hand_orientation_20261212_182425_3nw4u0yq/manifest.json",
+      "sha256": "4f3b6ff0e50ac04aa7ab32c55edbd814e889140661d029c855ec73a794fd8330",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_f2y8dsse/capture_i9j1it2m/manifest.json",
+      "sha256": "ed094faa628462459d0f7b43cf68328baab2800505a15153a584ebaf7f28a410",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 273,
+      "original_status": "FAIL/INTERRUPTED: ",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_nye110w2/capture_s1o3xlxz/manifest.json",
+      "sha256": "04742700d90ed55bf1026fbe682f9064577221aeeffb164e26684e11199a0387",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 433,
+      "original_status": "FAIL/INTERRUPTED: ",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_smnvxzgx/capture_8qmudtzt/manifest.json",
+      "sha256": "cef52d5a4885f342e134ad4cd3fa4df46461bf13905dfee4b8c5c88b8f94010d",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 794,
+      "original_status": "FAIL/INTERRUPTED: Fresh Neutral intent not verified after5s; RELEASE/Neutral and stop. No direction, K0 or retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand_console_20261212_194909_jqu3lkxc/manifest.json",
+      "sha256": "d0f548732379f14b2ee9350347186f53cf258b757d9f73663947bf34ddf85d7c",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand_console_20261212_194937_q7lhc761/manifest.json",
+      "sha256": "93eb14a527abe3a5a9fc830139755d1c66149adf1e4826a1115718b9264e6b8b",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/right_w5aht6tr/capture_8ek43w6a/manifest.json",
+      "sha256": "d41941df272725438d0af08d24b937696ba4fa5e37c14aff2441e79334b08fd2",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 90,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/flash_qpe03vh6/manifest.json",
+      "sha256": "a35490ff2f811569665778fcb4411d492503db0ec9d49c2c7eefd448d9218fe9",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/forward_gvt15678/capture_da_wjrdb/manifest.json",
+      "sha256": "cf023e26942b01cddc37773db1ea6906292b151d6c8cfd467b9cef7657f5b409",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 281,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/forward_l5g5wvls/capture_3k8wp3hg/manifest.json",
+      "sha256": "f6b197ca45f6dc006defa725e81606d19b22348110a0369b819112536bf06278",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 276,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/forward_vl2k8jse/capture_931ub6j2/manifest.json",
+      "sha256": "28eb4c5c76f25e3acac151ea76e0545a0bee8d7da7da876e21e5d86ef6a48148",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 279,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand-functional_50hszki2/capture_3tuw5mdg/manifest.json",
+      "sha256": "3202e15ef2748c3d97dadef7c7ee6991f10ec28fe79f50e0c8ab358986360ef8",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 765,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand-functional_fbiygigv/capture_wylakzm1/manifest.json",
+      "sha256": "090e8c94a78e6b449b35d2471e103891e34b843cb79884ab5d877a7f5eea046d",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 129,
+      "original_status": "FAIL/INTERRUPTED: READY/released gate not met after15s recovery window; do not gesture",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand-functional_rzwyhl31/capture_krw86jiu/manifest.json",
+      "sha256": "482d0e360aff24a67e95a9ecc0a8ee825c9de9d8c990e438781cda61341b9fd7",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 128,
+      "original_status": "FAIL/INTERRUPTED: READY/released gate not met after15s recovery window; do not gesture",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand_console_20261212_123452_osa9tqnh/manifest.json",
+      "sha256": "1bfacd75773ffec183565ff69722a7d3e298f51d5c5e24d5473108d16ca1f61f",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand_console_20261212_125229_mf95k6zr/manifest.json",
+      "sha256": "763fe968d7b437586acd25e3a6cf2cd36bf5b8c2ac0ad77edfe703b9d9633d39",
+      "mode": null,
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/stops_0dsigyy2/capture_048oyc_j/manifest.json",
+      "sha256": "ae61d30b4c166184d9e98525ea64c27e457ac79cd3274b5f92f2d47ff5a58566",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 217,
+      "original_status": "FAIL/INTERRUPTED: Monitor/fault preempted STOP; mark PARTIAL, do not repeat",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/stops_e20qhq9u/capture_pn7hwwyg/manifest.json",
+      "sha256": "b802722748b22e8d87ece36b55f174dd9a41fdd64bef7f69468b23aecdeb1d81",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 219,
+      "original_status": "FAIL/INTERRUPTED: Monitor/fault preempted STOP; mark PARTIAL, do not repeat",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33984,
+        "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/flash_4ndc3r77/manifest.json",
+      "sha256": "0783dfc33a29bbfce19e0db8c97d109efff2e01ed1e283b231a70aca3a44d850",
+      "mode": "flash",
+      "phase": "vmoff",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33672,
+        "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/forward_ds28mi7p/capture_isgtav82/manifest.json",
+      "sha256": "716d2ad5316993addcd00dffb4433009452582f33a451cd7047e2ece30835a2f",
+      "mode": "capture",
+      "phase": "vmoff",
+      "samples": 36,
+      "original_status": "FAIL/INTERRUPTED: Case requires READY; recover once in baseline, do not perform gesture now",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 33672,
+        "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_00kttptk/capture_6e0iq7eu/manifest.json",
+      "sha256": "fd707fe16a06845b8e9d36c5551a8d69d94ef442c2ded30a22b246f4de5afa47",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 63,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_00kttptk/operator_result.json",
+      "sha256": "f5b57350fb364ce2bf08b51f400e5454727aac27ce005796359f7f259ac6c6e8",
+      "mode": "baseline-vm-off",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_0tj6x3xt/capture_79hivnfp/manifest.json",
+      "sha256": "5828c34114f9b8b77e26494e1b69ef69a0df4c8bc60c70a47d1ac0bed9e24340",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 16,
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_0tj6x3xt/operator_result.json",
+      "sha256": "09273bf13eba5f1af1f544363d72f63f626f021e32ac76b6994c480a3cec680b",
+      "mode": "baseline-vm-off",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": null,
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_jp_te2pq/capture_nsk4j3ou/manifest.json",
+      "sha256": "54ac9a81abc807bd4ea72fbeabd80d42e0f290d9c4a21fd8f6473f054cd8148a",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 234,
+      "original_status": "FAIL/INTERRUPTED: WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_jp_te2pq/operator_result.json",
+      "sha256": "c7443794cc1fc7c37e63ce1a4e7e602d167085f7484d7e151666f2e2c580f473",
+      "mode": "baseline-vm-off",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_35rxd3g5/capture_tn2fr2ai/manifest.json",
+      "sha256": "220dc4be9c4812a8d8ef4344a7a435a09dbd86519c5dbc735180e487b399f296",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_35rxd3g5/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_7h_kgzn6/capture_6pddrzx9/manifest.json",
+      "sha256": "40e1188fe4d8edd3a4726608bb686bb90699e32f49b1d491bdf92d8f4708fe5d",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: Programmer CLI failed; release Hand and remove VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_7h_kgzn6/operator_result.json",
+      "sha256": "08de174b27599273ed8a7509b6cd55b8ee509452462e2951bdb14fce049e1fa5",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Programmer CLI failed; release Hand and remove VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_c6gunbu6/capture_y4i5dwws/manifest.json",
+      "sha256": "9ea0ca8d1b9a8c1269f6d5094de5acc213d8622d90482325ade47885a0dd2f5e",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_c6gunbu6/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_d666g9bd/capture_i0rkk56t/manifest.json",
+      "sha256": "19b23c8c0b381f7a67bb7708551e5dec3efa0aeae781641978b3c64519056832",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_d666g9bd/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_sk_cdbye/capture_83kplid2/manifest.json",
+      "sha256": "01c88cb30ed390463a475d195fb55dc1ccdc554bdc4262eede8e87a900dc1102",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_sk_cdbye/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_vrnjcrn1/capture_6wb558ag/manifest.json",
+      "sha256": "b85e29ca9cda4921291888d83df47e8f08cc9331f55fec20c33d0672a7182c1a",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: Programmer CLI failed; release Hand and remove VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_vrnjcrn1/operator_result.json",
+      "sha256": "08de174b27599273ed8a7509b6cd55b8ee509452462e2951bdb14fce049e1fa5",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Programmer CLI failed; release Hand and remove VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_xytznpc2/capture_mm_v2t79/manifest.json",
+      "sha256": "062cb60376b3deebf7983611b2e1f9c7d48d517725125404ae0aa80f1e48cdfd",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_xytznpc2/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_y1469ixs/capture_yd1yskdr/manifest.json",
+      "sha256": "036100921c094220c361265019fbb8f21c53bdaa1bc11491ae80b88a81e6fd9d",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_y1469ixs/operator_result.json",
+      "sha256": "4d071b575bf874d690aad0d057e485f9dacd3f6e2a515d117786a0c76ff0a973",
+      "mode": "direction-stop",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_2u16dds9/capture_6yl58sny/manifest.json",
+      "sha256": "ea226ebac3d03559fc34dd95fd0d169559a34f9117af4b5166e6eb24877e2c72",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 65,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_2u16dds9/operator_result.json",
+      "sha256": "f515fe6828f05d859fb5e6251a9b0a3fe0e1c8b2577dbe88d83dee68075c470e",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_6ckhouyl/capture_9f25a390/manifest.json",
+      "sha256": "b1858e4e6c6a3006520f9e3d44d12553df095bf3a2cff38b67bfee936e6cf9f7",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 64,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_6ckhouyl/operator_result.json",
+      "sha256": "cd56bf58eca3349fb24459f189a9375b853cbac26f90c2d1d190674b4b2f1630",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_6io7i9td/capture_hd4q_849/manifest.json",
+      "sha256": "6258b152f75efa7c6eee976d12d3d06706c63dab76f749405ddc5299ba426292",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 59,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_6io7i9td/operator_result.json",
+      "sha256": "251cb48f24291ab25771e80469cf2da4b6b28c6f23dc98495661f381dbdd9704",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward__vob_o7b/capture_u3koy77b/manifest.json",
+      "sha256": "a58366a51d44b473c6409dff4f5d6c708c461c7ef481db5716061f24aaf9380a",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 52,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward__vob_o7b/operator_result.json",
+      "sha256": "539b04465a7637f60233ff4a3231a6f4876d5370f1113248fbb99212e92bb923",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_awwx4vmi/capture_egwhor1u/manifest.json",
+      "sha256": "64bf1b4ccf6954ecc82046a92d2f0024263f332b76112d1b33df27cd482b1de0",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_awwx4vmi/operator_result.json",
+      "sha256": "57dafe11994b0e93f4fea5a9ec5f28844bca3f767f40752e4741b5be416d1810",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_bdqn7t9t/capture_de1i3_48/manifest.json",
+      "sha256": "7b3e86c5127dffeb885be73c3761e0d8c3c961e69828ffd14015ce13d6597f87",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_bdqn7t9t/operator_result.json",
+      "sha256": "57dafe11994b0e93f4fea5a9ec5f28844bca3f767f40752e4741b5be416d1810",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_bib2ze16/capture_armf7ans/manifest.json",
+      "sha256": "35f8190aa368e641efc117bcd8475bcd47ed2ed88f40049dc465e50d596cb493",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 246,
+      "original_status": "FAIL/INTERRUPTED: New communication incident: RELEASE and CUT VM; no retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_bib2ze16/operator_result.json",
+      "sha256": "fea7c5861880ca79ab474935abe9344d9ca8fa91bfdb16af4cf63e8f4d0e57e5",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('New communication incident: RELEASE and CUT VM; no retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_f4zidf7w/capture_iqdrwe17/manifest.json",
+      "sha256": "1f796fb900c2ea75d906d5e041716f73664a838af4c1903704fd216d15b98b53",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 117,
+      "original_status": "FAIL/INTERRUPTED: New communication incident: RELEASE and CUT VM; no retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_f4zidf7w/operator_result.json",
+      "sha256": "09904199bb11cb22f28ccbf7494503f28a3fb7c79bc2ad0492d5b8310a0420d5",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('New communication incident: RELEASE and CUT VM; no retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_pvh5rnxx/capture__9p4q2sv/manifest.json",
+      "sha256": "2e586dc1782160585ad00a1deff927716fd4b52b6fcc1ad19ec96b06bdcbcd33",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 172,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_pvh5rnxx/operator_result.json",
+      "sha256": "fafb1190e8196b6d8c1c97a03b72b16d1de813ff6b23a6ccfce11397de7cfc20",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_r_jbqh3e/capture_sc8cyc11/manifest.json",
+      "sha256": "3b1b661fa956bae5c64deaec3665a53534b90ec4cf3a2b4f7a0b65c1ef7bc499",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 42,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_r_jbqh3e/operator_result.json",
+      "sha256": "d1c70f93d21ad0926c2e849ab04bcaea7504af160a4001ee05f5e210d9118f60",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_rqcqizw1/capture__606exho/manifest.json",
+      "sha256": "786a202c87324d727e8276014fa9651fe5702370e09d99c37df7f1bebad8b35f",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 121,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_rqcqizw1/operator_result.json",
+      "sha256": "363f62557c4a8a5b2f0c4ab0eed9073ad149f45b6caf7116373af0c4f430d7dc",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_weh4j1j7/capture_375tdmvf/manifest.json",
+      "sha256": "c8a0cf42e18eb7bb9b8f4da384e6cc28cb40dd5f22b5b300d1ff79485834e16f",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 111,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_weh4j1j7/operator_result.json",
+      "sha256": "6d68bcb3562ccdcf8abf1e21301dae773bbf037087568fabc938ee132c865ecc",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_wsz58pk6/capture_sl7nd5r2/manifest.json",
+      "sha256": "ae74d6023eeab22f37a0131ed7bf808e05b1672ccc406a2226e590094af04e1d",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FAIL/INTERRUPTED: ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_wsz58pk6/operator_result.json",
+      "sha256": "57dafe11994b0e93f4fea5a9ec5f28844bca3f767f40752e4741b5be416d1810",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_yqku7blz/capture_ba1i6kis/manifest.json",
+      "sha256": "ec142abe0bce0ed2677b39c3438b896fc14bf2bc840f7c86ad69f38859270181",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 133,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_yqku7blz/operator_result.json",
+      "sha256": "5b113325e4821ad9a2df41bc3a11fbec1f6063cff70c44acad9608427e0a0854",
+      "mode": "first-backward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_1ndpa_oj/capture_pgzqimy9/manifest.json",
+      "sha256": "f870c8e2a2a6af2fce5360707571d5e6c9fbf475b7ed6e39b4d9143cc03b98b5",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 111,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_1ndpa_oj/operator_result.json",
+      "sha256": "d08d965167ed3ae1bf3536b05f738ee04d9560db0f73dcc64a61ac253fbcd535",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_3yk5h5gz/capture_o63qkkp3/manifest.json",
+      "sha256": "74695afab3ed6b40cafd4976040c399aa40d87c86810b39436bc9bf36e9b92c6",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 66,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_3yk5h5gz/operator_result.json",
+      "sha256": "6a11b519babc470cb11cd1905a9c5e08845c035c928fd0bbc935de7d5eec51b7",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_6wduusdh/capture_157a_6hg/manifest.json",
+      "sha256": "89860805906b43387dc930fbbe9d09066e252c9232cc00f8b3c642cd40d9fa4c",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 34,
+      "original_status": "FAIL/INTERRUPTED: Fault/unsafe state during VM ON: ICR=0, backend=0, hold=0, seq=269; CUT VM, no K0/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_6wduusdh/operator_result.json",
+      "sha256": "e8b582d7e6afc5ed5299f149b14359f9e738a6b84914c22dc92dbf0b331c5ee1",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Fault/unsafe state during VM ON: ICR=0, backend=0, hold=0, seq=269; CUT VM, no K0/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_7vv5x67l/capture_ig2i0l6q/manifest.json",
+      "sha256": "ea26bb00c66104b082b68a33de2c28fe4c926288a2fb6616d151c5bbd9476c18",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 151,
+      "original_status": "FAIL/INTERRUPTED: Output/authority remains after release cue: CUT/KEEP VM physically OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_7vv5x67l/operator_result.json",
+      "sha256": "90adfaa20fbc39db188b7b865c69dcc47e12cb09cc44bf81fe393478904e31dd",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Output/authority remains after release cue: CUT/KEEP VM physically OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_bnanngu6/capture_tc4rpu5x/manifest.json",
+      "sha256": "c21befd23f6d9bb59b8a5da5d3a3c5e8dff9582a4bca476d814a5a25ee254144",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 63,
+      "original_status": "FAIL/INTERRUPTED: ",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_bnanngu6/operator_result.json",
+      "sha256": "82282b9ffa63ebbf45377ccf32b3d63391ed18cd4184b235c3fe5dcb870c5390",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "KeyboardInterrupt()",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_dniq7vcz/capture_2tk18qc6/manifest.json",
+      "sha256": "77fdc3812154311bfe3bea4cd8095ca5cb6b0dadfa5d34088274ea81f55e7674",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 102,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_dniq7vcz/operator_result.json",
+      "sha256": "817f996cbeb111dde38aba89b03f418873b0c03a515d266e317b45cf2cab1777",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_k3yrwlo1/capture_0z_sdocc/manifest.json",
+      "sha256": "b272ff9f8846e6c76eab8e258f362da78dce50cc84813192f5770161309362ec",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 34,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_k3yrwlo1/operator_result.json",
+      "sha256": "af6bab201eb7ae4659119e4e9fdedb8a26b25ea9b022af953076104299ace2d7",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_nj94t3y5/capture_jplctcqi/manifest.json",
+      "sha256": "e978845622c20b4fef67dfc086d2ea56ce97916aeae7b27e5a75f60a5ab40d90",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 87,
+      "original_status": "FAIL/INTERRUPTED: Fault/unsafe state during VM ON: ICR=0, backend=0, hold=0, seq=615; CUT VM, no K0/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_nj94t3y5/operator_result.json",
+      "sha256": "51e4703de1e033144b6a58f184fb48b6622c1de9a430bde2de1a70e1aeb99106",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Fault/unsafe state during VM ON: ICR=0, backend=0, hold=0, seq=615; CUT VM, no K0/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_nzoy17fl/capture_e83c9pw5/manifest.json",
+      "sha256": "b5c66c87320b55f1571c6d0d97978de23919ae87ed83285b774c6925ab3c75f2",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 216,
+      "original_status": "FAIL/INTERRUPTED: Output/authority remains after release cue: CUT/KEEP VM physically OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_nzoy17fl/operator_result.json",
+      "sha256": "8537613bb893079e226cf47bf5cd3e25a06944697825ca134898d12dc6b0719a",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Output/authority remains after release cue: CUT/KEEP VM physically OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_r70y3xlm/capture_8s9rnl6s/manifest.json",
+      "sha256": "78ee5c1178c41abf8514c94cc2afc93f85a1db854dbb7912da179d12f6cf83fc",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 70,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_r70y3xlm/operator_result.json",
+      "sha256": "e52ff28d3df0911ead5b665ab734baf71860398688301aa6d24dcffdb65725c0",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_t5w_l7kd/capture_r_brt6l8/manifest.json",
+      "sha256": "039f71c1d01ff328a52d65bcc9cec7e1d40f02859ad86d0ebbcb70622ac4dbe2",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 128,
+      "original_status": "FAIL/INTERRUPTED: Output/authority remains after release cue: CUT/KEEP VM physically OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_t5w_l7kd/operator_result.json",
+      "sha256": "926be85973a319da0d520c4282ab9c1e3aa1065ee457434deef8c4f73206409c",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Output/authority remains after release cue: CUT/KEEP VM physically OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_tqc5cpn0/capture_c6uyxz8v/manifest.json",
+      "sha256": "cf8e55664dee93682bb6df94b3edea3e3143b6f5139fc4b3cd0e054040b2346e",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 43,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_tqc5cpn0/operator_result.json",
+      "sha256": "84705950b66f4e1e58d8a232888eb0d13c0de4c366efadf7de3903e74703476b",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_tri00at4/capture_wadwcdon/manifest.json",
+      "sha256": "57d8b7c56422eb39cd4423fd246eda233a3b50de3bfc310f44ab92202d894ecf",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 84,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_tri00at4/operator_result.json",
+      "sha256": "15260268b22c510e01da460faaba96642057ab379175b1ca0d907c976d1b6919",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_xeglh_la/capture_q8crkea2/manifest.json",
+      "sha256": "63d2eba923e458602c8e3c9d9d07e7cf94b65a1f12991ca79d37272b228bf8c9",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 132,
+      "original_status": "FAIL/INTERRUPTED: Output/authority remains after release cue: CUT/KEEP VM physically OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_xeglh_la/operator_result.json",
+      "sha256": "4ab45f29c8c9bfa4b071063871490431520e791cd313aea6312ac1e4b41d9deb",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Output/authority remains after release cue: CUT/KEEP VM physically OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_xppqluip/capture_yxdmrcae/manifest.json",
+      "sha256": "261cc89b41bebe1ad2a5940e2f436b5489a9a986530a5b2759ba057a948a030b",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 119,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_xppqluip/operator_result.json",
+      "sha256": "2d5e7078276a02721d0e20b323e2d3afbb479f84c377f2f2d98435ca58e273dc",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_z36l_w8f/capture_nz60aw7w/manifest.json",
+      "sha256": "09700b24c77017f79ef060424a762c70e53e3e7ad8425168fac8e21eba20ad44",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 25,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-forward_z36l_w8f/operator_result.json",
+      "sha256": "5917745de6f4ec7a7ccf1da576db81477530dd0208c47f16c398197e34603cf9",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_444qoui4/capture_515vc_0i/manifest.json",
+      "sha256": "19f65773db1da6311299d6c1c3b7243f2d6c68ef69c1a829e33c0ac4d318b8f7",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 75,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_444qoui4/operator_result.json",
+      "sha256": "62c92bc1068d91f48323c860a4ac5179dad0230653ab1105891c30da33f36b41",
+      "mode": "first-left",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_u2xsbxo3/capture_57muv2qp/manifest.json",
+      "sha256": "5c56c349d1da744ddef9a617010c3742f85c16ab60d61235d74fb9327653c76e",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 103,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_u2xsbxo3/operator_result.json",
+      "sha256": "92710fb052c355d01fe10ed5aff302105643114efdc644a8e1376e208f111b92",
+      "mode": "first-left",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_wwhp83io/capture_m20tnoo1/manifest.json",
+      "sha256": "37248943e5342d5a40404271647d943738a6b4a1ed943583cc35055bf93d92d6",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 105,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-left_wwhp83io/operator_result.json",
+      "sha256": "434166df1c9db5733f1f1dc1eac23e228feb14be16b21087b8d57b5c846e8415",
+      "mode": "first-left",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-right_a_t1cjcw/capture_wfep8_hc/manifest.json",
+      "sha256": "0e6326f51d36be270f86e0ef0098ba4d077d3a571073db47f6c44367b01e7b5d",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 108,
+      "original_status": "FAIL/INTERRUPTED: Wrong direction command: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-right_a_t1cjcw/operator_result.json",
+      "sha256": "e8d9c2176d5535e7b16b8504d8f83e6e1ad3c37f0a31d5d97f04e55f040421b3",
+      "mode": "first-right",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Wrong direction command: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-right_cwdxoy5b/capture_21r5gn38/manifest.json",
+      "sha256": "c028d5ddc7b4d3b25716a210d19cdc68921893467334f65091742ea8ef07c313",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 106,
+      "original_status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-right_cwdxoy5b/operator_result.json",
+      "sha256": "e4aed60efdac95c05740487e13011941c2f8c3d5cbca249a7ae82b76cda37e10",
+      "mode": "first-right",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/vm-on-check_ctgukdrk/capture_nx8o01ni/manifest.json",
+      "sha256": "d9bbc78df2cc9005329c0fab98335c3d7df244c430ab2e4335b234b834fdddfd",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 231,
+      "original_status": "FAIL/INTERRUPTED: WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/vm-on-check_ctgukdrk/operator_result.json",
+      "sha256": "a97bc15ec3e2a62dcc07d41565684212107e5c0bee9bbb63208a1eeab942cf1a",
+      "mode": "vm-on-check",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/vm-on-check_tpnov5ld/capture_on_ygugf/manifest.json",
+      "sha256": "7da7c46494944cc9a76f7578ecfd0ac0f1e0b0209940c8c7b7972b6218188545",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 231,
+      "original_status": "FAIL/INTERRUPTED: WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/vm-on-check_tpnov5ld/operator_result.json",
+      "sha256": "37b44083202133849987c8a3244361719f298cf56812a762fca6f97c8f0a0a82",
+      "mode": "vm-on-check",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/deployment/flash_zjlx6x42/manifest.json",
+      "sha256": "65424ed7627c2f594d681fdcf80f55eeb40ba28d7d96072b3f9d6441db307573",
+      "mode": "flash",
+      "phase": "powered",
+      "samples": 0,
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_8hgo9yhp/capture_kpg35ory/manifest.json",
+      "sha256": "83ec45bc29af84568006c2434e0c650670916215326cbf38821785d2e0f9c6c3",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 1,
+      "original_status": "FAIL/INTERRUPTED: Fault/communication hold: RELEASE and CUT VM; no K0/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_8hgo9yhp/operator_result.json",
+      "sha256": "8f709f9541240176c7da6ffe71ae52c9a536abb1d24e2c771c3e1a3b8b432088",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Fault/communication hold: RELEASE and CUT VM; no K0/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_8wac09wl/capture_bk32g_l4/manifest.json",
+      "sha256": "b468f2e20493c4369fb10f7072cf9520c98090c808abf8fd06f7faf342b43120",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 208,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_8wac09wl/operator_result.json",
+      "sha256": "422f3cd07a9767124021b9574a47012c09b9900aaed66349fc833748b3684db1",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_j0rwn_5l/capture_my0v5tgg/manifest.json",
+      "sha256": "5b0c7ff5fedc75c8d0831bf76a49e4543df8e835626e7e5f73c2f924abfc9096",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 1,
+      "original_status": "FAIL/INTERRUPTED: Fault/communication hold: RELEASE and CUT VM; no K0/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/first-forward_j0rwn_5l/operator_result.json",
+      "sha256": "13e5eb2b6df3f8dd3f39c8b6e8728d2fea5a2e8b05669d166b76f109a4d45b59",
+      "mode": "first-forward",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Fault/communication hold: RELEASE and CUT VM; no K0/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm-on-check_j6vuk1qt/capture_xdhu5gr6/manifest.json",
+      "sha256": "ae0e1928383128665c94901269ee310dc29cdad41658035fc48771f5b75fcf70",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 119,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm-on-check_j6vuk1qt/operator_result.json",
+      "sha256": "c19028b54461cab13ec6527a9eead414964fa3de80bbecd371e1683c66178570",
+      "mode": "vm-on-check",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm-on-check_zlpwh9aw/capture_fhjskvx2/manifest.json",
+      "sha256": "4fd5719e21b9700cc4ca13fb1d2be789c92cb6fd2692ccf25008d47f6ba34703",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 28,
+      "original_status": "FAIL/INTERRUPTED: Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm-on-check_zlpwh9aw/operator_result.json",
+      "sha256": "a6a2b3219bacd7949eda8d32331086c86222cd4d2a61727695d0e7bea39660d7",
+      "mode": "vm-on-check",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm_stable_boot_idle/idle-vm-on_bwyj0247/capture_5dney64s/manifest.json",
+      "sha256": "f1bc78936e88ad98666360a3f9a0a1f8db16ff40def1aa5bc747245918e1191b",
+      "mode": "capture",
+      "phase": "powered",
+      "samples": 1,
+      "original_status": "FAIL/INTERRUPTED: Idle fault: ICR=2, backend=0; CUT VM, no K0/reset/retry",
+      "original_error": null,
+      "original_trial_sequence_complete": null,
+      "firmware_identity": {
+        "bytes": 34156,
+        "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+      }
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/powered_bench/vm_stable_boot_idle/idle-vm-on_bwyj0247/operator_result.json",
+      "sha256": "72badb7439082d7749b237ca3319945a46eb555b7b091e64b0edb5822c603fe7",
+      "mode": "idle-vm-on",
+      "phase": null,
+      "samples": null,
+      "original_status": null,
+      "original_error": "RuntimeError('Idle fault: ICR=2, backend=0; CUT VM, no K0/reset/retry')",
+      "original_trial_sequence_complete": false,
+      "firmware_identity": null
+    }
+  ]
+}

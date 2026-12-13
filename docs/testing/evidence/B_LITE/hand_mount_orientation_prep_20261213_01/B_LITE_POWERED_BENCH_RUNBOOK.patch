@@ -1,0 +1,43 @@
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -30,10 +30,18 @@
+ 
+ ## Gate H — finished Hand mounting first, VM physically disconnected
+ 
+-Wait for operator confirmation of the final rigid mounting orientation. Preserve
+-old-mount4/4 PASS under that identity; it does not transfer automatically. Inversion
+-can change axis/sign and reference geometry. The compiled `mapping=VERIFIED` flag
+-is a historical configuration flag, not proof of the new physical mounting.
++Update13December2026: final rigid assembly V2 is now confirmed: upside-down MPU,
++connector row toward fingers, VCC left/INT right viewed from above, with an extra
++approximately90° in-plane turn from the preceding description. Do not use the old
++VCC-toward-wrist assumption. Actual axis permutation/signs are still unmeasured.
++**First run the44s released-only [raw orientation procedure](B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md)
++without reset/recalibration or firmware changes.** Only after measured mapping
++verification and any justified single Hand-only correction proceed below.
++Preserve old-mount4/4 PASS under that identity; it does not transfer automatically.
++The compiled `mapping=VERIFIED` flag is a historical configuration flag, not proof
++of the new physical mounting. If Hand binary changes, use its new manifest for
++later console/functional/deployment commands; the old manifest below is not the
++identity of an as-yet-unbuilt Hand candidate.
+ 
+ After final mounting, use existing operator-led calibration at the actual worn
+ Neutral, still/released8s, then this existing console command:
+@@ -43,7 +51,7 @@
+ python3 -B tools/capture_b_lite_hand.py \
+   --port /dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0 \
+   --seconds 20 --button-check \
+-  --session docs/testing/evidence/B_LITE/hardware/new_hand_mount
++  --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2
+ ```
+ 
+ Require cal1, NEUTRAL, need_neutral0, valid sensor/pose, released raw1/db1/q1 and
+@@ -56,7 +64,7 @@
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+ python3 -B tools/b2_policy_retest.py --case hand-functional \
+   --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json \
+-  --session docs/testing/evidence/B_LITE/hardware/new_hand_mount
++  --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2
+ ```
+ 
+ This114s VM-OFF helper has ≥5s Neutral press/fresh-intent gates. Release/Neutral

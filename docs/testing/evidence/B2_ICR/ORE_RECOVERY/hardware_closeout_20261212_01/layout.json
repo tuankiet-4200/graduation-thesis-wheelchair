@@ -1,0 +1,128 @@
+{
+  "huart2": {
+    "address": 536870964,
+    "size": 72,
+    "fields": {
+      "RxState": {
+        "offset": 66,
+        "size": 1
+      },
+      "ErrorCode": {
+        "offset": 68,
+        "size": 4
+      },
+      "RxXferCount": {
+        "offset": 46,
+        "size": 2
+      },
+      "Instance": {
+        "offset": 0,
+        "size": 4
+      },
+      "gState": {
+        "offset": 65,
+        "size": 1
+      }
+    }
+  },
+  "g_icr_stm32": {
+    "address": 536871056,
+    "size": 200,
+    "fields": {
+      "publication": {
+        "offset": 0,
+        "size": 4
+      },
+      "tick": {
+        "offset": 4,
+        "size": 4
+      },
+      "loops": {
+        "offset": 8,
+        "size": 4
+      },
+      "rx_bytes": {
+        "offset": 12,
+        "size": 4
+      },
+      "uart_errors": {
+        "offset": 24,
+        "size": 4
+      },
+      "parse_errors": {
+        "offset": 28,
+        "size": 4
+      },
+      "recoveries": {
+        "offset": 32,
+        "size": 4
+      },
+      "runtime.session": {
+        "offset": 40,
+        "size": 8
+      },
+      "runtime.bridge": {
+        "offset": 48,
+        "size": 8
+      },
+      "runtime.hand": {
+        "offset": 56,
+        "size": 8
+      },
+      "runtime.have_rx": {
+        "offset": 105,
+        "size": 1
+      },
+      "runtime.released": {
+        "offset": 106,
+        "size": 1
+      },
+      "runtime.accepted": {
+        "offset": 84,
+        "size": 4
+      },
+      "runtime.rejected": {
+        "offset": 88,
+        "size": 4
+      },
+      "runtime.seq": {
+        "offset": 64,
+        "size": 4
+      },
+      "last_packet.type": {
+        "offset": 174,
+        "size": 1
+      },
+      "last_packet.source": {
+        "offset": 175,
+        "size": 1
+      },
+      "last_packet.bridge": {
+        "offset": 144,
+        "size": 8
+      },
+      "last_packet.session": {
+        "offset": 136,
+        "size": 8
+      }
+    }
+  },
+  "rx_error": {
+    "address": 536871315,
+    "size": 1
+  },
+  "tx_busy": {
+    "address": 536871314,
+    "size": 1
+  },
+  "head": {
+    "address": 536871318,
+    "size": 2
+  },
+  "tail": {
+    "address": 536871316,
+    "size": 2
+  },
+  "manifest_sha256": "2106cc3e3d56ff3820992c45a54ac6d3597babcf080a4daf8226ef49ecb147dd",
+  "elf_sha256": "57e19dfed0e03cd1dfb11917564feabba80a6fd148682e6868a9a578598b218c"
+}

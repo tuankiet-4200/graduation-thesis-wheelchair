@@ -1,0 +1,18 @@
+--- before/docs/architecture/B_LITE.md
++++ docs/architecture/B_LITE.md
+@@ -33,8 +33,13 @@
+ Motor pins/clock, RF channel, gains4/10, cap200permille,20kHz, startup440ms, encoder
+ mapping, odometry,4s/90deg run limits and output commit gate are unchanged. B1/M1–M8
+ bench evidence retains its original scope; no old runtime PASS transfers to Lite.
+-VM-OFF keeps physical STBY/CCR0; powered bench requires accepted VM-OFF safety and
+-physical power prerequisites. Ground demo follows powered acceptance. Existing
++VM-OFF keeps physical STBY/CCR0. Operator's12December execution update permits a
++conditional, contained first powered bench before the remaining active VM-OFF
++cases: new Hand mounting VM-OFF validation, verified physical/source/cutoff gates
++and powered-profile VM-OFF safe baseline remain mandatory. Incomplete active STOP/
++loss/reset tests move to the bench, remain OPEN, and still block ground/full
++acceptance. See [current powered plan](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
++This changes test order only; runtime safety is unchanged. Existing
+ PC Whisper/UDP Voice and M8 monitoring cores are retained; Voice/obstacle integration
+ comes after Hand/runtime safety acceptance, not in this first candidate.
+ 

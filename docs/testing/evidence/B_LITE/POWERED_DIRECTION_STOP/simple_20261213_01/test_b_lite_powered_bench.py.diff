@@ -1,0 +1,92 @@
+--- test_b_lite_powered_bench.py.before
++++ tests/test_b_lite_powered_bench.py
+@@ -546,7 +546,7 @@
+ class ReleaseReport:
+     def __init__(self,answer=None):self.answer=answer;self.armed=False
+     def arm(self):self.armed=True
+-    def poll(self):return self.answer
++    def poll(self,report=False):return self.answer
+ 
+ class DirectionStopTests(unittest.TestCase):
+     """Host fixtures only: no audio process, programmer or physical PASS."""
+@@ -655,25 +655,23 @@
+         self.assertEqual(self.c.trial.ending['snapshot']['first_valid'],1)
+         self.assertEqual(self.c.trial.ending['snapshot']['first_tick'],1234)
+     def test_terminal_report_rejects_missing_or_ambiguous_input(self):
+-        report=p.TerminalReport()
+-        with patch.object(p.select,'select',return_value=([],[],[])):self.assertIsNone(report.poll())
++        report=p.TerminalConfirm()
++        with patch.object(p.select,'select',return_value=([],[],[])):self.assertIsNone(report.poll(report=True))
+         for value in ['', '\n', 'yes\n', 'yes maybe\n']:
+-            with patch.object(p.select,'select',return_value=([sys.stdin],[],[])),patch.object(sys.stdin,'readline',return_value=value),self.assertRaises(RuntimeError):report.poll()
++            with patch.object(p.select,'select',return_value=([sys.stdin],[],[])),patch.object(sys.stdin,'readline',return_value=value),self.assertRaises(RuntimeError):report.poll(report=True)
+         with patch.object(p.select,'select',return_value=([sys.stdin],[],[])),patch.object(sys.stdin,'readline',return_value='yes no\n'):
+-            self.assertEqual(report.poll(),(True,False))
+-    def test_speech_is_nonblocking_and_not_a_hardware_command(self):
+-        with patch.object(p.shutil,'which',return_value='/mock/spd-say'),patch.object(p.subprocess,'Popen') as start:
+-            speaker=p.Speech();speaker('release_button','');args=start.call_args.args[0]
+-            self.assertEqual(args[0],'/mock/spd-say');self.assertNotIn('-w',args)
+-            self.assertIn('Release button.',args[-1]);self.assertNotIn('STM32',str(args))
+-        with patch.object(p.shutil,'which',return_value=None),self.assertRaisesRegex(RuntimeError,'unavailable'):p.Speech()
+-    def test_failed_speech_request_is_not_silently_reused(self):
+-        with patch.object(p.shutil,'which',return_value='/mock/spd-say'),patch.object(p.subprocess,'Popen') as start:
+-            speaker=p.Speech();speaker('wait','');start.return_value.poll.return_value=1
+-            with self.assertRaisesRegex(RuntimeError,'Speech cue service failed'):speaker('enable_VM','')
++            self.assertEqual(report.poll(report=True),(True,False))
++    def test_terminal_only_has_no_audio_dependency(self):
++        self.assertFalse(hasattr(p,'Speech'));self.assertFalse(hasattr(p,'CueOperator'))
++        self.assertNotIn('spd-say',Path(p.__file__).read_text())
++        self.assertNotIn('audible_cues_and_cutoff_plan_ready',p.GATES)
++    def test_retired_audio_mode_rejected_before_device(self):
++        for args in [['direction-stop'],['first-backward','--audible-cues-confirmed']]:
++            with patch.object(sys,'argv',['bench',*args]),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):p.main()
++            device.assert_not_called()
+     def test_new_cli_guards_before_device(self):
+-        for extra in [[],['--direction','backward'],['--direction','forward','--audible-cues-confirmed'],['--direction','left','--audible-cues-confirmed','--then-forward']]:
+-            with self.subTest(extra=extra),patch.object(sys,'argv',['bench','direction-stop','--vm-off-confirmed','--preflight','MOCK',*extra]),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()):
++        for args in [['first-backward'],['first-left','--vm-off-confirmed'],['first-right','--vm-off-confirmed','--preflight','MOCK','--then-forward']]:
++            with self.subTest(args=args),patch.object(sys,'argv',['bench',*args]),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()):
+                 with self.assertRaises(SystemExit):p.main()
+                 device.assert_not_called()
+     def test_cli_evidence_and_two_independent_observations(self):
+@@ -683,8 +681,8 @@
+             self.assertNotIn('--flash',sys.argv);self.c=c
+             self.c.confirm=self.confirm;self.c.trial.report=self.report
+             self.observed_stop();self.stopped(14.1);self.report.answer=(True,True);self.stopped(20)
+-        with patch.object(sys,'argv',['bench','direction-stop','--direction','backward','--audible-cues-confirmed','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'Speech',return_value=lambda *a:None),patch.object(p.hw,'main',side_effect=capture):p.main()
+-        result=json.loads(next(self.out.glob('direction-stop_backward_*/operator_result.json')).read_text())
++        with patch.object(sys,'argv',['bench','first-backward','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main',side_effect=capture):p.main()
++        result=json.loads(next(self.out.glob('first-backward_*/operator_result.json')).read_text())
+         self.assertIsNone(result['error']);self.assertTrue(result['trial_sequence_complete'])
+         evidence=result['direction_STOP_evidence'];self.assertTrue(evidence['motion_evidence_saved'])
+         self.assertTrue(evidence['release_STOP_evidence_complete_for_review']);self.assertFalse(evidence['hardware_PASS_automatic'])
+@@ -693,16 +691,24 @@
+         def capture(c):
+             self.c=c;self.c.confirm=self.confirm;self.c.trial.report=self.report
+             self.observed_stop();self.stopped(14.1);self.report.answer=(True,False);self.stopped(20)
+-        with patch.object(sys,'argv',['bench','direction-stop','--direction','backward','--audible-cues-confirmed','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'Speech',return_value=lambda *a:None),patch.object(p.hw,'main',side_effect=capture),self.assertRaises(SystemExit):p.main()
+-        result=json.loads(next(self.out.glob('direction-stop_backward_*/operator_result.json')).read_text())
++        with patch.object(sys,'argv',['bench','first-backward','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main',side_effect=capture),self.assertRaises(SystemExit):p.main()
++        result=json.loads(next(self.out.glob('first-backward_*/operator_result.json')).read_text())
+         self.assertIsNotNone(result['error']);self.assertFalse(result['trial_sequence_complete'])
+         self.assertTrue(result['direction_STOP_evidence']['direction_evidence_complete_for_review'])
+         self.assertFalse(result['direction_STOP_evidence']['release_STOP_evidence_complete_for_review'])
+     def test_cli_interrupt_preserves_partial_evidence_without_acceptance(self):
+-        with patch.object(sys,'argv',['bench','direction-stop','--direction','right','--audible-cues-confirmed','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'Speech',return_value=lambda *a:None),patch.object(p.hw,'main',side_effect=KeyboardInterrupt()),self.assertRaises(SystemExit):p.main()
+-        result=json.loads(next(self.out.glob('direction-stop_right_*/operator_result.json')).read_text())
++        with patch.object(sys,'argv',['bench','first-right','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main',side_effect=KeyboardInterrupt()),self.assertRaises(SystemExit):p.main()
++        result=json.loads(next(self.out.glob('first-right_*/operator_result.json')).read_text())
+         self.assertEqual(result['error'],'KeyboardInterrupt()');self.assertFalse(result['trial_sequence_complete'])
+         self.assertFalse(result['direction_STOP_evidence']['motion_evidence_saved'])
+-        self.assertTrue(next(self.out.glob('direction-stop_right_*/operator_manifest.json')).is_file())
++        self.assertTrue(next(self.out.glob('first-right_*/operator_manifest.json')).is_file())
++    def test_three_simple_modes_use_the_original_FirstForward_orchestration(self):
++        for direction in ['backward','left','right']:
++            def capture(c):
++                self.assertIsInstance(c,p.FirstForward);self.assertIsInstance(c.trial,p.Capture)
++                self.assertEqual(c.trial.direction,direction);self.assertTrue(c.trial.release_stop)
++                self.assertEqual(c.vm_on_window,60)
++                raise KeyboardInterrupt()
++            with self.subTest(direction=direction),patch.object(sys,'argv',['bench','first-'+direction,'--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main',side_effect=capture),self.assertRaises(SystemExit):p.main()
+ 
+ if __name__=='__main__':unittest.main()

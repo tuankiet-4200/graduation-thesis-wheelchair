@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tests/test_b2_policy_retest.py"
+      ],
+      "started_utc": "2026-12-12T05:37:02.840916+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/policy_tool.txt",
+      "sha256": "1d304b57b92b34c9d92bfdad8521023eae11fbdab5729c418383b4b503afdb18"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/icr_motion/test_hardware_tool.py"
+      ],
+      "started_utc": "2026-12-12T05:37:03.231936+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/legacy_helper.txt",
+      "sha256": "ae543fda605cb6f41b05877e68bb14c3d8a3c12a451e165926d779faabe1f6b5"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/test_b2_comm_diagnostic.py"
+      ],
+      "started_utc": "2026-12-12T05:37:03.327349+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/diagnostic_host_compat.txt",
+      "sha256": "ca39aa376bc399327aa8fbe590f14515f6de46a272008a6298a6b8084f1040be"
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/b2_policy_retest.py",
+        "--verify-local"
+      ],
+      "started_utc": "2026-12-12T05:37:04.193939+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/verify_local.txt",
+      "sha256": "73d5f731690b737b6cf5ab15b88f8029ae320405a2bcbf4b6a5d193f7247443f"
+    }
+  ]
+}

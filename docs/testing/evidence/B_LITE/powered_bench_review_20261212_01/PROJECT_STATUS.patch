@@ -1,0 +1,49 @@
+--- before/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,45 @@
+ **Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —12/12/2026: B-Lite four-direction logical mapping Hardware PASS4/4 (VM-OFF); independent STOP remains PARTIAL / feedback arrangement BLOCKED.**
++**Current execution decision —12/12/2026: conditional, secured wheels-off-ground powered bench replaces the solo manual-encoder arrangement. Powered motion NOT ADMITTED yet.**
++Operator prioritizes motor operation and has no assistant. The remaining active
++VM-OFF STOP/INVALID/loss/reset tests may move to a physically contained powered bench
++once essential admission gates pass; none is relabeled PASS. Preserve integration
++and old-mount logical direction4/4 Hardware PASS, startup Monitor evidence, release
++STOP PARTIAL, Neutral STOP NOT EXERCISED and46/46 STOP tooling host PASS.
++New rigid Hand mounting is in progress and may invert MPU6050 orientation. Final
++mount confirmation, actual Neutral recalibration and new-mount VM-OFF Neutral/
++button/intent/four-direction evidence are mandatory before powered motion. Compiled
++mapping flag does not verify new geometry. Current effective Neutral6°/enter12°/
++dwell120ms unchanged; proposed Neutral10° awaits final mounting/hysteresis review.
++No Hand/Bridge/STM32 firmware or thresholds/pins/protocol/gains/timeouts changed.
++Operator confirms installed3A fuse, reachable independent motor-power switch and
++frame stand freeing both wheels. Pack nominal7.4V/about7V measured; VM remains5V
++through buck for the first bench. Fuse type/time curve/DC rating/location, actual
++current-limiter device/setpoint/response and verified cutoff/fixture/decoupling/
++common-GND/STBY pull-down checks remain open. Do not infer safe source coordination
++from3A or LM2596 labels; no direct-pack feed in this plan.
++Existing powered STM32 artifact verified offline:34156bytes/SHA849f71505b561a02…,
++ICR_LITE1/B2_ALLOW_VM1/profile2, wire3/snapshotv3/88words. Exact build/artifact/source
++hashes and prior normal+sanitizer evidence match; no rebuild/flash/device access.
++New operator-only capture wrapper is Host-tested13/13, never flashes/resets/cuts
++power: powered-profile VM-OFF baseline, then one gated first FORWARD pulse with≥5s
++Neutral/fresh-intent proof and release/cutoff cue about1s after direction. Independent
++physical cutoff is mandatory; host timing is not a hard pulse/physical stop bound.
++Cap200permille/CCR160,30RPM targets,440ms startup,4s run bound and all protection
++remain intact. New helper is prepared only, NOT hardware-verified. Deferred active
++bench cases still block ground/full B2 acceptance; MOTOR-STARTUP-01 remains OPEN.
++[Current runbook/commands](docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md),
++[artifact review](docs/testing/evidence/B_LITE/powered_bench_review_20261212_01/artifact_review.json),
++[physical power history](docs/hardware/POWER_PROTECTION_STATUS.md).
++**Next action:** finish and confirm final Hand mounting orientation with VM OFF;
++then validate the new configuration before completing physical bench preflight.
++Sequence: preflight → bounded startup → actual directions/encoder feedback →
++independent STOP/essential faults on bench → accepted ground Hand demo → Voice.
++No manual encoder/assistant campaign, powered operation, reset, commit or push by
++Codex. Historical evidence and existing firmware manifests stay unchanged.
++
++**Previous checkpoint —12/12/2026: B-Lite four-direction logical mapping Hardware PASS4/4 (VM-OFF); independent STOP remains PARTIAL / feedback arrangement BLOCKED.**
+ Offline re-decoded all1477 saved raw snapshots in the two STOP attempts plus the
+ accepted FORWARD/combined-direction captures, verifying all log/manifest hashes and
+ current33984-byte STM32 readbacks. FORWARD/BACKWARD/LEFT/RIGHT each show new START

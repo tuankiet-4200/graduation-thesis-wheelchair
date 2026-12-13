@@ -1,0 +1,274 @@
+{
+  "status": "VERIFIED REUSE, not rerun",
+  "protected_module_files_unchanged": {
+    "firmware/stm32_controller/EncoderSpeed/Inc/wheel_speed.h": "726055b43b5efb475ad8c22c71f42077d26153b927db76a64e1fcc985357fb54",
+    "firmware/stm32_controller/EncoderSpeed/Inc/encoder_speed.h": "dfd9f6898dddb684814922e3aad2e053a87c7d9161ad1d188d91bdef87eebe5a",
+    "firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c": "a2aa8286ebcd12676f561453e67b7d623f2aaea3a4c5e52a2bd11a938b73b7ad",
+    "firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c": "2be72695ecc27e85da924ecab99c31e8ae6fa5ed086480ff86a3fe8f0dc97d98",
+    "firmware/stm32_controller/M6DualBench/Inc/dual_bench.h": "98f4abe14de31bcac5039fe2a371cfce422a12a9653e5f0bb5f3fe09c6e50353",
+    "firmware/stm32_controller/M6DualBench/Inc/dual_hw.h": "ad163c6f937b713a85430c409fabfcb2c82a753bc7dc6b9ec94438b63526d73f",
+    "firmware/stm32_controller/M6DualBench/Src/dual_bench.c": "ff35168eef799e78040e43c10dcad75cba7be009d0877133cbc6c0213a3d3c9a",
+    "firmware/stm32_controller/M6DualBench/Src/dual_hw.c": "976dd965d97f7e45e174c55f2ea6fc7f8d1e852d9bd221866248d02fe3c1a3e7",
+    "firmware/stm32_controller/M6DualBench/Src/dual_main.c": "a1742f3c6c6a4822b37c47ead160c9d02fc83b2a71768a7ab1675b633bc0fadc",
+    "firmware/stm32_controller/SpeedControl/Inc/pi_speed.h": "d52b92b5cb4a6b53702c80f00b497751f4334a3ba2610bb841a57e1b31d19940",
+    "firmware/stm32_controller/SpeedControl/Src/pi_speed.c": "13e334ea49ea7ffb3588fe3b0d56bb58c349d828179338d65654113039896a48",
+    "firmware/stm32_controller/MotionControl/Inc/wheel_odometry.h": "c18c2c3e60eda9a59d67ac9a1c92b7f7aa4872a8b380e466a5e259a9923cb5d3",
+    "firmware/stm32_controller/MotionControl/Inc/motion_controller.h": "526a0ad5c89b013390dc5dea01a6bd39054c09ad21dba048395676adf7b7ff1f",
+    "firmware/stm32_controller/MotionControl/Inc/differential_drive.h": "9276f602d5819be0c14a9d350814f89ddd1bff7bcb0df356e88d85e5d9cfd215",
+    "firmware/stm32_controller/MotionControl/Inc/wheel_feedback.h": "6c8d40e77ea5df2163acbc359d640cd588429d40171d7b6b03194525b3e88485",
+    "firmware/stm32_controller/MotionControl/Src/wheel_feedback.c": "d1c521b6681d707a1647323956d09e547e06ba18d8b78670a61e3527e7426784",
+    "firmware/stm32_controller/MotionControl/Src/motion_controller.c": "a33867e334728965e9755dcaad587d92b214ca5baa16ab40e3ea4ae2a5464ca9",
+    "firmware/stm32_controller/MotionControl/Src/wheel_odometry.c": "edc5ebd9aa8a7ef94515f761312a5c33e211612bb6fa7537b9322b58edc847a5",
+    "firmware/stm32_controller/MotionControl/Src/differential_drive.c": "94afd780f835d9519cd92d75921e8951d935fcc99896ca517cc3adb6d8622e08",
+    "firmware/stm32_controller/MotionMonitor/Inc/motion_monitor.h": "c25bf62642ffbf9e09ce6f40c23d6c3ab50fa3f645c79cfc84bbe2b99705d73d",
+    "firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c": "6ac4654a123876c98c04acfc70a29c522c4343b33dcaefba42aedc89b1d571f0",
+    "firmware/stm32_controller/M6EncoderBench/Inc/encoder_bench.h": "75f8ba2d0ccbf439ef6127cd6a05151bdebed5cec2ce3d55d2905c8b78453476",
+    "firmware/stm32_controller/M6EncoderBench/Inc/stm32_encoder.h": "36fce6d8aeed3d2bbe49c0dfc097d764c45cea6367f1ba592d6b5dd5d13dd9d4",
+    "firmware/stm32_controller/M6EncoderBench/Inc/encoder_count.h": "dfc2e93c8312cc4958820bf08e754c99b8636d484811f8ecad39b789ec9577d1",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c": "3c4f7f2e2a2a75d5145a95d3b9c215178a238ba814fae1d764eba13ed0b349fc",
+    "firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c": "98c82fed81ca0a69e4d29c525aa4d1816d6feec964ebdc5a19e469fc61d42492",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_bench.c": "9cf6570d2824302c5d58a3c7b4deecf9c8578cfde1b5895286991731d1de93e6",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_main.c": "182c847a14b9278d63f24875ea7a36478be0181f384426a9a43efedc19c3b553"
+  },
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_controller",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:49.881919+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_controller_build.txt",
+      "sha256": "4ba77b35233cf009c999fdd707023fc9aab6e734737f1f1c9975932abbe230c4"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:54.800242+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_controller_test.txt",
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:54.808864+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_controller_sanitize.txt",
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_monitor",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:54.828170+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_monitor_build.txt",
+      "sha256": "e1d9f861d33372e8457dd5d1e4583e40cc7eca5b13f631b8aa8ae3e45646ebad"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:58.058949+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_monitor_test.txt",
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:58.067858+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/motion_monitor_sanitize.txt",
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/pi_speed",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:02:58.084445+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/pi_speed_build.txt",
+      "sha256": "ee7863554a45807b434f3605396176f7e70f49fb3f8c0e2bee084836bfa37b5d"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:00.383901+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/pi_speed_test.txt",
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:00.400016+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/pi_speed_sanitize.txt",
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/encoder_speed",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/core",
+        "build/core_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:00.430395+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/encoder_speed_build.txt",
+      "sha256": "9f271a21200bfc51fae16040d43a54a7ee2b9ba28ec12bc88985e2315117ba71"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed/build/core"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:02.053910+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/encoder_speed_core.txt",
+      "sha256": "d78ce0206604c675a766e4b4ded953a33e9894a0985d238cc4f7c298f57ac967"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed/build/core_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:02.066615+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/encoder_speed_core_san.txt",
+      "sha256": "d78ce0206604c675a766e4b4ded953a33e9894a0985d238cc4f7c298f57ac967"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/dual_motor_encoder",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/off",
+        "build/powered_mock",
+        "build/off_san",
+        "build/powered_mock_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:02.087987+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/dual_motor_encoder_build.txt",
+      "sha256": "2154bc672ac90037365c16baaccea5e56d6053da3094ccf91fc86c0c7dcd7c2a"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/off"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:06.532730+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/dual_motor_encoder_off.txt",
+      "sha256": "ced8291b091b4dc0261918c58879cd6e22acc4e2323ec72f4a1d3174bf5a87f8"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/powered_mock"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:06.541474+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/dual_motor_encoder_powered_mock.txt",
+      "sha256": "69ae2175af6ce644bb4951d742b97ed7729a6b0e774393c6f2cd4c1951f05e47"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/off_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:06.549164+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/dual_motor_encoder_off_san.txt",
+      "sha256": "ced8291b091b4dc0261918c58879cd6e22acc4e2323ec72f4a1d3174bf5a87f8"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/powered_mock_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T20:03:06.565758+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/dual_motor_encoder_powered_mock_san.txt",
+      "sha256": "69ae2175af6ce644bb4951d742b97ed7729a6b0e774393c6f2cd4c1951f05e47"
+    }
+  ],
+  "reason": "Only common ICR and communication policy changed; standalone Motion/Monitor/PI/Speed/driver inputs identical."
+}

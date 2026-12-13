@@ -1,0 +1,32 @@
+--- task-start/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,28 @@
+ **Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current software checkpoint —12/12/2026: Policy C IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-VERIFIED.**
++**Current checkpoint —12/12/2026: persistent ORE repair IMPLEMENTED / HOST-TESTED / TARGET-BUILT; corrected STM32 NOT FLASHED / NOT HARDWARE-VERIFIED.**
++Operator-flashed Policy C v3 identities/readbacks are confirmed; two baselines blocked
++with RX2295 frozen and~1887 UART callbacks/s. One read-only register bundle confirms
++ORE1/RXNE0 at both ends, HAL ErrorCode8/READY, valid BRR/clock config;138ms/+263 loops/
+++264 callbacks/RX0 strongly corroborates the reproduced abort/re-arm loop. Original
++ORE trigger remains unknown. Minimal STM32 repair now aborts, clears hardware flags
++by SR→DR, discards queued/partial input, checks re-arm; failure stays inhibited and
++TRANSPORT latched. Policy C/freshness/K0/motor/PI/pins/baud unchanged. Host normal+
++ASan/UBSan PASS: old/new SRDR model,16 UART/gate runs416940 checks, ICR/B2 platform/
++Policy C/first-fault regressions,21 helper tests. Sequential-j1 STM32 builds PASS,
++0 compiler warnings: VM-OFF33668/SHA c14ee44855e4; powered33828/b674a09044a0.
++Snapshot v3/88words unchanged. Hand770688/396f6051e0bd and Bridge758048/a10dfde9553b
++retained, not rebuilt. Existing ESP full/chunked readback evidence retained.
++No board access/reset/flash/K0/VM, no OS/swap changes, artifact deletion or commit/push.
++Full B2/powered gates, original physical error cause and MOTOR-STARTUP-01 remain OPEN.
++[ORE software closeout](docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md),
++[new manifest](docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json),
++[STM32-only retest runbook](docs/testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md).
++Next single step: operator verifies/flashes only corrected STM32 VM-OFF, then accepts
++restored UART RX/READY baseline before RIGHT/remaining STOP/loss/active-reset cases.
++
++**Previous software checkpoint —12/12/2026: Policy C IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then NOT FLASHED / NOT HARDWARE-VERIFIED.**
+ Recovered after reported OOM: old partial/stale records preserved, no old /tmp work
+ survived. Current source suites rerun sequentially-j1 normal+ASan/UBSan PASS;
+ independent unchanged Motion/Monitor/PI/Speed/driver evidence hash-verified/reused.

@@ -1,0 +1,103 @@
+{
+  "kind": "TOOLING_ONLY_STARTUP_DEADLINE_HANDLING",
+  "created_utc": "2026-12-13T08:42:49.561498+00:00",
+  "Implemented": true,
+  "Host-tested": true,
+  "Hardware-verified": false,
+  "firmware_manifest": "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+  "firmware_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "firmware_sources_unchanged": 192,
+  "build_flash_device_access": false,
+  "tests": {
+    "timed_subprocess": 5,
+    "powered_helper": 87,
+    "decoder_gate_check": "PASS",
+    "logs": "test_results.json"
+  },
+  "confirmed": "Six actual first identity CLI subprocesses exceeded5s before any snapshot/cue; PRE-BRIEF/audio did not consume that deadline. Same default existed on old FORWARD path.",
+  "uncertainty": "Why real CLI now stalls is unresolved;30s VM-OFF identity budget is bounded host handling, not proven ST-LINK/USB/target repair.",
+  "correction": {
+    "identity_VM_OFF_timeout_s": 30,
+    "snapshot_cli_timeout_s": 5,
+    "capture_clock": "After setup; no audio pause; no late cue after expiry",
+    "automatic_retries": false,
+    "firmware_deadlines": "UNCHANGED"
+  },
+  "local_preflight": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/b_lite_powered_bench.py",
+      "verify-preflight",
+      "--manifest",
+      "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+      "--preflight",
+      "docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json"
+    ],
+    "exit_code": 0
+  },
+  "source_sha256": {
+    "tools/b_lite_powered_bench.py": "afe320b097908eff5bceafee08e8f7362e32648bb921acc3665e028faccc474c",
+    "tools/b2_hardware.py": "e8c052ba1876bcc4003b35000bbb3b91924843fd8ba2dab141d4cc66f0044b06",
+    "tests/test_b2_hardware_deadlines.py": "b8d738528b5fa2e7ac472ad1970557532c5e5bf37bfa670a588b4cc24f22201c",
+    "tests/test_b_lite_powered_bench.py": "56487208ed18491c19308d844bb9b7b762efd15892390009518ccad35a6c9158",
+    "docs/testing/B_LITE_POWERED_STARTUP_DEADLINE_REVIEW.md": "16133838ede1d5224b3c488cf1f4ece500eb646ac2a6b2f3d9713f2bfe925fea",
+    "docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md": "07d8d78a2e68a198e53c1cfebedfae5051fb855899d29db21edcb9aed783ed03",
+    "PROJECT_STATUS.md": "8c125c413803735137a82d94054bb0b54b17fce7ee8bfb59364faaf547a19aaf",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": "d09fcecde23e9387755aa0def2cb1b5ff6fcf89c58cf4a774ba8f1fd0cddb399"
+  },
+  "files": {
+    "b2_hardware_before.py": {
+      "bytes": 8912,
+      "sha256": "5a39e0dc16d39d06c97ed4f308dfc930625c8d232e4c0ac7c1f1f66624de8484"
+    },
+    "deadline_tests.log": {
+      "bytes": 1021,
+      "sha256": "61b6487720dd728775b535745dd613a10f700f145accf72f22d788afcbf7763b"
+    },
+    "test_results.json": {
+      "bytes": 1035,
+      "sha256": "eb672de6c6ba5172b483b6a57e2310bcffaea167ffd37ccc6fa2e4322f31566e"
+    },
+    "b2_hardware_after.py": {
+      "bytes": 10536,
+      "sha256": "e8c052ba1876bcc4003b35000bbb3b91924843fd8ba2dab141d4cc66f0044b06"
+    },
+    "b_lite_powered_bench_changes.diff": {
+      "bytes": 1852,
+      "sha256": "4c6bfd8a7fc98ddebe93c143dbb70820646627772a2ea839aa22063326984e3d"
+    },
+    "before.json": {
+      "bytes": 26236,
+      "sha256": "7a3b60e0c73f204834b058654f4e4e6ba7ddfb66d844f87c6fe54e549d6232e2"
+    },
+    "b_lite_powered_bench_after.py": {
+      "bytes": 45081,
+      "sha256": "afe320b097908eff5bceafee08e8f7362e32648bb921acc3665e028faccc474c"
+    },
+    "verification.json": {
+      "bytes": 7863,
+      "sha256": "8ef3c40ef0cea1beedf5f8ecffec49f87fc7925c6227ff0f3fc927398c99f53e"
+    },
+    "decoder_gate_check.log": {
+      "bytes": 97,
+      "sha256": "ae543fda605cb6f41b05877e68bb14c3d8a3c12a451e165926d779faabe1f6b5"
+    },
+    "powered_helper_tests.log": {
+      "bytes": 98,
+      "sha256": "709689b10ec38a04835ef0b40b404c3429e76d2e0769c96a56b2b8d0d6708cc0"
+    },
+    "local_preflight.log": {
+      "bytes": 132,
+      "sha256": "a069d23a9ea5c948d5b03cc720484e9732a8c7212ac929a320fb6acc94d26ddc"
+    },
+    "b_lite_powered_bench_before.py": {
+      "bytes": 44646,
+      "sha256": "c5a8e56ef4ba1093e40e063ea784a98a48bde3e8897108f7d272e8aeb94a1bee"
+    },
+    "b2_hardware_changes.diff": {
+      "bytes": 8323,
+      "sha256": "4d89082edca77f00d4b886983c59c3a012619860fd111f26c8af4cf2ea254ec3"
+    }
+  }
+}

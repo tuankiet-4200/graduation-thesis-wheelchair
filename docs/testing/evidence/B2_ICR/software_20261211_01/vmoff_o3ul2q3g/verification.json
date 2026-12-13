@@ -1,0 +1,512 @@
+{
+  "started_utc": "2026-12-11T16:52:43.686023+00:00",
+  "hardware_access": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gcc",
+        "--version"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:52:43.785878+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/compiler.txt",
+      "sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/headless-build.sh",
+        "-no-indexer",
+        "-configuration",
+        "/tmp/b2_stm32_73butb0e/ide_config",
+        "-data",
+        "/tmp/b2_stm32_73butb0e/workspace",
+        "-import",
+        "/tmp/b2_stm32_73butb0e/firmware/stm32_controller",
+        "-cleanBuild",
+        "STM32_GPIO_Register/ICR_Motion_VMOff"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:52:43.789907+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/build.txt",
+      "sha256": "fae4022b9aee408f1b64bf8f0b3d35fab934e0f84e6709e983c52aebdf0b28a8"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-objcopy",
+        "-O",
+        "binary",
+        "/tmp/b2_stm32_73butb0e/firmware/stm32_controller/ICR_Motion_VMOff/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+        "/tmp/b2_stm32_73butb0e/firmware/stm32_controller/ICR_Motion_VMOff/STM32_GPIO_Register_ICR_Motion_VMOff.bin"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:04.530842+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/objcopy.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-nm",
+        "/tmp/b2_stm32_73butb0e/firmware/stm32_controller/ICR_Motion_VMOff/STM32_GPIO_Register_ICR_Motion_VMOff.elf"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:04.543392+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/symbols.txt",
+      "sha256": "5461ddd0ca0d7deb7d96e44b9a42f4039dca9f47ef36153fa72c380d21c127f9"
+    }
+  ],
+  "source_sha256": {
+    "firmware/stm32_controller/STM32F407VETX_RAM.ld": "d57b2e0d863d90f64d1243baf800adc608bf7094bf18c0d44541034d8ae3354e",
+    "firmware/stm32_controller/STM32F407VETX_FLASH.ld": "c84218e8bb60be4e69fcacc87131c073543da18409b6da9d993bd232905e624e",
+    "firmware/stm32_controller/.project": "b49e7c5279ea3828d541277f5b68cce3c1be22b9970f77b2657ba738b2c3f10a",
+    "firmware/stm32_controller/.cproject": "a573e47b38bd73aa7e9167514e24c92b3290bd695ccd28ca66d6970fc3e33862",
+    "firmware/stm32_controller/Core/.DS_Store": "4e96103181ca95b2b5e619ec50f6614463b24b5fcc32739f6ff2944cb7903040",
+    "firmware/stm32_controller/Core/Src/system_stm32f4xx.c": "a31929eab936ac98db060c18917118acf79dc96e1f03ed4b57d614535dd06d70",
+    "firmware/stm32_controller/Core/Src/stm32_app.c": "cf91672dc0aafa18f80781c513def9d1ffd51503a72b9d2f7d7ec75079f4264c",
+    "firmware/stm32_controller/Core/Src/stm32_uart2.c": "abcfee48f03f8f2d5aed7b28a8f2d2026e22353a7ced6e38e5346b55416b10ae",
+    "firmware/stm32_controller/Core/Src/sysmem.c": "147c60a13e805f62003d63f9de068b925e386de6d8844b1279620f715919c940",
+    "firmware/stm32_controller/Core/Src/uart_transport.c": "b519205202d18c19053db33610d5db1d18b6fce54350661b5ca5692aada6cb37",
+    "firmware/stm32_controller/Core/Src/main.c": "98044851e3546e2c8b12492a3d6595a33501c3eebd11ca796de3a1369df65e93",
+    "firmware/stm32_controller/Core/Src/grant_link.c": "e3ab5d07753e8329f010fdf9257f605408945e8fb6eced165e0ac5cb27fa1b2a",
+    "firmware/stm32_controller/Core/Src/usart2_loopback.c": "f2f8e1a9ab1d23207608b690b3a3b8fd9c3b55b92a006fa224f389ccbb6127bf",
+    "firmware/stm32_controller/Core/Src/work_budget.c": "221dfc4f229948ff08f649dada5e44d75d1923e82f09981297e9f73031e67b09",
+    "firmware/stm32_controller/Core/Src/uart_profile.c": "59c404d80e4839714e933c09e27182ff35583f6ab5a0cd50295ecbbcd15aa17f",
+    "firmware/stm32_controller/Core/Src/prefault_trace.c": "dea3bf422ffb71bd5252f815313dd4684790943d3ac8a1446a217b981efd2358",
+    "firmware/stm32_controller/Core/Src/stm32f4xx_hal_msp.c": "a4817ff9c4d044ac856207678f672b18ecde83d83cf7c1526b68dc900b4ae7a1",
+    "firmware/stm32_controller/Core/Src/rx_commit.c": "b03f801ce4b3048ca9adedeee71629857b720497247ccac0829da4252feae853",
+    "firmware/stm32_controller/Core/Src/rx_backlog_trace.c": "c678aded2393dc5f3e46dd25f3d62c3fea2253c250881642b105f71f9fc11750",
+    "firmware/stm32_controller/Core/Src/stm32_runtime.c": "54a7a79e6550a802831f957ff35b53565feef5f719f3205ea88af07f76d898c9",
+    "firmware/stm32_controller/Core/Src/stm32f4xx_it.c": "21a89f3abe3cd29a5d2c8f3290765436268916e712c8ec3db74a7bd93df007b2",
+    "firmware/stm32_controller/Core/Src/demo_runtime.c": "b172e7c2c1338b7c87cdfc21f6a1878b9d7e3015ac96dc2a901aba56543d8044",
+    "firmware/stm32_controller/Core/Src/usart2_fault_test.c": "e830e421a7adb764d5f709948343648032511068dd4d81c0a899a23bd8fb4901",
+    "firmware/stm32_controller/Core/Src/runtime_foundation.c": "71aa60fb225cba6a2655f6ce58b3217b6a553eb07aca7ba6605d1ebefd7f206d",
+    "firmware/stm32_controller/Core/Src/syscalls.c": "b993ebb4f882e8be21cec8d95983655a0caf4f0eb11348f20f6371f5a5031717",
+    "firmware/stm32_controller/Core/Startup/startup_stm32f407vetx.s": "430f14fd00db0f7aa88f354aee54064efb582ddc4cc264fb8e435dc7d7a2f53d",
+    "firmware/stm32_controller/Core/Inc/demo_runtime.h": "a6131f5758cbe2a79153e4423c4f1abcbec7b8d4fca052805754a9afe226629f",
+    "firmware/stm32_controller/Core/Inc/rx_backlog_trace.h": "1fec3ed51320b02db846acdbdfecb0dea448d272afd75d759825470453c9c1e2",
+    "firmware/stm32_controller/Core/Inc/runtime_foundation.h": "c00084f14e53c73f54528040780421f27e9f635db9f3b0139da6fef03ed40102",
+    "firmware/stm32_controller/Core/Inc/stm32_app.h": "5219a93144a830567d2c3c17f9c1810b82f0b69a444d559a0a2e39e4a66899de",
+    "firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h": "8462c968c1eb9caccda8788184b7794cb3b3a7fd0e01e989e0505387af1191d4",
+    "firmware/stm32_controller/Core/Inc/usart2_fault_test.h": "f70557341f6504c52e53c1bc2066acd4dadbae3715f0c51fc77cd5821e426de1",
+    "firmware/stm32_controller/Core/Inc/rx_commit.h": "2bfc5b32ef38cf8852a6d17e12e95922321edcbbad78251e196b62272d55eb19",
+    "firmware/stm32_controller/Core/Inc/stm32_runtime.h": "d1844d51bd5773e9df23e4af95974662154be81bfc9057ed43cbdbffc650fefc",
+    "firmware/stm32_controller/Core/Inc/stm32_uart2.h": "0c83c3cca5fd2f5d562bbf35969bda474658d09a1c3dc618b3e4e20ac0c85d44",
+    "firmware/stm32_controller/Core/Inc/main.h": "e07a43ebc634ce451e2f80884378d112e048e06235fb49fdc2d9a2b5057d28c5",
+    "firmware/stm32_controller/Core/Inc/uart_transport.h": "ba4a33eba1d2014c7013ce43705ae7d0ad7e77b28dc3afd0c99dc646d1bfc8a4",
+    "firmware/stm32_controller/Core/Inc/work_budget.h": "d6f20339bbacd8f3a80daf23de628b20c6a43251f1b18961b6690d3d9168c931",
+    "firmware/stm32_controller/Core/Inc/uart_profile.h": "81469c1a409d0d11673a12af0efa2b9065cd07848e70247e105042e892d9871b",
+    "firmware/stm32_controller/Core/Inc/runtime_profile.h": "327a79a9ca32050c75c4806876305c0214c6feb808fbc9d460ed5d770ad50730",
+    "firmware/stm32_controller/Core/Inc/grant_link.h": "3f968d8491e7ab190bec71eefa0784be429fdedf73d5f00e80a2df6816ca85d0",
+    "firmware/stm32_controller/Core/Inc/prefault_trace.h": "5bbf7eac6bc5489af5057fda44794e45f708c35a5529955cf8d4212b1cb6cd73",
+    "firmware/stm32_controller/Core/Inc/work_hooks.h": "ae425a8f043b78d4e226792a765f079a1bac9b24467c4f1256af62187aa7fce6",
+    "firmware/stm32_controller/Core/Inc/stm32f4xx_it.h": "4d5788a9dae8bfd864488f947097392b82baf67107339b07b7817f1d65386a82",
+    "firmware/stm32_controller/Core/Inc/usart2_loopback.h": "6474552bd81ca69cad9500e545acd6efd83b8cd96104ea5ec7cf7cbd0c8aef8d",
+    "firmware/stm32_controller/Drivers/CMSIS/LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/LICENSE.txt": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c": "8bf12eeb6e6cfc12a17587ed6d761724e0835a4a3dc0f6b14a8d1ca068bcb55b",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c": "4409dddc0d2019f918d0ddebecf659f06d4de3f9aa28566621a16ea47203331f",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c": "408908b15477b6ce2b0b9703caabcb053293d98f2f109d6e6940e076a6a3902b",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c": "f3ac468e2f415adb74281107c0dec1448008950b64a7bb11c14cbe3ee1a936de",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c": "d779468a95df34421bf6c8417136a79aa910753381a644afa9ed10b185ae18b5",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c": "97e715cda2a34bd564b59ce4ba9b16bd29651f8f229161105aaec666d76ea91a",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c": "90cafb5a5b17a46b478770ef4abdc9a641cb395419abbb80f288138a63d44582",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c": "9aaa0f19137d700616bec01a5a806786c24e3f3386120365c5d2addaa4055505",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c": "51a70deb9b19dd43f6f202430fae052f2deb26c39232c09c79230c8d8a61f773",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c": "f56651f86e5d89e8bba3bcb331353e00f291db15c902927a205d81bbe8951e6d",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rng.c": "82e60c36441306d810edd3107934471fa5daac1dedfccb3a2e30e5688be6a91f",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c": "a74ed3a9a13a4fcbaada9e6f88f7d4fcabe2a75852a6ce4c09f8d4314a2e851a",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c": "526324811fa113c3eadfa84cd24ea5e607ad8e8bf003a2085456c04b734ca25e",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c": "a345a1b1fe0221c827d5ad21d5a0f5387296bc2c075e06e5b8539c23da5678e4",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c": "d3b426e8cb9d617f9064d2b0cea2a1d02b7bb6a74cba3f094779d6e922e477e3",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h": "10be06c6e06fcf4eb11e236641948aed861898fea235c606ae221fa72bc46638",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h": "49f0c8068524e1de248738530cff3bbe630dc4784b6e8b5568fbc7e1a154f772",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h": "c8eb3f7b393f8c5a0c32e16ccfa101c83ddb59e96bd42239b8a5c5d4da83e97f",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h": "7c206f5dbed3c147a6f090ab808933132a1b06b8339623ad7174fd0a222e981c",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_pwr.h": "229af558bfeef8bb88d2224277b083c3b927c5c2612991fdeba00dad56255abc",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_gpio.h": "e46857f5f9a5f5a2d13ca2d6925dc9e66dfa7fc56a2cc72e54b891bdb88e2f16",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_exti.h": "61e8f76bdb45dedf38fef592504e10418ca410952c7a209cd271b45ac835833a",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_rcc.h": "605960f2e8e57a702b912475f9c154bb58711b58c8f2ff27dd4e75b5d767dc4e",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_exti.h": "6da580d41ebdcfd7349e29666a2e561c8e2c2e01f6e7ef29dfec6ebf6ae237df",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h": "1794b88c5e080858c0205a2e94340c0250ac9171b3a3f01cad6d050005a1b09d",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_utils.h": "535cb625cfcd461d6054549bf04d25ef939ec5754f77731a5f9fd92728280ded",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h": "f18a6eabc99f56483566f9231ca33c780afa98bc93929e60bb419b5e544eee2a",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_system.h": "d634a419a55e99b4a641fecc055e1f602d8a418bd7d822cf2f812a0965ac9a3e",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h": "4091beefc5bf8b250f376d400f43ca028ef7378e1c7ba5c9eb5de64ec74231c0",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_dma.h": "39e89050700e16304e04643e29c162b6aaa9f3bfe53880cd78c255ce46104e82",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h": "d96dba22903abda49d66cad29ac0c49357e6a27cf9cb03dfd8c6db71b61a7fca",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h": "6942f40453fee331e026179cfac4c0f24ffe6313fedcb68af9c3382f702dbaf5",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h": "eb6911d964b1cf8a83993b19c8feb9845e8793d7c0e5d643390b53207c8b078e",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rng.h": "0f60880ab105f9118d63c3b7a5b627d70bae7c20db416ff501134e7f5d59bbfd",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h": "3ee15423d73ac394de39e7b65821775966389b13749ff0849894548ab6968676",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h": "0b40fc83363b64d3c7396a202be7a914ceaa7735ab0fa81d566ed320102b23fb",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usart.h": "982c4448c49ddc7c6c71bd788e5354f05e96aca5e98edd0626f8ffcaefc65e79",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h": "71c38dfd65c5415b388375147e5317c7ac018b39893d6fd0ac1c897f4313329c",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_cortex.h": "d8b268ca207e51864d1a71ce14fff316c57d09e62a04d0c28310b4a1008e6f17",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h": "d6f6abc4af3d5a1ca59d886f5a9154e44f257a43af77c7f18173f160825ed6b5",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_bus.h": "95a518139f74d14a4477519b5172675347990e9fa637bd3948c69bd475bd7c88",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h": "42528bc9caa6e2fe96b7e6d7b3fcdf35d8d85ae38d33195a233e18a072f157a1",
+    "firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h": "8c2d2feb90e8ed88fe5756f3f1616a2b67aa1cd0858da8b130ed69607688c8c0",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_compiler.h": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_armclang.h": "d5da2b48204f0d0cf1ff38ffccb527e5706cd0a091ff0a331eb41d6596c33fe5",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_armclang_ltm.h": "3e8ffb284f4f155de3ea93841cca853b41d5e812b53e52c64c3d4a67b7f1ec7c",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/mpu_armv7.h": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm3.h": "c9937781259a8897adf514445441c68570087d6a72a558d8a4afe75cdb62dbd2",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_armv8mml.h": "5a68204fa31cda7d04d41c9ceaf3f4b1217908f59366f757ee778181c7cc8cb9",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_sc300.h": "73dd461c12c7d3a693840df3084fd8f85122095c6f21fa3d779b0f3eceaebad5",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm0plus.h": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm4.h": "f5b63d52dd1557b15ca414cb59c264f595a7b5669db2a5878dffe22f4caedc8c",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm0.h": "ac13cb645f108666a0e57c93467872660d6bc860a839f840dc870b7a5863b4bf",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/tz_context.h": "45565c8cb04c653aabaf3cceddfc848b6a0de28c20d4f7e3d475a992c7eee788",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/pmu_armv8.h": "cea8c105c5f41ba831fe4d9e8e39758068cd4c414383348dc2835d6be447cca0",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm55.h": "5707f716cf03f7e80151108ae94601fcfdf362dd2d830876040213318f6dee3a",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_armv81mml.h": "a40954bccbf202bd65ee721ea688122561e005c9f9f9d18e082280c5b897d0e4",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm7.h": "e974d0a91752487d0154457cd422c37667328e9ddb7ba4fa2fed479a63577f63",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm35p.h": "206b427589981b78169c1d9b73e898e4e8de4efbd76fd0c2df7df81d645b9fa2",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_version.h": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_sc000.h": "c81377a69a4ea8ecaead42194f2ce8ab59bd4ee7bd638e423f5b1f5ec283d154",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm1.h": "944bf0c4f940eef30a632cd99d5dcfe8270e8a8431eb98c0f081bcf4f61f728e",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/pac_armv81.h": "d76f5cc0c59a59e035115f700b8e8d95b7b98ecb99a2924e885f82a94903d984",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cachel1_armv7.h": "2e336a64f60a9c0eaf5a08e2c4845d94da86c3fd84d219d0d0c9f530e63bc9c3",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm33.h": "225c47c36230edaa314f1e7a45b38279f6ab4d58faeb132226db35f7007d58aa",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/mpu_armv8.h": "2c7d22a344cedcc1e35380d1f76f0e6c55da5e3101e6a41fd85497d1841fe8c9",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_armcc.h": "5bc0d7ed8e36e9bcb868c4042fff350c702eca305df4162fb00384789e35ee1c",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_gcc.h": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_armv8mbl.h": "458b1e6788079ded52adc7d06383701c865ca97b67c5e7a0a44884194f91a842",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/cmsis_iccarm.h": "2d255c8429e507e52cb603f2970bed4cc4a6cdcc3eb7fc7997385abad7364837",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm23.h": "77822e9738885394ec52fca6f617452b823a0b55e2664ee225e65576cf0e8f2d",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_cm85.h": "75bc123889f0f5ca33c4d16b6cbdd580a3572663c899fadb2c8e28f6a5e6fead",
+    "firmware/stm32_controller/Drivers/CMSIS/Include/core_starmc1.h": "92d8661f2947d00da91653d04794cde0593fdaafb3438842a0477775716aafc5",
+    "firmware/stm32_controller/Drivers/CMSIS/Device/ST/STM32F4xx/LICENSE.txt": "135fb2d86e9ecdf6824cc3bba21c72b8e380c07b055fbebb6b995463eb609baf",
+    "firmware/stm32_controller/Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h": "02c067d5a135f540c03215dc834b1e60a97bbd4e55bfd3994b0c82a15ea3012a",
+    "firmware/stm32_controller/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h": "a19edea6b2f4df2ab3c567782c4d313a52319c4303bd56ad7dd1d0e077014657",
+    "firmware/stm32_controller/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h": "bd21220ea8b6858c2d727cca1d2a5f1077f8a81717acdac583a1e9165d858160",
+    "firmware/stm32_controller/ICR/Src/icr_stm32.c": "1417ce881592c84d40e84226a96b58f29e1b132ffe0cc36fc8d7d065c9a732da",
+    "firmware/stm32_controller/ICR/Inc/icr_stm32.h": "81a87f36ae5c5a9bfa5a39821995cb1f31400bcdf17ec5ab3f791df2ab905787",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "55603315fae2b154b6778d210f586acceabb0dfe5c6d2cf6a9fcf4c8e012d174",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "90f1291fdf2d90646c35b2719c4a372b28cd0a64731d81bbf9cc07cb60869c14",
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion.h": "a9bf1ae396540cd242a34f54f61caab788a671eec6b920c07910b141a0baccf8",
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h": "ab59acdfa8d203d22dde2f65408c5a092aae6e1f2e8f51688117ea726da23139",
+    "firmware/stm32_controller/M6Bench/Src/tb6612_motor.c": "782dd2d06a539455d180658fcabef1d1f13bc37fe6052be2298d5d3398fb63df",
+    "firmware/stm32_controller/M6Bench/Src/m6_bench.c": "273bd3152e4b22cea359e49352780d60f36594c39d1c3fecd15d3669b4fc647a",
+    "firmware/stm32_controller/M6Bench/Src/bench_main.c": "b29acdd9cffd314e3a2b3b4fe47f2fc12f2f4d7aec4dccd7c767f0679eae0a09",
+    "firmware/stm32_controller/M6Bench/Vendor/LICENSE.txt": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1",
+    "firmware/stm32_controller/M6Bench/Vendor/README.md": "c58fc8ba8f8d646281c2973686db5f75ecfe2a09d8b452250e1ac312f072f0e6",
+    "firmware/stm32_controller/M6Bench/Inc/m6_bench.h": "cc80f694fe9dc2b9d4073704a5f223a08fa8235717f775097d08c0fe4cae48ff",
+    "firmware/stm32_controller/M6Bench/Inc/tb6612_motor.h": "cd7e80dcfe327bdb502769f839168b2d98aca51a791c2145a0ebcdae56baafc7",
+    "firmware/stm32_controller/M6Bench/Vendor/Src/stm32f4xx_hal_tim.c": "a7dea3b10a771a380915007b9ece123654c6bd2a40f611102220df9bfdd143e4",
+    "firmware/stm32_controller/M6Bench/Vendor/Src/stm32f4xx_hal_tim_ex.c": "4471b582d56545fbd48725401249b4a2a728ccc0d933b3f1a02e2b09dda8d8fa",
+    "firmware/stm32_controller/M6Bench/Vendor/Inc/stm32f4xx_hal_tim_ex.h": "aa6695d64677e8a7b46d719da3d81049290f42383c17e76271605bc68143fd1e",
+    "firmware/stm32_controller/M6Bench/Vendor/Inc/stm32f4xx_hal_tim.h": "63f00354e2a5e8d3a8d211fc736517273e12b99a1eb782aa7a2670cb1264a16d",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_main.c": "182c847a14b9278d63f24875ea7a36478be0181f384426a9a43efedc19c3b553",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_bench.c": "9cf6570d2824302c5d58a3c7b4deecf9c8578cfde1b5895286991731d1de93e6",
+    "firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c": "98c82fed81ca0a69e4d29c525aa4d1816d6feec964ebdc5a19e469fc61d42492",
+    "firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c": "3c4f7f2e2a2a75d5145a95d3b9c215178a238ba814fae1d764eba13ed0b349fc",
+    "firmware/stm32_controller/M6EncoderBench/Inc/encoder_count.h": "dfc2e93c8312cc4958820bf08e754c99b8636d484811f8ecad39b789ec9577d1",
+    "firmware/stm32_controller/M6EncoderBench/Inc/stm32_encoder.h": "36fce6d8aeed3d2bbe49c0dfc097d764c45cea6367f1ba592d6b5dd5d13dd9d4",
+    "firmware/stm32_controller/M6EncoderBench/Inc/encoder_bench.h": "75f8ba2d0ccbf439ef6127cd6a05151bdebed5cec2ce3d55d2905c8b78453476",
+    "firmware/stm32_controller/M6DualBench/Src/dual_main.c": "a1742f3c6c6a4822b37c47ead160c9d02fc83b2a71768a7ab1675b633bc0fadc",
+    "firmware/stm32_controller/M6DualBench/Src/dual_hw.c": "976dd965d97f7e45e174c55f2ea6fc7f8d1e852d9bd221866248d02fe3c1a3e7",
+    "firmware/stm32_controller/M6DualBench/Src/dual_bench.c": "ff35168eef799e78040e43c10dcad75cba7be009d0877133cbc6c0213a3d3c9a",
+    "firmware/stm32_controller/M6DualBench/Inc/dual_hw.h": "ad163c6f937b713a85430c409fabfcb2c82a753bc7dc6b9ec94438b63526d73f",
+    "firmware/stm32_controller/M6DualBench/Inc/dual_bench.h": "98f4abe14de31bcac5039fe2a371cfce422a12a9653e5f0bb5f3fe09c6e50353",
+    "firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c": "2be72695ecc27e85da924ecab99c31e8ae6fa5ed086480ff86a3fe8f0dc97d98",
+    "firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c": "a2aa8286ebcd12676f561453e67b7d623f2aaea3a4c5e52a2bd11a938b73b7ad",
+    "firmware/stm32_controller/EncoderSpeed/Inc/encoder_speed.h": "dfd9f6898dddb684814922e3aad2e053a87c7d9161ad1d188d91bdef87eebe5a",
+    "firmware/stm32_controller/EncoderSpeed/Inc/wheel_speed.h": "726055b43b5efb475ad8c22c71f42077d26153b927db76a64e1fcc985357fb54",
+    "firmware/stm32_controller/SpeedControl/Src/pi_speed.c": "13e334ea49ea7ffb3588fe3b0d56bb58c349d828179338d65654113039896a48",
+    "firmware/stm32_controller/SpeedControl/Inc/pi_speed.h": "d52b92b5cb4a6b53702c80f00b497751f4334a3ba2610bb841a57e1b31d19940",
+    "firmware/stm32_controller/MotionControl/Src/differential_drive.c": "94afd780f835d9519cd92d75921e8951d935fcc99896ca517cc3adb6d8622e08",
+    "firmware/stm32_controller/MotionControl/Src/wheel_odometry.c": "edc5ebd9aa8a7ef94515f761312a5c33e211612bb6fa7537b9322b58edc847a5",
+    "firmware/stm32_controller/MotionControl/Src/motion_controller.c": "a33867e334728965e9755dcaad587d92b214ca5baa16ab40e3ea4ae2a5464ca9",
+    "firmware/stm32_controller/MotionControl/Src/wheel_feedback.c": "d1c521b6681d707a1647323956d09e547e06ba18d8b78670a61e3527e7426784",
+    "firmware/stm32_controller/MotionControl/Inc/wheel_feedback.h": "6c8d40e77ea5df2163acbc359d640cd588429d40171d7b6b03194525b3e88485",
+    "firmware/stm32_controller/MotionControl/Inc/differential_drive.h": "9276f602d5819be0c14a9d350814f89ddd1bff7bcb0df356e88d85e5d9cfd215",
+    "firmware/stm32_controller/MotionControl/Inc/motion_controller.h": "526a0ad5c89b013390dc5dea01a6bd39054c09ad21dba048395676adf7b7ff1f",
+    "firmware/stm32_controller/MotionControl/Inc/wheel_odometry.h": "c18c2c3e60eda9a59d67ac9a1c92b7f7aa4872a8b380e466a5e259a9923cb5d3",
+    "firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c": "6ac4654a123876c98c04acfc70a29c522c4343b33dcaefba42aedc89b1d571f0",
+    "firmware/stm32_controller/MotionMonitor/Inc/motion_monitor.h": "c25bf62642ffbf9e09ce6f40c23d6c3ab50fa3f645c79cfc84bbe2b99705d73d",
+    "firmware/common/icr/icr.h": "4730623468f2cd39cb35f8677ff7872a9ab830f7d2b38fabdd272d7d42e6db60",
+    "firmware/common/icr/icr.c": "7b929f20cbde9b88aad0aace73a28230ae944d782add57a9bd993f7cab969b0b",
+    "firmware/common/protocol/cobs.h": "9ff107b986df6446bda5eb15d4c6a6474e3d200982771470e308ccfd6091eaae",
+    "firmware/common/protocol/cobs.c": "476b46489a4e2d12207493be7526653c8d5391d577d5e12a1651b0d6da37f912",
+    "firmware/common/protocol/uart_parser.c": "c0ce51cd632971d76354917d71e3b17a46eb297f9164f9e1361f0b8df3e0c84a",
+    "firmware/common/protocol/protocol.h": "71589ea4ccc7fbe2db6da0665ba0310b51f1ca2c9de5eaa98a6535c8759c6a12",
+    "firmware/common/protocol/protocol.c": "3df489ff5ee26c51f9f250873d1e13f3f2141a4306b9dd3965e062e4aa9f11a3",
+    "firmware/common/protocol/uart_parser.h": "9288723ddebfb7a1bd63430a554bbfe40d372afcdbbc04ac657246dbf65bbdfb",
+    "firmware/common/control/mock_motor.h": "76de2ab063b4870c4b22f53ce9094d564518dc2214959984617ffc57e1e1dcb3",
+    "firmware/common/control/command_manager.c": "9798fd58650ebb1a2a4df94974f00b0dd1c622bc21550395f9aee9eee12bdadd",
+    "firmware/common/control/mock_motor.c": "5253a1a1eb24f1456135bff0378eb4d815db9c536a73afcb6b66d91e37ae5ca6",
+    "firmware/common/control/grant_engine.c": "9022f718c3fa39b4b9b45f2dc78788d281a129ae1abaf55f24a6471096d75b22",
+    "firmware/common/control/grant_engine.h": "fdcafd6ad68f6686bf0357ee7bb2a2d5cfebe52ec09b9ceb21e346cc1285061f",
+    "firmware/common/control/safety_fsm.c": "fcc8b308531e1bf22607dabb9eb1f28e34dd5d632715c8f89bce376ccbae69f4",
+    "firmware/common/control/command_manager.h": "3a3d76c71501399c98a5652a71d009b88b0fcdfd2965f8e8d29ce9670b2e3dce",
+    "firmware/common/control/safety_fsm.h": "3977d50d226750d402177e84ddf9f0ad1052da4a316e21cdf16331f60377d7a0",
+    "firmware/common/input/momentary_button.h": "71fb32979e3acf47a666ed47a2762e679c692d420d949f53637b477c825ab4dc"
+  },
+  "profile": "ICR_Motion_VMOff",
+  "snapshot": {
+    "words": 58,
+    "fields": [
+      [
+        "uint32_t",
+        "version"
+      ],
+      [
+        "uint32_t",
+        "profile"
+      ],
+      [
+        "uint32_t",
+        "tick"
+      ],
+      [
+        "uint32_t",
+        "initialized"
+      ],
+      [
+        "uint32_t",
+        "faults"
+      ],
+      [
+        "uint32_t",
+        "icr_state"
+      ],
+      [
+        "uint32_t",
+        "icr_fault"
+      ],
+      [
+        "uint32_t",
+        "command"
+      ],
+      [
+        "uint32_t",
+        "authorized"
+      ],
+      [
+        "uint32_t",
+        "output_inhibited"
+      ],
+      [
+        "uint32_t",
+        "session_lo"
+      ],
+      [
+        "uint32_t",
+        "session_hi"
+      ],
+      [
+        "uint32_t",
+        "intent"
+      ],
+      [
+        "uint32_t",
+        "sequence"
+      ],
+      [
+        "uint32_t",
+        "icr_starts"
+      ],
+      [
+        "uint32_t",
+        "icr_stops"
+      ],
+      [
+        "uint32_t",
+        "rx_bytes"
+      ],
+      [
+        "uint32_t",
+        "uart_errors"
+      ],
+      [
+        "uint32_t",
+        "parse_errors"
+      ],
+      [
+        "uint32_t",
+        "overflows"
+      ],
+      [
+        "uint32_t",
+        "recoveries"
+      ],
+      [
+        "uint32_t",
+        "request"
+      ],
+      [
+        "uint32_t",
+        "generation"
+      ],
+      [
+        "uint32_t",
+        "motion_state"
+      ],
+      [
+        "uint32_t",
+        "motion_reason"
+      ],
+      [
+        "uint32_t",
+        "start_ms"
+      ],
+      [
+        "uint32_t",
+        "stop_ms"
+      ],
+      [
+        "uint32_t",
+        "stationary_ms"
+      ],
+      [
+        "uint32_t",
+        "drive_permit"
+      ],
+      [
+        "uint32_t",
+        "monitor_state"
+      ],
+      [
+        "uint32_t",
+        "monitor_reason"
+      ],
+      [
+        "uint32_t",
+        "monitor_start_ms"
+      ],
+      [
+        "uint32_t",
+        "monitor_trip_ms"
+      ],
+      [
+        "uint32_t",
+        "pi_enabled_mask"
+      ],
+      [
+        "uint32_t",
+        "pi_enables"
+      ],
+      [
+        "uint32_t",
+        "starts"
+      ],
+      [
+        "uint32_t",
+        "refreshes"
+      ],
+      [
+        "uint32_t",
+        "changes"
+      ],
+      [
+        "uint32_t",
+        "controls"
+      ],
+      [
+        "uint32_t",
+        "sample_id"
+      ],
+      [
+        "uint32_t",
+        "sample_ms"
+      ],
+      [
+        "uint32_t",
+        "raw_a"
+      ],
+      [
+        "uint32_t",
+        "raw_b"
+      ],
+      [
+        "uint32_t",
+        "feedback_valid"
+      ],
+      [
+        "int32_t",
+        "target_right_millirpm"
+      ],
+      [
+        "int32_t",
+        "target_left_millirpm"
+      ],
+      [
+        "int32_t",
+        "speed_right_millirpm"
+      ],
+      [
+        "int32_t",
+        "speed_left_millirpm"
+      ],
+      [
+        "int32_t",
+        "duty_right"
+      ],
+      [
+        "int32_t",
+        "duty_left"
+      ],
+      [
+        "int32_t",
+        "electrical_a"
+      ],
+      [
+        "int32_t",
+        "electrical_b"
+      ],
+      [
+        "uint32_t",
+        "stby"
+      ],
+      [
+        "uint32_t",
+        "ccr1"
+      ],
+      [
+        "uint32_t",
+        "ccr2"
+      ],
+      [
+        "int32_t",
+        "integral_right_milli"
+      ],
+      [
+        "int32_t",
+        "integral_left_milli"
+      ],
+      [
+        "uint32_t",
+        "ack"
+      ]
+    ],
+    "addresses": {
+      "g_b2_snapshot": 536873496,
+      "g_b2_snapshot_request": 536873492
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+      "bytes": 1389896,
+      "sha256": "c897c4172b3b30a0d69cacf2155a179933a215b7f0e63c7d8e14d2fef26b7051"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+      "bytes": 32572,
+      "sha256": "a9f759c485c7d4b7850242028d13d2145319b368e80430c2ae3b5dce5b03442f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.map",
+      "bytes": 455386,
+      "sha256": "b3adbee73eff556cbca4b3b09950fb09d8e73b0df388576d263f7d7ca8837109"
+    }
+  ],
+  "build_directory": "/tmp/b2_stm32_73butb0e/firmware/stm32_controller/ICR_Motion_VMOff",
+  "forbidden_symbols": [],
+  "warnings": []
+}

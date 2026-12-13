@@ -1,0 +1,45 @@
+{
+  "hardware_access": false,
+  "write": {
+    "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_",
+    "result_sha256": "c66df34231fa573a5ee8a1111245c84fe19b401e7d0bbc73abd0ebc2ff2bf5c9",
+    "hand_flash_sha256": "16b0ca82a59baf3b2b1c8f06700798ee7b25bbb09643e6605c6fc9e1fcdaf04d",
+    "write_log_sha256": "a5f2bdf984a2c50ae282f349159cd08a473ee3954ab992d742334a3500a318e4",
+    "write_record_index": 1,
+    "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "mac": "38:18:2b:2e:e9:d4",
+    "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+  },
+  "validated_chunks": [
+    {
+      "address": 4096,
+      "bytes": 25984,
+      "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc",
+      "part_address": 4096,
+      "source": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x1000_chunk_00000000.bin"
+    },
+    {
+      "address": 65536,
+      "bytes": 65536,
+      "sha256": "c5e49d9f5f474556e0d4af0f14a922254be997d86745c589ef134fa6e7ef21d8",
+      "part_address": 65536,
+      "source": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x10000_chunk_00000000.bin"
+    },
+    {
+      "address": 131072,
+      "bytes": 65536,
+      "sha256": "89702faa34ac456e6d921b971c40614be99df06e39c00880be4870e85756560d",
+      "part_address": 65536,
+      "source": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x10000_chunk_00010000.bin"
+    }
+  ],
+  "excluded_reads": [
+    {
+      "address": 196608,
+      "requested_bytes": 65536,
+      "exit_code": 2,
+      "reason": "Failed read; entire payload excluded, never trimmed"
+    }
+  ],
+  "readback_status": "INCOMPLETE; no new device reads performed"
+}

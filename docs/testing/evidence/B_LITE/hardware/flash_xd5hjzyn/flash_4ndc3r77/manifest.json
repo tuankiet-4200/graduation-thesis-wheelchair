@@ -1,0 +1,68 @@
+{
+  "status": "FLASH/VERIFY/READBACK PASS",
+  "mode": "flash",
+  "phase": "vmoff",
+  "started_manifest_sha256": "f0196c2d592b2fe0625790e6e405076c6d4372f15b494f35be818654accffcb8",
+  "stlink": "37FF71064E57343643E71443",
+  "samples": 0,
+  "elapsed_s": 1.7256243290012208,
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=NORMAL",
+        "freq=4000",
+        "-d",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+        "-v",
+        "-rst"
+      ],
+      "at_utc": "2026-12-12T11:04:53.547306+00:00",
+      "elapsed_s": 1.453281154999786,
+      "exit_code": 0,
+      "log": "cli_0000.txt",
+      "sha256": "465bbbc32288016e93da5482db33929fe666728f6d1d55d42c62e6ceaf2d5613"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-u",
+        "0x08000000",
+        "33672",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/flash_4ndc3r77/stm32_readback.bin"
+      ],
+      "at_utc": "2026-12-12T11:04:55.000646+00:00",
+      "elapsed_s": 0.27163456499874883,
+      "exit_code": 0,
+      "log": "cli_0001.txt",
+      "sha256": "195cfa18956eb4224f63cf019c0ee6ee80e3df3ec9a9d9d7e9f7a41bb925a055"
+    }
+  ],
+  "files": {
+    "stm32_readback.bin": {
+      "bytes": 33672,
+      "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+    },
+    "cli_0000.txt": {
+      "bytes": 3912,
+      "sha256": "465bbbc32288016e93da5482db33929fe666728f6d1d55d42c62e6ceaf2d5613"
+    },
+    "cli_0001.txt": {
+      "bytes": 1511,
+      "sha256": "195cfa18956eb4224f63cf019c0ee6ee80e3df3ec9a9d9d7e9f7a41bb925a055"
+    }
+  },
+  "firmware_identity": {
+    "bytes": 33672,
+    "sha256": "478ca812af61b79182d2660fdcbc6dc99cf8e88d1419a0526f2b881a05d55f08"
+  },
+  "limitations": "SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM."
+}

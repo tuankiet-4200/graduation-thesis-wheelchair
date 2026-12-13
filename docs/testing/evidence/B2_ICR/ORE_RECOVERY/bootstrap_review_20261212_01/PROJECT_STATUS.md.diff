@@ -1,0 +1,28 @@
+--- task-start/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,24 @@
+ **Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current hardware checkpoint —12/12/2026: ORE callback-storm suppression observed PASS (one window); UART/RX/READY baseline FAIL/BLOCKED.**
++**Current checkpoint —12/12/2026: post-ORE RX armed observed; Bridge/Hand bootstrap and B2 baseline remain BLOCKED.**
++One `rx_state_HZejaO` bundle verified against all9 raw reads/hashes and corrected ELF:
++SR0xD0 twice/no ORE/RXNE; BUSY_RX0x22/count1/ErrorCode0; RXNEIE/EIE/NVIC enabled,
++rx_error0,head=tail49.294ms/+814 loops,RX/error deltas0. Context bridge/hand/have_rx/
++accepted/rejected/seq0; no fresh source proof. Latest type3/source1 is HAND STOP
++with zero tuple, which Bridge forwards unchanged; source2 would mean Bridge.
++This supports armed reception at sampled instants, not successful future byte service.
++Source review confirms faulted STM32 still attempts STATUS40ms; healthy Bridge sends
++HELLO100ms. Bridge hard fault/rf_hold can suppress HELLO; rf_hold + unbound STM32
++bridge0 can create a conditional bootstrap wait. Actual Bridge flags/waveforms are
++unknown, so no unique cause or software fix is claimed. No firmware change/build/
++board access/device scan/reset/K0/flash/VM/commit/push; previous evidence preserved.
++Exactly one next action: one10s passive UART capture at both ends of both wires using
++the existing analyzer if suitable/available; no additional STM32 dump or Bridge reset.
++[Focused review, tap map and decision criteria](docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md).
++Full B2/powered validation remain BLOCKED; MOTOR-STARTUP-01 remains OPEN.
++
++**Previous hardware checkpoint —12/12/2026: ORE callback-storm suppression observed PASS (one window); UART/RX/READY baseline FAIL/BLOCKED.**
+ Corrected VM-OFF33668/SHA c14ee44855e4 flash/readback PASS. Offline verified209 raw
+ snapshots/422 CLI logs and both complete readbacks:24.933s, UART1→1/delta0 versus
+ prior1886.70 callbacks/s; RX49→49,seq0,TRANSPORT2,session unchanged,recoveries0.

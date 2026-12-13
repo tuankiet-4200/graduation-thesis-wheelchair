@@ -1,0 +1,123 @@
+--- firmware/esp32_bridge/main/app_b_lite.c before task
++++ firmware/esp32_bridge/main/app_b_lite.c after task
+@@ -19,6 +19,10 @@
+ static unsigned fault_reason;
+ static uint32_t fault_at;
+ static bool fault_reported,notice_sent;
++static struct {
++    bool active,stop_sent,drained,have_status,proof;
++    uint32_t beacon,incidents,resyncs;
++} uart_recovery;
+ static uint32_t ms(void){return (uint32_t)((uint64_t)esp_timer_get_time()/1000u);}
+ static void safe_stop(void)
+ {
+@@ -28,6 +32,51 @@
+ static void fail(unsigned reason)
+ {
+     if(!bridge.fault){fault_reason=reason;fault_at=ms();icr_bridge_fault(&bridge);}
++}
++static void discard_uart(void)
++{
++    bridge.have_pending=false;bridge.have_status=false;parser=(icr_parser_t){0};
++    /* This task is the sole RX reader. The IDF driver flushes FIFO/ring under
++     * its RX lock. Keep the event queue: never hide a queued capacity error. */
++    if(uart_flush_input(UART_NUM_2)!=ESP_OK)fail(3);
++}
++static void line_error(void)
++{
++    ++bridge.rejected;
++    if(bridge.fault)return; /* Never downgrade or clear an existing hard latch. */
++    bool first=!uart_recovery.active;
++    if(first)++uart_recovery.incidents;
++    uart_recovery.active=true;uart_recovery.stop_sent=false;uart_recovery.drained=false;
++    uart_recovery.have_status=false;uart_recovery.proof=false;
++    safe_stop();discard_uart();
++    if(first)ESP_LOGW("b_lite_bridge","UART_RECOVERY STOP/discard at=%lu",(unsigned long)ms());
++}
++static void status_report(const icr_packet_t *p,uint32_t now)
++{
++    if(p->type!=ICR_STATUS || !p->session)return;
++    if(uart_recovery.active){
++        if(!uart_recovery.drained)return;
++        if(!uart_recovery.have_status || p->session!=bridge.status.session)uart_recovery.proof=false;
++        else if(!uart_recovery.proof && p->beacon!=bridge.status.beacon &&
++                (uint32_t)(p->beacon-bridge.status.beacon)<UINT32_C(0x80000000) &&
++                p->state!=ICR_RUNNING && !p->command){
++            /* Two advancing STATUS frames after STOP completion/discard rule
++             * out a pre-STOP frame already on the wire at the discard boundary. */
++            uart_recovery.proof=true;uart_recovery.beacon=p->beacon;
++        }
++        uart_recovery.have_status=true;
++    }
++    icr_bridge_status(&bridge,p,now);
++}
++static bool released_report(const icr_packet_t *p,uint32_t arrived,uint32_t now)
++{
++    return uart_recovery.proof && bridge.have_status &&
++        (uint32_t)(now-bridge.status_at)<ICR_TIMEOUT_MS && bridge.status.state!=ICR_RUNNING && !bridge.status.command &&
++        p->type==ICR_COMMAND && p->source==ICR_HAND && p->hand && p->bridge==bridge.id &&
++        p->session==bridge.status.session && p->flags==ICR_VALID && !p->command && !p->intent &&
++        (uint32_t)(now-arrived)<=ICR_QUEUE_MS &&
++        (uint32_t)(p->beacon-uart_recovery.beacon)<UINT32_C(0x80000000) &&
++        (uint32_t)(bridge.status.beacon-p->beacon)<=ICR_BEACON_MS;
+ }
+ static void frame_error(int result)
+ {
+@@ -52,16 +101,27 @@
+         uint32_t now=ms();
+         if(uxQueueMessagesWaiting(events)>=32u)fail(1);
+         uart_event_t e;
+-        for(unsigned i=0;i<32 && xQueueReceive(events,&e,0)==pdTRUE;++i)if(e.type!=UART_DATA)fail(2);
++        bool line=false;
++        for(unsigned i=0;i<32 && xQueueReceive(events,&e,0)==pdTRUE;++i){
++            if(e.type==UART_FRAME_ERR || e.type==UART_PARITY_ERR || e.type==UART_BREAK || e.type==UART_DATA_BREAK)line=true;
++            else if(e.type!=UART_DATA)fail(2);
++        }
++        if(line)line_error();
++        if(uart_recovery.active && uart_recovery.stop_sent && !uart_recovery.drained &&
++           uart_wait_tx_done(UART_NUM_2,0)==ESP_OK){
++            discard_uart();uart_recovery.drained=true;
++            uart_recovery.have_status=false;uart_recovery.proof=false;
++        }
+         size_t pending=0;
+         if(uart_get_buffered_data_len(UART_NUM_2,&pending)!=ESP_OK)fail(3);
+         if(pending && (uint32_t)(now-last_service)>ICR_QUEUE_MS)fail(3);
+         last_service=now;
+         uint8_t bytes[ICR_UART_SLICE];int n=uart_read_bytes(UART_NUM_2,bytes,sizeof bytes,0);
+         if(n<0)fail(3);
++        if(uart_recovery.active && !uart_recovery.drained)n=0; /* Drain, never parse pre-STOP bytes. */
+         for(int i=0;i<n;++i){
+             icr_packet_t p;int result=icr_parse(&parser,bytes[i],now,&p);
+-            if(result>0)icr_bridge_status(&bridge,&p,now);else if(result<0)frame_error(result);
++            if(result>0)status_report(&p,now);else if(result<0)frame_error(result);
+         }
+         int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired);
+         rl_poll(ms());rl_event_t event;
+@@ -69,7 +129,12 @@
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
+             if(!event.tx){
+                 icr_packet_t p;int result=icr_decode_result(event.raw,event.length,&p);
+-                if(result>0)(void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());else frame_error(result);
++                if(result>0){
++                    if(uart_recovery.active && p.type!=ICR_STOP){
++                        if(!released_report(&p,event.at_ms,ms())){++bridge.rejected;continue;}
++                        (void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());
++                    }else (void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());
++                }else frame_error(result);
+             }
+         }
+         if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;safe_stop();}
+@@ -85,6 +150,13 @@
+                 uint8_t frame[ICR_FRAME_SIZE];size_t length=icr_frame(&p,frame);
+                 if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length)fail(6);
+                 else if(p.type==ICR_LINK_FAULT)notice_sent=true;
++                else if(p.type==ICR_STOP && uart_recovery.active)uart_recovery.stop_sent=true;
++                else if(p.type==ICR_COMMAND && uart_recovery.active){
++                    /* Do not let ENABLE replace a queued release report before
++                     * that report has actually been submitted to the UART. */
++                    uart_recovery.active=false;++uart_recovery.resyncs;
++                    ESP_LOGI("b_lite_bridge","UART_RESYNC released Neutral at=%lu",(unsigned long)ms());
++                }
+             }
+         }
+         /* STATUS is a clock/reboot proof, not motor permission. No bridge-ID

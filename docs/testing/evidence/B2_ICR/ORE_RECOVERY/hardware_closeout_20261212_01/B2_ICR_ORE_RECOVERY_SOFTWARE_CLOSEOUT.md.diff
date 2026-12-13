@@ -1,0 +1,18 @@
+--- task-start/docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md
++++ docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md
+@@ -1,4 +1,15 @@
+ # B2 — Persistent ORE recovery software closeout
++
++**Hardware update —12/12/2026:** corrected33668-byte VM-OFF flash/readback PASS.
++One corrected baseline:209 samples/24.933s, UART1→1 (delta0), RX49→49, seq0,
++TRANSPORT2 and recoveries0 throughout after the one operator-confirmed K0.
++**Limited observed PASS for absence of the callback storm; complete UART/RX/READY
++recovery FAIL/BLOCKED.** Post-correction SR/RX-arm state was not captured, so this
++does not prove all peripheral recovery or identify the original ORE trigger.
++All sampled outputs remain safely inhibited. See the
++[hardware closeout and single read-only next action](B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md).
++The software/build record below describes its original completion state; candidate
++manifest and artifacts remain unchanged. Full B2/powered gates remain OPEN.
+ 
+ 12/12/2026, Asia/Bangkok. `develop`, HEAD `427a7ea2a1d909635b9d1dff4d144895f742d790`.
+ **Implemented / Host-tested / Target-built; corrected STM32 NOT FLASHED /

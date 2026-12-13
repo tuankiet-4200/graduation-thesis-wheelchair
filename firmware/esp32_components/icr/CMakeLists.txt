@@ -1,2 +1,5 @@
 set(ICR "${CMAKE_CURRENT_LIST_DIR}/../../common/icr")
-idf_component_register(SRCS "${ICR}/icr.c" INCLUDE_DIRS "${ICR}" "../../common/input" REQUIRES protocol)
+idf_component_register(SRCS "${ICR}/icr.c" "${ICR}/icr_lite.c" INCLUDE_DIRS "${ICR}" "../../common/input" REQUIRES protocol)
+if(CONFIG_ICR_LITE)
+    target_compile_definitions(${COMPONENT_LIB} PUBLIC ICR_LITE=1)
+endif()

@@ -1,0 +1,44 @@
+--- before/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -1,9 +1,39 @@
+ # GRADUATION THESIS — PROJECT STATUS
+ 
+-**Last updated:** 12/12/2026
++**Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current execution decision —12/12/2026: conditional, secured wheels-off-ground powered bench replaces the solo manual-encoder arrangement. Powered motion NOT ADMITTED yet.**
++**Current checkpoint —13/12/2026: final Hand assembly V2 completed; raw orientation measurement pending, no firmware mapping/threshold changes or build.**
++Latest operator correction supersedes all previous mounting descriptions. Viewed
++from above, fingers up/wrist down: ESP32 longitudinal along wrist→fingers; MPU above
++ESP32 toward fingers, component side against plastic frame, connector row toward
++fingers, VCC LEFT/INT RIGHT. Extra~90° in-plane turn from the preceding prompt;
++VCC-toward-wrist and a guessed single-axis inversion must not be used.
++Source review confirms native X/Y/Z accel/16384 and gyro/131 copied unchanged into
++HG input before accel tilt/calibration; gyro is a motion/calibration check, not yaw
++fusion. Current angle zeros can be INVALID fallback and cannot identify mounting.
++Existing1152008N1 INFO logs contain all6 sensor-frame values every~500ms; no new
++firmware/diagnostic candidate is needed. Reader now adds a44s labeled orientation
++mode with button always released, fresh raw-log gate, nine fixed cues, per-pose
++medians/ranges/coverage, original raw bytes/timestamps/hashes and no automatic matrix
++selection.20/20 focused reader host tests PASS, including PTY/no-modem-writes,
++boot-abort and partial evidence; no unchanged C/sanitizer suites rerun.
++**Next operator action:** one44s command in
++[final mounting orientation runbook](docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md),
++Neutral then four intuitive physical tilts with intermediate Neutral, no K0/reset/
++recalibration/button press. Codex has not accessed a board or collected measurements.
++Current manifest/all454 checked firmware sources remain unchanged; preserve prior
++old-mount4/4 Hardware PASS. New mounting is NOT mapping-verified. Neutral6°/enter12°/
++dwell120ms unchanged; proposed Neutral10° leaves only2° entry/exit separation and
++alters cross-axis/hysteresis behavior, so decide from actual pose/neutral data.
++After measurements support a proper consistent accel+gyro transform: one Hand-only
++correction/relevant normal+san tests, serial-j1 Hand build/new manifest preserving
++STM32/Bridge, operator Hand-only flash/full readback, calibration and VM-OFF Neutral/
++button/four directions; then return to the conditional powered bench gates.
++No firmware edit/build/flash/reset/board access/commit/push; no communication or
++old active STOP campaign reopened. MOTOR-STARTUP-01 and powered admission remain OPEN.
++
++**Retained execution decision —12/12/2026: conditional, secured wheels-off-ground powered bench replaces the solo manual-encoder arrangement. Powered motion NOT ADMITTED yet.**
+ Operator prioritizes motor operation and has no assistant. The remaining active
+ VM-OFF STOP/INVALID/loss/reset tests may move to a physically contained powered bench
+ once essential admission gates pass; none is relabeled PASS. Preserve integration

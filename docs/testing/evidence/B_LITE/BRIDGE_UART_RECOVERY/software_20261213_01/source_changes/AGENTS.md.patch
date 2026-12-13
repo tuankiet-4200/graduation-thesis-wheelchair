@@ -1,0 +1,20 @@
+--- AGENTS.md before task
++++ AGENTS.md after task
+@@ -30,6 +30,17 @@
+ Do not assume that planned features are implemented.
+ 
+ ## Current approved architecture — 12/12/2026
++
++Latest approved implementation13December supersedes the review-only next action:
++Bridge FRAME/PARITY/BREAK/DATA_BREAK recovery Implemented/Host-tested/Bridge-built
++757728 bytes SHA212efe88…7c2.35 Bridge cases × normal/sanitizer,8 unchanged STM32
++gate executions and122 tooling tests PASS. Exact Hand/STM32 retained; no source/
++protocol/deadline/Monitor/PI changes there. Read B_LITE_BRIDGE_UART_RECOVERY_CLOSEOUT
++and B_LITE_BRIDGE_UART_RECOVERY_RETEST_RUNBOOK in docs/testing. Next: operator VM
++OFF flash-bridge-only/MAC/full readback, then one live recovery→VM ON→FORWARD capture.
++No Hand/milestone retest, additional helper/reset campaign or Codex board access.
++New Bridge not flashed/Hardware-verified; original physical trigger unresolved;
++hard latches/fresh press remain mandatory. Full B2/MOTOR-STARTUP-01 OPEN.
+ 
+ Latest13December overrides the idle-test next action below: stable-VM idle FAILED
+ at first snapshot, TRANSPORT2/seq0 with STM32 UART/parser/overflow0. Stop helper/

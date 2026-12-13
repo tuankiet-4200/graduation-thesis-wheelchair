@@ -14,7 +14,7 @@ static bool schema(const icr_packet_t *p)
 {
     if(p->command>4 || p->age>ICR_SAMPLE_MS) return false;
     switch(p->type) {
-    case ICR_COMMAND: return p->source==ICR_HAND && p->state==0 && (p->flags&~7u)==0 &&
+    case ICR_COMMAND: return p->source==ICR_HAND && (!ICR_LITE || p->hand!=0) && p->state==0 && (p->flags&~7u)==0 &&
         (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent!=0)) &&
         (!p->command || (p->flags&ICR_ENABLE));
     case ICR_HELLO: return (p->source==ICR_HAND || p->source==ICR_BRIDGE) && !p->flags && !p->command && !p->state;
@@ -28,23 +28,27 @@ static bool schema(const icr_packet_t *p)
 bool icr_encode(const icr_packet_t *p,uint8_t raw[ICR_RAW_SIZE])
 {
     if(!p || !raw || !schema(p)) return false;
-    memset(raw,0,ICR_RAW_SIZE); raw[0]=2;raw[1]=p->type;raw[2]=p->source;raw[3]=p->flags;
+    memset(raw,0,ICR_RAW_SIZE); raw[0]=ICR_WIRE_VERSION;raw[1]=p->type;raw[2]=p->source;raw[3]=p->flags;
     put(raw+4,p->session,8);put(raw+12,p->bridge,8);put(raw+20,p->hand,8);
     put(raw+28,p->seq,4);put(raw+32,p->intent,4);put(raw+36,p->beacon,4);
     put(raw+40,p->age,2);raw[42]=p->command;raw[43]=p->state;
     uint16_t crc=0;(void)proto_crc16(raw,44,&crc);put(raw+44,crc,2);return true;
 }
-bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p)
+int icr_decode_result(const uint8_t *raw,size_t n,icr_packet_t *p)
 {
-    uint16_t crc=0;if(!raw || !p || n!=ICR_RAW_SIZE || raw[0]!=2) return false;
-    (void)proto_crc16(raw,44,&crc);if(crc!=get(raw+44,2)) return false;
+    uint16_t crc=0;if(!raw || !p) return ICR_PARSE_INTERNAL;
+    if(n!=ICR_RAW_SIZE) return ICR_PARSE_LENGTH;
+    (void)proto_crc16(raw,44,&crc);if(crc!=get(raw+44,2)) return ICR_PARSE_CRC;
+    if(raw[0]!=ICR_WIRE_VERSION) return ICR_PARSE_SCHEMA;
     icr_packet_t v={.type=raw[1],.source=raw[2],.flags=raw[3],.session=get(raw+4,8),
         .bridge=get(raw+12,8),.hand=get(raw+20,8),.seq=(uint32_t)get(raw+28,4),
         .intent=(uint32_t)get(raw+32,4),.beacon=(uint32_t)get(raw+36,4),
         .age=(uint16_t)get(raw+40,2),.command=raw[42],.state=raw[43]};
-    if(!schema(&v)) return false;
-    *p=v;return true;
+    if(!schema(&v)) return ICR_PARSE_SCHEMA;
+    *p=v;return 1;
 }
+bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p)
+{ return icr_decode_result(raw,n,p)==1; }
 size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE])
 {
     uint8_t raw[ICR_RAW_SIZE];size_t n=0;if(!out || !icr_encode(p,raw)) return 0;
@@ -53,21 +57,28 @@ size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE])
 }
 int icr_expire(icr_parser_t *p,uint32_t now)
 {
-    if(p->used && (uint32_t)(now-p->last_ms)>=10u) { p->used=0;p->collecting=false;++p->rejected;return -1; }return 0;
+    if(!p) return ICR_PARSE_INTERNAL;
+    if(p->used>sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_INTERNAL; }
+    if(p->used && (uint32_t)(now-p->last_ms)>=10u) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_PARTIAL; }return 0;
 }
 int icr_parse(icr_parser_t *p,uint8_t byte,uint32_t at,icr_packet_t *out)
 {
+    if(!p || !out) return ICR_PARSE_INTERNAL;
     int expired=icr_expire(p,at);
     if(!p->collecting) { if(!byte) p->collecting=true;return expired; }
     if(!byte) {
         if(!p->used) return expired;
         uint8_t raw[ICR_RAW_SIZE];size_t n=0;
-        bool ok=proto_cobs_decode(p->encoded,p->used,raw,sizeof raw,&n)==PROTO_OK && icr_decode(raw,n,out);
-        p->used=0;if(ok) { ++p->packets;return 1; }++p->rejected;return -1;
+        proto_status_t status=proto_cobs_decode(p->encoded,p->used,raw,sizeof raw,&n);
+        int result=status==PROTO_OK?icr_decode_result(raw,n,out):
+            (status==PROTO_ERR_COBS?ICR_PARSE_COBS:
+             (status==PROTO_ERR_CAPACITY?ICR_PARSE_CAPACITY:ICR_PARSE_INTERNAL));
+        p->used=0;if(result==1) { ++p->packets;return 1; }++p->rejected;return result;
     }
-    if(p->used==sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return -1; }
+    if(p->used==sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_CAPACITY; }
     p->encoded[p->used++]=byte;p->last_ms=at;return expired;
 }
+#if !ICR_LITE
 static void revoke(icr_runtime_t *r)
 {
     r->authorized=false;r->command=0;r->released=false;r->have_seq=false;r->have_rx=false;
@@ -75,6 +86,7 @@ static void revoke(icr_runtime_t *r)
     if(r->session==UINT64_MAX || !r->session) { r->session=0;r->fault=ICR_EXHAUSTED; }
     else ++r->session;
     r->state=r->fault?ICR_FAULT:ICR_IDLE;
+    if(r->fault) r->comm_hold=false; /* Includes exhaustion caused by STOP/HELLO while resyncing. */
 }
 void icr_init(icr_runtime_t *r,uint64_t seed)
 {
@@ -82,7 +94,23 @@ void icr_init(icr_runtime_t *r,uint64_t seed)
     if(!seed || seed==UINT64_MAX) icr_fault(r,ICR_EXHAUSTED);
 }
 void icr_fault(icr_runtime_t *r,uint8_t reason)
-{ if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;revoke(r); } }
+{ if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;r->comm_hold=false;revoke(r); } }
+bool icr_parse_recoverable(int result)
+{ return result==ICR_PARSE_COBS || result==ICR_PARSE_LENGTH ||
+         result==ICR_PARSE_CRC || result==ICR_PARSE_PARTIAL; }
+void icr_frame_error(icr_runtime_t *r,int result,uint32_t now)
+{
+    icr_tick(r,now); /* An expired source wins; a frame error cannot restart time. */
+    if(r->fault) return; /* Never downgrade, clear or churn an existing latch. */
+    if(!icr_parse_recoverable(result) || r->comm_hold) {
+        ++r->comm_hard;icr_fault(r,ICR_TRANSPORT);return;
+    }
+    r->comm_saved_rx=r->have_rx;r->comm_rx=r->last_rx;r->comm_beacon=r->beacon;
+    r->comm_since=now;r->comm_hold=true;++r->comm_soft;
+    icr_stop_local(r); /* Once per incident; all pending/active intent is gone. */
+}
+void icr_stop_local(icr_runtime_t *r)
+{ ++r->stops;revoke(r); }
 void icr_mode(icr_runtime_t *r,uint8_t source)
 { if(r->selected!=source) { revoke(r);r->selected=source; } }
 void icr_tick(icr_runtime_t *r,uint32_t now)
@@ -90,6 +118,14 @@ void icr_tick(icr_runtime_t *r,uint32_t now)
     r->output_inhibited=true;
     if(r->have_rx && ((uint32_t)(now-r->last_rx)>=ICR_TIMEOUT_MS ||
         (uint32_t)(now-r->beacon)>=ICR_DEADLINE_MS)) icr_fault(r,ICR_LINK_TIMEOUT);
+    if(r->comm_hold) {
+        if(r->comm_saved_rx) {
+            if((uint32_t)(now-r->comm_rx)>=ICR_TIMEOUT_MS ||
+               (uint32_t)(now-r->comm_beacon)>=ICR_DEADLINE_MS) icr_fault(r,ICR_LINK_TIMEOUT);
+        } else if((uint32_t)(now-r->comm_since)>=ICR_TIMEOUT_MS) {
+            ++r->comm_hard;icr_fault(r,ICR_TRANSPORT);
+        }
+    }
     if(r->fault || r->state!=ICR_RUNNING || r->selected!=ICR_HAND) { r->authorized=false;r->command=0; }
 }
 static bool tuple(const icr_runtime_t *r,const icr_packet_t *p)
@@ -109,6 +145,7 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
     if(p->type!=ICR_COMMAND || !tuple(r,p) || r->selected!=ICR_HAND ||
         (r->have_seq && p->seq<=r->seq) || (uint32_t)(now-p->beacon)>ICR_BEACON_MS) { ++r->rejected;return false; }
     r->seq=p->seq;r->have_seq=true;r->last_rx=now;r->beacon=p->beacon;r->have_rx=true;++r->accepted;
+    if(r->comm_hold) { r->comm_hold=false;++r->comm_resyncs; }
     /* Fresh source liveness is independent of gesture eligibility. Sequence,
      * tuple and STM32 beacon bounds still apply to INVALID messages. They can
      * never sustain motion, qualify release, or clear a fault. A never-started
@@ -239,4 +276,5 @@ bool icr_bridge_take(icr_bridge_t *b,uint32_t now,icr_packet_t *out)
     *out=b->pending;++b->forwarded;return true;
 }
 
+#endif /* !ICR_LITE: legacy ICR runtime retained */
 #endif

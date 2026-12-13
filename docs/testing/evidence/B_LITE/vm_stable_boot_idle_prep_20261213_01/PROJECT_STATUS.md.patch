@@ -1,0 +1,36 @@
+--- PROJECT_STATUS.md before this task
++++ PROJECT_STATUS.md after this task
+@@ -3,7 +3,32 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: operator completed VM switch relocation to LM2596 OUT+ and voltage check; one no-motion VM OFF→ON check with conditional same-capture FORWARD is prepared.**
++**Current checkpoint —13/12/2026: two OUT+ switch checks failed; next is one idle-only startup with stable VM and TB6612 VCC retained.**
++355 raw snapshots/inventories/full readbacks revalidated: old208 + relocated119/28.
++Final events: fault0, software session+1/soft hold, continuous STM32 counters and
++UART/parser/overflow delta0; no observed STM32 reset. Final saved RX/beacon ages
++35/96 and49/148ms below200/160ms. j6vuk1qt also has a soft retirement/resync BEFORE
++ENABLE_VM (1.837s vs3.907s); VM is not a uniquely established trigger. OUT+ relocation
++did not remove the final symptom. No firmware defect/electrical cause newly proved.
++Operator requests VM stable before startup, no K0/motion. Toshiba requires TB6612
++VCC before VM; TB VCC uses STM32 3V3. Keep STM32 USB/VCC on, apply VM with STBY LOW,
++then restart Bridge EN once (wait3s), STM32 RESET/NRST once (wait6s), all USB retained.
++Do not apply
++VM into unpowered TB VCC. This deliberate startup is not a recovery/reset loop;
++any hard fault/unsafe output fails, cut VM/stop, no K0 while VM ON.
++New `idle-vm-on --vm-on-confirmed` reuses preflight/identity/snapshot capture: READY
++within30s then10s stable idle/source progress,50s capture bound. No K0/press/direction
++path. Authority/intent/command/PI/duty/STBY/CCRs/START/generation0 required; session/
++incident/unsafe output stops. Independent VM_idle_check proof never counts as
++VM-OFF baseline, switch PASS or motion PASS.65 focused tooling tests PASS; local
++candidate/preflight PASS. Hardware NOT EXECUTED; firmware/manifest unchanged.
++Use [one idle-only command/procedure](docs/testing/B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md).
++Only after idle PASS review propose stable-VM FORWARD; suspend old OFF→ON/chained
++commands. Prior Hand4/4/evidence and source/fuse unknowns retained. Full B2/powered/
++MOTOR-STARTUP-01 OPEN. No Codex device access/build/flash/reset/commit/push.
++[Verification/checkpoint/tests](docs/testing/evidence/B_LITE/vm_stable_boot_idle_prep_20261213_01/).
++
++**Previous checkpoint —13/12/2026: operator completed VM switch relocation to LM2596 OUT+ and voltage check; one no-motion VM OFF→ON check with conditional same-capture FORWARD is prepared.**
+ Operator confirms existing3A fuse near battery positive, GND/caps unchanged and
+ post-change voltage requirements met. New exact readings/discharge time were not
+ supplied; earlier numeric values stay historical. Hardware record/preflight updated

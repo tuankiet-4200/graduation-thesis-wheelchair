@@ -1,0 +1,32 @@
+--- before/tools/capture_b_lite_hand.py
++++ tools/capture_b_lite_hand.py
+@@ -31,6 +31,7 @@
+ utc=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ 
+ def profile(manifest=MANIFEST):
++ manifest=manifest.resolve()
+  v=json.loads(manifest.read_text());hand=v['esp_builds']['hand'];cfg=next(a for a in hand['artifacts'] if a['path'].endswith('/sdkconfig'));p=R/cfg['path']
+  assert sha(p)==cfg['sha256'],'Config hash mismatch'
+  values=dict(re.findall(r'^(CONFIG_\w+)=(.*)$',p.read_text(),re.M))
+@@ -42,7 +43,7 @@
+  a=first['argv'];assert a[a.index('--port')+1]==PORT and 'read_mac'in a
+  image=next(a for a in hand['artifacts'] if a['path'].endswith('.bin'));assert sha(R/image['path'])==image['sha256']
+  return dict(port=PORT,historical_mac=MAC,baud=115200,framing='8N1',console_uart=0,
+-             identity_basis='Historical exact-port MAC/full-readback record; no live MAC/ROM query',
++             identity_basis='Historical exact-port MAC association plus local selected-candidate hashes; no live MAC/ROM query. New-image hardware identity requires its separate operator flash/readback record',
+              manifest=str(manifest.relative_to(R)),manifest_sha256=sha(manifest),config=cfg,image=image,
+              historical_identity_log=str(log.relative_to(R)),historical_identity_log_sha256=sha(log))
+ 
+@@ -199,10 +200,10 @@
+  return summary
+ 
+ def main():
+- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--verify-local',action='store_true');ap.add_argument('--port',default=PORT);ap.add_argument('--seconds',type=int,choices=range(15,21));mode=ap.add_mutually_exclusive_group();mode.add_argument('--button-check',action='store_true');mode.add_argument('--orientation-check',action='store_true',help='Fixed44s labeled raw IMU poses, Dead-man always released; no reset or firmware changes');ap.add_argument('--session',type=Path,default=SESSION);a=ap.parse_args()
++ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--verify-local',action='store_true');ap.add_argument('--manifest',type=Path,default=MANIFEST);ap.add_argument('--port',default=PORT);ap.add_argument('--seconds',type=int,choices=range(15,21));mode=ap.add_mutually_exclusive_group();mode.add_argument('--button-check',action='store_true');mode.add_argument('--orientation-check',action='store_true',help='Fixed44s labeled raw IMU poses, Dead-man always released; no reset or firmware changes');ap.add_argument('--session',type=Path,default=SESSION);a=ap.parse_args()
+  if a.orientation_check and a.seconds is not None:ap.error('Orientation uses fixed44s; omit --seconds')
+  seconds=44 if a.orientation_check else (a.seconds or 20)
+- p=profile();assert a.port==p['port'],'Use the exact historically verified Hand by-path port'
++ p=profile(a.manifest);assert a.port==p['port'],'Use the exact historically verified Hand by-path port'
+  if a.verify_local:print(json.dumps(p,indent=2));return
+  session=a.session.resolve();assert session==SESSION or SESSION in session.parents,'Keep evidence under current comm_recovery_retest session'
+  session.mkdir(parents=True,exist_ok=True);out=Path(tempfile.mkdtemp(prefix=('hand_orientation_' if a.orientation_check else 'hand_console_')+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d_%H%M%S_'),dir=session))

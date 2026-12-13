@@ -1,4 +1,152 @@
-# Active implementation roadmap — ICR, 11/12/2026
+# Active implementation roadmap — B-Lite, 12/12/2026
+
+**Operator-requested M9.1 checkpoint:** local commit/tag only; stop before M9.2
+implementation. Hand physical motor motion4/4 and scoped Dead-man STOP Hardware
+PASS retained. Raw failed/successful campaigns and selected firmware are preserved
+with archive inventory/restore verification. Active loss DEFERRED; ground,
+standalone/full B2/MOTOR-STARTUP-01 remain OPEN/not accepted. No new firmware/build/
+hardware execution. [Checkpoint and restoration](../testing/M9_1_HAND_BENCH_CHECKPOINT.md).
+
+**Latest Voice review: existing English MVP reused, not recreated.** Voice sibling
+repo16db48ab… has tested ASR/grammar/confirmation/UDP baseline72/72; no rerun here.
+Next proposed M9.2 software-only adapter: real PC profile/completion glue, shared-
+Wi-Fi Bridge UDP→UART and STM32-exclusive HAND/OFF/VOICE/result admission. Current
+Lite is HAND-only/UDP-off; old server remains inhibited. Preserve source deadlines,
+STOP and no resume; explicitly settle4s bound versus longer continuous semantics,
+and preserve channel6/one Wi-Fi owner. No new architecture, Hand/model retest or
+firmware implementation/build/hardware action in this review. [Minimum roadmap](../testing/B_LITE_EXISTING_VOICE_INTEGRATION_REVIEW.md).
+M9.1 physical4/4/Dead-man STOP retained; active-loss DEFERRED, ground/full B2/
+MOTOR-STARTUP-01 OPEN. Prior new-MVP/Vietnamese proposal superseded.
+
+**Latest operator schedule:** scoped physical Dead-man release STOP Hardware PASS
+from bib2ze16 raw motion/STOP/inhibition/stationary proof + separate explicit YES YES.
+Overall capture FAIL retained for a later idle communication incident; no restart
+or output violation. Physical four-direction milestone retained; no repeat needed.
+Active loss/reconnect/no-auto-resume PENDING / DEFERRED, not waived/PASS. No new
+helper/test now. Future actual5–10s action window must be reconciled with current
+4s request/3s host bound without relaxing detection/STOP/Monitor protections.
+Next: PC Voice MVP software-only dry-run five intents/STOP tests; B-Lite remains
+HAND-only until a separately reviewed Voice integration. Model completion may
+proceed; ground/full B2/MOTOR-STARTUP-01 remain OPEN pending essential safety gates.
+[Current scoped closeout](../testing/B_LITE_DEADMAN_STOP_HARDWARE_CLOSEOUT.md).
+
+**M9.1 physical-motion milestone: all four directions observed/operator-confirmed.**
+Reuse four FORWARD proofs and current B/L/R START/targets/PWM/encoder evidence.
+Six matching new traces fail solely on helper's hardcoded Motion state2; corrected
+direction states3/4/5 and91 focused tests PASS, no firmware changes/build/flash.
+New Monitor samples remain STARTUP; no full powered acceptance inferred. RIGHT-
+with-LEFT gesture is operator mismatch.16 captures/1251 snapshots contain no valid
+post-START release STOP or active loss acceptance. Next one targeted release STOP,
+then active loss/reconnect/no-auto-resume and remaining essential bench gates;
+controlled ground Hand only after those pass, then Voice. No four-direction/Hand
+retest or USB/boot campaign. [Current closeout](../testing/B_LITE_M9_1_FOUR_DIRECTION_MOTION_CLOSEOUT.md).
+Full B2/MOTOR-STARTUP-01 remain OPEN.
+
+**Current simple continuation:** terminal-only first-backward/first-left/first-right
+reuse original FirstForward; audio and direction-stop mode retired, no new classes/
+helper or firmware changes. Two latest startup logs show native DEV_USB_COMM_ERR
+exit1, not Python30s timeout. Surface actual USB error; no timeout increase/identity
+bypass. VM OFF: one ST-LINK USB reconnect after closing competing debug sessions,
+then [first-backward](../testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md). Persistent
+error means stop, not more resets/captures. Four physical FORWARD proofs retained;
+essential bench gates/full B2/MOTOR-STARTUP-01 OPEN before ground, then Voice.
+
+**Latest startup blocker:** six direction-stop BACKWARD captures0 snapshots/0 cues,
+first identity CLI subprocess times out5s. No pre-CLI audio; old FORWARD shared
+that default. Underlying CLI stall unknown. Tooling separates one VM-OFF identity
+budget30s and post-setup capture clock; snapshot5s/firmware protections unchanged.
+5 real timed-subprocess tests +87 helper tests and decoder/gate check PASS. No
+firmware/build/flash/board access. Next only one bounded BACKWARD attempt via
+[current runbook](../testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md);30s failure
+means keep VM OFF/stop, no reset/retry campaign. No new hardware acceptance.
+
+**Latest approved continuation Implemented/Host-tested, hardware pending:** existing
+powered helper supports independent BACKWARD/LEFT/RIGHT + release STOP, speech/bell
+cues, generous preparation/report windows and separate recorded-motion/STOP/operator
+observations. No cue-as-release PASS or auto-resume; safe early STOP retained and
+all runtime limits/hard latches intact.87 focused powered-tooling tests PASS;
+firmware/artifacts unchanged, no build/flash/Codex hardware access. Next operator:
+[audio check and BACKWARD+release case](../testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md),
+then LEFT/RIGHT only on normal case completion; no repeated FORWARD/Hand proof.
+Retain original first fault; eligible K0 VM OFF only. Finish independent essential
+bench safety/startup/source acceptance before controlled ground Hand demo, then
+Voice. Full B2/MOTOR-STARTUP-01 OPEN. Prior review-only next action is superseded.
+
+**Latest13December: physical end-to-end motor milestone observed four times.**
+Wireless FORWARD generations1–4 have real PWM/PI, positive normalized encoder
+feedback and Monitor confirmation, corroborated by operator wheel rotation.
+Complete trial acceptance remains FAIL: operator did not release Dead-man; helper
+aborted at2s after release cue with active FORWARD. No released-input firmware STOP
+defect is established. VM timing per trial unknown; no invented procedural PASS.
+Final generation6 latched Monitor STARTUP_FAILURE440ms is distinct; preserve first
+cause, no observed K0 success. Operator reports direct FORWARD before starting that
+helper; FIRST_FAULT predates its first snapshot by12325ms, consistent with an
+outside-capture startup failure. No helper/Bridge cause or physical trigger proven.
+No new firmware fix/build or FORWARD/Hand retest.
+Next one step: existing powered-helper tooling continuation for human-friendly
+preparation/observed-release verdicts and independent BACKWARD/LEFT/RIGHT; retain
+all runtime limits and safe terminal revocation. Then combine missing powered
+direction/release cases where valid and finish independent Neutral/INVALID/loss/
+reset/recovery on secured bench. Full B2/ground/MOTOR-STARTUP-01 remain OPEN.
+[Current review](../testing/B_LITE_POWERED_MOTION_PROGRESS_REVIEW.md).
+
+**Previous input-proof checkpoint:** new cold-boot RAM XnWlcGEf shows READY/fault0,
+VALID/release proof3/3 and25 accepted reports over510ms without new counter errors.
+No READY firmware correction or Hand retest justified; old tpnov5ld remains FAIL/
+unreconstructed. Next separately started phase can use the existing first-forward
+live VM-OFF gate, unchanged firmware/USB/current physical preflight; no extra reset/
+helper/baseline campaign. [Closeout](../testing/B_LITE_READY_INPUT_COLD_BOOT_CLOSEOUT.md).
+Not full baseline/powered safety; full B2/MOTOR-STARTUP-01 remain OPEN.
+
+**Current13December hardware checkpoint:** new Bridge FLASH/MAC/FULL READBACK PASS;
+valid VM-OFF tpnov5ld still IDLE/no hard fault, five soft/resync events. Local20ms
+service/queued-byte guard class explains at least incidents3/4; other exact callers
+unrecorded.13.113s hold-free accepted-source interval still has no sampled READY:
+VALID/release proof missing, no Hand log. Next is one existing RAM input observation,
+not another helper/reset/power/Hand test or speculative firmware correction.
+[Current review](../testing/B_LITE_VM_OFF_READY_SOFT_INCIDENT_REVIEW.md). Extra470uF
+removed, VM-GND10kohm bleeder/0V recorded. Hand4/4 retained; powered motion/B2/
+MOTOR-STARTUP-01 remain BLOCKED/OPEN; prior next actions below are superseded.
+
+**13December current checkpoint:** Hand Mount V2 logical mapping Hardware4/4 PASS;
+STM32 powered deployment and historical VM-OFF baseline PASS. Stable-VM trial and
+switch failures remain preserved. Approved Bridge-only UART line-error recovery
+now Implemented/Host-tested/Bridge-built757728 bytes, SHA212efe88…7c2; Hand/STM32
+images unchanged.35 Bridge scenarios × normal/sanitizer PASS,8 unchanged output-
+gate runs and122 tooling tests PASS. New Bridge hardware pending. Use the
+[new combined manifest and Bridge-only deployment/live FORWARD runbook](../testing/B_LITE_BRIDGE_UART_RECOVERY_RETEST_RUNBOOK.md).
+No new helper/architecture, Hand retest or reset loop. Earlier Hand/boot next
+actions below are superseded. Physical UART cause remains unresolved, not claimed
+fixed. Full B2/powered safety, independent STOP/loss/reset and MOTOR-STARTUP-01 OPEN.
+
+Operator approved the strategic simplification on develop. Old bootstrap/RF-hold
+investigation, Logic Analyzer, controlled Bridge reset and repeated baseline next
+actions are canceled. Preserve all M1–M8/B1/B2 results and implementations. Use
+[B-Lite architecture](B_LITE.md), [wire3](../protocols/B_LITE.md),
+[initial software closeout](../testing/B_LITE_SOFTWARE_CLOSEOUT.md),
+[communication recovery closeout](../testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md) and
+[active operator runbook](../testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md).
+
+| Next gate | Current verification / acceptance prerequisite |
+|---|---|
+| Final rigid Hand mounting, VM-OFF | Old mounting integration/logical directions4/4 Hardware PASS preserved. Final44s/88-row raw orientation verified; Xh=−Ys,Yh=−Xs,Zh=−Zs and Neutral10/enter12/dwell120 correction Implemented/Host-tested/Hand-built770784 bytes, SHAde743027…. Operator Hand-only flash/readback/calibration and new-mount VM-OFF sensor/button/intent/four directions remain pending |
+| Powered bench safety preflight | Operator approves changed test order, not immediate VM. Fuse3A/cutoff/frame reported; type/location/coordination/current-limit details plus actual source5V/GND/decoupling/STBY/fixture/cutoff checks and powered-profile VM-OFF baseline must pass |
+| One controlled startup | Existing exact34156-byte powered artifact, cap20%, startup440ms/4s bounds unchanged; one short FORWARD attempt, reachable independent cutoff. No repeat/boost on failure; MOTOR-STARTUP-01 OPEN |
+| Real wheel direction/encoder feedback | New-mount actual wheel/sign/speed confirmation on secured unloaded bench; no ground/load inference |
+| Independent STOP and essential faults on bench | Release STOP PARTIAL, Neutral STOP NOT EXERCISED; INVALID/loss/reconnect/held/reset/recovery remain OPEN. Move the active cases from VM-OFF to the contained bench under the approved exception; do not mark missing tests PASS |
+| Ground Hand demo | Only after actual independent bench safety acceptance, source adequacy and MOTOR-STARTUP-01 resolution; no ground operation authorized by this review |
+| Voice integration | After Hand/motion safety acceptance; retained Whisper/UDP path remains future integration |
+
+First use the [final Hand-only retest](../testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md), then the [powered bench runbook](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
+The manual two-wheel encoder/assistant arrangement is canceled. No firmware safety
+mechanism, threshold, pin, gain or protocol changes; no target rebuild. Current
+powered artifact/build/source hashes verified offline; operator wrapper13/13 host
+PASS, powered hardware NOT VERIFIED. Full B2/ground acceptance and MOTOR-STARTUP-01
+remain OPEN. No board access/flash/reset/VM/commit/push by Codex; evidence preserved.
+
+---
+
+## Retained ICR roadmap snapshot — 11/12/2026 (next actions superseded)
 
 Operator approved Option B / Integrated Control Runtime. `develop` is the active
 integration branch; `feature/demo-runtime` preserves Grant/Epoch M9 at
@@ -9,11 +157,14 @@ Reduce communication/command/runtime coupling and complete the thesis model:
 | Internal stage | Scope / current verification |
 |---|---|
 | B1 Communication & Safety | **Conditional Hardware PASS — Core Hand Control (VM-OFF)**; original FAIL/BLOCKED and limitations retained in separate decision record |
-| B2 Hand Motor Integration | **Next: SOFTWARE-ONLY** Motion adapter/PI/Encoder/Motor; operator-led VM-OFF must cover missing active Bridge/STM32 reset safety before powered testing; MOTOR-STARTUP-01 OPEN |
+| B2 Hand Motor Integration | Persistent ORE repair Implemented/Host-tested/Target-built (2 STM32 targets, serial-j1; ESP images retained). Corrected STM32 Hardware NOT VERIFIED. Prior v3 flash/readbacks PASS but baselines blocked; ORE1/RXNE0 register evidence corroborates recovery loop, original trigger unknown. Next STM32-only VM-OFF flash/RX/READY gate, then RIGHT/independent STOP/loss/active resets. Full B2/powered gates and MOTOR-STARTUP-01 OPEN |
 | B3 Voice Integration | Existing PC/Whisper, English, Wi-Fi/UDP,10s confirmation, exclusive HAND/VOICE, STOP/timeout |
 | B4 Obstacle & System Integration | Real VL53L0X acquisition, preserved M8 cores, faults, integrated model |
 | B5 Final Demo & Closeout | Functional demonstration, measured experiments/evidence, technical documentation and thesis |
 
+[ORE correction closeout](../testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md), [current STM32-only retest](../testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md), [Policy C software closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md), [functional action schedules](../testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md), [historical diagnostic closeout/policy proposal](../testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md), [closed diagnostic runbook](../testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md), [communication blocker investigation](../testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md),
+[B2 targeted hardware closeout](../testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md), [remaining VM-OFF runbook](../testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md).
+[B2 software integration](ICR_B2.md), [B2 operator runbook](../testing/B2_ICR_HARDWARE_RUNBOOK.md).
 [Architecture](ICR_B1.md), [B1 software closeout](../testing/B1_ICR_SOFTWARE_CLOSEOUT.md).
 [Conditional operator decision](../testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md): pending-intent
 revocation/early LINK_TIMEOUT unexplained; RF callback recovery and exact STOP latency

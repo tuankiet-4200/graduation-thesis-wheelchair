@@ -1,0 +1,17 @@
+--- task-start/tests/test_b2_policy_retest.py
++++ tests/test_b2_policy_retest.py
+@@ -25,6 +25,14 @@
+    v=json.loads(json.dumps(self.v));v['profiles']['vmoff']['snapshot']['words']=87
+    path=Path(tmp)/'bad.json';path.write_text(json.dumps(v))
+    with self.assertRaises(AssertionError):p.load(path)
++ def test_explicit_manifest_forwarded_to_capture_and_evidence(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   root=Path(tmp);manifest=root/'candidate.json';manifest.write_text('{}\n');session=root/'session'
++   def capture(handler):
++    self.assertEqual(sys.argv[sys.argv.index('--manifest')+1],str(manifest))
++   with patch.object(sys,'argv',['b2_policy_retest','--case','baseline','--manifest',str(manifest),'--session',str(session)]),patch.object(p,'load',return_value=self.v) as load,patch.object(p.hw,'main',side_effect=capture),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')):
++    p.main();load.assert_called_once_with(manifest)
++   saved=json.loads(next(session.glob('baseline_*/operator_manifest.json')).read_text());self.assertEqual(saved['manifest_sha256'],hw.sha(manifest))
+  def test_old_running_or_stale_sample_cannot_reset(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+    out=Path(tmp);ops=[];h=p.Operator('stm32-reset',self.image)

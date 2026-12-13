@@ -1,0 +1,180 @@
+{
+  "status": "ORIENTATION MEASUREMENT PREPARATION COMPLETE; ACTUAL RAW DATA REQUIRED BEFORE FIRMWARE CHANGE",
+  "closed_utc": "2026-12-12T17:21:55.374938+00:00",
+  "branch": "develop",
+  "head_unchanged": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "mounting_id": "final_hand_mount_20261213_v2",
+  "supersedes": "All earlier mounting descriptions, including VCC toward wrist",
+  "orientation_specific_firmware_changes": false,
+  "sensor_to_hand_rotation": null,
+  "thresholds_unchanged": {
+    "Neutral_deg": 6,
+    "enter_deg": 12,
+    "dwell_ms": 120,
+    "proposed_Neutral10": "Deferred pending measured rest/direction data and hysteresis review"
+  },
+  "firmware_sources_unchanged": 454,
+  "target_build": false,
+  "hardware_access_flash_reset": false,
+  "hardware_measurements_obtained": false,
+  "old_mount_four_direction_Hardware_PASS": "Preserved, not transferred to final mounting",
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json",
+    "bytes": 50434,
+    "sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd"
+  },
+  "retained_BIN_identities": {
+    "vmoff": {
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+      "bytes": 33984,
+      "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+    },
+    "powered": {
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 34156,
+      "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+    },
+    "hand": {
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 770720,
+      "sha256": "b04278a54e459292fd43db208666a31c1be42776719051ec61e77c1645050acf"
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 756784,
+      "sha256": "fe7c2e0c7502f3dd58376ce8e0d28e28de9799e3bfcd4c8125235c3020a1a50a"
+    }
+  },
+  "reader_tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_capture_b_lite_hand.py",
+      "-v"
+    ],
+    "result": "20/20 PASS, PTY/mock I/O only",
+    "log": "docs/testing/evidence/B_LITE/hand_mount_orientation_prep_20261213_01/tool_tests_01.txt",
+    "bytes": 2843,
+    "sha256": "de9e05f6f679d5d299ea91f35bf5fbbbce66eddd4f8976077ec6a324f667186a",
+    "tested_sources": {
+      "tools/capture_b_lite_hand.py": {
+        "bytes": 16505,
+        "sha256": "993293adda73e556dfb76e625f223f0729c66282d2f0a633339e2e7417991157"
+      },
+      "tests/test_capture_b_lite_hand.py": {
+        "bytes": 11418,
+        "sha256": "fb3df21508059fd13bf1e3ae3d02de884d034772b6fd95befea5c5c3c0f6806d"
+      }
+    },
+    "resume": "Existing successful evidence verified; no code change after that test run and no unnecessary suite rerun"
+  },
+  "operator_command": "python3 -B tools/capture_b_lite_hand.py --orientation-check --port /dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0 --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2",
+  "changed_files": {
+    "tools/capture_b_lite_hand.py": {
+      "bytes": 16505,
+      "sha256": "993293adda73e556dfb76e625f223f0729c66282d2f0a633339e2e7417991157"
+    },
+    "tests/test_capture_b_lite_hand.py": {
+      "bytes": 11418,
+      "sha256": "fb3df21508059fd13bf1e3ae3d02de884d034772b6fd95befea5c5c3c0f6806d"
+    },
+    "PROJECT_STATUS.md": {
+      "bytes": 171192,
+      "sha256": "74f2bfca54fa965c33b459c49a8254d8dcfa002260dcdb2936ae61f5bc3a3393"
+    },
+    "AGENTS.md": {
+      "bytes": 12336,
+      "sha256": "78dfb36289f92410cfaf3b2cbc1e91a63756f5b0ab560017ac162d2855e0bd49"
+    },
+    "docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md": {
+      "bytes": 9749,
+      "sha256": "bedbd11d7299cbef992a76d381da38d019a505ac057955effa8881f63a03764d"
+    },
+    "docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md": {
+      "bytes": 16432,
+      "sha256": "aafa36542c64046e2546c10c12b5acdc84fa5a4f99d3684578f0b4171a44280f"
+    },
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": {
+      "bytes": 32328,
+      "sha256": "4891d695965baaedf6bd17e4009641e55005275809ad8a7baf53dca988d30ffe"
+    }
+  },
+  "commit_push": false,
+  "evidence_files": {
+    "checkpoint.json": {
+      "bytes": 80048,
+      "sha256": "c1947eb7f67a7769f51d2644be2c4976dc75c23bd0b7474186ad971cdee6143b"
+    },
+    "B_LITE_POWERED_BENCH_RUNBOOK.patch": {
+      "bytes": 2554,
+      "sha256": "2b9d4b0b9fbc4f2b8611399a1856f4feb19b6a7bb7aace803720859c50e55365"
+    },
+    "IMPLEMENTATION_ROADMAP.patch": {
+      "bytes": 1622,
+      "sha256": "7662166739c0c8150fbc9395364274b60bb5bdf491964dd5531755f7bf28390e"
+    },
+    "AGENTS.patch": {
+      "bytes": 1072,
+      "sha256": "d01bc53f9b225dc1582801b36f4e5482c5b92761e76f8a2352d3514818b8b9a7"
+    },
+    "PROJECT_STATUS.patch": {
+      "bytes": 3292,
+      "sha256": "d0ba59308670a34b0f47133a5f0fcb2a4992421755219efe6d0cba180a8f30da"
+    },
+    "local_profile_verification.json": {
+      "bytes": 1090,
+      "sha256": "0994a4c3ea5a5376f36f469c99801f1fb7d0c196ea5999bba16e81df867a056e"
+    },
+    "git_status_final.txt": {
+      "bytes": 3184,
+      "sha256": "cefbb274e7abddac4ed50b559c950e524b989ad041b6c40509b0d1c0dfe1f9e0"
+    },
+    "capture_b_lite_hand.patch": {
+      "bytes": 13256,
+      "sha256": "90ad65c7b529ab036d4bd3fbb640b85a8fb43d6898e1033fe4cdf4676df4c5bf"
+    },
+    "tool_tests_01.txt": {
+      "bytes": 2843,
+      "sha256": "de9e05f6f679d5d299ea91f35bf5fbbbce66eddd4f8976077ec6a324f667186a"
+    },
+    "test_capture_b_lite_hand.patch": {
+      "bytes": 5093,
+      "sha256": "e378e420f71c9a388f8ffaae834efa7c151958829040672e01b71fc64e5093ff"
+    },
+    "final_mounting_description.json": {
+      "bytes": 1020,
+      "sha256": "623ff1aaf5de700cfa63a32fc90a3a652e54961eff0b1588607dc6485eb5f23e"
+    },
+    "before/PROJECT_STATUS.md": {
+      "bytes": 168767,
+      "sha256": "dc60c4d17d3e534b9fc84d098281018bdf1818d4587fab4c31298f1c3610db4a"
+    },
+    "before/AGENTS.md": {
+      "bytes": 11597,
+      "sha256": "c2297a5ee9c8f987037ca47f819dbc146b1784868b3a5e592cc1b8e87441b2d1"
+    },
+    "before/tests/test_capture_b_lite_hand.py": {
+      "bytes": 6809,
+      "sha256": "fd03297e87c2ec657d7629cee5aee706db90160808a260b4269228ab73dc47d2"
+    },
+    "before/tools/capture_b_lite_hand.py": {
+      "bytes": 10761,
+      "sha256": "446bfcfb0a7b78628ba356dbcbe2b3d9013fed5572f9e4cebce5e9df1aa45d53"
+    },
+    "before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md": {
+      "bytes": 15731,
+      "sha256": "a5eec20d164b8d8463f36eefd249f27e8a5532f7925e61d2215050bf34d26c30"
+    },
+    "before/docs/architecture/IMPLEMENTATION_ROADMAP.md": {
+      "bytes": 32212,
+      "sha256": "10ee46a44933c4d3539cc9a38dc12e2d8b4a764f46f7d4f93e04a7d687a0d043"
+    }
+  }
+}

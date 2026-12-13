@@ -1,0 +1,35 @@
+--- task-start/tests/icr_motion/test_platform.c
++++ tests/icr_motion/test_platform.c
+@@ -14,6 +14,8 @@
+ static uint32_t clock_phase,clock_countdown,last_command;
+ static uint8_t *rx;
+ static bool inject_error;
++static bool uart_abort_fail,uart_rearm_fail,uart_irq_disabled;
++static unsigned uart_abort_calls,uart_clear_calls,uart_arm_calls;
+ static GPIO_PinState k0=GPIO_PIN_SET;
+ #define CHECK(x) do { ++checks;if(!(x)) { fprintf(stderr,"FAIL platform line%d:%s\n",__LINE__,#x);exit(1); } } while(0)
+ void fake_tim2_reset(void) { fake_tim2=(TIM_TypeDef){0}; }
+@@ -56,17 +58,19 @@
+ { CHECK((t->Instance==TIM2 && t->Init.Period==UINT32_MAX) || (t->Instance==TIM3 && t->Init.Period==UINT16_MAX));CHECK(c->EncoderMode==TIM_ENCODERMODE_TI12);++encoder_calls;return HAL_OK; }
+ HAL_StatusTypeDef HAL_TIM_Encoder_Start(TIM_HandleTypeDef *t,uint32_t ch)
+ { CHECK((t->Instance==TIM2 || t->Instance==TIM3) && ch==TIM_CHANNEL_ALL);return HAL_OK; }
+-void HAL_NVIC_DisableIRQ(unsigned irq) { CHECK(irq==USART2_IRQn); }
+-void HAL_NVIC_EnableIRQ(unsigned irq) { CHECK(irq==USART2_IRQn); }
++void HAL_NVIC_DisableIRQ(unsigned irq) { CHECK(irq==USART2_IRQn);uart_irq_disabled=true; }
++void HAL_NVIC_EnableIRQ(unsigned irq) { CHECK(irq==USART2_IRQn);uart_irq_disabled=false; }
+ void MX_RNG_Init(void) {}
+ HAL_StatusTypeDef HAL_RNG_GenerateRandomNumber(RNG_HandleTypeDef *p,uint32_t *v)
+ { (void)p;*v=1234;return HAL_OK; }
+ HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *p,uint8_t *v,uint16_t n)
+-{ CHECK(p==&uart && n==1);rx=v;return HAL_OK; }
++{ CHECK(p==&uart && n==1);++uart_arm_calls;if(uart_rearm_fail)return HAL_ERROR;p->ErrorCode=HAL_UART_ERROR_NONE;rx=v;return HAL_OK; }
+ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *p,uint8_t *v,uint16_t n)
+ { CHECK(p==&uart && v[0]==0 && n==ICR_FRAME_SIZE);HAL_UART_TxCpltCallback(p);return HAL_OK; }
+ HAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *p)
+-{ CHECK(p==&uart);CHECK(!(GPIOD->output&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2);return HAL_OK; }
++{ CHECK(p==&uart && uart_irq_disabled);CHECK(!(GPIOD->output&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2);++uart_abort_calls;return uart_abort_fail?HAL_ERROR:HAL_OK; }
++void fake_uart_clear_errors(UART_HandleTypeDef *p)
++{ CHECK(p==&uart && uart_irq_disabled && uart_abort_calls>uart_clear_calls);CHECK(!(GPIOD->output&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2);++uart_clear_calls; }
+ static void frame(icr_packet_t p)
+ {
+     uint8_t wire[ICR_FRAME_SIZE];size_t n=icr_frame(&p,wire);CHECK(n==sizeof wire);

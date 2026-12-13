@@ -1,0 +1,2281 @@
+{
+  "created_utc": "2026-12-12T11:45:25.992008+00:00",
+  "branch": "develop",
+  "head": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "changed_files": 354,
+  "tracked_total": 9372,
+  "tracked_modified": 18,
+  "untracked": 336,
+  "staged": [],
+  "categories": {
+    "3_project_architecture_docs": {
+      "files": 33,
+      "bytes": 2156276,
+      "tracked_modified": 5,
+      "untracked": 28
+    },
+    "1_production_source_config": {
+      "files": 18,
+      "bytes": 533020,
+      "tracked_modified": 10,
+      "untracked": 8
+    },
+    "2_reusable_test_tool_source": {
+      "files": 64,
+      "bytes": 380784,
+      "tracked_modified": 3,
+      "untracked": 61
+    },
+    "4_test_summary_verification": {
+      "files": 148,
+      "bytes": 6767945,
+      "tracked_modified": 0,
+      "untracked": 148
+    },
+    "5_manifests_hash_indexes": {
+      "files": 67,
+      "bytes": 39119117,
+      "tracked_modified": 0,
+      "untracked": 67
+    },
+    "6_raw_checkpoint_payload": {
+      "files": 24,
+      "bytes": 800560,
+      "tracked_modified": 0,
+      "untracked": 24
+    }
+  },
+  "directories": {
+    "docs/testing/evidence/B2_ICR": 205,
+    "docs/testing/evidence/B_LITE": 69,
+    "firmware/stm32_controller/ICRMotion/Inc": 2,
+    "firmware/stm32_controller/ICRMotion/Src": 2,
+    ".gitignore": 1,
+    "AGENTS.md": 1,
+    "PROJECT_STATUS.md": 1,
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": 1,
+    "docs/protocols/ICR_B1.md": 1,
+    "firmware/common/icr/icr.c": 1,
+    "firmware/common/icr/icr.h": 1,
+    "firmware/esp32_bridge/main/CMakeLists.txt": 1,
+    "firmware/esp32_components/icr/CMakeLists.txt": 1,
+    "firmware/esp32_components/icr/Kconfig": 1,
+    "firmware/esp32_hand/main/app_icr.c": 1,
+    "firmware/stm32_controller/.cproject": 1,
+    "firmware/stm32_controller/Core/Inc": 1,
+    "firmware/stm32_controller/ICR/Inc": 1,
+    "firmware/stm32_controller/ICR/Src": 1,
+    "tests/icr/Makefile": 1,
+    "tests/icr/shim/main.h": 1,
+    "tests/icr/test_stm32.c": 1,
+    "docs/architecture/B_LITE.md": 1,
+    "docs/architecture/ICR_B2.md": 1,
+    "docs/protocols/B_LITE.md": 1,
+    "docs/testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md": 1,
+    "docs/testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md": 1,
+    "docs/testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md": 1,
+    "docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md": 1,
+    "docs/testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md": 1,
+    "docs/testing/B2_ICR_HARDWARE_RUNBOOK.md": 1,
+    "docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md": 1,
+    "docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md": 1,
+    "docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md": 1,
+    "docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md": 1,
+    "docs/testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md": 1,
+    "docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md": 1,
+    "docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md": 1,
+    "docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md": 1,
+    "docs/testing/B2_ICR_UART_SESSION_SYNC_LIMITATION.md": 1,
+    "docs/testing/B2_ICR_V3_UART_STALL_INVESTIGATION.md": 1,
+    "docs/testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md": 1,
+    "docs/testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md": 1,
+    "docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md": 1,
+    "docs/testing/B_LITE_HARDWARE_RUNBOOK.md": 1,
+    "docs/testing/B_LITE_REPOSITORY_HYGIENE.md": 1,
+    "docs/testing/B_LITE_SOFTWARE_CLOSEOUT.md": 1,
+    "docs/testing/EVIDENCE_INDEX.json": 1,
+    "docs/testing/EVIDENCE_INDEX.md": 1,
+    "docs/testing/EVIDENCE_RETENTION.md": 1,
+    "firmware/common/icr/icr_lite.c": 1,
+    "firmware/esp32_bridge/main/app_b_lite.c": 1,
+    "firmware/esp32_bridge/sdkconfig.b_lite": 1,
+    "firmware/esp32_hand/sdkconfig.b_lite": 1,
+    "tests/icr/test_comm_policy.c": 1,
+    "tests/icr_lite/Makefile": 1,
+    "tests/icr_lite/test_bridge_app.c": 1,
+    "tests/icr_lite/test_hand_app.c": 1,
+    "tests/icr_lite/test_lite.c": 1,
+    "tests/icr_lite/test_platform.c": 1,
+    "tests/icr_motion/Makefile": 1,
+    "tests/icr_motion/README.md": 1,
+    "tests/icr_motion/shim/main.h": 1,
+    "tests/icr_motion/test_clock_sweep.py": 1,
+    "tests/icr_motion/test_comm_platform.c": 1,
+    "tests/icr_motion/test_fault.c": 1,
+    "tests/icr_motion/test_hardware_tool.py": 1,
+    "tests/icr_motion/test_motion.c": 1,
+    "tests/icr_motion/test_platform.c": 1,
+    "tests/icr_motion/test_uart_platform.c": 1,
+    "tests/test_b2_comm_diagnostic.py": 1,
+    "tests/test_b2_policy_retest.py": 1,
+    "tools/b2_comm_diagnostic.py": 1,
+    "tools/b2_hardware.py": 1,
+    "tools/b2_policy_retest.py": 1,
+    "tools/b2_uart_observer.py": 1,
+    "tools/build_b_lite.py": 1,
+    "tools/check_b2.py": 1,
+    "tools/evidence_inventory.py": 1,
+    "tools/verify_b2.py": 1
+  },
+  "types": {
+    ".json": 209,
+    ".py": 47,
+    ".md": 34,
+    ".c": 20,
+    ".diff": 17,
+    ".h": 7,
+    "<none>": 6,
+    ".txt": 6,
+    ".patch": 4,
+    ".b_lite": 2,
+    ".xml": 1,
+    ".sh": 1
+  },
+  "changes": [
+    {
+      "status": " M",
+      "path": ".gitignore",
+      "category": "3_project_architecture_docs",
+      "bytes": 28552
+    },
+    {
+      "status": " M",
+      "path": "AGENTS.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 10863
+    },
+    {
+      "status": " M",
+      "path": "PROJECT_STATUS.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 158184
+    },
+    {
+      "status": " M",
+      "path": "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 31976
+    },
+    {
+      "status": " M",
+      "path": "docs/protocols/ICR_B1.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 9323
+    },
+    {
+      "status": " M",
+      "path": "firmware/common/icr/icr.c",
+      "category": "1_production_source_config",
+      "bytes": 15187
+    },
+    {
+      "status": " M",
+      "path": "firmware/common/icr/icr.h",
+      "category": "1_production_source_config",
+      "bytes": 5116
+    },
+    {
+      "status": " M",
+      "path": "firmware/esp32_bridge/main/CMakeLists.txt",
+      "category": "1_production_source_config",
+      "bytes": 1767
+    },
+    {
+      "status": " M",
+      "path": "firmware/esp32_components/icr/CMakeLists.txt",
+      "category": "1_production_source_config",
+      "bytes": 274
+    },
+    {
+      "status": " M",
+      "path": "firmware/esp32_components/icr/Kconfig",
+      "category": "1_production_source_config",
+      "bytes": 484
+    },
+    {
+      "status": " M",
+      "path": "firmware/esp32_hand/main/app_icr.c",
+      "category": "1_production_source_config",
+      "bytes": 3652
+    },
+    {
+      "status": " M",
+      "path": "firmware/stm32_controller/.cproject",
+      "category": "1_production_source_config",
+      "bytes": 450806
+    },
+    {
+      "status": " M",
+      "path": "firmware/stm32_controller/Core/Inc/runtime_profile.h",
+      "category": "1_production_source_config",
+      "bytes": 1983
+    },
+    {
+      "status": " M",
+      "path": "firmware/stm32_controller/ICR/Inc/icr_stm32.h",
+      "category": "1_production_source_config",
+      "bytes": 554
+    },
+    {
+      "status": " M",
+      "path": "firmware/stm32_controller/ICR/Src/icr_stm32.c",
+      "category": "1_production_source_config",
+      "bytes": 9098
+    },
+    {
+      "status": " M",
+      "path": "tests/icr/Makefile",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3629
+    },
+    {
+      "status": " M",
+      "path": "tests/icr/shim/main.h",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1783
+    },
+    {
+      "status": " M",
+      "path": "tests/icr/test_stm32.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5945
+    },
+    {
+      "status": "??",
+      "path": "docs/architecture/B_LITE.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 3031
+    },
+    {
+      "status": "??",
+      "path": "docs/architecture/ICR_B2.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 4895
+    },
+    {
+      "status": "??",
+      "path": "docs/protocols/B_LITE.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 5811
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 12392
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 16779
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 13551
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 13042
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 11019
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_HARDWARE_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 13309
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 7991
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 6858
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 5138
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 9541
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 6913
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 8326
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 11184
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 9270
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_UART_SESSION_SYNC_LIMITATION.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 3390
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_V3_UART_STALL_INVESTIGATION.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 13909
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 10273
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 11101
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 7734
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B_LITE_HARDWARE_RUNBOOK.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 11568
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B_LITE_REPOSITORY_HYGIENE.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 4692
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/B_LITE_SOFTWARE_CLOSEOUT.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 8934
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/EVIDENCE_INDEX.json",
+      "category": "3_project_architecture_docs",
+      "bytes": 1680515
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/EVIDENCE_INDEX.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 2726
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/EVIDENCE_RETENTION.md",
+      "category": "3_project_architecture_docs",
+      "bytes": 3486
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/closeout_check.txt",
+      "category": "4_test_summary_verification",
+      "bytes": 304
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/existing_host_suites.json",
+      "category": "4_test_summary_verification",
+      "bytes": 519
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/host_results.json",
+      "category": "4_test_summary_verification",
+      "bytes": 11025
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/inventory.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 5565
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 372
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 766479
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/reproduction/analyze.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6814
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/reproduction/run_host.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2379
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/reproduction/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3352
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/reproduction/test_comm.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4507
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 133404
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/inventory.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1998
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 606
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 752478
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/reproduction/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2985
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/reproduction/validate.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6425
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/closeout_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 14120
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 739215
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/inventory.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 3177
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/layout.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3865
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/reproduction/export_layout.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2167
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/reproduction/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3044
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_DIAG/preparation_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 860
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2827
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/b2_policy_retest.py.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 8690
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1497515
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/before_B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md",
+      "category": "4_test_summary_verification",
+      "bytes": 10238
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/before_b2_policy_retest.py",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 13878
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/before_test_b2_policy_retest.py",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 4329
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/test_b2_policy_retest.py.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 8790
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/esp_flash_helper_recovery_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1348
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 786044
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/bridge_8ru0ie44/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 16804
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/bridge_selected_bi2n5982/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 18983
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/bridge_tjavtrsk/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 15018
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/extra_tests.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1700
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 27525
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/hand_419yvxjz/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 15016
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/hand_selected_kpew3zs0/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 18938
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/hand_yswygtrj/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 16784
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_rpyhmf7k/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 12865
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/host_uczlonsu/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 533
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/powered_2lyqc89r/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 34547
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/powered_v266h17f/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 25911
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/bridge/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 20670
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/closeout_check.txt",
+      "category": "4_test_summary_verification",
+      "bytes": 390
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/hand/checkpoint_00.json",
+      "category": "4_test_summary_verification",
+      "bytes": 17139
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/hand/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 22303
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/inventory.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 19745
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/operator_tests.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1580
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/powered/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35398
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1153
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1016817
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/recovery_audit.json",
+      "category": "4_test_summary_verification",
+      "bytes": 4515
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/reproduction/finalize.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6259
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/reproduction/resume.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 10086
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/reproduction/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6332
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/reused_independent_tests.json",
+      "category": "4_test_summary_verification",
+      "bytes": 14439
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/selected/bridge.json",
+      "category": "4_test_summary_verification",
+      "bytes": 20824
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/selected/hand.json",
+      "category": "4_test_summary_verification",
+      "bytes": 22457
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/selected/powered.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35553
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/selected/vmoff.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35700
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/status_during_recovery.md",
+      "category": "4_test_summary_verification",
+      "bytes": 147660
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/tests/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 8315
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/vmoff/checkpoint_00.json",
+      "category": "4_test_summary_verification",
+      "bytes": 27284
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/vmoff/failed_config_checkpoint.json",
+      "category": "4_test_summary_verification",
+      "bytes": 27083
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/vmoff/isolated_config_missing_fileVersion.xml",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 452775
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/recovery_01/vmoff/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 36663
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/reproduction/build_esp.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3464
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/reproduction/finalize_esp.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2259
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/reproduction/manifest.py",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2437
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/reproduction/run_extra.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1252
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/vmoff_ddzzbjjt/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 34509
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/vmoff_p4xmt8yd/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 25907
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/working_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 23221
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/closeout_check.txt",
+      "category": "4_test_summary_verification",
+      "bytes": 316
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/closeout_inventory.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2711
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 459
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 307404
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/reproduction/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3211
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/reproduction/validate.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8527
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/hardware_closeout_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 11749
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 40410
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final.json",
+      "category": "4_test_summary_verification",
+      "bytes": 483
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final_cleanup.json",
+      "category": "4_test_summary_verification",
+      "bytes": 491
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/hardware_extract.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3528
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 33965
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 33965
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 190681
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/regressions.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2478
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/repro_before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1178
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/check_correction.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2218
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/finalize.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2758
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/pre_commit_cleanup_order.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 11310
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/reproduce_before.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 770
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/tracked_delta.patch",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 53417
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 33927
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 33927
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/bootstrap_review_20261212_01/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1713
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/bootstrap_review_20261212_01/PROJECT_STATUS.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2104
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/bootstrap_review_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1448
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/bootstrap_review_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 4135065
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/bootstrap_review_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2432
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1161
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/PROJECT_STATUS.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2166
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/layout.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2335
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/observe_rx_once.sh",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1522
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/preparation_check.json",
+      "category": "4_test_summary_verification",
+      "bytes": 322
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 975
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 4128633
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/summarize_rx.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3144
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3055
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/hardware_closeout_20261212_01/verify.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4204
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/IMPLEMENTATION_ROADMAP.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2941
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/Makefile.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1360
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/PROJECT_STATUS.md.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2478
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/b2_policy_retest.py.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 6892
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/closeout_check.txt",
+      "category": "4_test_summary_verification",
+      "bytes": 262
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 26297
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/icr_stm32.c.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1073
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/local_verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2688
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/main.h.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 595
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/operator_helper_tests.json",
+      "category": "4_test_summary_verification",
+      "bytes": 281
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/powered/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35255
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1672
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 3797676
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/register_evidence_verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1468
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/reproduction/finalize.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5816
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/reproduction/run_stage.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 7577
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/reproduction/srdr.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 9670
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/attempt_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 5604
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/selected.json",
+      "category": "4_test_summary_verification",
+      "bytes": 121
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 968
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/test_b2_policy_retest.py.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1376
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/test_platform.c.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 2522
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/test_stm32.c.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 523
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/checkpoint_00.json",
+      "category": "4_test_summary_verification",
+      "bytes": 6940
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/selected.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1969
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 7933
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/uart_platform_final.json",
+      "category": "4_test_summary_verification",
+      "bytes": 673
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/uart_platform_initial.json",
+      "category": "4_test_summary_verification",
+      "bytes": 207
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/vmoff/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35203
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/analyze.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 7754
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/preservation_after.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 580
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1690470
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/reproduce.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 7106
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/reproduction.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2218
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v2_v3_uart_adapter.diff",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 1595
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 7802
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/bounded_comm_20261212_01/attempt_1/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 46146
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/bounded_comm_20261212_01/attempt_1/summary.json",
+      "category": "4_test_summary_verification",
+      "bytes": 6036
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/bounded_comm_20261212_01/campaign_closed.json",
+      "category": "4_test_summary_verification",
+      "bytes": 477
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_44pv6hdz/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3365
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_44pv6hdz/capture_e0rnhtkg/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 305454
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_44pv6hdz/capture_e0rnhtkg/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2423
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_44pv6hdz/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 63568
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_rv8u7sy2/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3367
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_rv8u7sy2/capture_63reiqv6/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 307090
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_rv8u7sy2/capture_63reiqv6/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2425
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/baseline_rv8u7sy2/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 63868
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/bridge_chunked_readback_slsal78g/result.json",
+      "category": "4_test_summary_verification",
+      "bytes": 379
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/flash_qfdz19rl/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2547
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/hand_flash.json",
+      "category": "4_test_summary_verification",
+      "bytes": 543
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/result.json",
+      "category": "4_test_summary_verification",
+      "bytes": 262
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_esp_yvv4layi/bridge_flash.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3496
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_esp_yvv4layi/hand_flash.json",
+      "category": "4_test_summary_verification",
+      "bytes": 4269
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_esp_yvv4layi/result.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1083
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_baseline/capture_4ibkm3yg/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 72356
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_bridge_reconnect/capture_yl8s43fk/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 72373
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_flash/flash_521s9s1f/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2538
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_forward/capture_e2latys8/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 213508
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/motion_fault_retest_k0/capture_gsadxkhr/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 72359
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/baseline_6hfxf5yl/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3350
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/baseline_6hfxf5yl/capture__fafodz6/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 306898
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/baseline_6hfxf5yl/capture__fafodz6/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2412
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/baseline_6hfxf5yl/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 63868
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/flash_w756d00z/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2523
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/rx_state_HZejaO/summary.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3405
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a1_backward/capture_b_s0oyle/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 4008
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a1_recovery_backward/capture_h81iq0t4/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 316994
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a2_left/capture_6uw35a_t/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 319885
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a3_right/capture_4e93ozxh/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 299533
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_recovery/capture_lr9inu15/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 139375
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_source_recovery/capture_vc869v2z/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 213627
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a/flash_ehrsvow5/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2507
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_baseline/capture_64i23m8b/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 105742
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_baseline/capture_h458qq2t/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 73806
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_bridge_reconnect/capture_7f7dxfoc/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 72366
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_forward/capture_6kmpzc_5/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 216526
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_forward/capture_nipdqqtz/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 105845
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/hardware/stage_a_k0_recovery/capture_ew5xre1n/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 72358
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/baseline.json",
+      "category": "4_test_summary_verification",
+      "bytes": 14784
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/communication_prv3vr6g/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 29036
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 112436
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/helper_checks.json",
+      "category": "4_test_summary_verification",
+      "bytes": 673
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/host_f7gcc2sw/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2868
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/host_final_b2.json",
+      "category": "4_test_summary_verification",
+      "bytes": 388
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 10758
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/powered_2qe_n0v9/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 32544
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/powered_km7g2tdp/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 32544
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/reproduction/finalize.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4173
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/source_changes.patch",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 51344
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_o3ul2q3g/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 32506
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_s4glq5d6/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 26636
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B2_ICR/software_20261211_01/vmoff_xm010ltt/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 32506
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_l3qxp6mw/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3398
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_l3qxp6mw/capture_f8przi3f/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 162903
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_l3qxp6mw/capture_f8przi3f/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2442
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_l3qxp6mw/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 34168
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_t2dyqbgo/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3341
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_t2dyqbgo/capture_zoxmtyx1/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1010292
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_t2dyqbgo/capture_zoxmtyx1/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2441
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/baseline_t2dyqbgo/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 208770
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/bridge_flash.json",
+      "category": "4_test_summary_verification",
+      "bytes": 8076
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/flash_4ndc3r77/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 2504
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/hand_flash.json",
+      "category": "4_test_summary_verification",
+      "bytes": 8032
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/flash_xd5hjzyn/result.json",
+      "category": "4_test_summary_verification",
+      "bytes": 434
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/forward_ds28mi7p/assessment.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3414
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/forward_ds28mi7p/capture_isgtav82/manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 55137
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/forward_ds28mi7p/capture_isgtav82/operator_events.json",
+      "category": "4_test_summary_verification",
+      "bytes": 2451
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/hardware/forward_ds28mi7p/operator_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 11966
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/bridge/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 20553
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/final_check.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1259
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 62493
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/git_diff_before.patch",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 80924
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hand/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 20506
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/01_core_initial.json",
+      "category": "4_test_summary_verification",
+      "bytes": 200
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/02_apps_initial.json",
+      "category": "4_test_summary_verification",
+      "bytes": 205
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/03_apps.json",
+      "category": "4_test_summary_verification",
+      "bytes": 205
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/04_apps.json",
+      "category": "4_test_summary_verification",
+      "bytes": 205
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/05_platform_initial.json",
+      "category": "4_test_summary_verification",
+      "bytes": 252
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/06_platform.json",
+      "category": "4_test_summary_verification",
+      "bytes": 252
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/07_tooling.json",
+      "category": "4_test_summary_verification",
+      "bytes": 567
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/08_local.json",
+      "category": "4_test_summary_verification",
+      "bytes": 965
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/09_tooling.json",
+      "category": "4_test_summary_verification",
+      "bytes": 567
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hygiene_after.json",
+      "category": "4_test_summary_verification",
+      "bytes": 66707
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hygiene_before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 3081
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hygiene_checkpoint.json",
+      "category": "4_test_summary_verification",
+      "bytes": 66382
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/hygiene_final.json",
+      "category": "4_test_summary_verification",
+      "bytes": 67275
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/operator_tooling_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 1239
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/powered/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35199
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 9320936
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/reproduction/srdr.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 9733
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5367
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/source_changes.json",
+      "category": "4_test_summary_verification",
+      "bytes": 7597
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 5344
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/selected.json",
+      "category": "4_test_summary_verification",
+      "bytes": 108
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/tests/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 9401
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/tracked_paths_before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 893190
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/vmoff/checkpoint_00.json",
+      "category": "4_test_summary_verification",
+      "bytes": 25807
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_01/vmoff/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35147
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_check.json",
+      "category": "4_test_summary_verification",
+      "bytes": 49
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 50434
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/git_diff_before.patch",
+      "category": "6_raw_checkpoint_payload",
+      "bytes": 95087
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/hardware_verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 7639
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/host/tooling_01.json",
+      "category": "4_test_summary_verification",
+      "bytes": 477
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/host/tooling_02.json",
+      "category": "4_test_summary_verification",
+      "bytes": 477
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/hygiene_final.json",
+      "category": "4_test_summary_verification",
+      "bytes": 0
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/inputs_before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 1955
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/powered/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35381
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/preservation_before.json",
+      "category": "5_manifests_hash_indexes",
+      "bytes": 7602117
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/reproduction/retained_esp.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 2810
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/reproduction/srdr.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 11965
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/reproduction/verify_evidence.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5204
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/retained_esp.json",
+      "category": "4_test_summary_verification",
+      "bytes": 5643
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/seal.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4465
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/source_changes.json",
+      "category": "4_test_summary_verification",
+      "bytes": 6174
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/srdr/attempt_01/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 8450
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/srdr/selected.json",
+      "category": "4_test_summary_verification",
+      "bytes": 122
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/checkpoint_00.json",
+      "category": "4_test_summary_verification",
+      "bytes": 11367
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/checkpoint_01.json",
+      "category": "4_test_summary_verification",
+      "bytes": 11977
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 14489
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tracked_before.json",
+      "category": "4_test_summary_verification",
+      "bytes": 893190
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/vmoff/verification.json",
+      "category": "4_test_summary_verification",
+      "bytes": 35329
+    },
+    {
+      "status": "??",
+      "path": "firmware/common/icr/icr_lite.c",
+      "category": "1_production_source_config",
+      "bytes": 11112
+    },
+    {
+      "status": "??",
+      "path": "firmware/esp32_bridge/main/app_b_lite.c",
+      "category": "1_production_source_config",
+      "bytes": 5374
+    },
+    {
+      "status": "??",
+      "path": "firmware/esp32_bridge/sdkconfig.b_lite",
+      "category": "1_production_source_config",
+      "bytes": 681
+    },
+    {
+      "status": "??",
+      "path": "firmware/esp32_hand/sdkconfig.b_lite",
+      "category": "1_production_source_config",
+      "bytes": 813
+    },
+    {
+      "status": "??",
+      "path": "firmware/stm32_controller/ICRMotion/Inc/icr_motion.h",
+      "category": "1_production_source_config",
+      "bytes": 2340
+    },
+    {
+      "status": "??",
+      "path": "firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h",
+      "category": "1_production_source_config",
+      "bytes": 3591
+    },
+    {
+      "status": "??",
+      "path": "firmware/stm32_controller/ICRMotion/Src/icr_motion.c",
+      "category": "1_production_source_config",
+      "bytes": 11305
+    },
+    {
+      "status": "??",
+      "path": "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c",
+      "category": "1_production_source_config",
+      "bytes": 8883
+    },
+    {
+      "status": "??",
+      "path": "tests/icr/test_comm_policy.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 7246
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_lite/Makefile",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5084
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_lite/test_bridge_app.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8472
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_lite/test_hand_app.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6742
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_lite/test_lite.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8983
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_lite/test_platform.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5065
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/Makefile",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 5348
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/README.md",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1389
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/shim/main.h",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1400
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_clock_sweep.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 692
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_comm_platform.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6227
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_fault.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4689
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_hardware_tool.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 1205
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_motion.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 9712
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_platform.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8246
+    },
+    {
+      "status": "??",
+      "path": "tests/icr_motion/test_uart_platform.c",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4047
+    },
+    {
+      "status": "??",
+      "path": "tests/test_b2_comm_diagnostic.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8258
+    },
+    {
+      "status": "??",
+      "path": "tests/test_b2_policy_retest.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 19679
+    },
+    {
+      "status": "??",
+      "path": "tools/b2_comm_diagnostic.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 15126
+    },
+    {
+      "status": "??",
+      "path": "tools/b2_hardware.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 8725
+    },
+    {
+      "status": "??",
+      "path": "tools/b2_policy_retest.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 21182
+    },
+    {
+      "status": "??",
+      "path": "tools/b2_uart_observer.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6528
+    },
+    {
+      "status": "??",
+      "path": "tools/build_b_lite.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 11420
+    },
+    {
+      "status": "??",
+      "path": "tools/check_b2.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 3049
+    },
+    {
+      "status": "??",
+      "path": "tools/evidence_inventory.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 4128
+    },
+    {
+      "status": "??",
+      "path": "tools/verify_b2.py",
+      "category": "2_reusable_test_tool_source",
+      "bytes": 6156
+    }
+  ],
+  "hardware_access": false,
+  "tracked_paths_unchanged": true,
+  "preservation": {
+    "inventory": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/preservation_before.json",
+    "inventory_sha256": "6fde1112c68caa406d6f44fe534fb86193e30f8cceed22877fc139d83cd2f6eb",
+    "total": 35305,
+    "unchanged": 35305,
+    "historical_evidence_unchanged": 35305,
+    "missing": [],
+    "changed": []
+  }
+}

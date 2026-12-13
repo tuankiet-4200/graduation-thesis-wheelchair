@@ -1,0 +1,46 @@
+--- before/AGENTS.md
++++ AGENTS.md
+@@ -31,21 +31,22 @@
+ 
+ ## Current approved architecture — 12/12/2026
+ 
+-13December Hand mounting correction: final rigid assembly V2 is completed, MPU
+-component-side toward frame, connector row toward fingers, VCC left/INT right
+-viewed from above with fingers up. This supersedes earlier VCC-toward-wrist/180°
+-descriptions; do not infer axes from it. Use the existing reader's44s raw orientation
+-mode under docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md first, with VM OFF
+-and Dead-man always released. No firmware mapping/threshold edit or build before
+-actual vectors support the transform. Then one justified Hand-only correction/
+-tests/build/new manifest retaining exact STM32/Bridge identities; hardware remains
+-operator-led. Old-mount4/4 PASS preserved; new mount/powered admission still pending.
++13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
++rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
++Neutral10/enter12/dwell120, all runtime protections intact. Hand-only software
++closeout and one-j1 target build PASS; corrected Hand NOT FLASHED/HARDWARE-VERIFIED.
++Read docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md and its retest runbook. New
++manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json
++retains exact STM32/Bridge candidates. Next is operator-only Hand flash/full readback,
++calibration and independent four-direction VM-OFF revalidation, then powered bench
++preflight. Do not repeat raw orientation capture or old communication/active STOP
++campaign. Preserve previous mounting4/4 PASS; no Codex board access/flash/commit/push.
+ 
+ Latest operator execution update: conditional secured wheels-off-ground powered
+ bench may precede incomplete active VM-OFF STOP/loss/reset cases. Stop the solo
+ manual-encoder/assistant arrangement. Read docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md.
+-New rigid/inverted Hand mounting must first be confirmed and revalidated VM-OFF;
+-do not change mapping/thresholds yet. Physical fuse/source/current limit/cutoff,
++Final Hand mounting correction is built; corrected-image control must first be
++revalidated VM-OFF before powered admission. Physical fuse/source/current limit/cutoff,
+ fixture/decoupling/STBY and powered-profile VM-OFF safe baseline are essential.
+ Powered motion is NOT admitted until these pass. Deferred tests remain OPEN and
+ must pass on bench before ground/full acceptance; MOTOR-STARTUP-01 OPEN. This
+@@ -63,7 +64,8 @@
+ VALID Neutral/new press remains mandatory. Hard motor/encoder/startup/capacity/
+ schema/integrity/unrecoverable driver/LINK_FAULT never auto-clear. Failed UART
+ abort/re-arm is bounded to one attempt and needs explicit repair/reset. Retain the
+-already-verified ESP images for this STM32-only policy candidate. Read
++already-verified Bridge image; the final Hand V2 manifest supersedes the older
++Hand image for its operator deployment. Retain the historical policy candidate. Read
+ docs/testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md; no old hard-fault downgrade.
+ Stop the old bootstrap/RF-hold diagnostic campaign: no analyzer, extra measurement
+ wiring, controlled Bridge reset or repeated baseline investigation. Hardware is

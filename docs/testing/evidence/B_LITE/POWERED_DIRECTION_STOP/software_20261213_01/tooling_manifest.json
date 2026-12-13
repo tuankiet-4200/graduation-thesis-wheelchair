@@ -1,0 +1,103 @@
+{
+  "kind": "TOOLING_ONLY_CONTINUATION_NOT_A_FIRMWARE_CANDIDATE",
+  "created_utc": "2026-12-13T08:25:03.203324+00:00",
+  "classification": {
+    "Implemented": true,
+    "Host-tested": true,
+    "Target-built": "No build; firmware unchanged",
+    "Hardware-verified": false
+  },
+  "firmware_manifest": "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+  "firmware_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "firmware_sources_unchanged": true,
+  "checked_firmware_source_count": 192,
+  "firmware_build_flash_reset_access": false,
+  "focused_tests": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_b_lite_powered_bench.py",
+      "-q"
+    ],
+    "exit_code": 0,
+    "tests": 87,
+    "log": "focused_tests_final.log"
+  },
+  "device_free_preflight": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "tools/b_lite_powered_bench.py",
+      "verify-preflight",
+      "--manifest",
+      "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+      "--preflight",
+      "docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json"
+    ],
+    "exit_code": 0,
+    "log": "local_checks.log"
+  },
+  "source_sha256": {
+    "tools/b_lite_powered_bench.py": "c5a8e56ef4ba1093e40e063ea784a98a48bde3e8897108f7d272e8aeb94a1bee",
+    "tests/test_b_lite_powered_bench.py": "c058d3e98dbbe7d60ec991f646e0c0a03348fe2f49d4e6141e1ca02b523ee305",
+    "docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md": "edb1e90d559bec411254c9f4a9ec97446c67195ff84cff916ac3223129160111",
+    "docs/testing/B_LITE_POWERED_DIRECTION_STOP_SOFTWARE_CLOSEOUT.md": "91107056c2e23eee260677a1b26b1a842aee981f53657194d23a685f610defc2",
+    "docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json": "de7356fd16401cfac5c4f58a87e6b35777f9aa0ca670cc3dca94c524df60c0b3"
+  },
+  "retained_runtime_limits": {
+    "snapshot_schema": "v3/88words/352bytes",
+    "wire": 3,
+    "startup_monitor_ms": 440,
+    "request_max_ms": 4000,
+    "duty_cap_permille": 200
+  },
+  "operator_windows_s": {
+    "VM_switch_Enter": 60,
+    "Neutral_press": 30,
+    "Neutral_minimum_prepare": 5,
+    "gesture": 15,
+    "post_STOP_report": 60
+  },
+  "active_host_observation_abort_ms": 3000,
+  "hardware_acceptance": "Pending actual operator trials and offline review; cue/host acknowledgement alone never proves physical release or VM timing",
+  "files": {
+    "helper_after.py": {
+      "bytes": 44646,
+      "sha256": "c5a8e56ef4ba1093e40e063ea784a98a48bde3e8897108f7d272e8aeb94a1bee"
+    },
+    "before.json": {
+      "bytes": 26236,
+      "sha256": "7a3b60e0c73f204834b058654f4e4e6ba7ddfb66d844f87c6fe54e549d6232e2"
+    },
+    "focused_tests_final.log": {
+      "bytes": 98,
+      "sha256": "9254a95d926d2d753870db6db5c6454c50c20893977fd3cd0cf04ec464cc5f3d"
+    },
+    "local_checks.log": {
+      "bytes": 132,
+      "sha256": "a069d23a9ea5c948d5b03cc720484e9732a8c7212ac929a320fb6acc94d26ddc"
+    },
+    "focused_tests.log": {
+      "bytes": 98,
+      "sha256": "94625dad0dede3e376beaa16fb8573c8eb45ed986d418bd5f8ae6ed68588204f"
+    },
+    "test_result.json": {
+      "bytes": 400,
+      "sha256": "c9f4213b09d2b9f01d55758f2a3f521e5990a65fe7e51372fe619f0b2b1147eb"
+    },
+    "helper_before.py": {
+      "bytes": 32113,
+      "sha256": "c30ed382c795cb4feec97130a8a31c6ea3d13c1a2ac2fe7aa49bb0d07b25a0ed"
+    },
+    "helper_changes.diff": {
+      "bytes": 31923,
+      "sha256": "d18e2228cbde320022191e401a249c9f0cb4cc2467cb18d46e89f41a36443725"
+    }
+  }
+}

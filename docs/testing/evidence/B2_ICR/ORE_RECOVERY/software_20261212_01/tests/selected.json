@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "regression_commands": [
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-B",
+        "-C",
+        "tests/icr",
+        "test",
+        "sanitize",
+        "policy",
+        "policy_sanitize"
+      ],
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/01_icr.txt",
+      "started_utc": "2026-12-12T06:54:26.943412+00:00",
+      "exit_code": 0,
+      "sha256": "6c9e43b659184fd8179252e15fce83d0b185014bc24633b9645a453a4fe3efa1",
+      "ended_utc": "2026-12-12T06:54:32.875567+00:00"
+    },
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-B",
+        "-C",
+        "tests/icr_motion",
+        "test",
+        "platform",
+        "sanitize",
+        "platform_sanitize",
+        "comm",
+        "comm_sanitize",
+        "uart",
+        "uart_sanitize",
+        "fault",
+        "fault_sanitize"
+      ],
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/02_b2.txt",
+      "started_utc": "2026-12-12T06:54:32.875893+00:00",
+      "exit_code": 0,
+      "sha256": "e801f29795b7704117cadfb87513df678aa77e5c272138db11ca3cb9b05fc0de",
+      "ended_utc": "2026-12-12T06:55:01.067798+00:00"
+    }
+  ],
+  "attempt_history": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/tests/verification.json",
+  "new_uart_final": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/uart_platform_final.json",
+  "srdr": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/attempt_01/verification.json",
+  "tooling": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/operator_helper_tests.json",
+  "coverage_note": "Only test_uart_platform.c changed after the full stage, adding queued/partial discard assertions; its entire normal+sanitized 2-profile suite was rerun and supersedes the earlier unit runs. Production inputs and other tests are unchanged. Failed scaffolding/initial test attempts remain preserved."
+}

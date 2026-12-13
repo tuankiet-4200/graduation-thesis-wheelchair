@@ -1,0 +1,40 @@
+{
+  "status": "STOP: Fresh progressing raw IMU logs not established; no tilt, no retry",
+  "error": "Fresh progressing raw IMU logs not established; no tilt, no retry",
+  "elapsed_s": 6.021743792000052,
+  "rows": [],
+  "imu_rows": [],
+  "events": [
+    {
+      "host_utc": "2026-12-12T18:16:27.826040+00:00",
+      "elapsed_s": 2.087399479933083e-05,
+      "text": "NEUTRAL: comfortable resting wrist, fingers facing forward; Dead-man RELEASED throughout. No K0/reset/recalibration."
+    }
+  ],
+  "orientation_requested": true,
+  "button_check_requested": false,
+  "button_cue_sent": false,
+  "observations": {
+    "state": {},
+    "reason": {},
+    "cal": {},
+    "need_neutral": {},
+    "raw": {},
+    "db": {},
+    "why_name": {},
+    "q": {},
+    "intent": {},
+    "NOT_RELEASED_from_diag": {}
+  },
+  "serial_bytes_written": 0,
+  "reset_requested": false,
+  "modem_control_writes": 0,
+  "modem_after_open": 6,
+  "modem_after_config": 6,
+  "limitations": [
+    "No DTR/RTS write ioctls; kernel/USB first-open/last-close pulses cannot be excluded by software.",
+    "No live MAC verification. No GPIO or wire flags are measured directly; console diagnostics only.",
+    "VALID/ENABLE not logged as packet bits; sensor-acquisition freshness cannot be reconstructed exactly.",
+    "500ms/200ms logging cannot measure20ms debounce timing. Host receipt timestamps are not target event timestamps."
+  ]
+}

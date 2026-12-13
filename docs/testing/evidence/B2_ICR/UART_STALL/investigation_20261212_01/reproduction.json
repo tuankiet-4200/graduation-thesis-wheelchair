@@ -1,0 +1,61 @@
+{
+  "status": "CONDITIONAL HOST REPRODUCTION PASS",
+  "assumed_initial_state": "SR ORE=1, RXNE=0, no new input; RxState READY then Receive_IT",
+  "hardware_evidence": false,
+  "limitations": "Executes exact extracted HAL error branch and adapter repair/callback. Register model only; DMA, normal RX, NVIC scheduling and physical wall-clock rate NOT modeled. This state was NOT recorded on target. Receive-data helper is unreachable and asserts by aborting if called.",
+  "HAL_sha256": "a74ed3a9a13a4fcbaada9e6f88f7d4fcabe2a75852a6ce4c09f8d4314a2e851a",
+  "commands": [
+    {
+      "label": "v2",
+      "operation": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v2_conditional.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v2_conditional"
+      ],
+      "exit_code": 0,
+      "log": "v2_compile.txt"
+    },
+    {
+      "label": "v2",
+      "operation": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v2_conditional"
+      ],
+      "exit_code": 0,
+      "log": "v2_run.txt"
+    },
+    {
+      "label": "v3",
+      "operation": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v3_conditional.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v3_conditional"
+      ],
+      "exit_code": 0,
+      "log": "v3_compile.txt"
+    },
+    {
+      "label": "v3",
+      "operation": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/UART_STALL/investigation_20261212_01/v3_conditional"
+      ],
+      "exit_code": 0,
+      "log": "v3_run.txt"
+    }
+  ]
+}

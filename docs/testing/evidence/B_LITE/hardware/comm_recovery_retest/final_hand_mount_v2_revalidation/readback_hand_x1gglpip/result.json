@@ -1,0 +1,41 @@
+{
+  "status": "PRIOR WRITE PASS; READBACK INCOMPLETE",
+  "mode": "hand-readback-resume",
+  "manifest_sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204",
+  "VM": "OFF",
+  "write_performed": false,
+  "erase_performed": false,
+  "write_status": "PASS (verified prior write)",
+  "readback_status": "INCOMPLETE",
+  "write_evidence": {
+    "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_",
+    "result_sha256": "c66df34231fa573a5ee8a1111245c84fe19b401e7d0bbc73abd0ebc2ff2bf5c9",
+    "hand_flash_sha256": "16b0ca82a59baf3b2b1c8f06700798ee7b25bbb09643e6605c6fc9e1fcdaf04d",
+    "write_log_sha256": "a5f2bdf984a2c50ae282f349159cd08a473ee3954ab992d742334a3500a318e4",
+    "write_record_index": 1,
+    "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "mac": "38:18:2b:2e:e9:d4",
+    "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+  },
+  "full_readbacks": {
+    "0x1000": {
+      "file": "hand_0x1000_readback.bin",
+      "bytes": 25984,
+      "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc",
+      "status": "FULL READBACK PASS"
+    },
+    "0x8000": {
+      "file": "hand_0x8000_readback.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "status": "FULL READBACK PASS"
+    }
+  },
+  "live_hand_mac_verified": true,
+  "esp_baud": 38400,
+  "esp_timeout_s": 300,
+  "esp_read_chunk": 32768,
+  "completed_esp": [],
+  "error": "Hand read command failed (2); stop, no retry",
+  "scope": "No flash/erase/STM32/Bridge operation in this session. Prior write and present full readback are distinct. Esptool connection/read may reset Hand; recalibrate Neutral8s after final read."
+}

@@ -34,6 +34,8 @@ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *u,uint8_t *data,uint1
 { CHECK(u==&uart && n==ICR_FRAME_SIZE && data[0]==0 && data[n-1]==0);HAL_UART_TxCpltCallback(u);return HAL_OK; }
 HAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *u)
 { CHECK(u==&uart);return HAL_OK; }
+void fake_uart_clear_errors(UART_HandleTypeDef *u)
+{ CHECK(u==&uart && !stby_high); }
 static void byte(uint8_t v) { CHECK(receive && !mask);*receive=v;HAL_UART_RxCpltCallback(&uart); }
 static void frame(icr_packet_t p)
 {

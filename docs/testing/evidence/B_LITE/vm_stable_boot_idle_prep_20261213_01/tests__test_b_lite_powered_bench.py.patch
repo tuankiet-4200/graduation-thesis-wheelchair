@@ -1,0 +1,96 @@
+--- tests/test_b_lite_powered_bench.py before this task
++++ tests/test_b_lite_powered_bench.py after this task
+@@ -420,4 +420,93 @@
+         self.assertFalse(result['VM_switch_check_pass']['motion_during_check'])
+         self.assertEqual(result['VM_switch_check_pass']['delta']['starts'],0)
+ 
++class IdleVMOnTests(unittest.TestCase):
++    e=Tests.e
++    @classmethod
++    def setUpClass(cls):
++        v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.out=Path(self.tmp.name)
++        redir=contextlib.redirect_stdout(io.StringIO());redir.__enter__();self.addCleanup(redir.__exit__,None,None,None)
++        self.c=p.IdleVMOn(self.image)
++    def send(self,t,**changes):
++        return self.c(self.e(t,**changes),self.out,lambda _:self.fail('Observer must not issue device commands'))
++    def no_motion_cues(self):
++        self.assertFalse(any(e['cue'] in ['k0','press','direction','enable_VM'] for e in self.c.op.events))
++    def test_ten_seconds_ready_source_and_inhibition_only(self):
++        for t in [0,2,9.9]:self.send(t)
++        self.assertIsNone(self.c.check_pass);self.assertIs(self.send(10),False)
++        self.assertEqual(self.c.phase,'DONE');self.no_motion_cues()
++        proof=json.loads((self.out/'VM_idle_check.json').read_text())
++        self.assertFalse(proof['motion_during_check']);self.assertFalse(proof['VM_voltage_measured_by_helper'])
++        self.assertEqual(proof['delta']['starts'],0);self.assertEqual(proof['delta']['generation'],0)
++    def test_initial_idle_wait_and_late_ready_without_press(self):
++        self.send(0,icr_state=0);self.send(29,icr_state=0);self.send(30)
++        self.assertIs(self.send(40),False);self.no_motion_cues()
++    def test_initial_communication_hold_may_resync_without_K0(self):
++        self.send(0,icr_state=0,comm_hold=1)
++        self.send(2,comm_resyncs=1)
++        self.assertIs(self.send(12,comm_resyncs=1),False);self.no_motion_cues()
++    def test_any_hard_fault_stops_without_K0_even_with_source_progress(self):
++        for fault in [1,2,3,4]:
++            self.c=p.IdleVMOn(self.image)
++            with self.subTest(fault=fault),self.assertRaisesRegex(RuntimeError,'Idle fault'):
++                self.send(0,icr_fault=fault,icr_state=3)
++            self.no_motion_cues();self.assertIsNone(self.c.check_pass)
++        self.c=p.IdleVMOn(self.image)
++        with self.assertRaisesRegex(RuntimeError,'Idle fault'):self.send(0,faults=8)
++    def test_new_incidents_or_session_change_never_retry(self):
++        for edit in [dict(session_lo=3),dict(recoveries=1),dict(comm_soft=1),dict(comm_hard=1),dict(uart_errors=1),dict(parse_errors=1),dict(overflows=1)]:
++            self.c=p.IdleVMOn(self.image);self.send(0)
++            with self.subTest(edit=edit),self.assertRaises(RuntimeError):self.send(1,**edit)
++            self.assertIsNone(self.c.check_pass);self.no_motion_cues()
++    def test_unsafe_output_or_intent_never_accepted(self):
++        for edit in [dict(stby=1),dict(ccr1=1),dict(ccr2=1),dict(pi_enabled_mask=3),dict(duty_right=1),dict(duty_left=1),dict(drive_permit=1),dict(authorized=1),dict(output_inhibited=0),dict(intent=1),dict(command=1),dict(starts=1),dict(generation=1)]:
++            self.c=p.IdleVMOn(self.image)
++            with self.subTest(edit=edit),self.assertRaises(RuntimeError):self.send(0,**edit)
++            self.assertIsNone(self.c.check_pass);self.no_motion_cues()
++    def test_ready_lost_no_restart_of_observation(self):
++        for edit in [dict(icr_state=0),dict(comm_hold=1),dict(comm_resyncs=1),dict(stationary_ms=0)]:
++            self.c=p.IdleVMOn(self.image);self.send(0)
++            with self.subTest(edit=edit),self.assertRaises(RuntimeError):self.send(1,**edit)
++    def test_no_source_progress_or_runtime_reset_cannot_pass(self):
++        for edit in [dict(sequence=0),dict(rx_bytes=0),dict(tick=0,sample_id=0)]:
++            self.c=p.IdleVMOn(self.image);self.send(1)
++            with self.subTest(edit=edit),self.assertRaises(RuntimeError):self.send(11,**edit)
++    def test_ready_timeout_and_bad_profile_feedback_fail(self):
++        self.send(0,icr_state=0)
++        with self.assertRaisesRegex(RuntimeError,'window expired'):self.send(30.1,icr_state=0)
++        for edit in [dict(profile=1),dict(version=0),dict(initialized=0),dict(feedback_valid=0)]:
++            self.c=p.IdleVMOn(self.image)
++            with self.subTest(edit=edit),self.assertRaises(RuntimeError):self.send(0,**edit)
++    def test_cli_incompatible_attestations_rejected_before_device(self):
++        cases=[['idle-vm-on'],['idle-vm-on','--vm-off-confirmed'],['idle-vm-on','--vm-on-confirmed','--vm-off-confirmed'],['idle-vm-on','--vm-on-confirmed','--then-forward'],['idle-vm-on','--vm-on-confirmed','--vm-on-window','60'],['baseline-vm-off','--vm-on-confirmed']]
++        for args in cases:
++            with self.subTest(args=args),patch.object(sys,'argv',['bench',*args,'--preflight','MOCK']),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()):
++                with self.assertRaises(SystemExit):p.main()
++                device.assert_not_called()
++        with patch.object(sys,'argv',['bench','idle-vm-on','--vm-on-confirmed']),patch.object(p.hw,'main') as device,contextlib.redirect_stderr(io.StringIO()):
++            with self.assertRaises(SystemExit):p.main()
++            device.assert_not_called()
++    def test_cli_reuses_capture_and_separates_idle_proof_from_baseline_motion(self):
++        def capture(c):
++            self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'50')
++            self.assertEqual(sys.argv[sys.argv.index('--phase')+1],'powered')
++            self.assertIn('--capture',sys.argv)
++            self.assertFalse(any(x in sys.argv for x in ['--flash','-rst','-d']))
++            out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
++            for t in [0,5,10]:c(self.e(t),out,None)
++        with patch.object(sys,'argv',['bench','idle-vm-on','--vm-on-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(p.hw,'main',side_effect=capture):p.main()
++        rec=json.loads(next(self.out.glob('idle-vm-on_*/operator_result.json')).read_text())
++        self.assertIsNone(rec['error']);self.assertTrue(rec['VM_idle_check_pass'])
++        self.assertIsNone(rec['VM_switch_check_pass']);self.assertFalse(rec['baseline_gate_pass']);self.assertFalse(rec['trial_sequence_complete'])
++        self.assertFalse(any(e['cue'] in ['press','direction','k0'] for e in rec['events']))
++    def test_incomplete_or_failed_capture_preserves_evidence_not_PASS(self):
++        for side_effect in [lambda c:None,RuntimeError('mock transport failure')]:
++            with self.subTest(side_effect=side_effect),patch.object(sys,'argv',['bench','idle-vm-on','--vm-on-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(p.hw,'main',side_effect=side_effect):
++                with self.assertRaises(SystemExit):p.main()
++        for file in self.out.glob('idle-vm-on_*/operator_result.json'):
++            rec=json.loads(file.read_text());self.assertIsNotNone(rec['error']);self.assertIsNone(rec['VM_idle_check_pass'])
++            self.assertTrue((file.parent/'operator_manifest.json').exists())
++
+ if __name__=='__main__':unittest.main()

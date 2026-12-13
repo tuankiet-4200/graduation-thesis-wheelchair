@@ -1,0 +1,58 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "source \"$1/export.sh\" >/dev/null && shift && exec python -m esptool \"$@\"",
+      "b2-policy-operator",
+      "/home/kietnt/esp/esp-idf",
+      "--chip",
+      "esp32",
+      "--port",
+      "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "--baud",
+      "57600",
+      "read_mac"
+    ],
+    "at_utc": "2026-12-12T19:04:32.051196+00:00",
+    "elapsed_s": 2.7708704940014286,
+    "timeout_s": 300,
+    "exit_code": 0,
+    "log": "hand_0.txt",
+    "sha256": "90f2b7e9bc60ebd44fd71de9fccc19568e03ed7b3d3cc126467b7bfe8c7b5425"
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "source \"$1/export.sh\" >/dev/null && shift && exec python -m esptool \"$@\"",
+      "b2-policy-operator",
+      "/home/kietnt/esp/esp-idf",
+      "--chip",
+      "esp32",
+      "--port",
+      "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "--baud",
+      "57600",
+      "write_flash",
+      "--flash_mode",
+      "dio",
+      "--flash_size",
+      "2MB",
+      "--flash_freq",
+      "40m",
+      "0x1000",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/bootloader__bootloader.bin",
+      "0x8000",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/partition_table__partition-table.bin",
+      "0x10000",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.bin"
+    ],
+    "at_utc": "2026-12-12T19:04:34.822425+00:00",
+    "elapsed_s": 30.29044555499422,
+    "timeout_s": 300,
+    "exit_code": 2,
+    "log": "hand_1.txt",
+    "sha256": "7c26a17e92b9e09cb1f26a620862d4c78c20a54a3b3bcc74cf2a2cacd3337ab6"
+  }
+]

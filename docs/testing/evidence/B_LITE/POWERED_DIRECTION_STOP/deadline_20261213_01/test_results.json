@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-12-13T08:41:48.657063+00:00",
+  "runs": [
+    {
+      "name": "deadline_tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_b2_hardware_deadlines.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "deadline_tests.log"
+    },
+    {
+      "name": "powered_helper_tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_b_lite_powered_bench.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": "powered_helper_tests.log"
+    },
+    {
+      "name": "decoder_gate_check",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "tests/icr_motion/test_hardware_tool.py"
+      ],
+      "exit_code": 0,
+      "log": "decoder_gate_check.log"
+    }
+  ],
+  "scope": "Host tooling only; no real programmer, MCU, speaker or firmware build"
+}

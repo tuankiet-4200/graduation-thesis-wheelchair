@@ -1,0 +1,34 @@
+--- before/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -10,17 +10,20 @@
+ 
+ | Next gate | Current verification / acceptance prerequisite |
+ |---|---|
+-| B-Lite Hand→Bridge→STM32 | Initial3board flash/full readback PASS, communication/READY observed76557ms in one90s window; directions NOT EXERCISED. New automatic communication recovery policy Implemented/normal+san PASS/2 STM32 builds PASS serial-j1; NOT flashed/hardware-verified. Retain verified ESP images; wire3/snapshotv3/88words unchanged |
+-| VM-OFF acceptance | Operator verifies new manifest, flashes STM32 VM-OFF only, immediately runs one102s baseline/four independent direction cycles, then independent STOP/INVALID/loss/no-auto-resume/held/reset/recovery.15s explicit recovery window for hard faults; transient communication needs no K0. No analyzer/extra wiring. Absent RX/new hard driver fault stops hardware phase; earlier physical TRANSPORT2 cause remains unresolved |
+-| Powered secured bench | BLOCKED until mandatory VM-OFF safety/active reset evidence and power-cut/physical prerequisites. Preserve startup440ms, PWM/PI/encoder/Monitor gates; resolve MOTOR-STARTUP-01 with actual data |
+-| Controlled ground Hand demo | After powered bench acceptance; actual movement/STOP evidence |
+-| Voice | Retained PC Whisper→Bridge UDP, exclusive Hand/Voice and confirmation; integrate only after Hand/motion safety gate, not implemented in this candidate |
+-| Remaining monitoring/thesis | Reuse M8 real sensor/monitoring cores within approved thesis scope after necessary integration gates; no B3/powered work executed in this software task |
+-
+-Full B2/powered acceptance and MOTOR-STARTUP-01 remain OPEN. Old hardware PASS scope
+-does not transfer to materially changed runtime behavior. Resource-bounded builds,
+-exact identities, preserved history and [evidence policy](../testing/EVIDENCE_RETENTION.md)
+-support rollback without deleting/untracking existing work. No commit/push.
++| Final rigid Hand mounting, VM-OFF | Old mounting integration/logical directions4/4 Hardware PASS preserved. New orientation may be inverted; await confirmation, recalibrate actual Neutral, verify sensor/classifier/button/intent and all four directions anew. Neutral6°/enter12°/dwell120ms unchanged; no threshold change yet |
++| Powered bench safety preflight | Operator approves changed test order, not immediate VM. Fuse3A/cutoff/frame reported; type/location/coordination/current-limit details plus actual source5V/GND/decoupling/STBY/fixture/cutoff checks and powered-profile VM-OFF baseline must pass |
++| One controlled startup | Existing exact34156-byte powered artifact, cap20%, startup440ms/4s bounds unchanged; one short FORWARD attempt, reachable independent cutoff. No repeat/boost on failure; MOTOR-STARTUP-01 OPEN |
++| Real wheel direction/encoder feedback | New-mount actual wheel/sign/speed confirmation on secured unloaded bench; no ground/load inference |
++| Independent STOP and essential faults on bench | Release STOP PARTIAL, Neutral STOP NOT EXERCISED; INVALID/loss/reconnect/held/reset/recovery remain OPEN. Move the active cases from VM-OFF to the contained bench under the approved exception; do not mark missing tests PASS |
++| Ground Hand demo | Only after actual independent bench safety acceptance, source adequacy and MOTOR-STARTUP-01 resolution; no ground operation authorized by this review |
++| Voice integration | After Hand/motion safety acceptance; retained Whisper/UDP path remains future integration |
++
++Use the [powered bench runbook](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
++The manual two-wheel encoder/assistant arrangement is canceled. No firmware safety
++mechanism, threshold, pin, gain or protocol changes; no target rebuild. Current
++powered artifact/build/source hashes verified offline; operator wrapper13/13 host
++PASS, powered hardware NOT VERIFIED. Full B2/ground acceptance and MOTOR-STARTUP-01
++remain OPEN. No board access/flash/reset/VM/commit/push by Codex; evidence preserved.
+ 
+ ---
+ 

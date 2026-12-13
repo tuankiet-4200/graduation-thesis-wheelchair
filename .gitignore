@@ -1,4 +1,43 @@
 # Python
+# Generated evidence stays at its original path; metadata/scripts remain reviewable.
+# This does not untrack historical files. See docs/testing/EVIDENCE_RETENTION.md.
+/docs/testing/evidence/**/work/
+/docs/testing/evidence/**/serial_bin/
+/docs/testing/evidence/**/software_stage.lock
+/docs/testing/evidence/**/artifacts/
+/docs/testing/evidence/**/before/
+/docs/testing/evidence/**/after/
+/docs/testing/evidence/**/source_snapshot/
+/docs/testing/evidence/**/source_snapshot_v2/
+/docs/testing/evidence/**/documents_before/
+/docs/testing/evidence/**/documents_after/
+/docs/testing/evidence/**/*.txt
+/docs/testing/evidence/**/*.log
+/docs/testing/evidence/**/*.jsonl
+/docs/testing/evidence/**/*.raw
+/docs/testing/evidence/**/*.sr
+/docs/testing/evidence/**/*.vcd
+/docs/testing/evidence/**/*.csv
+/docs/testing/evidence/**/*.o
+/docs/testing/evidence/**/*.d
+/docs/testing/evidence/**/*.su
+/docs/testing/evidence/**/*.cyclo
+/docs/testing/evidence/**/v?_conditional*
+/docs/testing/evidence/**/srdr/*.c
+/docs/testing/evidence/**/srdr/attempt_*/*.c
+/docs/testing/evidence/**/srdr/**/old_normal
+/docs/testing/evidence/**/srdr/**/old_sanitize
+/docs/testing/evidence/**/srdr/**/corrected_normal
+/docs/testing/evidence/**/srdr/**/corrected_sanitize
+/docs/testing/evidence/**/srdr/**/lite_normal
+/docs/testing/evidence/**/srdr/**/lite_sanitize
+/docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/host_comm_normal
+/docs/testing/evidence/B2_ICR/COMM_BLOCKER/investigation_20261212_01/host_comm_asan_ubsan
+/tests/**/core
+/tests/**/core.[0-9]*
+!/docs/testing/evidence/**/closeout_check.txt
+!/docs/testing/evidence/**/final_check*.txt
+
 __pycache__/
 .venv/
 *.pyc
@@ -325,3 +364,6 @@ __MACOSX/
 
 # Local durable B1 payload (inventory and verifier remain tracked).
 /archives/b1_icr_checkpoint_20261211/b1_evidence_firmware.tar.gz
+
+# Local M9.1 payload; tracked inventory/verifier document restoration.
+/archives/m9_1_hand_bench_20261213/m9_1_evidence_firmware.tar.gz

@@ -122,3 +122,19 @@ loop, safety between bytes/frames and before logical sink publication. STM32
 transport errors abort/rearm RX in main, fault remains latched. No global RX-clean
 barrier, Atomic Closure or Work Budget. PWM never started; PD2 driven LOW.
 B1 does not exercise M7/M8 adapters or synthesize obstacle CLEAR.
+
+## Approved B2 STM32 isolated-frame policy C (software candidate)
+
+Wire v2 and all10/20/40/120/160/200ms limits are unchanged. The approved implementation
+is documented in [policy closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md).
+STM32 classifies bounded COBS/length/CRC/partial-frame rejection separately from
+capacity/internal/valid-CRC schema failures. One recoverable frame causes immediate
+output inhibit, intent revocation and one session renewal; no frame contents are
+admitted. Source resynchronization is separate from motion requalification.
+The pre-error last_rx/beacon deadlines remain enforced across STOP/HELLO/session
+changes until new valid source proof. With no prior proof, resync is bounded by200ms.
+A second error before resync and all hard classes still latch; old faults never
+clear/downgrade. Fresh current-session reports (including INVALID) can resync link,
+never restart motion. Release/VALID Neutral/new press remains mandatory. RF and
+Bridge's hard-error policy are unchanged; historical B1 binaries/evidence retain
+their original behavior. Candidate is not hardware-verified by this document.

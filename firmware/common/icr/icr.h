@@ -4,6 +4,14 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "momentary_button.h"
+#ifndef ICR_LITE
+#define ICR_LITE 0
+#endif
+#if ICR_LITE
+#define ICR_WIRE_VERSION 3u
+#else
+#define ICR_WIRE_VERSION 2u
+#endif
 #define ICR_RAW_SIZE 46u
 #define ICR_FRAME_SIZE 49u
 #define ICR_PERIOD_MS 20u
@@ -20,7 +28,7 @@
 enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT };
 enum { ICR_HAND=1, ICR_BRIDGE, ICR_STM32, ICR_VOICE };
 enum { ICR_IDLE, ICR_READY, ICR_RUNNING, ICR_FAULT };
-enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED };
+enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED, ICR_MOTION };
 typedef struct {
     uint64_t session, bridge, hand;
     uint32_t seq, intent, beacon;
@@ -29,24 +37,48 @@ typedef struct {
 } icr_packet_t;
 bool icr_encode(const icr_packet_t *p,uint8_t raw[ICR_RAW_SIZE]);
 bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p);
+int icr_decode_result(const uint8_t *raw,size_t n,icr_packet_t *p);
 size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE]);
 typedef struct {
     uint8_t encoded[ICR_RAW_SIZE+1]; size_t used;
     uint32_t last_ms, rejected, packets; bool collecting;
 } icr_parser_t;
-/* -1 malformed/lost partial, 0 no complete frame, 1 validated frame. */
+/* Negative results classify discarded frames; none admits packet contents.
+ * Capacity/internal and valid-CRC schema failures are always hard faults. */
+enum { ICR_PARSE_COBS=-1, ICR_PARSE_LENGTH=-2, ICR_PARSE_CRC=-3,
+       ICR_PARSE_PARTIAL=-4, ICR_PARSE_CAPACITY=-5, ICR_PARSE_SCHEMA=-6,
+       ICR_PARSE_INTERNAL=-7 };
 int icr_parse(icr_parser_t *p,uint8_t byte,uint32_t at,icr_packet_t *out);
 int icr_expire(icr_parser_t *p,uint32_t now);
+bool icr_parse_recoverable(int result);
 typedef struct {
     uint64_t session, bridge, hand;
     uint32_t seq, intent, floor, last_rx, beacon;
     uint32_t accepted, rejected, stops, starts;
     uint8_t state, fault, selected, command;
     bool have_seq, have_rx, released, authorized, output_inhibited;
+    /* A frame incident revokes authority but retains its original source proof.
+     * STOP/HELLO/session changes must not erase this deadline. */
+    bool comm_hold, comm_saved_rx;
+    uint32_t comm_since, comm_rx, comm_beacon;
+    uint32_t comm_soft, comm_resyncs, comm_hard;
+#if ICR_LITE
+    bool source_released; /* Latest fresh VALID/Neutral/debounced-release report. */
+    bool comm_incident; /* Count/revoke once until genuine fresh-source resync. */
+#endif
 } icr_runtime_t;
 void icr_init(icr_runtime_t *r,uint64_t seed);
 void icr_tick(icr_runtime_t *r,uint32_t now);
 void icr_fault(icr_runtime_t *r,uint8_t reason);
+#if ICR_LITE
+/* Recoverable loss rejects/revokes, never clears a hard latch or authorizes. */
+void icr_comm_interrupt(icr_runtime_t *r,uint32_t now);
+#endif
+/* STM32 UART policy only. Bridge keeps its existing hard-error handler. */
+void icr_frame_error(icr_runtime_t *r,int result,uint32_t now);
+/* Local downstream completion/stop: renew session, revoke intent, never resume.
+ * Does not fabricate a received Hand/Bridge packet. B1/ESP behavior unchanged. */
+void icr_stop_local(icr_runtime_t *r);
 void icr_mode(icr_runtime_t *r,uint8_t source);
 bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now);
 bool icr_recover(icr_runtime_t *r,bool new_press,bool transport_ok,uint32_t now);
@@ -59,6 +91,9 @@ typedef struct {
     uint8_t command;
     bool connected, qualified, active, moved, stop_pending, sent;
     uint8_t reason; /* Diagnostic only: ICR_H_* below. */
+#if ICR_LITE
+    bool raw_high;
+#endif
 } icr_hand_t;
 enum { ICR_H_WAIT_LINK, ICR_H_FAULT, ICR_H_INPUT_INVALID, ICR_H_NEED_RELEASE,
        ICR_H_NEED_NEUTRAL, ICR_H_WAIT_PRESS, ICR_H_WAIT_DIRECTION, ICR_H_ACTIVE,

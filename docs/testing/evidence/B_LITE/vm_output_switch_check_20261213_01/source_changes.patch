@@ -1,0 +1,515 @@
+--- before/tools/b_lite_powered_bench.py
++++ after/tools/b_lite_powered_bench.py
+@@ -156,11 +156,13 @@
+     No reset is sent; physical VM state remains an explicit operator attestation.
+     A historical baseline file cannot replace the live same-runtime recovery gate.
+     """
+-    def __init__(self,image,confirm=None):
++    def __init__(self,image,confirm=None,verify_vm_on=False,then_forward=False,vm_on_window=30):
+         self.baseline=Capture('baseline-vm-off',image,'Live VM-OFF READY/source proof SAVED. Keep Hand RELEASED/Neutral; next cue is VM ON, not a press.')
+         self.trial=Capture('first-forward',image);self.control=policy.Operator('baseline',image)
+         self.op=SimpleNamespace(events=[]);self.confirm=confirm or TerminalConfirm()
+         self.phase='VM_OFF_RECOVERY';self.last=None;self.reference=None;self.power_cue=None;self.power_confirmation=None;self.since=None;self.abort_context=None
++        self.verify_vm_on=verify_vm_on;self.then_forward=then_forward;self.vm_on_window=vm_on_window
++        self.check_reference=None;self.check_since=None;self.check_pass=None
+     @property
+     def release_cued(self):return self.trial.release_cued
+     def baseline_pass(self):return False
+@@ -168,6 +170,9 @@
+         return dict(phase=self.phase,live_VM_OFF=self.baseline.summary(),power_on_cue=self.power_cue,
+                     power_on_confirmation=self.power_confirmation,powered_trial=self.trial.summary(),
+                     abort_context=self.abort_context,VM_state='Operator-confirmed; no physical VM telemetry',
++                    VM_switch_check=self.check_pass,VM_on_operator_window_s=self.vm_on_window,
++                    VM_on_observation_s=10 if self.verify_vm_on else None,
++                    motion_after_check_authorized=self.then_forward if self.verify_vm_on else True,
+                     no_reset_flash_or_auto_retry=True)
+     def __call__(self,e,out,run):
+         self.last=e['snapshot']
+@@ -177,10 +182,12 @@
+             (out/'operator_events.json').write_text(json.dumps(self.op.events,indent=2)+'\n')
+     def step(self,e,out,run):
+         s=e['snapshot'];t=e['host_elapsed_s']
++        if self.phase=='DONE':return False
+         if self.phase=='VM_OFF_RECOVERY':
+             if self.baseline(e,out,run) is False:
+                 self.reference=s;self.since=t;self.phase='WAIT_VM_ON';self.confirm.arm();self.power_cue=e
+-                self.control.cue('enable_VM','LIVE VM-OFF recovery PASS. Hand stays RELEASED/Neutral. Enable ONLY motor VM once; watch for idle twitch. Then press ENTER to confirm VM ON, place free hand at cutoff and WAIT for PRESS cue. Up to30s. No logic USB/reset changes.',e,out)
++                next_step='keep RELEASED/Neutral throughout the no-motion check.' if self.verify_vm_on else 'WAIT for PRESS cue.'
++                self.control.cue('enable_VM','LIVE VM-OFF recovery PASS. Hand stays RELEASED/Neutral. Enable ONLY motor VM once; watch for idle twitch. Then press ENTER to confirm VM ON, place free hand at cutoff and '+next_step+f' Up to{self.vm_on_window}s. No logic USB/reset changes.',e,out)
+             return
+         b=self.reference
+         # Ordinary session renewal also retires the proof: never silently re-arm
+@@ -193,18 +200,37 @@
+             self.abort_context={'phase':self.phase,'reference':b,'current':s,'session_changed':changed,'counter_rollback':rollback,
+                                 'interpretation':'Runtime/source context changed after VM ON cue; restart is supported when counters also roll back. This does not uniquely prove electrical cause.'}
+             raise RuntimeError('Runtime/session changed after VM ON cue: RELEASE and CUT VM; no reset/retry')
+-        if self.phase=='WAIT_VM_ON':
+-            if t-self.since>30:raise RuntimeError('VM ON confirmation window expired: CUT/KEEP VM OFF')
++        if self.phase in ['WAIT_VM_ON','VM_ON_OBSERVE']:
++            if self.phase=='WAIT_VM_ON' and t-self.since>self.vm_on_window:raise RuntimeError('VM ON confirmation window expired: CUT/KEEP VM OFF')
+             if (not policy.inhibited(s) or not s['output_inhibited'] or s['command'] or s['intent'] or not s['initialized'] or not s['feedback_valid']
+                     or s['icr_state']!=1 or s['icr_fault'] or s['faults'] or s['comm_hold']
+                     or s['starts']!=b['starts'] or s['generation']!=b['generation']
+-                    or any(s[k]>b[k] for k in ['comm_soft','comm_hard','uart_errors','parse_errors','overflows'])):
++                    or any(s[k]>b[k] for k in ['comm_soft','comm_resyncs','comm_hard','uart_errors','parse_errors','overflows'])):
+                 self.abort_context={'phase':self.phase,'reference':b,'current':s,'interpretation':'Fault/hold/error/authority after VM ON cue; capture does not independently measure switch timing.'}
+                 raise RuntimeError(f"Fault/unsafe state during VM ON: ICR={s['icr_fault']}, backend={s['faults']}, hold={s['comm_hold']}, seq={s['sequence']}; CUT VM, no K0/retry")
++            if self.phase=='VM_ON_OBSERVE':
++                if t-self.check_since>=10:
++                    if not policy.progressed(s,self.check_reference):raise RuntimeError('No source progress during VM ON observation: CUT VM')
++                    self.check_pass={'status':'PASS observed logical VM transition; requires operator confirmation/offline review',
++                                     'reference':self.reference,'confirmation':self.power_confirmation,'ending':e,
++                                     'observation_s':t-self.check_since,
++                                     'delta':{k:s[k]-self.reference[k] for k in ['tick','sample_id','rx_bytes','sequence','comm_soft','comm_resyncs','comm_hard','uart_errors','parse_errors','overflows','starts','generation']},
++                                     'motion_during_check':False,'VM_voltage_measured_by_helper':False}
++                    (out/'VM_switch_check.json').write_text(json.dumps(self.check_pass,indent=2)+'\n')
++                    self.control.cue('VM_switch_check_PASS','VM OFF→ON CHECK PASS: same session, source progressing, no hold/error/authority/START. '+('Continue now to fresh Neutral press/FORWARD cues; no extra VM toggle.' if self.then_forward else 'No motion phase. Keep Hand RELEASED/Neutral and CUT VM; return evidence.'),e,out)
++                    if self.then_forward:
++                        self.phase='POWERED_TRIAL';self.trial(e,out,run)
++                    else:self.phase='DONE';return False
++                return
+             if self.confirm.poll():
+-                self.power_confirmation=e;self.phase='POWERED_TRIAL'
+-                self.control.cue('VM_ON_confirmed','VM ON confirmed by operator. Keep RELEASED/Neutral and free hand at cutoff; live READY/source is checked again before PRESS.',e,out)
+-                self.trial(e,out,run)
++                self.power_confirmation=e
++                if self.verify_vm_on:
++                    self.phase='VM_ON_OBSERVE';self.check_reference=s;self.check_since=t
++                    self.control.cue('VM_ON_confirmed','VM ON confirmed. NO DEAD-MAN/GESTURE: keep RELEASED/Neutral for10s observation; free hand at cutoff. No K0/reset.',e,out)
++                else:
++                    self.phase='POWERED_TRIAL'
++                    self.control.cue('VM_ON_confirmed','VM ON confirmed by operator. Keep RELEASED/Neutral and free hand at cutoff; live READY/source is checked again before PRESS.',e,out)
++                    self.trial(e,out,run)
+             return
+         if self.phase=='POWERED_TRIAL':
+             result=self.trial(e,out,run)
+@@ -213,35 +239,41 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__)
+-    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off','first-forward'])
++    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off','first-forward','vm-on-check'])
+     ap.add_argument('--vm-off-confirmed',action='store_true')
+     ap.add_argument('--preflight',type=Path)
+     ap.add_argument('--manifest',type=Path,default=M)
+     ap.add_argument('--session',type=Path,default=R/'docs/testing/evidence/B_LITE/hardware/powered_bench')
+     ap.add_argument('--stlink',default='37FF71064E57343643E71443')
++    ap.add_argument('--vm-on-window',type=int,help='vm-on-check only:30..60s operator switch/Enter window (default60); not a firmware timeout')
++    ap.add_argument('--then-forward',action='store_true',help='vm-on-check only: after successful no-motion check, proceed to one fresh-press FORWARD in the SAME capture')
+     a=ap.parse_args()
+     if a.mode=='baseline-vm-off' and not a.vm_off_confirmed:ap.error('Baseline requires physical VM OFF')
+-    if a.mode in ['verify-preflight','first-forward'] and not a.preflight:ap.error('Completed physical preflight record required; no device access')
+-    if a.mode=='first-forward' and (not a.vm_off_confirmed or not sys.stdin.isatty()):ap.error('First FORWARD now starts VM physically OFF: add --vm-off-confirmed and use an interactive terminal; VM ON is cued/confirmed inside the capture')
+-    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode in ['verify-preflight','first-forward'] else None
++    if a.mode in ['verify-preflight','first-forward','vm-on-check'] and not a.preflight:ap.error('Completed physical preflight record required; no device access')
++    if a.mode in ['first-forward','vm-on-check'] and (not a.vm_off_confirmed or not sys.stdin.isatty()):ap.error('Start VM physically OFF: add --vm-off-confirmed and use an interactive terminal; VM ON is cued/confirmed inside the capture')
++    if a.mode!='vm-on-check' and (a.vm_on_window is not None or a.then_forward):ap.error('--vm-on-window/--then-forward require vm-on-check')
++    if a.vm_on_window is not None and not 30<=a.vm_on_window<=60:ap.error('VM ON operator window must be30..60s')
++    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode in ['verify-preflight','first-forward','vm-on-check'] else None
+     if a.mode=='verify-preflight':print('PASS recorded Hand/physical/baseline gates and candidate hashes; device-free, physical attestations remain operator responsibility.');return
+     image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+-    observer=FirstForward(image) if a.mode=='first-forward' else Capture(a.mode,image);a.session.mkdir(parents=True,exist_ok=True)
++    observer=FirstForward(image,verify_vm_on=True,then_forward=a.then_forward,vm_on_window=a.vm_on_window or 60) if a.mode=='vm-on-check' else FirstForward(image) if a.mode=='first-forward' else Capture(a.mode,image);a.session.mkdir(parents=True,exist_ok=True)
+     out=Path(tempfile.mkdtemp(prefix=a.mode+'_',dir=a.session));error=None;old=sys.argv
+-    print('VM OFF baseline.' if a.mode=='baseline-vm-off' else 'FIRST FORWARD: START WITH VM PHYSICALLY OFF. One capture includes live recovery, VM ON + ENTER confirmation, then fresh press. Keep logic power unchanged. Independent cutoff remains mandatory.',flush=True)
++    print('VM OFF baseline.' if a.mode=='baseline-vm-off' else 'START WITH VM PHYSICALLY OFF. '+('NO-MOTION VM OFF→ON CHECK; FORWARD only after PASS and only with --then-forward.' if a.mode=='vm-on-check' else 'One capture includes live recovery, VM ON + ENTER confirmation, then fresh press.')+' Keep logic power unchanged. Independent cutoff remains mandatory.',flush=True)
+     try:
+-        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','35' if a.mode=='baseline-vm-off' else '180','--interval','0.05','--quiet']
++        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180','--interval','0.05','--quiet']
+         sys.argv+=['--allow-fault','1','2','4'] # Handler aborts on any powered fault, never K0/retry.
+         hw.main(observer)
+         if a.mode=='baseline-vm-off' and not observer.baseline_pass():raise RuntimeError('No final stable2s READY/source progress; VM remains OFF')
+         if a.mode=='first-forward' and observer.phase!='DONE':raise RuntimeError('Trial incomplete; CUT VM; no hardware PASS')
++        if a.mode=='vm-on-check' and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('VM switch check/optional trial incomplete: CUT VM; no automatic acceptance')
+     except (Exception,KeyboardInterrupt) as ex:error=repr(ex)
+     finally:
+         sys.argv=old
+         result={'mode':a.mode,'manifest_sha256':hw.sha(a.manifest),'error':error,
+                 'baseline_gate_pass':a.mode=='baseline-vm-off' and error is None and observer.baseline_pass(),
+                 'preflight':p,'events':observer.op.events,'last_snapshot':observer.last,
+-                'state_driven':observer.summary(),'trial_sequence_complete':a.mode=='first-forward' and error is None and observer.phase=='DONE',
++                'state_driven':observer.summary(),'trial_sequence_complete':(a.mode=='first-forward' or (a.mode=='vm-on-check' and a.then_forward)) and error is None and observer.phase=='DONE',
++                'VM_switch_check_pass':getattr(observer,'check_pass',None),'then_forward_requested':a.then_forward,
+                 'hardware_acceptance':'Requires actual operator actions and offline review; no automatic powered PASS',
+                 'limitation':'Capture termination never cuts VM. Host pulse budget1s from target START, shortened on confirmed encoder/Monitor evidence, is not a hardware limit. Target4s run cap/440ms startup protection unchanged. Operator independently cuts VM after about1s of actual motor rotation, sooner on cue/abnormality. Physical stopping latency/current/direction require operator evidence.'}
+         (out/'operator_result.json').write_text(json.dumps(result,indent=2)+'\n')
+--- before/tests/test_b_lite_powered_bench.py
++++ after/tests/test_b_lite_powered_bench.py
+@@ -15,7 +15,7 @@
+     def setUpClass(cls):
+         v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+     def e(self,t,**changes):
+-        s=dict(version=0xB2000003,profile=2,tick=int(t*1000),sample_id=int(t*100),initialized=1,feedback_valid=1,icr_state=1,icr_fault=0,faults=0,authorized=0,intent=0,command=0,drive_permit=0,pi_enabled_mask=0,duty_right=0,duty_left=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,starts=0,generation=0,comm_hold=0,comm_soft=0,comm_hard=0,recoveries=0,stationary_ms=1000,request=0,start_ms=0,motion_state=0,motion_reason=0,target_right_millirpm=0,target_left_millirpm=0,speed_right_millirpm=0,speed_left_millirpm=0,rx_bytes=int(t*2900),sequence=int(t*50),session_hi=1,session_lo=2,uart_errors=0,parse_errors=0,overflows=0,monitor_state=0)
++        s=dict(version=0xB2000003,profile=2,tick=int(t*1000),sample_id=int(t*100),initialized=1,feedback_valid=1,icr_state=1,icr_fault=0,faults=0,authorized=0,intent=0,command=0,drive_permit=0,pi_enabled_mask=0,duty_right=0,duty_left=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,starts=0,generation=0,comm_hold=0,comm_soft=0,comm_hard=0,comm_resyncs=0,recoveries=0,stationary_ms=1000,request=0,start_ms=0,motion_state=0,motion_reason=0,target_right_millirpm=0,target_left_millirpm=0,speed_right_millirpm=0,speed_left_millirpm=0,rx_bytes=int(t*2900),sequence=int(t*50),session_hi=1,session_lo=2,uart_errors=0,parse_errors=0,overflows=0,monitor_state=0)
+         s.update(changes);return dict(snapshot=s,host_elapsed_s=t,host_utc='HOST FIXTURE')
+     def test_missing_physical_gates_stop_before_device(self):
+         for args in [['baseline-vm-off'],['first-forward']]:
+@@ -320,4 +320,104 @@
+         with patch.object(p.select,'select',return_value=([sys.stdin],[],[])),patch.object(sys.stdin,'readline',return_value=''):
+             with self.assertRaises(RuntimeError):confirm.poll()
+ 
++class SwitchCheckTests(unittest.TestCase):
++    e=Tests.e
++    running=Tests.running
++    send=CombinedTests.send
++    live_ready=CombinedTests.live_ready
++    @classmethod
++    def setUpClass(cls):
++        v=p.policy.load(p.M);cls.image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
++    def setUp(self):
++        CombinedTests.setUp(self);self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,vm_on_window=60)
++    def confirm_check(self):
++        self.live_ready();self.confirm.confirmed=True;self.send(3)
++        self.assertEqual(self.c.phase,'VM_ON_OBSERVE')
++    def test_check_only_no_press_or_motion_and_normal_early_completion(self):
++        self.confirm_check();self.send(12.9)
++        self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
++        self.assertIs(self.send(13),False);self.assertEqual(self.c.phase,'DONE')
++        self.assertTrue((self.out/'VM_switch_check.json').exists())
++        self.assertIsNone(self.c.trial.initial)
++        self.assertFalse(any(e['cue'] in ['press','direction'] for e in self.c.op.events))
++        self.assertEqual(self.c.check_pass['delta']['starts'],0)
++    def test_at_least_thirty_seconds_to_switch_default_sixty(self):
++        self.live_ready();self.send(40);self.assertEqual(self.c.phase,'WAIT_VM_ON')
++        self.confirm.confirmed=True;self.send(61.9);self.assertEqual(self.c.phase,'VM_ON_OBSERVE')
++        self.assertIs(self.send(72),False)
++    def test_check_window_expiration_stops_without_power_phase(self):
++        self.live_ready()
++        with self.assertRaisesRegex(RuntimeError,'confirmation window'):self.send(62.1)
++        self.assertIsNone(self.c.power_confirmation)
++    def test_previous_soft_renewal_signature_fails_check_without_press(self):
++        self.confirm_check()
++        with self.assertRaisesRegex(RuntimeError,'Runtime/session changed'):
++            self.send(4,session_lo=3,comm_soft=1,comm_hold=1,icr_state=0)
++        self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
++        self.assertFalse(self.c.abort_context['counter_rollback'])
++    def test_any_intent_or_error_in_observation_cannot_pass(self):
++        for edit in [dict(intent=1),dict(comm_hold=1),dict(uart_errors=1),dict(parse_errors=1),dict(overflows=1),dict(comm_resyncs=1),dict(icr_fault=2),dict(starts=1),dict(pi_enabled_mask=3)]:
++            with self.subTest(edit=edit):
++                self.confirm=Confirm();self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,vm_on_window=60)
++                self.confirm_check()
++                with self.assertRaises(RuntimeError):self.send(4,**edit)
++                self.assertIsNone(self.c.check_pass);self.assertIsNone(self.c.trial.initial)
++    def test_stale_sequence_cannot_pass_ten_second_observation(self):
++        self.confirm_check()
++        with self.assertRaisesRegex(RuntimeError,'source progress'):self.send(13,sequence=150)
++        self.assertIsNone(self.c.check_pass)
++    def test_then_forward_requires_check_pass_then_new_press(self):
++        self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,then_forward=True,vm_on_window=60)
++        self.confirm_check();self.send(13);self.assertTrue(self.c.check_pass)
++        self.assertNotIn('press',[e['cue'] for e in self.c.op.events]);self.send(15)
++        self.assertIn('press',[e['cue'] for e in self.c.op.events]);self.send(21,intent=1)
++        self.c(self.running(22,start_ms=22000),self.out,None)
++        self.c(self.running(22.3,start_ms=22000,monitor_state=2,speed_right_millirpm=15000,speed_left_millirpm=15000),self.out,None)
++        self.send(23,starts=1,generation=1,request=1,session_lo=3)
++        self.assertIs(self.send(24.5,starts=1,generation=1,request=1,session_lo=3),False)
++        self.assertEqual(self.c.phase,'DONE');self.assertEqual(self.c.check_pass['delta']['starts'],0)
++    def test_post_pass_fault_retains_independent_check_evidence(self):
++        self.c=p.FirstForward(self.image,self.confirm,verify_vm_on=True,then_forward=True,vm_on_window=60)
++        self.confirm_check();self.send(13)
++        with self.assertRaises(RuntimeError):self.send(14,session_lo=3,icr_fault=2)
++        self.assertTrue(self.c.check_pass);self.assertTrue((self.out/'VM_switch_check.json').exists())
++    def test_cli_rejects_bad_window_or_wrong_mode_before_device(self):
++        cases=[['vm-on-check','--vm-on-window','29'],['vm-on-check','--vm-on-window','61'],['first-forward','--then-forward']]
++        for args in cases:
++            with self.subTest(args=args),patch.object(sys,'argv',['bench',*args,'--vm-off-confirmed','--preflight','MOCK']),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p.hw,'main') as hw,contextlib.redirect_stderr(io.StringIO()):
++                with self.assertRaises(SystemExit):p.main()
++                hw.assert_not_called()
++    def test_cli_check_only_result_never_claims_motion(self):
++        def capture(c):
++            self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'240')
++            self.assertEqual(sys.argv[sys.argv.index('--phase')+1],'powered')
++            self.assertNotIn('--flash',sys.argv);self.assertNotIn('-rst',sys.argv)
++            out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
++            for t in [0,2]:c(self.e(t),out,None)
++            c.confirm.confirmed=True;c(self.e(3),out,None)
++            self.assertIs(c(self.e(13),out,None),False)
++        with patch.object(sys,'argv',['bench','vm-on-check','--vm-off-confirmed','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'TerminalConfirm',return_value=Confirm()),patch.object(p.hw,'main',side_effect=capture):
++            p.main()
++        result=json.loads(next(self.out.glob('vm-on-check_*/operator_result.json')).read_text())
++        self.assertIsNone(result['error']);self.assertTrue(result['VM_switch_check_pass'])
++        self.assertFalse(result['trial_sequence_complete']);self.assertFalse(result['then_forward_requested'])
++    def test_cli_then_forward_preserves_independent_no_motion_check_proof(self):
++        def capture(c):
++            out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_mock';out.mkdir()
++            for t in [0,2]:c(self.e(t),out,None)
++            c.confirm.confirmed=True;c(self.e(3),out,None);c(self.e(13),out,None)
++            self.assertTrue((out/'VM_switch_check.json').exists())
++            self.assertNotIn('press',[e['cue'] for e in c.op.events])
++            c(self.e(15),out,None);c(self.e(21,intent=1),out,None)
++            c(self.running(22,start_ms=22000),out,None)
++            c(self.running(22.3,start_ms=22000,monitor_state=2,speed_right_millirpm=12000,speed_left_millirpm=12000),out,None)
++            c(self.e(23,starts=1,generation=1,request=1,session_lo=3),out,None)
++            self.assertIs(c(self.e(24.5,starts=1,generation=1,request=1,session_lo=3),out,None),False)
++        with patch.object(sys,'argv',['bench','vm-on-check','--vm-off-confirmed','--then-forward','--vm-on-window','60','--preflight','MOCK','--session',str(self.out)]),patch.object(p,'preflight',return_value={}),patch.object(sys.stdin,'isatty',return_value=True),patch.object(p,'TerminalConfirm',return_value=Confirm()),patch.object(p.hw,'main',side_effect=capture):
++            p.main()
++        result=json.loads(next(self.out.glob('vm-on-check_*/operator_result.json')).read_text())
++        self.assertTrue(result['trial_sequence_complete']);self.assertTrue(result['then_forward_requested'])
++        self.assertFalse(result['VM_switch_check_pass']['motion_during_check'])
++        self.assertEqual(result['VM_switch_check_pass']['delta']['starts'],0)
++
+ if __name__=='__main__':unittest.main()
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -3,7 +3,34 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: VM-switch event is software session renewal, NOT an observed STM32 reset. No powered START; next is one physical power-path check.**
++**Current checkpoint —13/12/2026: operator completed VM switch relocation to LM2596 OUT+ and voltage check; one no-motion VM OFF→ON check with conditional same-capture FORWARD is prepared.**
++Operator confirms existing3A fuse near battery positive, GND/caps unchanged and
++post-change voltage requirements met. New exact readings/discharge time were not
++supplied; earlier numeric values stay historical. Hardware record/preflight updated
++with that provenance, not invented measurements or protection certification.
++Communication benefit is NOT yet Hardware-verified; Hand4/4, existing images and
++prior milestone evidence remain preserved. No rebuild/reflash or Hand retest.
++`tools/b_lite_powered_bench.py vm-on-check` reuses existing live READY/source gate,
++permits60s switch/Enter preparation (CLI30..60s), then10s no-motion observation.
++Same session/READY/source progress required; intent/authority/drive/PI/duties/STBY/
++CCRs/START stay0; renewal/hold/fault/error-counter increase/rollback aborts. No
++motion cue or command injection during the check; one physical OFF→ON transition.
++`VM_switch_check.json` saves independent pre/post proof BEFORE motion cues. With
++explicit `--then-forward`, only CHECK PASS transitions immediately to the existing
++fresh Neutral press/FORWARD in the SAME capture, no second VM toggle/readback.
++Without that flag the check ends without any press/direction phase. All source,
++Monitor440ms, service20ms, timeout, STOP/fault/no-auto-resume and PWM limits unchanged.
++53 focused tooling tests PASS, device/terminal inputs mocked. Tooling Implemented/
++Host-tested, new hardware verification pending. Exactly one next operator command
++in [runbook](docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md); VM starts OFF,
++logic power stable, Hand released/Neutral. No manual board reset or extra baseline
++campaign. If check fails, cut VM/preserve evidence/STOP, no loop. Current source/fuse
++conditional acceptance remains limited, actual current limiting unknown.
++[Preparation/hardware update/tests](docs/testing/evidence/B_LITE/vm_output_switch_check_20261213_01/).
++No Codex board access/build/flash/reset/commit/push. Full B2/powered/ground acceptance
++and MOTOR-STARTUP-01 OPEN; no powered START newly claimed.
++
++**Previous checkpoint —13/12/2026: VM-switch event is software session renewal, NOT an observed STM32 reset. No powered START; next is one physical power-path check.**
+ `first-forward_8wac09wl/capture_bk32g_l4`:208 raw snapshots/identity/hashes verified.
+ Last READY→event: tick2606053→2606185, sample242733→242743, ack209→210, RX+388,
+ sequence940→945; initialized1, session high2053912167 unchanged, low1802→1803.
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -31,16 +31,16 @@
+ 
+ ## Current approved architecture — 12/12/2026
+ 
+-Latest13December VM-switch event first-forward_8wac09wl: NO observed STM32 reset;
+-tick/sample/ack/counters continuous, high session same/low+1, soft0→1/hold1/fault0.
+-No ESP reset proof/reset flags. Earlier hard-TRANSPORT/new-runtime pair has different
+-signature. Read docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md. Operator switch is on
+-battery+→LM2596 IN+; all3logic boards USB laptop. Next is one existing-hardware
+-change isolating buck startup: switch OUT+→driver VM, all power removed for wiring,
+-retain fuse/direct power GND/caps, then DMM voltage/discharge check only. No further
+-recovery/reset/Hand/first-forward loop or speculative firmware change. No powered
+-START or new Hardware PASS; full B2/MOTOR-STARTUP-01 OPEN. No Codex device access/
+-build/flash/reset/commit/push. Prior conditional source acceptance is not certification.
++Latest13December: operator moved VM switch IN+→OUT+ of LM2596; fuse3A near battery
++positive and GND/caps retained. Post-change voltage checks reported satisfactory,
++no new numeric readings given. Record updated; communication outcome pending.
++Run only docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md: vm-on-check starts
++VM OFF,60s switch/Enter window,10s released/no-motion observation; explicit
++--then-forward permits immediate fresh-press FORWARD only after CHECK PASS in SAME
++capture. No Hand/milestone retests, extra baseline, manual resets, build/reflash.
++53 focused host tooling tests PASS; no new hardware PASS. Runtime limits and scoped
++source acceptance/unknowns unchanged. Failed check: cut VM/stop, no retry loop.
++No Codex board access/reset/commit/push; full B2/MOTOR-STARTUP-01 remain OPEN.
+ 
+ 13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+ rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ after/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -38,6 +38,16 @@
+ Do not run the first-forward command below during this physical diagnosis. No
+ firmware change, Hand test, K0/Bridge reset or new protection campaign is requested.
+ The earlier admission/history remains scoped; the latest check is not a powered PASS.
++
++**Current action after operator-completed OUT+ switch relocation:** voltage check
++reported satisfactory, fuse/GND/caps retained. Run exactly one
++[no-motion VM OFF→ON check with60s preparation](B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md).
++The optional explicit `--then-forward` continues only after CHECK PASS to one fresh
++press/FORWARD in the same capture; no second toggle/readback. Do not repeat wiring,
++Hand tests, a separate baseline, Bridge resets or old failed procedures below.
++53 focused tooling tests PASS; the new hardware result is still pending. Numeric
++readings not supplied for the relocation are not invented. Runtime parameters and
++prior conditional source admission stay unchanged.
+ 
+ ## Decision and residual risk
+ 
+--- before/docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md
++++ after/docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md
+@@ -3,6 +3,13 @@
+ 13December2026. Offline review only. No device access, reset/recovery, firmware or
+ tool behavior change, build/flash, motor operation or regression campaign by Codex.
+ The next step is a bounded physical power-path check, not another first-forward run.
++
++**Operator update:** OUT+ switch relocation is completed; fuse/GND/caps retained,
++voltage checks meet requirements by operator report. No new numerical readings
++were provided. Do not repeat the wiring/measurement step below. Next is
++[one no-motion OFF→ON check, then conditional FORWARD](B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md).
++The original event remains a software renewal with no observed STM32 reset; the
++communication effect of the hardware change is not yet proven.
+ 
+ ## What the raw evidence establishes
+ 
+--- before/docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md
++++ after/docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md
+@@ -0,0 +1,83 @@
++# OUT+ VM switch — one no-motion check, then conditional first FORWARD
++
++13December2026. Operator confirms the switch now cuts LM2596 OUT+→driver VM,
++the3A fuse remains near battery positive, GND/caps unchanged, and post-change
++voltage checks meet requirements. The record retains the earlier numeric readings
++as historical; no new numerical readings or discharge time were supplied/invented.
++No Hand/baseline milestone retest, firmware change/build/flash or board access by
++Codex. The communication effect of the wiring change is not yet Hardware PASS.
++
++## One operator command — same capture for both phases
++
++Start **VM physically OFF**, buck/logic USB power stable, glove at verified Neutral
++and Dead-man released. Keep fixture/wheels clear and physical cutoff reachable.
++No manual Bridge/Hand/STM32 reset is part of this run. Use an interactive terminal:
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b_lite_powered_bench.py vm-on-check --vm-off-confirmed \
++  --vm-on-window 60 --then-forward \
++  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
++  --session docs/testing/evidence/B_LITE/hardware/powered_bench
++```
++
++This command performs exactly **one** observed VM OFF→ON transition. The helper
++only writes the existing diagnostic snapshot-request word; it never sends a motor
++command, resets/flashes a board, or switches physical power. One current STM32
++identity readback at capture start is retained; no ESP or separate baseline readback.
++
++| Cue/phase | Operator action | Bound / evidence |
++|---|---|---|
++| Live VM-OFF READY/source | Remain released/Neutral; no gesture. K0 once only if an existing hard-fault/fresh-source cue requires it; never reset-loop | Existing live admission≤30s, stable READY≥2s; not a separate historical baseline campaign |
++| enable_VM | Close the OUT+ motor VM switch **once**, watch for idle twitch, then Enter while Dead-man remains released | **60s** from cue to switch/Enter; any context/error change is recorded before confirmation too |
++| VM_ON_confirmed / no-motion observation | Keep released/Neutral, no Dead-man or gesture; free hand at cutoff |10s after confirmation, no motion cue or authority allowed |
++| VM_switch_check_PASS | No operator review pause or second VM toggle. With the explicit `--then-forward` flag, continue in the same capture | Independent no-motion proof saved **before** any PRESS cue |
++| Live READY → PRESS → verified intent → FORWARD | Fresh press at Neutral, wait cue, then lower fingertips naturally | Existing30s/≥5s preparation/15s gesture windows; no absolute gesture timeline |
++| RELEASE/CUT | Release and physically cut VM, then Neutral | Existing short budget from actual START/feedback; independently cut after about1s actual rotation, sooner on abnormality |
++
++If only a strict no-motion capture is wanted, omit `--then-forward`; the helper
++ends normally after the check, cues CUT VM and never initializes the motion phase.
++The command above explicitly authorizes the requested immediate conditional
++continuation; it does not authorize motion before CHECK PASS or automatic START.
++
++## Check acceptance and termination
++
++From the last live VM-OFF proof through the switch/confirmation/10s observation:
++
++- Same session, monotonic tick/sample/counters, initialized/feedback valid and READY.
++- Accepted sequence/RX progresses; no comm_hold, new comm_soft/resync/hard event,
++  UART/parser/overflow increase, ICR/backend fault or unexpected intent.
++- Command/intent/authority/drive/PI/duties/STBY/CCRs0, START/generation unchanged.
++- Physical VM ON is operator-confirmed by Enter, not measured by software.
++
++Any renewal/hold/fault/reset/counter rollback/unsafe output fails the check and
++stops before PRESS. No K0/reset/retry while VM is ON, no timeout increase and no
++automatic resynchronization attempt to hide an event. Failure: cut VM and return
++the printed directory; do not repeat the toggle/recovery loop. Only on PASS does
++`--then-forward` initialize the existing fresh-press first-FORWARD sequence.
++
++`--vm-on-window` accepts30..60s (default60), never below30s. These are operator
++windows only; firmware freshness,20ms service guard,440ms startup Monitor, PI/PWM,
++STOP/fault/no-auto-resume and run limits remain unchanged. Full capture≤240s;
++normal completion returns early. Host termination cannot cut VM.
++
++## Evidence and verification levels
++
++New unique `vm-on-check_*/capture_*` stores raw snapshots/CLI logs, full merged
++operator events, VM ON cue/confirmation and explicit abort phase/context.
++`VM_switch_check.json` is saved immediately after the10s check with pre/post proof
++and counter deltas, before motion cues. It remains available independently if the
++later FORWARD phase fails. `operator_result.json` distinguishes check proof from
++`trial_sequence_complete`; neither is an automatic full powered safety PASS.
++
++Tooling53 focused host tests PASS: previous42 plus11 check-only/chained-flow,
++60s preparation/deadline, incident/intent rejection, source progress, CLI bounds
++and independent evidence cases. Hardware/terminal inputs mocked. Tooling is
++Implemented/Host-tested; the relocated-switch check and new flow are NOT yet
++Hardware-verified. No firmware/artifact/manifest changes; source/fuse conditional
++acceptance remains scoped with unknown current-limit/fuse characteristics explicit.
++Full B2/powered/ground acceptance and MOTOR-STARTUP-01 remain OPEN.
++
++[Preparation records, tests and preservation](evidence/B_LITE/vm_output_switch_check_20261213_01/).
++No commit/push, no unrelated milestone or historical communication campaign.
+--- before/docs/hardware/POWER_PROTECTION_STATUS.md
++++ after/docs/hardware/POWER_PROTECTION_STATUS.md
+@@ -1,3 +1,13 @@
++**13December2026 — operator-completed topology update:** VM cutoff now on
++LM2596 OUT+→driver VM, previously battery+→IN+. Existing3A fuse remains near
++battery positive; common GND/local capacitors unchanged. Operator reports new
++voltage checks meet requirements, without supplying new numeric readings or
++discharge time. Existing readings below are historical. Three logic boards use
++USB from the laptop. Communication benefit awaits one no-motion VM OFF→ON check;
++no physical reset/current-limit/fuse-coordination or powered PASS inferred.
++[Current one-capture procedure](../testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md).
++Prior source/fuse conditional operator acceptance/unknowns remain unchanged.
++
+ **13December2026 — operator conditional first-trial decision:** operator confirms
+ VM5V/0V, VCC3.3V, encoder3.2V, STBY idle0V, fixture/cutoff/decoupling/GND checks;
+ Hand4/4 and powered-profile VM-OFF baseline PASS. Operator explicitly accepts the
+--- before/docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json
++++ after/docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json
+@@ -22,7 +22,7 @@
+     "fuse_type_time_curve_DC_rating_location": "REVIEWED/OPERATOR-ACCEPTED for bounded first unloaded trial:3A near battery positive. Type, DC interruption rating, time curve/coordination remain UNVERIFIED.",
+     "source_current_limit_device_setpoint_response": "REVIEWED/OPERATOR-ACCEPTED for bounded first unloaded trial: existing LM2596 nominal3A retained. Actual output limit/setpoint/response UNKNOWN; no3A limiting claim.",
+     "Hand_final_mount_orientation_and_configuration_id": "HAND_MOUNT_V2/software_20261213_01: Hand SHA de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761; Neutral10/enter12; logical4/4 VM-OFF PASS.",
+-    "physical_cutoff_and_fixture": "Operator confirms actual cutoff/fixture checks; VM switch measured5V ON/0V OFF; chassis secured and wheels clear.",
++    "physical_cutoff_and_fixture": "Operator confirms post-change voltage/cutoff check meets requirements; chassis/wheels/common GND/decoupling retained. Do not interpret historical numbers as newly measured samples.",
+     "operator_confirmation": "Operator confirmed wiring, chassis restraint, wheel clearance, VM cutoff availability, 5V buck setting, 3A fuse installation, 470uF/16V capacitor, 10kohm STBY pulldown, common GND and satisfactory source protection.",
+     "operator_measurements": {
+       "VM_ON_V": 5.0,
+@@ -34,13 +34,26 @@
+       "buck_reported_current_A": 3.0,
+       "fuse_A": 3.0
+     },
+-    "live_baseline_notice": "Referenced PASS is historical; first-forward_8hgo9yhp/j0rwn_5l show a subsequent new runtime with TRANSPORT2. Updated first-forward --vm-off-confirmed requires fresh live VM-OFF recovery and in-capture VM ON confirmation before any PRESS; no old baseline authority is reused."
++    "live_baseline_notice": "No standalone Hand/baseline retest. vm-on-check starts VM OFF, uses live READY/source gate, observes one VM ON transition10s; only an explicit --then-forward permits fresh-press FORWARD after check PASS in the same capture.",
++    "OUT_switch_hardware_update": {
++      "date_local": "2026-12-13 Asia/Bangkok",
++      "switch_previous": "battery positive to LM2596 IN+",
++      "switch_current": "LM2596 OUT+ to TB6612 motor VM",
++      "fuse": "Existing3A retained near battery positive",
++      "common_GND_and_decoupling": "Unchanged, operator confirmed",
++      "logic_power": "Three boards retain separate USB connections to laptop",
++      "voltage_check": "Operator confirms measurements after change meet requirements",
++      "new_numeric_measurements": null,
++      "new_discharge_time_s": null,
++      "physical_change_status": "Operator completed; communication effect NOT YET hardware-verified"
++    },
++    "operator_measurements_scope": "Existing numeric readings above are preserved historical readings; after OUT+ relocation the operator reports PASS qualitatively without new exact readings/discharge time."
+   },
+   "approval": {
+     "date_local": "2026-12-13 Asia/Bangkok",
+     "classification": "OPERATOR_ACCEPTED_CONDITIONAL_FIRST_TRIAL",
+     "meaning": "Review completed; operator explicitly accepts the existing battery/LM2596/3A-fuse configuration and remaining protection uncertainty for one bounded unloaded first-forward trial. This is not a hardware-verification PASS for current limiting or fuse coordination.",
+-    "allowed_operation": "first-forward only; secured chassis, both wheels off ground, no occupant; one fresh START; physical cutoff in free hand; release/cut on cue or about1s actual rotation, earlier on abnormality; no retries/K0 with VM ON",
++    "allowed_operation": "One vm-on-check with no motion cues during verification; optional --then-forward only after check PASS, one fresh START on secured wheels-off-ground model. Physical cutoff in free hand; release/cut on cue or about1s actual rotation; no reset/retry/K0 with VM ON.",
+     "fuse_characteristics_verified": false,
+     "source_current_limit_verified": false,
+     "actual_output_current_limit_A": null,
+--- before/docs/testing/evidence/B_LITE/hardware/powered_bench/power_protection_20261213_01.md
++++ after/docs/testing/evidence/B_LITE/hardware/powered_bench/power_protection_20261213_01.md
+@@ -80,3 +80,17 @@
+ firmware limits/Monitor/freshness/output gates remain unchanged. This operator
+ risk acceptance does not close powered/full B2/ground acceptance or MOTOR-STARTUP-01.
+ No temporary replacement source, firmware change or repeated Hand/baseline test.
++
++
++## OUT+ VM switch relocation — operator confirmation13December2026
++
++- Switch moved from LM2596 IN+ to OUT+→TB6612 motor VM.
++- Existing3A fuse stays near battery positive; common GND/capacitors unchanged.
++- Three logic boards retain their USB supplies from laptop.
++- Operator completed voltage checks after this change and reports requirements met.
++- No new numerical voltage/discharge readings were supplied; earlier numbers above
++  are historical and are not relabeled new measurements.
++- Physical change is operator-confirmed. Its communication benefit is PENDING one
++  no-motion VM OFF→ON check. No reset or powered motion PASS is inferred.
++- Existing source/fuse conditional acceptance and unverified protection details
++  remain unchanged. No temporary source or firmware modification.

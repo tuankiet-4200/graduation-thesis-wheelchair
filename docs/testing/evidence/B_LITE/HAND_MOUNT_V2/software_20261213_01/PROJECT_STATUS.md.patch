@@ -1,0 +1,43 @@
+--- before/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,39 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: final Hand assembly V2 completed; raw orientation measurement pending, no firmware mapping/threshold changes or build.**
++**Current checkpoint —13/12/2026: measured final Hand V2 correction IMPLEMENTED / HOST-TESTED / Hand TARGET-BUILT; NOT FLASHED / corrected Hand NOT HARDWARE-VERIFIED.**
++Completed44.001s orientation capture verified offline:88 raw IMU/88 HG rows,9 phases,
++all file hashes/received chunks/raw reparsing consistent,500ms log/25-sample counter
++steps, host/target progress discrepancy≤1.30ms. Native NeutralZ≈−1g, FORWARDX+,
++BACKWARDX−, LEFTY−, RIGHTY+. Selected proper rotation for both accel and gyro:
++Xh=−Ys,Yh=−Xs,Zh=−Zs;RᵀR=I,det+1. Applied exactly once before calibration/attitude;
++native decoder/logger unchanged. Existing forward=roll−/left=pitch− convention kept.
++Final measured relative pitch/roll F+3.39/−19.44°,B+4.12/+18.14°,L−22.35/−3.89°,
++R+32.34/+0.26°; final resting offset+4.33/−0.58°. This supports axis mapping, not
++corrected-image control Hardware PASS. No UART/ORE investigation reopened.
++Neutral widened6→10°, activation12° retained (2° hysteresis), dwell120/filter80ms,
++existing cross-axis gap10°, MAX_POSE60° and all validity/Dead-man/STOP/freshness/
++no-auto-resume protections preserved. Mount flag defaults OFF in other profiles.
++New measured-fixture/integration regression9cases/11085checks per mode normal+
++ASan/UBSan PASS; relevant gesture/MPU/actual Hand/Lite app regressions normal+san
++PASS. Tooling50 flash/retest+22 reader+13 bench-wrapper tests PASS. One sequential
++Hand-j1 build PASS; known ESP-IDF BT Kconfig warning only, no C compiler warning.
++New Hand770784bytes/SHAde743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761.
++Bridge756784 and STM32 VM-OFF33984/powered34156 exact artifacts/configs retained;
++436 protected source files unchanged. No Bridge/STM32 build, source change or board
++access. Wire3/snapshotv3 unchanged; no motor/protocol/PI/Monitor/timeout modification.
++[Closeout/results](docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md),
++[new manifest](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json),
++[Hand-only flash/calibration/revalidation](docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md).
++**Next operator action:** exact Hand-only MAC/flash/full-readback command in that
++runbook, VM physically disconnected; Neutral/released8s after final boot, one20s
++button/Neutral check and one114s four independent new-mount direction capture.
++No repeated raw measurement/communication/old active STOP campaign. Preserve old-
++mount4/4 PASS and all failed/successful evidence. Only actual corrected-Hand VM-OFF
++acceptance returns to powered bench preflight; powered/full B2/ground admission
++and MOTOR-STARTUP-01 remain OPEN. No Codex flash/reset/stage/commit/push.
++
++**Previous checkpoint —13/12/2026: final Hand assembly V2 completed; raw orientation measurement pending, no firmware mapping/threshold changes or build.**
+ Latest operator correction supersedes all previous mounting descriptions. Viewed
+ from above, fingers up/wrist down: ESP32 longitudinal along wrist→fingers; MPU above
+ ESP32 toward fingers, component side against plastic frame, connector row toward

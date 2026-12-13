@@ -1,0 +1,48 @@
+--- before/docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md
++++ docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md
+@@ -48,6 +48,45 @@
+ prevents flashing swapped boards. ST-LINK serial37FF71064E57343643E71443 is recorded;
+ override `--stlink` only with the intended confirmed probe. No sudo/OS changes required.
+ After successful flash, hold Neutral/released at least6s for calibration; no K0 yet.
++
++### ESP-only recovery after the recorded STM32 flash
++
++Operator STM32 VM-OFF v3 flash already passed in
++[`flash_7p9a8k1u/flash_qfdz19rl/`](evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/flash_qfdz19rl/).
++The subsequent Hand `read_mac` failed at460800; the operator independently read the
++expected Hand MAC at57600. This does not establish a unique cause of corruption.
++**For this recovery, use ESP-only below; do not repeat `--flash-all`.** VM remains
++physically disconnected; keep Hand released/Neutral and close competing serial monitors.
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 tools/b2_policy_retest.py \
++  --flash-esp-only \
++  --esp-baud 57600 \
++  --esp-timeout 300
++```
++
++This validates the unchanged candidate manifest/artifacts, checks the saved STM32
++manifest/readback/log hashes offline, then programs Hand and Bridge sequentially.
++It makes **no STM32 connection, flash or reset**. Both ESP MAC checks, all original
++flash offsets/options and all bootloader/partition/app SHA256 readbacks remain
++mandatory. Baud applies to MAC/write/readback; timeout is a positive integer bound
++in seconds **per subprocess**, including ESP-IDF environment setup. Defaults remain
++460800/120 for both flash modes. At57600 each app's full readback can take minutes;
++the helper does not retry or silently switch baud. A timeout, identity/readback
++mismatch, interruption or command error stops before further steps/boards. Existing
++logs/readbacks remain; partial programming is not a PASS. Return the evidence on
++failure rather than repeatedly restarting the flash command.
++
++New evidence goes into a distinct `comm_policy_retest/flash_esp_*/` directory.
++`result.json` records baud/timeout, completed boards, candidate hash and the separate
++prior STM32 manifest path/hash/identity. For combined hardware acceptance retain
++both sessions: the original outer `flash_7p9a8k1u` remains FAIL for its ESP step,
++its nested STM32 PASS remains separate, and a new ESP-only PASS covers only ESPs.
++These historical checks do not prove current live STM32 identity or full B2 PASS;
++the subsequent baseline must confirm the v3 VM-OFF image and safe outputs.
++After both ESPs pass, hold released/Neutral at least6s for calibration and proceed
++to the existing baseline command below. Codex has not executed this hardware mode.
+ 
+ ## Baseline and policy observation (one90s window)
+ 

@@ -1,0 +1,33 @@
+--- known-working-v2
++++ flashed-v3
+@@ -86,6 +86,13 @@
+     if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+     HAL_NVIC_EnableIRQ(USART2_IRQn);
+ }
++static void frame_error(int result)
++{
++    uint32_t now=HAL_GetTick();
++    ++g_icr_stm32.parse_errors;
++    g_icr_stm32.parse_reason=0u-(uint32_t)result;g_icr_stm32.parse_ms=now;
++    icr_frame_error(&runtime,result,now);inhibit();
++}
+ void icr_stm32_step(void)
+ {
+     inhibit();
+@@ -102,14 +109,14 @@
+         if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();break; }
+         if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();continue; }
+         icr_packet_t p;int result=icr_parse(&parser,entry.byte,entry.at,&p);
+-        if(result<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
++        if(result<0) frame_error(result);
+         if(result>0) { g_icr_stm32.last_packet=p;(void)icr_receive(&runtime,&p,HAL_GetTick()); }
+         inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
+     }
+     /* Expire against wall clock only when no already-timestamped bytes await.
+      * This is a parser timeout check, never a condition for accepting frames. */
+     uint32_t mask=lock();bool empty=head==tail;unlock(mask);
+-    if(empty && icr_expire(&parser,HAL_GetTick())<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
++    if(empty) { int result=icr_expire(&parser,HAL_GetTick());if(result<0) frame_error(result); }
+     #if STM32_ICR_MOTION
+     icr_motion_hw_step(&runtime,HAL_GetTick());
+ #endif

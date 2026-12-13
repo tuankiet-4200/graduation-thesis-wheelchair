@@ -1,0 +1,58 @@
+{
+  "hardware_access": false,
+  "parallelism": 1,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-C",
+        "tests/gesture",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/host_gesture.txt",
+      "sha256": "3c337cb88b34c169ac5544716e172fe9d8156b22f17d2f61970b0d5dbb7822ed"
+    },
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-C",
+        "tests/icr_lite",
+        "apps",
+        "apps_sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/host_lite_hand_apps.txt",
+      "sha256": "8d3dfa57892ef482445a8570ebd31c3e3447491f189f3a71919d4d6dcbb3db73"
+    },
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-C",
+        "tests/icr_hand",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/host_hand_compat.txt",
+      "sha256": "9d16ddf1b98eff0993dd5eb12b0bd27f9d75d051d5dda788be4d65cb5c383d00"
+    },
+    {
+      "argv": [
+        "make",
+        "-j1",
+        "-C",
+        "tests/mpu6050",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/host_mpu.txt",
+      "sha256": "711f53dac557f37702d5a52a3cf2b416ff606898d8c302982d8aa137050a5d64"
+    }
+  ]
+}

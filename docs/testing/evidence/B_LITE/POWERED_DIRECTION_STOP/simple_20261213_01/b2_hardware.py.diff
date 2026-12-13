@@ -1,0 +1,23 @@
+--- b2_hardware.py.before
++++ tools/b2_hardware.py
+@@ -12,6 +12,11 @@
+ def programmer_cli():
+     return next(Path('/opt/st/stm32cubeide_2.2.0/plugins').glob('com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.*/tools/bin/STM32_Programmer_CLI'))
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def cli_failure(output,exit_code):
++    text=output.decode(errors='replace') if isinstance(output,bytes) else output
++    if 'DEV_USB_COMM_ERR' in text:
++        return 'ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry'
++    return f'Programmer CLI failed (exit {exit_code}); release Hand and remove VM'
+ def decode(text,address,count):
+     words=[]
+     clean=re.sub(r'\x1b\[[0-9;]*[A-Za-z]','',text)
+@@ -67,7 +72,7 @@
+             events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':124,'log':log.name,'sha256':sha(log),'timeout':True,'timeout_s':timeout_s,'stage':stage})
+             raise RuntimeError(f'CLI deadline exceeded during {stage} ({timeout_s}s); release Hand/remove VM; no reset retry') from ex
+         log.write_bytes(p.stdout);events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':p.returncode,'log':log.name,'sha256':sha(log),'timeout_s':timeout_s,'stage':stage})
+-        if p.returncode:raise RuntimeError('Programmer CLI failed; release Hand and remove VM')
++        if p.returncode:raise RuntimeError(cli_failure(p.stdout,p.returncode))
+         return p.stdout.decode(errors='replace')
+     def identity():
+         image=next(p for p in record['artifacts'] if p['path'].endswith('.bin'));dest=out/'stm32_readback.bin'

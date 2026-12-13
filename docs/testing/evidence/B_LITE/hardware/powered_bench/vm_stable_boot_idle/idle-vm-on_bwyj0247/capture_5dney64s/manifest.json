@@ -1,0 +1,119 @@
+{
+  "status": "FAIL/INTERRUPTED: Idle fault: ICR=2, backend=0; CUT VM, no K0/reset/retry",
+  "mode": "capture",
+  "phase": "powered",
+  "started_manifest_sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204",
+  "stlink": "37FF71064E57343643E71443",
+  "samples": 1,
+  "elapsed_s": 0.3826881109998794,
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-u",
+        "0x08000000",
+        "34156",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/powered_bench/vm_stable_boot_idle/idle-vm-on_bwyj0247/capture_5dney64s/stm32_readback.bin"
+      ],
+      "at_utc": "2026-12-12T23:06:38.407340+00:00",
+      "elapsed_s": 0.2618408909984282,
+      "exit_code": 0,
+      "log": "cli_0000.txt",
+      "sha256": "da7897f8510daf3f87d33ec31f60744c04da3070d4ec345d12615ac626d3493d"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a64",
+        "4"
+      ],
+      "at_utc": "2026-12-12T23:06:38.669301+00:00",
+      "elapsed_s": 0.033222271005797666,
+      "exit_code": 0,
+      "log": "cli_0001.txt",
+      "sha256": "97b3e1f934bd2b9b6af5074ba7486476fed6a5a1fd678f26a5a213c7c4e2d504"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x1"
+      ],
+      "at_utc": "2026-12-12T23:06:38.702738+00:00",
+      "elapsed_s": 0.045860726000682916,
+      "exit_code": 0,
+      "log": "cli_0002.txt",
+      "sha256": "ee514688328be200dffcf4817497a9e4b7d78689513892bdef4fefd79f2d1d82"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-12T23:06:38.748666+00:00",
+      "elapsed_s": 0.04029633000027388,
+      "exit_code": 0,
+      "log": "cli_0003.txt",
+      "sha256": "808e3cd279656c91a715eac8de3822a16a88a13aa00acf6c8c5d0e6382193eb3"
+    }
+  ],
+  "files": {
+    "stm32_readback.bin": {
+      "bytes": 34156,
+      "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+    },
+    "cli_0000.txt": {
+      "bytes": 1552,
+      "sha256": "da7897f8510daf3f87d33ec31f60744c04da3070d4ec345d12615ac626d3493d"
+    },
+    "cli_0002.txt": {
+      "bytes": 1247,
+      "sha256": "ee514688328be200dffcf4817497a9e4b7d78689513892bdef4fefd79f2d1d82"
+    },
+    "cli_0003.txt": {
+      "bytes": 2597,
+      "sha256": "808e3cd279656c91a715eac8de3822a16a88a13aa00acf6c8c5d0e6382193eb3"
+    },
+    "snapshots.jsonl": {
+      "bytes": 1864,
+      "sha256": "174b2561f8362a4a08028f5d03d80059d4bbee4446921b4a91d1ad95c74c12fe"
+    },
+    "operator_events.json": {
+      "bytes": 2525,
+      "sha256": "3b7ab3b80faf1f511264f190418c9343cb8b17820296c0327a540c0c96bd9b78"
+    },
+    "cli_0001.txt": {
+      "bytes": 1141,
+      "sha256": "97b3e1f934bd2b9b6af5074ba7486476fed6a5a1fd678f26a5a213c7c4e2d504"
+    }
+  },
+  "firmware_identity": {
+    "bytes": 34156,
+    "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+  },
+  "limitations": "SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM."
+}

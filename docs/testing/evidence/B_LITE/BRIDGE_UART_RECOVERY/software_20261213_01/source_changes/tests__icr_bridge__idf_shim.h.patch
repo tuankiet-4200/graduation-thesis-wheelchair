@@ -1,0 +1,10 @@
+--- tests/icr_bridge/idf_shim.h before task
++++ tests/icr_bridge/idf_shim.h after task
+@@ -30,6 +30,7 @@
+ esp_err_t uart_set_rx_timeout(uart_port_t,uint8_t);
+ esp_err_t uart_enable_intr_mask(uart_port_t,uint32_t);
+ esp_err_t uart_get_buffered_data_len(uart_port_t,size_t *);
++esp_err_t uart_flush_input(uart_port_t);
+ int uart_read_bytes(uart_port_t,void *,uint32_t,unsigned);
+ esp_err_t uart_wait_tx_done(uart_port_t,unsigned);
+ int uart_tx_chars(uart_port_t,const char *,uint32_t);

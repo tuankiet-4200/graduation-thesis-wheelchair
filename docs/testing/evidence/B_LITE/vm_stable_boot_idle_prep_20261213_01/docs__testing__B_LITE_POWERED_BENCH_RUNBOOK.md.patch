@@ -1,0 +1,16 @@
+--- docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md before this task
++++ docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md after this task
+@@ -1,4 +1,13 @@
+ # B-Lite — controlled powered bench, operator-led
++
++**Current next action13December:** both OUT+ checks failed with soft renewal,
++fault0 and no observed STM32 reboot. Follow the requested
++[stable-VM idle-only startup](B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md): TB VCC powered
++before VM, Bridge EN then MCU RESET/NRST once after VM settles, all USB retained.
++No K0/motion.
++`idle-vm-on` tooling65 focused tests PASS; hardware pending. Suspend older OFF→ON/
++chained-FORWARD commands below. Review idle PASS before proposing stable-VM first
++pulse. No Hand test/build/reflash; full B2/MOTOR-STARTUP-01 remain OPEN.
+ 
+ 13 December2026. **Hand Mount V2 logical mapping4/4 Hardware PASS; execution-order change is conditionally justified; powered
+ motion is NOT admitted yet.** Operator replaces the impractical solo manual-encoder

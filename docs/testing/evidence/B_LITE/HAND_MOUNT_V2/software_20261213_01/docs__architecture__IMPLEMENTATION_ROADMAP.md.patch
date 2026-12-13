@@ -1,0 +1,20 @@
+--- before/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -10,7 +10,7 @@
+ 
+ | Next gate | Current verification / acceptance prerequisite |
+ |---|---|
+-| Final rigid Hand mounting, VM-OFF | Old mounting integration/logical directions4/4 Hardware PASS preserved. Final assembly V2 confirmed13December (connector row fingers, VCC left/INT right, upside down); first44s released-only raw orientation measurement, then supported Hand-only correction/calibration and new-mount VM-OFF sensor/classifier/button/intent/four directions. Neutral6°/enter12°/dwell120ms unchanged; no threshold change yet |
++| Final rigid Hand mounting, VM-OFF | Old mounting integration/logical directions4/4 Hardware PASS preserved. Final44s/88-row raw orientation verified; Xh=−Ys,Yh=−Xs,Zh=−Zs and Neutral10/enter12/dwell120 correction Implemented/Host-tested/Hand-built770784 bytes, SHAde743027…. Operator Hand-only flash/readback/calibration and new-mount VM-OFF sensor/button/intent/four directions remain pending |
+ | Powered bench safety preflight | Operator approves changed test order, not immediate VM. Fuse3A/cutoff/frame reported; type/location/coordination/current-limit details plus actual source5V/GND/decoupling/STBY/fixture/cutoff checks and powered-profile VM-OFF baseline must pass |
+ | One controlled startup | Existing exact34156-byte powered artifact, cap20%, startup440ms/4s bounds unchanged; one short FORWARD attempt, reachable independent cutoff. No repeat/boost on failure; MOTOR-STARTUP-01 OPEN |
+ | Real wheel direction/encoder feedback | New-mount actual wheel/sign/speed confirmation on secured unloaded bench; no ground/load inference |
+@@ -18,7 +18,7 @@
+ | Ground Hand demo | Only after actual independent bench safety acceptance, source adequacy and MOTOR-STARTUP-01 resolution; no ground operation authorized by this review |
+ | Voice integration | After Hand/motion safety acceptance; retained Whisper/UDP path remains future integration |
+ 
+-Use the [powered bench runbook](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
++First use the [final Hand-only retest](../testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md), then the [powered bench runbook](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
+ The manual two-wheel encoder/assistant arrangement is canceled. No firmware safety
+ mechanism, threshold, pin, gain or protocol changes; no target rebuild. Current
+ powered artifact/build/source hashes verified offline; operator wrapper13/13 host

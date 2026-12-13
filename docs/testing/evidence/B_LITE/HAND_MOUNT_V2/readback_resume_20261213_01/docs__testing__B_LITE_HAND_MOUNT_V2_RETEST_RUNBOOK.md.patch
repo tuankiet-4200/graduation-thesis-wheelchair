@@ -1,0 +1,34 @@
+--- before/docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md
++++ docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md
+@@ -4,6 +4,12 @@
+ Keep VM physically disconnected throughout. Do not change final mounting. Keep
+ old-mount4/4 PASS, all orientation/failed captures and current STM32/Bridge firmware.
+ No peer flash/reset/readback repetition, manual encoder test or communication campaign.
++
++**Latest operator evidence13December:** Hand write PASSED at38400baud, with
++esptool hashes/exit0 and correct MAC. Bootloader and first128KiB app are verified;
++read at0x30000 failed and partition readback is pending. **Do not repeat step2**;
++use the [readback-only resume command](B_LITE_HAND_READBACK_RESUME_RUNBOOK.md) first.
++Only after full readback PASS continue steps3/4 below.
+ 
+ ## 1. Verify the new candidate locally — no device access
+ 
+@@ -18,6 +24,9 @@
+ STM32 VM-OFF33984/powered34156 and Bridge756784 retain exact parent identities.
+ 
+ ## 2. Operator flashes only Hand, once
++
++<details>
++<summary>Historical initial write command — already completed; do not repeat</summary>
+ 
+ Glove mounted in comfortable actual Neutral; Dead-man released, VM disconnected,
+ no competing console. Keep Hand still through final boot/calibration. Low-baud
+@@ -42,6 +51,8 @@
+ button released for **8s**. Calibration is automatic on this Hand boot; no extra
+ Hand/Bridge/STM32 reset or K0 to fix a classifier failure. Native raw Z can remain
+ negative; corrected HG coordinates, not native sensor axes, establish Neutral.
++
++</details>
+ 
+ ## 3. One20s Neutral/button check on the new manifest
+ 

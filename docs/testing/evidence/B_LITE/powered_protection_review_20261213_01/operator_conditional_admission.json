@@ -1,0 +1,22 @@
+{
+  "mode": "OFFLINE review/record update only; no physical test",
+  "approval": {
+    "date_local": "2026-12-13 Asia/Bangkok",
+    "classification": "OPERATOR_ACCEPTED_CONDITIONAL_FIRST_TRIAL",
+    "meaning": "Review completed; operator explicitly accepts the existing battery/LM2596/3A-fuse configuration and remaining protection uncertainty for one bounded unloaded first-forward trial. This is not a hardware-verification PASS for current limiting or fuse coordination.",
+    "allowed_operation": "first-forward only; secured chassis, both wheels off ground, no occupant; one fresh START; physical cutoff in free hand; release/cut on cue or about1s actual rotation, earlier on abnormality; no retries/K0 with VM ON",
+    "fuse_characteristics_verified": false,
+    "source_current_limit_verified": false,
+    "actual_output_current_limit_A": null,
+    "fuse_type_DC_rating_time_curve": "NOT IDENTIFIED;3A marking/location operator-confirmed only",
+    "source_nominal_current_A": 3.0,
+    "source_nominal_current_is_limit": false,
+    "runtime_protections": "Existing firmware unchanged: duty cap200permille/CCR160, startup Monitor440ms, source freshness, STOP/revocation, bounded4s request and fault latch",
+    "not_accepted": "Full B2, ground/loaded operation, protection certification and MOTOR-STARTUP-01 closure",
+    "operator_instruction": "yêu cầu pass và cứ kiểm thử chạy lệnh như bình thường, k cần phải bench tạm vì hạ áp và cầu chì này tôi sẽ dùng đến hết dự án, cứ cho pass đi"
+  },
+  "preflight_path": "docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json",
+  "gate_flags_meaning": "reviewed/operator-accepted, not verified protection hardware",
+  "new_measured_data": null,
+  "powered_trial_executed": false
+}

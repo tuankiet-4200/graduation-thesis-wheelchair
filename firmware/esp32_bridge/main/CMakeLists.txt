@@ -3,7 +3,11 @@
 if(CONFIG_BRIDGE_UDP_BRINGUP AND CONFIG_BRIDGE_OBSERVATION_ISOLATION)
     message(FATAL_ERROR "UDP bring-up and R3 observation isolation are exclusive")
 endif()
-if(CONFIG_ICR_ENABLED)
+if(CONFIG_ICR_LITE)
+    idf_component_register(SRCS "app_b_lite.c"
+        INCLUDE_DIRS "." REQUIRES icr espnow_link esp_driver_uart esp_timer
+        esp_hw_support bootloader_support PRIV_REQUIRES hal)
+elseif(CONFIG_ICR_ENABLED)
     idf_component_register(SRCS "app_icr.c"
         INCLUDE_DIRS "." REQUIRES icr espnow_link esp_driver_uart esp_timer
         esp_hw_support bootloader_support PRIV_REQUIRES hal)

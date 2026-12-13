@@ -1,0 +1,59 @@
+{
+  "scope": "Existing host executables; no firmware/helper changes or target rebuild; fake UART/RF, not hardware cause proof",
+  "results": [
+    {
+      "command": [
+        "tests/icr_lite/build/bridge",
+        "stable"
+      ],
+      "exit_code": 0,
+      "log": "bridge_stable.log",
+      "sha256": "c24c624bf8909309980a2535de38e909a6e75bf20519ff892f40166826a20470"
+    },
+    {
+      "command": [
+        "tests/icr_lite/build/bridge",
+        "unbound"
+      ],
+      "exit_code": 0,
+      "log": "bridge_unbound.log",
+      "sha256": "c4924012eb9625bfd5b2117c0f9d658e309f9950569e69dd1c45d47e5106bdbb"
+    },
+    {
+      "command": [
+        "tests/icr_lite/build/bridge",
+        "uart_event"
+      ],
+      "exit_code": 0,
+      "log": "bridge_uart_event.log",
+      "sha256": "a5a5fb2a0936af8ef05cbe965b0740691bc19be55f9870333252f5897c58f3b6"
+    },
+    {
+      "command": [
+        "tests/icr_lite/build/bridge_san",
+        "stable"
+      ],
+      "exit_code": 0,
+      "log": "bridge_san_stable.log",
+      "sha256": "c24c624bf8909309980a2535de38e909a6e75bf20519ff892f40166826a20470"
+    },
+    {
+      "command": [
+        "tests/icr_lite/build/bridge_san",
+        "unbound"
+      ],
+      "exit_code": 0,
+      "log": "bridge_san_unbound.log",
+      "sha256": "c4924012eb9625bfd5b2117c0f9d658e309f9950569e69dd1c45d47e5106bdbb"
+    },
+    {
+      "command": [
+        "tests/icr_lite/build/bridge_san",
+        "uart_event"
+      ],
+      "exit_code": 0,
+      "log": "bridge_san_uart_event.log",
+      "sha256": "a5a5fb2a0936af8ef05cbe965b0740691bc19be55f9870333252f5897c58f3b6"
+    }
+  ]
+}

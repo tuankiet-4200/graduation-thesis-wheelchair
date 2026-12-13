@@ -1,0 +1,28 @@
+--- task-start/docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md
++++ docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md
+@@ -1,4 +1,16 @@
+ # B2 — ORE correction hardware observation and remaining RX blocker
++
++**Post-ORE update —12/12/2026:** `rx_state_HZejaO` independently validates armed
++USART2/HAL BUSY_RX/count1, error0, NVIC enabled, SR0xD0 twice/no ORE or RXNE,
++rx_error0/head=tail49;294ms/+814 loops with RX/error deltas0. Runtime bridge/hand/
++source proof all0. Latest `(type3,source1,bridge0,session0)` is **Hand-origin STOP**,
++not Bridge-origin STOP (source2). Bridge can forward this safety STOP unchanged.
++New-byte receive service and on-wire TX remain unverified. See
++[bootstrap review and the single passive UART next action](B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md).
++The previous selective STM32 bundle below is **COMPLETED; do not repeat it**.
++No Bridge reset is requested before the one passive capture; no complete UART/B2 PASS.
++The remaining sections preserve the original baseline-only assessment; the update
++above and linked review describe the subsequent RX-state observation.
+ 
+ 12/12/2026, Asia/Bangkok. `develop`, HEAD `427a7ea2a1d909635b9d1dff4d144895f742d790`.
+ **Limited observed hardware PASS: UART callback storm did not recur in the single
+@@ -74,7 +86,7 @@
+ whether STM32 is listening/servicing and whether any previously parsed packet
+ provides concrete Bridge/session context. No firmware change is justified now.
+ 
+-## Exactly one next operator action
++## Previous single operator action — completed
+ 
+ Keep VM physically disconnected, Hand released/Neutral, preserve the current latch.
+ Run **one selective read-only HOTPLUG bundle** using existing ST-LINK:

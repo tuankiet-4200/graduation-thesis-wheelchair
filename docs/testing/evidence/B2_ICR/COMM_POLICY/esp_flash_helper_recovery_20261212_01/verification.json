@@ -1,0 +1,54 @@
+{
+  "completed_utc": "2026-12-12T06:10:29.763633+00:00",
+  "scope": "Tooling-only; no device access/build/flash/reset, firmware and manifest unchanged",
+  "changed_files": [
+    "tools/b2_policy_retest.py",
+    "tests/test_b2_policy_retest.py",
+    "docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md"
+  ],
+  "protected_unchanged_files": 6594,
+  "prior_stm32_evidence": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/flash_7p9a8k1u/flash_qfdz19rl/",
+  "host_tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "tests/test_b2_policy_retest.py"
+    ],
+    "exit_code": 0,
+    "tests": 20,
+    "result": "PASS; observed in this task before final preservation checks; esptool/STM32 mocked"
+  },
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_policy_retest.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "check_0.txt"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_policy_retest.py",
+        "--verify-local"
+      ],
+      "exit_code": 0,
+      "log": "check_1.txt"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "check_2.txt"
+    }
+  ],
+  "candidate_manifest_sha256": "abd110bf3cbb2bf8621b11d6a91cf97e4217da9a4504dc14c844b0d7dc3ca4d8",
+  "hardware_verified": false
+}

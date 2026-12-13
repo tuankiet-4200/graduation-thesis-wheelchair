@@ -23,7 +23,7 @@ bool hc_icr_diag_read(hc_icr_diag_t *out)
 { return out && diag_queue && xQueuePeek(diag_queue,out,0)==pdTRUE; }
 static void publish_diag(bool high,uint32_t now,bool held)
 {
-    hc_icr_diag_t d={.at_ms=now,.intent=hand.intent,.raw_high=high,
+    hc_icr_diag_t d={.at_ms=now,.intent=(ICR_LITE && !hand.active)?0:hand.intent,.raw_high=high,
         .debounced=(uint8_t)hand.button.state,.qualified=hand.qualified,
         .reason=held?ICR_H_RF_HOLD:hand.reason};
     if(diag_queue) (void)xQueueOverwrite(diag_queue,&d);
@@ -41,7 +41,7 @@ void app_main(void)
     icr_hand_init(&hand,id);
     diag_queue=xQueueCreateStatic(1,sizeof(hc_icr_diag_t),diag_storage,&diag_control);
     mpu6050_bringup_start();
-    ESP_LOGI("icr_hand","ICR_B1_HAND output inhibited; boot=%016llx",(unsigned long long)id);
+    ESP_LOGI("icr_hand","%s boot=%016llx",ICR_LITE?"B_LITE_HAND wire3":"ICR_B1_HAND output inhibited;",(unsigned long long)id);
     uint32_t rf_suspensions=0;
     for(;;) {
         uint32_t now=ms();rl_poll(now);rl_event_t event;

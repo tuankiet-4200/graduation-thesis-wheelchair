@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "model": "Actual extracted HAL + adapter functions; register SR/DR side effects only; actual B2 output gate/K0 tested separately",
+  "commands": [
+    {
+      "label": "old",
+      "mode": "normal",
+      "stage": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DOLD_REPAIR=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_normal"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_normal_compile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "old",
+      "mode": "normal",
+      "stage": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_normal"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_normal_run.txt",
+      "sha256": "e7cae386b4085e05606728d2ed412968db2d5d64bcc2d0609e0fa9ec1143fcdf"
+    },
+    {
+      "label": "old",
+      "mode": "sanitize",
+      "stage": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DOLD_REPAIR=1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_sanitize_compile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "old",
+      "mode": "sanitize",
+      "stage": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/old_sanitize_run.txt",
+      "sha256": "e7cae386b4085e05606728d2ed412968db2d5d64bcc2d0609e0fa9ec1143fcdf"
+    },
+    {
+      "label": "corrected",
+      "mode": "normal",
+      "stage": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DOLD_REPAIR=0",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_normal"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_normal_compile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "corrected",
+      "mode": "normal",
+      "stage": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_normal"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_normal_run.txt",
+      "sha256": "0be9f88ef6854a589ef8def4b99385725390a9c44da25bc813de46dffe94d37f"
+    },
+    {
+      "label": "corrected",
+      "mode": "sanitize",
+      "stage": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DOLD_REPAIR=0",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_sanitize_compile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "corrected",
+      "mode": "sanitize",
+      "stage": "run",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_sanitize"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/srdr/attempt_01/corrected_sanitize_run.txt",
+      "sha256": "0be9f88ef6854a589ef8def4b99385725390a9c44da25bc813de46dffe94d37f"
+    }
+  ]
+}

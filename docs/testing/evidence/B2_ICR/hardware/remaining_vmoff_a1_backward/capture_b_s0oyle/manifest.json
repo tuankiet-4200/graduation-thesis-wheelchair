@@ -1,0 +1,115 @@
+{
+  "status": "FAIL/INTERRUPTED: Unexpected fault; release Hand, keep VM OFF, preserve evidence",
+  "mode": "capture",
+  "phase": "vmoff",
+  "started_manifest_sha256": "b7b106c03fe62e54371dd1c10a3bca8d1cd222d7d6b8488ee81e81adc9802639",
+  "stlink": "37FF71064E57343643E71443",
+  "samples": 1,
+  "elapsed_s": 0.4930844629998319,
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-u",
+        "0x08000000",
+        "33228",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/hardware/remaining_vmoff_a1_backward/capture_b_s0oyle/stm32_readback.bin"
+      ],
+      "at_utc": "2026-12-11T18:42:05.979574+00:00",
+      "elapsed_s": 0.30038411999703385,
+      "exit_code": 0,
+      "log": "cli_0000.txt",
+      "sha256": "127d8c9af29d97eec84157c069359461a5c0f676e818e95f7ac4df03e8037b03"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a14",
+        "4"
+      ],
+      "at_utc": "2026-12-11T18:42:06.280235+00:00",
+      "elapsed_s": 0.06487095699412748,
+      "exit_code": 0,
+      "log": "cli_0001.txt",
+      "sha256": "b91700c84e7fa120dadb5b4f31c2f4536d21366422ff4819cc76b18e728f130d"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a14",
+        "0x180"
+      ],
+      "at_utc": "2026-12-11T18:42:06.345657+00:00",
+      "elapsed_s": 0.06147796899313107,
+      "exit_code": 0,
+      "log": "cli_0002.txt",
+      "sha256": "97832c0e854c522a5e33030d9a1bb5bcf86d5cc46c7fcf774ba35b194da3b37b"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a18",
+        "312"
+      ],
+      "at_utc": "2026-12-11T18:42:06.407223+00:00",
+      "elapsed_s": 0.06365634700341616,
+      "exit_code": 0,
+      "log": "cli_0003.txt",
+      "sha256": "a30f0983614f5727aff339fc9b786ee0f12076363d92d4453bfc7dae1dbb5499"
+    }
+  ],
+  "files": {
+    "stm32_readback.bin": {
+      "bytes": 33228,
+      "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+    },
+    "cli_0000.txt": {
+      "bytes": 1526,
+      "sha256": "127d8c9af29d97eec84157c069359461a5c0f676e818e95f7ac4df03e8037b03"
+    },
+    "cli_0002.txt": {
+      "bytes": 1247,
+      "sha256": "97832c0e854c522a5e33030d9a1bb5bcf86d5cc46c7fcf774ba35b194da3b37b"
+    },
+    "cli_0003.txt": {
+      "bytes": 2463,
+      "sha256": "a30f0983614f5727aff339fc9b786ee0f12076363d92d4453bfc7dae1dbb5499"
+    },
+    "snapshots.jsonl": {
+      "bytes": 1696,
+      "sha256": "73d069fb00c35d8755bb8e77a478b4bb2d22dcc9bc2a1ddc6af95b4dd8dd35a1"
+    },
+    "cli_0001.txt": {
+      "bytes": 1141,
+      "sha256": "b91700c84e7fa120dadb5b4f31c2f4536d21366422ff4819cc76b18e728f130d"
+    }
+  },
+  "firmware_identity": {
+    "bytes": 33228,
+    "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+  },
+  "limitations": "SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM."
+}

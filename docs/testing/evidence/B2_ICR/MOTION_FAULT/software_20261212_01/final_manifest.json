@@ -1,0 +1,1216 @@
+{
+  "status": "PASS SOFTWARE CORRECTION / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-RETESTED",
+  "head": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "hardware_access": false,
+  "profiles": {
+    "vmoff": {
+      "verification": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/verification.json",
+      "profile": "ICR_Motion_VMOff",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+          "bytes": 1397684,
+          "sha256": "e6b64995390f6071ad84272b2a610603b59b81aa136d30d1b5c16dc5c907cef2"
+        },
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+          "bytes": 33228,
+          "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+        },
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.map",
+          "bytes": 455515,
+          "sha256": "c22317e793e06474849f8ba5a63b54c156cce5f69b25e8633b0c1fb80ed983d2"
+        }
+      ],
+      "snapshot": {
+        "version": 2986344450,
+        "words": 78,
+        "fields": [
+          [
+            "uint32_t",
+            "version"
+          ],
+          [
+            "uint32_t",
+            "profile"
+          ],
+          [
+            "uint32_t",
+            "tick"
+          ],
+          [
+            "uint32_t",
+            "initialized"
+          ],
+          [
+            "uint32_t",
+            "faults"
+          ],
+          [
+            "uint32_t",
+            "icr_state"
+          ],
+          [
+            "uint32_t",
+            "icr_fault"
+          ],
+          [
+            "uint32_t",
+            "command"
+          ],
+          [
+            "uint32_t",
+            "authorized"
+          ],
+          [
+            "uint32_t",
+            "output_inhibited"
+          ],
+          [
+            "uint32_t",
+            "session_lo"
+          ],
+          [
+            "uint32_t",
+            "session_hi"
+          ],
+          [
+            "uint32_t",
+            "intent"
+          ],
+          [
+            "uint32_t",
+            "sequence"
+          ],
+          [
+            "uint32_t",
+            "icr_starts"
+          ],
+          [
+            "uint32_t",
+            "icr_stops"
+          ],
+          [
+            "uint32_t",
+            "rx_bytes"
+          ],
+          [
+            "uint32_t",
+            "uart_errors"
+          ],
+          [
+            "uint32_t",
+            "parse_errors"
+          ],
+          [
+            "uint32_t",
+            "overflows"
+          ],
+          [
+            "uint32_t",
+            "recoveries"
+          ],
+          [
+            "uint32_t",
+            "request"
+          ],
+          [
+            "uint32_t",
+            "generation"
+          ],
+          [
+            "uint32_t",
+            "motion_state"
+          ],
+          [
+            "uint32_t",
+            "motion_reason"
+          ],
+          [
+            "uint32_t",
+            "start_ms"
+          ],
+          [
+            "uint32_t",
+            "stop_ms"
+          ],
+          [
+            "uint32_t",
+            "stationary_ms"
+          ],
+          [
+            "uint32_t",
+            "drive_permit"
+          ],
+          [
+            "uint32_t",
+            "monitor_state"
+          ],
+          [
+            "uint32_t",
+            "monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "pi_enabled_mask"
+          ],
+          [
+            "uint32_t",
+            "pi_enables"
+          ],
+          [
+            "uint32_t",
+            "starts"
+          ],
+          [
+            "uint32_t",
+            "refreshes"
+          ],
+          [
+            "uint32_t",
+            "changes"
+          ],
+          [
+            "uint32_t",
+            "controls"
+          ],
+          [
+            "uint32_t",
+            "sample_id"
+          ],
+          [
+            "uint32_t",
+            "sample_ms"
+          ],
+          [
+            "uint32_t",
+            "raw_a"
+          ],
+          [
+            "uint32_t",
+            "raw_b"
+          ],
+          [
+            "uint32_t",
+            "feedback_valid"
+          ],
+          [
+            "int32_t",
+            "target_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "target_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "duty_right"
+          ],
+          [
+            "int32_t",
+            "duty_left"
+          ],
+          [
+            "int32_t",
+            "electrical_a"
+          ],
+          [
+            "int32_t",
+            "electrical_b"
+          ],
+          [
+            "uint32_t",
+            "stby"
+          ],
+          [
+            "uint32_t",
+            "ccr1"
+          ],
+          [
+            "uint32_t",
+            "ccr2"
+          ],
+          [
+            "int32_t",
+            "integral_right_milli"
+          ],
+          [
+            "int32_t",
+            "integral_left_milli"
+          ],
+          [
+            "uint32_t",
+            "first_valid"
+          ],
+          [
+            "uint32_t",
+            "first_tick"
+          ],
+          [
+            "uint32_t",
+            "first_origin"
+          ],
+          [
+            "uint32_t",
+            "first_stage"
+          ],
+          [
+            "uint32_t",
+            "first_evaluation_ms"
+          ],
+          [
+            "uint32_t",
+            "first_motion_reason"
+          ],
+          [
+            "uint32_t",
+            "first_odom_reason"
+          ],
+          [
+            "uint32_t",
+            "first_motion_state"
+          ],
+          [
+            "uint32_t",
+            "first_motion_last_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_id"
+          ],
+          [
+            "uint32_t",
+            "first_speed_age"
+          ],
+          [
+            "uint32_t",
+            "first_computed_age"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_state"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_status"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "first_pi_right_reason"
+          ],
+          [
+            "uint32_t",
+            "first_pi_left_reason"
+          ],
+          [
+            "uint32_t",
+            "ack"
+          ]
+        ],
+        "addresses": {
+          "g_b2_snapshot": 536873496,
+          "g_b2_snapshot_request": 536873492
+        }
+      }
+    },
+    "powered": {
+      "verification": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/verification.json",
+      "profile": "ICR_Motion_Powered",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf",
+          "bytes": 1398292,
+          "sha256": "644d07ed049deeef73e2e7b3ed26fef6de0153735ad4ab4461010ad4ae56e3b2"
+        },
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+          "bytes": 33396,
+          "sha256": "eac46560c94985f87038b4c0cd8642f3e40442d6e34ee5d48cb928105e883799"
+        },
+        {
+          "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.map",
+          "bytes": 455517,
+          "sha256": "c8627f9e0a486cbefe0d64d57b4c8dffe63b2a56d056b02b3b4bf3464a3f956e"
+        }
+      ],
+      "snapshot": {
+        "version": 2986344450,
+        "words": 78,
+        "fields": [
+          [
+            "uint32_t",
+            "version"
+          ],
+          [
+            "uint32_t",
+            "profile"
+          ],
+          [
+            "uint32_t",
+            "tick"
+          ],
+          [
+            "uint32_t",
+            "initialized"
+          ],
+          [
+            "uint32_t",
+            "faults"
+          ],
+          [
+            "uint32_t",
+            "icr_state"
+          ],
+          [
+            "uint32_t",
+            "icr_fault"
+          ],
+          [
+            "uint32_t",
+            "command"
+          ],
+          [
+            "uint32_t",
+            "authorized"
+          ],
+          [
+            "uint32_t",
+            "output_inhibited"
+          ],
+          [
+            "uint32_t",
+            "session_lo"
+          ],
+          [
+            "uint32_t",
+            "session_hi"
+          ],
+          [
+            "uint32_t",
+            "intent"
+          ],
+          [
+            "uint32_t",
+            "sequence"
+          ],
+          [
+            "uint32_t",
+            "icr_starts"
+          ],
+          [
+            "uint32_t",
+            "icr_stops"
+          ],
+          [
+            "uint32_t",
+            "rx_bytes"
+          ],
+          [
+            "uint32_t",
+            "uart_errors"
+          ],
+          [
+            "uint32_t",
+            "parse_errors"
+          ],
+          [
+            "uint32_t",
+            "overflows"
+          ],
+          [
+            "uint32_t",
+            "recoveries"
+          ],
+          [
+            "uint32_t",
+            "request"
+          ],
+          [
+            "uint32_t",
+            "generation"
+          ],
+          [
+            "uint32_t",
+            "motion_state"
+          ],
+          [
+            "uint32_t",
+            "motion_reason"
+          ],
+          [
+            "uint32_t",
+            "start_ms"
+          ],
+          [
+            "uint32_t",
+            "stop_ms"
+          ],
+          [
+            "uint32_t",
+            "stationary_ms"
+          ],
+          [
+            "uint32_t",
+            "drive_permit"
+          ],
+          [
+            "uint32_t",
+            "monitor_state"
+          ],
+          [
+            "uint32_t",
+            "monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "pi_enabled_mask"
+          ],
+          [
+            "uint32_t",
+            "pi_enables"
+          ],
+          [
+            "uint32_t",
+            "starts"
+          ],
+          [
+            "uint32_t",
+            "refreshes"
+          ],
+          [
+            "uint32_t",
+            "changes"
+          ],
+          [
+            "uint32_t",
+            "controls"
+          ],
+          [
+            "uint32_t",
+            "sample_id"
+          ],
+          [
+            "uint32_t",
+            "sample_ms"
+          ],
+          [
+            "uint32_t",
+            "raw_a"
+          ],
+          [
+            "uint32_t",
+            "raw_b"
+          ],
+          [
+            "uint32_t",
+            "feedback_valid"
+          ],
+          [
+            "int32_t",
+            "target_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "target_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "duty_right"
+          ],
+          [
+            "int32_t",
+            "duty_left"
+          ],
+          [
+            "int32_t",
+            "electrical_a"
+          ],
+          [
+            "int32_t",
+            "electrical_b"
+          ],
+          [
+            "uint32_t",
+            "stby"
+          ],
+          [
+            "uint32_t",
+            "ccr1"
+          ],
+          [
+            "uint32_t",
+            "ccr2"
+          ],
+          [
+            "int32_t",
+            "integral_right_milli"
+          ],
+          [
+            "int32_t",
+            "integral_left_milli"
+          ],
+          [
+            "uint32_t",
+            "first_valid"
+          ],
+          [
+            "uint32_t",
+            "first_tick"
+          ],
+          [
+            "uint32_t",
+            "first_origin"
+          ],
+          [
+            "uint32_t",
+            "first_stage"
+          ],
+          [
+            "uint32_t",
+            "first_evaluation_ms"
+          ],
+          [
+            "uint32_t",
+            "first_motion_reason"
+          ],
+          [
+            "uint32_t",
+            "first_odom_reason"
+          ],
+          [
+            "uint32_t",
+            "first_motion_state"
+          ],
+          [
+            "uint32_t",
+            "first_motion_last_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_id"
+          ],
+          [
+            "uint32_t",
+            "first_speed_age"
+          ],
+          [
+            "uint32_t",
+            "first_computed_age"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_state"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_status"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "first_pi_right_reason"
+          ],
+          [
+            "uint32_t",
+            "first_pi_left_reason"
+          ],
+          [
+            "uint32_t",
+            "ack"
+          ]
+        ],
+        "addresses": {
+          "g_b2_snapshot": 536873496,
+          "g_b2_snapshot_request": 536873492
+        }
+      }
+    }
+  },
+  "retained_esp": {
+    "hand": {
+      "path": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/hand_cqjos47a/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 770640,
+      "sha256": "3ff16a3d69d0b189a26249bd222a1cf819e0398cf858f62466ea90b467034278"
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/B1_ICR/FRESHNESS_INTENT/software_20261211_01/bridge_zrem02f3/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 757920,
+      "sha256": "e15050e386c2af20659dbf2050f3e9aa87974c7b1f8d65f5cb9445d476409d39"
+    }
+  },
+  "scope": "B2 age metadata and first downstream fault diagnostics; no timeout/config/protocol changes",
+  "root_cause_certainty": {
+    "software": "Confirmed: old second Motion evaluation uses new now but old speed.age_ms; +1ms reproduces FEEDBACK7 overwritten14",
+    "original_hardware_episode": "Consistent strong match, but original reason erased; not uniquely attributed or hardware-fix verified",
+    "old_repro_log": "repro_before.txt",
+    "old_repro_result": "Motion FEEDBACK7 -> old EXTERNAL14; controls17/starts1/monitor trip0;360ms<440ms",
+    "source_clock_contract": "Second Motion evaluation needs evaluation-time age_ms, not refreshed acquisition timestamp"
+  },
+  "snapshot_version": 2986344450,
+  "snapshot_words": 78,
+  "source_after": {
+    "AGENTS.md": "44187540c057e815aa69d8fc36f47d13206d53a5f3c152d81728844088cf2ed6",
+    "PROJECT_STATUS.md": "f80a611648d2f826538445a3cee406847a4e466d3b6d4e0db17c93ede087f231",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": "17adbe96e7d132cff16fbc6492ae7fd4ea30e19f072a30e5b67ea01a199a0e48",
+    "docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md": "54b13ca130d1b5eb11a112509f4f50a172308195d72a7b6808e1e2820bad562d",
+    "docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md": "160fb6ae883ae61466da5ecbe57c7bdc6da781312f83269fade4df8c384d480b",
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion.h": "e320716cc55e0ca640056a4663622ac884cd61fbfbda1b98bf1269a21af16e6a",
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h": "42f012c5970ef9686134475952ed684c42a105379b527b18339809d480df68c0",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "5d003ce04d76b78c4366cc13c87806fcf0f136e15dfdb73c2ef352788336de15",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "7f2637d333f30e2111f57d54b4fc2ba14c2af7d2c22bb36754baa0ec55391613",
+    "tests/icr_motion/Makefile": "7aeb5f12174f4d80294c1b42883cb6d432f38d361bfdba502c2a8879e9400e89",
+    "tests/icr_motion/README.md": "ed316addd9c46cd3b0d54cea78e3f71b49e2ec290ca3ce37c0386beed76416d5",
+    "tests/icr_motion/shim/main.h": "b69c2093c82e5ca9e381b3b96316dce36776055b034f7206435fafbd0bd9ff8c",
+    "tests/icr_motion/test_clock_sweep.py": "a53e27416593b81ac8f80d56b5e51398da78553b8a8267c1cf32be629f66ddf5",
+    "tests/icr_motion/test_fault.c": "1f980b3bb5baf9c1131d7d1a72068cb61d5f935b515b14501e029257991568e3",
+    "tests/icr_motion/test_hardware_tool.py": "d253410892c4d4df936c3f26698b6cd5579c871f6b7aa7636c1a7da759fa0364",
+    "tests/icr_motion/test_motion.c": "ad721b1b2f0770502c3499f61f364f17dd8fcd9922df5e179d43806854325a89",
+    "tests/icr_motion/test_platform.c": "fddc9f8be883b92ca38874313ee65f1997380d4e60feb45de40afa188937a498",
+    "tools/b2_hardware.py": "313ac8dfebc4822898d081620dfcc753156f0df6691f830acaf3f4815660171a",
+    "tools/verify_b2.py": "249f01cdbc2edf211bee57c50ac580e9823fcef90830c649726ea859e0e219c6"
+  },
+  "first_fault_policy": "First downstream B2 fault since initialization; physical off before capture, then PI/Motion/Monitor cleanup; unchanged by subsequent trips or successful K0",
+  "tests": {
+    "focused_record": "focused_final_cleanup.json",
+    "base_B2": [
+      13,
+      2764
+    ],
+    "clock_age_cause_regression_checks": 473,
+    "platform_vmoff_checks": 20884,
+    "platform_powered_mock_checks": 20785,
+    "clock_interleavings_normal_sanitized": 1200,
+    "core_regressions": "regressions.json"
+  },
+  "preservation": {
+    "original_B2_evidence_files": 1125,
+    "reused_core_files": 28,
+    "before_record": "preservation_before.json",
+    "config_protocol_encoder_pin_timer_parameters": "unchanged"
+  },
+  "hardware_episode_attribution": "Original hidden Motion reason cannot be recovered; strong matching software reproduction, not proof of unique hardware cause/fix",
+  "git": {
+    "branch": "develop",
+    "head": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+    "staged": false,
+    "committed": false,
+    "pushed": false
+  },
+  "next_single_step": "Operator runs one corrected FORWARD VM-OFF case with explicit new manifest; return evidence for offline closeout",
+  "evidence_files": [
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/AGENTS.md",
+      "bytes": 8899,
+      "sha256": "44187540c057e815aa69d8fc36f47d13206d53a5f3c152d81728844088cf2ed6"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/PROJECT_STATUS.md",
+      "bytes": 140248,
+      "sha256": "f80a611648d2f826538445a3cee406847a4e466d3b6d4e0db17c93ede087f231"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/docs/architecture/IMPLEMENTATION_ROADMAP.md",
+      "bytes": 28507,
+      "sha256": "17adbe96e7d132cff16fbc6492ae7fd4ea30e19f072a30e5b67ea01a199a0e48"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md",
+      "bytes": 7704,
+      "sha256": "54b13ca130d1b5eb11a112509f4f50a172308195d72a7b6808e1e2820bad562d"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md",
+      "bytes": 5138,
+      "sha256": "160fb6ae883ae61466da5ecbe57c7bdc6da781312f83269fade4df8c384d480b"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h",
+      "bytes": 2340,
+      "sha256": "e320716cc55e0ca640056a4663622ac884cd61fbfbda1b98bf1269a21af16e6a"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h",
+      "bytes": 3343,
+      "sha256": "42f012c5970ef9686134475952ed684c42a105379b527b18339809d480df68c0"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/firmware/stm32_controller/ICRMotion/Src/icr_motion.c",
+      "bytes": 11305,
+      "sha256": "5d003ce04d76b78c4366cc13c87806fcf0f136e15dfdb73c2ef352788336de15"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c",
+      "bytes": 8578,
+      "sha256": "7f2637d333f30e2111f57d54b4fc2ba14c2af7d2c22bb36754baa0ec55391613"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/Makefile",
+      "bytes": 3402,
+      "sha256": "7aeb5f12174f4d80294c1b42883cb6d432f38d361bfdba502c2a8879e9400e89"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/README.md",
+      "bytes": 1389,
+      "sha256": "ed316addd9c46cd3b0d54cea78e3f71b49e2ec290ca3ce37c0386beed76416d5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/shim/main.h",
+      "bytes": 1139,
+      "sha256": "b69c2093c82e5ca9e381b3b96316dce36776055b034f7206435fafbd0bd9ff8c"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/test_clock_sweep.py",
+      "bytes": 692,
+      "sha256": "a53e27416593b81ac8f80d56b5e51398da78553b8a8267c1cf32be629f66ddf5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/test_fault.c",
+      "bytes": 4689,
+      "sha256": "1f980b3bb5baf9c1131d7d1a72068cb61d5f935b515b14501e029257991568e3"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/test_hardware_tool.py",
+      "bytes": 1127,
+      "sha256": "d253410892c4d4df936c3f26698b6cd5579c871f6b7aa7636c1a7da759fa0364"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/test_motion.c",
+      "bytes": 9630,
+      "sha256": "ad721b1b2f0770502c3499f61f364f17dd8fcd9922df5e179d43806854325a89"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tests/icr_motion/test_platform.c",
+      "bytes": 7676,
+      "sha256": "fddc9f8be883b92ca38874313ee65f1997380d4e60feb45de40afa188937a498"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tools/b2_hardware.py",
+      "bytes": 8258,
+      "sha256": "313ac8dfebc4822898d081620dfcc753156f0df6691f830acaf3f4815660171a"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/after/tools/verify_b2.py",
+      "bytes": 6156,
+      "sha256": "249f01cdbc2edf211bee57c50ac580e9823fcef90830c649726ea859e0e219c6"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/AGENTS.md",
+      "bytes": 8683,
+      "sha256": "e55e949912db55869c91a0049c01a86b9bd9fb51057ac31190f8eca1c5c05d88"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/PROJECT_STATUS.md",
+      "bytes": 138440,
+      "sha256": "ec6f9283fced29847ee4577ce8f89b4be6482e8df44859bd811b1de14c7caa34"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h",
+      "bytes": 1657,
+      "sha256": "a9bf1ae396540cd242a34f54f61caab788a671eec6b920c07910b141a0baccf8"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h",
+      "bytes": 2588,
+      "sha256": "ab59acdfa8d203d22dde2f65408c5a092aae6e1f2e8f51688117ea726da23139"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/firmware/stm32_controller/ICRMotion/Src/icr_motion.c",
+      "bytes": 8811,
+      "sha256": "e32b3649f77f174c0a731fb6b904f858f3ba3e4e4a3c276a935f55a431d65c61"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c",
+      "bytes": 7623,
+      "sha256": "90f1291fdf2d90646c35b2719c4a372b28cd0a64731d81bbf9cc07cb60869c14"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/Makefile",
+      "bytes": 2560,
+      "sha256": "09173bf19e2b167f243ee861cfadc61004c0bade32b4ae3b7d97657522004371"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/README.md",
+      "bytes": 1389,
+      "sha256": "ed316addd9c46cd3b0d54cea78e3f71b49e2ec290ca3ce37c0386beed76416d5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/shim/main.h",
+      "bytes": 1139,
+      "sha256": "b69c2093c82e5ca9e381b3b96316dce36776055b034f7206435fafbd0bd9ff8c"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/test_hardware_tool.py",
+      "bytes": 1008,
+      "sha256": "d94642b786b642e8eb45adb9db63ff3cb0420f225a7673ba841637efee4598e5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/test_motion.c",
+      "bytes": 9630,
+      "sha256": "ad721b1b2f0770502c3499f61f364f17dd8fcd9922df5e179d43806854325a89"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tests/icr_motion/test_platform.c",
+      "bytes": 7198,
+      "sha256": "32a5839b97a561f8ab9f1c1cbe2334336064ebbc4f0cfbbdcf62d9dc78266635"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tools/b2_hardware.py",
+      "bytes": 7836,
+      "sha256": "232734539fef73981d589ab2dabe4ec5ff5dcba97bb8f8471300249b16e887fa"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/before/tools/verify_b2.py",
+      "bytes": 5833,
+      "sha256": "0085b94130037ec41a20189a074bea209bdaa1c107745eb076534c78aa09b866"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_attempt01.txt",
+      "bytes": 14827,
+      "sha256": "04e8afb8045fcb10375309e320cec15e75fab9b349ddf9de666e58ccf18af72a"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final.json",
+      "bytes": 483,
+      "sha256": "ffafb44b5da315d83aad8db66e92d3633412f889d30fb7e09b73d7e73f0d7477"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final.txt",
+      "bytes": 15640,
+      "sha256": "bd42955f50f0cb96167827487119b53ce1167fd70aefefb131183b8c6b5dda1e"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final_cleanup.json",
+      "bytes": 491,
+      "sha256": "23bc44c0c93f8c0c85cfd89d3b2780a6c6ef2cdf32fa80d8de9a529a244fdcbb"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/focused_final_cleanup.txt",
+      "bytes": 15640,
+      "sha256": "2e4ae01aae12f313a04e42681525f245c74c3aad71eb1b94133d437d5d321de7"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/hardware_extract.json",
+      "bytes": 3528,
+      "sha256": "153a0c2c060a43e4c6cad9d214d679218e490a4829b76f50ee97d79dfc59d860"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/hardware_helper_test.txt",
+      "bytes": 97,
+      "sha256": "ae543fda605cb6f41b05877e68bb14c3d8a3c12a451e165926d779faabe1f6b5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_0.txt",
+      "bytes": 275,
+      "sha256": "b31b059ba96b34b53080e08f3391955d80e1893e0151d316661cfa844b9076e1"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_1.txt",
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_2.txt",
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_0.txt",
+      "bytes": 269,
+      "sha256": "e0d28d38c45916f70ca33b0f8f9ac1a355d99306a10897a46ac9d6860098b48c"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_1.txt",
+      "bytes": 1398,
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_2.txt",
+      "bytes": 1398,
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/new_manifest_local_check.txt",
+      "bytes": 135,
+      "sha256": "adea2dd67bd85751ca1058fb3f315fd4b253276ee46cde1fdf6c8df936314787"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/operator_request.txt",
+      "bytes": 5728,
+      "sha256": "1fd3e1e79f0a9e2d7a45e7270a2ef458b3fb882c144204191de802e1f7966808"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 33396,
+      "sha256": "eac46560c94985f87038b4c0cd8642f3e40442d6e34ee5d48cb928105e883799"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf",
+      "bytes": 1398292,
+      "sha256": "644d07ed049deeef73e2e7b3ed26fef6de0153735ad4ab4461010ad4ae56e3b2"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.map",
+      "bytes": 455517,
+      "sha256": "c8627f9e0a486cbefe0d64d57b4c8dffe63b2a56d056b02b3b4bf3464a3f956e"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/build.txt",
+      "bytes": 43945,
+      "sha256": "28f04b877519a56afe4b1897fce0081ff127c6681085aef45cbadf88e2ff55a4"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/compiler.txt",
+      "bytes": 282,
+      "sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/objcopy.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/symbols.txt",
+      "bytes": 10003,
+      "sha256": "5f184a4d5fb6a4b72fa1d8c0e6af8a5c3b3a0d3ffc9e8cc98116cfabc9b0220e"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_2bytmku6/verification.json",
+      "bytes": 33965,
+      "sha256": "78084f87ceeb902575b041d54db19372bc882ee5a3a1152540a58850111f2818"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 33396,
+      "sha256": "6ceb6e962c9379b2a036ab453f90d029455fa37d8f7714bd0186ea6524681d0c"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf",
+      "bytes": 1398292,
+      "sha256": "9dd79136ae8fa16a28d113996f2dc9af1fddffa48e73eeed52dcdfe84d7299f1"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.map",
+      "bytes": 455517,
+      "sha256": "6d83048617ea2df91f34cef9a6eb7d67d65e541136693f2616a800d3c4ed5131"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/build.txt",
+      "bytes": 43944,
+      "sha256": "e579e84994c9cd6e4d6688a9161dcc5a25d9673ee367d9414c06f4ca48433ae0"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/compiler.txt",
+      "bytes": 282,
+      "sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/objcopy.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/symbols.txt",
+      "bytes": 10003,
+      "sha256": "5f184a4d5fb6a4b72fa1d8c0e6af8a5c3b3a0d3ffc9e8cc98116cfabc9b0220e"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/powered_d1nzdw6s/verification.json",
+      "bytes": 33965,
+      "sha256": "700c5e3fc67147d235f44fc0be6c24e0667c46822c26df7fb0c643104bd2278d"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/preservation_before.json",
+      "bytes": 190681,
+      "sha256": "0678c0d7e6439e9fe91326c87b8126d5ae4b42684bd1171ce4a7e76904d9ccd1"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/regressions.json",
+      "bytes": 2478,
+      "sha256": "e888c77e3045028563fe41e30a12c1fd58c332411b32691f7aaab7f023dec6f6"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/repro_before.json",
+      "bytes": 1178,
+      "sha256": "e50a995dcc20c4bfc30b0e1d17b37b942226fe341a2c710fac2606953f236c16"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/repro_before.txt",
+      "bytes": 214,
+      "sha256": "e485e9198c6aae7ce6250e089a05edef7328a1de29dc9e548472e4f4834bc330"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/repro_frozen_source_check.txt",
+      "bytes": 214,
+      "sha256": "e485e9198c6aae7ce6250e089a05edef7328a1de29dc9e548472e4f4834bc330"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/check_correction.py",
+      "bytes": 2218,
+      "sha256": "8ee32082fed808372b2364a5c88e74faacd43181e3a49d17292781375d00acc5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/finalize.py",
+      "bytes": 2758,
+      "sha256": "0f07682f9ea561e19e970950f50c9c316aa444da818dd4e3aa5c0d387e18467f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/pre_commit_cleanup_order.c",
+      "bytes": 11310,
+      "sha256": "4c34e2fb4282262e5b08defad1a2d0f7ab0044e05cd0ddeafaf2debbf4acf12a"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/reproduction/reproduce_before.py",
+      "bytes": 770,
+      "sha256": "c9ed9afa38e3262a9b8f1dd21b7d80139786372b8a7a65835cfb85d3d5077081"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/tracked_delta.patch",
+      "bytes": 53417,
+      "sha256": "7a9f3ce6bc7bdfcbaee780058f24c16704d306444a0a09825b76bf1336935b82"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+      "bytes": 33228,
+      "sha256": "489e70fc1ff6a1cf8729fe9fac43064ee1dd70527d52e33c58dd1f2e917168de"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+      "bytes": 1397684,
+      "sha256": "e6b64995390f6071ad84272b2a610603b59b81aa136d30d1b5c16dc5c907cef2"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.map",
+      "bytes": 455515,
+      "sha256": "c22317e793e06474849f8ba5a63b54c156cce5f69b25e8633b0c1fb80ed983d2"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/build.txt",
+      "bytes": 43802,
+      "sha256": "8c76dd3a182a0addbfd422d76289abeff255205929a9afc57e2262ffad1cc8c4"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/compiler.txt",
+      "bytes": 282,
+      "sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/objcopy.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/symbols.txt",
+      "bytes": 10003,
+      "sha256": "7c50596d867984d84cec94e8aed2f5b654b99c38f8f3f0c4d0310462034e5c07"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_3_md9cps/verification.json",
+      "bytes": 33927,
+      "sha256": "99af5efb7fe091518e5b1e7640c0fffe3a301c8cfd9d66a671f8cd86e5d5ba0f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+      "bytes": 33228,
+      "sha256": "f9c87f23017824184f9dd3c107a736974c0c7d5b9662e0d3bd1b41392a48a36f"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+      "bytes": 1397684,
+      "sha256": "2ff4f9c717f6e3d7dfdae0318ac9b00d09bfe40ba145522640fdb55ed8625789"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.map",
+      "bytes": 455515,
+      "sha256": "c798621f0bfc11d090ee3f0644346d50930cdc8d69a6bccfa29ab4bc3224879c"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/build.txt",
+      "bytes": 43802,
+      "sha256": "17ed4b4d96aa1c5748c4407d64001536768b729491175d82557ccdad8e5112a5"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/compiler.txt",
+      "bytes": 282,
+      "sha256": "f948e35b24ce18a287a3be3e99e614e23262fd2f9bfb3181b52ac1677225f695"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/objcopy.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/symbols.txt",
+      "bytes": 10003,
+      "sha256": "7c50596d867984d84cec94e8aed2f5b654b99c38f8f3f0c4d0310462034e5c07"
+    },
+    {
+      "path": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/vmoff_k8a_u45l/verification.json",
+      "bytes": 33927,
+      "sha256": "d27daef45c3c5ddd210ffd9da81f9b90ca3bb1897b3089f6d570df0c31b0d451"
+    }
+  ]
+}

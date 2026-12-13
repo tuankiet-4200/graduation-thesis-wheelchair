@@ -1,0 +1,313 @@
+--- b_lite_powered_bench.py.before
++++ tools/b_lite_powered_bench.py
+@@ -5,7 +5,7 @@
+ Host cues are not an emergency stop; the operator controls an independent VM cutoff.
+ """
+ from pathlib import Path
+-import argparse,json,select,shutil,subprocess,sys,tempfile,termios
++import argparse,json,select,sys,tempfile,termios
+ from types import SimpleNamespace
+ import b2_hardware as hw
+ import b2_policy_retest as policy
+@@ -14,41 +14,15 @@
+ M=R/'docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json'
+ GATES=('new_hand_mount_vmoff_pass','chassis_fixed_wheels_clear','cutoff_independent_tested_reachable',
+        'fuse_type_rating_location_reviewed','source_current_limit_reviewed','VM_5V_polarity_verified',
+-       'logic_3V3_common_ground_verified','decoupling_verified','external_STBY_pulldown_verified',
+-       'audible_cues_and_cutoff_plan_ready')
+-
+-class Speech:
+-    """Best-effort short speech requests; never a motor stop or timing proof.
+-    Operator must hear the separate sound check before asserting the CLI gate.
+-    No wait for audio is allowed in snapshot servicing.
+-    """
+-    def __init__(self):
+-        self.command=shutil.which('spd-say')
+-        if not self.command:raise RuntimeError('spd-say unavailable: no device access; audible cue check required')
+-        self.jobs=[]
+-    def __call__(self,key,text):
+-        messages={'wait':'Wait. Keep button released.', 'wait_source':'Wait for source. No button.',
+-                  'k0':'Motor power off. K zero once. Then wait.',
+-                  'enable_VM':'Enable motor power. Then Enter. You have sixty seconds.',
+-                  'VM_ON_confirmed':'Power confirmed. Wait.', 'press':'Press and hold at neutral. Wait.',
+-                  'direction':text.split('VERIFIED. ',1)[-1].split(':',1)[0]+'. Brief motion then release button.',
+-                  'release_button':'Release button. Hold pose.',
+-                  'cut_VM':'Stop saved. Cut motor power. Then neutral.',
+-                  'report':'Power off. Enter your two observations.',
+-                  'abort':'Abort. Release button and cut motor power.'}
+-        if key not in messages:return
+-        if any(p.poll() not in (None,0) for p in self.jobs):
+-            raise RuntimeError('Speech cue service failed: RELEASE and CUT/KEEP VM OFF')
+-        self.jobs=[p for p in self.jobs if p.poll() is None]
+-        self.jobs.append(subprocess.Popen([self.command,'-P','important','-l','en',messages[key]],
+-                                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+-
+-class CueOperator(policy.Operator):
+-    voice=None
+-    def cue(self,key,text,event,out):
+-        fresh=key not in self.done
+-        super().cue(key,text,event,out)
+-        if fresh and self.voice:self.voice(key,text)
++       'logic_3V3_common_ground_verified','decoupling_verified','external_STBY_pulldown_verified')
++TRIALS={'first-forward':'forward','first-backward':'backward','first-left':'left','first-right':'right'}
++
++def terminal_cue(op,key,text,event,out):
++    """Same saved events as Operator.cue, plain terminal text only."""
++    if key in op.done:return
++    op.done.add(key);op.events.append({'cue':key,'text':text,'host_utc':event['host_utc'],'snapshot':event['snapshot']})
++    (out/'operator_events.json').write_text(json.dumps(op.events,indent=2)+'\n')
++    print(text,flush=True)
+ 
+ def preflight(path,manifest):
+     p=json.loads(path.read_text())
+@@ -80,7 +54,7 @@
+     independent physical cutoff and operator confirmation remain mandatory.
+     """
+     def __init__(self,mode,image,baseline_done_text=None,direction='forward',release_stop=False,report=None):
+-        self.mode=mode;self.op=CueOperator('baseline',image)
++        self.mode=mode;self.op=policy.Operator('baseline',image)
+         self.direction=direction;self.command,self.right,self.left,self.pose=policy.DIRECTIONS[direction]
+         self.release_stop=release_stop;self.report=report
+         self.stop_proof=None;self.last_active=None;self.operator_report=None
+@@ -90,7 +64,7 @@
+         self.recovery_ref=None
+         self.baseline_done_text=baseline_done_text
+         self.start_proof=None;self.feedback_proof=None;self.output_proof=None;self.ending=None
+-    def cue(self,key,text,e,out):self.op.cue(key,text,e,out)
++    def cue(self,key,text,e,out):terminal_cue(self.op,key,text,e,out)
+     def change(self,phase,e):self.phase=phase;self.since=e['host_elapsed_s']
+     def summary(self):
+         return dict(phase=self.phase,start_proof=self.start_proof,feedback_proof=self.feedback_proof,
+@@ -126,7 +100,7 @@
+         if not policy.inhibited(s) or s['intent'] or s['command']:
+             raise RuntimeError('Authority/output returned after STOP: CUT VM')
+         if self.phase=='WAIT_REPORT':
+-            answer=self.report.poll()
++            answer=self.report.poll(report=True)
+             if answer is None:return
+             self.operator_report=dict(direction_correct=answer[0],button_release_stopped_before_VM_cut=answer[1],
+                                       statement='Operator observation/attestation; not VM or GPIO telemetry',event=e)
+@@ -251,20 +225,16 @@
+ class TerminalConfirm:
+     """Only the user's terminal, never a board serial port. No blocking wait."""
+     def arm(self):termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
+-    def poll(self):
+-        if not select.select([sys.stdin],[],[],0)[0]:return False
++    def poll(self,report=False):
++        if not select.select([sys.stdin],[],[],0)[0]:return None if report else False
+         line=sys.stdin.readline()
+         if line=='':raise RuntimeError('Operator terminal closed: CUT VM')
++        if report:
++            words=line.strip().lower().split()
++            if len(words)!=2 or any(w not in ('yes','no') for w in words):
++                raise RuntimeError('Expected yes/no yes/no after VM OFF; preserve evidence, no automatic acceptance')
++            return tuple(w=='yes' for w in words)
+         return line.strip()==''
+-
+-class TerminalReport(TerminalConfirm):
+-    """After CUT VM, two independent operator observations; never a release cue."""
+-    def poll(self):
+-        if not select.select([sys.stdin],[],[],0)[0]:return None
+-        words=sys.stdin.readline().strip().lower().split()
+-        if len(words)!=2 or any(w not in ('yes','no') for w in words):
+-            raise RuntimeError('Expected yes/no yes/no after VM OFF; preserve evidence, no automatic acceptance')
+-        return tuple(w=='yes' for w in words)
+ 
+ class IdleVMOn:
+     """No-motion observation after operator-controlled boot with VM stable.
+@@ -284,7 +254,7 @@
+         s=e['snapshot'];t=e['host_elapsed_s'];previous=self.last;self.last=s
+         if self.initial is None:
+             self.initial=s;self.since=t
+-            self.op.cue('idle_wait','VM already ON/stable: keep Hand RELEASED/Neutral. WAIT up to30s for READY, then10s idle observation. NO K0, press, gesture or reset. Free hand at cutoff.',e,out)
++            terminal_cue(self.op,'idle_wait','VM already ON/stable: keep Hand RELEASED/Neutral. WAIT up to30s for READY, then10s idle observation. NO K0, press, gesture or reset. Free hand at cutoff.',e,out)
+         if hw.safe_snapshot(s,'powered',0xB2000003) or not s['initialized'] or not s['feedback_valid']:
+             raise RuntimeError('Idle profile/initialization/feedback violation: CUT VM')
+         if not policy.inhibited(s) or not s['output_inhibited'] or any(s[k] for k in ['intent','command','starts','generation']):
+@@ -300,7 +270,7 @@
+             if t-self.since>30:raise RuntimeError('Idle READY window expired: CUT VM; no K0/retry')
+             if ready:
+                 self.reference=e;self.ready_at=t;self.phase='OBSERVE'
+-                self.op.cue('idle_ready','READY with VM ON. Continue RELEASED/Neutral for10s; NO press/K0/motion.',e,out)
++                terminal_cue(self.op,'idle_ready','READY with VM ON. Continue RELEASED/Neutral for10s; NO press/K0/motion.',e,out)
+         elif not ready or s['comm_resyncs']!=self.reference['snapshot']['comm_resyncs']:
+             raise RuntimeError('Idle READY/source context lost: CUT VM; no retry')
+         if self.phase=='OBSERVE' and t-self.ready_at>=10:
+@@ -313,7 +283,7 @@
+                                  limitation='Does not capture the physical boot/power edge or establish powered motion/STOP acceptance')
+             (out/'VM_idle_check.json').write_text(json.dumps(self.check_pass,indent=2)+'\n')
+             self.phase='DONE'
+-            self.op.cue('idle_PASS','IDLE VM-ON PASS: READY/source progress, STBY/CCRs/authority/START0 SAVED. No motion phase. CUT VM; return evidence for FORWARD admission.',e,out)
++            terminal_cue(self.op,'idle_PASS','IDLE VM-ON PASS: READY/source progress, STBY/CCRs/authority/START0 SAVED. No motion phase. CUT VM; return evidence for FORWARD admission.',e,out)
+             return False
+ 
+ class FirstForward:
+@@ -325,8 +295,8 @@
+                  direction='forward',release_stop=False,report=None):
+         self.baseline=Capture('baseline-vm-off',image,'Live VM-OFF READY/source proof SAVED. Keep Hand RELEASED/Neutral; next cue is VM ON, not a press.')
+         self.trial=Capture('first-forward',image,direction=direction,release_stop=release_stop,
+-                           report=(report or TerminalReport()) if release_stop else None)
+-        self.control=CueOperator('baseline',image)
++                           report=(report or TerminalConfirm()) if release_stop else None)
++        self.control=policy.Operator('baseline',image)
+         self.op=SimpleNamespace(events=[]);self.confirm=confirm or TerminalConfirm()
+         self.phase='VM_OFF_RECOVERY';self.last=None;self.reference=None;self.power_cue=None;self.power_confirmation=None;self.since=None;self.abort_context=None
+         self.verify_vm_on=verify_vm_on;self.then_forward=then_forward;self.vm_on_window=vm_on_window
+@@ -355,7 +325,7 @@
+             if self.baseline(e,out,run) is False:
+                 self.reference=s;self.since=t;self.phase='WAIT_VM_ON';self.confirm.arm();self.power_cue=e
+                 next_step='keep RELEASED/Neutral throughout the no-motion check.' if self.verify_vm_on else 'WAIT for PRESS cue.'
+-                self.control.cue('enable_VM','LIVE VM-OFF recovery PASS. Hand stays RELEASED/Neutral. Enable ONLY motor VM once; watch for idle twitch. Then press ENTER to confirm VM ON, place free hand at cutoff and '+next_step+f' Up to{self.vm_on_window}s. No logic USB/reset changes.',e,out)
++                terminal_cue(self.control,'enable_VM','LIVE VM-OFF recovery PASS. Hand stays RELEASED/Neutral. Enable ONLY motor VM once; watch for idle twitch. Then press ENTER to confirm VM ON, place free hand at cutoff and '+next_step+f' Up to{self.vm_on_window}s. No logic USB/reset changes.',e,out)
+             return
+         b=self.reference
+         # Ordinary session renewal also retires the proof: never silently re-arm
+@@ -386,7 +356,7 @@
+                                      'delta':{k:s[k]-self.reference[k] for k in ['tick','sample_id','rx_bytes','sequence','comm_soft','comm_resyncs','comm_hard','uart_errors','parse_errors','overflows','starts','generation']},
+                                      'motion_during_check':False,'VM_voltage_measured_by_helper':False}
+                     (out/'VM_switch_check.json').write_text(json.dumps(self.check_pass,indent=2)+'\n')
+-                    self.control.cue('VM_switch_check_PASS','VM OFF→ON CHECK PASS: same session, source progressing, no hold/error/authority/START. '+('Continue now to fresh Neutral press/FORWARD cues; no extra VM toggle.' if self.then_forward else 'No motion phase. Keep Hand RELEASED/Neutral and CUT VM; return evidence.'),e,out)
++                    terminal_cue(self.control,'VM_switch_check_PASS','VM OFF→ON CHECK PASS: same session, source progressing, no hold/error/authority/START. '+('Continue now to fresh Neutral press/FORWARD cues; no extra VM toggle.' if self.then_forward else 'No motion phase. Keep Hand RELEASED/Neutral and CUT VM; return evidence.'),e,out)
+                     if self.then_forward:
+                         self.phase='POWERED_TRIAL';self.trial(e,out,run)
+                     else:self.phase='DONE';return False
+@@ -395,10 +365,10 @@
+                 self.power_confirmation=e
+                 if self.verify_vm_on:
+                     self.phase='VM_ON_OBSERVE';self.check_reference=s;self.check_since=t
+-                    self.control.cue('VM_ON_confirmed','VM ON confirmed. NO DEAD-MAN/GESTURE: keep RELEASED/Neutral for10s observation; free hand at cutoff. No K0/reset.',e,out)
++                    terminal_cue(self.control,'VM_ON_confirmed','VM ON confirmed. NO DEAD-MAN/GESTURE: keep RELEASED/Neutral for10s observation; free hand at cutoff. No K0/reset.',e,out)
+                 else:
+                     self.phase='POWERED_TRIAL'
+-                    self.control.cue('VM_ON_confirmed','VM ON confirmed by operator. Keep RELEASED/Neutral and free hand at cutoff; live READY/source is checked again before PRESS.',e,out)
++                    terminal_cue(self.control,'VM_ON_confirmed','VM ON confirmed by operator. Keep RELEASED/Neutral and free hand at cutoff; live READY/source is checked again before PRESS.',e,out)
+                     self.trial(e,out,run)
+             return
+         if self.phase=='POWERED_TRIAL':
+@@ -408,66 +378,52 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__)
+-    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off','first-forward','vm-on-check','idle-vm-on','direction-stop'])
+-    ap.add_argument('--direction',choices=['backward','left','right'],help='direction-stop only; existing FORWARD physical proof is retained')
+-    ap.add_argument('--audible-cues-confirmed',action='store_true',help='direction-stop: operator heard spd-say sound check with VM OFF')
++    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off',*TRIALS,'vm-on-check','idle-vm-on'])
+     ap.add_argument('--vm-off-confirmed',action='store_true')
+-    ap.add_argument('--vm-on-confirmed',action='store_true',help='idle-vm-on only: physical VM already stable, VCC powered first; no K0 or motion')
++    ap.add_argument('--vm-on-confirmed',action='store_true',help='idle-vm-on only: VM already stable; no K0 or motion')
+     ap.add_argument('--preflight',type=Path)
+     ap.add_argument('--manifest',type=Path,default=M)
+     ap.add_argument('--session',type=Path,default=R/'docs/testing/evidence/B_LITE/hardware/powered_bench')
+     ap.add_argument('--stlink',default='37FF71064E57343643E71443')
+-    ap.add_argument('--vm-on-window',type=int,help='vm-on-check/direction-stop:30..60s operator switch/Enter window (default60); not a firmware timeout')
+-    ap.add_argument('--then-forward',action='store_true',help='vm-on-check only: after successful no-motion check, proceed to one fresh-press FORWARD in the SAME capture')
+-    a=ap.parse_args()
++    ap.add_argument('--vm-on-window',type=int,help='new direction trials/vm-on-check:30..60s switch/Enter window (default60)')
++    ap.add_argument('--then-forward',action='store_true',help='vm-on-check only: fresh FORWARD after a successful check')
++    a=ap.parse_args();direction=TRIALS.get(a.mode);release_stop=bool(direction and direction!='forward')
+     if a.mode=='baseline-vm-off' and not a.vm_off_confirmed:ap.error('Baseline requires physical VM OFF')
+-    if a.mode in ['verify-preflight','first-forward','vm-on-check','idle-vm-on','direction-stop'] and not a.preflight:ap.error('Completed physical preflight record required; no device access')
+-    if a.mode=='direction-stop' and (not a.direction or not a.audible_cues_confirmed):ap.error('direction-stop requires --direction and --audible-cues-confirmed after the VM-OFF sound check')
+-    if a.mode!='direction-stop' and (a.direction or a.audible_cues_confirmed):ap.error('--direction/--audible-cues-confirmed require direction-stop')
++    if a.mode!='baseline-vm-off' and not a.preflight:ap.error('Completed physical preflight record required; no device access')
+     if a.mode=='idle-vm-on' and (not a.vm_on_confirmed or a.vm_off_confirmed):ap.error('idle-vm-on requires --vm-on-confirmed and cannot declare VM OFF')
+     if a.mode!='idle-vm-on' and a.vm_on_confirmed:ap.error('--vm-on-confirmed requires idle-vm-on')
+-    if a.mode in ['first-forward','vm-on-check','direction-stop'] and (not a.vm_off_confirmed or not sys.stdin.isatty()):ap.error('Start VM physically OFF: add --vm-off-confirmed and use an interactive terminal; VM ON is cued/confirmed inside the capture')
+-    if a.mode not in ['vm-on-check','direction-stop'] and a.vm_on_window is not None:ap.error('--vm-on-window requires vm-on-check or direction-stop')
++    if (direction or a.mode=='vm-on-check') and (not a.vm_off_confirmed or not sys.stdin.isatty()):ap.error('Start VM physically OFF; interactive terminal and --vm-off-confirmed required')
++    if not release_stop and a.mode!='vm-on-check' and a.vm_on_window is not None:ap.error('--vm-on-window requires a new direction trial or vm-on-check')
+     if a.mode!='vm-on-check' and a.then_forward:ap.error('--then-forward requires vm-on-check')
+-    if a.vm_on_window is not None and not 30<=a.vm_on_window<=60:ap.error('VM ON operator window must be30..60s')
+-    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode in ['verify-preflight','first-forward','vm-on-check','idle-vm-on','direction-stop'] else None
+-    if a.mode=='verify-preflight':print('PASS recorded Hand/physical/baseline gates and candidate hashes; device-free, physical attestations remain operator responsibility.');return
++    if a.vm_on_window is not None and not 30<=a.vm_on_window<=60:ap.error('VM ON window must be30..60s')
++    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode!='baseline-vm-off' else None
++    if a.mode=='verify-preflight':print('PASS recorded physical/Hand/baseline gates and full candidate hashes; no device accessed.');return
+     image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+-    voice=Speech() if a.mode=='direction-stop' else None
+-    observer=FirstForward(image,direction=a.direction,release_stop=True,vm_on_window=a.vm_on_window or 60) if a.mode=='direction-stop' else IdleVMOn(image) if a.mode=='idle-vm-on' else FirstForward(image,verify_vm_on=True,then_forward=a.then_forward,vm_on_window=a.vm_on_window or 60) if a.mode=='vm-on-check' else FirstForward(image) if a.mode=='first-forward' else Capture(a.mode,image)
+-    if voice:
+-        for op in [observer.baseline.op,observer.control,observer.trial.op]:op.voice=voice
++    if direction:
++        observer=FirstForward(image,direction=direction,release_stop=release_stop,vm_on_window=(a.vm_on_window or 60) if release_stop else 30)
++    elif a.mode=='vm-on-check':observer=FirstForward(image,verify_vm_on=True,then_forward=a.then_forward,vm_on_window=a.vm_on_window or 60)
++    elif a.mode=='idle-vm-on':observer=IdleVMOn(image)
++    else:observer=Capture(a.mode,image)
+     a.session.mkdir(parents=True,exist_ok=True)
+-    out=Path(tempfile.mkdtemp(prefix=a.mode+('_'+a.direction if a.direction else '')+'_',dir=a.session));error=None;old=sys.argv
+-    print('VM already ON/stable: IDLE ONLY, no K0/press/gesture/reset. Keep Hand released/Neutral; cutoff ready.' if a.mode=='idle-vm-on' else 'VM OFF baseline.' if a.mode=='baseline-vm-off' else 'START WITH VM PHYSICALLY OFF. '+('NO-MOTION VM OFF→ON CHECK; FORWARD only after PASS and only with --then-forward.' if a.mode=='vm-on-check' else 'One capture includes live recovery, VM ON + ENTER confirmation, then fresh press.')+' Keep logic power unchanged. Independent cutoff remains mandatory.',flush=True)
++    out=Path(tempfile.mkdtemp(prefix=a.mode+'_',dir=a.session));error=None;old=sys.argv
++    print('VM ON idle only; no K0/press.' if a.mode=='idle-vm-on' else 'START WITH VM OFF; Hand RELEASED/Neutral. Keep logic USB unchanged, wheels secured off ground and independent cutoff reachable.',flush=True)
+     try:
+-        if a.mode=='direction-stop':
+-            print('PRE-BRIEF '+a.direction.upper()+': VM OFF; stable READY (K0 only if cued). Enable VM/Enter within60s. At PRESS hold Neutral; WAIT for verified intent. At direction cue tilt naturally within15s. After about1s actual rotation RELEASE BUTTON, keep pose and VM ON until STOP SAVED/CUT POWER cue; never wait for a screen snapshot. Cut immediately for abnormal behavior or continued motion after release. Then Neutral; with VM OFF report two observations. One direction only; no retry.',flush=True)
+-            print('STARTUP IDENTITY: keep VM OFF. One full read-only identity check, up to30s. WAIT/VM cues require successful identity and live snapshots; no reset/retry.',flush=True)
+-        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','300' if a.mode=='direction-stop' else '50' if a.mode=='idle-vm-on' else '35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180','--interval','0.05','--quiet']
+-        sys.argv+=['--allow-fault','1','2','4'] # Handler aborts on any powered fault, never K0/retry.
+-        if a.mode=='direction-stop':
+-            # No VM/press cue is possible until this read-only identity gate and
+-            # the first live snapshots succeed. Never extend active CLI waits.
+-            sys.argv+=['--startup-vm-off-confirmed']
++        if release_stop:
++            print(direction.upper()+': WAIT -> VM ON/Enter (60s) -> PRESS Neutral -> verified intent -> tilt naturally (15s). After about1s actual wheel rotation RELEASE BUTTON, keep pose and VM ON until STOP/CUT cue. Cut immediately if abnormal. Then Neutral and report with VM OFF. No retry.',flush=True)
++            print('Identity readback first, VM OFF; existing bounded30s. No VM/press cue before full identity and live gates pass.',flush=True)
++        seconds='300' if release_stop else '50' if a.mode=='idle-vm-on' else '35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180'
++        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds',seconds,'--interval','0.05','--quiet','--allow-fault','1','2','4']
++        if release_stop:sys.argv+=['--startup-vm-off-confirmed']
+         hw.main(observer)
+-        if a.mode=='baseline-vm-off' and not observer.baseline_pass():raise RuntimeError('No final stable2s READY/source progress; VM remains OFF')
+-        if a.mode in ['first-forward','direction-stop'] and observer.phase!='DONE':raise RuntimeError('Trial incomplete; CUT VM; no hardware PASS')
+-        if a.mode=='vm-on-check' and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('VM switch check/optional trial incomplete: CUT VM; no automatic acceptance')
+-        if a.mode=='idle-vm-on' and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('Idle VM-ON check incomplete: CUT VM; no acceptance')
+-    except (Exception,KeyboardInterrupt) as ex:
+-        error=repr(ex)
+-        if voice:
+-            try:voice('abort','')
+-            except (OSError,RuntimeError):pass
++        if a.mode=='baseline-vm-off' and not observer.baseline_pass():raise RuntimeError('No final stable READY/source proof; VM remains OFF')
++        if direction and observer.phase!='DONE':raise RuntimeError('Trial incomplete; CUT VM; no hardware PASS')
++        if a.mode in ['vm-on-check','idle-vm-on'] and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('Check incomplete; CUT VM; no acceptance')
++    except (Exception,KeyboardInterrupt) as ex:error=repr(ex)
+     finally:
+-        sys.argv=old
+-        combined=None
+-        if a.mode=='direction-stop':
+-            trial=observer.trial;report=trial.operator_report or {}
+-            motion=bool(trial.start_proof and trial.feedback_proof and trial.output_proof)
+-            combined={'direction':a.direction,'motion_evidence_saved':motion,
+-                      'logical_STOP_and_inhibition_saved':bool(trial.stop_proof),
++        sys.argv=old;combined=None
++        if release_stop:
++            trial=observer.trial;report=trial.operator_report or {};motion=bool(trial.start_proof and trial.feedback_proof and trial.output_proof)
++            combined={'direction':direction,'motion_evidence_saved':motion,'logical_STOP_and_inhibition_saved':bool(trial.stop_proof),
+                       'physical_direction_operator_confirmed':report.get('direction_correct'),
+                       'physical_release_before_VM_cut_operator_confirmed':report.get('button_release_stopped_before_VM_cut'),
+                       'direction_evidence_complete_for_review':motion and report.get('direction_correct') is True,
+@@ -475,19 +431,16 @@
+                       'hardware_PASS_automatic':False,'physical_STOP_latency_measured':False}
+         result={'mode':a.mode,'manifest_sha256':hw.sha(a.manifest),'error':error,
+                 'baseline_gate_pass':a.mode=='baseline-vm-off' and error is None and observer.baseline_pass(),
+-                'preflight':p,'events':observer.op.events,'last_snapshot':observer.last,
+-                'state_driven':observer.summary(),'trial_sequence_complete':(a.mode in ['first-forward','direction-stop'] or (a.mode=='vm-on-check' and a.then_forward)) and error is None and observer.phase=='DONE',
+-                'direction':a.direction,'helper_sha256':hw.sha(Path(__file__)),
+-                'operator_sound_check_attested':a.audible_cues_confirmed,
+-                'direction_STOP_evidence':combined,
+-                'VM_switch_check_pass':getattr(observer,'check_pass',None) if a.mode=='vm-on-check' else None,'then_forward_requested':a.then_forward,
+-                'VM_idle_check_pass':observer.check_pass if a.mode=='idle-vm-on' else None,
+-                'hardware_acceptance':'Requires actual operator actions and offline review; no automatic powered PASS',
+-                'limitation':('Capture never switches VM. Release cue is not a button edge. Independent release STOP requires held pose and VM ON until wheels stop, recorded STOP/output inhibition plus operator confirmation. Cut immediately on abnormality.3s active observation abort is a host guard, not an automatic cutoff or a firmware STOP deadline. Target4s request,440ms startup, freshness/duty/fault gates unchanged. No measured physical release/STOP latency; offline acceptance required.' if a.mode=='direction-stop' else 'Capture termination never cuts VM. Host pulse budget1s from target START, shortened on confirmed encoder/Monitor evidence, is not a hardware limit. Target4s run cap/440ms startup protection unchanged. Operator independently cuts VM after about1s of actual motor rotation, sooner on cue/abnormality. Physical stopping latency/current/direction require operator evidence.')}
++                'preflight':p,'events':observer.op.events,'last_snapshot':observer.last,'state_driven':observer.summary(),
++                'trial_sequence_complete':bool(direction or (a.mode=='vm-on-check' and a.then_forward)) and error is None and observer.phase=='DONE',
++                'direction':direction,'helper_sha256':hw.sha(Path(__file__)),'notifications':'terminal text only',
++                'direction_STOP_evidence':combined,'VM_switch_check_pass':getattr(observer,'check_pass',None) if a.mode=='vm-on-check' else None,
++                'then_forward_requested':a.then_forward,'VM_idle_check_pass':observer.check_pass if a.mode=='idle-vm-on' else None,
++                'hardware_acceptance':'Actual actions and offline review required; no automatic powered PASS',
++                'limitation':'Capture cannot cut VM. A cue is not a button edge. Independent release STOP needs source STOP/output inhibition and operator confirmation of held pose/VM ON until wheels stop. Firmware4s request/440ms Monitor/freshness/duty/hard faults unchanged. No physical STOP latency measured.'}
+         (out/'operator_result.json').write_text(json.dumps(result,indent=2)+'\n')
+         (out/'operator_manifest.json').write_text(json.dumps({'manifest_sha256':hw.sha(a.manifest),'files':{str(f.relative_to(out)):{'bytes':f.stat().st_size,'sha256':hw.sha(f)} for f in out.rglob('*') if f.is_file()}},indent=2)+'\n')
+-        message=('CASE EVIDENCE SAVED: '+a.direction.upper()+'. Keep VM OFF. Next missing direction must be started separately; offline acceptance required. Evidence: ' if a.mode=='direction-stop' and error is None else 'RELEASE Hand; physically CUT/KEEP VM OFF. No retry. Evidence: ')
+-        print('\a\a'+message+str(out),flush=True)
++        print(('CASE EVIDENCE SAVED; VM OFF; offline review required. Evidence: ' if error is None else 'RELEASE Hand; CUT/KEEP VM OFF. No retry. Evidence: ')+str(out),flush=True)
+     if error:raise SystemExit(error)
+ 
+ if __name__=='__main__':main()

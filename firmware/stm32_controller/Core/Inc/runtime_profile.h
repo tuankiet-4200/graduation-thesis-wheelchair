@@ -1,5 +1,14 @@
 #ifndef WHEELCHAIR_RUNTIME_PROFILE_H
 #define WHEELCHAIR_RUNTIME_PROFILE_H
+#ifndef STM32_ICR_MOTION
+#define STM32_ICR_MOTION 0
+#endif
+#ifndef B2_ALLOW_VM
+#define B2_ALLOW_VM 0
+#endif
+#if STM32_ICR_MOTION && !STM32_ICR_RUNTIME
+#error B2_requires_ICR_runtime
+#endif
 #ifndef STM32_ICR_RUNTIME
 #define STM32_ICR_RUNTIME 0
 #endif

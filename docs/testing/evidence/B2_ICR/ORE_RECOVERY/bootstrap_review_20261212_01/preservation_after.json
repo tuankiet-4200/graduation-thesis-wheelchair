@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-12-12T07:37:55.880650+00:00",
+  "preserved_files_unchanged": 17619,
+  "changed_existing_files": [
+    "PROJECT_STATUS.md",
+    "docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md"
+  ],
+  "new_report": "docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md",
+  "firmware_sources_config_artifacts_manifests_and_old_evidence": "UNCHANGED",
+  "source_packet_correction": "STOP3/source1 is logical HAND; Bridge-generated STOP is source2/nonzero boot ID",
+  "next_operator_action": {
+    "count": 1,
+    "kind": "passive UART waveform capture",
+    "duration_s": 10,
+    "sample_rate_hz": 2000000,
+    "samples": 20000000,
+    "signals": [
+      "Bridge GPIO17 TX",
+      "STM32 PA3 RX",
+      "STM32 PA2 TX",
+      "Bridge GPIO16 RX"
+    ],
+    "equipment": "Existing owned USB Logic Analyzer; model/current availability/4 inputs and 3.3V suitability not assumed",
+    "reset_requested": false,
+    "register_dump_requested": false,
+    "if_equipment_unsuitable": "STOP; no fallback reset/baseline/purchase in this task"
+  },
+  "scope": "Offline raw/hash/layout/source review and docs only; no firmware changes, rebuild/test suites, hardware/device scan, reset/K0, VM or commit/push",
+  "HEAD": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "verdict": "ORE storm absent / RX armed at samples; new-byte servicing and Hand path/B2/powered still BLOCKED; no unique Bridge cause proven"
+}

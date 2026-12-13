@@ -1,0 +1,21 @@
+--- b_lite_powered_bench.py.before
++++ tools/b_lite_powered_bench.py
+@@ -56,6 +56,9 @@
+     def __init__(self,mode,image,baseline_done_text=None,direction='forward',release_stop=False,report=None):
+         self.mode=mode;self.op=policy.Operator('baseline',image)
+         self.direction=direction;self.command,self.right,self.left,self.pose=policy.DIRECTIONS[direction]
++        # MotionControl/Inc/motion_controller.h: states2..5 are directional,
++        # unlike ICR RUNNING2 and Monitor RUNNING2 which are common to all.
++        self.motion_state={'forward':2,'backward':3,'left':4,'right':5}[direction]
+         self.release_stop=release_stop;self.report=report
+         self.stop_proof=None;self.last_active=None;self.operator_report=None
+         self.initial=None;self.last=None;self.ready_since=None;self.ready_ref=None
+@@ -178,7 +181,7 @@
+             if s['starts']==self.initial['starts'] and s['generation']==self.initial['generation'] and any(s[k] for k in ['drive_permit','pi_enabled_mask','duty_right','duty_left','stby','ccr1','ccr2']):raise RuntimeError('Output without new START proof: RELEASE and CUT VM')
+             if s['starts']!=self.initial['starts'] or s['generation']!=self.initial['generation']:
+                 if not (s['starts']==self.initial['starts']+1 and s['generation']==self.initial['generation']+1 and s['request']==self.press_ref['request']+1 and policy.progressed(s,self.intent_ref)
+-                        and s['icr_state']==2 and s['authorized']==s['drive_permit']==1 and s['pi_enabled_mask']==3 and s['command']==self.command and s['motion_state']==2 and s['motion_reason']==2
++                        and s['icr_state']==2 and s['authorized']==s['drive_permit']==1 and s['pi_enabled_mask']==3 and s['command']==self.command and s['motion_state']==self.motion_state and s['motion_reason']==2
+                         and s['target_right_millirpm']==self.right and s['target_left_millirpm']==self.left):raise RuntimeError('START/targets proof inconsistent: RELEASE and CUT VM')
+                 self.start_proof=e;self.change('PULSE',e)
+                 age=(s['tick']-s['start_ms'])&0xffffffff

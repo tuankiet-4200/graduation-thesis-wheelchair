@@ -1,0 +1,178 @@
+{
+  "status": "SOFTWARE TOOLING / OFFLINE CLOSEOUT COMPLETE; HARDWARE SAFETY GATES BLOCKED",
+  "closed_utc": "2026-12-12T15:24:10.882632+00:00",
+  "branch": "develop",
+  "head_unchanged": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "hardware_access": false,
+  "firmware_changes": false,
+  "firmware_builds": false,
+  "firmware_source_hashes_unchanged": 454,
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json",
+    "bytes": 50434,
+    "sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd"
+  },
+  "hardware_mapping": "PASS4/4 retained, VM-OFF logical mapping only",
+  "release_STOP": "PARTIAL, Monitor preempted both attempts",
+  "Neutral_STOP": "NOT EXERCISED",
+  "hardware_INVALID_timeout_active_reset": "Not independently established by reviewed captures; mandatory gates remain OPEN",
+  "current_tooling_test": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_b2_policy_retest.py",
+      "-v"
+    ],
+    "result": "46/46 PASS",
+    "log": "docs/testing/evidence/B_LITE/stop_test_review_20261212_01/tool_tests_final_verified.txt",
+    "bytes": 6264,
+    "sha256": "1cbfc2d01c2bb0c46f30a37002e021da4887f9103d777dc75e75783182c9e37f",
+    "tested_inputs": {
+      "tools/b2_policy_retest.py": {
+        "bytes": 24079,
+        "sha256": "bc97c36db51d6741ebe10230ef1865c42257ceab675ede146960836305f0eb56"
+      },
+      "tests/test_b2_policy_retest.py": {
+        "bytes": 28474,
+        "sha256": "6b16e51d29a8c99d219321b8add26bc414a51031ce6607a5f3f8ff4b49e996bc"
+      }
+    },
+    "resume_action": "Verified existing final test evidence; no tests or builds rerun during final resume"
+  },
+  "prior_host_coverage": {
+    "record": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/verification.json",
+    "source_hashes_verified": 85,
+    "successful_logs": [
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/02_lite.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/03_icr.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/04_hand.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/05_bridge.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/06_b2.txt"
+    ],
+    "earlier_failed_attempts_preserved": [
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/00_lite.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/01_lite.txt"
+    ]
+  },
+  "offline_snapshots_verified": 1477,
+  "changed_tooling_and_documents": {
+    "tools/b2_policy_retest.py": {
+      "bytes": 24079,
+      "sha256": "bc97c36db51d6741ebe10230ef1865c42257ceab675ede146960836305f0eb56"
+    },
+    "tests/test_b2_policy_retest.py": {
+      "bytes": 28474,
+      "sha256": "6b16e51d29a8c99d219321b8add26bc414a51031ce6607a5f3f8ff4b49e996bc"
+    },
+    "PROJECT_STATUS.md": {
+      "bytes": 165654,
+      "sha256": "f19b965d5a06bd42379819cbae6802f97f7fa57455db008093d538a10d6518f3"
+    },
+    "docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md": {
+      "bytes": 12147,
+      "sha256": "d652709159d01611557fbdaef67572920af13451531f56c4abeaaab1596e7300"
+    },
+    "docs/testing/B_LITE_STOP_HARDWARE_LIMITATION_REVIEW.md": {
+      "bytes": 8766,
+      "sha256": "e6cc7af6ac43482d1d600d2287317107cba268fadd7ed3c3841fb4f7a5c48028"
+    },
+    "docs/testing/B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md": {
+      "bytes": 9163,
+      "sha256": "949218779d582a4e8fe3641827c8dfb299e9de1d8ed686449601401ada3c0da9"
+    }
+  },
+  "next_operator_action": "Keep VM physically disconnected. Arrange one assistant or an existing legitimate mechanical arrangement to provide actual paired encoder movement after200ms stationary qualification and within440ms startup, sustain through action and settle within1s. No capture until feasible.",
+  "hardware_command_currently_admissible": false,
+  "powered_validation": "BLOCKED pending all mandatory VM-OFF safety gates and powered-entry prerequisites",
+  "MOTOR-STARTUP-01": "OPEN",
+  "stage_commit_push": false,
+  "evidence_files": {
+    "tool_tests_attempt_2.txt": {
+      "bytes": 6801,
+      "sha256": "713fe75aee7f4223889a9d18fa3561d6dae1b6af1eb0b6a9773510c414901693"
+    },
+    "saved_verification.txt": {
+      "bytes": 1476,
+      "sha256": "16aa7b057ac4d4e61de3564a0208a7f2f82111730a66a1719190ee1d6aeee699"
+    },
+    "checkpoint.json": {
+      "bytes": 79922,
+      "sha256": "685922472fd0fa03755a2b48f5faf705f559ec1e1884b1ff26c865bc507fd929"
+    },
+    "tool_tests_final_verified.txt": {
+      "bytes": 6264,
+      "sha256": "1cbfc2d01c2bb0c46f30a37002e021da4887f9103d777dc75e75783182c9e37f"
+    },
+    "tool_tests_attempt_1.txt": {
+      "bytes": 4526,
+      "sha256": "c19e89555dfccaaa6fb3c4ea9e5479f0cff9a5c40792b37595db2044dfa697c0"
+    },
+    "tool_tests_final.txt": {
+      "bytes": 6062,
+      "sha256": "888a168af13d01600a57f56aa910064970a07d978ddb51264fbcfcd9f1db8fc8"
+    },
+    "PROJECT_STATUS.patch": {
+      "bytes": 3793,
+      "sha256": "f2ddb4641d3b574e1c56d7a2a4fe51bc817ec81972c901ca150469a874892fe8"
+    },
+    "local_verification.txt": {
+      "bytes": 103,
+      "sha256": "73d5f731690b737b6cf5ab15b88f8029ae320405a2bcbf4b6a5d193f7247443f"
+    },
+    "b2_policy_retest.patch": {
+      "bytes": 17102,
+      "sha256": "e1f5ed1042ab08721ee2a9b2eacda0ed7248bb9960630bdfbb4200932aeba9cf"
+    },
+    "git_status_before.txt": {
+      "bytes": 2847,
+      "sha256": "6128da1beb70cd36de835bc27b2471ed8eb0ef510de69b9c21e6d6aaa63f19cd"
+    },
+    "git_status_final.txt": {
+      "bytes": 2964,
+      "sha256": "efe82d685d0f9d2e01c901b3a5e0f85e1dadd9840a3e9116858ed49dfca7dee0"
+    },
+    "B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.patch": {
+      "bytes": 1456,
+      "sha256": "8d8909f0ff13494f842fdae36b41904b78712a4e4c4f89595b33a24c31c39ab5"
+    },
+    "tool_tests_verified.txt": {
+      "bytes": 6264,
+      "sha256": "896a3702966e4dfb89fc8f9f31925d2d39d7d6914354367f62c9f3831d1679f8"
+    },
+    "verify_saved.py": {
+      "bytes": 5891,
+      "sha256": "a9d0c854b775d47118e55683bf381cc0081f6bee4bb4cf45276b4603ff21556f"
+    },
+    "test_b2_policy_retest.patch": {
+      "bytes": 14811,
+      "sha256": "f373e06b08272d6b2212bba52243ff91c6d36b47086ade39271c39f8fb16a6bf"
+    },
+    "saved_verification.json": {
+      "bytes": 27385,
+      "sha256": "12a0b7eddd61d0e5fd3ce4ef624b7bb3cbbba51583c863da9ed096825ac166e5"
+    },
+    "before/PROJECT_STATUS.md": {
+      "bytes": 163199,
+      "sha256": "1304a3cef6265e0688910ca428184f5926df233e6b613f7f8cf8150dd32fd726"
+    },
+    "before/tests/test_b2_policy_retest.py": {
+      "bytes": 21086,
+      "sha256": "ad4e1b092737c863b5c119f15e6844502b50eab8bc35b1b8553f00141541a868"
+    },
+    "before/tools/b2_policy_retest.py": {
+      "bytes": 21441,
+      "sha256": "52465ef40f3ea62bbb895ac9c12b0514431d27981b202c782ca7796b07035542"
+    },
+    "before/docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md": {
+      "bytes": 11343,
+      "sha256": "275970de356aece4ce9324974a5756f473f042bb4aeefd2a9cb9d68e3bd1f0da"
+    }
+  }
+}

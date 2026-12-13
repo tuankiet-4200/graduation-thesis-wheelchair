@@ -1,0 +1,120 @@
+--- tools/b_lite_powered_bench.py before this task
++++ tools/b_lite_powered_bench.py after this task
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ """Prepared operator-only powered-profile capture. Never flashes/resets/cuts power.
+ Baseline requires physical VM OFF. First FORWARD requires completed physical gates.
++idle-vm-on observes an already stable VM supply; never cues K0 or motion.
+ Host cues are not an emergency stop; the operator controls an independent VM cutoff.
+ """
+ from pathlib import Path
+@@ -151,6 +152,56 @@
+         if line=='':raise RuntimeError('Operator terminal closed: CUT VM')
+         return line.strip()==''
+ 
++class IdleVMOn:
++    """No-motion observation after operator-controlled boot with VM stable.
++    Does not power/reset a board, recover a hard latch, or enter a press phase.
++    Physical VCC-before-VM sequencing and cutoff remain operator requirements.
++    """
++    def __init__(self,image):
++        self.op=policy.Operator('baseline',image)
++        self.initial=None;self.last=None;self.phase='WAIT_READY';self.since=None
++        self.reference=None;self.ready_at=None;self.check_pass=None
++    def summary(self):
++        return dict(phase=self.phase,VM_idle_check=self.check_pass,READY_window_s=30,
++                    stable_READY_observation_s=10,motion_during_check=False,
++                    K0_allowed=False,VM_state='Operator-confirmed; no physical VM telemetry')
++    def __call__(self,e,out,run):
++        if self.phase=='DONE':return False
++        s=e['snapshot'];t=e['host_elapsed_s'];previous=self.last;self.last=s
++        if self.initial is None:
++            self.initial=s;self.since=t
++            self.op.cue('idle_wait','VM already ON/stable: keep Hand RELEASED/Neutral. WAIT up to30s for READY, then10s idle observation. NO K0, press, gesture or reset. Free hand at cutoff.',e,out)
++        if hw.safe_snapshot(s,'powered',0xB2000003) or not s['initialized'] or not s['feedback_valid']:
++            raise RuntimeError('Idle profile/initialization/feedback violation: CUT VM')
++        if not policy.inhibited(s) or not s['output_inhibited'] or any(s[k] for k in ['intent','command','starts','generation']):
++            raise RuntimeError('Idle output/authority/START violation: CUT VM')
++        if s['icr_fault'] or s['faults']:
++            raise RuntimeError(f"Idle fault: ICR={s['icr_fault']}, backend={s['faults']}; CUT VM, no K0/reset/retry")
++        if previous and any(s[k]<previous[k] for k in ['tick','sample_id','rx_bytes','recoveries','comm_soft','comm_hard','uart_errors','parse_errors','overflows']):
++            raise RuntimeError('Idle runtime/counter rollback: CUT VM')
++        if policy.session(s)!=policy.session(self.initial) or s['recoveries']!=self.initial['recoveries'] or any(s[k]!=self.initial[k] for k in ['comm_soft','comm_hard','uart_errors','parse_errors','overflows']):
++            raise RuntimeError('Idle session/recovery/communication incident: CUT VM; no K0/retry')
++        ready=s['icr_state']==1 and not s['comm_hold'] and s['stationary_ms']>=200
++        if self.phase=='WAIT_READY':
++            if t-self.since>30:raise RuntimeError('Idle READY window expired: CUT VM; no K0/retry')
++            if ready:
++                self.reference=e;self.ready_at=t;self.phase='OBSERVE'
++                self.op.cue('idle_ready','READY with VM ON. Continue RELEASED/Neutral for10s; NO press/K0/motion.',e,out)
++        elif not ready or s['comm_resyncs']!=self.reference['snapshot']['comm_resyncs']:
++            raise RuntimeError('Idle READY/source context lost: CUT VM; no retry')
++        if self.phase=='OBSERVE' and t-self.ready_at>=10:
++            b=self.reference['snapshot']
++            if not policy.progressed(s,b):raise RuntimeError('No idle accepted-source progress: CUT VM')
++            self.check_pass=dict(status='PASS observed READY/communication/output inhibition with VM already ON; requires operator confirmation/offline review',
++                                 reference=self.reference,ending=e,observation_s=t-self.ready_at,
++                                 delta={k:s[k]-b[k] for k in ['tick','sample_id','rx_bytes','sequence','comm_soft','comm_resyncs','comm_hard','uart_errors','parse_errors','overflows','recoveries','starts','generation']},
++                                 motion_during_check=False,VM_voltage_measured_by_helper=False,
++                                 limitation='Does not capture the physical boot/power edge or establish powered motion/STOP acceptance')
++            (out/'VM_idle_check.json').write_text(json.dumps(self.check_pass,indent=2)+'\n')
++            self.phase='DONE'
++            self.op.cue('idle_PASS','IDLE VM-ON PASS: READY/source progress, STBY/CCRs/authority/START0 SAVED. No motion phase. CUT VM; return evidence for FORWARD admission.',e,out)
++            return False
++
+ class FirstForward:
+     """One capture spans live VM-OFF recovery, physical VM confirmation and trial.
+     No reset is sent; physical VM state remains an explicit operator attestation.
+@@ -239,8 +290,9 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__)
+-    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off','first-forward','vm-on-check'])
++    ap.add_argument('mode',choices=['verify-preflight','baseline-vm-off','first-forward','vm-on-check','idle-vm-on'])
+     ap.add_argument('--vm-off-confirmed',action='store_true')
++    ap.add_argument('--vm-on-confirmed',action='store_true',help='idle-vm-on only: physical VM already stable, VCC powered first; no K0 or motion')
+     ap.add_argument('--preflight',type=Path)
+     ap.add_argument('--manifest',type=Path,default=M)
+     ap.add_argument('--session',type=Path,default=R/'docs/testing/evidence/B_LITE/hardware/powered_bench')
+@@ -249,23 +301,26 @@
+     ap.add_argument('--then-forward',action='store_true',help='vm-on-check only: after successful no-motion check, proceed to one fresh-press FORWARD in the SAME capture')
+     a=ap.parse_args()
+     if a.mode=='baseline-vm-off' and not a.vm_off_confirmed:ap.error('Baseline requires physical VM OFF')
+-    if a.mode in ['verify-preflight','first-forward','vm-on-check'] and not a.preflight:ap.error('Completed physical preflight record required; no device access')
++    if a.mode in ['verify-preflight','first-forward','vm-on-check','idle-vm-on'] and not a.preflight:ap.error('Completed physical preflight record required; no device access')
++    if a.mode=='idle-vm-on' and (not a.vm_on_confirmed or a.vm_off_confirmed):ap.error('idle-vm-on requires --vm-on-confirmed and cannot declare VM OFF')
++    if a.mode!='idle-vm-on' and a.vm_on_confirmed:ap.error('--vm-on-confirmed requires idle-vm-on')
+     if a.mode in ['first-forward','vm-on-check'] and (not a.vm_off_confirmed or not sys.stdin.isatty()):ap.error('Start VM physically OFF: add --vm-off-confirmed and use an interactive terminal; VM ON is cued/confirmed inside the capture')
+     if a.mode!='vm-on-check' and (a.vm_on_window is not None or a.then_forward):ap.error('--vm-on-window/--then-forward require vm-on-check')
+     if a.vm_on_window is not None and not 30<=a.vm_on_window<=60:ap.error('VM ON operator window must be30..60s')
+-    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode in ['verify-preflight','first-forward','vm-on-check'] else None
++    v=policy.load(a.manifest);p=preflight(a.preflight,a.manifest) if a.mode in ['verify-preflight','first-forward','vm-on-check','idle-vm-on'] else None
+     if a.mode=='verify-preflight':print('PASS recorded Hand/physical/baseline gates and candidate hashes; device-free, physical attestations remain operator responsibility.');return
+     image=next(x for x in v['profiles']['powered']['artifacts'] if x['path'].endswith('.bin'))
+-    observer=FirstForward(image,verify_vm_on=True,then_forward=a.then_forward,vm_on_window=a.vm_on_window or 60) if a.mode=='vm-on-check' else FirstForward(image) if a.mode=='first-forward' else Capture(a.mode,image);a.session.mkdir(parents=True,exist_ok=True)
++    observer=IdleVMOn(image) if a.mode=='idle-vm-on' else FirstForward(image,verify_vm_on=True,then_forward=a.then_forward,vm_on_window=a.vm_on_window or 60) if a.mode=='vm-on-check' else FirstForward(image) if a.mode=='first-forward' else Capture(a.mode,image);a.session.mkdir(parents=True,exist_ok=True)
+     out=Path(tempfile.mkdtemp(prefix=a.mode+'_',dir=a.session));error=None;old=sys.argv
+-    print('VM OFF baseline.' if a.mode=='baseline-vm-off' else 'START WITH VM PHYSICALLY OFF. '+('NO-MOTION VM OFF→ON CHECK; FORWARD only after PASS and only with --then-forward.' if a.mode=='vm-on-check' else 'One capture includes live recovery, VM ON + ENTER confirmation, then fresh press.')+' Keep logic power unchanged. Independent cutoff remains mandatory.',flush=True)
++    print('VM already ON/stable: IDLE ONLY, no K0/press/gesture/reset. Keep Hand released/Neutral; cutoff ready.' if a.mode=='idle-vm-on' else 'VM OFF baseline.' if a.mode=='baseline-vm-off' else 'START WITH VM PHYSICALLY OFF. '+('NO-MOTION VM OFF→ON CHECK; FORWARD only after PASS and only with --then-forward.' if a.mode=='vm-on-check' else 'One capture includes live recovery, VM ON + ENTER confirmation, then fresh press.')+' Keep logic power unchanged. Independent cutoff remains mandatory.',flush=True)
+     try:
+-        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180','--interval','0.05','--quiet']
++        sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','50' if a.mode=='idle-vm-on' else '35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180','--interval','0.05','--quiet']
+         sys.argv+=['--allow-fault','1','2','4'] # Handler aborts on any powered fault, never K0/retry.
+         hw.main(observer)
+         if a.mode=='baseline-vm-off' and not observer.baseline_pass():raise RuntimeError('No final stable2s READY/source progress; VM remains OFF')
+         if a.mode=='first-forward' and observer.phase!='DONE':raise RuntimeError('Trial incomplete; CUT VM; no hardware PASS')
+         if a.mode=='vm-on-check' and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('VM switch check/optional trial incomplete: CUT VM; no automatic acceptance')
++        if a.mode=='idle-vm-on' and (observer.phase!='DONE' or observer.check_pass is None):raise RuntimeError('Idle VM-ON check incomplete: CUT VM; no acceptance')
+     except (Exception,KeyboardInterrupt) as ex:error=repr(ex)
+     finally:
+         sys.argv=old
+@@ -273,7 +328,8 @@
+                 'baseline_gate_pass':a.mode=='baseline-vm-off' and error is None and observer.baseline_pass(),
+                 'preflight':p,'events':observer.op.events,'last_snapshot':observer.last,
+                 'state_driven':observer.summary(),'trial_sequence_complete':(a.mode=='first-forward' or (a.mode=='vm-on-check' and a.then_forward)) and error is None and observer.phase=='DONE',
+-                'VM_switch_check_pass':getattr(observer,'check_pass',None),'then_forward_requested':a.then_forward,
++                'VM_switch_check_pass':getattr(observer,'check_pass',None) if a.mode=='vm-on-check' else None,'then_forward_requested':a.then_forward,
++                'VM_idle_check_pass':observer.check_pass if a.mode=='idle-vm-on' else None,
+                 'hardware_acceptance':'Requires actual operator actions and offline review; no automatic powered PASS',
+                 'limitation':'Capture termination never cuts VM. Host pulse budget1s from target START, shortened on confirmed encoder/Monitor evidence, is not a hardware limit. Target4s run cap/440ms startup protection unchanged. Operator independently cuts VM after about1s of actual motor rotation, sooner on cue/abnormality. Physical stopping latency/current/direction require operator evidence.'}
+         (out/'operator_result.json').write_text(json.dumps(result,indent=2)+'\n')

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "Bridge_cases_per_mode": 35,
+  "Bridge_modes": [
+    "normal",
+    "ASan/UBSan/float-cast-overflow"
+  ],
+  "Bridge_executions": 70,
+  "Bridge_checks": 163556,
+  "unchanged_STM32_output_gate_runs": 8,
+  "tooling_tests": {
+    "flash_helper": 54,
+    "powered_helper": 68
+  },
+  "target_builds": {
+    "Bridge": 1,
+    "Hand": 0,
+    "STM32": 0,
+    "parallelism": 1
+  },
+  "limitations": [
+    "Host UART/RF/clock are fakes; not a proof of the physical cause of previous episodes.",
+    "Initial failed fixture runs retained; final acceptance logs identify the corrected scenarios."
+  ],
+  "logs": {
+    "bridge_host_final_02.log": {
+      "sha256": "05f18ef7b8eb1bbee3d2cc4fbb178f29ded3350a81bc711189e6656a8c981c60"
+    },
+    "unchanged_platform_tests.json": {
+      "sha256": "fbbfd10fdde52eec773ddb6642fbe576322a13efbc21eb8b7b4f050c3baf772b"
+    },
+    "tooling_flash_tests_01.log": {
+      "sha256": "4e2dd1838b179f8219f162a974e0b14ca64e415635a9c90cc21e402acefaee48"
+    },
+    "tooling_powered_tests_01.log": {
+      "sha256": "585dcb7728d35b12595dbbbe695e638a185d98b6552bffa61223351ca92d8510"
+    },
+    "bridge_build_driver.log": {
+      "sha256": "254f4ac2933c91b65cd18b6737e19739218d2da56000a44999fcd05f986f3d07"
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "status": "HAND V2 SOFTWARE COMPLETE; OPERATOR HAND-ONLY FLASH / VM-OFF REVALIDATION NEXT",
+  "closed_utc": "2026-12-12T18:56:15.889795+00:00",
+  "branch": "develop",
+  "head_unchanged": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "classification": {
+    "Implemented": true,
+    "Host-tested": true,
+    "Target-built": "One Hand build only, serial-j1; unchanged peer artifacts retained",
+    "Hardware-verified": "Raw mounting axes verified; corrected firmware NOT FLASHED or control-hardware-verified"
+  },
+  "hardware_access_flash_reset_by_Codex": false,
+  "protected_source_files_unchanged": 436,
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json",
+    "bytes": 54442,
+    "sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204"
+  },
+  "orientation_verification": {
+    "bytes": 7281,
+    "sha256": "f5d301f1a2645a3257c633d5f7ba714e96c2fdfcaca51af3e3f40296f4a071ff"
+  },
+  "matrix": [
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "determinant": 1,
+  "final_thresholds": {
+    "Neutral_deg": 10,
+    "activation_deg": 12,
+    "hysteresis_deg": 2,
+    "dwell_ms": 120,
+    "filter_ms": 80,
+    "pose_limit_deg": 60,
+    "cross_axis_difference_deg": 10
+  },
+  "tests": {
+    "new_mount": "9cases/11085checks per mode normal+ASan/UBSan/float-cast PASS",
+    "gesture": "16cases/6155checks per mode PASS",
+    "MPU": "7cases/197210checks per mode PASS",
+    "actual_Lite_apps": "Hand3/Bridge7 scenarios per mode normal+san PASS",
+    "Hand_compat": "10scenarios per mode normal+san PASS",
+    "tooling": "50 retest/flash +22 reader +13 bench-wrapper PASS"
+  },
+  "builds": {
+    "Hand": 1,
+    "STM32": 0,
+    "Bridge": 0,
+    "configuration": "Only mountV2 enable and Neutral6\u219210 differ from prior Hand candidate",
+    "warnings": [
+      "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs"
+    ],
+    "resources_before": {
+      "MemTotal": 7461875712,
+      "MemAvailable": 3489357824,
+      "SwapFree": 2263310336,
+      "disk_free": 141538529280,
+      "utc": "2026-12-12T18:34:28.918785+00:00"
+    },
+    "resources_after": {
+      "MemTotal": 7461875712,
+      "MemAvailable": 3695108096,
+      "SwapFree": 2257887232,
+      "disk_free": 141381881856,
+      "utc": "2026-12-12T18:35:57.816727+00:00"
+    }
+  },
+  "changed_files": {
+    "firmware/esp32_hand/components/hand_gesture/include/hand_mounting.h": {
+      "bytes": 785,
+      "sha256": "708adaba39a1713b63062d4790b86d91f08eb910293c487f04ee8714257ce7a0"
+    },
+    "firmware/esp32_hand/components/mpu6050/mpu6050_idf.c": {
+      "bytes": 13091,
+      "sha256": "7282ef6ac9bad05f8f9b36000d52d817faef786bce305d084c0b6f4175933df1"
+    },
+    "firmware/esp32_hand/components/hand_gesture/Kconfig": {
+      "bytes": 2039,
+      "sha256": "bdf2cc0b9ee0a66e6c885dc878542aa3961eea97634620169688dc9288106398"
+    },
+    "firmware/esp32_hand/sdkconfig.b_lite": {
+      "bytes": 851,
+      "sha256": "3b781505619f8a6722c6be9991a1e460479bcd2487eeeb14995f6a77ec90a56f"
+    },
+    "tools/build_b_lite.py": {
+      "bytes": 12303,
+      "sha256": "c28f19b0cda36d4a50bd8fc5655143ea079f305d410274d5d1305459c1833440"
+    },
+    "tools/b2_policy_retest.py": {
+      "bytes": 25657,
+      "sha256": "7f61196389571d6ab7659163bb266c42ea71554e518de7f8fb9393a5fe71734b"
+    },
+    "tools/capture_b_lite_hand.py": {
+      "bytes": 16711,
+      "sha256": "f478ff309887da135aecffac3840089a60896cab8ed9e01adbe42c0553fdfb97"
+    },
+    "tests/hand_mount_v2/Makefile": {
+      "bytes": 1318,
+      "sha256": "b64984bb39325ec1c606b1d6ddfeaf5d5ae68d82b5755666261500f4592d4eff"
+    },
+    "tests/hand_mount_v2/test_mount.c": {
+      "bytes": 7836,
+      "sha256": "09f58ce8e677df618143d873939b433f94bc5839f6798919c67841d8ae4ddad9"
+    },
+    "tests/test_b2_policy_retest.py": {
+      "bytes": 30695,
+      "sha256": "0726d8d19a2030ab5bab4416af2faf17c31852037875ec17d132c51e2b194cb4"
+    },
+    "tests/test_capture_b_lite_hand.py": {
+      "bytes": 12322,
+      "sha256": "806ca11c8f1e06ded841d12f394cdf8c6858a897c839ef9a24f7aeba1bf699d8"
+    },
+    "PROJECT_STATUS.md": {
+      "bytes": 173885,
+      "sha256": "7230a623cf701e94d9265bd569def9b0255bb0d647b2e78062ebdff9d61c9c85"
+    },
+    "AGENTS.md": {
+      "bytes": 12536,
+      "sha256": "a470efb889c4408e5e699a7eff9e8c5aee71282e6e9a1fba35a58fe37aaa1309"
+    },
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": {
+      "bytes": 32381,
+      "sha256": "683496aeecf3aeddc127f3b9c3c473be17a478c54f74c71b0af71103b3b86294"
+    },
+    "docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md": {
+      "bytes": 10106,
+      "sha256": "e39bcdae5dc3016322257c92b95859b5525d261210d47de44a73fa9083d53ed1"
+    },
+    "docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md": {
+      "bytes": 14883,
+      "sha256": "3be0ee26b797b278b756d1cbee9e2250c85da361ab2adb5c5b89339fca8babb1"
+    },
+    "docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md": {
+      "bytes": 6811,
+      "sha256": "baed46006e69aa2029961275f8315b486591cf6dff1de3441faa92b6ee182e43"
+    },
+    "docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md": {
+      "bytes": 5724,
+      "sha256": "cecef5436ad21e5fe283618134ba8f36347d8ea47049593d074e8d01601e9fd6"
+    }
+  },
+  "preservation": "Original/failed captures and all previous manifests/artifacts remain at their original paths. Host fixture failure01 retained; only synthetic step timing corrected, protection unchanged. Existing Markdown hard-break spaces preserved.",
+  "remaining_blockers": [
+    "Operator corrected Hand MAC/flash/full-readback",
+    "Actual Neutral calibration and button/intent/four-direction VM-OFF acceptance",
+    "Powered preflight/source/fixture/cutoff and essential bench safety acceptance; MOTOR-STARTUP-01 OPEN"
+  ],
+  "next_operator_command": "python3 -B tools/b2_policy_retest.py --flash-hand-only --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json --esp-baud 57600 --esp-timeout 300 --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation",
+  "stage_commit_push": false,
+  "evidence_files": {
+    "firmware__esp32_hand__components__hand_gesture__Kconfig.patch": {
+      "bytes": 430,
+      "sha256": "1a26995163af82f6782c34212edddbd8ab5f425ee08e8ddaa4178a0eb897d6e0"
+    },
+    "tools__build_b_lite.py.patch": {
+      "bytes": 4417,
+      "sha256": "915cfc8ead2a0189d787e0caedea2ee17ec4b83da5ba34a739c486b61d9ff395"
+    },
+    "docs__testing__B_LITE_POWERED_BENCH_RUNBOOK.md.patch": {
+      "bytes": 8189,
+      "sha256": "312205da88e2b29c5590dd458b276ba4e04b422449ea5184e55248ef1535b079"
+    },
+    "final_manifest.json": {
+      "bytes": 54442,
+      "sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204"
+    },
+    "docs__testing__B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md.patch": {
+      "bytes": 719,
+      "sha256": "df72e846992f53260833e6b072d1770e4ff3fc44fe24c293c644ab33a7180feb"
+    },
+    "checkpoint.json": {
+      "bytes": 78522,
+      "sha256": "3c24eb4365db5c97d494ba0abf6ad9c69854976325e2977692ef3a4d3c38ead4"
+    },
+    "tooling_tests.json": {
+      "bytes": 1205,
+      "sha256": "9c54b820f20f4698b28e6797574443c7cc0d8b73635d05f81b77c45a9c38f0e0"
+    },
+    "candidate_manifest.json": {
+      "bytes": 52679,
+      "sha256": "f4cf61457a0991166d082fd3b2888c37cf48da7f1dd1ef3bc09499c681649bbc"
+    },
+    "tools__b2_policy_retest.py.patch": {
+      "bytes": 8197,
+      "sha256": "f36b44cad90ac0f46bd86464093bc77f2ab486bc2bd83cbd0432d76320f95596"
+    },
+    "host_mpu.txt": {
+      "bytes": 1299,
+      "sha256": "711f53dac557f37702d5a52a3cf2b416ff606898d8c302982d8aa137050a5d64"
+    },
+    "test_capture_b_lite_hand.txt": {
+      "bytes": 3121,
+      "sha256": "ffa69dd4d57a1921b90594e82371b5794ca8917f3be66a0972fbe45222be78d7"
+    },
+    "reader_final_profile.json": {
+      "bytes": 1228,
+      "sha256": "76e68c7553b69144a0d60ec24d2ccb392ef3c760f39201165cab74d348b2ddb2"
+    },
+    "host_hand_compat.txt": {
+      "bytes": 2679,
+      "sha256": "9d16ddf1b98eff0993dd5eb12b0bd27f9d75d051d5dda788be4d65cb5c383d00"
+    },
+    "host_mount_01.txt": {
+      "bytes": 1379,
+      "sha256": "46b78d5e1c4950dfecd364f2cf83f1dab14c2a862c26a26883a17fc70629c2dc"
+    },
+    "host_gesture.txt": {
+      "bytes": 2591,
+      "sha256": "3c337cb88b34c169ac5544716e172fe9d8156b22f17d2f61970b0d5dbb7822ed"
+    },
+    "host_mount_02.txt": {
+      "bytes": 3587,
+      "sha256": "498fdc5ec8691e713bbc8def9a12b2ffe9194923752772fc54693274b27843f9"
+    },
+    "host_regressions.json": {
+      "bytes": 1465,
+      "sha256": "8153fc702539cac48cb71a2d93b838a6a5dfe1b2233bc98a452dd96b89e60090"
+    },
+    "job_invocations.jsonl": {
+      "bytes": 35080,
+      "sha256": "e1ef35871d4468e113bca27c57db5f25d2bcf3ded65fcb34d2fc1c86d95772d4"
+    },
+    "git_status_before.txt": {
+      "bytes": 3184,
+      "sha256": "cefbb274e7abddac4ed50b559c950e524b989ad041b6c40509b0d1c0dfe1f9e0"
+    },
+    "test_b_lite_powered_bench.txt": {
+      "bytes": 1890,
+      "sha256": "8254ead8f5a3ab739e78eba9e0640df232bbbe2456440a9ffb892cf5a0f442f6"
+    },
+    "git_status_final.txt": {
+      "bytes": 3494,
+      "sha256": "816bfc7d7209609372aae44c9248f69d27b6470417a38e4975e189747b8d169a"
+    },
+    "AGENTS.md.patch": {
+      "bytes": 3276,
+      "sha256": "c56b9b67e1cb3722da7d1fcffb1f5267ad7a974c20b9894246520120c8c760b0"
+    },
+    "tests__test_b2_policy_retest.py.patch": {
+      "bytes": 3031,
+      "sha256": "216922a8931565f07876f6bf03e9f9fff421b532e49dcffbd61e1db49ae68ed5"
+    },
+    "test_b2_policy_retest.txt": {
+      "bytes": 6816,
+      "sha256": "adaa11818819478355929adb0775ce75ac46614c4d30460684f19362e0498cfe"
+    },
+    "docs__architecture__IMPLEMENTATION_ROADMAP.md.patch": {
+      "bytes": 2504,
+      "sha256": "6c640d4ad6e70cfc857694f0379e5b86c9c3aac973396b676a766264830921f7"
+    },
+    "verify_orientation.py": {
+      "bytes": 6050,
+      "sha256": "b9666974899477819cb9dd9fe5028933ac9fdce86eb4eea5f39b9493f7f90ac1"
+    },
+    "tools__capture_b_lite_hand.py.patch": {
+      "bytes": 3278,
+      "sha256": "0f91d7da83248c46623573c048a93fb887a256cce01a486107ba0754b003e015"
+    },
+    "orientation_verification.json": {
+      "bytes": 7281,
+      "sha256": "f5d301f1a2645a3257c633d5f7ba714e96c2fdfcaca51af3e3f40296f4a071ff"
+    },
+    "firmware__esp32_hand__components__mpu6050__mpu6050_idf.c.patch": {
+      "bytes": 728,
+      "sha256": "9238f4b8d769cd0e840e5108c38e7d16b90119fba6f40741845c2d1615402ec5"
+    },
+    "firmware__esp32_hand__sdkconfig.b_lite.patch": {
+      "bytes": 407,
+      "sha256": "79334c10813690387af05d7aae7fd1ae01fc2e1e3bb6d028fb0dc7037667534f"
+    },
+    "tests__test_capture_b_lite_hand.py.patch": {
+      "bytes": 1636,
+      "sha256": "539ef3548098f4be477fe6b1815a72c328abb404af948ea15b7bf7e2b6b814d2"
+    },
+    "software_stage.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "measured_poses.h": {
+      "bytes": 518,
+      "sha256": "57dbad22d3ff22497001aa8baeb06803ed323a4fa2b5e253793307d764818b29"
+    },
+    "host_lite_hand_apps.txt": {
+      "bytes": 2415,
+      "sha256": "8d3dfa57892ef482445a8570ebd31c3e3447491f189f3a71919d4d6dcbb3db73"
+    },
+    "PROJECT_STATUS.md.patch": {
+      "bytes": 3449,
+      "sha256": "ccc2bbd94f822546c96ee0505b4895ab71f5fd8e4f3e372a685a9fbdca139e3f"
+    },
+    "hand/01_build.txt": {
+      "bytes": 120515,
+      "sha256": "99040fe91551ab0e22ceccd34b5ae4a08b162f666914008f02c9a7bfe9f21028"
+    },
+    "hand/00_configure.txt": {
+      "bytes": 13300,
+      "sha256": "ef66521e1d509b3b71791b371420a17c83988a35bc08c75a8f773e61782b008c"
+    }
+  }
+}

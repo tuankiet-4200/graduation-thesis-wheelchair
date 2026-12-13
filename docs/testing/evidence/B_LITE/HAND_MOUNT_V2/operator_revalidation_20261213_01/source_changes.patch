@@ -1,0 +1,897 @@
+--- before/tools/b2_policy_retest.py
++++ after/tools/b2_policy_retest.py
+@@ -142,6 +142,110 @@
+    if case=='stm32-reset' and t>=13 and not self.reset_done:raise RuntimeError('Early RUNNING reset window not observed; PARTIAL, no reset/retry')
+   self.previous=s
+ 
++
++DIRECTIONS={'forward':(1,30000,30000,'FORWARD: lower fingertips'),
++            'backward':(2,-30000,-30000,'BACKWARD: raise fingertips'),
++            'left':(3,30000,-30000,'LEFT: lower left hand edge'),
++            'right':(4,-30000,30000,'RIGHT: lower right hand edge')}
++
++def session(s):return s['session_hi'],s['session_lo']
++def progressed(s,b):
++ return session(s)==session(b) and 0<((s['sequence']-b['sequence'])&0xffffffff)<0x80000000 and s['rx_bytes']>b['rx_bytes']
++def inhibited(s):
++ return not any(s[k] for k in ['authorized','drive_permit','pi_enabled_mask','duty_right','duty_left','stby','ccr1','ccr2'])
++def mapping_sample(s,case):
++ cmd,right,left=DIRECTIONS[case][:3]
++ return (s['initialized'] and s['feedback_valid'] and s['icr_state']==2 and not(s['icr_fault'] or s['faults'] or s['comm_hold'])
++         and s['authorized']==s['drive_permit']==1 and s['pi_enabled_mask']==3 and s['intent']!=0
++         and s['command']==cmd and s['motion_state']==cmd+1 and s['motion_reason']==2
++         and (s['target_right_millirpm'],s['target_left_millirpm'])==(right,left)
++         and hw.safe_snapshot(s,'vmoff',0xB2000003) is None)
++
++class SingleDirection(Operator):
++ """State-driven VM-OFF mapping only. No reset/flash, STOP or powered acceptance.
++ Snapshot intent proves firmware-validated release/Neutral/new press, not raw GPIO.
++ Each incident discards that proof. All waits are host windows, not safety timeouts.
++ """
++ def __init__(self,case,image):
++  super().__init__(case,image)
++  self.phase='WAIT_READY';self.since=None;self.anchor=None;self.press_ref=None;self.intent_ref=None
++  self.retries=0;self.proof=None;self.ending=None;self.safe_since=None;self.k0_cued=False
++ def change(self,phase,event):self.phase=phase;self.since=event['host_elapsed_s'];self.anchor=event['snapshot']
++ def say(self,key,text,event,out):self.cue(str(self.retries)+'_'+key,text,event,out)
++ def summary(self):
++  return dict(phase=self.phase,retries=self.retries,mapping_proof=self.proof,ending=self.ending,
++              windows_s={'READY':30,'Neutral_press':30,'gesture':15,'ending':30},
++              limitation='Mapping only; snapshot cannot independently prove physical button release/Neutral or STOP cause. Operator must finish released/Neutral. No powered or STOP acceptance.')
++ def __call__(self,event,out,run):
++  s=event['snapshot'];t=event['host_elapsed_s']
++  if self.phase=='DONE':return False
++  if hw.safe_snapshot(s,'vmoff',0xB2000003) or not s['initialized'] or not s['feedback_valid']:
++   raise RuntimeError('Unsafe profile/output/feedback; RELEASE/Neutral and stop')
++  if self.initial is None:
++   if not inhibited(s) or s['intent'] or s['command']:raise RuntimeError('Begin released/Neutral with no authority or cached intent')
++   self.initial=s;self.change('WAIT_READY',event)
++   self.say('wait','WAIT: RELEASE Dead-man and keep Neutral. Up to30s for READY; K0 only on explicit recovery cue.',event,out)
++  p=self.previous
++  if p and (s['tick']<p['tick'] or s['starts']<p['starts'] or s['generation']<p['generation'] or s['comm_soft']<p['comm_soft']):
++   raise RuntimeError('Unexpected target reset/counter rollback; RELEASE/Neutral and stop')
++  new_start=s['starts']!=self.initial['starts'] or s['generation']!=self.initial['generation']
++  soft=p and (s['comm_soft']>p['comm_soft'] or (s['comm_hold'] and not p['comm_hold']))
++  if soft and self.proof is None and not s['icr_fault'] and not s['faults']:
++   if new_start or not inhibited(s):raise RuntimeError('Communication incident after START or without revocation: PARTIAL; RELEASE/Neutral, stop')
++   if self.retries>=2:raise RuntimeError('Two recoverable retries exhausted; RELEASE/Neutral and stop')
++   self.retries+=1;self.press_ref=self.intent_ref=None;self.change('WAIT_READY',event)
++   self.say('retry','Recoverable incident BEFORE START. RELEASE/Neutral now. WAIT for READY then a NEW press for the SAME '+self.case.upper()+f'. Retry {self.retries}/2; no K0 solely for this incident.',event,out)
++   # Do not accept READY on the incident snapshot itself.
++   self.previous=s;return
++  if self.phase!='WAIT_END' and new_start and self.phase!='WAIT_GESTURE':
++   raise RuntimeError('Unexpected START before verified direction cue; RELEASE/Neutral and stop')
++  limit=15 if self.phase=='WAIT_GESTURE' else 30
++  if t-self.since>limit:raise RuntimeError(self.phase+' operator window expired; RELEASE/Neutral and stop; no reset/retry')
++  if self.phase=='WAIT_READY':
++   if not inhibited(s) or s['intent'] or s['command']:raise RuntimeError('Release/Neutral gate lost while waiting READY; stop')
++   if session(s)!=session(self.anchor):self.anchor=s
++   if s['icr_fault'] or s['faults']:
++    # Only a pre-existing, explicitly recoverable fault may be cleared once.
++    if self.k0_cued and p and p['icr_fault']==0:raise RuntimeError('New hard fault after recovery; preserve and stop')
++    if s['icr_fault'] not in (1,2,4) or s['faults']&(1|32|64):raise RuntimeError('Fault requires review; no K0/reset loop')
++    if not self.k0_cued and s['stationary_ms']>=200 and progressed(s,self.anchor):
++     self.say('k0','HARD FAULT: keep RELEASED/Neutral. K0 ONCE (~0.5s), then WAIT; do not press Dead-man yet. READY gate expires after30s.',event,out);self.k0_cued=True
++   elif s['icr_state']==1 and not s['comm_hold'] and progressed(s,self.anchor):
++    self.press_ref=s;self.change('WAIT_PRESS',event)
++    self.say('press','READY: no K0. PRESS DEAD-MAN at Neutral and HOLD. Up to30s; allow at least5s preparation and stay Neutral until the verified-intent direction cue.',event,out)
++  elif self.phase=='WAIT_PRESS':
++   if s['icr_fault'] or s['faults']:raise RuntimeError('New hard fault; RELEASE/Neutral, preserve and stop')
++   if session(s)!=session(self.press_ref):raise RuntimeError('Session changed without a recoverable incident; RELEASE/Neutral and stop')
++   if not inhibited(s) or s['command']:raise RuntimeError('Unexpected motion before direction cue; RELEASE/Neutral and stop')
++   if t-self.since>=NEUTRAL_PREPARE_S and s['intent'] and not s['comm_hold'] and s['icr_state']==1 and progressed(s,self.press_ref):
++    self.intent_ref=s;self.change('WAIT_GESTURE',event)
++    self.say('direction','Fresh Neutral intent VERIFIED. '+DIRECTIONS[self.case][3]+'. Up to15s to tilt naturally; keep held until RELEASE cue. No other direction.',event,out)
++  elif self.phase=='WAIT_GESTURE':
++   if s['icr_fault'] or s['faults']:raise RuntimeError('Fault preempted mapping evidence; PARTIAL. RELEASE/Neutral and stop')
++   if session(s)!=session(self.intent_ref) or s['intent']!=self.intent_ref['intent'] or s['comm_hold']:
++    raise RuntimeError('Fresh intent/session lost; RELEASE/Neutral and stop')
++   if s['command'] not in (0,DIRECTIONS[self.case][0]):raise RuntimeError('Wrong direction command; RELEASE/Neutral and stop')
++   if new_start:
++    if (s['starts']!=self.initial['starts']+1 or s['generation']!=self.initial['generation']+1
++        or s['request']!=self.press_ref['request']+1 or not progressed(s,self.intent_ref)
++        or not mapping_sample(s,self.case)):
++     raise RuntimeError('START without coherent requested mapping/targets proof; PARTIAL. RELEASE/Neutral and stop')
++    self.proof=event;self.change('WAIT_END',event)
++    self.say('release','START + correct wheel targets SAVED. RELEASE Dead-man and return Neutral now; keep released until DONE. No K0 or another direction.',event,out)
++  elif self.phase=='WAIT_END':
++   goal=self.proof['snapshot']
++   if s['starts']!=goal['starts'] or s['generation']!=goal['generation']:raise RuntimeError('Additional START after mapping proof; RELEASE/Neutral and stop')
++   expected_startup=(s['icr_fault']==4 and s['faults']==8 and s['monitor_reason']==1 and s['start_ms']==goal['start_ms'])
++   if (s['icr_fault'] or s['faults']) and not expected_startup:raise RuntimeError('New unexpected fault after mapping; preserve and stop')
++   if inhibited(s) and not s['command'] and not s['intent'] and s['rx_bytes']>goal['rx_bytes']:
++    if self.safe_since is None:self.safe_since=t
++    if t-self.safe_since>=1 and t-self.since>=2:
++     self.ending=event;self.phase='DONE'
++     self.say('done','DONE: safe inhibited ending SAVED. Keep Hand RELEASED/Neutral. Mapping evidence requires offline review; this is not a STOP test.',event,out)
++     self.previous=s;return False
++   else:self.safe_since=None
++  self.previous=s
++
+ def positive_int(text):
+  value=int(text)
+  if value<=0:raise argparse.ArgumentTypeError('Must be a positive integer')
+@@ -214,6 +318,7 @@
+  ap.add_argument('--stm32-flash-evidence',type=Path,help='Explicit prior STM32 flash directory for ESP-only recovery; candidate/readback hashes must match')
+  ap.add_argument('--manifest',type=Path,default=M,help='Explicit production candidate manifest; defaults to the original Policy C set')
+  ap.add_argument('--session',type=Path,default=ROOT_SESSION);ap.add_argument('--stlink',default='37FF71064E57343643E71443');ap.add_argument('--hand-port',default=PORTS['hand']);ap.add_argument('--bridge-port',default=PORTS['bridge']);ap.add_argument('--active-fixture-confirmed',action='store_true');a=ap.parse_args()
++ if a.case=='hand-functional':ap.error('Retired fixed114s timeline; use ONE independent --case forward/backward/left/right')
+  if not 15<=a.recovery_window<=30:ap.error('Recovery window must be15..30s; do not require hurried K0')
+  if (a.flash_hand_only or a.resume_hand_readback) and not any(x=='--manifest' or x.startswith('--manifest=') for x in sys.argv[1:]):ap.error('Hand-only requires explicit --manifest; do not silently select an older default candidate')
+  if a.resume_hand_readback and (a.readback_from is None or (a.esp_read_chunk is not None and a.esp_read_chunk>32768)):ap.error('Readback resume requires --readback-from and chunks at most32768 bytes')
+@@ -242,16 +347,21 @@
+    sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','mode':'flash-hand-only' if a.flash_hand_only else 'flash-esp-only' if a.flash_esp_only else 'flash-all','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hw.sha(a.manifest),'esp_baud':a.esp_baud,'esp_timeout_s':a.esp_timeout,'esp_read_chunk':a.esp_read_chunk,'completed_esp':completed,'previous_stm32_flash':reference,'retained_peers':peer_reference},indent=2)+'\n')
+   print('Release/Neutral, allow Hand calibration'+('8s' if a.flash_hand_only else '6s')+'; next baseline. Evidence:',out);return
+  secs={'baseline':30,'hand-functional':114,'forward':28,'backward':28,'left':28,'right':28,'stops':43,'loss':58,'bridge-reset':53,'stm32-reset':48}[a.case]
+- if a.case not in ['baseline','hand-functional']:secs+=a.recovery_window-3
+- print('VM OFF. Single fixed cue sequence; no continuous terminal monitoring. Start released/Neutral. End released/Neutral.',flush=True)
++ if a.case in DIRECTIONS:secs=270
++ elif a.case not in ['baseline','hand-functional']:secs+=a.recovery_window-3
++ print('VM OFF. '+('State-driven SINGLE direction: WAIT → PRESS Neutral → verified intent → TILT → RELEASE → DONE. Host windows30/30/15/30s; at most2 recoverable retries.' if a.case in DIRECTIONS else 'Legacy independent safety case; follow its runbook.')+' Start/end released/Neutral.',flush=True)
+  outer=Path(tempfile.mkdtemp(prefix=a.case+'_',dir=a.session));old=sys.argv;handler=Operator(a.case,next(x for x in v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin')),a.active_fixture_confirmed,a.recovery_window);error=None
++ if a.case in DIRECTIONS:handler=SingleDirection(a.case,handler.image)
+  try:
+   sys.argv=['b2_hardware','--capture','--phase','vmoff','--manifest',str(a.manifest),'--session',str(outer),'--stlink',a.stlink,'--seconds',str(secs),'--interval','0.05','--allow-fault','1','2','4','--quiet'];hw.main(handler)
++  if isinstance(handler,SingleDirection) and handler.phase!='DONE':raise RuntimeError('Incomplete single-direction sequence; RELEASE/Neutral, preserve and stop')
+  except (Exception,KeyboardInterrupt) as ex:error=str(ex);print('STOP:',error)
+  finally:
+   sys.argv=old;captures=list(outer.glob('capture_*'));rows=[]
+   if captures and (captures[0]/'snapshots.jsonl').exists():rows=[json.loads(x)['snapshot'] for x in (captures[0]/'snapshots.jsonl').read_text().splitlines()]
+   assessment={'case':a.case,'error':error,'hardware_acceptance':'REQUIRES OFFLINE REVIEW + actual operator actions; no automatic full PASS','samples':len(rows),'physical_cause_fixed':False,'real_feedback_arrangement_attested':a.active_fixture_confirmed,'minimum_neutral_press_s':NEUTRAL_PREPARE_S,'recovery_window_s':a.recovery_window,'events':handler.events}
++  if isinstance(handler,SingleDirection):
++   assessment.update(single_direction=handler.summary(),minimum_neutral_press_s=NEUTRAL_PREPARE_S,recovery_window_s=30)
+   if rows:
+    assessment['delta']={k:rows[-1][k]-rows[0][k] for k in ['tick','rx_bytes','uart_errors','parse_errors','overflows','starts','generation','comm_soft','comm_resyncs','comm_hard']}
+    assessment['policy_incident_observed']=assessment['delta']['comm_soft']>0
+--- before/tools/b2_hardware.py
++++ after/tools/b2_hardware.py
+@@ -97,7 +97,9 @@
+                 if s['icr_fault'] and s['icr_fault']not in a.allow_fault:raise RuntimeError('Unexpected fault; release Hand, keep VM OFF, preserve evidence')
+                 show=['tick','command','authorized','output_inhibited','motion_state','generation','starts','refreshes','icr_fault','monitor_reason']
+                 if 'first_valid'in s:show+=['first_valid','first_origin','first_stage','first_motion_reason','first_odom_reason','first_monitor_reason','first_tick']
+-                if on_snapshot:on_snapshot(event,out,run)
++                # A handler may finish its bounded operator sequence early. None
++                # retains the historical capture behavior; False is normal completion.
++                if on_snapshot and on_snapshot(event,out,run) is False:break
+                 if not a.quiet:print(json.dumps({k:s[k] for k in show}),flush=True)
+                 time.sleep(a.interval)
+             if not samples:raise RuntimeError('No samples')
+--- before/tests/test_b_lite_single_direction.py
++++ after/tests/test_b_lite_single_direction.py
+@@ -0,0 +1,156 @@
++"""Device-free tests of state-driven single-direction operator orchestration."""
++from pathlib import Path
++import contextlib,io,json,subprocess,sys,tempfile,unittest
++from unittest.mock import patch
++R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'tools'))
++import b2_policy_retest as p
++import b2_hardware as hw
++M=R/'docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json'
++
++class Tests(unittest.TestCase):
++ def setUp(self):
++  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.out=Path(self.tmp.name)
++  self.stdout=contextlib.redirect_stdout(io.StringIO());self.stdout.__enter__();self.addCleanup(self.stdout.__exit__,None,None,None)
++  self.h=p.SingleDirection('right',{})
++ def ev(self,t,**kw):
++  s=dict(version=0xB2000003,profile=1,initialized=1,feedback_valid=1,tick=int(t*1000)+1000,
++   start_ms=0,authorized=0,drive_permit=0,pi_enabled_mask=0,icr_fault=0,faults=0,command=0,
++   motion_state=0,motion_reason=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,icr_state=1,
++   starts=0,generation=0,request=0,intent=0,comm_soft=0,comm_hold=0,comm_resyncs=0,comm_hard=0,
++   sequence=int(t*50),rx_bytes=int(t*2900),session_hi=1,session_lo=2,stationary_ms=1000,
++   duty_right=0,duty_left=0,target_right_millirpm=0,target_left_millirpm=0,monitor_reason=0)
++  return dict(snapshot={**s,**kw},host_elapsed_s=t,host_utc='HOST TEST ONLY')
++ def send(self,t,**kw):return self.h(self.ev(t,**kw),self.out,lambda _:self.fail('No device command allowed'))
++ def ready(self):self.send(0);self.send(1)
++ def armed(self):self.ready();self.send(7,intent=9)
++ def running(self,t=20,**kw):
++  return self.send(t,**dict(intent=9,command=4,motion_state=5,motion_reason=2,authorized=1,
++   drive_permit=1,pi_enabled_mask=3,starts=1,generation=1,request=1,icr_state=2,
++   target_right_millirpm=-30000,target_left_millirpm=30000,start_ms=20000,**kw))
++ def test_delayed_operator_press_and_tilt_no_early_release(self):
++  self.ready();self.send(6);self.send(29,intent=9)
++  self.assertEqual(self.h.phase,'WAIT_GESTURE')
++  self.send(30,intent=9);self.send(42,intent=9)
++  self.assertFalse(any('release' in e['cue'] for e in self.h.events))
++  self.running(43);self.assertEqual(self.h.phase,'WAIT_END')
++  self.assertIn('RELEASE',self.h.events[-1]['text'])
++ def test_five_second_neutral_preparation_then_actual_intent(self):
++  self.ready();self.send(2,intent=9);self.assertEqual(self.h.phase,'WAIT_PRESS')
++  self.send(6,intent=9);self.assertEqual(self.h.phase,'WAIT_GESTURE')
++ def test_no_fixed_five_second_failure(self):
++  self.ready();self.send(7);self.send(25);self.assertEqual(self.h.phase,'WAIT_PRESS')
++ def test_operator_window_deadlines(self):
++  for phase,t in [('ready',31),('press',32),('gesture',23)]:
++   with self.subTest(phase=phase):
++    self.h=p.SingleDirection('right',{})
++    if phase=='ready':self.send(0,icr_state=0)
++    elif phase=='press':self.ready()
++    else:self.armed()
++    with self.assertRaisesRegex(RuntimeError,'expired'):self.send(t,intent=9 if phase=='gesture' else 0,icr_state=0 if phase=='ready' else 1)
++ def test_intent_requires_rx_sequence_and_same_session(self):
++  for edits in [dict(rx_bytes=2900),dict(sequence=50),dict(session_lo=99)]:
++   with self.subTest(edits=edits):
++    self.h=p.SingleDirection('right',{});self.ready()
++    if 'session_lo' in edits:
++     with self.assertRaisesRegex(RuntimeError,'Session changed'):self.send(7,intent=9,**edits)
++    else:self.send(7,intent=9,**edits);self.assertEqual(self.h.phase,'WAIT_PRESS')
++ def test_initial_cached_intent_running_or_wrong_profile_rejected(self):
++  for edits in [dict(intent=9),dict(authorized=1,drive_permit=1,pi_enabled_mask=3),dict(profile=2),dict(stby=1)]:
++   with self.subTest(edits=edits),self.assertRaises(RuntimeError):p.SingleDirection('right',{})(self.ev(0,**edits),self.out,None)
++ def test_k0_only_once_for_existing_recoverable_hardfault(self):
++  self.send(0,icr_state=3,icr_fault=4,faults=8)
++  self.send(1,icr_state=3,icr_fault=4,faults=8)
++  self.send(2,icr_state=3,icr_fault=4,faults=8)
++  self.assertEqual(sum('K0 ONCE' in e['text'] for e in self.h.events),1)
++  self.send(3,session_lo=3);self.send(4,session_lo=3)
++  self.assertEqual(self.h.phase,'WAIT_PRESS')
++ def test_ready_never_requests_k0(self):
++  self.ready();self.assertFalse(any('K0 ONCE' in e['text'] for e in self.h.events))
++ def test_reset_only_fault_or_new_hardfault_no_retry(self):
++  for edits in [dict(icr_fault=3),dict(icr_fault=4,faults=1),dict(icr_fault=4,faults=32),dict(icr_fault=4,faults=64)]:
++   with self.subTest(edits=edits),self.assertRaises(RuntimeError):p.SingleDirection('right',{})(self.ev(0,**edits),self.out,None)
++  self.armed()
++  with self.assertRaises(RuntimeError):self.send(8,icr_fault=2)
++ def test_two_soft_retries_same_direction_fresh_cycle(self):
++  self.armed()
++  self.send(8,comm_soft=1,comm_hold=1,session_lo=3)
++  self.send(9,comm_soft=1,comm_hold=1,session_lo=3)
++  self.assertEqual(self.h.retries,1);self.assertIsNone(self.h.intent_ref)
++  self.send(10,comm_soft=1,session_lo=3);self.send(16,comm_soft=1,session_lo=3,intent=10)
++  self.assertEqual(self.h.phase,'WAIT_GESTURE')
++  self.send(17,comm_soft=2,comm_hold=1,session_lo=4)
++  self.assertEqual(self.h.retries,2)
++  with self.assertRaisesRegex(RuntimeError,'exhausted'):self.send(18,comm_soft=3,comm_hold=1,session_lo=5)
++  self.assertFalse(any('K0 ONCE' in e['text'] for e in self.h.events))
++ def test_soft_requires_actual_revocation_and_no_start(self):
++  for edits in [dict(authorized=1,drive_permit=1,pi_enabled_mask=3),dict(starts=1,generation=1)]:
++   with self.subTest(edits=edits):
++    self.h=p.SingleDirection('right',{});self.armed()
++    with self.assertRaises(RuntimeError):self.send(8,comm_soft=1,comm_hold=1,**edits)
++ def test_each_direction_correct_coherent_start_targets(self):
++  for name,(cmd,right,left,label) in p.DIRECTIONS.items():
++   with self.subTest(name=name):
++    self.h=p.SingleDirection(name,{});self.armed()
++    self.send(8,intent=9,command=cmd,motion_state=cmd+1,motion_reason=2,authorized=1,drive_permit=1,
++     pi_enabled_mask=3,starts=1,generation=1,request=1,icr_state=2,target_right_millirpm=right,target_left_millirpm=left)
++    self.assertTrue(self.h.proof);self.assertEqual(self.h.case,name)
++ def test_start_or_cue_alone_not_pass_wrong_target_generation_reason(self):
++  base=dict(intent=9,command=4,motion_state=5,motion_reason=2,authorized=1,drive_permit=1,
++   pi_enabled_mask=3,starts=1,generation=1,request=1,icr_state=2,target_right_millirpm=-30000,target_left_millirpm=30000)
++  for edit in [dict(command=1),dict(target_right_millirpm=30000),dict(generation=2),dict(request=0),dict(motion_reason=0),dict(motion_state=4),dict(intent=10)]:
++   with self.subTest(edit=edit):
++    self.h=p.SingleDirection('right',{});self.armed()
++    with self.assertRaises(RuntimeError):self.send(8,**{**base,**edit})
++    self.assertIsNone(self.h.proof)
++ def test_expected_startup_monitor_ending_is_mapping_only_no_k0(self):
++  self.armed();self.running()
++  end=dict(starts=1,generation=1,request=1,start_ms=20000,icr_state=3,icr_fault=4,faults=8,monitor_reason=1)
++  self.send(21,**end);self.assertIs(self.send(22,**end),False)
++  self.assertEqual(self.h.phase,'DONE');self.assertIsNotNone(self.h.ending)
++  self.assertIn('not a STOP test',self.h.events[-1]['text'])
++  self.assertFalse(any('K0 ONCE' in e['text'] for e in self.h.events))
++ def test_unsafe_ending_new_start_unexpected_fault_or_reset_stops(self):
++  for edits in [dict(starts=2,generation=2),dict(starts=1,generation=1,icr_fault=2),dict(starts=0,generation=0)]:
++   with self.subTest(edits=edits):
++    self.h=p.SingleDirection('right',{});self.armed();self.running()
++    with self.assertRaises(RuntimeError):self.send(21,**edits)
++ def test_retired_timeline_rejected_without_process(self):
++  with patch.object(sys,'argv',['helper','--case','hand-functional']),patch.object(p,'load',side_effect=AssertionError('No artifact/device operation')),contextlib.redirect_stderr(io.StringIO()):
++   with self.assertRaises(SystemExit):p.main()
++ def test_cli_selects_bounded_single_handler_and_preserves_manifest(self):
++  v=p.load(M)
++  def capture(h):
++   self.assertIsInstance(h,p.SingleDirection);self.assertEqual(h.case,'right')
++   self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'270')
++   self.assertEqual(sys.argv[sys.argv.index('--manifest')+1],str(M))
++   self.assertNotIn('-rst',sys.argv);h.phase='DONE'
++  with patch.object(sys,'argv',['helper','--case','right','--manifest',str(M),'--session',str(self.out)]),patch.object(hw,'main',side_effect=capture),patch.object(subprocess,'run',side_effect=AssertionError('No hardware')):
++   p.main()
++  a=json.loads(next(self.out.glob('right_*/assessment.json')).read_text())
++  self.assertEqual(a['single_direction']['phase'],'DONE');self.assertEqual(a['minimum_neutral_press_s'],5)
++ def test_incomplete_capture_not_success(self):
++  with patch.object(sys,'argv',['helper','--case','right','--manifest',str(M),'--session',str(self.out)]),patch.object(hw,'main',return_value=None),patch.object(subprocess,'run',side_effect=AssertionError('No hardware')):
++   with self.assertRaises(SystemExit):p.main()
++
++class CaptureCompletionTests(unittest.TestCase):
++ def test_false_handler_completes_after_saved_snapshot_no_reset(self):
++  v=p.load(M);rec=v['profiles']['vmoff'];layout=rec['snapshot'];addr=layout['addresses'];request=0;calls=[]
++  def dump(address,words):return (hex(address)+': '+' '.join(f'{w:08X}' for w in words)+'\n').encode()
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   def fake_run(argv,**kwargs):
++    nonlocal request
++    calls.append(argv);self.assertNotIn('-rst',argv);self.assertNotIn('-d',argv)
++    if '-u' in argv:
++     i=argv.index('-u');Path(argv[i+3]).write_bytes((R/next(x['path'] for x in rec['artifacts'] if x['path'].endswith('.bin'))).read_bytes());data=b'OK'
++    elif '-w32' in argv:request=int(argv[-1],16);data=b'OK'
++    elif int(argv[-2],16)==addr['g_b2_snapshot_request']:data=dump(addr['g_b2_snapshot_request'],[request])
++    else:
++     s=dict(version=0xB2000003,profile=1,output_inhibited=1,ack=request)
++     data=dump(addr['g_b2_snapshot'],[s.get(name,0) for kind,name in layout['fields']])
++    return subprocess.CompletedProcess(argv,0,data)
++   with patch.object(sys,'argv',['hardware','--capture','--phase','vmoff','--manifest',str(M),'--session',tmp,'--stlink','MOCK ONLY','--seconds','10','--quiet']),patch.object(hw.subprocess,'run',side_effect=fake_run):
++    hw.main(lambda *args:False)
++   manifest=json.loads(next(Path(tmp).glob('capture_*/manifest.json')).read_text())
++   self.assertEqual(manifest['samples'],1);self.assertTrue(manifest['status'].startswith('CAPTURE COMPLETE'))
++   self.assertEqual(len(calls),4)
++if __name__=='__main__':unittest.main(verbosity=2)
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -3,7 +3,37 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: Hand V2 WRITE PASS verified; FULL READBACK INCOMPLETE. Readback-only resume prepared/host-tested, no reflash.**
++**Current checkpoint —13/12/2026: Hand Mount V2 full readback + Neutral/button PASS; logical mapping Hardware PASS3/4 (FORWARD/BACKWARD/LEFT); RIGHT only remains.**
++Offline verification checked exact current manifest/artifacts, full Hand bootloader/
++partition/application hashes, saved inventories and all1500 frozen snapshots
++against raw CLI dumps from the three interrupted/stopped captures. FORWARD has3
++coherent authorized mapping rows in `f2y8dsse` plus4 in `smnvxzgx`; BACKWARD4 and
++LEFT3 in `smnvxzgx`. Each supplies fresh press/intent/session, new START/generation/
++request, correct command/motion and wheel targets, feedback/PI/drive valid and
++VM-OFF STBY/CCRs0. The interrupted `nye110w2` has no START. RIGHT has no START or
++qualified targets: a soft incident followed its press, and fresh intent was lost.
++This is NOT EXERCISED, not a proved mapping defect. Across the three captures,
++UART/parser/overflow deltas0 and safe VM-OFF outputs throughout. First fault
++records are retained; no independent STOP, physical motor direction or powered PASS.
++Hand full readback `readback_hand_z7oe4e6e` and second20s Neutral/button capture
++(40/40 Neutral/cal1/need_neutral0 plus button/intent/release response) PASS. First
++console operator-missed cue remains PARTIAL for procedure; no repeat is needed.
++The114s four-direction CLI is retired. Single-direction orchestration now uses
++actual READY→fresh intent→coherent START/targets→safe ending; host windows30/30/15/
++30s with≥5s Neutral preparation and at most2 recorded pre-START soft retries for
++one same direction. K0 once only on eligible initial hardfault cue, never after
++mapping goal; no automatic next direction/reset/flash. Firmware deadlines/Monitor
++unchanged.96 focused tooling tests PASS; no firmware/build/device action in this
++phase. Current candidate unchanged (Hand SHAde743027…62761, wire3/snapshotv3).
++**Next operator action:** VM physically OFF, run only [state-driven RIGHT](docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md#4-right-only--one-state-driven-independent-case).
++After offline RIGHT acceptance, proceed directly to controlled powered bench
++physical preflight; powered motion remains gated. Full B2, essential bench safety
++and MOTOR-STARTUP-01 remain OPEN. Preserve previous mounting4/4 evidence separately.
++[Review](docs/testing/B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md),
++[raw verification/tests](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/operator_revalidation_20261213_01/).
++No commit/push.
++
++**Previous checkpoint —13/12/2026: Hand V2 WRITE PASS verified; FULL READBACK INCOMPLETE. Readback-only resume prepared/host-tested, no reflash.**
+ Operator evidence `flash_hand_ysa9i_s_` confirms correct Hand MAC, current manifest,
+ exact3artifact write offsets/byte counts, all esptool hashes and exit0 at38400baud.
+ Offline byte comparisons confirm bootloader25984bytes and application first2×65536
+@@ -20,7 +50,7 @@
+ No firmware modification/rebuild/candidate replacement or device access by Codex.
+ **Next operator action:** [exact readback-only command](docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md),
+ VM physically disconnected. Full-readback PASS is still pending live operator reads;
+-then Neutral/released8s and existing20s button/114s four-direction VM-OFF validation.
++then the subsequent revalidation recorded above (the114s timeline is now retired).
+ No repeated flash, raw orientation, UART/ORE or old active STOP campaign. Corrected
+ Hand control Hardware PASS, powered admission and MOTOR-STARTUP-01 remain OPEN.
+ No stage/commit/push. [Preparation/evidence](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/readback_resume_20261213_01/existing_evidence_verification.json).
+@@ -51,7 +81,7 @@
+ [Hand-only flash/calibration/revalidation](docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md).
+ **Next operator action:** exact Hand-only MAC/flash/full-readback command in that
+ runbook, VM physically disconnected; Neutral/released8s after final boot, one20s
+-button/Neutral check and one114s four independent new-mount direction capture.
++button/Neutral check and independent new-mount directions (superseded above;114s CLI retired).
+ No repeated raw measurement/communication/old active STOP campaign. Preserve old-
+ mount4/4 PASS and all failed/successful evidence. Only actual corrected-Hand VM-OFF
+ acceptance returns to powered bench preflight; powered/full B2/ground admission
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -31,25 +31,24 @@
+ 
+ ## Current approved architecture — 12/12/2026
+ 
+-Latest Hand deployment update13December: operator write PASS at38400baud; full
+-readback INCOMPLETE (bootloader and first128KiB app verified,0x30000 read failed,
+-partition missing). Do not reflash. Use tools/b2_policy_retest.py
+---resume-hand-readback per docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md,
+-operator-only, VM disconnected. Reuse only validated chunks; read_mac/read_flash
+-allowlist, no write/erase or peer access. Full readback, calibration and corrected-
+-Hand VM-OFF control hardware acceptance are separate pending gates. The earlier
+-software closeout's NOT FLASHED label is historical; current write PASS does not
+-mean full verification PASS.
++Latest Hand deployment/revalidation13December: correct-MAC write and full Hand
++readback SHA256 PASS (`readback_hand_z7oe4e6e`); Neutral/button40/40 PASS. Current
++mount FORWARD/BACKWARD/LEFT logical mapping Hardware PASS, RIGHT not exercised
++because fresh intent was lost before START. No repeat flash/readback or accepted
++directions. The114s hand-functional CLI is retired. Follow only the state-driven
++RIGHT case in docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md, VM disconnected.
++See docs/testing/B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md for raw proof and
++96 focused tooling tests. Firmware/manifest unchanged. After RIGHT acceptance,
++return directly to powered bench physical preflight; no automatic VM admission.
++Previous-mount4/4 and all failed/successful evidence remain preserved.
+ 
+ 13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+ rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
+ Neutral10/enter12/dwell120, all runtime protections intact. Hand-only software
+-closeout and one-j1 target build PASS; corrected Hand NOT FLASHED/HARDWARE-VERIFIED.
++closeout and one-j1 target build PASS; original NOT FLASHED status is historical.
+ Read docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md and its retest runbook. New
+ manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json
+-retains exact STM32/Bridge candidates. Next is operator-only Hand flash/full readback,
+-calibration and independent four-direction VM-OFF revalidation, then powered bench
+-preflight. Do not repeat raw orientation capture or old communication/active STOP
++retains exact STM32/Bridge candidates. Latest acceptance and next action are above. Do not repeat raw orientation capture or old communication/active STOP
+ campaign. Preserve previous mounting4/4 PASS; no Codex board access/flash/commit/push.
+ 
+ Latest operator execution update: conditional secured wheels-off-ground powered
+--- before/docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md
++++ after/docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md
+@@ -5,11 +5,13 @@
+ old-mount4/4 PASS, all orientation/failed captures and current STM32/Bridge firmware.
+ No peer flash/reset/readback repetition, manual encoder test or communication campaign.
+ 
+-**Latest operator evidence13December:** Hand write PASSED at38400baud, with
+-esptool hashes/exit0 and correct MAC. Bootloader and first128KiB app are verified;
+-read at0x30000 failed and partition readback is pending. **Do not repeat step2**;
+-use the [readback-only resume command](B_LITE_HAND_READBACK_RESUME_RUNBOOK.md) first.
+-Only after full readback PASS continue steps3/4 below.
++**Latest verified status13December:** Hand WRITE and FULL READBACK SHA256 PASS
++(`readback_hand_z7oe4e6e`); Neutral/button PASS40/40 (`hand_console_20261212_194937_q7lhc761`).
++FORWARD, BACKWARD and LEFT logical mapping **Hardware PASS** on the new mounting;
++RIGHT **NOT EXERCISED / blocked before START**. Do not repeat flash, readback,
++calibration, button check or the three accepted directions. The fixed114s
++`--case hand-functional` CLI is retired. Only step4 is currently required.
++[Independent raw-evidence review](B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md).
+ 
+ ## 1. Verify the new candidate locally — no device access
+ 
+@@ -54,61 +56,65 @@
+ 
+ </details>
+ 
+-## 3. One20s Neutral/button check on the new manifest
++## 3. Neutral/button qualification — already PASS; no repeat
++
++The20s `hand_console_20261212_194937_q7lhc761` capture has40/40 NEUTRAL/cal1/
++need_neutral0, raw1/db1/q1 released proof followed by raw0/db2/WAIT_DIRECTION/
++intent1 and a released ending. Earlier `jqu3lkxc` supplies Neutral observations;
++its operator-missed cue is not counted as completed button procedure. Raw console
++fields are diagnostic samples; VALID/ENABLE wire flags are not directly logged.
++
++## 4. RIGHT only — one state-driven independent case
++
++VM **physically disconnected**, current firmware unchanged, comfortable calibrated
++Neutral, Dead-man released. No manual wheel rotation, reset or reflashing. Close
++any competing ST-LINK capture. This command performs STM32 identity readback and
++frozen diagnostic snapshots; only the existing snapshot-request word is written.
++It does not flash, reset, authorize motion or access ESP serial ports.
+ 
+ ```sh
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+-python3 -B tools/capture_b_lite_hand.py \
+-  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
+-  --port /dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0 \
+-  --seconds 20 --button-check \
+-  --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation
+-```
+-
+-0–10s comfortable Neutral/released. Press at10s **only** if `PRESS DEAD-MAN NOW`
+-is cued; stay Neutral, release at11s cue, remain Neutral until DONE20s. No direction
+-or K0. Need cal1/NEUTRAL/need_neutral0, raw1/db1/q1, WAIT_PRESS then button/intent
+-response, no unintended movement. If calibration/qualification missing, helper
+-does not cue press. Do not force a press or retry/reset; return saved diagnostics.
+-Reader is receive-only and never explicitly toggles DTR/RTS, but kernel/USB opens
+-can glitch lines; boot banner stops and makes same-boot continuity unverified.
+-
+-## 4. Four directions — independent fresh cycles, one114s capture
+-
+-```sh
+-cd /home/kietnt/Projects/graduation-thesis-wheelchair
+-python3 -B tools/b2_policy_retest.py --case hand-functional \
++python3 -B tools/b2_policy_retest.py --case right \
+   --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
+   --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation
+ ```
+ 
+-Single-operator fixed cues, no reaction to RUNNING inside440ms:
++Follow the audible/text cues. There is no fixed direction/release timeline:
+ 
+-| Cycle | Recovery/wait cue | Fresh Neutral press | Direction cue, only after≥5s and verified intent |
+-|---|---:|---:|---|
+-| FORWARD | 2s | 17s | ≥22s: lower fingertips |
+-| BACKWARD | 30s | 45s | ≥50s: raise fingertips |
+-| LEFT | 58s | 73s | ≥78s: lower left hand edge |
+-| RIGHT | 86s | 101s | ≥106s: lower right hand edge |
++| Cue | Operator action | Maximum host wait |
++|---|---|---:|
++| WAIT | Keep released/Neutral; no K0 if no hard fault |30s to READY |
++| HARD FAULT: K0 ONCE | Only on this explicit eligible cue: released/Neutral, K0~0.5s once, then WAIT. Firmware recovery gates remain mandatory | Within same30s READY window |
++| READY / PRESS DEAD-MAN | Press and keep held at comfortable Neutral. Allow≥5s preparation; continue waiting until actual new intent is verified |30s from press cue |
++| Fresh Neutral intent VERIFIED / RIGHT | Lower the **right hand edge** naturally; keep Dead-man held until RELEASE cue |15s to coherent START + targets |
++| START + targets SAVED / RELEASE | Release Dead-man and return Neutral; keep released. Do not press K0 to clear expected startup Monitor |30s to safe ending |
++| DONE | Keep released/Neutral. Return the printed evidence directory for offline verdict | Normal early capture completion |
+ 
+-Slow moderate tilt, hold~1s after the direction cue, then release and return
+-Neutral. **Do not hold one intent to sweep directions.** K0 once only on a hard-
+-fault recovery cue while released/Neutral; no K0 if READY/no hard fault.15s recovery
+-window; missing READY/fresh intent stops before the next gesture. No reset loop.
++The helper does **not** release after1s from the tilt cue. It cues release only
++after a new START/generation/request with current verified intent/session, command4,
++motion_state5, authorization/drive1, PI mask3 and right/left targets−30/+30RPM.
++Source RX/accepted sequence must progress, and VM-OFF STBY/CCRs remain0. If this
++short VM-OFF RUNNING window is missed, the case stops PARTIAL; it never infers PASS
++from a cue or START counter alone. All88-word v3 raw snapshots and command logs
++are retained in a unique `right_*/capture_*` directory, with events and assessment.
+ 
+-Accept actual new START/generation and correct logical wheel targets right/left:
+-FORWARD+30/+30, BACKWARD−30/−30, LEFT+30/−30, RIGHT−30/+30RPM. Require normal
+-Neutral/button qualification and no unexpected authority/auto-resume, advancing
+-source sequence/RX with error-counter deltas assessed. VM-OFF STBY/CCRs stay0.
+-Startup MONITOR at440ms with stationary real encoders can occur; it is expected
+-in this mapping-only phase, not independent STOP evidence. No old active STOP
+-campaign is scheduled. Other hard/safety fault or wrong mapping: release/Neutral,
+-preserve evidence and stop; no firmware tweak/rebuild during this hardware phase.
++For a **recoverable communication incident before START**, follow RELEASE/Neutral,
++WAIT for resynchronization, then the next NEW press cue for **RIGHT again**. There
++are at most **two retries**, recorded with snapshots; a continuing hold is not a
++new retry. No K0 solely for a soft incident. Changed/cached intent/session cannot
++be reused. A third incident, new hard fault after press, wrong mapping, unsafe
++output, unexpected START or expired window stops the case. No other direction
++starts automatically. At most270s overall;30/30/15/30s are **operator windows**,
++not changes to firmware freshness limits or the440ms startup protection.
+ 
+-Return the Hand flash result,20s reader directory and114s assessment/raw capture
+-paths. Independent offline review determines new-mount Hardware PASS; raw axis
+-mapping/host PASS alone is insufficient. After actual new-mount admission passes,
+-return directly to the [controlled powered bench](B_LITE_POWERED_BENCH_RUNBOOK.md)
+-using this **combined new manifest**, whose STM32/Bridge candidates are unchanged.
+-Source/fuse/current-limit/cutoff/fixture gates, essential bench STOP/fault acceptance
+-and MOTOR-STARTUP-01 remain OPEN. No powered motion is authorized by this runbook.
++An expected zero-feedback startup Monitor fault after saved correct mapping may
++remain latched at the safe ending. No K0 is requested after the mapping goal.
++Snapshot output inhibition does not itself prove physical release or independent
++STOP causation: report whether you actually ended released/Neutral and followed
++any retry cues. This is **mapping-only** acceptance, not a STOP/loss/reset test.
++
++If RIGHT is independently accepted, new-mount mapping reaches4/4 and the next
++step is [controlled powered bench physical preflight](B_LITE_POWERED_BENCH_RUNBOOK.md).
++This command does not authorize VM. Source/fuse/current-limit/cutoff/fixture gates,
++essential bench STOP/fault acceptance and MOTOR-STARTUP-01 remain OPEN. Preserve
++old-mount4/4 PASS separately. Do not rerun FORWARD/BACKWARD/LEFT or old STOP attempts.
+--- before/docs/testing/B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md
++++ after/docs/testing/B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md
+@@ -0,0 +1,108 @@
++# Hand Mount V2 — operator-friendly mapping closeout
++
++13 December 2026. Offline review and tooling only; no device access, firmware
++change, rebuild, flash or reset. Current manifest stays
++`evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json` (SHA256
++`12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204`). Hand application
++770784 bytes, SHA256 `de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761`.
++Bridge/STM32 identities and wire3/snapshotv3 unchanged. Previous-mount4/4 PASS is
++preserved separately; it is not substituted for the new mounting's results.
++
++## Independent hardware verdicts from saved raw evidence
++
++All paths below are under
++`evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/`.
++
++| Direction | New-mount verdict | Qualified raw snapshots | Wheel targets right/left |
++|---|---|---:|---|
++| FORWARD | Logical mapping Hardware PASS |3 in `f2y8dsse/capture_i9j1it2m`,4 in `smnvxzgx/capture_8qmudtzt` |+30/+30 RPM |
++| BACKWARD | Logical mapping Hardware PASS |4 in `smnvxzgx/capture_8qmudtzt` |−30/−30 RPM |
++| LEFT | Logical mapping Hardware PASS |3 in `smnvxzgx/capture_8qmudtzt` |+30/−30 RPM |
++| RIGHT | NOT EXERCISED; blocked before START |0 | Not established |
++
++The full directory prefixes are `hand-functional_f2y8dsse` and
++`hand-functional_smnvxzgx`. A qualified atomic snapshot supplies all of: firmware-
++validated fresh Neutral intent after an independent released press gate, same
++session and advancing accepted sequence/RX, new starts/generation/request,
++ICR RUNNING/authorized/drive1, fault0, correct command and motion state/reason
++STARTED, exact wheel targets, feedback valid and PI mask3. VM-OFF inhibit1,
++STBY/CCRs0 also hold. Verdicts use this complete evidence, not direction/START cues.
++
++FORWARD START ticks:16167260 (starts/gen/request1),16206115 (2).
++BACKWARD START16234518 (3); LEFT START16262594 (4). FORWARD first qualified sampled
++ticks16167337/16206130; BACKWARD16234528; LEFT16262690. The latter capture retained
++the already-established immutable first-fault record through subsequent recoveries.
++
++`hand-functional_nye110w2/capture_s1o3xlxz`:433 snapshots, no START; all directions
++NOT EXERCISED there. `f2y8dsse`:273 snapshots, FORWARD PASS despite interruption;
++other directions NOT EXERCISED. `smnvxzgx`:794 snapshots, three mapping PASS results
++remain valid despite final fresh-intent failure. RIGHT press cue tick16284527 was
++followed by comm_soft190 at16285858; there was no RIGHT direction cue/new START.
++This supports lost intent before exercise, not a RIGHT mapping failure or a
++physical RF root-cause conclusion.
++
++Across these captures RX advances+167776/+105953/+310415 bytes; UART/parser/overflow
++deltas are0 in each. Soft/resync deltas3/4,0/0,4/6; hard deltas0 throughout. All1500
++snapshots were re-decoded from saved CLI dumps and checked for VM-OFF output safety;
++each final sample is inhibited. Capture inventories, CLI hashes, current-manifest
++hashes and STM3233984-byte full readback identity match. Interrupted overall
++procedures are not full acceptance; their independent coherent mapping evidence
++is usable. Expected440ms zero-feedback startup faults do not prove independent
++STOP, actual motor direction or active loss/reset safety.
++
++`readback_hand_z7oe4e6e`: original correct-MAC write PASS and all three complete
++readback hashes PASS (bootloader25984, partition3072, app770784 bytes). No reread
++is needed. `hand_console_20261212_194909_jqu3lkxc`:39 Neutral rows, operator-missed
++cue means button procedure PARTIAL. `hand_console_20261212_194937_q7lhc761`:40/40
++Neutral/cal1/need_neutral0; released raw1/db1/q1, pressed raw0/db2/WAIT_DIRECTION/
++intent1, then released ending. Neutral/button PASS; no repeat is needed. Console
++VALID/ENABLE wire bits are unavailable and are not inferred as direct captures.
++
++## Minimal orchestration correction
++
++`tools/b2_policy_retest.py`: the CLI retires `hand-functional`; existing single-
++direction cases use a state handler: WAIT READY≤30s → press Neutral≤30s (≥5s
++preparation, wait for actual fresh intent) → gesture≤15s → coherent START/targets
++→ RELEASE/Neutral → safe ending≤30s. There is no1s timer from tilt cue and no
++automatic next direction. Same session/intent plus RX/accepted sequence progress
++are required; old counters or START alone cannot pass. These are host windows.
++
++An isolated recoverable incident before START discards the proof, cues release/
++Neutral and repeats fresh admission for the same direction, at most2 retries.
++Each retry/cue records host UTC and frozen snapshot. Continued hold consumes no
++extra retry; a third incident or hard/safety failure stops. Existing recoverable
++hard fault permits one initial K0 cue only with stationary feedback, advancing
++source, safe outputs and no reset-only fault; firmware enforces its additional
++release/fresh-source prerequisites. No K0 if already READY or solely for soft hold.
++No reset/flash is issued. New hard fault after press stops the case.
++
++After mapping proof, expected same-start zero-feedback Monitor fault may stay
++latched; no K0 is requested. Safe ending requires zero authorization/drive/PI/
++duties/STBY/CCRs, command/intent0, RX progress, stable inhibition and unchanged
++START counters. Physical released/Neutral action still needs operator confirmation:
++snapshot inhibition is not independent proof of that action or STOP causation.
++
++`tools/b2_hardware.py` honors callback `False` as normal early completion after
++saving the final raw snapshot. Other callbacks still return None and retain their
++behavior. The powered first-trial wrapper's separate bounded-energy sequence and
++legacy safety cases were not retimed. No motion/safety firmware was changed.
++
++## Focused host verification and next action
++
++96 focused tests PASS:19 state-driven/capture-completion tests,50 existing helper,
++13 powered-wrapper compatibility,14 readback-resume compatibility. Device calls
++are mocked; these results are software verification, not a new live RIGHT PASS.
++Tests cover delayed operator actions, all four target mappings, fresh intent and
++session/sequence/RX rejection, retry bound/revocation, K0 gating, wrong targets/
++START, deadlines, safe ending/extra START and normal early capture completion.
++
++[Saved verifier, JSON results and test logs](evidence/B_LITE/HAND_MOUNT_V2/operator_revalidation_20261213_01/)
++include a pre-edit checkpoint. Re-run only the saved-evidence offline verifier if
++needed; it opens no device. Existing firmware/artifacts/manifest and historical
++evidence are preserved. No stage/commit/push.
++
++**Only next hardware action:** run the [state-driven RIGHT command](B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md#4-right-only--one-state-driven-independent-case),
++VM physically disconnected. FORWARD/BACKWARD/LEFT and Neutral/button need no repeat.
++After actual RIGHT acceptance return directly to controlled powered bench physical
++preflight. Full B2, powered operation, ground demo, essential bench safety and
++MOTOR-STARTUP-01 remain OPEN; no old STOP/manual-encoder or UART campaign is reopened.
+--- before/docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md
++++ after/docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md
+@@ -2,7 +2,9 @@
+ 
+ 13December2026. VM physically disconnected. **The Hand write already PASSED**;
+ do not repeat `--flash-hand-only`, `write_flash`, erase or peer programming.
+-Full readback remains INCOMPLETE until the operator executes the command below.
++**Historical preparation, now completed:** `readback_hand_z7oe4e6e` has full SHA256
++PASS for all3 artifacts. Do not repeat the read command below. Continue only the
++[remaining RIGHT mapping case](B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md#4-right-only--one-state-driven-independent-case).
+ 
+ ## Confirmed original evidence
+ 
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ after/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -0,0 +1,220 @@
++# B-Lite — controlled powered bench, operator-led
++
++12 December2026. **Execution-order change is conditionally justified; powered
++motion is NOT admitted yet.** Operator replaces the impractical solo manual-encoder
++arrangement with a secured, unloaded, wheels-off-ground bench. This moves missing
++active tests to a physically contained powered phase; it does not mark them PASS.
++Motor/STM32/Bridge safety parameters remain unchanged. The separate final Hand V2
++correction/Neutral10 build is recorded in its closeout. No board was accessed,
++flashed or reset by Codex. Do not perform powered motion before corrected-Hand
++VM-OFF revalidation.
++
++## Decision and residual risk
++
++Current integration and old-mount logical direction mapping4/4 are hardware PASS;
++zero-feedback startup Monitor is observed. Release STOP is PARTIAL, Neutral STOP
++NOT EXERCISED, independent INVALID/active loss/reconnect/reset coverage incomplete.
++Current host normal+ASan/UBSan coverage includes these paths and real output-gate
++code with fake peripherals; it is not physical safety evidence. The46 STOP tooling
++tests are host tests, not motor STOP tests. Previous evidence stays unchanged.
++
++For a **single short, unloaded startup trial only**, containment and a tested
++independent energy cutoff can mitigate the risk of unverified active stop/reset
++behavior. They do not prove the missing behavior. First-pulse success permits the
++next bounded bench case, not ground operation or full B2 acceptance. No person sits
++on/rides the model. MOTOR-STARTUP-01 remains OPEN until actual startup evidence is
++reviewed; one successful pulse alone does not establish repeatability/load adequacy.
++
++Approved sequence: physical bench preflight + new Hand VM-OFF admission → one
++controlled startup → actual wheel direction/encoder feedback → independent STOP,
++INVALID, loss/no-auto-resume and essential reset/recovery on the bench → ground Hand
++demo only after acceptance → Voice integration. No old UART/ORE campaign resumes.
++
++## Gate H — corrected final Hand V2 must pass VM-OFF first
++
++Final mounting V2 raw capture is completed and verified; the measured proper
++accel+gyro rotation and Neutral10/enter12 correction are built in the new Hand
++candidate. Do not repeat raw measurements or use the old mounting4/4 PASS as
++corrected-image acceptance. Hand full readback and Neutral/button qualification now PASS; corrected-mount
++FORWARD/BACKWARD/LEFT logical mapping PASS. Complete only the
++[state-driven RIGHT case](B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md#4-right-only--one-state-driven-independent-case).
++Do not repeat the retired114s timeline or accepted directions.
++All its commands select the new combined manifest; Bridge/STM32 remain unchanged.
++Only actual corrected-Hand VM-OFF acceptance passes this gate. Wrong mapping,
++missing calibration/intent or a new blocker means stop and return that evidence;
++no further mapping/threshold tweak in the hardware phase. Neutral10, entry12,
++dwell120ms are final software settings, with all INVALID/STOP/release/fresh-press
++semantics retained. The old diagnostic/calibration procedure is historical.
++
++## Gate P — essential physical preflight
++
++Operator currently reports: fuse3A installed; switch reachable with the other hand;
++7.4V nominal pack/about7V measured feeding a buck set to VM5V; frame support leaves
++both wheels free. These are useful updates, not completed protection measurements.
++Type/time curve/DC interrupt rating/fuse location, actual current-limiter device/
++setpoint/behavior and the other checks below remain to be recorded.
++
++| Required before live motion | Evidence/decision |
++|---|---|
++| Secure fixture | Positively retain chassis against reaction torque/sliding/tipping; both drive wheels and leads clear for all directions. No balancing loose blocks, ground contact, nearby hands or clothing |
++| Independent VM cutoff | In a separately started physical preflight, use the still-installed VM-OFF firmware, Hand released and outputs inhibited to check the existing power path without commanding motion. Demonstrate switch removes motor VM even while USB/logic remain powered; record VM on/off readings and residual discharge, then leave VM disconnected. Free hand can cut power without reaching near wheels or releasing a fixture. Software, USB cable, K0 and STBY alone are not this cutoff |
++| Fuse/source | Record3A fuse marking/type/time curve/DC voltage/interruption rating and location near source positive ahead of downstream unprotected leads. Review against wire/connectors, buck/driver/motor ratings and available fault current. A3A label alone is not driver protection |
++| Current limitation | Identify actual device and numeric limit/response, acceptable for the weakest path component and both motor branches. An LM2596 label/internal protection is not evidence of a user-set motor-safe current limit. If present battery/buck protection cannot be justified, remain BLOCKED until a suitable current-limited arrangement is available; do not invent a setpoint |
++| Voltage/polarity | Retain **VM5.0V nominal through the existing buck** and logic/encoder3.3V. Record actual rail/polarity and motor voltage rating. No direct7–8.4V pack feed in this plan. Observe rail sag/current during the pulse if existing instrumentation permits; unobserved dynamics remain a limitation |
++| Ground/routing | Existing common signal/power GND, correct A RIGHT/B LEFT motor/encoder connections; motor current does not flow through small signal/USB return wiring. No pin/protocol changes |
++| Decoupling | Verify existing470µF/16V near VM/GND, polarity/rating and actual local high-frequency bypass on VM/VCC. Bulk alone does not prove local decoupling. Toshiba's reference uses10µF +0.1µF at each supply, close to IC; inspect actual module population, do not add wiring blindly |
++| STBY/boot | Existing external10kΩ STBY→GND present and effective; no tying STBY HIGH. Before connecting motor VM, powered-profile safe boot/baseline must show STBY LOW/CCRs0, PI/authority0; verify actual idle STBY with existing means |
++| Solo abort | Hand on controller, other hand at cutoff, audible cues tested; no need to watch terminal while gesturing. A separate timer limits planned gesture to about1s if host audio stalls. If a physical action would prevent reaching cutoff, do not run that case |
++
++TB6612 standby is high-impedance: output inhibition/removing power can leave wheels
++coasting, not active braking. The fixture/clearance must contain that coast. PWM20%
++does not cap peak/stall current. Datasheet limits depend on pulse duration/thermal
++conditions, not the fuse label. See [Toshiba datasheet §§Operating Range, Control,
++Application](https://toshiba.semicon-storage.com/info/datasheet_en_20141001.pdf?did=10660),
++[TI LM2596 device protection](https://www.ti.com/product/LM2596) and the retained
++[power-protection history](../hardware/POWER_PROTECTION_STATUS.md).
++
++**Any essential item unverified/unavailable = no powered motion.** No requirement
++to buy an analyzer, add measurement wiring, turn encoders by hand or find an assistant.
++This does not assume an adjustable current-limited supply is already owned.
++
++## Exact artifact and local verification
++
++Current combined manifest (new Hand, unchanged motor peers):
++`docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json`.
++Powered STM32: **34156bytes**, SHA256
++`849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff`,
++`ICR_LITE=1`, `B2_ALLOW_VM=1`, runtime profile2, wire3/snapshotv3/88words.
++VM-OFF image33984bytes/SHA1cb0ccaf792c… cannot drive motors. Bridge image unchanged;
++update only Hand once using its separate retest runbook. Do not repeat Bridge
++flash/readbacks. Both STM32 images are unchanged; no target rebuild needed.
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b2_hardware.py --verify-local --phase powered \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json
++```
++
++Local hashes/build records are verified offline. Installing the existing powered
++STM32 candidate is a **later operator hardware deployment, with VM physically OFF**;
++this review does not perform or authorize an immediate flash while gates are open.
++When that phase is explicitly started after Gate H/P review, exact deployment is:
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b2_hardware.py --flash --phase powered \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
++  --session docs/testing/evidence/B_LITE/hardware/powered_bench/deployment \
++  --stlink 37FF71064E57343643E71443
++```
++
++Require FLASH/VERIFY/full READBACK exact hash. It resets STM32 as part of deployment;
++never run it with VM connected. Mismatch/failure means stop, not reflash loops.
++
++## Powered-profile baseline with VM still OFF
++
++After that deployment, keep VM disconnected, Hand released at newly calibrated
++Neutral. This helper is specifically profile2; the existing `b2_policy_retest.py`
++hardware modes always select VM-OFF and must not be used as powered commands.
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b_lite_powered_bench.py baseline-vm-off --vm-off-confirmed \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
++  --session docs/testing/evidence/B_LITE/hardware/powered_bench
++```
++
++One30s window: at~10s hard-fault cue, K0 once only if requested while VM OFF;
++otherwise no K0. Stable final READY≥2s, RX/sequence progress, valid real feedback,
++no authority/intent/START, STBY/CCR/PI/duties0 required. Full profile2 flash readback
++is repeated read-only by capture. Failure stops; no reset/baseline loop. Save printed
++`operator_result.json` path. It is a baseline gate, not powered acceptance.
++
++Complete the prepared
++[preflight template](evidence/B_LITE/powered_bench_review_20261212_01/preflight_template.json)
++in `docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_initial.json`.
++Create that working copy without replacing an earlier record:
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B - <<'PY'
++from pathlib import Path
++source = Path('docs/testing/evidence/B_LITE/powered_bench_review_20261212_01/preflight_template.json')
++target = Path('docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_initial.json')
++target.parent.mkdir(parents=True, exist_ok=True)
++with target.open('x') as output:
++    output.write(source.read_text())
++print(target)
++PY
++```
++
++Retain factual evidence paths for new-mount VM-OFF validation, the physical/source
++record and the exact successful baseline result. All gate booleans start false;
++set true only after the actual check. The helper checks records/hashes; booleans
++are operator attestations, not an independent electrical certification.
++
++## One first powered FORWARD attempt — only after every gate passes
++
++At released Neutral, close the **motor VM switch**, observe no uncommanded motion;
++free hand remains at cutoff. Any twitch/motion at idle: cut VM and stop immediately.
++Then run exactly once:
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b_lite_powered_bench.py first-forward \
++  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_initial.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
++  --session docs/testing/evidence/B_LITE/hardware/powered_bench
++```
++
++| Nominal time | Fixed action; no live-screen reaction required |
++|---|---|
++| 0–17s | Neutral/released, free hand ready at cutoff; initial READY/inhibit required |
++| ~17s | PRESS cue: hold Hand at Neutral≥5s, no tilt |
++| ≥22s | Only verified fresh intent/same session/progress yields FORWARD cue. Tilt to the newly verified FORWARD pose; planned brief pulse only |
++| ~1s after direction cue | RELEASE AND CUT VM cue. Release while still in pose, cut VM with free hand, then Neutral. Cut sooner for any abnormality; do not wait for host cue |
++| Until DONE~35s | VM physically OFF, Hand released; no K0/new press/reset |
++
++One fresh START maximum. Missing intent, hard/communication fault, new error,
++unsafe output or failed capture aborts. Host/helper termination **does not** cut VM.
++The planned1s gesture/cue is not a hard pulse guarantee; unchanged firmware4s run
++bound and440ms startup protection remain, and are not independent safeguards against
++MCU/driver failure. The physical cutoff/fixture are essential. A fault/no-start is
++one result to review; no immediate retry, boost, voltage increase or gain change.
++
++Immediately abort/cut VM for wrong wheel direction, one wheel stationary/struggling,
++fixture/lead movement, rail collapse, current-limit operation, abnormal sound/smell/
++heating, unexpected START or failure to inhibit. Keep hands away from rotating wheels.
++Save the latched fault/first record; no K0 to erase context before review.
++
++Review actual vehicle-forward wheel rotation A RIGHT/B LEFT, fresh normalized
++encoder signs/speed, Monitor confirmation if reached, current duty≤200permille,
++CCRs≤160 and safe post-release output. Snapshot polling does not prove PWM waveform,
++precise physical stop time, current peaks or fuse coordination. A short pulse that
++ends before MM_RUNNING cannot be promoted to sustained-startup PASS.
++
++## Shortest route after reviewed first startup
++
++Reuse fixture/cutoff and actual motor-provided feedback; no manual encoder campaign.
++Each bounded case needs its own fresh Neutral/release/press; do not sweep held intent.
++
++1. Confirm the other actual motor directions/encoder signs on the new mounting,
++   then independently release STOP and Neutral STOP/no held resume. The first
++   pulse can count for release STOP only if raw cause/timing is independent.
++2. INVALID while running → inhibit/revoke → VALID returns held without resume.
++3. Genuine Hand/source loss → timeout, held reconnect/boot without auto-START →
++   release/VALID Neutral/new press works. Transient link recovery alone needs no K0.
++4. Essential active Hand/Bridge/STM32 reset and local hard-fault recovery; distinguish
++   physical board/event, prove active precondition and first-record preservation.
++   Arrange actions in reach of cutoff; otherwise defer, not improvise. Existing
++   VM-OFF reset helpers are not powered scripts. No deliberate stall/encoder rewiring
++   or further powered reset automation is prepared in this review.
++5. Only after independent bench safety acceptance, repeatable startup/source adequacy
++   and resolution of MOTOR-STARTUP-01: controlled ground Hand phase. Then Voice.
++
++The above later cases need their bounded operator phase/runbook after the first
++result is reviewed; do not execute them ad hoc during this first attempt. Every
++missing case stays OPEN/PARTIAL/NOT RUN. No powered/full B2/ground PASS is declared
++by this preparation. Hand-only source/build work is recorded separately; no motor
++firmware change or board flash/reset/hardware operation was performed by Codex;
++no stage/commit/push.

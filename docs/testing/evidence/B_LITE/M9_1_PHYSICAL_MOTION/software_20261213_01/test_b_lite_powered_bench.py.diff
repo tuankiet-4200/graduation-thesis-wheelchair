@@ -1,0 +1,51 @@
+--- test_b_lite_powered_bench.py.before
++++ tests/test_b_lite_powered_bench.py
+@@ -571,6 +571,7 @@
+     def moving(self,t,confirmed=False,**changes):
+         command,right,left,_=p.policy.DIRECTIONS[self.direction]
+         values=dict(command=command,target_right_millirpm=right,target_left_millirpm=left,start_ms=12000,
++                    motion_state={'backward':3,'left':4,'right':5}[self.direction],
+                     duty_right=150 if right>0 else -150,duty_left=150 if left>0 else -150)
+         if confirmed:values.update(monitor_state=2,speed_right_millirpm=15000 if right>0 else -15000,
+                                    speed_left_millirpm=15000 if left>0 else -15000)
+@@ -591,6 +592,40 @@
+                 self.assertTrue(self.report.armed);self.assertIsNone(self.c.trial.operator_report)
+                 self.report.answer=(True,True);self.assertIs(self.stopped(20),False)
+                 self.assertEqual(self.c.phase,'DONE');self.assertEqual(self.c.trial.ending['snapshot']['first_tick'],1234)
++    def test_motion_state_values_match_the_actual_C_enum(self):
++        header=(R/'firmware/stm32_controller/MotionControl/Inc/motion_controller.h').read_text()
++        values=header.split('typedef enum {',1)[1].split('} motion_state_t;',1)[0]
++        names=[n.strip() for n in values.split(',')]
++        for direction,name in [('forward','MOTION_FORWARD'),('backward','MOTION_BACKWARD'),('left','MOTION_TURN_LEFT'),('right','MOTION_TURN_RIGHT')]:
++            self.assertEqual(p.Capture('first-forward',self.image,direction=direction).motion_state,names.index(name))
++    def test_FORWARD_state_cannot_stand_in_for_other_direction_states(self):
++        for direction in ['backward','left','right']:
++            with self.subTest(direction=direction):
++                self.new(direction);self.armed()
++                with self.assertRaisesRegex(RuntimeError,'START/targets proof inconsistent'):self.moving(12,motion_state=2)
++                self.assertIsNone(self.c.trial.start_proof)
++    def test_real_saved_direction_captures_reproduce_old_bug_and_accept_correct_state(self):
++        base=R/'docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest'
++        cases=[('backward','pvh5rnxx'),('backward','yqku7blz'),('backward','weh4j1j7'),
++               ('left','u2xsbxo3'),('left','wwhp83io'),('right','cwdxoy5b')]
++        for direction,suffix in cases:
++            parent=base/('first-'+direction+'_'+suffix)
++            result=json.loads((parent/'operator_result.json').read_text())
++            rows=[json.loads(line) for line in next(parent.glob('capture_*/snapshots.jsonl')).read_text().splitlines()]
++            confirm_tick=result['state_driven']['power_on_confirmation']['snapshot']['tick']
++            for old_bug in [True,False]:
++                with self.subTest(case=parent.name,old_bug=old_bug):
++                    confirm=Confirm();capture=p.FirstForward(self.image,confirm,direction=direction,release_stop=True,report=ReleaseReport(),vm_on_window=60)
++                    if old_bug:capture.trial.motion_state=2
++                    failure=None
++                    for row in rows:
++                        if row['snapshot']['tick']==confirm_tick:confirm.confirmed=True
++                        try:capture(row,self.out,None)
++                        except RuntimeError as ex:failure=repr(ex);break
++                    if old_bug:self.assertEqual(failure,result['error'])
++                    else:
++                        self.assertIsNone(failure);self.assertIsNotNone(capture.trial.start_proof)
++                        self.assertIsNone(capture.trial.stop_proof);self.assertIsNone(capture.trial.ending)
+     def test_cue_alone_is_not_release_and_active_trial_is_bounded(self):
+         self.armed();self.moving(12);self.moving(12.3,confirmed=True)
+         self.assertTrue(self.c.release_cued);self.assertIsNone(self.c.trial.stop_proof)

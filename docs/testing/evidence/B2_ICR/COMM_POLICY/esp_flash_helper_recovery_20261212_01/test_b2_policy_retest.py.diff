@@ -1,0 +1,108 @@
+--- before/tests/test_b2_policy_retest.py
++++ tests/test_b2_policy_retest.py
+@@ -1,6 +1,6 @@
+ """Host-only operator tooling tests. No serial/ST-LINK commands executed."""
+ from pathlib import Path
+-import contextlib,io,json,sys,tempfile,unittest
++import contextlib,io,json,subprocess,sys,tempfile,unittest
+ from unittest.mock import patch
+ R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'tools'))
+ import b2_policy_retest as p
+@@ -63,4 +63,97 @@
+    h=p.Operator('baseline',self.image);out=Path(tmp)
+    h(self.ev(0),out,None);h(self.ev(10,comm_soft=1),out,None)
+    self.assertIn('no K0',h.events[-1]['text']);self.assertEqual(len([e for e in h.events if e['cue']=='recovery']),1)
++
++class FlashTests(unittest.TestCase):
++ @classmethod
++ def setUpClass(cls):cls.v=p.load()
++ def fake_esptool(self,calls,fail=None):
++  def run(cmd,**kwargs):
++   calls.append((cmd,kwargs));board=next(b for b in p.PORTS if p.PORTS[b] in cmd)
++   if fail:
++    outcome=fail(board,cmd)
++    if outcome is not None:return outcome
++   if 'read_mac' in cmd:data=('MAC: '+p.MACS[board]+'\n').encode()
++   else:data=b'fixture success\n'
++   if 'read_flash' in cmd:
++    offset=cmd[cmd.index('read_flash')+1];files={Path(x['path']).name:x for x in self.v['esp_builds'][board]['artifacts']}
++    args=json.loads((R/files['flasher_args.json']['path']).read_text())
++    source=R/files[args['flash_files'][offset].replace('/','__')]['path']
++    Path(cmd[-1]).write_bytes(source.read_bytes())
++   return subprocess.CompletedProcess(cmd,0,data)
++  return run
++ def invoke(self,session,args,runner):
++  with patch.object(sys,'argv',['b2_policy_retest','--session',str(session),*args]),patch.object(p,'load',return_value=self.v),patch.object(p.subprocess,'run',side_effect=runner),patch.object(p.hw,'main',side_effect=AssertionError('No STM32 access')),contextlib.redirect_stdout(io.StringIO()):p.main()
++ def result(self,session):return json.loads(next(session.glob('flash*/result.json')).read_text())
++ def test_exact_esp_only_low_baud_command_no_stm32(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   session=Path(tmp);calls=[];self.invoke(session,['--flash-esp-only','--esp-baud','57600','--esp-timeout','300'],self.fake_esptool(calls))
++   self.assertEqual(len(calls),10)
++   for cmd,kw in calls:self.assertEqual(cmd[cmd.index('--baud')+1],'57600');self.assertEqual(kw['timeout'],300)
++   result=self.result(session);self.assertEqual(result['completed_esp'],['hand','bridge']);self.assertEqual(result['mode'],'flash-esp-only');self.assertIn('PASS',result['status'])
++   self.assertEqual(result['previous_stm32_flash']['sha256'],hw.sha(p.STM32_FLASH/'manifest.json'))
++   self.assertFalse(list(session.rglob('stm32_readback.bin')))
++   self.assertEqual(len(list(session.rglob('*_readback.bin'))),6)
++   for cmd,_ in calls:
++    if 'write_flash' in cmd:
++     board=next(b for b in p.PORTS if p.PORTS[b] in cmd);files={Path(x['path']).name:x for x in self.v['esp_builds'][board]['artifacts']};args=json.loads((R/files['flasher_args.json']['path']).read_text())
++     expected=['write_flash',*args['write_flash_args']]
++     for offset,file in sorted(args['flash_files'].items(),key=lambda x:int(x[0],16)):expected += [offset,str(R/files[file.replace('/','__')]['path'])]
++     self.assertEqual(cmd[cmd.index('write_flash'):],expected)
++ def test_flash_all_keeps_stm32_step_and_defaults(self):
++  with tempfile.TemporaryDirectory() as tmp,patch.object(p.hw,'main') as stm,patch.object(p.subprocess,'run',side_effect=self.fake_esptool(calls:=[])),patch.object(p,'load',return_value=self.v),patch.object(sys,'argv',['b2_policy_retest','--session',tmp,'--flash-all']),contextlib.redirect_stdout(io.StringIO()):
++   p.main();stm.assert_called_once();self.assertEqual(self.result(Path(tmp))['mode'],'flash-all')
++   for cmd,kw in calls:self.assertEqual(cmd[cmd.index('--baud')+1],'460800');self.assertEqual(kw['timeout'],120)
++ def test_wrong_mac_stops_before_write(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[]
++   def wrong(board,cmd):return subprocess.CompletedProcess(cmd,0,b'MAC: 00:00:00:00:00:00\n')
++   with self.assertRaisesRegex(AssertionError,'Wrong ESP board'):self.invoke(Path(tmp),['--flash-esp-only'],self.fake_esptool(calls,wrong))
++   self.assertEqual(len(calls),1);self.assertEqual(self.result(Path(tmp))['completed_esp'],[]);self.assertTrue(list(Path(tmp).rglob('hand_0.txt')))
++ def test_timeout_preserves_partial_stdout_and_stops(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[]
++   def timeout(board,cmd):raise subprocess.TimeoutExpired(cmd,300,output=b'partial serial output')
++   with self.assertRaisesRegex(RuntimeError,'124'):self.invoke(Path(tmp),['--flash-esp-only','--esp-timeout','300'],self.fake_esptool(calls,timeout))
++   self.assertEqual(len(calls),1);self.assertEqual(next(Path(tmp).rglob('hand_0.txt')).read_bytes(),b'partial serial output')
++   rec=json.loads(next(Path(tmp).rglob('hand_flash.json')).read_text())[0];self.assertEqual(rec['exit_code'],124);self.assertEqual(rec['timeout_s'],300);self.assertIn('FAIL',self.result(Path(tmp))['status'])
++ def test_partial_bridge_failure_retains_hand_readbacks(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[]
++   def fail(board,cmd):
++    if board=='bridge' and 'write_flash' in cmd:return subprocess.CompletedProcess(cmd,2,b'chip stopped responding')
++   with self.assertRaisesRegex(RuntimeError,'bridge command failed'):self.invoke(Path(tmp),['--flash-esp-only'],self.fake_esptool(calls,fail))
++   self.assertEqual(len(calls),7);self.assertEqual(self.result(Path(tmp))['completed_esp'],['hand']);self.assertEqual(len(list(Path(tmp).rglob('hand_*_readback.bin'))),3);self.assertTrue(list(Path(tmp).rglob('bridge_1.txt')))
++ def test_readback_mismatch_stops_before_bridge(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[]
++   def corrupt(board,cmd):
++    if 'read_flash' in cmd:
++     Path(cmd[-1]).write_bytes(b'corrupt');return subprocess.CompletedProcess(cmd,0,b'read done')
++   with self.assertRaisesRegex(AssertionError,'Readback mismatch'):self.invoke(Path(tmp),['--flash-esp-only'],self.fake_esptool(calls,corrupt))
++   self.assertEqual(len(calls),3);self.assertEqual(next(Path(tmp).rglob('*_readback.bin')).read_bytes(),b'corrupt');self.assertEqual(self.result(Path(tmp))['completed_esp'],[])
++ def test_launch_error_or_interrupt_logs_and_stops(self):
++  for error,code in [(OSError('fixture launch failure'),127),(KeyboardInterrupt(),130)]:
++   with self.subTest(code=code),tempfile.TemporaryDirectory() as tmp:
++    calls=[]
++    def fail(board,cmd):raise error
++    with self.assertRaisesRegex(RuntimeError,str(code)):self.invoke(Path(tmp),['--flash-esp-only'],self.fake_esptool(calls,fail))
++    self.assertEqual(len(calls),1);self.assertEqual(json.loads(next(Path(tmp).rglob('hand_flash.json')).read_text())[0]['exit_code'],code);self.assertIn('FAIL',self.result(Path(tmp))['status'])
++ def test_invalid_arguments_and_exclusive_modes_no_device(self):
++  for args in [['--flash-esp-only','--esp-baud','0'],['--flash-esp-only','--esp-timeout','-1'],['--flash-esp-only','--esp-timeout','nan'],['--flash-esp-only','--flash-all']]:
++   with self.subTest(args=args),patch.object(sys,'argv',['b2_policy_retest',*args]),patch.object(p,'load',side_effect=AssertionError('No load after invalid args')),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')),contextlib.redirect_stderr(io.StringIO()):
++    with self.assertRaises(SystemExit) as ex:p.main()
++    self.assertEqual(ex.exception.code,2)
++ def test_candidate_validation_precedes_flash(self):
++  with patch.object(sys,'argv',['b2_policy_retest','--flash-esp-only']),patch.object(p,'load',side_effect=AssertionError('hash mismatch')),patch.object(p.subprocess,'run') as run:
++   with self.assertRaisesRegex(AssertionError,'hash mismatch'):p.main()
++   run.assert_not_called()
++ def test_prior_stm32_evidence_verified_offline(self):
++  with patch.object(p.subprocess,'run',side_effect=AssertionError('No device')):ref=p.previous_stm32_flash(self.v)
++  self.assertEqual(ref['firmware_identity']['bytes'],33636)
++ def test_prior_candidate_mismatch_stops_without_esp(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   session=Path(tmp)/'session';prior=Path(tmp)/'prior';prior.mkdir();saved=json.loads((p.STM32_FLASH/'manifest.json').read_text());saved['started_manifest_sha256']='wrong';(prior/'manifest.json').write_text(json.dumps(saved));calls=[]
++   with patch.object(p,'STM32_FLASH',prior),self.assertRaisesRegex(AssertionError,'Prior STM32 candidate differs'):self.invoke(session,['--flash-esp-only'],self.fake_esptool(calls))
++   self.assertFalse(calls);self.assertIn('FAIL',self.result(session)['status'])
+ if __name__=='__main__':unittest.main(verbosity=2)

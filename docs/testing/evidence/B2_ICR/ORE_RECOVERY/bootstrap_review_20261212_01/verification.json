@@ -1,0 +1,96 @@
+{
+  "status": "OFFLINE RAW/HASH/LAYOUT VERIFICATION PASS",
+  "manifest_sha256": "2106cc3e3d56ff3820992c45a54ac6d3597babcf080a4daf8226ef49ecb147dd",
+  "evidence": "docs/testing/evidence/B2_ICR/hardware/ore_recovery_retest/rx_state_HZejaO",
+  "raw_reads": 9,
+  "SR": [
+    208,
+    208
+  ],
+  "BRR_CR1_CR2_CR3": [
+    139,
+    8364,
+    0,
+    1
+  ],
+  "HAL": {
+    "RxState": 34,
+    "ErrorCode": 0,
+    "RxXferCount": 1,
+    "Instance": 1073759232,
+    "gState": 32
+  },
+  "delta": {
+    "tick": 294,
+    "loops": 814,
+    "rx_bytes": 0,
+    "uart_errors": 0,
+    "runtime.accepted": 0,
+    "runtime.rejected": 0
+  },
+  "head_tail": [
+    49,
+    49
+  ],
+  "rx_error": 0,
+  "tx_busy": 0,
+  "NVIC_enabled": true,
+  "NVIC_pending": false,
+  "latest_packet": {
+    "type": 3,
+    "type_name": "ICR_STOP",
+    "source": 1,
+    "logical_source": "ICR_HAND",
+    "bridge": 0,
+    "session": 0
+  },
+  "correction": "source1 is HAND, not BRIDGE2; physical UART forwarding provenance is not independently measured",
+  "runtime_context_before": {
+    "publication": 6281197,
+    "tick": 1139978,
+    "loops": 3140599,
+    "rx_bytes": 49,
+    "uart_errors": 1,
+    "parse_errors": 0,
+    "recoveries": 0,
+    "runtime.session": 13604964736193593928,
+    "runtime.bridge": 0,
+    "runtime.hand": 0,
+    "runtime.have_rx": 0,
+    "runtime.released": 0,
+    "runtime.accepted": 0,
+    "runtime.rejected": 0,
+    "runtime.seq": 0,
+    "last_packet.type": 3,
+    "last_packet.source": 1,
+    "last_packet.bridge": 0,
+    "last_packet.session": 0
+  },
+  "runtime_context_after": {
+    "publication": 6282826,
+    "tick": 1140272,
+    "loops": 3141413,
+    "rx_bytes": 49,
+    "uart_errors": 1,
+    "parse_errors": 0,
+    "recoveries": 0,
+    "runtime.session": 13604964736193593928,
+    "runtime.bridge": 0,
+    "runtime.hand": 0,
+    "runtime.have_rx": 0,
+    "runtime.released": 0,
+    "runtime.accepted": 0,
+    "runtime.rejected": 0,
+    "runtime.seq": 0,
+    "last_packet.type": 3,
+    "last_packet.source": 1,
+    "last_packet.bridge": 0,
+    "last_packet.session": 0
+  },
+  "limitations": [
+    "Live non-atomic: first publication odd, second even; matching stable context does not create an atomic event trace.",
+    "Receive appears armed and error-free at sampled instants; future valid-byte servicing is not yet verified.",
+    "No Bridge rf_hold/fault/TX-state or on-wire waveform in this observation."
+  ],
+  "hardware_access": false
+}

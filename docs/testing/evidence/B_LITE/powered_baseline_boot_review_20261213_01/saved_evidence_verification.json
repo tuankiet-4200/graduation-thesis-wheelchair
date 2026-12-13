@@ -1,0 +1,46 @@
+{
+  "mode": "OFFLINE saved-evidence verification; replay is HOST ONLY, not a new hardware capture",
+  "candidate_manifest_sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204",
+  "powered_identity": {
+    "bytes": 34156,
+    "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+  },
+  "deployment": "FLASH/VERIFY/FULL READBACK PASS",
+  "baseline_samples": 234,
+  "delta": {
+    "tick": 30399,
+    "rx_bytes": 22099,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0,
+    "starts": 0,
+    "generation": 0,
+    "recoveries": 0,
+    "comm_soft": 0,
+    "comm_hard": 0,
+    "comm_resyncs": 0
+  },
+  "RX_bytes_per_second": 726.9647027862759,
+  "exact_enums": {
+    "ICR_FAULT": 3,
+    "ICR_TRANSPORT": 2,
+    "ICR_LINK_FAULT_packet_type": 5,
+    "comm_hard": "counter of newly latched TRANSPORT from any caller; not a reason enum"
+  },
+  "source_progress_eligible_samples": 0,
+  "current_helper_replay": {
+    "error": "WAIT_READY operator window expired: RELEASE and CUT/KEEP VM OFF",
+    "K0_cues": 0,
+    "baseline_pass": false
+  },
+  "confirmed": [
+    "Profile2 exact34156-byte identity matches deployment and capture.",
+    "RX byte service progresses; no new UART/parser/overflow errors in the capture.",
+    "No accepted Hand sequence progress or communication resync; fresh-source prerequisites are not evidenced.",
+    "No START/recovery/authority/output; existing hard latch retained.",
+    "Session stays fixed: the separately reproduced initial-session tooling anchor defect did not cause this episode."
+  ],
+  "ranked_explanation": "Retained Bridge hard flag is a strong source-supported hypothesis: hard flag suppresses commands, emits LINK_FAULT every200ms and HELLO every100ms;49-byte frames predict735B/s versus observed726.96B/s. Actual packet types/Bridge FIRST_FAULT were not captured, so original trigger and unique root cause remain unproven.",
+  "minimal_operator_action": "VM physically OFF, Hand/K0 released at verified Neutral; ONE EN/RESET on Bridge UART-to-STM32 board only, then ONE existing powered-profile VM-OFF baseline. K0 once only if fresh-source cue appears; no reflash/reset loop or motion.",
+  "powered_motion": "BLOCKED until baseline + physical preflight pass"
+}

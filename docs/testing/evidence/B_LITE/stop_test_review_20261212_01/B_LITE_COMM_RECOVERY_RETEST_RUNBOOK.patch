@@ -1,0 +1,26 @@
+--- before/docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md
++++ docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md
+@@ -1,4 +1,17 @@
+ # B-Lite communication recovery — operator retest
++
++**Active continuation —12 December2026:** four-direction logical mapping is
++Hardware PASS4/4. Both STOP attempts were Monitor-preempted; do not repeat the old
++solo0.3s sequence below. [Independent review](B_LITE_STOP_HARDWARE_LIMITATION_REVIEW.md)
++and [current guarded STOP/safety runbook](B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md)
++supersede all timing/next-action instructions below. Next action is to arrange
++feasible actual encoder feedback/assistance with VM disconnected; no capture/reset
++now. Helper preparation is at least5s with verified fresh intent before direction.
++No firmware change/rebuild/flash; preserve all existing mapping/evidence/gates.
++
++<details>
++<summary>Historical preparation and earlier operator steps — retained, not current execution instructions</summary>
++
+ 
+ **Current next gate:** [one Hand recalibration at the actual intended Neutral](B_LITE_HAND_POSE_RESOLUTION.md),
+ then verify actual Hand Neutral/release qualification. Raw console identified a
+@@ -189,3 +202,5 @@
+ release/Neutral, preserve evidence and stop. No powered/ground validation until all
+ mandatory VM-OFF safety gates and physical power prerequisites pass.
+ MOTOR-STARTUP-01 remains OPEN. No software edits during the hardware phase.
++
++</details>

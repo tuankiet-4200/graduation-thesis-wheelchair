@@ -1,0 +1,16 @@
+--- b_lite_powered_bench_before.py
++++ tools/b_lite_powered_bench.py
+@@ -443,8 +443,13 @@
+     try:
+         if a.mode=='direction-stop':
+             print('PRE-BRIEF '+a.direction.upper()+': VM OFF; stable READY (K0 only if cued). Enable VM/Enter within60s. At PRESS hold Neutral; WAIT for verified intent. At direction cue tilt naturally within15s. After about1s actual rotation RELEASE BUTTON, keep pose and VM ON until STOP SAVED/CUT POWER cue; never wait for a screen snapshot. Cut immediately for abnormal behavior or continued motion after release. Then Neutral; with VM OFF report two observations. One direction only; no retry.',flush=True)
++            print('STARTUP IDENTITY: keep VM OFF. One full read-only identity check, up to30s. WAIT/VM cues require successful identity and live snapshots; no reset/retry.',flush=True)
+         sys.argv=['b2_hardware','--capture','--phase','powered','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink,'--seconds','300' if a.mode=='direction-stop' else '50' if a.mode=='idle-vm-on' else '35' if a.mode=='baseline-vm-off' else '240' if a.mode=='vm-on-check' else '180','--interval','0.05','--quiet']
+         sys.argv+=['--allow-fault','1','2','4'] # Handler aborts on any powered fault, never K0/retry.
++        if a.mode=='direction-stop':
++            # No VM/press cue is possible until this read-only identity gate and
++            # the first live snapshots succeed. Never extend active CLI waits.
++            sys.argv+=['--startup-vm-off-confirmed']
+         hw.main(observer)
+         if a.mode=='baseline-vm-off' and not observer.baseline_pass():raise RuntimeError('No final stable2s READY/source progress; VM remains OFF')
+         if a.mode in ['first-forward','direction-stop'] and observer.phase!='DONE':raise RuntimeError('Trial incomplete; CUT VM; no hardware PASS')

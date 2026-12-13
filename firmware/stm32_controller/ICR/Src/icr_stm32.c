@@ -1,5 +1,8 @@
 #include "icr_stm32.h"
 #include "momentary_button.h"
+#if STM32_ICR_MOTION
+#include "icr_motion_hw.h"
+#endif
 static UART_HandleTypeDef *port;
 extern RNG_HandleTypeDef hrng;
 extern void MX_RNG_Init(void);
@@ -12,13 +15,61 @@ typedef struct { uint32_t at;uint8_t byte; } rx_entry_t;
 static rx_entry_t ring[256];
 static volatile uint16_t head,tail;
 static volatile bool rx_error,tx_busy;
+#if ICR_LITE
+static volatile bool rx_hard_error;
+static bool rx_repair_failed;
+static void rx_fault(uint32_t now)
+{
+    if(rx_hard_error || rx_repair_failed)icr_fault(&runtime,ICR_TRANSPORT);
+    else icr_comm_interrupt(&runtime,now);
+}
+static void mark_rx_error(bool hard)
+{if(hard)rx_hard_error=true;rx_error=true;}
+#endif
 static uint8_t rx_byte,tx_frame[ICR_FRAME_SIZE];
 static uint32_t status_at,last_step;
 volatile icr_stm32_status_t g_icr_stm32;
+#if STM32_ICR_MOTION
+#if B2_ALLOW_VM
+#if ICR_LITE
+const char g_icr_build[]="B_LITE_POWERED_BOUNDED_WIRE3";
+#else
+const char g_icr_build[]="ICR_B2_POWERED_BOUNDED";
+#endif
+#else
+#if ICR_LITE
+const char g_icr_build[]="B_LITE_VM_OFF_WIRE3";
+#else
+const char g_icr_build[]="ICR_B2_VM_OFF";
+#endif
+#endif
+#else
 const char g_icr_build[]="ICR_B1_COMMUNICATION_OUTPUT_INHIBITED";
+#endif
 static uint32_t lock(void) { uint32_t p=__get_PRIMASK();__disable_irq();__DMB();return p; }
 static void unlock(uint32_t p) { __DMB();__set_PRIMASK(p); }
-static void inhibit(void) { HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET); }
+static void inhibit(void)
+{
+#if STM32_ICR_MOTION
+    icr_motion_hw_restrict(&runtime,HAL_GetTick());
+#else
+    HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET);
+#endif
+}
+#if STM32_ICR_MOTION
+bool icr_stm32_motion_guard(uint32_t now)
+{
+    icr_tick(&runtime,now);
+    if(rx_error) {
+#if ICR_LITE
+        rx_fault(now);
+#else
+        icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+    }
+    return runtime.authorized && !runtime.fault && runtime.state==ICR_RUNNING;
+}
+#endif
 void icr_stm32_init(UART_HandleTypeDef *uart)
 {
     port=uart;
@@ -31,36 +82,107 @@ void icr_stm32_init(UART_HandleTypeDef *uart)
     if(HAL_RNG_GenerateRandomNumber(&hrng,&a)==HAL_OK && HAL_RNG_GenerateRandomNumber(&hrng,&b)==HAL_OK)
         seed=((uint64_t)a<<32)|b;
     icr_init(&runtime,seed);
+#if STM32_ICR_MOTION
+    icr_motion_hw_init(&runtime);
+#endif
     g_icr_stm32.build=g_icr_build;
+#if ICR_LITE
+    rx_hard_error=false;rx_repair_failed=false;
+    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK)mark_rx_error(true);
+#else
     if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+#endif
     last_step=HAL_GetTick();status_at=last_step-ICR_STATUS_MS;
 }
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
 {
     if(uart!=port) return;
-    if(port->ErrorCode!=HAL_UART_ERROR_NONE) { rx_error=true;return; }
+    if(port->ErrorCode!=HAL_UART_ERROR_NONE) {
+#if ICR_LITE
+        mark_rx_error((port->ErrorCode&~(HAL_UART_ERROR_PE|HAL_UART_ERROR_NE|HAL_UART_ERROR_FE|HAL_UART_ERROR_ORE))!=0);
+#else
+        rx_error=true;
+#endif
+        return;
+    }
     uint16_t next=(uint16_t)((head+1u)&255u);
-    if(next==tail) { ++g_icr_stm32.overflows;rx_error=true;return; }
+    if(next==tail) {
+        ++g_icr_stm32.overflows;
+#if ICR_LITE
+        mark_rx_error(true);
+#else
+        rx_error=true;
+#endif
+        return;
+    }
     ring[head]=(rx_entry_t){.at=HAL_GetTick(),.byte=rx_byte};__DMB();head=next;
-    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) {
+#if ICR_LITE
+        mark_rx_error(true);
+#else
+        rx_error=true;
+#endif
+    }
 }
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
-{ if(uart==port) { ++g_icr_stm32.uart_errors;rx_error=true; } }
+{
+    if(uart==port) {
+        ++g_icr_stm32.uart_errors;
+#if ICR_LITE
+        uint32_t line_errors=HAL_UART_ERROR_PE|HAL_UART_ERROR_NE|HAL_UART_ERROR_FE|HAL_UART_ERROR_ORE;
+        mark_rx_error(!port->ErrorCode || (port->ErrorCode&~line_errors)!=0);
+#else
+        rx_error=true;
+#endif
+    }
+}
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) { if(uart==port) tx_busy=false; }
 static void repair(void)
 {
-    icr_fault(&runtime,ICR_TRANSPORT);
+#if ICR_LITE
+    rx_fault(HAL_GetTick());inhibit();
+    if(rx_repair_failed)return; /* One bounded repair; failure needs explicit repair/reset. */
+#else
+    icr_fault(&runtime,ICR_TRANSPORT);inhibit();
+#endif
     /* RX abort/rearm is main-only; TX status may finish independently. */
     HAL_NVIC_DisableIRQ(USART2_IRQn);
-    (void)HAL_UART_AbortReceive(port);
-    uint32_t mask=lock();tail=head;rx_error=false;parser=(icr_parser_t){0};unlock(mask);
-    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+    HAL_StatusTypeDef aborted=HAL_UART_AbortReceive(port);
+    /* F407 error flags need SR then DR even when RXNE=0. Abort alone does not
+     * clear them. Discard this DR value and all queued/partial input before
+     * re-arming; none of it may become an application command. */
+    __HAL_UART_CLEAR_OREFLAG(port);
+    uint32_t mask=lock();tail=head;rx_error=true;parser=(icr_parser_t){0};unlock(mask);
+    bool restored=aborted==HAL_OK && HAL_UART_Receive_IT(port,&rx_byte,1)==HAL_OK;
+    if(restored) {
+        rx_error=false;
+#if ICR_LITE
+        rx_hard_error=false;
+#endif
+    }
+#if ICR_LITE
+    else {rx_repair_failed=true;rx_hard_error=true;icr_fault(&runtime,ICR_TRANSPORT);inhibit();}
+#endif
     HAL_NVIC_EnableIRQ(USART2_IRQn);
+}
+static void frame_error(int result)
+{
+    uint32_t now=HAL_GetTick();
+    ++g_icr_stm32.parse_errors;
+    g_icr_stm32.parse_reason=0u-(uint32_t)result;g_icr_stm32.parse_ms=now;
+    icr_frame_error(&runtime,result,now);inhibit();
 }
 void icr_stm32_step(void)
 {
     inhibit();
-    if((uint32_t)(HAL_GetTick()-last_step)>ICR_QUEUE_MS) icr_fault(&runtime,ICR_TRANSPORT);
+    if((uint32_t)(HAL_GetTick()-last_step)>ICR_QUEUE_MS) {
+#if ICR_LITE
+        icr_comm_interrupt(&runtime,HAL_GetTick());
+        uint32_t mask=lock();tail=head;parser=(icr_parser_t){0};unlock(mask);
+#else
+        icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+    }
     last_step=HAL_GetTick();icr_tick(&runtime,last_step);
     if(rx_error) repair();
     unsigned count=0;
@@ -69,27 +191,55 @@ void icr_stm32_step(void)
         uint32_t mask=lock();have=tail!=head;
         if(have) { entry=ring[tail];tail=(uint16_t)((tail+1u)&255u); }unlock(mask);
         if(!have) break;
-        icr_tick(&runtime,HAL_GetTick());
-        if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);break; }
-        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);continue; }
+        icr_tick(&runtime,HAL_GetTick());inhibit();
+        if(rx_error) {
+#if ICR_LITE
+            rx_fault(HAL_GetTick());
+#else
+            icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+            inhibit();break;
+        }
+        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) {
+#if ICR_LITE
+            icr_comm_interrupt(&runtime,HAL_GetTick());parser=(icr_parser_t){0};
+#else
+            icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+            inhibit();continue;
+        }
         icr_packet_t p;int result=icr_parse(&parser,entry.byte,entry.at,&p);
-        if(result<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
+        if(result<0) frame_error(result);
         if(result>0) { g_icr_stm32.last_packet=p;(void)icr_receive(&runtime,&p,HAL_GetTick()); }
+        inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
     }
     /* Expire against wall clock only when no already-timestamped bytes await.
      * This is a parser timeout check, never a condition for accepting frames. */
     uint32_t mask=lock();bool empty=head==tail;unlock(mask);
-    if(empty && icr_expire(&parser,HAL_GetTick())<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
+    if(empty) { int result=icr_expire(&parser,HAL_GetTick());if(result<0) frame_error(result); }
+    #if STM32_ICR_MOTION
+    icr_motion_hw_step(&runtime,HAL_GetTick());
+#endif
     mb_event_t edge=mb_poll(&recovery,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,HAL_GetTick());
+    #if STM32_ICR_MOTION
+    if(icr_motion_hw_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
+#else
     if(icr_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
+#endif
     icr_tick(&runtime,HAL_GetTick());
-    if(rx_error) icr_fault(&runtime,ICR_TRANSPORT);
-    inhibit(); /* B1 sink: logical authorization only; no motor/PI interface linked. */
+    if(rx_error) {
+#if ICR_LITE
+        rx_fault(HAL_GetTick());
+#else
+        icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+    }
+    inhibit(); /* Final restriction before STATUS; B1 remains permanently inhibited. */
     if(!tx_busy && (uint32_t)(HAL_GetTick()-status_at)>=ICR_STATUS_MS) {
         icr_packet_t status=icr_status(&runtime,HAL_GetTick());size_t n=icr_frame(&status,tx_frame);
         if(n) {
             tx_busy=true;
-            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT); }
+            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit(); }
         }
         status_at=HAL_GetTick();
     }
@@ -97,10 +247,16 @@ void icr_stm32_step(void)
     g_icr_stm32.runtime=runtime;g_icr_stm32.tick=HAL_GetTick();++g_icr_stm32.loops;
     g_icr_stm32.rx_bytes+=count;if(count>g_icr_stm32.max_slice) g_icr_stm32.max_slice=count;
     __DMB();++g_icr_stm32.publication;
+#if STM32_ICR_MOTION
+    icr_motion_hw_publish((const icr_stm32_status_t *)&g_icr_stm32);
+#endif
 }
 
 void icr_stm32_fatal(void)
 {
+#if STM32_ICR_MOTION
+    icr_motion_hw_fatal(&runtime);
+#endif
     __HAL_RCC_GPIOD_CLK_ENABLE();inhibit();
     GPIO_InitTypeDef gpio={.Pin=GPIO_PIN_2,.Mode=GPIO_MODE_OUTPUT_PP,.Pull=GPIO_NOPULL,.Speed=GPIO_SPEED_FREQ_LOW};
     HAL_GPIO_Init(GPIOD,&gpio);inhibit();icr_fault(&runtime,ICR_TRANSPORT);

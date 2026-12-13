@@ -1,0 +1,98 @@
+{
+  "kind": "TERMINAL_ONLY_FIRSTFORWARD_DIRECTION_CONTINUATION",
+  "created_utc": "2026-12-13T08:53:48.643945+00:00",
+  "Implemented": true,
+  "Host-tested": true,
+  "Hardware-verified": false,
+  "firmware_manifest": "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+  "firmware_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "unchanged_firmware_source_count": 192,
+  "new_firmware_build_flash_access": false,
+  "current_classes": [
+    "Capture",
+    "TerminalConfirm",
+    "IdleVMOn",
+    "FirstForward"
+  ],
+  "audio_dependency": false,
+  "identity_verification": "Full readback SHA256 mandatory; unchanged30s VM-OFF startup and5s snapshot budgets; no timeout increase",
+  "next": "Restore ST-LINK USB once VM OFF, then first-backward; persistent native USB error means stop, no retry/identity bypass",
+  "focused_tests": 95,
+  "source_sha256": {
+    "tools/b_lite_powered_bench.py": "462e214796efc193eda6f2aadac5a327e2f9631bc35e2eeb4dc21622ebf4340d",
+    "tools/b2_hardware.py": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73",
+    "tests/test_b_lite_powered_bench.py": "6c5d3383ab27cf590e82cbb4e685eed93e66603e2ad0836c00f45c5702be9171",
+    "tests/test_b2_hardware_deadlines.py": "00d7958fcb670b5e7b3b8f1827a419becfc5352699d749748da49571805f2ffc",
+    "docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md": "761fe60f9480ec4cc3cdabcdec54406929d8ceb5704b21936186b6453faac8dc"
+  },
+  "files": {
+    "test_b2_hardware_deadlines.py.diff": {
+      "bytes": 6777,
+      "sha256": "895e6abfbba98d39a5afee82d7ab355fcd9466c7c0b905af3c47db8e5fc253df"
+    },
+    "test_results.json": {
+      "bytes": 781,
+      "sha256": "f69270248151eb61a6d2ddc9bb8776cdf1a67b2fee028314126fbbf78ee72f1b"
+    },
+    "b2_hardware.py.before": {
+      "bytes": 10536,
+      "sha256": "e8c052ba1876bcc4003b35000bbb3b91924843fd8ba2dab141d4cc66f0044b06"
+    },
+    "before.json": {
+      "bytes": 26236,
+      "sha256": "7a3b60e0c73f204834b058654f4e4e6ba7ddfb66d844f87c6fe54e549d6232e2"
+    },
+    "test_b2_hardware_deadlines.py.after": {
+      "bytes": 7835,
+      "sha256": "00d7958fcb670b5e7b3b8f1827a419becfc5352699d749748da49571805f2ffc"
+    },
+    "b_lite_powered_bench.py.diff": {
+      "bytes": 29008,
+      "sha256": "369e13785bf7e8e598638a39de12d21305095e7f8ddf41dc47b4e8efdac517a8"
+    },
+    "b2_hardware.py.diff": {
+      "bytes": 1737,
+      "sha256": "4d95f8ecb7a15b0c9dbcee6449f68bdb093817f1e09b3a8494b833c227f8cfae"
+    },
+    "b_lite_powered_bench.py.before": {
+      "bytes": 45081,
+      "sha256": "afe320b097908eff5bceafee08e8f7362e32648bb921acc3665e028faccc474c"
+    },
+    "test_b2_hardware_deadlines.py.before": {
+      "bytes": 7552,
+      "sha256": "b8d738528b5fa2e7ac472ad1970557532c5e5bf37bfa670a588b4cc24f22201c"
+    },
+    "B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md.before": {
+      "bytes": 9693,
+      "sha256": "07d8d78a2e68a198e53c1cfebedfae5051fb855899d29db21edcb9aed783ed03"
+    },
+    "verification.json": {
+      "bytes": 1161,
+      "sha256": "4dffd1d278f32522aade6438a28d541c02bbef967ec7e1fa647977eee32290f9"
+    },
+    "test_b_lite_powered_bench.py.diff": {
+      "bytes": 9588,
+      "sha256": "d630ff29033dc8e48140c141d81568ddc43416b92d9b17579f36a06a72b31a76"
+    },
+    "test_b_lite_powered_bench.py.before": {
+      "bytes": 57722,
+      "sha256": "56487208ed18491c19308d844bb9b7b762efd15892390009518ccad35a6c9158"
+    },
+    "test_b_lite_powered_bench.py.after": {
+      "bytes": 57841,
+      "sha256": "6c5d3383ab27cf590e82cbb4e685eed93e66603e2ad0836c00f45c5702be9171"
+    },
+    "local_preflight.log": {
+      "bytes": 90,
+      "sha256": "e2a0c68f672515eaa577d695d173b1027898e39e5c708ae280914b9dc6cae2f7"
+    },
+    "b2_hardware.py.after": {
+      "bytes": 10933,
+      "sha256": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73"
+    },
+    "b_lite_powered_bench.py.after": {
+      "bytes": 40387,
+      "sha256": "462e214796efc193eda6f2aadac5a327e2f9631bc35e2eeb4dc21622ebf4340d"
+    }
+  }
+}

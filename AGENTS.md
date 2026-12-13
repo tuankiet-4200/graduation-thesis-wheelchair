@@ -1,6 +1,16 @@
 
 # Codex Instructions — Graduation Thesis
 
+Latest13December operator checkpoint: M9.1 B-Lite physical Hand motor motion4/4
+and independent Dead-man release STOP are accepted only for the secured unloaded
+bench. Current manifest is B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01.
+Read PROJECT_STATUS and docs/testing/M9_1_HAND_BENCH_CHECKPOINT.md first. Active
+communication loss remains PENDING/DEFERRED; ground, standalone, full B2 and
+MOTOR-STARTUP-01 are not accepted. User authorizes this local checkpoint commit
+and annotated m9.1-hand-bench-verified tag only, no push. Stop before M9.2 Voice
+implementation. Older pending-hardware/next-action statements below are historical
+where superseded by this checkpoint and the latest operator-confirmed evidence.
+
 ## 1. Project Context
 
 Project: STM32F407-based wheelchair model controlled by
@@ -15,14 +25,106 @@ Main components:
 - PC: future voice recognition using Whisper/whisper.cpp.
 
 B1 has operator-accepted Conditional Hardware PASS — Core Hand Control (VM-OFF).
-Next is B2 Hand Motor Integration — SOFTWARE-ONLY; not implemented by closeout.
+B2 targeted Motion Fault Correction has Hardware Retest PASS for bounded FORWARD/
+VM-OFF: expected zero-feedback startup440ms, first cause preserved, no unexpected
+B2_MOTION reproduced. Full B2 hardware acceptance/powered safety remain OPEN.
+Read docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md for historical scope.
+The approved B-Lite pivot supersedes its next-action schedule; follow
+docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md for the new candidate. Preserve
+historical latched-fault/first-record evidence. Recurring
+post-flash UART/session synchronization limitation B2-UART-SYNC-01 remains OPEN.
 B1 motor output remains permanently inhibited; no full B1/powered safety PASS. Historical motor/encoder bench
 results remain valid only within their recorded scope.
 
 Read PROJECT_STATUS.md for the latest confirmed status.
 Do not assume that planned features are implemented.
 
-## Current approved architecture — 11/12/2026
+## Current approved architecture — 12/12/2026
+
+Latest approved implementation13December supersedes the review-only next action:
+Bridge FRAME/PARITY/BREAK/DATA_BREAK recovery Implemented/Host-tested/Bridge-built
+757728 bytes SHA212efe88…7c2.35 Bridge cases × normal/sanitizer,8 unchanged STM32
+gate executions and122 tooling tests PASS. Exact Hand/STM32 retained; no source/
+protocol/deadline/Monitor/PI changes there. Read B_LITE_BRIDGE_UART_RECOVERY_CLOSEOUT
+and B_LITE_BRIDGE_UART_RECOVERY_RETEST_RUNBOOK in docs/testing. Next: operator VM
+OFF flash-bridge-only/MAC/full readback, then one live recovery→VM ON→FORWARD capture.
+No Hand/milestone retest, additional helper/reset campaign or Codex board access.
+New Bridge not flashed/Hardware-verified; original physical trigger unresolved;
+hard latches/fresh press remain mandatory. Full B2/MOTOR-STARTUP-01 OPEN.
+
+Latest13December overrides the idle-test next action below: stable-VM idle FAILED
+at first snapshot, TRANSPORT2/seq0 with STM32 UART/parser/overflow0. Stop helper/
+power/reset loops. Read docs/testing/B_LITE_VM_STABLE_BOOT_FAILURE_REVIEW.md.
+Existing host tests reproduce one UART_FRAME_ERR→Bridge hard latch/report blockade;
+unique physical cause remains unconfirmed. Next proposed action is software-only
+Bridge recoverable line-event handling with STOP/discard/fresh resync; retain true
+hard latches, all deadlines/guards and release/Neutral/new press. Not implemented
+or built in this review; no new hardware command, helper or firmware deployment.
+Preserve Hand4/4/evidence; powered motion/full B2/MOTOR-STARTUP-01 remain BLOCKED/OPEN.
+
+Current13December next action supersedes the switch-check paragraph below:
+OUT+ checks j6vuk1qt/zlpwh9aw failed (soft session renewal, fault0, no observed
+STM32 reset). Follow docs/testing/B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md only:
+retain all USB/TB VCC before VM, restart Bridge EN once then STM32 RESET/NRST once
+after VM settles, run idle-vm-on --vm-on-confirmed. No K0/motion.
+65 focused tooling tests PASS; hardware pending; no firmware/manifest change.
+No old OFF→ON/--then-forward retry, Hand retest, build/flash or Codex device access.
+Review idle evidence before any direct stable-VM first pulse; full B2 remains OPEN.
+
+Latest13December: operator moved VM switch IN+→OUT+ of LM2596; fuse3A near battery
+positive and GND/caps retained. Post-change voltage checks reported satisfactory,
+no new numeric readings given. Record updated; communication outcome pending.
+Run only docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md: vm-on-check starts
+VM OFF,60s switch/Enter window,10s released/no-motion observation; explicit
+--then-forward permits immediate fresh-press FORWARD only after CHECK PASS in SAME
+capture. No Hand/milestone retests, extra baseline, manual resets, build/reflash.
+53 focused host tooling tests PASS; no new hardware PASS. Runtime limits and scoped
+source acceptance/unknowns unchanged. Failed check: cut VM/stop, no retry loop.
+No Codex board access/reset/commit/push; full B2/MOTOR-STARTUP-01 remain OPEN.
+
+13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
+Neutral10/enter12/dwell120, all runtime protections intact. Hand-only software
+closeout and one-j1 target build PASS; original NOT FLASHED status is historical.
+Read docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md and its retest runbook. New
+manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json
+retains exact STM32/Bridge candidates. Latest acceptance and next action are above. Do not repeat raw orientation capture or old communication/active STOP
+campaign. Preserve previous mounting4/4 PASS; no Codex board access/flash/commit/push.
+
+Latest operator execution update: conditional secured wheels-off-ground powered
+bench may precede incomplete active VM-OFF STOP/loss/reset cases. Stop the solo
+manual-encoder/assistant arrangement. Read docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md.
+Final Hand mounting correction is built; corrected-image control must first be
+revalidated VM-OFF before powered admission. Physical fuse/source/current limit/cutoff,
+fixture/decoupling/STBY and powered-profile VM-OFF safe baseline are essential.
+Powered motion is NOT admitted until these pass. Deferred tests remain OPEN and
+must pass on bench before ground/full acceptance; MOTOR-STARTUP-01 OPEN. This
+changes execution order only, with all runtime protections and old evidence intact.
+
+Operator approved B-Lite (Simplified ICR) on develop. Read docs/architecture/B_LITE.md,
+docs/protocols/B_LITE.md and PROJECT_STATUS.md. Hand publishes current state without
+binding/motor permission; Bridge is a latest-report gateway; STM32 retains final
+authority, freshness, boot/session proof and fresh release/Neutral/press. Wire3
+uses the retained codec/layout with explicit incompatible-version rejection;
+legacy wire2 remains selectable with ICR_LITE=0. Snapshot v3 remains 88 words.
+Current policy: recoverable framing/source expiry/peer interruption and successfully
+repaired PE/NE/FE/ORE revoke motion and automatically restore communication only
+after fresh validated source. No K0 solely for transient communication; release/
+VALID Neutral/new press remains mandatory. Hard motor/encoder/startup/capacity/
+schema/integrity/unrecoverable driver/LINK_FAULT never auto-clear. Failed UART
+abort/re-arm is bounded to one attempt and needs explicit repair/reset. Retain the
+already-verified Bridge image; the final Hand V2 manifest supersedes the older
+Hand image for its operator deployment. Retain the historical policy candidate. Read
+docs/testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md; no old hard-fault downgrade.
+Stop the old bootstrap/RF-hold diagnostic campaign: no analyzer, extra measurement
+wiring, controlled Bridge reset or repeated baseline investigation. Hardware is
+operator-led after software closeout. Physical UART cause is unresolved, not fixed
+by an architecture claim. All mandatory VM-OFF/powered gates remain in force.
+Preserve all M1–M8/B1/B2 work, candidates and failures; follow
+docs/testing/EVIDENCE_RETENTION.md. No deletion/move/untracking/commit/push without
+explicit approval. No timeout/pin/gain/monitor changes. MOTOR-STARTUP-01 OPEN.
+
+### Retained ICR transition context — 11/12/2026
 
 Integrated Control Runtime (ICR), Option B, is the active architecture on
 `develop`. `feature/demo-runtime` preserves the pre-transition M9 checkpoint;
@@ -162,8 +264,11 @@ Do not claim physical safety based only on simulation.
 ## 10. Current Hardware Limitations
 
 Motor/encoder hardware has historical bench integration results documented
-in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path;
-B1 does not activate PWM/STBY. Do not generalize bench results to the model.
+in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path; B1 does not activate PWM/STBY.
+B2 now has a software integration adapter and distinct VM-OFF/powered build profiles,
+with a targeted corrected FORWARD VM-OFF retest PASS; other B2 cases remain pending.
+VM-OFF holds STBY LOW/CCR0. Do not generalize
+bench or host results to the model.
 
 Allowed:
 - Mock commands.

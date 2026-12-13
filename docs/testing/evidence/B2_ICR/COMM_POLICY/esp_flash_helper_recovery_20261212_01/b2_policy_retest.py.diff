@@ -1,0 +1,97 @@
+--- before/tools/b2_policy_retest.py
++++ tools/b2_policy_retest.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+ """Operator-only production-candidate VM-OFF retest. --verify-local is device-free.
+ No corrupted bytes or encoder values are injected. No hardware mode is run by Codex.
+-Explicit --flash-all programs boards; explicit --case stm32-reset requests one reset.
++Explicit --flash-all programs all boards; --flash-esp-only skips STM32 entirely.
++Explicit --case stm32-reset requests one reset.
+ Other cases NEVER reset a board automatically. Evidence and independent verdicts retained.
+ """
+ from pathlib import Path
+@@ -12,6 +13,7 @@
+ ROOT_SESSION=R/'docs/testing/evidence/B2_ICR/hardware/comm_policy_retest'
+ PORTS={'hand':'/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0','bridge':'/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0'}
+ MACS={'hand':'38:18:2b:2e:e9:d4','bridge':'38:3e:51:cb:11:dc'}
++STM32_FLASH=ROOT_SESSION/'flash_7p9a8k1u/flash_qfdz19rl'
+ 
+ def load(path=M):
+  v=json.loads(path.read_text());assert v['profiles']['vmoff']['snapshot']['version']==0xB2000003
+@@ -77,16 +79,37 @@
+    if case=='stm32-reset' and t>=10 and not self.reset_done:raise RuntimeError('Early RUNNING reset window not observed; PARTIAL, no reset/retry')
+   self.previous=s
+ 
+-def flash_esp(board,port,v,out):
++def positive_int(text):
++ value=int(text)
++ if value<=0:raise argparse.ArgumentTypeError('Must be a positive integer')
++ return value
++
++def previous_stm32_flash(v):
++ """Offline reference only; this never connects to or verifies a live board."""
++ path=STM32_FLASH/'manifest.json';saved=json.loads(path.read_text())
++ image=next(x for x in v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin'))
++ assert saved['status']=='FLASH/VERIFY/READBACK PASS' and saved['mode']=='flash' and saved['phase']=='vmoff','Prior STM32 flash did not pass'
++ assert saved['started_manifest_sha256']==hw.sha(M),'Prior STM32 candidate differs'
++ assert saved['firmware_identity']=={k:image[k] for k in ('bytes','sha256')},'Prior STM32 image differs'
++ for name,rec in saved['files'].items():
++  file=STM32_FLASH/name
++  assert file.stat().st_size==rec['bytes'] and hw.sha(file)==rec['sha256'],'Prior STM32 evidence changed: '+name
++ assert saved['files']['stm32_readback.bin']==saved['firmware_identity'],'Prior STM32 readback differs'
++ return {'manifest':str(path.relative_to(R)),'sha256':hw.sha(path),'firmware_identity':saved['firmware_identity'],'scope':'Prior flash/readback only; STM32 NOT accessed or reprogrammed in this ESP-only session. Combined hardware acceptance requires both sessions and subsequent baseline.'}
++
++def flash_esp(board,port,v,out,baud=460800,timeout=120):
+  rec=v['esp_builds'][board];files={Path(x['path']).name:x for x in rec['artifacts']};args=json.loads((R/files['flasher_args.json']['path']).read_text());logs=[]
+  def run(tail):
+-  cmd=['bash','-c','source "$1/export.sh" >/dev/null && shift && exec python -m esptool "$@"','b2-policy-operator',str(Path.home()/'esp/esp-idf'),'--chip','esp32','--port',port,'--baud','460800',*map(str,tail)]
+-  at=datetime.datetime.now(datetime.timezone.utc).isoformat()
++  cmd=['bash','-c','source "$1/export.sh" >/dev/null && shift && exec python -m esptool "$@"','b2-policy-operator',str(Path.home()/'esp/esp-idf'),'--chip','esp32','--port',port,'--baud',str(baud),*map(str,tail)]
++  at=datetime.datetime.now(datetime.timezone.utc).isoformat();started=time.monotonic()
+   try:
+-   p=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120);data=p.stdout;code=p.returncode
++   p=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout);data=p.stdout;code=p.returncode
+   except subprocess.TimeoutExpired as ex:data=ex.output or b'';code=124
+-  log=out/f'{board}_{len(logs)}.txt';log.write_bytes(data);logs.append({'argv':cmd,'at_utc':at,'exit_code':code,'log':log.name,'sha256':hw.sha(log)})
+-  (out/(board+'_flash.json')).write_text(json.dumps(logs,indent=2)+'\n');assert code==0,log
++  except OSError as ex:data=str(ex).encode();code=127
++  except KeyboardInterrupt:data=b'Interrupted by operator\n';code=130
++  log=out/f'{board}_{len(logs)}.txt';log.write_bytes(data);logs.append({'argv':cmd,'at_utc':at,'elapsed_s':time.monotonic()-started,'timeout_s':timeout,'exit_code':code,'log':log.name,'sha256':hw.sha(log)})
++  (out/(board+'_flash.json')).write_text(json.dumps(logs,indent=2)+'\n')
++  if code:raise RuntimeError(f'ESP {board} command failed ({code}); stop. Evidence: {log}')
+   return data.decode(errors='replace')
+  observed=re.search(r'MAC:\s*([0-9a-fA-F:]{17})',run(['read_mac']));assert observed and observed[1].lower()==MACS[board],'Wrong ESP board; not flashed'
+  assert set(map(lambda x:int(x,16),args['flash_files']))=={0x1000,0x8000,0x10000}
+@@ -99,20 +122,25 @@
+  print(board+' flash/MAC/full readbacks PASS',flush=True)
+ 
+ def main():
+- ap=argparse.ArgumentParser(description=__doc__);mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--verify-local',action='store_true');mode.add_argument('--flash-all',action='store_true');mode.add_argument('--case',choices=['baseline','right','stops','loss','bridge-reset','stm32-reset'])
++ ap=argparse.ArgumentParser(description=__doc__);mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--verify-local',action='store_true');mode.add_argument('--flash-all',action='store_true');mode.add_argument('--flash-esp-only',action='store_true',help='Flash Hand/Bridge only; reference the preserved STM32 flash evidence, no STM32 access');mode.add_argument('--case',choices=['baseline','right','stops','loss','bridge-reset','stm32-reset'])
++ ap.add_argument('--esp-baud',type=positive_int,default=460800,help='ESP esptool baud for MAC/write/readback (default: 460800)')
++ ap.add_argument('--esp-timeout',type=positive_int,default=120,help='Positive bounded seconds per ESP subprocess (default: 120)')
+  ap.add_argument('--session',type=Path,default=ROOT_SESSION);ap.add_argument('--stlink',default='37FF71064E57343643E71443');ap.add_argument('--hand-port',default=PORTS['hand']);ap.add_argument('--bridge-port',default=PORTS['bridge']);ap.add_argument('--active-fixture-confirmed',action='store_true');a=ap.parse_args();v=load()
+  if a.verify_local:print('PASS exact candidate hashes/configs; VM-OFF v3/88 words, production candidates only; no device access.');return
+  if a.case in ['loss','bridge-reset'] and not a.active_fixture_confirmed:ap.error('Real sustained feedback/action arrangement must be confirmed; otherwise keep active case NOT RUN')
+  a.session.mkdir(parents=True,exist_ok=True)
+- if a.flash_all:
+-  out=Path(tempfile.mkdtemp(prefix='flash_',dir=a.session));old=sys.argv;flash_status='INCOMPLETE'
++ if a.flash_all or a.flash_esp_only:
++  out=Path(tempfile.mkdtemp(prefix='flash_esp_' if a.flash_esp_only else 'flash_',dir=a.session));old=sys.argv;flash_status='INCOMPLETE';reference=None;completed=[];started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+   try:
+-   sys.argv=['b2_hardware','--flash','--phase','vmoff','--manifest',str(M),'--session',str(out),'--stlink',a.stlink];hw.main()
+-   for board,port in [('hand',a.hand_port),('bridge',a.bridge_port)]:flash_esp(board,port,v,out)
+-   flash_status='FLASH AND FULL READBACK PASS'
++   if a.flash_esp_only:reference=previous_stm32_flash(v)
++   else:
++    sys.argv=['b2_hardware','--flash','--phase','vmoff','--manifest',str(M),'--session',str(out),'--stlink',a.stlink];hw.main()
++   for board,port in [('hand',a.hand_port),('bridge',a.bridge_port)]:
++    flash_esp(board,port,v,out,a.esp_baud,a.esp_timeout);completed.append(board)
++   flash_status='ESP FLASH AND FULL READBACK PASS' if a.flash_esp_only else 'FLASH AND FULL READBACK PASS'
+   except BaseException as ex:flash_status='FAIL: '+str(ex);raise
+   finally:
+-   sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','manifest_sha256':hw.sha(M)},indent=2)+'\n')
++   sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','mode':'flash-esp-only' if a.flash_esp_only else 'flash-all','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hw.sha(M),'esp_baud':a.esp_baud,'esp_timeout_s':a.esp_timeout,'completed_esp':completed,'previous_stm32_flash':reference},indent=2)+'\n')
+   print('Release/Neutral, allow Hand calibration6s; next baseline. Evidence:',out);return
+  secs={'baseline':90,'right':25,'stops':40,'loss':55,'bridge-reset':50,'stm32-reset':45}[a.case]
+  print('VM OFF. Single fixed cue sequence; no continuous terminal monitoring. Start released/Neutral. End released/Neutral.',flush=True)

@@ -1,0 +1,144 @@
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -4,8 +4,10 @@
+ motion is NOT admitted yet.** Operator replaces the impractical solo manual-encoder
+ arrangement with a secured, unloaded, wheels-off-ground bench. This moves missing
+ active tests to a physically contained powered phase; it does not mark them PASS.
+-No firmware/safety parameters change. No board was accessed/flashed/reset for this
+-review. Do not perform powered motion while the Hand mounting remains unfinished.
++Motor/STM32/Bridge safety parameters remain unchanged. The separate final Hand V2
++correction/Neutral10 build is recorded in its closeout. No board was accessed,
++flashed or reset by Codex. Do not perform powered motion before corrected-Hand
++VM-OFF revalidation.
+ 
+ ## Decision and residual risk
+ 
+@@ -28,54 +30,19 @@
+ INVALID, loss/no-auto-resume and essential reset/recovery on the bench → ground Hand
+ demo only after acceptance → Voice integration. No old UART/ORE campaign resumes.
+ 
+-## Gate H — finished Hand mounting first, VM physically disconnected
+-
+-Update13December2026: final rigid assembly V2 is now confirmed: upside-down MPU,
+-connector row toward fingers, VCC left/INT right viewed from above, with an extra
+-approximately90° in-plane turn from the preceding description. Do not use the old
+-VCC-toward-wrist assumption. Actual axis permutation/signs are still unmeasured.
+-**First run the44s released-only [raw orientation procedure](B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md)
+-without reset/recalibration or firmware changes.** Only after measured mapping
+-verification and any justified single Hand-only correction proceed below.
+-Preserve old-mount4/4 PASS under that identity; it does not transfer automatically.
+-The compiled `mapping=VERIFIED` flag is a historical configuration flag, not proof
+-of the new physical mounting. If Hand binary changes, use its new manifest for
+-later console/functional/deployment commands; the old manifest below is not the
+-identity of an as-yet-unbuilt Hand candidate.
+-
+-After final mounting, use existing operator-led calibration at the actual worn
+-Neutral, still/released8s, then this existing console command:
+-
+-```sh
+-cd /home/kietnt/Projects/graduation-thesis-wheelchair
+-python3 -B tools/capture_b_lite_hand.py \
+-  --port /dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0 \
+-  --seconds 20 --button-check \
+-  --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2
+-```
+-
+-Require cal1, NEUTRAL, need_neutral0, valid sensor/pose, released raw1/db1/q1 and
+-new press qualification/intent. Observe the existing reader's port-open/reset
+-limitation; VM remains OFF. Do not run it during a powered trial.
+-
+-Revalidate **all four new-mount directions** with independent fresh cycles:
+-
+-```sh
+-cd /home/kietnt/Projects/graduation-thesis-wheelchair
+-python3 -B tools/b2_policy_retest.py --case hand-functional \
+-  --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json \
+-  --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_20261213_v2
+-```
+-
+-This114s VM-OFF helper has ≥5s Neutral press/fresh-intent gates. Release/Neutral
+-between directions. Startup440ms may fault with stationary encoders; retain that
+-scope. Wrong sign, INVALID/POSE or absent intent blocks powered admission; stop for
+-a separate mounting/mapping decision. Do not force VALID or infer a sensor defect.
+-Current effective config is Neutral±6°, enter12°, dwell120ms. Proposed±10° is
+-**not implemented**: with enter12° it leaves only2° separation and affects diagonal/
+-hysteresis behavior. Any later approved change requires focused review/tests,
+-a new Hand artifact/manifest and VM-OFF revalidation. No thresholds/mapping change
+-is part of this task.
++## Gate H — corrected final Hand V2 must pass VM-OFF first
++
++Final mounting V2 raw capture is completed and verified; the measured proper
++accel+gyro rotation and Neutral10/enter12 correction are built in the new Hand
++candidate. Do not repeat raw measurements or use the old mounting4/4 PASS as
++corrected-image acceptance. First perform the single [Hand-only deployment,
++8s calibration,20s button check and114s independent four directions](B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md).
++All its commands select the new combined manifest; Bridge/STM32 remain unchanged.
++Only actual corrected-Hand VM-OFF acceptance passes this gate. Wrong mapping,
++missing calibration/intent or a new blocker means stop and return that evidence;
++no further mapping/threshold tweak in the hardware phase. Neutral10, entry12,
++dwell120ms are final software settings, with all INVALID/STOP/release/fresh-press
++semantics retained. The old diagnostic/calibration procedure is historical.
+ 
+ ## Gate P — essential physical preflight
+ 
+@@ -111,18 +78,19 @@
+ 
+ ## Exact artifact and local verification
+ 
+-Current manifest (unchanged):
+-`docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json`.
++Current combined manifest (new Hand, unchanged motor peers):
++`docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json`.
+ Powered STM32: **34156bytes**, SHA256
+ `849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff`,
+ `ICR_LITE=1`, `B2_ALLOW_VM=1`, runtime profile2, wire3/snapshotv3/88words.
+-VM-OFF image33984bytes/SHA1cb0ccaf792c… cannot drive motors. ESP images unchanged;
+-do not repeat ESP flash/readbacks. No target rebuild needed.
++VM-OFF image33984bytes/SHA1cb0ccaf792c… cannot drive motors. Bridge image unchanged;
++update only Hand once using its separate retest runbook. Do not repeat Bridge
++flash/readbacks. Both STM32 images are unchanged; no target rebuild needed.
+ 
+ ```sh
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+ python3 -B tools/b2_hardware.py --verify-local --phase powered \
+-  --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json
+ ```
+ 
+ Local hashes/build records are verified offline. Installing the existing powered
+@@ -133,7 +101,7 @@
+ ```sh
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+ python3 -B tools/b2_hardware.py --flash --phase powered \
+-  --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
+   --session docs/testing/evidence/B_LITE/hardware/powered_bench/deployment \
+   --stlink 37FF71064E57343643E71443
+ ```
+@@ -150,7 +118,7 @@
+ ```sh
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+ python3 -B tools/b_lite_powered_bench.py baseline-vm-off --vm-off-confirmed \
+-  --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
+   --session docs/testing/evidence/B_LITE/hardware/powered_bench
+ ```
+ 
+@@ -193,7 +161,7 @@
+ cd /home/kietnt/Projects/graduation-thesis-wheelchair
+ python3 -B tools/b_lite_powered_bench.py first-forward \
+   --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_initial.json \
+-  --manifest docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
+   --session docs/testing/evidence/B_LITE/hardware/powered_bench
+ ```
+ 
+@@ -245,5 +213,6 @@
+ The above later cases need their bounded operator phase/runbook after the first
+ result is reviewed; do not execute them ad hoc during this first attempt. Every
+ missing case stays OPEN/PARTIAL/NOT RUN. No powered/full B2/ground PASS is declared
+-by this preparation. No firmware change/build/flash/reset/hardware operation was
+-performed by Codex; no stage/commit/push.
++by this preparation. Hand-only source/build work is recorded separately; no motor
++firmware change or board flash/reset/hardware operation was performed by Codex;
++no stage/commit/push.

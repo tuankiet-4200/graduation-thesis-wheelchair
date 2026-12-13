@@ -1,0 +1,33 @@
+--- before/tests/test_b2_policy_retest.py
++++ tests/test_b2_policy_retest.py
+@@ -244,6 +244,30 @@
+  def invoke(self,session,args,runner):
+   with patch.object(sys,'argv',['b2_policy_retest','--session',str(session),*args]),patch.object(p,'load',return_value=self.v),patch.object(p.subprocess,'run',side_effect=runner),patch.object(p.hw,'main',side_effect=AssertionError('No STM32 access')),contextlib.redirect_stdout(io.StringIO()):p.main()
+  def result(self,session):return json.loads(next(session.glob('flash*/result.json')).read_text())
++ def test_hand_only_explicit_manifest_no_STM32_or_Bridge(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[];self.invoke(Path(tmp),['--flash-hand-only','--manifest',str(p.M),'--esp-baud','57600','--esp-timeout','300'],self.fake_esptool(calls))
++   self.assertEqual(len(calls),5);self.assertTrue(all(p.PORTS['hand'] in cmd and p.PORTS['bridge'] not in cmd for cmd,_ in calls))
++   saved=self.result(Path(tmp));self.assertEqual(saved['mode'],'flash-hand-only');self.assertEqual(saved['completed_esp'],['hand']);self.assertIsNone(saved['previous_stm32_flash']);self.assertIn('not a new live verification',saved['retained_peers']['scope'])
++   self.assertFalse(list(Path(tmp).rglob('bridge_*')));self.assertFalse(list(Path(tmp).rglob('stm32*')))
++ def test_hand_only_requires_manifest_before_device(self):
++  with patch.object(sys,'argv',['helper','--flash-hand-only']),patch.object(p,'load',side_effect=AssertionError('No load')),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')),contextlib.redirect_stderr(io.StringIO()):
++   with self.assertRaises(SystemExit) as ex:p.main()
++   self.assertEqual(ex.exception.code,2)
++ def test_retained_parent_peer_changes_rejected(self):
++  for peer in ['STM32','Bridge']:
++   v=json.loads(json.dumps(self.v));v['retained_peers']={'parent_manifest':str(p.M),'parent_manifest_sha256':hw.sha(p.M)}
++   if peer=='STM32':v['profiles']['vmoff']['changed_fixture']=True
++   else:v['esp_builds']['bridge']['changed_fixture']=True
++   with self.subTest(peer=peer),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')):
++    with self.assertRaisesRegex(AssertionError,peer+' candidate'):p.retained_peers(v)
++ def test_hand_only_partial_failure_preserves_evidence(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[]
++   def fail(board,cmd):
++    if 'write_flash' in cmd:return subprocess.CompletedProcess(cmd,2,b'HOST FIXTURE failure')
++   with self.assertRaisesRegex(RuntimeError,'hand command failed'):self.invoke(Path(tmp),['--flash-hand-only','--manifest',str(p.M)],self.fake_esptool(calls,fail))
++   self.assertEqual(len(calls),2);self.assertEqual(self.result(Path(tmp))['completed_esp'],[]);self.assertTrue(list(Path(tmp).rglob('hand_1.txt')))
+  def test_exact_esp_only_low_baud_command_no_stm32(self):
+   with tempfile.TemporaryDirectory() as tmp:
+    session=Path(tmp);calls=[];self.invoke(session,['--flash-esp-only','--esp-baud','57600','--esp-timeout','300'],self.fake_esptool(calls))

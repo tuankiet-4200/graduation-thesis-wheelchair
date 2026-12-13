@@ -1,0 +1,26 @@
+{
+  "observed_execution": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_b_lite_powered_bench.py",
+      "-q"
+    ],
+    "exit_code": 0,
+    "tests": 91,
+    "elapsed_s": 0.965
+  },
+  "regressions": [
+    "Correct actual C enum values for four Motion states",
+    "Reject FORWARD state for backward/left/right even with matching targets",
+    "Six original saved traces reproduce old failure and accept corrected START; no invented Monitor/STOP ending"
+  ],
+  "hardware_audio_access": false,
+  "firmware_build": false
+}

@@ -1,0 +1,17 @@
+--- task-start/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -9,12 +9,12 @@
+ | Internal stage | Scope / current verification |
+ |---|---|
+ | B1 Communication & Safety | **Conditional Hardware PASS — Core Hand Control (VM-OFF)**; original FAIL/BLOCKED and limitations retained in separate decision record |
+-| B2 Hand Motor Integration | Policy C Implemented/Host-tested/Target-built (4 targets, serial-j1); Hardware NOT VERIFIED. FWD correction/BACKWARD/LEFT mapping prior PASS retained; next candidate VM-OFF RIGHT/independent STOP/loss/reconnect/active reset gates. Physical communication cause and MOTOR-STARTUP-01 OPEN; powered validation BLOCKED |
++| B2 Hand Motor Integration | Persistent ORE repair Implemented/Host-tested/Target-built (2 STM32 targets, serial-j1; ESP images retained). Corrected STM32 Hardware NOT VERIFIED. Prior v3 flash/readbacks PASS but baselines blocked; ORE1/RXNE0 register evidence corroborates recovery loop, original trigger unknown. Next STM32-only VM-OFF flash/RX/READY gate, then RIGHT/independent STOP/loss/active resets. Full B2/powered gates and MOTOR-STARTUP-01 OPEN |
+ | B3 Voice Integration | Existing PC/Whisper, English, Wi-Fi/UDP,10s confirmation, exclusive HAND/VOICE, STOP/timeout |
+ | B4 Obstacle & System Integration | Real VL53L0X acquisition, preserved M8 cores, faults, integrated model |
+ | B5 Final Demo & Closeout | Functional demonstration, measured experiments/evidence, technical documentation and thesis |
+ 
+-[Policy C software closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md), [candidate retest](../testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md), [historical diagnostic closeout/policy proposal](../testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md), [closed diagnostic runbook](../testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md), [communication blocker investigation](../testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md),
++[ORE correction closeout](../testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md), [current STM32-only retest](../testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md), [Policy C software closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md), [functional action schedules](../testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md), [historical diagnostic closeout/policy proposal](../testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md), [closed diagnostic runbook](../testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md), [communication blocker investigation](../testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md),
+ [B2 targeted hardware closeout](../testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md), [remaining VM-OFF runbook](../testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md).
+ [B2 software integration](ICR_B2.md), [B2 operator runbook](../testing/B2_ICR_HARDWARE_RUNBOOK.md).
+ [Architecture](ICR_B1.md), [B1 software closeout](../testing/B1_ICR_SOFTWARE_CLOSEOUT.md).

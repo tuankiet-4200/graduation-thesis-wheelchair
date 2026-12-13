@@ -1,0 +1,157 @@
+--- before/tools/b2_policy_retest.py
++++ tools/b2_policy_retest.py
+@@ -14,6 +14,7 @@
+ PORTS={'hand':'/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0','bridge':'/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0'}
+ MACS={'hand':'38:18:2b:2e:e9:d4','bridge':'38:3e:51:cb:11:dc'}
+ STM32_FLASH=ROOT_SESSION/'flash_7p9a8k1u/flash_qfdz19rl'
++NEUTRAL_PREPARE_S=5
+ 
+ def load(path=M):
+  v=json.loads(path.read_text());assert v['profiles']['vmoff']['snapshot']['version']==0xB2000003
+@@ -46,33 +47,58 @@
+  return 'WAIT: not READY, no hard fault. No K0 required. Keep Dead-man RELEASED at calibrated Neutral. Do not press Dead-man.'
+ 
+ class Operator:
+- def __init__(self,case,image,fixture=False,recovery_window=3):self.case=case;self.image=image;self.fixture=fixture;self.recovery_window=recovery_window;self.done=set();self.events=[];self.initial=None;self.previous=None;self.reset_done=False;self.action=False;self.ready_seen=False
++ def __init__(self,case,image,fixture=False,recovery_window=3):self.case=case;self.image=image;self.fixture=fixture;self.recovery_window=recovery_window;self.done=set();self.events=[];self.initial=None;self.previous=None;self.reset_done=False;self.action=False;self.ready_seen=False;self.presses={}
+  def cue(self,key,text,event,out):
+   if key in self.done:return
+   self.done.add(key);self.events.append({'cue':key,'text':text,'host_utc':event['host_utc'],'snapshot':event['snapshot']});(out/'operator_events.json').write_text(json.dumps(self.events,indent=2)+'\n');print('\a'+text,flush=True)
++ def press(self,key,event,out):
++  if key in self.done:return
++  s=event['snapshot']
++  if s['icr_fault'] or s['icr_state']!=1 or s['authorized'] or s['intent'] or s['command'] or s['drive_permit'] or s.get('comm_hold',0):raise RuntimeError('READY/released gate not met; STOP, do not press Dead-man or attempt extra K0')
++  self.presses[key]=event
++  self.cue(key,'PRESS DEAD-MAN NOW: press/hold at Neutral for at least5s; WAIT at Neutral until verified-intent direction cue.',event,out)
++ def direction(self,key,press_key,text,event,out):
++  if key in self.done:return
++  press=self.presses.get(press_key)
++  if press is None:raise RuntimeError('Missing released/Neutral press gate; stop before direction')
++  if event['host_elapsed_s']-press['host_elapsed_s']<NEUTRAL_PREPARE_S:return
++  s=event['snapshot'];before=press['snapshot']
++  same_session=(s.get('session_hi'),s.get('session_lo'))==(before.get('session_hi'),before.get('session_lo'))
++  seq_delta=(s.get('sequence',0)-before.get('sequence',0))&0xffffffff
++  if not(same_session and 0<seq_delta<0x80000000 and s.get('rx_bytes',0)>before.get('rx_bytes',0) and s['intent'] and s['icr_state']==1 and not(s['icr_fault'] or s['authorized'] or s['command'] or s['drive_permit'] or s.get('comm_hold',0)) and s['starts']==before['starts']):raise RuntimeError('Fresh Neutral intent not verified after5s; RELEASE/Neutral and stop. No direction, K0 or retry')
++  self.cue(key,'Fresh Neutral intent VERIFIED. '+text,event,out)
++ def active_stop(self,key,press_key,text,event,out):
++  if key in self.done:return
++  s=event['snapshot'];p=self.previous or {}
++  before=self.presses.get(press_key,{}).get('snapshot',{})
++  if not(self.fixture and s['authorized'] and s['drive_permit'] and s['monitor_state']==2 and s['command']==1 and s['motion_state']==2 and s['pi_enabled_mask']==3 and not(s['icr_fault'] or s['faults'] or s.get('comm_hold',0)) and s['starts']>before.get('starts',s['starts']) and p.get('monitor_state')==2 and p.get('generation')==s.get('generation') and p.get('authorized')):raise RuntimeError('No sustained real-feedback RUNNING precondition: STOP coverage PARTIAL; no action/retry')
++  self.cue(key,text,event,out)
+  def __call__(self,event,out,run):
+   s=event['snapshot'];t=event['host_elapsed_s'];case=self.case
+   if self.initial is None:self.initial=s
++  if case=='stops' and not self.fixture:raise RuntimeError('STOP requires a real-feedback arrangement; do not repeat the preempted solo test')
+   if s['icr_state']==1 and not s['icr_fault']:self.ready_seen=True
+   if case=='baseline' and (s['authorized'] or s['starts']!=self.initial['starts'] or s['intent']):raise RuntimeError('Unexpected authority during idle baseline')
+   transition=fault_transition(self.previous,s)
+   if transition:
+    (out/'fault_transition.json').write_text(json.dumps(transition,indent=2)+'\n')
+    expected_startup=case!='baseline' and s['icr_fault']==4 and s.get('faults')==8 and s.get('monitor_reason')==1 and s['starts']>self.initial['starts']
++   if expected_startup and case=='stops':raise RuntimeError('Monitor/fault preempted STOP; mark PARTIAL, do not repeat')
+    if not expected_startup:raise RuntimeError(f"New latched ICR {transition['name']} ({transition['fault']}); parser cause not established; preserve and stop")
++  if self.previous and s['starts']>self.previous['starts'] and s['authorized'] and s['drive_permit']:
++   self.cue('start_'+str(s['starts']),'START observed: real wheel feedback must already be arranged; this is not a STOP/loss/reset action cue.',event,out)
+   if self.previous and s['comm_soft']>self.previous['comm_soft']:self.cue('soft_'+str(s['comm_soft']),'Recoverable communication incident: authority revoked; wait for fresh link, release/Neutral/new press. No K0 solely for this incident.',event,out)
+   if case=='hand-functional':
+-   if t<100:
+-    cycle=int(t//25);at=t-cycle*25;label=['FORWARD roll−','BACKWARD roll+','LEFT pitch−','RIGHT pitch+'][cycle]
++   if t<112:
++    cycle=int(t//28);at=t-cycle*28;label=['FORWARD roll−','BACKWARD roll+','LEFT pitch−','RIGHT pitch+'][cycle]
+     key=str(cycle)
+     if at>=2:self.cue('recover_'+key,readiness_cue(s),event,out)
+     if at>=17:
+      if 'press_'+key not in self.done:
+-      if s['icr_fault'] or s['icr_state']!=1 or s['authorized'] or s['intent']:raise RuntimeError('READY/released gate not met after15s window; STOP, do not press Dead-man or attempt extra K0')
+       if s['rx_bytes']<=self.initial['rx_bytes']:raise RuntimeError('No RX progress; stop before gesture')
+-     self.cue('press_'+key,'PRESS DEAD-MAN NOW: press/hold at Neutral; keep Neutral until direction cue.',event,out)
+-    if at>=20:self.cue('direction_'+key,label+': tilt slowly, hold~1s, then release and Neutral until next cue.',event,out)
+-    if at>=23:self.cue('released_'+key,'Hand released/Neutral. Next direction has its own new press cycle.',event,out)
++     self.press('press_'+key,event,out)
++    if at>=22:self.direction('direction_'+key,'press_'+key,label+': tilt slowly, hold~1s, then release and Neutral until next cue.',event,out)
++    if at>=25:self.cue('released_'+key,'Hand released/Neutral. Next direction has its own new press cycle.',event,out)
+    self.previous=s;return
+   # CLI gives15s for explicit recovery instead of the historical3s. Preserve
+   # deterministic relative cues after the window; constructor default aids old fixtures.
+@@ -83,24 +109,23 @@
+   else:
+    if t>=2 and 'press' not in self.done:self.cue('pre_recovery',readiness_cue(s),event,out)
+    if t>=5:
+-    if 'press' not in self.done and (s['icr_fault'] or s['icr_state']!=1):raise RuntimeError('Case requires READY; recover once in baseline, do not perform gesture now')
+-    self.cue('press','PRESS DEAD-MAN NOW: press/hold at Neutral for1s.',event,out)
++    self.press('press',event,out)
+    directions={'forward':'FORWARD roll−','backward':'BACKWARD roll+','left':'LEFT pitch−','right':'RIGHT pitch+'}
+-   if t>=7:self.cue('direction',(directions[case]+': hold~1s, then release/Neutral.' if case in directions else 'FORWARD roll− now; '+('release after~0.3s, then Neutral.' if case=='stops' else 'keep held; follow next cue.')),event,out)
++   if t>=10:self.direction('direction','press',(directions[case]+': hold~1s, then release/Neutral.' if case in directions else 'FORWARD roll− now; keep held; follow next cue.'),event,out)
+    if case=='stops':
+-    if t>=17:
+-     if 'press2' not in self.done and s['icr_fault']:raise RuntimeError('Monitor/fault preempted STOP; mark PARTIAL, do not repeat')
+-     self.cue('press2','Neutral/released2s, then press/hold Neutral1s.',event,out)
+-    if t>=21:self.cue('neutralstop','FORWARD briefly(~0.3s), return Neutral while held; keep held.',event,out)
+-    if t>=25:self.cue('noresume','Tilt FORWARD again while held for1s (must not resume), then release/Neutral.',event,out)
+-   if case in ['loss','bridge-reset'] and t>=9 and not self.action:
++    if t>=12:self.active_stop('release_stop','press','RELEASE NOW, keep FORWARD pose2s; feedback assistant stops wheels. Do not change pose yet.',event,out)
++    if t>=14:self.cue('released_neutral','Keep Hand released; return Neutral and wait for next press cue.',event,out)
++    if t>=21:self.press('press2',event,out)
++    if t>=26:self.direction('direction2','press2','FORWARD roll− now; keep held until Neutral STOP cue.',event,out)
++    if t>=28:self.active_stop('neutral_stop','press2','NEUTRAL NOW, keep Dead-man HELD; feedback assistant stops wheels. Keep held until next cue.',event,out)
++    if t>=30:self.cue('noresume','Tilt FORWARD again while held for1s (must not resume), then release/Neutral.',event,out)
++   if case in ['loss','bridge-reset'] and t>=12 and not self.action:
+     if not self.fixture or not(s['authorized'] and s['drive_permit'] and s['monitor_state']==2 and not s['icr_fault'] and s['starts']>self.initial['starts']):raise RuntimeError('No sustained real-feedback RUNNING precondition: PARTIAL, no loss/reset action')
+     self.action=True;self.cue('action','Unplug ONLY Hand logic USB; then Neutral/held.' if case=='loss' else 'Reset Bridge UART board EN ONCE; then Neutral/held. Not Hand/MPU board.',event,out)
+-   if case=='loss' and self.action and t>=12:self.cue('reconnect','Reconnect Hand USB at Neutral, continue held for calibration; no K0 yet.',event,out)
+-   if case in ['loss','bridge-reset'] and self.action and t>=25:self.cue('held_recovery','Held no-resume observation complete. Release/Neutral2s, then K0 ONCE only if faulted; remain released/Neutral.' if s['icr_fault'] else 'Held no-resume observation complete. Release/Neutral; no K0. Wait for fresh press cue.',event,out)
+-   if case in ['loss','bridge-reset'] and self.action and t>=35:
+-    if s['icr_fault']:raise RuntimeError('Recovery incomplete; stop before new press')
+-    self.cue('fresh','Release/Neutral2s → fresh press/hold Neutral1s → FORWARD briefly → release/Neutral.',event,out)
++   if case=='loss' and self.action and t>=15:self.cue('reconnect','Reconnect Hand USB at Neutral, continue held for calibration; no K0 yet.',event,out)
++   if case in ['loss','bridge-reset'] and self.action and t>=28:self.cue('held_recovery','Held no-resume observation complete. Release/Neutral2s, then K0 ONCE only if faulted; remain released/Neutral.' if s['icr_fault'] else 'Held no-resume observation complete. Release/Neutral; no K0. Wait for fresh press cue.',event,out)
++   if case in ['loss','bridge-reset'] and self.action and t>=38:self.press('fresh_press',event,out)
++   if case in ['loss','bridge-reset'] and self.action and t>=43:self.direction('fresh_direction','fresh_press','FORWARD briefly, then release/Neutral.',event,out)
+    sample_delay=event.get('sample_delay_bound_s')
+    reset_budget=(440-((s['tick']-s.get('start_ms',s['tick']))&0xffffffff))/1000
+    if case=='stm32-reset' and not self.reset_done and 'direction' in self.done and s['starts']>self.initial['starts'] and eligible_reset(s) and sample_delay is not None and reset_budget-sample_delay>0.100:
+@@ -110,11 +135,10 @@
+     self.events.append({'actual_STM32_reset_elapsed_s':elapsed,'sample_delay_bound_s':sample_delay,'remaining_440ms_at_last_target_sample':reset_budget,'sample_to_reset_completion_below_remaining_budget':sample_delay+elapsed<reset_budget,'coverage':'PARTIAL unless raw timing proves reset preceded monitor and post-reset trace returns safely'})
+     dest=out/'stm32_after_reset.bin';run(['-u','0x08000000',self.image['bytes'],dest]);assert hw.sha(dest)==self.image['sha256']
+     (out/'operator_events.json').write_text(json.dumps(self.events,indent=2)+'\n')
+-   if case=='stm32-reset' and self.reset_done and t>=20:self.cue('reset_recovery','Held no-resume observation complete. Release/Neutral2s, then K0 ONCE only if faulted; remain released/Neutral.' if s['icr_fault'] else 'Held no-resume observation complete. Release/Neutral, no K0. Wait for fresh press cue.',event,out)
+-   if case=='stm32-reset' and self.reset_done and t>=30:
+-    if s['icr_fault']:raise RuntimeError('Post-reset recovery incomplete; stop')
+-    self.cue('reset_fresh','Release/Neutral2s → fresh press Neutral1s → FORWARD briefly → release/Neutral.',event,out)
+-   if case=='stm32-reset' and t>=10 and not self.reset_done:raise RuntimeError('Early RUNNING reset window not observed; PARTIAL, no reset/retry')
++   if case=='stm32-reset' and self.reset_done and t>=23:self.cue('reset_recovery','Held no-resume observation complete. Release/Neutral2s, then K0 ONCE only if faulted; remain released/Neutral.' if s['icr_fault'] else 'Held no-resume observation complete. Release/Neutral, no K0. Wait for fresh press cue.',event,out)
++   if case=='stm32-reset' and self.reset_done and t>=33:self.press('reset_fresh_press',event,out)
++   if case=='stm32-reset' and self.reset_done and t>=38:self.direction('reset_fresh_direction','reset_fresh_press','FORWARD briefly, then release/Neutral.',event,out)
++   if case=='stm32-reset' and t>=13 and not self.reset_done:raise RuntimeError('Early RUNNING reset window not observed; PARTIAL, no reset/retry')
+   self.previous=s
+ 
+ def positive_int(text):
+@@ -180,7 +204,7 @@
+  if not 15<=a.recovery_window<=30:ap.error('Recovery window must be15..30s; do not require hurried K0')
+  v=load(a.manifest)
+  if a.verify_local:print('PASS exact candidate hashes/configs; VM-OFF v3/88 words, production candidates only; no device access.');return
+- if a.case in ['loss','bridge-reset'] and not a.active_fixture_confirmed:ap.error('Real sustained feedback/action arrangement must be confirmed; otherwise keep active case NOT RUN')
++ if a.case in ['stops','loss','bridge-reset'] and not a.active_fixture_confirmed:ap.error('Real sustained feedback/action arrangement must be confirmed; otherwise keep active case NOT RUN; do not repeat preempted STOP attempts')
+  a.session.mkdir(parents=True,exist_ok=True)
+  if a.flash_all or a.flash_esp_only:
+   out=Path(tempfile.mkdtemp(prefix='flash_esp_' if a.flash_esp_only else 'flash_',dir=a.session));old=sys.argv;flash_status='INCOMPLETE';reference=None;completed=[];started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -195,7 +219,7 @@
+   finally:
+    sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','mode':'flash-esp-only' if a.flash_esp_only else 'flash-all','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hw.sha(a.manifest),'esp_baud':a.esp_baud,'esp_timeout_s':a.esp_timeout,'esp_read_chunk':a.esp_read_chunk,'completed_esp':completed,'previous_stm32_flash':reference},indent=2)+'\n')
+   print('Release/Neutral, allow Hand calibration6s; next baseline. Evidence:',out);return
+- secs={'baseline':30,'hand-functional':102,'forward':25,'backward':25,'left':25,'right':25,'stops':40,'loss':55,'bridge-reset':50,'stm32-reset':45}[a.case]
++ secs={'baseline':30,'hand-functional':114,'forward':28,'backward':28,'left':28,'right':28,'stops':43,'loss':58,'bridge-reset':53,'stm32-reset':48}[a.case]
+  if a.case not in ['baseline','hand-functional']:secs+=a.recovery_window-3
+  print('VM OFF. Single fixed cue sequence; no continuous terminal monitoring. Start released/Neutral. End released/Neutral.',flush=True)
+  outer=Path(tempfile.mkdtemp(prefix=a.case+'_',dir=a.session));old=sys.argv;handler=Operator(a.case,next(x for x in v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin')),a.active_fixture_confirmed,a.recovery_window);error=None
+@@ -205,7 +229,7 @@
+  finally:
+   sys.argv=old;captures=list(outer.glob('capture_*'));rows=[]
+   if captures and (captures[0]/'snapshots.jsonl').exists():rows=[json.loads(x)['snapshot'] for x in (captures[0]/'snapshots.jsonl').read_text().splitlines()]
+-  assessment={'case':a.case,'error':error,'hardware_acceptance':'REQUIRES OFFLINE REVIEW + actual operator actions; no automatic full PASS','samples':len(rows),'physical_cause_fixed':False,'events':handler.events}
++  assessment={'case':a.case,'error':error,'hardware_acceptance':'REQUIRES OFFLINE REVIEW + actual operator actions; no automatic full PASS','samples':len(rows),'physical_cause_fixed':False,'real_feedback_arrangement_attested':a.active_fixture_confirmed,'minimum_neutral_press_s':NEUTRAL_PREPARE_S,'recovery_window_s':a.recovery_window,'events':handler.events}
+   if rows:
+    assessment['delta']={k:rows[-1][k]-rows[0][k] for k in ['tick','rx_bytes','uart_errors','parse_errors','overflows','starts','generation','comm_soft','comm_resyncs','comm_hard']}
+    assessment['policy_incident_observed']=assessment['delta']['comm_soft']>0

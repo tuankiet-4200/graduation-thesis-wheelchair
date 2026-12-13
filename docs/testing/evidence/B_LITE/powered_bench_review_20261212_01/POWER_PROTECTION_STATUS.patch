@@ -1,0 +1,26 @@
+--- before/docs/hardware/POWER_PROTECTION_STATUS.md
++++ docs/hardware/POWER_PROTECTION_STATUS.md
+@@ -1,4 +1,22 @@
+-# Power protection — operator timeline updated 2026-12-10
++# Power protection — operator timeline updated 2026-12-12
++
++**12 December2026 — current operator update:** fuse3A installed; motor supply
++switch reachable with the other hand while holding Hand; frame stand permits both
++wheels to rotate freely. Source is a7.4V nominal pack/about7V measured through a
++buck providing nominal5V motor VM. Current-limiting capability is asserted, but
++actual device/setpoint/response is not yet recorded. Fuse type/time curve/DC
++interrupt rating/location and wiring/branch coordination remain unverified.
++This new3A report does not retroactively validate the earlier incorrect3A labels.
++
++Operator approves a **conditional initial wheels-off-ground powered bench before
++completion of active VM-OFF cases**, replacing the impractical solo manual-encoder
++arrangement. Actual powered motion is not yet admitted: final new Hand mounting
++VM-OFF validation, source/cutoff/fixture/decoupling/STBY checks and powered-profile
++VM-OFF safe baseline must pass first. Keep VM5V; direct-pack feed is outside this
++review. Missing active STOP/loss/reset tests move to the controlled bench and stay
++OPEN, with all ground/full-system gates intact. See the current
++[powered bench runbook](../testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
++Earlier gate wording below is historical where the execution order differs.
+ 
+ **Timeline, superseding the pre-Stage-B readiness statement:**
+ 

@@ -1,0 +1,176 @@
+--- before/tests/test_b2_policy_retest.py
++++ tests/test_b2_policy_retest.py
+@@ -11,9 +11,9 @@
+   cls.v=p.load()
+   cls.image=next(x for x in cls.v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin'))
+  def snap(self,**kw):
+-  a=dict(version=0xB2000003,profile=1,tick=1000,start_ms=900,authorized=0,drive_permit=0,pi_enabled_mask=0,icr_fault=0,faults=0,command=0,motion_state=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,icr_state=1,starts=0,intent=0,comm_soft=0,monitor_state=0)
++  a=dict(version=0xB2000003,profile=1,tick=1000,start_ms=900,authorized=0,drive_permit=0,pi_enabled_mask=0,icr_fault=0,faults=0,command=0,motion_state=0,stby=0,ccr1=0,ccr2=0,output_inhibited=1,icr_state=1,starts=0,intent=0,comm_soft=0,monitor_state=0,comm_hold=0,sequence=0,rx_bytes=0,session_hi=1,session_lo=2,generation=0)
+   return {**a,**kw}
+- def ev(self,t,**kw):return dict(snapshot=self.snap(**kw),host_elapsed_s=t,host_utc='HOST FIXTURE',sample_delay_bound_s=.05)
++ def ev(self,t,**kw):return dict(snapshot=self.snap(**{'sequence':int(t*50),'rx_bytes':int(t*2900),**kw}),host_elapsed_s=t,host_utc='HOST FIXTURE',sample_delay_bound_s=.05)
+  def test_local_hashes_no_device(self):
+   with patch.object(p.subprocess,'run',side_effect=AssertionError('No process')):self.assertTrue(p.load())
+  def test_reset_guard(self):
+@@ -39,8 +39,8 @@
+    h(self.ev(0,authorized=1,drive_permit=1,pi_enabled_mask=3,command=1,motion_state=2),out,ops.append)
+    self.assertFalse(ops)
+    h=p.Operator('stm32-reset',self.image)
+-   for e in [self.ev(0),self.ev(5),self.ev(7)]:h(e,out,ops.append)
+-   stale=self.ev(7.2,authorized=1,drive_permit=1,pi_enabled_mask=3,command=1,motion_state=2,starts=1)
++   for e in [self.ev(0),self.ev(5),self.ev(10,intent=1)]:h(e,out,ops.append)
++   stale=self.ev(10.2,intent=1,authorized=1,drive_permit=1,pi_enabled_mask=3,command=1,motion_state=2,starts=1)
+    stale['sample_delay_bound_s']=.5;h(stale,out,ops.append);self.assertFalse(ops)
+  def test_stm_reset_once_only_explicit_case(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+@@ -49,30 +49,30 @@
+     ops.append(args)
+     if args[0]=='-u':Path(args[3]).write_bytes((R/self.image['path']).read_bytes())
+    h=p.Operator('stm32-reset',self.image)
+-   for e in [self.ev(0),self.ev(2),self.ev(5),self.ev(7),self.ev(7.2,authorized=1,drive_permit=1,pi_enabled_mask=3,command=1,motion_state=2,starts=1),self.ev(8)]:h(e,out,run)
++   for e in [self.ev(0),self.ev(2),self.ev(5),self.ev(10,intent=1),self.ev(10.2,intent=1,authorized=1,drive_permit=1,pi_enabled_mask=3,command=1,motion_state=2,starts=1),self.ev(11)]:h(e,out,run)
+    self.assertEqual(sum(a==['-rst'] for a in ops),1);self.assertTrue((out/'pre_reset.json').exists())
+  def test_no_fixture_no_manual_action(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+    h=p.Operator('loss',self.image,False);out=Path(tmp)
+    h(self.ev(0),out,None);h(self.ev(5),out,None)
+-   with self.assertRaises(RuntimeError):h(self.ev(9,authorized=1,drive_permit=1,monitor_state=2),out,None)
++   with self.assertRaises(RuntimeError):h(self.ev(12,intent=1,authorized=1,drive_permit=1,monitor_state=2),out,None)
+    self.assertFalse(h.action)
+  def test_release_before_K0_after_held_observation(self):
+   for case in ['loss','bridge-reset','stm32-reset']:
+    with self.subTest(case=case),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+     h=p.Operator(case,self.image,True);h.initial=self.snap();h.previous=self.snap(icr_fault=1);h.action=True;h.reset_done=case=='stm32-reset';h.done.update(['press','direction'])
+-    h(self.ev(25 if case!='stm32-reset' else 20,icr_fault=1),Path(tmp),None)
++    h(self.ev(28 if case!='stm32-reset' else 23,icr_fault=1),Path(tmp),None)
+     self.assertIn('Release/Neutral2s, then K0',h.events[-1]['text'])
+  def test_no_reset_for_other_cases(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+    out=Path(tmp);ops=[];h=p.Operator('right',self.image)
+-   for e in [self.ev(0),self.ev(5),self.ev(7),self.ev(8,authorized=1,drive_permit=1,pi_enabled_mask=3,command=4,motion_state=5)]:h(e,out,ops.append)
++   for e in [self.ev(0),self.ev(5),self.ev(10,intent=1),self.ev(11,intent=1,authorized=1,drive_permit=1,pi_enabled_mask=3,command=4,motion_state=5)]:h(e,out,ops.append)
+    self.assertFalse(ops)
+  def test_all_direction_cues_independent_no_reset(self):
+   for case,label in [('forward','FORWARD roll−'),('backward','BACKWARD roll+'),('left','LEFT pitch−'),('right','RIGHT pitch+')]:
+    with self.subTest(case=case),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+     h=p.Operator(case,self.image);ops=[]
+-    for t in [0,2,5,7]:h(self.ev(t),Path(tmp),ops.append)
++    for t in [0,2,5,10]:h(self.ev(t,intent=int(t==10)),Path(tmp),ops.append)
+     self.assertIn(label,h.events[-1]['text']);self.assertFalse(ops)
+  def test_new_hard_fault_stops(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+@@ -117,13 +117,14 @@
+    h=p.Operator('forward',self.image,recovery_window=15);out=Path(tmp)
+    for t in [0,2,6,16]:h(self.ev(t,icr_fault=2,icr_state=3),out,None)
+    self.assertNotIn('press',h.done);h(self.ev(17),out,None);self.assertIn('press',h.done)
+-   h(self.ev(19),out,None);self.assertIn('direction',h.done)
++   h(self.ev(21.9,intent=1),out,None);self.assertNotIn('direction',h.done)
++   h(self.ev(22,intent=1),out,None);self.assertIn('direction',h.done)
+  def test_combined_directions_independent_cues_no_resets(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+    h=p.Operator('hand-functional',self.image);out=Path(tmp);calls=[]
+    h(self.ev(0,rx_bytes=0),out,calls.append)
+    for i,label in enumerate(['FORWARD','BACKWARD','LEFT','RIGHT']):
+-    for t in [i*25+2,i*25+17,i*25+20,i*25+23]:h(self.ev(t,rx_bytes=1000+i),out,calls.append)
++    for at in [2,17,22,25]:h(self.ev(i*28+at,intent=int(at==22)),out,calls.append)
+     self.assertTrue(any(e['cue']=='direction_'+str(i) and label in e['text'] for e in h.events))
+    self.assertFalse(calls);self.assertEqual(len([e for e in h.events if e['cue'].startswith('press_')]),4)
+  def test_combined_gate_waits_then_stops_if_fault_persists(self):
+@@ -133,10 +134,94 @@
+    with self.assertRaisesRegex(RuntimeError,'READY/released gate'):h(self.ev(17,rx_bytes=30,icr_fault=2,icr_state=3),out,None)
+  def test_only_expected_startup_monitor_can_continue_direction_group(self):
+   with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+-   h=p.Operator('hand-functional',self.image);out=Path(tmp);h(self.ev(0,rx_bytes=0),out,None);h(self.ev(17,rx_bytes=80),out,None);h(self.ev(20,rx_bytes=90),out,None)
+-   h(self.ev(21,rx_bytes=100,icr_state=3,icr_fault=4,faults=8,monitor_reason=1,starts=1),out,None)
++   h=p.Operator('hand-functional',self.image);out=Path(tmp);h(self.ev(0,rx_bytes=0),out,None);h(self.ev(17,rx_bytes=80),out,None);h(self.ev(22,rx_bytes=90,intent=1),out,None)
++   h(self.ev(23,rx_bytes=100,icr_state=3,icr_fault=4,faults=8,monitor_reason=1,starts=1),out,None)
+    h=p.Operator('hand-functional',self.image);h(self.ev(0,rx_bytes=0),out,None)
+-   with self.assertRaisesRegex(RuntimeError,'MOTION'):h(self.ev(21,rx_bytes=100,icr_state=3,icr_fault=4,faults=32,monitor_reason=1,starts=1),out,None)
++   with self.assertRaisesRegex(RuntimeError,'MOTION'):h(self.ev(23,rx_bytes=100,icr_state=3,icr_fault=4,faults=32,monitor_reason=1,starts=1),out,None)
++
++class PreparationTests(unittest.TestCase):
++ setUpClass=classmethod(Tests.setUpClass.__func__)
++ snap=Tests.snap
++ ev=Tests.ev
++ def test_direction_waits_at_least_five_seconds_and_saves_proof(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('forward',self.image);out=Path(tmp)
++   h(self.ev(0),out,None);h(self.ev(5.2),out,None)
++   h(self.ev(10,intent=7),out,None);self.assertNotIn('direction',h.done)
++   h(self.ev(10.21,intent=7),out,None);self.assertIn('direction',h.done)
++   proof=json.loads((out/'operator_events.json').read_text())[-1]
++   self.assertEqual(proof['snapshot']['intent'],7);self.assertIn('VERIFIED',proof['text'])
++ def test_missing_stale_or_wrong_session_intent_blocks_direction(self):
++  for edit in [dict(intent=0),dict(intent=1,sequence=250),dict(intent=1,sequence=249),dict(intent=1,rx_bytes=14500),dict(intent=1,session_lo=3),dict(intent=1,comm_hold=1),dict(intent=1,icr_state=0),dict(intent=1,authorized=1),dict(intent=1,command=1),dict(intent=1,starts=1)]:
++   with self.subTest(edit=edit),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++    h=p.Operator('forward',self.image);out=Path(tmp);h(self.ev(0),out,None);h(self.ev(5),out,None)
++    with self.assertRaisesRegex(RuntimeError,'Fresh Neutral intent'):h(self.ev(10,**edit),out,None)
++    self.assertNotIn('direction',h.done)
++ def test_held_input_at_press_gate_is_rejected(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('forward',self.image);out=Path(tmp);h(self.ev(0),out,None)
++   with self.assertRaisesRegex(RuntimeError,'READY/released'):h(self.ev(5,intent=9),out,None)
++   self.assertNotIn('press',h.done)
++ def test_second_stop_press_also_requires_five_seconds(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('stops',self.image,True);out=Path(tmp)
++   h.press('press2',self.ev(21),out)
++   h.direction('direction2','press2','FORWARD',self.ev(25.9,intent=3),out);self.assertNotIn('direction2',h.done)
++   h.direction('direction2','press2','FORWARD',self.ev(26,intent=3),out);self.assertIn('direction2',h.done)
++ def test_stops_without_real_feedback_confirmation_never_cues_press(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('stops',self.image)
++   with self.assertRaisesRegex(RuntimeError,'real-feedback arrangement'):h(self.ev(0),Path(tmp),None)
++   self.assertFalse(h.events)
++ def test_cli_blocks_stops_before_device_or_capture(self):
++  with patch.object(sys,'argv',['b2_policy_retest','--case','stops']),patch.object(p,'load',return_value=self.v),patch.object(p.hw,'main') as capture,patch.object(p.subprocess,'run',side_effect=AssertionError('No device')),contextlib.redirect_stderr(io.StringIO()):
++   with self.assertRaises(SystemExit) as ex:p.main()
++   self.assertEqual(ex.exception.code,2);capture.assert_not_called()
++ def test_stop_action_needs_actual_monitor_running(self):
++  for monitor in [0,1,3]:
++   with self.subTest(monitor=monitor),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++    h=p.Operator('stops',self.image,True);out=Path(tmp);h(self.ev(0),out,None);h(self.ev(5),out,None);h(self.ev(10,intent=1),out,None)
++    with self.assertRaisesRegex(RuntimeError,'No sustained real-feedback'):h(self.ev(12,intent=1,starts=1,generation=1,authorized=1,drive_permit=1,monitor_state=monitor),out,None)
++    self.assertNotIn('release_stop',h.done)
++ def test_stop_preemption_aborts_without_second_attempt(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('stops',self.image,True);out=Path(tmp);h(self.ev(0),out,None);h(self.ev(5),out,None);h(self.ev(10,intent=1),out,None)
++   with self.assertRaisesRegex(RuntimeError,'Monitor/fault preempted'):h(self.ev(10.5,icr_state=3,icr_fault=4,faults=8,monitor_reason=1,starts=1),out,None)
++   self.assertNotIn('release_stop',h.done);self.assertNotIn('press2',h.done)
++ def test_independent_stop_cycles_and_saved_preconditions_no_reset(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   h=p.Operator('stops',self.image,True);out=Path(tmp);ops=[]
++   for t in [0,5,10]:h(self.ev(t,intent=int(t==10)),out,ops.append)
++   running=dict(intent=1,authorized=1,drive_permit=1,pi_enabled_mask=3,icr_state=2,command=1,motion_state=2,monitor_state=2,starts=1,generation=1)
++   for t in [11.5,12]:h(self.ev(t,**running),out,ops.append)
++   for t in [14,21]:h(self.ev(t,starts=1,generation=1),out,ops.append)
++   h(self.ev(26,intent=2,starts=1,generation=1),out,ops.append)
++   running.update(intent=2,starts=2,generation=2)
++   for t in [27.5,28]:h(self.ev(t,**running),out,ops.append)
++   h(self.ev(30,starts=2,generation=2),out,ops.append)
++   self.assertFalse(ops);self.assertIn('release_stop',h.done);self.assertIn('neutral_stop',h.done)
++   events=json.loads((out/'operator_events.json').read_text());proofs=[e for e in events if e['cue'] in ['release_stop','neutral_stop']]
++   self.assertEqual([e['snapshot']['generation'] for e in proofs],[1,2]);self.assertTrue(all(e['snapshot']['monitor_state']==2 for e in proofs))
++ def test_recovery_fresh_press_uses_five_second_gate(self):
++  for case in ['loss','bridge-reset','stm32-reset']:
++   with self.subTest(case=case),tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++    h=p.Operator(case,self.image,True);h.initial=self.snap();h.previous=self.snap();h.action=True;h.reset_done=case=='stm32-reset';h.done.update(['press','direction'])
++    out=Path(tmp);at=33 if case=='stm32-reset' else 38;key='reset_fresh_direction' if case=='stm32-reset' else 'fresh_direction'
++    h(self.ev(at),out,None);h(self.ev(at+4.9,intent=2),out,None);self.assertNotIn(key,h.done)
++    h(self.ev(at+5,intent=2),out,None);self.assertIn(key,h.done)
++ def test_missing_intent_main_preserves_failure_evidence_and_never_cues_direction(self):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   def capture(handler):
++    self.assertEqual(sys.argv[sys.argv.index('--seconds')+1],'55')
++    out=Path(sys.argv[sys.argv.index('--session')+1])/'capture_fixture';out.mkdir()
++    for t in [0,2,17,22]:handler(self.ev(t),out,None)
++   with patch.object(sys,'argv',['b2_policy_retest','--case','stops','--active-fixture-confirmed','--session',tmp]),patch.object(p,'load',return_value=self.v),patch.object(p.hw,'main',side_effect=capture),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')):
++    with self.assertRaises(SystemExit) as ex:p.main()
++   self.assertEqual(ex.exception.code,2)
++   saved=json.loads(next(Path(tmp).glob('stops_*/assessment.json')).read_text())
++   self.assertIn('Fresh Neutral intent',saved['error']);self.assertEqual(saved['minimum_neutral_press_s'],5);self.assertTrue(saved['real_feedback_arrangement_attested'])
++   self.assertFalse(any(e['cue']=='direction' for e in saved['events']))
++   self.assertTrue(list(Path(tmp).glob('stops_*/operator_manifest.json')))
+ 
+ class FlashTests(unittest.TestCase):
+  @classmethod

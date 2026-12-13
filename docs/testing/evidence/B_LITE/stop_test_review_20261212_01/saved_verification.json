@@ -1,0 +1,1072 @@
+{
+  "status": "OFFLINE VERIFICATION PASS",
+  "hardware_access": false,
+  "candidate_manifest_sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd",
+  "firmware_identity": {
+    "bytes": 33984,
+    "sha256": "1cb0ccaf792c4ee4208e58b04e4a858d42d173be9fdf0001e39725b74bb98e24"
+  },
+  "captures": {
+    "stops_e20qhq9u": {
+      "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/stops_e20qhq9u/capture_pn7hwwyg",
+      "samples": 219,
+      "span_ms": 28951,
+      "all_sampled_VM_OFF_invariants": "PASS",
+      "delta": {
+        "rx_bytes": 84231,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 1,
+        "generation": 1,
+        "icr_stops": 0,
+        "comm_soft": 1,
+        "comm_resyncs": 2
+      },
+      "mapping_samples": {
+        "FORWARD": 3,
+        "BACKWARD": 0,
+        "LEFT": 0,
+        "RIGHT": 0
+      },
+      "monitor_trips": [
+        {
+          "start_ms": 4400229,
+          "trip_ms": 4400670,
+          "elapsed_ms": 441,
+          "reason": 1,
+          "faults": 8
+        }
+      ],
+      "transitions": [
+        {
+          "index": 54,
+          "host_elapsed_s": 7.505319653002516,
+          "tick": 4386032,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 55,
+          "host_elapsed_s": 7.640337095999712,
+          "tick": 4386172,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 63,
+          "host_elapsed_s": 8.66329001000122,
+          "tick": 4387227,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 64,
+          "host_elapsed_s": 8.794365732999722,
+          "tick": 4387330,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 147,
+          "host_elapsed_s": 19.736355954999453,
+          "tick": 4398391,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 161,
+          "host_elapsed_s": 21.625631246999546,
+          "tick": 4400296,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 1,
+          "authorized": 1,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 164,
+          "host_elapsed_s": 22.02782262600158,
+          "tick": 4400697,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 4400670,
+          "icr_stops": 87,
+          "faults": 8
+        }
+      ],
+      "cues": [
+        {
+          "cue": "pre_recovery",
+          "tick": 4380485
+        },
+        {
+          "cue": "soft_141",
+          "tick": 4387227
+        },
+        {
+          "cue": "press",
+          "tick": 4395726
+        },
+        {
+          "cue": "direction",
+          "tick": 4397724
+        }
+      ],
+      "original_error": "Monitor/fault preempted STOP; mark PARTIAL, do not repeat",
+      "independent_coverage": {
+        "release_STOP": "PARTIAL / Monitor preempted",
+        "Neutral_STOP": "NOT EXERCISED",
+        "held_no_resume_after_Neutral_STOP": "NOT EXERCISED",
+        "first_record_immutable": true
+      }
+    },
+    "stops_0dsigyy2": {
+      "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/stops_0dsigyy2/capture_048oyc_j",
+      "samples": 217,
+      "span_ms": 28917,
+      "all_sampled_VM_OFF_invariants": "PASS",
+      "delta": {
+        "rx_bytes": 84133,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 1,
+        "generation": 1,
+        "icr_stops": 0,
+        "comm_soft": 0,
+        "comm_resyncs": 1
+      },
+      "mapping_samples": {
+        "FORWARD": 3,
+        "BACKWARD": 0,
+        "LEFT": 0,
+        "RIGHT": 0
+      },
+      "monitor_trips": [
+        {
+          "start_ms": 4569725,
+          "trip_ms": 4570165,
+          "elapsed_ms": 440,
+          "reason": 1,
+          "faults": 8
+        }
+      ],
+      "transitions": [
+        {
+          "index": 46,
+          "host_elapsed_s": 6.4728553389977606,
+          "tick": 4555590,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 47,
+          "host_elapsed_s": 6.595173997000529,
+          "tick": 4555698,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 53,
+          "host_elapsed_s": 7.3918738159991335,
+          "tick": 4556505,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 54,
+          "host_elapsed_s": 7.535592373998952,
+          "tick": 4556647,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 60,
+          "host_elapsed_s": 8.32486005499959,
+          "tick": 4557443,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 61,
+          "host_elapsed_s": 8.456309655997757,
+          "tick": 4557582,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 69,
+          "host_elapsed_s": 9.538362444000086,
+          "tick": 4558671,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 70,
+          "host_elapsed_s": 9.672716514000058,
+          "tick": 4558807,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 133,
+          "host_elapsed_s": 17.971743128997332,
+          "tick": 4567190,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 5,
+          "start_ms": 4400229,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 152,
+          "host_elapsed_s": 20.570945434999885,
+          "tick": 4569810,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 1,
+          "authorized": 1,
+          "starts": 6,
+          "start_ms": 4569725,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 155,
+          "host_elapsed_s": 20.97403601899714,
+          "tick": 4570229,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 6,
+          "start_ms": 4569725,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 4570165,
+          "icr_stops": 87,
+          "faults": 8
+        }
+      ],
+      "cues": [
+        {
+          "cue": "pre_recovery",
+          "tick": 4551074
+        },
+        {
+          "cue": "press",
+          "tick": 4566262
+        },
+        {
+          "cue": "direction",
+          "tick": 4568286
+        }
+      ],
+      "original_error": "Monitor/fault preempted STOP; mark PARTIAL, do not repeat",
+      "independent_coverage": {
+        "release_STOP": "PARTIAL / Monitor preempted",
+        "Neutral_STOP": "NOT EXERCISED",
+        "held_no_resume_after_Neutral_STOP": "NOT EXERCISED",
+        "first_record_immutable": true
+      }
+    },
+    "forward_l5g5wvls": {
+      "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/forward_l5g5wvls/capture_3k8wp3hg",
+      "samples": 276,
+      "span_ms": 37010,
+      "all_sampled_VM_OFF_invariants": "PASS",
+      "delta": {
+        "rx_bytes": 107687,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 1,
+        "generation": 1,
+        "icr_stops": 0,
+        "comm_soft": 0,
+        "comm_resyncs": 0
+      },
+      "mapping_samples": {
+        "FORWARD": 4,
+        "BACKWARD": 0,
+        "LEFT": 0,
+        "RIGHT": 0
+      },
+      "monitor_trips": [
+        {
+          "start_ms": 4128697,
+          "trip_ms": 4129137,
+          "elapsed_ms": 440,
+          "reason": 1,
+          "faults": 8
+        }
+      ],
+      "transitions": [
+        {
+          "index": 137,
+          "host_elapsed_s": 18.653769775999535,
+          "tick": 4126504,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 3,
+          "start_ms": 3395160,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 153,
+          "host_elapsed_s": 20.850559472000896,
+          "tick": 4128712,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 1,
+          "authorized": 1,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 87,
+          "faults": 0
+        },
+        {
+          "index": 157,
+          "host_elapsed_s": 21.384638134000852,
+          "tick": 4129263,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 4,
+          "start_ms": 4128697,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 4129137,
+          "icr_stops": 87,
+          "faults": 8
+        }
+      ],
+      "cues": [
+        {
+          "cue": "pre_recovery",
+          "tick": 4109782
+        },
+        {
+          "cue": "press",
+          "tick": 4124844
+        },
+        {
+          "cue": "direction",
+          "tick": 4126923
+        }
+      ],
+      "original_error": null
+    },
+    "hand-functional_50hszki2": {
+      "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand-functional_50hszki2/capture_3tuw5mdg",
+      "samples": 765,
+      "span_ms": 102685,
+      "all_sampled_VM_OFF_invariants": "PASS",
+      "delta": {
+        "rx_bytes": 298802,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 3,
+        "generation": 3,
+        "icr_stops": 1,
+        "comm_soft": 3,
+        "comm_resyncs": 6
+      },
+      "mapping_samples": {
+        "FORWARD": 0,
+        "BACKWARD": 3,
+        "LEFT": 3,
+        "RIGHT": 3
+      },
+      "monitor_trips": [
+        {
+          "start_ms": 3344724,
+          "trip_ms": 3345164,
+          "elapsed_ms": 440,
+          "reason": 1,
+          "faults": 8
+        },
+        {
+          "start_ms": 3369562,
+          "trip_ms": 3370002,
+          "elapsed_ms": 440,
+          "reason": 1,
+          "faults": 8
+        },
+        {
+          "start_ms": 3395160,
+          "trip_ms": 3395600,
+          "elapsed_ms": 440,
+          "reason": 1,
+          "faults": 8
+        }
+      ],
+      "transitions": [
+        {
+          "index": 137,
+          "host_elapsed_s": 18.699512497998512,
+          "tick": 3316121,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 81,
+          "faults": 0
+        },
+        {
+          "index": 138,
+          "host_elapsed_s": 18.835659065000073,
+          "tick": 3316253,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 139,
+          "host_elapsed_s": 18.98224607099837,
+          "tick": 3316404,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 163,
+          "host_elapsed_s": 22.179512673999852,
+          "tick": 3319628,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 168,
+          "host_elapsed_s": 22.83980036399953,
+          "tick": 3320297,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 195,
+          "host_elapsed_s": 26.41733652899711,
+          "tick": 3323909,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 196,
+          "host_elapsed_s": 26.550586304998433,
+          "tick": 3324048,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 323,
+          "host_elapsed_s": 43.25167837999834,
+          "tick": 3340905,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 0,
+          "start_ms": 0,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 351,
+          "host_elapsed_s": 47.07043202099885,
+          "tick": 3344759,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 2,
+          "authorized": 1,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 354,
+          "host_elapsed_s": 47.473598830998526,
+          "tick": 3345168,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 3345164,
+          "icr_stops": 82,
+          "faults": 8
+        },
+        {
+          "index": 445,
+          "host_elapsed_s": 59.5034193169995,
+          "tick": 3357336,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 465,
+          "host_elapsed_s": 62.082671928998025,
+          "tick": 3359931,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 466,
+          "host_elapsed_s": 62.21480343499934,
+          "tick": 3360065,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 514,
+          "host_elapsed_s": 68.51120247599829,
+          "tick": 3366434,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 1,
+          "start_ms": 3344724,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 538,
+          "host_elapsed_s": 71.68324589399708,
+          "tick": 3369627,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 3,
+          "authorized": 1,
+          "starts": 2,
+          "start_ms": 3369562,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 541,
+          "host_elapsed_s": 72.07529322899791,
+          "tick": 3370025,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 2,
+          "start_ms": 3369562,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 3370002,
+          "icr_stops": 82,
+          "faults": 8
+        },
+        {
+          "index": 614,
+          "host_elapsed_s": 81.93965613999899,
+          "tick": 3379991,
+          "icr_state": 0,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 2,
+          "start_ms": 3369562,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 615,
+          "host_elapsed_s": 82.05808791699747,
+          "tick": 3380116,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 2,
+          "start_ms": 3369562,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 703,
+          "host_elapsed_s": 93.83857428599731,
+          "tick": 3392015,
+          "icr_state": 1,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 0,
+          "authorized": 0,
+          "starts": 2,
+          "start_ms": 3369562,
+          "stop_ms": 0,
+          "monitor_state": 0,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 727,
+          "host_elapsed_s": 97.05616016599743,
+          "tick": 3395258,
+          "icr_state": 2,
+          "icr_fault": 0,
+          "intent": 1,
+          "command": 4,
+          "authorized": 1,
+          "starts": 3,
+          "start_ms": 3395160,
+          "stop_ms": 0,
+          "monitor_state": 1,
+          "monitor_reason": 0,
+          "monitor_trip_ms": 0,
+          "icr_stops": 82,
+          "faults": 0
+        },
+        {
+          "index": 730,
+          "host_elapsed_s": 97.4648630619995,
+          "tick": 3395678,
+          "icr_state": 3,
+          "icr_fault": 4,
+          "intent": 0,
+          "command": 0,
+          "authorized": 0,
+          "starts": 3,
+          "start_ms": 3395160,
+          "stop_ms": 0,
+          "monitor_state": 3,
+          "monitor_reason": 1,
+          "monitor_trip_ms": 3395600,
+          "icr_stops": 82,
+          "faults": 8
+        }
+      ],
+      "cues": [
+        {
+          "cue": "recover_0",
+          "tick": 3299298
+        },
+        {
+          "cue": "soft_122",
+          "tick": 3308576
+        },
+        {
+          "cue": "press_0",
+          "tick": 3314409
+        },
+        {
+          "cue": "direction_0",
+          "tick": 3317520
+        },
+        {
+          "cue": "released_0",
+          "tick": 3320554
+        },
+        {
+          "cue": "recover_1",
+          "tick": 3324578
+        },
+        {
+          "cue": "press_1",
+          "tick": 3339680
+        },
+        {
+          "cue": "direction_1",
+          "tick": 3342707
+        },
+        {
+          "cue": "released_1",
+          "tick": 3345719
+        },
+        {
+          "cue": "recover_2",
+          "tick": 3349839
+        },
+        {
+          "cue": "soft_123",
+          "tick": 3359931
+        },
+        {
+          "cue": "press_2",
+          "tick": 3364963
+        },
+        {
+          "cue": "direction_2",
+          "tick": 3367947
+        },
+        {
+          "cue": "released_2",
+          "tick": 3370984
+        },
+        {
+          "cue": "recover_3",
+          "tick": 3375077
+        },
+        {
+          "cue": "soft_124",
+          "tick": 3381744
+        },
+        {
+          "cue": "press_3",
+          "tick": 3390289
+        },
+        {
+          "cue": "direction_3",
+          "tick": 3393217
+        },
+        {
+          "cue": "released_3",
+          "tick": 3396345
+        }
+      ],
+      "original_error": null
+    }
+  },
+  "prior_host_tests": {
+    "record": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/verification.json",
+    "source_hashes_verified": 85,
+    "successful_logs": [
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/02_lite.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/03_icr.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/04_hand.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/05_bridge.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/06_b2.txt"
+    ],
+    "earlier_failed_attempts_preserved": [
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/00_lite.txt",
+      "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/tests/01_lite.txt"
+    ]
+  }
+}

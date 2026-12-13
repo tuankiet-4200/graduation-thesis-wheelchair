@@ -1,0 +1,56 @@
+--- before/tests/test_capture_b_lite_hand.py
++++ tests/test_capture_b_lite_hand.py
+@@ -75,4 +75,53 @@
+  def test_duration_bound_before_device(self):
+   with patch.object(sys,'argv',['capture_b_lite_hand','--seconds','21']),patch.object(h,'profile',side_effect=AssertionError('No preflight')),contextlib.redirect_stderr(io.StringIO()):
+    with self.assertRaises(SystemExit):h.main()
++ def test_parse_sensor_frame_raw_units_and_signs(self):
++  raw='I (91234) mpu6050: addr=0x68 ax=-0.34g ay=0.02g az=-0.94g gx=12.0dps gy=-3.2dps gz=0.1dps samples=1234'
++  r=h.parse_imu(raw);self.assertEqual(r['accel_g'],[-.34,.02,-.94]);self.assertEqual(r['gyro_dps'],[12,-3.2,.1]);self.assertEqual(r['esp_log_ms'],91234);self.assertEqual(r['sample_count'],1234)
++  self.assertIsNone(h.parse_imu(line().decode()))
++ def test_orientation_modes_are_exclusive_and_fixed_duration(self):
++  for args in [['--orientation-check','--button-check'],['--orientation-check','--seconds','20']]:
++   with self.subTest(args=args),patch.object(sys,'argv',['capture',*args]),patch.object(h,'profile',side_effect=AssertionError('No preflight')),contextlib.redirect_stderr(io.StringIO()):
++    with self.assertRaises(SystemExit):h.main()
++ def test_raw_liveness_rejects_backlog_frozen_or_missing_timestamp(self):
++  rows=[dict(elapsed_s=t,esp_log_ms=int(t*1000)+80000,sample_count=int(t*50)) for t in [4.5,5,5.5]]
++  self.assertTrue(h.raw_live(rows,6))
++  for change in [{'esp_log_ms':80001},{'sample_count':0},{'esp_log_ms':90000}]:
++   data=copy.deepcopy(rows);data[-1].update(change);self.assertFalse(h.raw_live(data,6))
++  data=copy.deepcopy(rows);del data[0]['esp_log_ms'];self.assertFalse(h.raw_live(data,6));self.assertFalse(h.raw_live(rows,8))
++ def orientation_mock(self,mode='normal'):
++  with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
++   clock=[100.0]
++   def select_(read,w,e,timeout):
++    clock[0]+=1.5 if mode=='delayed' and clock[0]==105.5 else .5
++    return read,[],[]
++   def read_(fd,n):
++    t=clock[0]-100
++    data=line(raw=0 if mode=='pressed' and t>=18 else 1,db=0,why=2,q=0,state='INVALID',need=1)
++    if mode=='no_raw':return data
++    count=1 if mode=='backward_counter' and t>=9 else 1000+int(t*50)
++    return data+f'I ({80000+int(t*1000)}) mpu6050: addr=0x68 ax=0.00g ay=0.00g az=-1.00g gx=0.0dps gy=0.0dps gz=0.0dps samples={count}\r\n'.encode()
++   attrs=[0,0,termios.CS8|termios.CREAD|termios.CLOCAL,0,termios.B115200,termios.B115200,[0]*32]
++   with patch.object(h.os,'open',return_value=444) as opened,patch.object(h.os,'close'),patch.object(h.os,'read',side_effect=read_),patch.object(h.os,'write',side_effect=AssertionError('No serial write')),patch.object(h.fcntl,'flock'),patch.object(h.fcntl,'ioctl') as ioctl,patch.object(h,'modem_state',return_value=None),patch.object(h.termios,'tcgetattr',return_value=attrs),patch.object(h.termios,'tcsetattr'),patch.object(h.select,'select',side_effect=select_),patch.object(h.time,'monotonic',side_effect=lambda:clock[0]):
++    result=h.record('HOST ORIENTATION FIXTURE',Path(tmp),44,False,True)
++   self.assertEqual(opened.call_args.args[1]&os.O_ACCMODE,os.O_RDONLY)
++   self.assertEqual([c.args[1] for c in ioctl.call_args_list],[termios.TIOCEXCL])
++   self.assertTrue((Path(tmp)/'raw.bin').exists());self.assertTrue((Path(tmp)/'summary.json').exists())
++   return result,json.loads((Path(tmp)/'orientation.json').read_text())
++ def test_orientation_cues_all_poses_released_even_with_invalid_classifier(self):
++  result,summary=self.orientation_mock()
++  self.assertIsNone(result['error']);self.assertTrue(summary['coverage_complete']);self.assertFalse(summary['mapping_verified']);self.assertFalse(summary['rotation_selected'])
++  self.assertEqual(len(result['events']),len(h.ORIENTATION_PLAN));self.assertFalse(result['button_cue_sent']);self.assertEqual(result['serial_bytes_written'],0)
++  self.assertTrue(all(not e['text'].startswith('PRESS') for e in result['events']))
++  self.assertEqual(summary['phases']['FORWARD']['accel_median_g'],[0,0,-1])
++ def test_orientation_no_raw_stops_before_first_tilt(self):
++  result,_=self.orientation_mock('no_raw');self.assertIn('not established',result['error']);self.assertEqual(len(result['events']),1)
++ def test_orientation_button_press_aborts_and_keeps_partial_raw(self):
++  result,summary=self.orientation_mock('pressed');self.assertIn('Button press/intent',result['error']);self.assertFalse(summary['coverage_complete']);self.assertGreater(len(result['imu_rows']),0)
++ def test_orientation_bad_counter_or_delayed_cue_stops_no_rushed_actions(self):
++  for mode,reason in [('backward_counter','counter duplicate/backward'),('delayed','cue missed/delayed')]:
++   with self.subTest(mode=mode):result,_=self.orientation_mock(mode);self.assertIn(reason,result['error'])
++ def test_orientation_summary_requires_held_samples_for_each_main_pose(self):
++  self.assertFalse(h.orientation_summary([])['coverage_complete'])
++  with self.assertRaises(ValueError):h.record('NEVER OPENED',Path('/tmp'),20,False,True)
+ if __name__=='__main__':unittest.main(verbosity=2)

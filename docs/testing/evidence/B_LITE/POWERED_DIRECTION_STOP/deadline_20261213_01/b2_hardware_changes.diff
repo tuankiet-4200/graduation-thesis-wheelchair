@@ -1,0 +1,92 @@
+--- b2_hardware_before.py
++++ tools/b2_hardware.py
+@@ -7,6 +7,10 @@
+ import argparse,datetime,hashlib,json,re,struct,subprocess,tempfile,time
+ ROOT=Path(__file__).resolve().parents[1]
+ DEFAULT=ROOT/'docs/testing/evidence/B2_ICR/software_20261211_01/final_manifest.json'
++SNAPSHOT_CLI_TIMEOUT_S=5
++VM_OFF_IDENTITY_TIMEOUT_S=30
++def programmer_cli():
++    return next(Path('/opt/st/stm32cubeide_2.2.0/plugins').glob('com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.*/tools/bin/STM32_Programmer_CLI'))
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def decode(text,address,count):
+     words=[]
+@@ -34,7 +38,9 @@
+     ap.add_argument('--session',type=Path);ap.add_argument('--stlink');ap.add_argument('--seconds',type=float,default=60)
+     ap.add_argument('--interval',type=float,default=.15);ap.add_argument('--allow-fault',type=int,nargs='*',default=[])
+     ap.add_argument('--quiet',action='store_true',help='Suppress per-snapshot output; evidence is still saved')
++    ap.add_argument('--startup-vm-off-confirmed',action='store_true',help='capture only: VM is physically OFF during initial full identity read; bounded30s startup budget, snapshot CLI remains5s')
+     a=ap.parse_args();v=json.loads(a.manifest.read_text());record=v['profiles'][a.phase]
++    if a.startup_vm_off_confirmed and not a.capture:ap.error('--startup-vm-off-confirmed requires --capture')
+     for board in v['profiles'].values():
+         for p in board['artifacts']:
+             f=ROOT/p['path'];assert f.stat().st_size==p['bytes'] and sha(f)==p['sha256'],f
+@@ -47,22 +53,25 @@
+     if not 0<a.seconds<=300 or not .05<=a.interval<=5:ap.error('Bounded capture:0<seconds<=300,0.05<=interval<=5')
+     a.session.mkdir(parents=True,exist_ok=True);mode='flash' if a.flash else 'identity' if a.identity else 'capture'
+     out=Path(tempfile.mkdtemp(prefix=mode+'_',dir=a.session));events=[];samples=[];status='IN PROGRESS';started=time.monotonic()
+-    cli=next(Path('/opt/st/stm32cubeide_2.2.0/plugins').glob('com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.*/tools/bin/STM32_Programmer_CLI'))
+-    def run(args,normal=False):
++    cli=programmer_cli();capture_started=None
++    identity_timeout=VM_OFF_IDENTITY_TIMEOUT_S if a.startup_vm_off_confirmed else SNAPSHOT_CLI_TIMEOUT_S
++    def run(args,normal=False,identity_read=False):
+         argv=[str(cli),'-c','port=SWD','sn='+a.stlink,'mode='+('NORMAL' if normal else 'HOTPLUG'),'freq=4000',*map(str,args)]
+         at=datetime.datetime.now(datetime.timezone.utc).isoformat();begin=time.monotonic();log=out/f'cli_{len(events):04d}.txt'
++        timeout_s=30 if normal else identity_timeout if identity_read else SNAPSHOT_CLI_TIMEOUT_S
++        stage='identity_read' if identity_read else 'programming' if normal else 'snapshot'
+         try:
+-            p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30 if normal else 5)
++            p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout_s)
+         except subprocess.TimeoutExpired as ex:
+             log.write_bytes(ex.output or b'')
+-            events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':124,'log':log.name,'sha256':sha(log),'timeout':True})
+-            raise RuntimeError('CLI deadline exceeded; release Hand/remove VM; no reset retry') from ex
+-        log.write_bytes(p.stdout);events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':p.returncode,'log':log.name,'sha256':sha(log)})
++            events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':124,'log':log.name,'sha256':sha(log),'timeout':True,'timeout_s':timeout_s,'stage':stage})
++            raise RuntimeError(f'CLI deadline exceeded during {stage} ({timeout_s}s); release Hand/remove VM; no reset retry') from ex
++        log.write_bytes(p.stdout);events.append({'argv':argv,'at_utc':at,'elapsed_s':time.monotonic()-begin,'exit_code':p.returncode,'log':log.name,'sha256':sha(log),'timeout_s':timeout_s,'stage':stage})
+         if p.returncode:raise RuntimeError('Programmer CLI failed; release Hand and remove VM')
+         return p.stdout.decode(errors='replace')
+     def identity():
+         image=next(p for p in record['artifacts'] if p['path'].endswith('.bin'));dest=out/'stm32_readback.bin'
+-        run(['-u','0x08000000',image['bytes'],dest]);assert dest.is_file() and sha(dest)==image['sha256'],'Firmware readback mismatch'
++        run(['-u','0x08000000',image['bytes'],dest],identity_read=True);assert dest.is_file() and sha(dest)==image['sha256'],'Firmware readback mismatch'
+         return {'bytes':image['bytes'],'sha256':sha(dest)}
+     try:
+         if a.flash:
+@@ -75,7 +84,10 @@
+             proof=identity();layout=record['snapshot'];words=layout['words'];addresses=layout['addresses'];fields=layout['fields']
+             current=decode(run(['-r32',hex(addresses['g_b2_snapshot_request']),4]),addresses['g_b2_snapshot_request'],1)[0]
+             next_id=current
+-            while time.monotonic()-started<a.seconds and len(samples)<2000:
++            # Setup/identity time is not operator/capture time. Never pause this
++            # clock for audio or extend a per-command snapshot deadline.
++            capture_started=time.monotonic()
++            while time.monotonic()-capture_started<a.seconds and len(samples)<2000:
+                 next_id=(next_id+1)&0xffffffff
+                 if next_id==0:next_id=1
+                 requested_at=time.monotonic()
+@@ -87,9 +99,11 @@
+                     if s['ack']==next_id:break
+                     time.sleep(.02)
+                 if not s or s['ack']!=next_id:raise RuntimeError('Frozen snapshot handshake failed; no halt/reset retry')
+-                event={'host_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'host_elapsed_s':time.monotonic()-started,'sample_delay_bound_s':time.monotonic()-requested_at,'snapshot':s}
++                event={'host_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'host_elapsed_s':time.monotonic()-capture_started,'sample_delay_bound_s':time.monotonic()-requested_at,'snapshot':s}
+                 samples.append(event)
+                 with (out/'snapshots.jsonl').open('a') as f:f.write(json.dumps(event)+'\n')
++                if time.monotonic()-capture_started>=a.seconds:
++                    raise RuntimeError('Host capture deadline expired before snapshot delivery; release Hand/remove VM; no retry')
+                 # Historical manifests have v1/58-word layout; new builds record
+                 # their own version. Never decode one image using another layout.
+                 reason=safe_snapshot(s,a.phase,layout.get('version',0xB2000001))
+@@ -108,6 +122,9 @@
+         status='FAIL/INTERRUPTED: '+str(ex);raise
+     finally:
+         files={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in out.iterdir() if p.is_file()}
+-        (out/'manifest.json').write_text(json.dumps({'status':status,'mode':mode,'phase':a.phase,'started_manifest_sha256':sha(a.manifest),'stlink':a.stlink,'samples':len(samples),'elapsed_s':time.monotonic()-started,'commands':events,'files':files,'firmware_identity':locals().get('proof'),'limitations':'SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM.'},indent=2)+'\n')
++        timing={'identity_cli_timeout_s':identity_timeout,'snapshot_cli_timeout_s':SNAPSHOT_CLI_TIMEOUT_S,'capture_budget_s':a.seconds,
++                'setup_elapsed_s':None if capture_started is None else capture_started-started,
++                'capture_elapsed_s':None if capture_started is None else time.monotonic()-capture_started}
++        (out/'manifest.json').write_text(json.dumps({'status':status,'mode':mode,'phase':a.phase,'started_manifest_sha256':sha(a.manifest),'stlink':a.stlink,'samples':len(samples),'elapsed_s':time.monotonic()-started,'timing':timing,'commands':events,'files':files,'firmware_identity':locals().get('proof'),'limitations':'SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM.'},indent=2)+'\n')
+         print('Evidence:',out,'status:',status,flush=True)
+ if __name__=='__main__':main()

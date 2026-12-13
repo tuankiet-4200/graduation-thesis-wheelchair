@@ -1,0 +1,17 @@
+--- before/tests/test_capture_b_lite_hand.py
++++ tests/test_capture_b_lite_hand.py
+@@ -72,6 +72,14 @@
+   with tempfile.NamedTemporaryFile() as f:self.assertEqual(h.existing_reader(f.name),os.getpid())
+  def test_cli_local_verification_no_capture(self):
+   with patch.object(sys,'argv',['capture_b_lite_hand','--verify-local']),patch.object(h,'record',side_effect=AssertionError('No device')),contextlib.redirect_stdout(io.StringIO()):h.main()
++ def test_explicit_candidate_forwarded_without_capture(self):
++  manifest=h.R/'docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/candidate_manifest.json'
++  with patch.object(sys,'argv',['reader','--verify-local','--manifest',str(manifest)]),patch.object(h,'profile',return_value={'port':h.PORT}) as profile,patch.object(h,'record',side_effect=AssertionError('No device')),contextlib.redirect_stdout(io.StringIO()):h.main()
++  profile.assert_called_once_with(manifest)
++ def test_new_candidate_effective_Hand_image_identity(self):
++  manifest=h.R/'docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/candidate_manifest.json'
++  with patch.object(h.os,'open',side_effect=AssertionError('No port')):p=h.profile(manifest)
++  self.assertEqual(p['manifest_sha256'],h.sha(manifest));self.assertNotEqual(p['image']['sha256'],h.profile()['image']['sha256']);self.assertEqual(p['baud'],115200)
+  def test_duration_bound_before_device(self):
+   with patch.object(sys,'argv',['capture_b_lite_hand','--seconds','21']),patch.object(h,'profile',side_effect=AssertionError('No preflight')),contextlib.redirect_stderr(io.StringIO()):
+    with self.assertRaises(SystemExit):h.main()

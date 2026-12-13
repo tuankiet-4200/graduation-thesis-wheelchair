@@ -1,0 +1,41 @@
+--- PROJECT_STATUS.md before task
++++ PROJECT_STATUS.md after task
+@@ -3,7 +3,37 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: stable-VM idle startup FAILED; stop power/reset/helper iterations. Next proposed action is a narrow Bridge UART fault-policy correction, software-only.**
++**Current checkpoint —13/12/2026: approved Bridge-only UART recovery Implemented/Host-tested/Target-built; new Bridge hardware pending.**
++FRAME/PARITY/BREAK/DATA_BREAK now discard UART/parser/old STATUS/pending motion,
++send priority STOP, wait TX completion and discard pre-STOP input, then require
++advancing fresh STATUS and a current-session VALID released Neutral report before
++opening forwarding. Held/cached ENABLE cannot resume; release report reaches UART
++before ENABLE can replace it. Repeated errors stay inhibited; valid data permits
++resync. FIFO/capacity/queue/driver/flush/TX/schema/RF integrity hard faults and any
++existing latch remain hard. STM32 still revokes on STOP or original timeout;
++release/Neutral/new press and all deadlines/20ms guards/Monitor/PI/cutoff unchanged.
++35 actual Bridge scenarios × normal/ASan/UBSan PASS (70 runs/163556 checks), plus8
++unchanged STM32 output-gate runs and122 focused tooling tests. Isolated Bridge
++build -j1 PASS, no C warnings; existing SDK Kconfig warning retained. App757728 bytes,
++SHA256212efe88651f4ea6b468b1fbdcd88676f0177d934d2659465dc125aa358cd7c2.
++New [combined manifest](docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json)
++retains exact Hand770784/STM32 VM-OFF33984/powered34156 artifacts/configs;667 protected
++source hashes unchanged. Wire3/snapshotv3/88words retained. No Hand/STM32 rebuild.
++Existing helper gains --flash-bridge-only with MAC/full chunked readback and peer
++provenance; powered preflight reuses parent Hand4/4/unchanged STM32 history only
++after exact equality checks. New Bridge live READY gate remains mandatory.
++**Next operator action:** VM physically OFF, flash/verify/readback Bridge only;
++then one same-capture live recovery→VM ON→bounded FORWARD using
++[exact commands/runbook](docs/testing/B_LITE_BRIDGE_UART_RECOVERY_RETEST_RUNBOOK.md).
++No Hand retest, extra baseline/reset/helper campaign. Failure: cut VM/preserve/
++stop. Old hard STM32 latch still needs legitimate K0 if cued while VM OFF only.
++Previous physical UART/power trigger NOT uniquely proved/fixed. New Bridge NOT
++FLASHED/Hardware-verified; full B2/powered/active STOP/loss/reset and
++MOTOR-STARTUP-01 OPEN. No Codex device access/flash/reset/commit/push.
++[Closeout](docs/testing/B_LITE_BRIDGE_UART_RECOVERY_CLOSEOUT.md),
++[evidence](docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/).
++
++**Previous checkpoint —13/12/2026: stable-VM idle startup FAILED; stop power/reset/helper iterations. Next proposed action is a narrow Bridge UART fault-policy correction, software-only.**
+ `idle-vm-on_bwyj0247/capture_5dney64s` has1 raw snapshot at tick19241: pre-existing
+ TRANSPORT2/state3, session3670273253:1099347627, sequence0/RX14014, UART/parser/
+ overflow0, soft0/hard1/resync0/recovery0; backend0/first_valid0 and all outputs/

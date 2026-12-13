@@ -1,0 +1,590 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 77616cf3..9d03cff5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -15,7 +15,9 @@ Main components:
+ - PC: future voice recognition using Whisper/whisper.cpp.
+ 
+ B1 has operator-accepted Conditional Hardware PASS — Core Hand Control (VM-OFF).
+-Next is B2 Hand Motor Integration — SOFTWARE-ONLY; not implemented by closeout.
++B2 Hand Motor Integration is implemented/host-tested/target-built SOFTWARE-ONLY;
++not flashed or hardware-tested. Read docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md.
++Next is operator-led B2 Stage A VM-OFF, not powered testing.
+ B1 motor output remains permanently inhibited; no full B1/powered safety PASS. Historical motor/encoder bench
+ results remain valid only within their recorded scope.
+ 
+@@ -162,8 +164,10 @@ Do not claim physical safety based only on simulation.
+ ## 10. Current Hardware Limitations
+ 
+ Motor/encoder hardware has historical bench integration results documented
+-in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path;
+-B1 does not activate PWM/STBY. Do not generalize bench results to the model.
++in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path; B1 does not activate PWM/STBY.
++B2 now has a software integration adapter and distinct VM-OFF/powered build profiles,
++without target hardware verification. VM-OFF holds STBY LOW/CCR0. Do not generalize
++bench or host results to the model.
+ 
+ Allowed:
+ - Mock commands.
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index b96ced7e..9efa0edb 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,9 +1,36 @@
+ # GRADUATION THESIS — PROJECT STATUS
+ 
+-**Last updated:** 11/12/2026
++**Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
++**Current software checkpoint — B2 Hand Motor Integration,12/12/2026: IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-TESTED.**
++Small ICR adapter now links existing Motion/Odometry/Monitor/PI and real encoder/
++dual-driver path. New request begins once; periodic same-direction refresh preserves
++startup/PI/monitor state. Direction change inhibits synchronously then waits real
++stationary200ms before new request. STOP/revoke/timeout/fault gates precede output;
++final-clock/IRQ-error commit guard prevents cached authority. Local downstream STOP
++renews session; recovery cannot auto-start. Existing max4s/90deg pivot contract,
++PI4/10/cap200permille/startup440ms/no boost, polarity/pins/timers/feedback parameters
++preserved. Track120mm measured; wheel43mm/CPR1400 remain nominal.
++13 new cases/2764 checks plus actual UART/platform21176 VM-OFF/21077 powered-mock
++checks normal+ASan/UBSan PASS; focused ICR/Hand/Bridge/Motion/Monitor/PI/Speed/driver
++regressions PASS. Historical21-profile checker failure retained; original profiles
++remain unchanged under new B2 boundary check. Final CubeIDE builds0 warnings:
++VMOff32612 bytes c36e4cf84186; Powered32772 bytes32f689f8e7ae; Communication9896
++bytes dec469babbc7. Selected B1 Hand770640/Bridge757920 retained, no ESP rebuild.
++No board/capture/flash/reset/VM, no B3/B4, no stage/commit/push. develop HEAD427a7ea2
++unchanged; working tree contains uncommitted B2 implementation/evidence.
++B1 Conditional Hardware PASS stays VM-OFF only; original FAIL/BLOCKED intact.
++Pending intent/early timeout/RF/reset gaps and MOTOR-STARTUP-01 remain OPEN.
++Operator-led Stage A must verify missing active Bridge/STM32 reset safety before
++powered testing. Zero real feedback still trips startup440ms; no synthetic bypass.
++[Software closeout](docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md),
++[architecture](docs/architecture/ICR_B2.md),
++[operator runbook](docs/testing/B2_ICR_HARDWARE_RUNBOOK.md).
++Next single step: operator begins **B2 Stage A — VM-OFF hardware verification**.
++
++
++**Previous operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
+ Operator accepts the demonstrated firmware identity/button/qualification/intent,
+ four independent directions (9 STARTs), release/Neutral/INVALID STOP, genuine
+ source-loss safe-off, reconnect/held no-auto-resume, fresh-action restart, Hand
+diff --git a/docs/architecture/IMPLEMENTATION_ROADMAP.md b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+index b0e9fe77..0ea48c20 100644
+--- a/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -9,11 +9,12 @@ Reduce communication/command/runtime coupling and complete the thesis model:
+ | Internal stage | Scope / current verification |
+ |---|---|
+ | B1 Communication & Safety | **Conditional Hardware PASS — Core Hand Control (VM-OFF)**; original FAIL/BLOCKED and limitations retained in separate decision record |
+-| B2 Hand Motor Integration | **Next: SOFTWARE-ONLY** Motion adapter/PI/Encoder/Motor; operator-led VM-OFF must cover missing active Bridge/STM32 reset safety before powered testing; MOTOR-STARTUP-01 OPEN |
++| B2 Hand Motor Integration | **IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-TESTED**. Next operator-led Stage A VM-OFF, including missing active Bridge/STM32 reset safety before powered testing; MOTOR-STARTUP-01 OPEN |
+ | B3 Voice Integration | Existing PC/Whisper, English, Wi-Fi/UDP,10s confirmation, exclusive HAND/VOICE, STOP/timeout |
+ | B4 Obstacle & System Integration | Real VL53L0X acquisition, preserved M8 cores, faults, integrated model |
+ | B5 Final Demo & Closeout | Functional demonstration, measured experiments/evidence, technical documentation and thesis |
+ 
++[B2 software integration](ICR_B2.md), [B2 operator runbook](../testing/B2_ICR_HARDWARE_RUNBOOK.md).
+ [Architecture](ICR_B1.md), [B1 software closeout](../testing/B1_ICR_SOFTWARE_CLOSEOUT.md).
+ [Conditional operator decision](../testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md): pending-intent
+ revocation/early LINK_TIMEOUT unexplained; RF callback recovery and exact STOP latency
+diff --git a/firmware/common/icr/icr.c b/firmware/common/icr/icr.c
+index 9d5a9a9b..23d8cfad 100644
+--- a/firmware/common/icr/icr.c
++++ b/firmware/common/icr/icr.c
+@@ -83,6 +83,8 @@ void icr_init(icr_runtime_t *r,uint64_t seed)
+ }
+ void icr_fault(icr_runtime_t *r,uint8_t reason)
+ { if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;revoke(r); } }
++void icr_stop_local(icr_runtime_t *r)
++{ ++r->stops;revoke(r); }
+ void icr_mode(icr_runtime_t *r,uint8_t source)
+ { if(r->selected!=source) { revoke(r);r->selected=source; } }
+ void icr_tick(icr_runtime_t *r,uint32_t now)
+diff --git a/firmware/common/icr/icr.h b/firmware/common/icr/icr.h
+index 5210d643..ccfb4644 100644
+--- a/firmware/common/icr/icr.h
++++ b/firmware/common/icr/icr.h
+@@ -20,7 +20,7 @@
+ enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT };
+ enum { ICR_HAND=1, ICR_BRIDGE, ICR_STM32, ICR_VOICE };
+ enum { ICR_IDLE, ICR_READY, ICR_RUNNING, ICR_FAULT };
+-enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED };
++enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED, ICR_MOTION };
+ typedef struct {
+     uint64_t session, bridge, hand;
+     uint32_t seq, intent, beacon;
+@@ -47,6 +47,9 @@ typedef struct {
+ void icr_init(icr_runtime_t *r,uint64_t seed);
+ void icr_tick(icr_runtime_t *r,uint32_t now);
+ void icr_fault(icr_runtime_t *r,uint8_t reason);
++/* Local downstream completion/stop: renew session, revoke intent, never resume.
++ * Does not fabricate a received Hand/Bridge packet. B1/ESP behavior unchanged. */
++void icr_stop_local(icr_runtime_t *r);
+ void icr_mode(icr_runtime_t *r,uint8_t source);
+ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now);
+ bool icr_recover(icr_runtime_t *r,bool new_press,bool transport_ok,uint32_t now);
+diff --git a/firmware/stm32_controller/.cproject b/firmware/stm32_controller/.cproject
+index 0057df76..e8a17bd1 100644
+--- a/firmware/stm32_controller/.cproject
++++ b/firmware/stm32_controller/.cproject
+@@ -712,6 +712,316 @@
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++</sourceEntries>
++				</configuration>
++			</storageModule>
++			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
++		</cconfiguration>
++<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered">
++			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered" moduleId="org.eclipse.cdt.core.settings" name="ICR_Motion_Powered">
++				<externalSettings/>
++				<extensions>
++					<extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser"/>
++					<extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++				</extensions>
++			</storageModule>
++			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
++				<configuration artifactExtension="elf" artifactName="${ProjName}_ICR_Motion_Powered" buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" cleanCommand="rm -rf" description="ICR B1 HAND communication and Safety; permanent output inhibit" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered" name="ICR_Motion_Powered" parent="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug">
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered." name="/" resourcePath="">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.326315292.icr_motion_powered" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.663710346.icr_motion_powered" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu" useByScannerDiscovery="true" value="STM32F407VETx" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.26677301.icr_motion_powered" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.1529941761.icr_motion_powered" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.798284653.icr_motion_powered" name="Floating-point unit" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.value.fpv4-sp-d16" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.839918237.icr_motion_powered" name="Floating-point ABI" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.value.hard" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.512811379.icr_motion_powered" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="genericBoard" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.487797476.icr_motion_powered" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || ICR_Motion_Powered || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || STM32F407VETx || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F4xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F407xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  ||  || ::" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.1435840901.icr_motion_powered" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="16" valueType="string"/>
++							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.551320396.icr_motion_powered" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
++							<builder buildPath="${workspace_loc:/STM32_GPIO_Register}/ICR_Motion_Powered" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.595562795.icr_motion_powered" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.47202269.icr_motion_powered" name="MCU/MPU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.2073607215.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols.1755206199.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input.1204233051.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1577578727.icr_motion_powered" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.2006998093.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.953241768.icr_motion_powered" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1431278842.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++
++
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1268995760.icr_motion_powered" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
++									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../ICR/Inc"/>
++<listOptionValue builtIn="false" value="../ICRMotion/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Vendor/Inc"/>
++<listOptionValue builtIn="false" value="../M6EncoderBench/Inc"/>
++<listOptionValue builtIn="false" value="../M6DualBench/Inc"/>
++<listOptionValue builtIn="false" value="../EncoderSpeed/Inc"/>
++<listOptionValue builtIn="false" value="../SpeedControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionMonitor/Inc"/>
++									<listOptionValue builtIn="false" value="../../common/input"/>
++									<listOptionValue builtIn="false" value="../../common/protocol"/>
++									<listOptionValue builtIn="false" value="../../common/icr"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F4xx/Include"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++								</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1093303347.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1657130411.icr_motion_powered" name="MCU/MPU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.1780927227.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.959731493.icr_motion_powered" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.171133953.icr_motion_powered" name="MCU/MPU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.994945105.icr_motion_powered" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld}" valueType="string"/>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1204885836.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
++									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
++									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
++								</inputType>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1053638351.icr_motion_powered" name="MCU/MPU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.632982747.icr_motion_powered" name="MCU/MPU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1616500374.icr_motion_powered" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1970990666.icr_motion_powered" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1502456206.icr_motion_powered" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1105312155.icr_motion_powered" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.1407385109.icr_motion_powered" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1542713542.icr_motion_powered" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479277766.icr_motion_powered" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
++						</toolChain>
++					</folderInfo>
++					<sourceEntries>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICR"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICRMotion" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6EncoderBench" excluding="Src/encoder_main.c|Src/encoder_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6DualBench" excluding="Src/dual_main.c|Src/dual_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="EncoderSpeed" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="SpeedControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionMonitor" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6Bench" excluding="Src/bench_main.c|Src/m6_bench.c|Src/tb6612_motor.c"/>
++</sourceEntries>
++				</configuration>
++			</storageModule>
++			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
++		</cconfiguration>
++<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff">
++			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff" moduleId="org.eclipse.cdt.core.settings" name="ICR_Motion_VMOff">
++				<externalSettings/>
++				<extensions>
++					<extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser"/>
++					<extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++				</extensions>
++			</storageModule>
++			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
++				<configuration artifactExtension="elf" artifactName="${ProjName}_ICR_Motion_VMOff" buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" cleanCommand="rm -rf" description="ICR B1 HAND communication and Safety; permanent output inhibit" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff" name="ICR_Motion_VMOff" parent="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug">
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff." name="/" resourcePath="">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.326315292.icr_motion_vmoff" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.663710346.icr_motion_vmoff" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu" useByScannerDiscovery="true" value="STM32F407VETx" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.26677301.icr_motion_vmoff" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.1529941761.icr_motion_vmoff" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.798284653.icr_motion_vmoff" name="Floating-point unit" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.value.fpv4-sp-d16" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.839918237.icr_motion_vmoff" name="Floating-point ABI" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.value.hard" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.512811379.icr_motion_vmoff" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="genericBoard" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.487797476.icr_motion_vmoff" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || ICR_Motion_VMOff || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || STM32F407VETx || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F4xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F407xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  ||  || ::" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.1435840901.icr_motion_vmoff" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="16" valueType="string"/>
++							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.551320396.icr_motion_vmoff" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
++							<builder buildPath="${workspace_loc:/STM32_GPIO_Register}/ICR_Motion_VMOff" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.595562795.icr_motion_vmoff" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.47202269.icr_motion_vmoff" name="MCU/MPU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.2073607215.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols.1755206199.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input.1204233051.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1577578727.icr_motion_vmoff" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.2006998093.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.953241768.icr_motion_vmoff" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1431278842.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++
++
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1268995760.icr_motion_vmoff" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
++									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../ICR/Inc"/>
++<listOptionValue builtIn="false" value="../ICRMotion/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Vendor/Inc"/>
++<listOptionValue builtIn="false" value="../M6EncoderBench/Inc"/>
++<listOptionValue builtIn="false" value="../M6DualBench/Inc"/>
++<listOptionValue builtIn="false" value="../EncoderSpeed/Inc"/>
++<listOptionValue builtIn="false" value="../SpeedControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionMonitor/Inc"/>
++									<listOptionValue builtIn="false" value="../../common/input"/>
++									<listOptionValue builtIn="false" value="../../common/protocol"/>
++									<listOptionValue builtIn="false" value="../../common/icr"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F4xx/Include"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++								</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1093303347.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1657130411.icr_motion_vmoff" name="MCU/MPU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.1780927227.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.959731493.icr_motion_vmoff" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.171133953.icr_motion_vmoff" name="MCU/MPU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.994945105.icr_motion_vmoff" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld}" valueType="string"/>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1204885836.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
++									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
++									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
++								</inputType>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1053638351.icr_motion_vmoff" name="MCU/MPU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.632982747.icr_motion_vmoff" name="MCU/MPU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1616500374.icr_motion_vmoff" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1970990666.icr_motion_vmoff" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1502456206.icr_motion_vmoff" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1105312155.icr_motion_vmoff" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.1407385109.icr_motion_vmoff" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1542713542.icr_motion_vmoff" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479277766.icr_motion_vmoff" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
++						</toolChain>
++					</folderInfo>
++					<sourceEntries>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICR"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICRMotion" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6EncoderBench" excluding="Src/encoder_main.c|Src/encoder_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6DualBench" excluding="Src/dual_main.c|Src/dual_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="EncoderSpeed" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="SpeedControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionMonitor" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6Bench" excluding="Src/bench_main.c|Src/m6_bench.c|Src/tb6612_motor.c"/>
+ </sourceEntries>
+ 				</configuration>
+ 			</storageModule>
+diff --git a/firmware/stm32_controller/Core/Inc/runtime_profile.h b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+index 7d18fad0..c0221bfb 100644
+--- a/firmware/stm32_controller/Core/Inc/runtime_profile.h
++++ b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+@@ -1,5 +1,14 @@
+ #ifndef WHEELCHAIR_RUNTIME_PROFILE_H
+ #define WHEELCHAIR_RUNTIME_PROFILE_H
++#ifndef STM32_ICR_MOTION
++#define STM32_ICR_MOTION 0
++#endif
++#ifndef B2_ALLOW_VM
++#define B2_ALLOW_VM 0
++#endif
++#if STM32_ICR_MOTION && !STM32_ICR_RUNTIME
++#error B2_requires_ICR_runtime
++#endif
+ #ifndef STM32_ICR_RUNTIME
+ #define STM32_ICR_RUNTIME 0
+ #endif
+diff --git a/firmware/stm32_controller/ICR/Src/icr_stm32.c b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+index c20fec86..8a2d076d 100644
+--- a/firmware/stm32_controller/ICR/Src/icr_stm32.c
++++ b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+@@ -1,5 +1,8 @@
+ #include "icr_stm32.h"
+ #include "momentary_button.h"
++#if STM32_ICR_MOTION
++#include "icr_motion_hw.h"
++#endif
+ static UART_HandleTypeDef *port;
+ extern RNG_HandleTypeDef hrng;
+ extern void MX_RNG_Init(void);
+@@ -15,10 +18,33 @@ static volatile bool rx_error,tx_busy;
+ static uint8_t rx_byte,tx_frame[ICR_FRAME_SIZE];
+ static uint32_t status_at,last_step;
+ volatile icr_stm32_status_t g_icr_stm32;
++#if STM32_ICR_MOTION
++#if B2_ALLOW_VM
++const char g_icr_build[]="ICR_B2_POWERED_BOUNDED";
++#else
++const char g_icr_build[]="ICR_B2_VM_OFF";
++#endif
++#else
+ const char g_icr_build[]="ICR_B1_COMMUNICATION_OUTPUT_INHIBITED";
++#endif
+ static uint32_t lock(void) { uint32_t p=__get_PRIMASK();__disable_irq();__DMB();return p; }
+ static void unlock(uint32_t p) { __DMB();__set_PRIMASK(p); }
+-static void inhibit(void) { HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET); }
++static void inhibit(void)
++{
++#if STM32_ICR_MOTION
++    icr_motion_hw_restrict(&runtime,HAL_GetTick());
++#else
++    HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET);
++#endif
++}
++#if STM32_ICR_MOTION
++bool icr_stm32_motion_guard(uint32_t now)
++{
++    icr_tick(&runtime,now);
++    if(rx_error) icr_fault(&runtime,ICR_TRANSPORT);
++    return runtime.authorized && !runtime.fault && runtime.state==ICR_RUNNING;
++}
++#endif
+ void icr_stm32_init(UART_HandleTypeDef *uart)
+ {
+     port=uart;
+@@ -31,6 +57,9 @@ void icr_stm32_init(UART_HandleTypeDef *uart)
+     if(HAL_RNG_GenerateRandomNumber(&hrng,&a)==HAL_OK && HAL_RNG_GenerateRandomNumber(&hrng,&b)==HAL_OK)
+         seed=((uint64_t)a<<32)|b;
+     icr_init(&runtime,seed);
++#if STM32_ICR_MOTION
++    icr_motion_hw_init(&runtime);
++#endif
+     g_icr_stm32.build=g_icr_build;
+     if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+     last_step=HAL_GetTick();status_at=last_step-ICR_STATUS_MS;
+@@ -49,7 +78,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
+ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) { if(uart==port) tx_busy=false; }
+ static void repair(void)
+ {
+-    icr_fault(&runtime,ICR_TRANSPORT);
++    icr_fault(&runtime,ICR_TRANSPORT);inhibit();
+     /* RX abort/rearm is main-only; TX status may finish independently. */
+     HAL_NVIC_DisableIRQ(USART2_IRQn);
+     (void)HAL_UART_AbortReceive(port);
+@@ -69,27 +98,35 @@ void icr_stm32_step(void)
+         uint32_t mask=lock();have=tail!=head;
+         if(have) { entry=ring[tail];tail=(uint16_t)((tail+1u)&255u); }unlock(mask);
+         if(!have) break;
+-        icr_tick(&runtime,HAL_GetTick());
+-        if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);break; }
+-        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);continue; }
++        icr_tick(&runtime,HAL_GetTick());inhibit();
++        if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();break; }
++        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();continue; }
+         icr_packet_t p;int result=icr_parse(&parser,entry.byte,entry.at,&p);
+         if(result<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
+         if(result>0) { g_icr_stm32.last_packet=p;(void)icr_receive(&runtime,&p,HAL_GetTick()); }
++        inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
+     }
+     /* Expire against wall clock only when no already-timestamped bytes await.
+      * This is a parser timeout check, never a condition for accepting frames. */
+     uint32_t mask=lock();bool empty=head==tail;unlock(mask);
+     if(empty && icr_expire(&parser,HAL_GetTick())<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
++    #if STM32_ICR_MOTION
++    icr_motion_hw_step(&runtime,HAL_GetTick());
++#endif
+     mb_event_t edge=mb_poll(&recovery,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,HAL_GetTick());
++    #if STM32_ICR_MOTION
++    if(icr_motion_hw_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
++#else
+     if(icr_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
++#endif
+     icr_tick(&runtime,HAL_GetTick());
+     if(rx_error) icr_fault(&runtime,ICR_TRANSPORT);
+-    inhibit(); /* B1 sink: logical authorization only; no motor/PI interface linked. */
++    inhibit(); /* Final restriction before STATUS; B1 remains permanently inhibited. */
+     if(!tx_busy && (uint32_t)(HAL_GetTick()-status_at)>=ICR_STATUS_MS) {
+         icr_packet_t status=icr_status(&runtime,HAL_GetTick());size_t n=icr_frame(&status,tx_frame);
+         if(n) {
+             tx_busy=true;
+-            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT); }
++            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit(); }
+         }
+         status_at=HAL_GetTick();
+     }
+@@ -97,10 +134,16 @@ void icr_stm32_step(void)
+     g_icr_stm32.runtime=runtime;g_icr_stm32.tick=HAL_GetTick();++g_icr_stm32.loops;
+     g_icr_stm32.rx_bytes+=count;if(count>g_icr_stm32.max_slice) g_icr_stm32.max_slice=count;
+     __DMB();++g_icr_stm32.publication;
++#if STM32_ICR_MOTION
++    icr_motion_hw_publish((const icr_stm32_status_t *)&g_icr_stm32);
++#endif
+ }
+ 
+ void icr_stm32_fatal(void)
+ {
++#if STM32_ICR_MOTION
++    icr_motion_hw_fatal(&runtime);
++#endif
+     __HAL_RCC_GPIOD_CLK_ENABLE();inhibit();
+     GPIO_InitTypeDef gpio={.Pin=GPIO_PIN_2,.Mode=GPIO_MODE_OUTPUT_PP,.Pull=GPIO_NOPULL,.Speed=GPIO_SPEED_FREQ_LOW};
+     HAL_GPIO_Init(GPIOD,&gpio);inhibit();icr_fault(&runtime,ICR_TRANSPORT);

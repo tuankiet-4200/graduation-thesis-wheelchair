@@ -1,0 +1,33 @@
+--- before/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,29 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: measured final Hand V2 correction IMPLEMENTED / HOST-TESTED / Hand TARGET-BUILT; NOT FLASHED / corrected Hand NOT HARDWARE-VERIFIED.**
++**Current checkpoint —13/12/2026: Hand V2 WRITE PASS verified; FULL READBACK INCOMPLETE. Readback-only resume prepared/host-tested, no reflash.**
++Operator evidence `flash_hand_ysa9i_s_` confirms correct Hand MAC, current manifest,
++exact3artifact write offsets/byte counts, all esptool hashes and exit0 at38400baud.
++Offline byte comparisons confirm bootloader25984bytes and application first2×65536
++bytes (0x10000/0x20000). Read at0x30000 exited2 after65568/65536bytes; failed payload
++is excluded without trimming. Partition3072bytes remains unread. Original failed
++result remains unchanged: it does not mean the already-completed write failed.
++New `--resume-hand-readback --readback-from` uses only Hand read_mac/read_flash,
++validates prior write/MAC/manifest plus reusable expected bytes, copies verified
++chunks into a unique new session, reads partition then missing app in≤32KiB pieces
++at38400baud, and reconstructs all3full readbacks with exact SHA256. Per-command
++bounded timeout, no automatic retry/write/erase/STM32/Bridge action. Partial verified
++chunks/checkpoints support later resume from the newly printed directory; original
++evidence is preserved.14 new focused resume tests+50 existing helper tests PASS.
++No firmware modification/rebuild/candidate replacement or device access by Codex.
++**Next operator action:** [exact readback-only command](docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md),
++VM physically disconnected. Full-readback PASS is still pending live operator reads;
++then Neutral/released8s and existing20s button/114s four-direction VM-OFF validation.
++No repeated flash, raw orientation, UART/ORE or old active STOP campaign. Corrected
++Hand control Hardware PASS, powered admission and MOTOR-STARTUP-01 remain OPEN.
++No stage/commit/push. [Preparation/evidence](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/readback_resume_20261213_01/existing_evidence_verification.json).
++
++**Previous checkpoint —13/12/2026: measured final Hand V2 correction IMPLEMENTED / HOST-TESTED / Hand TARGET-BUILT; NOT FLASHED / corrected Hand NOT HARDWARE-VERIFIED.**
+ Completed44.001s orientation capture verified offline:88 raw IMU/88 HG rows,9 phases,
+ all file hashes/received chunks/raw reparsing consistent,500ms log/25-sample counter
+ steps, host/target progress discrepancy≤1.30ms. Native NeutralZ≈−1g, FORWARDX+,

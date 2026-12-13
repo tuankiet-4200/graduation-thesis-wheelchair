@@ -1,0 +1,241 @@
+--- before/docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json
++++ after/docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json
+@@ -3,8 +3,8 @@
+     "new_hand_mount_vmoff_pass": true,
+     "chassis_fixed_wheels_clear": true,
+     "cutoff_independent_tested_reachable": true,
+-    "fuse_type_rating_location_reviewed": false,
+-    "source_current_limit_reviewed": false,
++    "fuse_type_rating_location_reviewed": true,
++    "source_current_limit_reviewed": true,
+     "VM_5V_polarity_verified": true,
+     "logic_3V3_common_ground_verified": true,
+     "decoupling_verified": true,
+@@ -15,14 +15,14 @@
+   "power_protection_record": "docs/testing/evidence/B_LITE/hardware/powered_bench/power_protection_20261213_01.md",
+   "powered_profile_VM_OFF_baseline": "docs/testing/evidence/B_LITE/hardware/powered_bench/baseline-vm-off_00kttptk/operator_result.json",
+   "notes": {
+-    "gate_meaning": "Hand and powered VM-OFF baseline PASS. Remaining physical protection details require operator records.",
++    "gate_meaning": "All review gates completed for the operator-accepted CONDITIONAL single unloaded first-forward trial. Protection details remain explicitly unverified; see approval. Not a fabricated current-limit/fuse-test PASS.",
+     "motor_VM_V_nominal": 5.0,
+     "logic_V_nominal": 3.3,
+     "fuse_A_operator_reported": 3,
+-    "fuse_type_time_curve_DC_rating_location": "3A fuse installed near battery positive; type, DC rating and time curve not recorded.",
+-    "source_current_limit_device_setpoint_response": "LM2596, operator reports 3A. Actual motor-safe current limit not established.",
++    "fuse_type_time_curve_DC_rating_location": "REVIEWED/OPERATOR-ACCEPTED for bounded first unloaded trial:3A near battery positive. Type, DC interruption rating, time curve/coordination remain UNVERIFIED.",
++    "source_current_limit_device_setpoint_response": "REVIEWED/OPERATOR-ACCEPTED for bounded first unloaded trial: existing LM2596 nominal3A retained. Actual output limit/setpoint/response UNKNOWN; no3A limiting claim.",
+     "Hand_final_mount_orientation_and_configuration_id": "HAND_MOUNT_V2/software_20261213_01: Hand SHA de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761; Neutral10/enter12; logical4/4 VM-OFF PASS.",
+-    "physical_cutoff_and_fixture": "Reported available/reachable; actual independent cutoff/fixture verification still required",
++    "physical_cutoff_and_fixture": "Operator confirms actual cutoff/fixture checks; VM switch measured5V ON/0V OFF; chassis secured and wheels clear.",
+     "operator_confirmation": "Operator confirmed wiring, chassis restraint, wheel clearance, VM cutoff availability, 5V buck setting, 3A fuse installation, 470uF/16V capacitor, 10kohm STBY pulldown, common GND and satisfactory source protection.",
+     "operator_measurements": {
+       "VM_ON_V": 5.0,
+@@ -34,5 +34,20 @@
+       "buck_reported_current_A": 3.0,
+       "fuse_A": 3.0
+     }
++  },
++  "approval": {
++    "date_local": "2026-12-13 Asia/Bangkok",
++    "classification": "OPERATOR_ACCEPTED_CONDITIONAL_FIRST_TRIAL",
++    "meaning": "Review completed; operator explicitly accepts the existing battery/LM2596/3A-fuse configuration and remaining protection uncertainty for one bounded unloaded first-forward trial. This is not a hardware-verification PASS for current limiting or fuse coordination.",
++    "allowed_operation": "first-forward only; secured chassis, both wheels off ground, no occupant; one fresh START; physical cutoff in free hand; release/cut on cue or about1s actual rotation, earlier on abnormality; no retries/K0 with VM ON",
++    "fuse_characteristics_verified": false,
++    "source_current_limit_verified": false,
++    "actual_output_current_limit_A": null,
++    "fuse_type_DC_rating_time_curve": "NOT IDENTIFIED;3A marking/location operator-confirmed only",
++    "source_nominal_current_A": 3.0,
++    "source_nominal_current_is_limit": false,
++    "runtime_protections": "Existing firmware unchanged: duty cap200permille/CCR160, startup Monitor440ms, source freshness, STOP/revocation, bounded4s request and fault latch",
++    "not_accepted": "Full B2, ground/loaded operation, protection certification and MOTOR-STARTUP-01 closure",
++    "operator_instruction": "yêu cầu pass và cứ kiểm thử chạy lệnh như bình thường, k cần phải bench tạm vì hạ áp và cầu chì này tôi sẽ dùng đến hết dự án, cứ cho pass đi"
+   }
+ }
+--- before/docs/testing/evidence/B_LITE/hardware/powered_bench/power_protection_20261213_01.md
++++ after/docs/testing/evidence/B_LITE/hardware/powered_bench/power_protection_20261213_01.md
+@@ -62,3 +62,21 @@
+ - Powered STM32 flash/readback: PASS.
+ - Powered VM-OFF baseline: PASS.
+ - Remaining: fuse coordination and actual current limitation.
++
++
++## Operator decision —13December2026: conditional first-trial admission
++
++The operator explicitly requested keeping the existing battery/LM2596/3A-fuse
++arrangement for the project and proceeding with the bounded unloaded first trial.
++Both protection review gates are marked reviewed/operator-accepted for this scope.
++This does NOT state that fuse type/DC rating/time curve/coordination or actual
++motor-safe current limiting have been verified. LM2596 nominal3A is not a measured
++output current limit; actual limit remains UNKNOWN. No measurement was invented.
++Original pending notes above remain historical, not retroactively changed to PASS.
++
++Scope: one first-forward fresh START only, secured chassis/both wheels clear,
++no occupant, physical cutoff reachable by the free hand. Release/cut on cue or
++about1s actual rotation; earlier on abnormality. No K0/retry while VM ON. All
++firmware limits/Monitor/freshness/output gates remain unchanged. This operator
++risk acceptance does not close powered/full B2/ground acceptance or MOTOR-STARTUP-01.
++No temporary replacement source, firmware change or repeated Hand/baseline test.
+--- before/PROJECT_STATUS.md
++++ after/PROJECT_STATUS.md
+@@ -3,7 +3,32 @@
+ **Last updated:** 13/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —13/12/2026: powered STM32 deployment FLASH/VERIFY/FULL READBACK PASS; profile2 VM-OFF READY baseline BLOCKED on absent accepted-source progress.**
++**Current checkpoint —13/12/2026: powered VM-OFF baseline Hardware PASS; operator accepts existing-source configuration for one CONDITIONAL unloaded first FORWARD trial.**
++Linked `baseline-vm-off_00kttptk/operator_result.json` independently verified offline:
++63 raw snapshots match CLI dumps/hashes and profile2 full readback; final stable
++READY2078ms, fault0, recoveries1, accepted sequence110 and all outputs/starts0.
++No baseline/Hand retest or STM32/ESP reflash/reset is required.
++Operator explicitly directs retaining the existing battery→LM2596(5V) and3A fuse
++near battery positive, and proceeding. Both protection gates are recorded as
++REVIEWED/OPERATOR-ACCEPTED for this bounded trial, not verified protection hardware.
++Actual output-current limit/setpoint/response and fuse type/DC rating/time curve/
++coordination remain UNKNOWN; nominal3A was not converted to a measured limit.
++User-reported physical checks/measurements retained: VM5V/0V, VCC3.3V, encoder3.2V,
++STBY idle0V, fixture/cutoff/common GND/decoupling/pulldown and solo plan confirmed.
++`preflight_20261213_01.json` now contains explicit conditional admission and retained
++unknowns. Offline `verify-preflight` PASS for recorded gates, actual Hand4/4 evidence,
++current combined manifest and successful baseline hashes. No measurement invented.
++**Next operator action:** one state-driven `first-forward` with secured chassis,
++both wheels clear/no occupant, free hand at physical cutoff. Release/cut on cue
++or about1s actual rotation, earlier on abnormality. No K0/retry with VM ON. No
++additional temporary supply is requested; current hardware remains unchanged.
++This is conditional operator risk acceptance, not full B2/powered/ground safety
++or MOTOR-STARTUP-01 closure. The first powered trial is NOT EXECUTED by Codex.
++Firmware/artifacts/runtime safety parameters and all raw historical evidence
++remain unchanged; no build/flash/reset/board access/commit/push. [Admission record](docs/testing/B_LITE_POWERED_PROTECTION_REVIEW.md),
++[runbook](docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
++
++**Previous checkpoint —13/12/2026: powered STM32 deployment FLASH/VERIFY/FULL READBACK PASS; profile2 VM-OFF READY baseline BLOCKED on absent accepted-source progress.**
+ `deployment/flash_zjlx6x42` matches current powered34156-byte SHA849f7150…6ff.
+ `baseline-vm-off_jp_te2pq/capture_nsk4j3ou`:234 raw snapshots/30399ms verified;
+ RX+22099 bytes (726.96B/s), UART1 unchanged/parser0/overflow0, sequence0 throughout.
+--- before/docs/hardware/POWER_PROTECTION_STATUS.md
++++ after/docs/hardware/POWER_PROTECTION_STATUS.md
+@@ -1,3 +1,14 @@
++**13December2026 — operator conditional first-trial decision:** operator confirms
++VM5V/0V, VCC3.3V, encoder3.2V, STBY idle0V, fixture/cutoff/decoupling/GND checks;
++Hand4/4 and powered-profile VM-OFF baseline PASS. Operator explicitly accepts the
++existing battery/LM2596/3A fuse configuration for one bounded unloaded first FORWARD
++trial, without temporary replacement. Record review flags mean operator-accepted
++risk, NOT a current-limit/fuse-coordination hardware PASS. Fuse type/DC rating/
++time curve and actual output-current limit remain UNKNOWN. Nominal3A is not a
++measured current cap. Existing runtime safeguards and physical cutoff/fixture
++remain mandatory. No full B2/ground/protection certification or MOTOR-STARTUP-01
++closure. [Scoped decision](../testing/B_LITE_POWERED_PROTECTION_REVIEW.md).
++
+ # Power protection — operator timeline updated 2026-12-12
+ 
+ **12 December2026 — current operator update:** fuse3A installed; motor supply
+--- before/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
++++ after/docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md
+@@ -8,6 +8,17 @@
+ correction/Neutral10 build is recorded in its closeout. No board was accessed,
+ flashed or reset by Codex. Hand admission is now closed; physical/source/cutoff
+ gates and powered-profile VM-OFF baseline remain mandatory before powered motion.
++
++**Latest explicit operator decision13December:** baseline profile2 VM-OFF is now
++PASS (`baseline-vm-off_00kttptk`), and the operator accepts the existing LM2596/3A
++battery-fuse configuration for the single unloaded first FORWARD trial. Protection
++review gates are recorded as **operator-accepted conditional admission**; actual
++current-limit and fuse characteristics remain unverified. This scoped decision
++supersedes the earlier default protection-block wording below for this one trial
++only; it does not certify those properties or close later powered/ground gates.
++[Decision/evidence and current command](B_LITE_POWERED_PROTECTION_REVIEW.md).
++Do not repeat deployment, Hand tests, baseline, Bridge reset or temporary-source
++preparation. Use the current accepted preflight record and `first-forward` once.
+ 
+ ## Decision and residual risk
+ 
+--- before/AGENTS.md
++++ after/AGENTS.md
+@@ -31,17 +31,15 @@
+ 
+ ## Current approved architecture — 12/12/2026
+ 
+-Latest13December: final Hand Mount V2 logical Hardware PASS4/4 preserved. Powered
+-STM32 deployment flash_zjlx6x42 FLASH/VERIFY/READBACK PASS, no reflash. First profile2
+-VM-OFF baseline jp_te2pq failed TRANSPORT2 with RX progress but sequence0; no K0 cue
+-was eligible. See docs/testing/B_LITE_POWERED_BASELINE_BOOT_REVIEW.md. One bounded
+-operator-only Bridge UART-board EN + VM-OFF baseline, conditional fresh-source K0
+-once, is prepared. No Hand reset/test, STM32 reset/reflash or reset loop. If it
+-fails, stop/preserve evidence. Retained Bridge hard flag is a supported hypothesis,
+-not a proven root cause. Helper current-session proof anchor fixed/29 host tests
+-PASS, firmware untouched. Powered motion remains BLOCKED until successful baseline
+-and physical/source/cutoff preflight. Full B2/MOTOR-STARTUP-01 OPEN. No Codex board
+-access/flash/reset/commit/push.
++Latest13December: Hand Mount V2 Hardware PASS4/4 and powered VM-OFF baseline
++baseline-vm-off_00kttptk PASS, no retest/reflash/reset. Operator explicitly accepts
++existing LM2596/3A fuse configuration for ONE conditional unloaded first FORWARD
++trial; see docs/testing/B_LITE_POWERED_PROTECTION_REVIEW.md. Preflight review flags
++are operator-accepted risk, NOT verified current-limit/fuse-coordination results;
++actual limit/type/DC/time curve remain UNKNOWN. Keep all firmware/physical cutoff/
++fixture safeguards, no temporary supply requested. Offline verify-preflight PASS.
++Next is operator-run first-forward only; Codex does not access/run hardware.
++No automatic retries/K0 with VM ON. Full B2/powered/ground/MOTOR-STARTUP-01 OPEN.
+ 
+ 13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+ rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;
+--- before/docs/testing/B_LITE_POWERED_PROTECTION_REVIEW.md
++++ after/docs/testing/B_LITE_POWERED_PROTECTION_REVIEW.md
+@@ -0,0 +1,59 @@
++# Existing-source first FORWARD — conditional operator admission
++
++13December2026. The operator explicitly directs keeping the existing LM2596 and
++3A fuse, accepting the current configuration and proceeding. The review records
++that decision for **one secured, wheels-off-ground, unloaded first-forward trial**.
++It is not a fabricated electrical measurement, protection-certification PASS or
++approval for all future project operations.
++
++| Gate | Recorded decision | What remains unverified |
++|---|---|---|
++| fuse_type_rating_location_reviewed | Reviewed/operator-accepted for this trial;3A near battery positive reported | Type, DC interruption rating, time curve, wire/driver coordination |
++| source_current_limit_reviewed | Reviewed/operator-accepted for this trial; existing LM2596 nominal3A retained | Actual output-current limit, response and motor-safe protective coordination |
++
++The boolean fields mean completed review/operator acceptance in this record, not
++that the missing characteristics were tested. `approval` explicitly retains both
++verification flags false and actual current limit null. Do not subsequently cite
++this document as measured3A limiting or fuse certification. Previous pending
++records are preserved in the review's `before/` directory.
++
++The referenced new baseline `baseline-vm-off_00kttptk` has63 snapshots,2078ms final
++same-session READY, fault0, recoveries1, sequence110 and all output/START fields0.
++Its manifest, full STM32 profile2 readback and raw dumps match. Hand Mount V2
++readback/Neutral/button/logical4/4 PASS remain accepted. Physical measurements and
++fixture/cutoff checks are operator-reported, not new observations by Codex.
++
++Offline `verify-preflight` passes current candidate/Hand evidence/baseline hashes
++and all recorded review attestations. No runtime protection, firmware source,
++build artifact or protocol was changed. No new hardware test/build/reset/reflash
++was executed. Full B2, ground/loaded acceptance and MOTOR-STARTUP-01 remain OPEN.
++
++## Operator — exactly one first powered FORWARD
++
++Keep the existing secured chassis with both wheels/lead clearance, no occupant,
++Hand released at the verified Neutral, and the free hand at physical VM cutoff.
++After VM is enabled, any idle twitch means cut immediately and stop. No extra
++Hand/calibration/baseline/reset or temporary-source campaign.
++
++```sh
++cd /home/kietnt/Projects/graduation-thesis-wheelchair
++python3 -B tools/b_lite_powered_bench.py first-forward \
++  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_20261213_01.json \
++  --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json \
++  --session docs/testing/evidence/B_LITE/hardware/powered_bench
++```
++
++Follow WAIT → PRESS Neutral → verified fresh intent → FORWARD (lower fingertips).
++Windows are30/30/15s, not an absolute gesture timeline or modified target timeout.
++The helper records coherent actual START/targets and encoder/Monitor proof when
++available, then cues RELEASE/CUT. Independently release/cut after about1s of actual
++wheel rotation even if the host is silent, earlier on abnormality. It never
++physically switches power. No need to react to a RUNNING snapshot within440ms.
++
++Cut for wrong direction, stalled/struggling wheel, unusual sound/heating/smell,
++fixture/wire movement or a fault. Keep VM OFF after the pulse, Hand released and
++Neutral; preserve evidence/latched first fault. No K0 or immediate retry. Return
++the printed result/raw directory plus actual observed wheel directions/cutoff.
++This conditional admission is not a powered test PASS; the outcome needs review.
++
++[Review/baseline verification/preservation records](evidence/B_LITE/powered_protection_review_20261213_01/).

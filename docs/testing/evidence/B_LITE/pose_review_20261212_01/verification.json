@@ -1,0 +1,61 @@
+{
+  "status": "OFFLINE EVIDENCE/GEOMETRY VERIFIED; physical recalibration needed, no firmware defect established",
+  "created_utc": "2026-12-12T12:44:04.158036+00:00",
+  "hardware_access": false,
+  "firmware_changed": false,
+  "target_build": false,
+  "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand_console_20261212_123452_osa9tqnh",
+  "manifest_sha256": "1bfacd75773ffec183565ff69722a7d3e298f51d5c5e24d5473108d16ca1f61f",
+  "candidate_manifest_sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd",
+  "diagnostic_rows": 40,
+  "acceleration_rows": 40,
+  "reference": {
+    "pitch_deg": 26.8,
+    "roll_deg": -136.6
+  },
+  "derived_ranges": {
+    "norm_g": [
+      1.0500952337764418,
+      1.070233619356073
+    ],
+    "absolute_pitch_deg": [
+      -1.0911667523292683,
+      -0.5353654773876564
+    ],
+    "absolute_roll_deg": [
+      -1.636577041616718,
+      -0.5354589855645338
+    ],
+    "derived_relative_pitch_deg": [
+      -27.89116675232927,
+      -27.335365477387654
+    ],
+    "derived_relative_roll_deg": [
+      134.96342295838326,
+      136.06454101443546
+    ]
+  },
+  "relative_roll_bound_including_log_rounding_deg": [
+    134.63171967485317,
+    136.38350992394163
+  ],
+  "conditions": {
+    "calibration_POSE": "abs(reference_pitch)>60",
+    "runtime_POSE": "abs(absolute_pitch)>60 OR abs(wrap(relative_pitch))>60 OR abs(wrap(relative_roll))>60",
+    "supported_trigger": "runtime relative roll outside60deg around retained reference",
+    "not_trigger_in_recorded_values": [
+      "gravity magnitude",
+      "absolute pitch",
+      "relative pitch"
+    ]
+  },
+  "zero_angles": "Explicit invalidation fallback; not measured Neutral",
+  "cause": "Recorded current +Z pose differs from retained calibrated reference; why/how pose changed is not recorded",
+  "coordinate_system": "Same MPU sensor axes/atan2 formulas at calibration and runtime; wrapping retained; normalized vector scale does not change angles",
+  "recovery": "Return to retained reference + Neutral dwell, or explicitly recalibrate Hand at the intended fixed Neutral. No validity/safety bypass.",
+  "limitations": [
+    "Accelerometer log values rounded to0.01g and reference to0.1deg; conservative corner bounds still exclude60deg",
+    "IMU and classifier logs coalesced at different timestamps, not every rejected20ms acquisition",
+    "No new physical READY/motion PASS; no operator blame or sensor-defect attribution"
+  ]
+}

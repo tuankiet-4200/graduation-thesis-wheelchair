@@ -1,0 +1,19 @@
+--- before/AGENTS.md
++++ AGENTS.md
+@@ -30,6 +30,16 @@
+ Do not assume that planned features are implemented.
+ 
+ ## Current approved architecture — 12/12/2026
++
++13December Hand mounting correction: final rigid assembly V2 is completed, MPU
++component-side toward frame, connector row toward fingers, VCC left/INT right
++viewed from above with fingers up. This supersedes earlier VCC-toward-wrist/180°
++descriptions; do not infer axes from it. Use the existing reader's44s raw orientation
++mode under docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md first, with VM OFF
++and Dead-man always released. No firmware mapping/threshold edit or build before
++actual vectors support the transform. Then one justified Hand-only correction/
++tests/build/new manifest retaining exact STM32/Bridge identities; hardware remains
++operator-led. Old-mount4/4 PASS preserved; new mount/powered admission still pending.
+ 
+ Latest operator execution update: conditional secured wheels-off-ground powered
+ bench may precede incomplete active VM-OFF STOP/loss/reset cases. Stop the solo

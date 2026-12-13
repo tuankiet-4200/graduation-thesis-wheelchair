@@ -1,0 +1,54 @@
+{
+  "status": "PASS offline raw decoding",
+  "evidence": "docs/testing/evidence/B2_ICR/hardware/comm_policy_retest/uart_registers_iS2SXr",
+  "SR": [
+    472,
+    472
+  ],
+  "BRR_CR1_CR2_CR3": [
+    139,
+    8204,
+    0,
+    0
+  ],
+  "RCC_CFGR": 0,
+  "HAL_ErrorCode": 8,
+  "HAL_RxState": 32,
+  "deltas": {
+    "tick": 138,
+    "loops": 263,
+    "rx_bytes": 0,
+    "uart_errors": 264
+  },
+  "limitations": "Live non-atomic reads; mechanism strongly corroborated, original ORE trigger not identified",
+  "files": {
+    "status_after.txt": {
+      "bytes": 1280,
+      "sha256": "217a6c7e8d9253019717c4f96aa94c577d608c76d8996c7274d78eef2cf747f2"
+    },
+    "status_before.txt": {
+      "bytes": 1280,
+      "sha256": "098b838d99fde8a64aeab0f2e1f2400e627369c8dc2549d81df209b43db2f2bf"
+    },
+    "brr_cr1_cr2_cr3.txt": {
+      "bytes": 1147,
+      "sha256": "13626681861d638f93f6773b3da84f0eb73cff5df17144d354c603f061f6302a"
+    },
+    "rcc_cfgr.txt": {
+      "bytes": 1141,
+      "sha256": "4d27311a8bc26c27df4cc1643137698f48b45cd5d0ff7e83e1be0325a6fdf74c"
+    },
+    "sr_after.txt": {
+      "bytes": 1141,
+      "sha256": "3dbc538c3b70cf7cf4b196811f381053491a9266982aff99ffa908c26dd7e6f6"
+    },
+    "sr_before.txt": {
+      "bytes": 1141,
+      "sha256": "3dbc538c3b70cf7cf4b196811f381053491a9266982aff99ffa908c26dd7e6f6"
+    },
+    "uart_handle.txt": {
+      "bytes": 1427,
+      "sha256": "a7fa5ff9920bf9250872e616c854edf4589746dd6f99d1fcff803039e4e0b57e"
+    }
+  }
+}

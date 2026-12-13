@@ -1,0 +1,28 @@
+{
+  "status": "IN PROGRESS",
+  "hardware_access": false,
+  "model": "Actual extracted HAL + adapter functions; register SR/DR side effects only; actual B2 output gate/K0 tested separately",
+  "commands": [
+    {
+      "label": "old",
+      "mode": "normal",
+      "stage": "compile",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DOLD_REPAIR=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/old.c",
+        "-o",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/old_normal"
+      ],
+      "exit_code": 1,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/srdr/old_normal_compile.txt",
+      "sha256": "227609e25a1fc608d1a3b28a9e3edbe355d54f0fc7071746189610c8a0050f58"
+    }
+  ]
+}

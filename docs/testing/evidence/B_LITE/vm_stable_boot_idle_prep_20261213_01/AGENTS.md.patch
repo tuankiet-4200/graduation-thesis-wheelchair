@@ -1,0 +1,18 @@
+--- AGENTS.md before this task
++++ AGENTS.md after this task
+@@ -30,6 +30,15 @@
+ Do not assume that planned features are implemented.
+ 
+ ## Current approved architecture — 12/12/2026
++
++Current13December next action supersedes the switch-check paragraph below:
++OUT+ checks j6vuk1qt/zlpwh9aw failed (soft session renewal, fault0, no observed
++STM32 reset). Follow docs/testing/B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md only:
++retain all USB/TB VCC before VM, restart Bridge EN once then STM32 RESET/NRST once
++after VM settles, run idle-vm-on --vm-on-confirmed. No K0/motion.
++65 focused tooling tests PASS; hardware pending; no firmware/manifest change.
++No old OFF→ON/--then-forward retry, Hand retest, build/flash or Codex device access.
++Review idle evidence before any direct stable-VM first pulse; full B2 remains OPEN.
+ 
+ Latest13December: operator moved VM switch IN+→OUT+ of LM2596; fuse3A near battery
+ positive and GND/caps retained. Post-change voltage checks reported satisfactory,

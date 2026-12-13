@@ -1,0 +1,28 @@
+--- task-start/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,24 @@
+ **Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —12/12/2026: persistent ORE repair IMPLEMENTED / HOST-TESTED / TARGET-BUILT; corrected STM32 NOT FLASHED / NOT HARDWARE-VERIFIED.**
++**Current hardware checkpoint —12/12/2026: ORE callback-storm suppression observed PASS (one window); UART/RX/READY baseline FAIL/BLOCKED.**
++Corrected VM-OFF33668/SHA c14ee44855e4 flash/readback PASS. Offline verified209 raw
++snapshots/422 CLI logs and both complete readbacks:24.933s, UART1→1/delta0 versus
++prior1886.70 callbacks/s; RX49→49,seq0,TRANSPORT2,session unchanged,recoveries0.
++Exactly one corrected baseline and one operator-confirmed K0; no recovery. All
++sampled auth/drive/PI/duty/STBY/CCRs0,feedback valid,inhibit1; no new downstream fault.
++Only storm absence in that window is closed; current SR/RX-arm state and Bridge
++TX/hold/context are unobserved. Wrong-session admission alone cannot explain flat
++processed-byte RX; Bridge suppression/bootstrap wait, inactive STM32 receive path
++and missing physical input remain distinguishable hypotheses, not proven causes.
++No firmware change/rebuild/board access/reset/K0/flash/ESP readback by Codex in this
++closeout. Existing evidence/candidates preserved; no commit/push. VM remains OFF.
++Full B2/powered validation BLOCKED; original ORE trigger and MOTOR-STARTUP-01 OPEN.
++[Hardware closeout/decision table](docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md).
++Exactly one next action: operator runs the prepared selective read-only ST-LINK
++RX/IRQ/context bundle, returns its evidence and stops. No Bridge reset or baseline retry.
++
++**Previous software checkpoint —12/12/2026: persistent ORE repair IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then corrected STM32 NOT FLASHED / NOT HARDWARE-VERIFIED.**
+ Operator-flashed Policy C v3 identities/readbacks are confirmed; two baselines blocked
+ with RX2295 frozen and~1887 UART callbacks/s. One read-only register bundle confirms
+ ORE1/RXNE0 at both ends, HAL ErrorCode8/READY, valid BRR/clock config;138ms/+263 loops/

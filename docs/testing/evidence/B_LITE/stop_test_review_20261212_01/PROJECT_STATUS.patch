@@ -1,0 +1,49 @@
+--- before/PROJECT_STATUS.md
++++ PROJECT_STATUS.md
+@@ -3,7 +3,36 @@
+ **Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current checkpoint —12/12/2026: immediate Hand INVALID/POSE blocker identified as retained-reference versus present-pose mismatch; no firmware defect established.**
++**Current checkpoint —12/12/2026: B-Lite four-direction logical mapping Hardware PASS4/4 (VM-OFF); independent STOP remains PARTIAL / feedback arrangement BLOCKED.**
++Offline re-decoded all1477 saved raw snapshots in the two STOP attempts plus the
++accepted FORWARD/combined-direction captures, verifying all log/manifest hashes and
++current33984-byte STM32 readbacks. FORWARD/BACKWARD/LEFT/RIGHT each show new START
++and correct right/left targets. Preserve4/4 PASS; do not repeat direction mapping.
++STOP attempts `stops_e20qhq9u` / `stops_0dsigyy2`:219/217 snapshots, current startup
++Monitor trips441/440ms after new START, STOP counter87 unchanged, stop_ms0. Physical
++release STOP is PARTIAL/preempted; second Neutral STOP/no-resume cycle was NOT
++EXERCISED. All sampled VM-OFF output invariants PASS; no physical stopping claim.
++First attempt's intent appeared after its direction cue; previous2s preparation
++was inadequate. Tooling now gives at least5s Neutral press, requires fresh same-
++session intent and RX/sequence progress before direction, and gates independent
++STOP actions on actual sustained MM_RUNNING. `stops` now requires a real-feedback
++arrangement flag; startup preemption ends the case without another trial.46 focused
++helper tests PASS; existing normal+sanitizer Lite/Hand/Bridge/B2 evidence source/log
++hashes still match. No firmware changes/rebuild/flash/reset/device access occurred.
++Five-second preparation cannot bypass440ms protection: source requires200ms
++stationary before START, then real movement of both encoder wheels within440ms.
++Single-operator zero-feedback repetition is not viable. **Next action: keep VM
++physically OFF and arrange an assistant or an existing legitimate real-feedback
++mechanical arrangement before any further STOP/active-loss/manual-reset attempt.**
++Assistant availability alone does not prove stationary/startup/sustain/settle timing;
++if infeasible, these mandatory gates stay BLOCKED. No new capture/reset requested
++now. [Review/independent verdicts](docs/testing/B_LITE_STOP_HARDWARE_LIMITATION_REVIEW.md),
++[guarded operator runbook](docs/testing/B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md),
++[offline verification](docs/testing/evidence/B_LITE/stop_test_review_20261212_01/saved_verification.json).
++All firmware/candidate identities and historical evidence preserved. Full B2 and
++powered validation remain BLOCKED; MOTOR-STARTUP-01 OPEN. No stage/commit/push.
++
++**Previous checkpoint —12/12/2026: immediate Hand INVALID/POSE blocker identified as retained-reference versus present-pose mismatch; no firmware defect established.**
+ Offline verified all40 Hand diagnostics and40 raw accelerometer rows/hashes in
+ `hand_console_20261212_123452_osa9tqnh`. Full log retains refP26.8/refR−136.6,
+ while current acceleration0.01..0.02/−0.03..−0.01/+1.05..1.07g gives absolute
+@@ -41,7 +70,7 @@
+ Current firmware manifest/artifacts unchanged; no commit/push. Full B2/powered
+ safety remains blocked; MOTOR-STARTUP-01 OPEN.
+ 
+-**Next operator-only action approved:** one20s existing Hand-console capture using
++**Historical operator-only action (completed; not the current next step):** one20s existing Hand-console capture using
+ `tools/capture_b_lite_hand.py` at the recorded Hand by-path port/UART0 1152008N1.
+ No serial writes or explicit DTR/RTS changes, no reset/ROM query/retry. Kernel/USB
+ first-open/last-close glitches cannot be guaranteed absent; boot-banner observation

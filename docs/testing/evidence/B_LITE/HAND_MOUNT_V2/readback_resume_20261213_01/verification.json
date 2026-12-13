@@ -1,0 +1,180 @@
+{
+  "status": "READBACK-ONLY TOOLING COMPLETE / HOST-TESTED; OPERATOR FULL READBACK PENDING",
+  "closed_utc": "2026-12-12T19:34:16.171484+00:00",
+  "branch": "develop",
+  "head_unchanged": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "firmware_changes": false,
+  "rebuilds": false,
+  "board_access_flash_erase_reset_by_Codex": false,
+  "candidate_manifest_unchanged": {
+    "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json",
+    "bytes": 54442,
+    "sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204"
+  },
+  "original_evidence_files_preserved": 13,
+  "firmware_files_preserved": 459,
+  "prior_write_verification": {
+    "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_",
+    "result_sha256": "c66df34231fa573a5ee8a1111245c84fe19b401e7d0bbc73abd0ebc2ff2bf5c9",
+    "hand_flash_sha256": "16b0ca82a59baf3b2b1c8f06700798ee7b25bbb09643e6605c6fc9e1fcdaf04d",
+    "write_log_sha256": "a5f2bdf984a2c50ae282f349159cd08a473ee3954ab992d742334a3500a318e4",
+    "write_record_index": 1,
+    "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "mac": "38:18:2b:2e:e9:d4",
+    "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+  },
+  "reuse_bytes": 157056,
+  "validated_reuse_regions": [
+    {
+      "address": 4096,
+      "bytes": 25984,
+      "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc",
+      "part_address": 4096,
+      "source": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x1000_chunk_00000000.bin"
+    },
+    {
+      "address": 65536,
+      "bytes": 65536,
+      "sha256": "c5e49d9f5f474556e0d4af0f14a922254be997d86745c589ef134fa6e7ef21d8",
+      "part_address": 65536,
+      "source": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x10000_chunk_00000000.bin"
+    },
+    {
+      "address": 131072,
+      "bytes": 65536,
+      "sha256": "89702faa34ac456e6d921b971c40614be99df06e39c00880be4870e85756560d",
+      "part_address": 65536,
+      "source": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_/hand_0x10000_chunk_00010000.bin"
+    }
+  ],
+  "excluded_failed_reads": [
+    {
+      "address": 196608,
+      "requested_bytes": 65536,
+      "exit_code": 2,
+      "reason": "Failed read; entire payload excluded, never trimmed"
+    }
+  ],
+  "new_reads": {
+    "baud": 38400,
+    "chunk_max_bytes": 32768,
+    "timeout_s_per_command": 300,
+    "first_missing_partition": {
+      "address": 32768,
+      "bytes": 3072
+    },
+    "first_missing_application_address": 196608,
+    "runtime_operations_allowed": [
+      "read_mac",
+      "read_flash"
+    ],
+    "automatic_retries": false
+  },
+  "tests": {
+    "new_resume_tests": 14,
+    "existing_helper_tests": 50,
+    "status": "PASS; mock serial/synthetic temporary evidence only",
+    "record": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/readback_resume_20261213_01/focused_tests_final.json"
+  },
+  "changed_files": {
+    "tools/hand_readback_resume.py": {
+      "bytes": 12078,
+      "sha256": "4379ac2fd5a3a660dd986b223192658de09c72ef4608b9f330c5488a2c12b8b0"
+    },
+    "tools/b2_policy_retest.py": {
+      "bytes": 26569,
+      "sha256": "0610245385736cdc293dabeefba7bc860baa0e446ea76ced8ff2b646ed86b9f7"
+    },
+    "tests/test_hand_readback_resume.py": {
+      "bytes": 12539,
+      "sha256": "056025edafe6c235f89b09838f554504f91c294ec11f465847159a4a53e25058"
+    },
+    "PROJECT_STATUS.md": {
+      "bytes": 175792,
+      "sha256": "44efa67a10102754c7e2fccb472a2fa39b593f0e909f60daec453996ccb52f63"
+    },
+    "AGENTS.md": {
+      "bytes": 13199,
+      "sha256": "6277edc103841df0cba81031b7450e553c2737b53a48c010fea4c4f2fa4808bb"
+    },
+    "docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md": {
+      "bytes": 5040,
+      "sha256": "db9b8b7640f613f08deb514a5768fca622a5c4b6db38ff13482deab0cee4cc2c"
+    },
+    "docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md": {
+      "bytes": 6219,
+      "sha256": "2d1b797c4ed9ea693b33236196dff1103660e65497bbe8d34c1fc3b8a3866e64"
+    }
+  },
+  "live_full_readback_status": "INCOMPLETE; no actual read commands executed by Codex",
+  "next_command": "python3 -B tools/b2_policy_retest.py --resume-hand-readback --manifest docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json --readback-from docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_ --esp-baud 38400 --esp-timeout 300 --esp-read-chunk 32768 --session docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation",
+  "powered_admission": false,
+  "commit_push": false,
+  "evidence_files": {
+    "checkpoint.json": {
+      "bytes": 82919,
+      "sha256": "21a52583d990a9a63a746fd609f038a6b4e259b4c470ea6f0e5f38002387d53c"
+    },
+    "focused_tests.json": {
+      "bytes": 829,
+      "sha256": "6fcf8e5ac9fb7cb245c9c626650d3688821c8f4d0a1b9ce31ee6194bbd0fd1c7"
+    },
+    "tools__b2_policy_retest.py.patch": {
+      "bytes": 4302,
+      "sha256": "5ed25a74ae58e7f9b9a1c2ac6a168e7a7409e6423f43df8faf324fe29d19f1ef"
+    },
+    "focused_tests_verified.json": {
+      "bytes": 835,
+      "sha256": "40e52d7319bf067ff3926f754bb71d3e83b990594d882a6ffe2c3a49f91229bc"
+    },
+    "focused_tests_final.json": {
+      "bytes": 838,
+      "sha256": "866cd189bcd57a640f6ecc33adaf2e68854b33d3018bcba6b86e727321f9bf10"
+    },
+    "git_status_final.txt": {
+      "bytes": 3620,
+      "sha256": "af7e3c9d3f7939c56d8574b2edacc0d73eed3885647b088840fc039ef31a35d5"
+    },
+    "AGENTS.md.patch": {
+      "bytes": 1001,
+      "sha256": "1dfee90f09cafa03f52a1f843fd17199e38c00624c80f64c9f238dceb4afa00f"
+    },
+    "test_hand_readback_resume_final_clean.txt": {
+      "bytes": 2321,
+      "sha256": "77b18b3ddbea6c5c96bc98cd2e0df9101f9c5dfd39550ee336c4bfb989bfa04a"
+    },
+    "existing_evidence_verification.json": {
+      "bytes": 2153,
+      "sha256": "109a6c972690ee35cfe21c6d5d4289d51529f74de9fbdaf299143a389b75cd7c"
+    },
+    "test_hand_readback_resume_verified.txt": {
+      "bytes": 2670,
+      "sha256": "32ec4a224babe20679156940be2ff9d3671d90358aa4baf15b516c7753e2fea6"
+    },
+    "docs__testing__B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md.patch": {
+      "bytes": 1591,
+      "sha256": "e4852625b3bce948247cd2fa8f6ce40b2224551727c11215fc7c0edb9380b6a3"
+    },
+    "test_b2_policy_retest_final.txt": {
+      "bytes": 6816,
+      "sha256": "3ab47f96e88c3ff4b681fbf54a4168edeb5b15f66114dfb35a9e1477a3c1d353"
+    },
+    "tool_tests_01.txt": {
+      "bytes": 2191,
+      "sha256": "032e9c24a6953f1d89e8d9216943ef492832bea108124fc915e54fc9af61f657"
+    },
+    "test_hand_readback_resume_final.txt": {
+      "bytes": 2501,
+      "sha256": "262b65de1f7d1be0c15b5484d7fe34401944e544ae26da2938619cf763bf591b"
+    },
+    "test_b2_policy_retest_verified.txt": {
+      "bytes": 6816,
+      "sha256": "f8cb8cd60d94a083fb06688c36a292063dbec94983b7bbff48e5742dda40e450"
+    },
+    "PROJECT_STATUS.md.patch": {
+      "bytes": 2689,
+      "sha256": "350b6f0fdbf13cf9ba050a06fe654484eda651b027630ef87f717cbbdc48f762"
+    }
+  }
+}

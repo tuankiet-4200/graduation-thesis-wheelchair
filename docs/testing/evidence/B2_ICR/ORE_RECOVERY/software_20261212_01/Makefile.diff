@@ -1,0 +1,19 @@
+--- task-start/tests/icr_motion/Makefile
++++ tests/icr_motion/Makefile
+@@ -63,3 +63,16 @@
+ 	for mode in 0 1; do for c in $(COMM_CASES); do ./build/comm_$$mode $$c || exit 1; done; done
+ comm_sanitize: build/comm_san_0 build/comm_san_1
+ 	for mode in 0 1; do for c in $(COMM_CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/comm_san_$$mode $$c || exit 1; done; done
++
++UART_SRC = test_uart_platform.c $(filter-out test_platform.c,$(PLATFORM_SRC))
++build/uart_%: $(UART_SRC) test_platform.c $(HEADERS) shim/main.h
++	mkdir -p build
++	$(CC) $(FLAGS) $(PLATFORM_FLAGS) -DB2_ALLOW_VM=$* $(PLATFORM_INC) $(UART_SRC) -lm -o $@
++build/uart_san_%: $(UART_SRC) test_platform.c $(HEADERS) shim/main.h
++	mkdir -p build
++	$(CC) $(FLAGS) $(PLATFORM_FLAGS) -DB2_ALLOW_VM=$* -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie $(PLATFORM_INC) $(UART_SRC) -lm -o $@
++.PHONY: uart uart_sanitize
++uart: build/uart_0 build/uart_1
++	for mode in 0 1; do for c in recover abort_fail rearm_fail recurring; do ./build/uart_$$mode $$c || exit 1; done; done
++uart_sanitize: build/uart_san_0 build/uart_san_1
++	for mode in 0 1; do for c in recover abort_fail rearm_fail recurring; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/uart_san_$$mode $$c || exit 1; done; done

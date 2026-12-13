@@ -36,6 +36,8 @@ HAL_StatusTypeDef HAL_RNG_GenerateRandomNumber(RNG_HandleTypeDef *rng,uint32_t *
 HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *uart,uint8_t *data,uint16_t n);
 HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *uart,uint8_t *data,uint16_t n);
 HAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *uart);
+void fake_uart_clear_errors(UART_HandleTypeDef *uart);
+#define __HAL_UART_CLEAR_OREFLAG(uart) fake_uart_clear_errors(uart)
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart);
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart);
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart);

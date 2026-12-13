@@ -1,0 +1,116 @@
+--- test_b2_hardware_deadlines.py.before
++++ tests/test_b2_hardware_deadlines.py
+@@ -1,7 +1,7 @@
+ """Real timed host subprocesses, never a programmer, sound device or MCU.
+ 
+ All fabricated readback/snapshot bytes are HOST FIXTURES under TemporaryDirectory;
+-they are not hardware evidence. The audio stand-in really runs for six seconds.
++they are not hardware evidence. No audio or other external service is involved.
+ """
+ from pathlib import Path
+ import contextlib
+@@ -17,7 +17,6 @@
+ R=Path(__file__).resolve().parents[1]
+ sys.path.insert(0,str(R/'tools'))
+ import b2_hardware as hw
+-import b_lite_powered_bench as bench
+ 
+ 
+ class DeadlineTests(unittest.TestCase):
+@@ -40,10 +39,14 @@
+ cfg=json.loads((root/'fixture_config.json').read_text())
+ args=sys.argv[1:]
+ print('HOST FIXTURE ONLY; no hardware accessed',flush=True)
++if cfg['native_error']:
++    print('ST-LINK error (DEV_USB_COMM_ERR)',flush=True)
++    raise SystemExit(1)
+ request=root/'request.txt'
+ if '-u' in args:
+     time.sleep(cfg['identity_delay'])
+-    pathlib.Path(args[-1]).write_bytes((root/'HOST_FIXTURE_IMAGE.bin').read_bytes())
++    data=(root/'HOST_FIXTURE_IMAGE.bin').read_bytes()
++    pathlib.Path(args[-1]).write_bytes(b'BAD HOST FIXTURE' if cfg['bad_readback'] else data)
+ elif '-w32' in args:
+     i=args.index('-w32');request.write_text(str(int(args[i+2],0)))
+ elif '-r32' in args:
+@@ -58,14 +61,9 @@
+         print(f'0x{address+offset*4:08X} : '+' '.join(f'{v:08X}' for v in words[offset:offset+8]))
+ else:raise SystemExit('Unexpected fixture operation')
+ ''');self.cli.chmod(0o700)
+-        self.audio=self.root/'HOST_FIXTURE_AUDIO.py'
+-        self.audio.write_text('#!'+sys.executable+'\n'+'''
+-import pathlib,time
+-p=pathlib.Path(__file__).with_suffix('.duration')
+-start=time.monotonic();time.sleep(6);p.write_text(str(time.monotonic()-start))
+-''');self.audio.chmod(0o700)
+-    def configure(self,identity=0,snapshot=0):
+-        self.config.write_text(json.dumps({'identity_delay':identity,'snapshot_delay':snapshot,'layout':self.layout}))
++    def configure(self,identity=0,snapshot=0,native_error=False,bad_readback=False):
++        self.config.write_text(json.dumps({'identity_delay':identity,'snapshot_delay':snapshot,'layout':self.layout,
++                                          'native_error':native_error,'bad_readback':bad_readback}))
+     def run_capture(self,handler,startup=False,seconds=3):
+         args=['hardware','--capture','--phase','powered','--manifest',str(self.manifest),
+               '--session',str(self.session),'--stlink','HOST_FIXTURE_ONLY','--seconds',str(seconds),'--interval','0.05','--quiet']
+@@ -83,32 +81,20 @@
+         self.assertEqual(len(m['commands']),1);c=m['commands'][0]
+         self.assertTrue(c['timeout']);self.assertEqual(c['timeout_s'],5);self.assertGreaterEqual(c['elapsed_s'],5)
+         self.assertEqual(c['argv'][0],str(self.cli));self.assertIsNone(m['timing']['capture_elapsed_s'])
+-    def test_slow_identity_and_real_six_second_audio_do_not_expire_capture_or_CLI(self):
++    def test_slow_identity_does_not_consume_capture_budget(self):
+         self.configure(identity=6);events=[]
+-        with patch.object(bench.shutil,'which',return_value=str(self.audio)):
+-            speaker=bench.Speech()
+         def handler(event,out,run):
+             events.append(event)
+-            if len(events)==1:
+-                before=time.monotonic();speaker('wait','')
+-                self.assertLess(time.monotonic()-before,1,'Audio must not block snapshot servicing')
+             return False if len(events)==2 else None
+-        try:
+-            self.run_capture(handler,startup=True)
+-            self.assertEqual(len(events),2)
+-            self.assertIsNone(speaker.jobs[0].poll(),'Six-second audio must still be running while CLI snapshots complete')
+-            m=self.saved();self.assertEqual(m['firmware_identity']['sha256'],hw.sha(self.image))
+-            self.assertGreaterEqual(m['timing']['setup_elapsed_s'],6)
+-            self.assertLess(m['timing']['capture_elapsed_s'],3)
+-            self.assertLess(events[0]['host_elapsed_s'],3)
+-            self.assertEqual(m['commands'][0]['timeout_s'],30)
+-            self.assertTrue(all(c['timeout_s']==5 for c in m['commands'][1:]))
+-            self.assertTrue(all(c['exit_code']==0 and c['argv'][0]==str(self.cli) for c in m['commands']))
+-        finally:
+-            for job in speaker.jobs:
+-                try:job.wait(timeout=8)
+-                except subprocess.TimeoutExpired:job.kill();job.wait();raise
+-        self.assertGreaterEqual(float(self.audio.with_suffix('.duration').read_text()),6)
++        self.run_capture(handler,startup=True)
++        self.assertEqual(len(events),2)
++        m=self.saved();self.assertEqual(m['firmware_identity']['sha256'],hw.sha(self.image))
++        self.assertGreaterEqual(m['timing']['setup_elapsed_s'],6)
++        self.assertLess(m['timing']['capture_elapsed_s'],3)
++        self.assertLess(events[0]['host_elapsed_s'],3)
++        self.assertEqual(m['commands'][0]['timeout_s'],30)
++        self.assertTrue(all(c['timeout_s']==5 for c in m['commands'][1:]))
++        self.assertTrue(all(c['exit_code']==0 and c['argv'][0]==str(self.cli) for c in m['commands']))
+     def test_snapshot_timeout_stays_five_seconds_with_VM_OFF_startup_option(self):
+         self.configure(snapshot=6)
+         with self.assertRaisesRegex(RuntimeError,'snapshot \\(5s\\)'):
+@@ -129,6 +115,19 @@
+         with patch.object(sys,'argv',args),patch.object(hw,'programmer_cli') as cli,contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+             hw.main()
+         cli.assert_not_called()
++    def test_native_USB_error_is_not_timeout_and_never_delivers_a_cue(self):
++        self.configure(native_error=True)
++        with self.assertRaisesRegex(RuntimeError,'ST-LINK USB communication failed \\(DEV_USB_COMM_ERR\\)'):
++            self.run_capture(lambda *a:self.fail('No cue before valid identity'),startup=True)
++        m=self.saved();self.assertEqual(m['samples'],0);self.assertIsNone(m['firmware_identity'])
++        c=m['commands'][0];self.assertEqual(c['exit_code'],1);self.assertFalse(c.get('timeout',False))
++        self.assertEqual(c['timeout_s'],30);self.assertNotIn('CLI deadline exceeded',m['status'])
++    def test_bad_identity_readback_still_fails_SHA256_before_a_cue(self):
++        self.configure(bad_readback=True)
++        with self.assertRaisesRegex(AssertionError,'Firmware readback mismatch'):
++            self.run_capture(lambda *a:self.fail('No cue on wrong identity'),startup=True)
++        m=self.saved();self.assertEqual(m['samples'],0);self.assertIsNone(m['firmware_identity'])
++        self.assertEqual(m['commands'][0]['exit_code'],0)
+ 
+ 
+ if __name__=='__main__':unittest.main()

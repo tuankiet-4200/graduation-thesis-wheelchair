@@ -1,0 +1,30 @@
+--- before/tools/b2_policy_retest.py
++++ tools/b2_policy_retest.py
+@@ -205,7 +205,8 @@
+  print(board+' flash/MAC/full readbacks PASS',flush=True)
+ 
+ def main():
+- ap=argparse.ArgumentParser(description=__doc__);mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--verify-local',action='store_true');mode.add_argument('--flash-all',action='store_true');mode.add_argument('--flash-esp-only',action='store_true',help='Flash Hand/Bridge only; reference the preserved STM32 flash evidence, no STM32 access');mode.add_argument('--flash-hand-only',action='store_true',help='MAC/flash/full readback of Hand only; requires explicit --manifest, no STM32/Bridge access');mode.add_argument('--case',choices=['baseline','hand-functional','forward','backward','left','right','stops','loss','bridge-reset','stm32-reset'])
++ ap=argparse.ArgumentParser(description=__doc__);mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--verify-local',action='store_true');mode.add_argument('--flash-all',action='store_true');mode.add_argument('--flash-esp-only',action='store_true',help='Flash Hand/Bridge only; reference the preserved STM32 flash evidence, no STM32 access');mode.add_argument('--flash-hand-only',action='store_true',help='MAC/flash/full readback of Hand only; requires explicit --manifest, no STM32/Bridge access');mode.add_argument('--resume-hand-readback',action='store_true',help='Read-only Hand resume; no flash/erase/peer operations');mode.add_argument('--case',choices=['baseline','hand-functional','forward','backward','left','right','stops','loss','bridge-reset','stm32-reset'])
++ ap.add_argument('--readback-from',type=Path,help='Original Hand-only write evidence or a prior readback-resume directory')
+  ap.add_argument('--recovery-window',type=positive_int,default=15,help='Seconds between recovery cue and press gate (minimum15 for CLI)')
+  ap.add_argument('--esp-baud',type=positive_int,default=460800,help='ESP esptool baud for MAC/write/readback (default: 460800)')
+  ap.add_argument('--esp-timeout',type=positive_int,default=120,help='Positive bounded seconds per ESP subprocess (default: 120)')
+@@ -214,9 +215,16 @@
+  ap.add_argument('--manifest',type=Path,default=M,help='Explicit production candidate manifest; defaults to the original Policy C set')
+  ap.add_argument('--session',type=Path,default=ROOT_SESSION);ap.add_argument('--stlink',default='37FF71064E57343643E71443');ap.add_argument('--hand-port',default=PORTS['hand']);ap.add_argument('--bridge-port',default=PORTS['bridge']);ap.add_argument('--active-fixture-confirmed',action='store_true');a=ap.parse_args()
+  if not 15<=a.recovery_window<=30:ap.error('Recovery window must be15..30s; do not require hurried K0')
+- if a.flash_hand_only and not any(x=='--manifest' or x.startswith('--manifest=') for x in sys.argv[1:]):ap.error('Hand-only requires explicit --manifest; do not silently flash an older default candidate')
++ if (a.flash_hand_only or a.resume_hand_readback) and not any(x=='--manifest' or x.startswith('--manifest=') for x in sys.argv[1:]):ap.error('Hand-only requires explicit --manifest; do not silently select an older default candidate')
++ if a.resume_hand_readback and (a.readback_from is None or (a.esp_read_chunk is not None and a.esp_read_chunk>32768)):ap.error('Readback resume requires --readback-from and chunks at most32768 bytes')
++ if a.readback_from and not a.resume_hand_readback:ap.error('--readback-from requires --resume-hand-readback')
+  v=load(a.manifest)
+  if a.verify_local:print('PASS exact candidate hashes/configs; VM-OFF v3/88 words, production candidates only; no device access.');return
++ if a.resume_hand_readback:
++  from hand_readback_resume import resume
++  retained_peers(v)
++  baud=a.esp_baud if any(x=='--esp-baud' or x.startswith('--esp-baud=') for x in sys.argv[1:]) else 38400
++  resume(v,a.manifest,a.readback_from,a.session,a.hand_port,MACS['hand'],baud,a.esp_timeout,a.esp_read_chunk or 32768);return
+  if a.case in ['stops','loss','bridge-reset'] and not a.active_fixture_confirmed:ap.error('Real sustained feedback/action arrangement must be confirmed; otherwise keep active case NOT RUN; do not repeat preempted STOP attempts')
+  a.session.mkdir(parents=True,exist_ok=True)
+  if a.flash_all or a.flash_esp_only or a.flash_hand_only:

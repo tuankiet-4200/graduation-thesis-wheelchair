@@ -1,0 +1,24 @@
+{
+  "scope": "Two existing host executables only; source/RAM analysis, no target build/device/helper changes",
+  "results": [
+    {
+      "argv": [
+        "tests/icr_lite/build/platform_1",
+        "stale-service"
+      ],
+      "exit_code": 0,
+      "log": "platform_1_stale_service.log",
+      "sha256": "966ca274e37feb2a46924dca9fd10e63ff2aa6a973720e528d51fdd255a301a4"
+    },
+    {
+      "argv": [
+        "tests/icr_lite/build/platform_san_1",
+        "stale-service"
+      ],
+      "exit_code": 0,
+      "log": "platform_san_1_stale_service.log",
+      "sha256": "966ca274e37feb2a46924dca9fd10e63ff2aa6a973720e528d51fdd255a301a4"
+    }
+  ],
+  "meaning": "Actual STM32 adapter21ms service gap revokes while source proof need not be expired; not a hardware caller trace"
+}

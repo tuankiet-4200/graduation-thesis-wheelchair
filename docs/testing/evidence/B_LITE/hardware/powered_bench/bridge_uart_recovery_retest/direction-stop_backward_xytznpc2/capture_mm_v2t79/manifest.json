@@ -1,0 +1,39 @@
+{
+  "status": "FAIL/INTERRUPTED: CLI deadline exceeded; release Hand/remove VM; no reset retry",
+  "mode": "capture",
+  "phase": "powered",
+  "started_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "stlink": "37FF71064E57343643E71443",
+  "samples": 0,
+  "elapsed_s": 5.008733389000554,
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-u",
+        "0x08000000",
+        "34156",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/direction-stop_backward_xytznpc2/capture_mm_v2t79/stm32_readback.bin"
+      ],
+      "at_utc": "2026-12-13T08:31:13.052619+00:00",
+      "elapsed_s": 5.007979386000443,
+      "exit_code": 124,
+      "log": "cli_0000.txt",
+      "sha256": "e2ee50b4c74a5a08dc71b144b3751e819a3323866440e12dec71a33c68f1650d",
+      "timeout": true
+    }
+  ],
+  "files": {
+    "cli_0000.txt": {
+      "bytes": 285,
+      "sha256": "e2ee50b4c74a5a08dc71b144b3751e819a3323866440e12dec71a33c68f1650d"
+    }
+  },
+  "firmware_identity": null,
+  "limitations": "SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM."
+}

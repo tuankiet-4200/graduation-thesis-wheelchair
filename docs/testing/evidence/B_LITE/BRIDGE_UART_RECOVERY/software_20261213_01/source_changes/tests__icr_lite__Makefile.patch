@@ -1,0 +1,15 @@
+--- tests/icr_lite/Makefile before task
++++ tests/icr_lite/Makefile after task
+@@ -28,6 +28,12 @@
+ 	$(CC) $(FLAGS) $(APP_INC) test_bridge_app.c $(CORE) -o $@
+ build/bridge_san: test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/app_b_lite.c | ../icr_bridge/build/stubs
+ 	$(CC) $(FLAGS) $(SAN) $(APP_INC) test_bridge_app.c $(CORE) -o $@
++BRIDGE_RECOVERY_CASES = stable unbound suspend_missing suspend_no_session uart_corrupt rf_link uart_event uart_parity uart_break uart_data_break uart_repeated uart_persistent uart_no_neutral uart_stale_status uart_old_beacon uart_delayed_stop event_queue fifo buffer_full unknown_event rx_query rx_read rx_residence tx_short flush_fail flush_fail_late hard_then_line soft_then_hard line_and_fifo first_cause recovery_held recovery_repeated recovery_persistent recovery_silence recovery_stop_lost
++.PHONY: bridge_recovery bridge_recovery_sanitize
++bridge_recovery: build/bridge
++	for c in $(BRIDGE_RECOVERY_CASES); do ./build/bridge $$c || exit 1; done
++bridge_recovery_sanitize: build/bridge_san
++	for c in $(BRIDGE_RECOVERY_CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/bridge_san $$c || exit 1; done
+ build/hand: test_hand_app.c $(HAND_SRC) $(APP)/main/app_icr.c | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+ 	$(CC) $(FLAGS) $(APP_INC) test_hand_app.c $(HAND_SRC) -lm -o $@
+ build/hand_san: test_hand_app.c $(HAND_SRC) $(APP)/main/app_icr.c | ../icr_hand/build/stubs ../icr_bridge/build/stubs

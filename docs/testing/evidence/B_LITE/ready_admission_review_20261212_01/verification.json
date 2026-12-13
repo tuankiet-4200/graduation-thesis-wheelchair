@@ -1,0 +1,52 @@
+{
+  "status": "OFFLINE REVIEW COMPLETE; hardware READY remains BLOCKED",
+  "created_utc": "2026-12-12T12:14:17.223715+00:00",
+  "hardware_access": false,
+  "firmware_changed": false,
+  "target_build": false,
+  "manifest": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json",
+    "sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd"
+  },
+  "evidence": {
+    "path": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/hand-functional_rzwyhl31/capture_krw86jiu",
+    "manifest_sha256": "482d0e360aff24a67e95a9ecc0a8ee825c9de9d8c990e438781cda61341b9fd7",
+    "raw_snapshots_verified": 128,
+    "target_span_ms": 16727,
+    "sequence": [
+      992,
+      1820
+    ],
+    "rx_delta": 48706,
+    "session_unchanged": true,
+    "stops_unchanged": 53,
+    "state": 0,
+    "fault": 0,
+    "comm_hold": 0,
+    "comm_saved_rx": 0
+  },
+  "confirmed": [
+    "IDLE0/no hard fault; K0 not required and no-op with fault0",
+    "Current source/session/sequence/freshness admission progresses",
+    "No retained communication hold or observed session/STOP churn",
+    "Premature final button input cannot explain initial IDLE",
+    "No sustained VALID/released eligibility observed; individual packet flags and Hand input diagnostics absent"
+  ],
+  "unknown": [
+    "Hand calibration success/need_neutral/classifier state/sensor validity",
+    "Actual GPIO27 raw/debounced release and packet VALID/PRESS bits"
+  ],
+  "decision": "No operator-only cure or firmware defect established. Correct only state-aware operator guidance; use existing saved/already-running Hand diagnostic fields for the remaining distinction. No further capture/reset prescribed.",
+  "tooling_tests": {
+    "status": "PASS",
+    "count": 35,
+    "log": "docs/testing/evidence/B_LITE/ready_admission_review_20261212_01/tooling_tests.txt",
+    "sha256": "b66c6fc36c105e8baab611ec6bf922a9e5a43d4febd40b6874dc95052ff9d0cf"
+  },
+  "source_sha256": {
+    "tools/b2_policy_retest.py": "52465ef40f3ea62bbb895ac9c12b0514431d27981b202c782ca7796b07035542",
+    "tests/test_b2_policy_retest.py": "ad4e1b092737c863b5c119f15e6844502b50eab8bc35b1b8553f00141541a868"
+  },
+  "report": "docs/testing/B_LITE_READY_ADMISSION_REVIEW.md",
+  "staged": 0
+}

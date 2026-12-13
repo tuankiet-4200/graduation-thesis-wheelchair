@@ -1,0 +1,79 @@
+[
+  {
+    "argv": [
+      "make",
+      "-C",
+      "tests/motion_controller",
+      "build/test",
+      "build/sanitize"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_0.txt",
+    "sha256": "b31b059ba96b34b53080e08f3391955d80e1893e0151d316661cfa844b9076e1"
+  },
+  {
+    "argv": [
+      "env",
+      "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS=halt_on_error=1",
+      "tests/motion_controller/build/test"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_1.txt",
+    "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+  },
+  {
+    "argv": [
+      "env",
+      "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS=halt_on_error=1",
+      "tests/motion_controller/build/sanitize"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_controller_2.txt",
+    "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+  },
+  {
+    "argv": [
+      "make",
+      "-C",
+      "tests/motion_monitor",
+      "build/test",
+      "build/sanitize"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_0.txt",
+    "sha256": "e0d28d38c45916f70ca33b0f8f9ac1a355d99306a10897a46ac9d6860098b48c"
+  },
+  {
+    "argv": [
+      "env",
+      "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS=halt_on_error=1",
+      "tests/motion_monitor/build/test"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_1.txt",
+    "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+  },
+  {
+    "argv": [
+      "env",
+      "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS=halt_on_error=1",
+      "tests/motion_monitor/build/sanitize"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/motion_monitor_2.txt",
+    "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+  },
+  {
+    "argv": [
+      "python3",
+      "tests/icr_motion/test_hardware_tool.py"
+    ],
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B2_ICR/MOTION_FAULT/software_20261212_01/hardware_helper_test.txt",
+    "sha256": "ae543fda605cb6f41b05877e68bb14c3d8a3c12a451e165926d779faabe1f6b5"
+  }
+]

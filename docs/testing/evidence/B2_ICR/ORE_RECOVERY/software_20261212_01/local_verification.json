@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_policy_retest.py",
+        "--verify-local",
+        "--manifest",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/candidate_local.txt",
+      "sha256": "73d5f731690b737b6cf5ab15b88f8029ae320405a2bcbf4b6a5d193f7247443f"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_hardware.py",
+        "--verify-local",
+        "--manifest",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/generic_local.txt",
+      "sha256": "1b3bc5d886946e44cedb649f6855585df851433de0d3963b85e8bf31a4f059e7"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/whitespace.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-objdump",
+        "-d",
+        "--disassemble=icr_stm32_step",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/vmoff/repair_disassembly.txt",
+      "sha256": "e9b18dde981ae5250c6adbda6ae85b34c266873294462692e8a4ab3294767bd2"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-objdump",
+        "-d",
+        "--disassemble=icr_stm32_step",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/powered/repair_disassembly.txt",
+      "sha256": "4e29dc500d417eb8e1eb2cd4aba6c7e486585f7bcab1fa4d6b9951465516c0bf"
+    }
+  ]
+}

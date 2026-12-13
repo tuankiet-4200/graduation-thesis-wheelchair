@@ -1,0 +1,599 @@
+{
+  "mode": "OFFLINE ONLY",
+  "manifest_sha256": "12cb340f838e79f7901e06ca31e65174fc0eb06a32e50dc22fb83395ac254204",
+  "Hand_identity": {
+    "write": "PASS (preserved original successful write)",
+    "readback": "FULL READBACK SHA256 PASS",
+    "artifacts": {
+      "0x1000": {
+        "file": "hand_0x1000_readback.bin",
+        "bytes": 25984,
+        "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc",
+        "status": "FULL READBACK PASS"
+      },
+      "0x8000": {
+        "file": "hand_0x8000_readback.bin",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "status": "FULL READBACK PASS"
+      },
+      "0x10000": {
+        "file": "hand_0x10000_readback.bin",
+        "bytes": 770784,
+        "sha256": "de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761",
+        "status": "FULL READBACK PASS"
+      }
+    },
+    "original_write": {
+      "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/flash_hand_ysa9i_s_",
+      "result_sha256": "c66df34231fa573a5ee8a1111245c84fe19b401e7d0bbc73abd0ebc2ff2bf5c9",
+      "hand_flash_sha256": "16b0ca82a59baf3b2b1c8f06700798ee7b25bbb09643e6605c6fc9e1fcdaf04d",
+      "write_log_sha256": "a5f2bdf984a2c50ae282f349159cd08a473ee3954ab992d742334a3500a318e4",
+      "write_record_index": 1,
+      "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "mac": "38:18:2b:2e:e9:d4",
+      "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+    }
+  },
+  "console": {
+    "hand_console_20261212_194909_jqu3lkxc": {
+      "rows": 39,
+      "counts": {
+        "state": {
+          "NEUTRAL": 39
+        },
+        "reason": {
+          "OK": 39
+        },
+        "cal": {
+          "1": 39
+        },
+        "need_neutral": {
+          "0": 39
+        },
+        "raw": {
+          "1": 34,
+          "0": 5
+        },
+        "db": {
+          "1": 34,
+          "2": 5
+        },
+        "why_name": {
+          "WAIT_PRESS": 34,
+          "WAIT_DIRECTION": 5
+        },
+        "q": {
+          "1": 34,
+          "0": 5
+        },
+        "intent": {
+          "0": 34,
+          "1": 5
+        },
+        "NOT_RELEASED_from_diag": {
+          "0": 34,
+          "1": 5
+        }
+      },
+      "verdict": "Neutral observed; button procedure PARTIAL (operator missed cue); second capture supplies acceptance"
+    },
+    "hand_console_20261212_194937_q7lhc761": {
+      "rows": 40,
+      "counts": {
+        "state": {
+          "NEUTRAL": 40
+        },
+        "reason": {
+          "OK": 40
+        },
+        "cal": {
+          "1": 40
+        },
+        "need_neutral": {
+          "0": 40
+        },
+        "raw": {
+          "1": 38,
+          "0": 2
+        },
+        "db": {
+          "1": 38,
+          "2": 2
+        },
+        "why_name": {
+          "WAIT_PRESS": 38,
+          "WAIT_DIRECTION": 2
+        },
+        "q": {
+          "1": 38,
+          "0": 2
+        },
+        "intent": {
+          "0": 38,
+          "1": 2
+        },
+        "NOT_RELEASED_from_diag": {
+          "0": 38,
+          "1": 2
+        }
+      },
+      "verdict": "Neutral/button PASS"
+    }
+  },
+  "captures": {
+    "hand-functional_nye110w2": {
+      "samples": 433,
+      "tick_first": 16056965,
+      "tick_last": 16114566,
+      "delta": {
+        "rx_bytes": 167776,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 0,
+        "generation": 0,
+        "comm_soft": 3,
+        "comm_resyncs": 4,
+        "comm_hard": 0
+      },
+      "mapping": {
+        "forward": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        },
+        "backward": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        },
+        "left": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        },
+        "right": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        }
+      },
+      "capture_status": "FAIL/INTERRUPTED: ",
+      "assessment_error": "",
+      "right_press_tick": null,
+      "final_safe_inhibited": true,
+      "first_record_immutable": "First record established within capture"
+    },
+    "hand-functional_f2y8dsse": {
+      "samples": 273,
+      "tick_first": 16144335,
+      "tick_last": 16180738,
+      "delta": {
+        "rx_bytes": 105953,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 1,
+        "generation": 1,
+        "comm_soft": 0,
+        "comm_resyncs": 0,
+        "comm_hard": 0
+      },
+      "mapping": {
+        "forward": {
+          "verdict": "Logical mapping Hardware PASS",
+          "qualified_snapshots": [
+            {
+              "index": 175,
+              "host_utc": "2026-12-12T19:54:56.311355+00:00",
+              "tick": 16167337,
+              "start_ms": 16167260,
+              "starts": 1,
+              "generation": 1,
+              "request": 1,
+              "sequence": 1258,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835492999,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            },
+            {
+              "index": 176,
+              "host_utc": "2026-12-12T19:54:56.448837+00:00",
+              "tick": 16167478,
+              "start_ms": 16167260,
+              "starts": 1,
+              "generation": 1,
+              "request": 1,
+              "sequence": 1264,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835492999,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            },
+            {
+              "index": 177,
+              "host_utc": "2026-12-12T19:54:56.586360+00:00",
+              "tick": 16167617,
+              "start_ms": 16167260,
+              "starts": 1,
+              "generation": 1,
+              "request": 1,
+              "sequence": 1271,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835492999,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            }
+          ]
+        },
+        "backward": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        },
+        "left": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        },
+        "right": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        }
+      },
+      "capture_status": "FAIL/INTERRUPTED: ",
+      "assessment_error": "",
+      "right_press_tick": null,
+      "final_safe_inhibited": true,
+      "first_record_immutable": "First record established within capture"
+    },
+    "hand-functional_smnvxzgx": {
+      "samples": 794,
+      "tick_first": 16182925,
+      "tick_last": 16289599,
+      "delta": {
+        "rx_bytes": 310415,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "starts": 3,
+        "generation": 3,
+        "comm_soft": 4,
+        "comm_resyncs": 6,
+        "comm_hard": 0
+      },
+      "mapping": {
+        "forward": {
+          "verdict": "Logical mapping Hardware PASS",
+          "qualified_snapshots": [
+            {
+              "index": 172,
+              "host_utc": "2026-12-12T19:55:34.718052+00:00",
+              "tick": 16206130,
+              "start_ms": 16206115,
+              "starts": 2,
+              "generation": 2,
+              "request": 2,
+              "sequence": 747,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493001,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            },
+            {
+              "index": 173,
+              "host_utc": "2026-12-12T19:55:34.860714+00:00",
+              "tick": 16206267,
+              "start_ms": 16206115,
+              "starts": 2,
+              "generation": 2,
+              "request": 2,
+              "sequence": 753,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493001,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            },
+            {
+              "index": 174,
+              "host_utc": "2026-12-12T19:55:34.991056+00:00",
+              "tick": 16206412,
+              "start_ms": 16206115,
+              "starts": 2,
+              "generation": 2,
+              "request": 2,
+              "sequence": 761,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493001,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            },
+            {
+              "index": 175,
+              "host_utc": "2026-12-12T19:55:35.130438+00:00",
+              "tick": 16206545,
+              "start_ms": 16206115,
+              "starts": 2,
+              "generation": 2,
+              "request": 2,
+              "sequence": 767,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493001,
+              "command": 1,
+              "motion_state": 2,
+              "right_millirpm": 30000,
+              "left_millirpm": 30000
+            }
+          ]
+        },
+        "backward": {
+          "verdict": "Logical mapping Hardware PASS",
+          "qualified_snapshots": [
+            {
+              "index": 384,
+              "host_utc": "2026-12-12T19:56:02.832428+00:00",
+              "tick": 16234528,
+              "start_ms": 16234518,
+              "starts": 3,
+              "generation": 3,
+              "request": 3,
+              "sequence": 398,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493004,
+              "command": 2,
+              "motion_state": 3,
+              "right_millirpm": -30000,
+              "left_millirpm": -30000
+            },
+            {
+              "index": 385,
+              "host_utc": "2026-12-12T19:56:02.974264+00:00",
+              "tick": 16234660,
+              "start_ms": 16234518,
+              "starts": 3,
+              "generation": 3,
+              "request": 3,
+              "sequence": 405,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493004,
+              "command": 2,
+              "motion_state": 3,
+              "right_millirpm": -30000,
+              "left_millirpm": -30000
+            },
+            {
+              "index": 386,
+              "host_utc": "2026-12-12T19:56:03.108388+00:00",
+              "tick": 16234798,
+              "start_ms": 16234518,
+              "starts": 3,
+              "generation": 3,
+              "request": 3,
+              "sequence": 411,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493004,
+              "command": 2,
+              "motion_state": 3,
+              "right_millirpm": -30000,
+              "left_millirpm": -30000
+            },
+            {
+              "index": 387,
+              "host_utc": "2026-12-12T19:56:03.248442+00:00",
+              "tick": 16234940,
+              "start_ms": 16234518,
+              "starts": 3,
+              "generation": 3,
+              "request": 3,
+              "sequence": 419,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493004,
+              "command": 2,
+              "motion_state": 3,
+              "right_millirpm": -30000,
+              "left_millirpm": -30000
+            }
+          ]
+        },
+        "left": {
+          "verdict": "Logical mapping Hardware PASS",
+          "qualified_snapshots": [
+            {
+              "index": 592,
+              "host_utc": "2026-12-12T19:56:30.734925+00:00",
+              "tick": 16262690,
+              "start_ms": 16262594,
+              "starts": 4,
+              "generation": 4,
+              "request": 4,
+              "sequence": 834,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493006,
+              "command": 3,
+              "motion_state": 4,
+              "right_millirpm": 30000,
+              "left_millirpm": -30000
+            },
+            {
+              "index": 593,
+              "host_utc": "2026-12-12T19:56:30.870285+00:00",
+              "tick": 16262827,
+              "start_ms": 16262594,
+              "starts": 4,
+              "generation": 4,
+              "request": 4,
+              "sequence": 840,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493006,
+              "command": 3,
+              "motion_state": 4,
+              "right_millirpm": 30000,
+              "left_millirpm": -30000
+            },
+            {
+              "index": 594,
+              "host_utc": "2026-12-12T19:56:31.011526+00:00",
+              "tick": 16262968,
+              "start_ms": 16262594,
+              "starts": 4,
+              "generation": 4,
+              "request": 4,
+              "sequence": 847,
+              "intent": 1,
+              "session_hi": 2547091266,
+              "session_lo": 1835493006,
+              "command": 3,
+              "motion_state": 4,
+              "right_millirpm": 30000,
+              "left_millirpm": -30000
+            }
+          ]
+        },
+        "right": {
+          "verdict": "NOT EXERCISED: no coherent new START/targets proof",
+          "qualified_snapshots": []
+        }
+      },
+      "capture_status": "FAIL/INTERRUPTED: Fresh Neutral intent not verified after5s; RELEASE/Neutral and stop. No direction, K0 or retry",
+      "assessment_error": "Fresh Neutral intent not verified after5s; RELEASE/Neutral and stop. No direction, K0 or retry",
+      "right_press_tick": 16284527,
+      "final_safe_inhibited": true,
+      "first_record_immutable": true
+    }
+  },
+  "combined": {
+    "forward": {
+      "verdict": "Logical direction mapping Hardware PASS",
+      "evidence": [
+        {
+          "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_f2y8dsse/capture_i9j1it2m",
+          "count": 3,
+          "first": {
+            "index": 175,
+            "host_utc": "2026-12-12T19:54:56.311355+00:00",
+            "tick": 16167337,
+            "start_ms": 16167260,
+            "starts": 1,
+            "generation": 1,
+            "request": 1,
+            "sequence": 1258,
+            "intent": 1,
+            "session_hi": 2547091266,
+            "session_lo": 1835492999,
+            "command": 1,
+            "motion_state": 2,
+            "right_millirpm": 30000,
+            "left_millirpm": 30000
+          }
+        },
+        {
+          "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_smnvxzgx/capture_8qmudtzt",
+          "count": 4,
+          "first": {
+            "index": 172,
+            "host_utc": "2026-12-12T19:55:34.718052+00:00",
+            "tick": 16206130,
+            "start_ms": 16206115,
+            "starts": 2,
+            "generation": 2,
+            "request": 2,
+            "sequence": 747,
+            "intent": 1,
+            "session_hi": 2547091266,
+            "session_lo": 1835493001,
+            "command": 1,
+            "motion_state": 2,
+            "right_millirpm": 30000,
+            "left_millirpm": 30000
+          }
+        }
+      ]
+    },
+    "backward": {
+      "verdict": "Logical direction mapping Hardware PASS",
+      "evidence": [
+        {
+          "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_smnvxzgx/capture_8qmudtzt",
+          "count": 4,
+          "first": {
+            "index": 384,
+            "host_utc": "2026-12-12T19:56:02.832428+00:00",
+            "tick": 16234528,
+            "start_ms": 16234518,
+            "starts": 3,
+            "generation": 3,
+            "request": 3,
+            "sequence": 398,
+            "intent": 1,
+            "session_hi": 2547091266,
+            "session_lo": 1835493004,
+            "command": 2,
+            "motion_state": 3,
+            "right_millirpm": -30000,
+            "left_millirpm": -30000
+          }
+        }
+      ]
+    },
+    "left": {
+      "verdict": "Logical direction mapping Hardware PASS",
+      "evidence": [
+        {
+          "capture": "docs/testing/evidence/B_LITE/hardware/comm_recovery_retest/final_hand_mount_v2_revalidation/hand-functional_smnvxzgx/capture_8qmudtzt",
+          "count": 3,
+          "first": {
+            "index": 592,
+            "host_utc": "2026-12-12T19:56:30.734925+00:00",
+            "tick": 16262690,
+            "start_ms": 16262594,
+            "starts": 4,
+            "generation": 4,
+            "request": 4,
+            "sequence": 834,
+            "intent": 1,
+            "session_hi": 2547091266,
+            "session_lo": 1835493006,
+            "command": 3,
+            "motion_state": 4,
+            "right_millirpm": 30000,
+            "left_millirpm": -30000
+          }
+        }
+      ]
+    },
+    "right": {
+      "verdict": "NOT EXERCISED / blocked before START",
+      "evidence": []
+    }
+  },
+  "remaining_directions": [
+    "right"
+  ],
+  "limitations": [
+    "Interrupted overall capture is not full functional acceptance. Independent coherent atomic mapping evidence is retained.",
+    "VM-OFF logical targets only; no physical motor direction or independent STOP/fault/reset acceptance.",
+    "Existing 440ms zero-feedback startup protection may preempt STOP; it is unchanged.",
+    "No inference of RF root cause from comm_soft; RIGHT press lost intent after soft incident, not a proven mapping failure."
+  ]
+}

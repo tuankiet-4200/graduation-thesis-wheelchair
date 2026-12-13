@@ -1,9 +1,1026 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 11/12/2026
+**Last updated:** 13/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
 
-**Current operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
+**M9.1 local checkpoint13December — operator-authorized commit/tag; STOP here before M9.2 implementation.**
+Restorable baseline: existing B-Lite Hand controls actual motors in four directions
+and independent Dead-man release STOP has scoped Hardware PASS on the secured,
+unloaded wheels-off-ground bench. Original FAIL/interrupted captures and the late
+idle communication incident remain preserved; scoped acceptance does not overwrite
+their overall failures. Exact current Hand/Bridge/STM32 identities are retained.
+Active communication-loss/reconnect remains PENDING / DEFERRED; ground motion,
+standalone acceptance, full B2 and MOTOR-STARTUP-01 are NOT accepted/OPEN. No new
+firmware change/build/flash/hardware test or M9.2 implementation in this checkpoint.
+Requested local tag: `m9.1-hand-bench-verified`; no push. Git stores reviewed
+source/config/tests/helpers/metadata; raw evidence/artifacts are preserved in a
+hash-inventoried local archive, following the existing B1 policy. Restore requires
+the matching archive as well as the Git checkout; this is not an off-machine backup.
+[Checkpoint scope/restoration](docs/testing/M9_1_HAND_BENCH_CHECKPOINT.md).
+
+**Current Voice integration review13December: reuse existing English V5.1 MVP; do not restart ASR/Voice from zero.**
+Sibling repo `graduation-thesis-voice`, clean feature/voice-whisper at16db48ab…,
+contains pinned whisper.cpp1.8.2/tiny.en, five English commands, confirmation10s,
+STOP bypass, JSON UDP and KEEP100ms; historical fake integration72/72 PASS is
+preserved,72 test methods inspected, no suites rerun. Fake500ms lease is not a
+real motor guarantee. Actual temporary dependency paths need locating at execution,
+not automatic ASR rebuild/download.
+Review identifies the minimum gaps: Lite Bridge does not compile UDP listener;
+old listener inhibits START/KEEP; codec/runtime/backend admit HAND only; real mode/
+request/result reporting and PC device/completion profile are missing. Wi-Fi
+initialization must have one owner and preserve ESP-NOW channel6. Proposed explicit
+operator mode request via Bridge USB is decided/acknowledged by STM32, not ASR/UDP.
+Preserve confirmation, exclusive sources, STOP from either, freshness/no replay;
+never re-stamp cached Voice commands. Current4s hard run bound conflicts with longer
+continuous requests: retain it for scoped first integration or explicitly resolve
+the policy before claiming continuous fulfilled; do not auto-repeat START or relax
+protections. Nominal KEEP100ms must account for RTT/source proof and retained120/
+160/200ms limits, not blindly inherit fake500ms. No final wire change approved here.
+**Next proposed task: M9.2 Voice→B-Lite adapter SOFTWARE-ONLY**, connecting existing
+PC transport, Bridge UDP/UART adapter and STM32 source arbitration/results, focused
+seam tests then sequential-j1 affected targets. Keep Hand image if wire-compatible.
+No new MVP/mock campaign, implementation/build/hardware/flash in this review.
+Physical Hand motion4/4 and Dead-man STOP scoped PASS remain; active-loss PENDING/
+DEFERRED, full B2/ground/MOTOR-STARTUP-01 OPEN. Prior Vietnamese/new-MVP proposal
+is superseded. [Concrete review/roadmap](docs/testing/B_LITE_EXISTING_VOICE_INTEGRATION_REVIEW.md).
+
+**Previous M9.1 / B-Lite13December: Dead-man release STOP Hardware PASS scoped to secured unloaded bench; physical motion4/4 retained.**
+`first-backward_bib2ze16/capture_armf7ans`:246 raw snapshots/hash/readback verified.
+New START/generation14, BACKWARD−30/−30RPM, signed encoder feedback and Monitor
+RUNNING. STOP248→249 at tick6524961, full authorization/drive/PI/duty/STBY/CCR0;
+stationary qualification and132 inhibited samples, no restart. Explicit operator
+YES YES (released button while pose held, VM ON until wheels stopped, then cut)
+is saved as a separate post-capture addendum; raw files/results remain unchanged.
+Original overall FAIL retained: soft communication incident during WAIT_REPORT,
+15.770s after inhibit/11.507s after cut cue, no hard fault/output/start. Exact cause
+unresolved; this late idle event is not an active-loss acceptance test.122ms sampled
+active→inhibit spacing is not physical STOP latency.
+**Latest operator decision:** do not repeat verified motion/STOP. Active communication
+loss/reconnect/held-no-auto-resume stays PENDING / DEFERRED; no loss test/helper now.
+Future test needs a real5–10s bench action window without relaxing detection/safety;
+current4s request/3s host guard cannot provide it merely by longer helper waits.
+**Next proposed implementation: Voice MVP SOFTWARE-ONLY on PC, dry-run ASR/intent
+log for five commands plus STOP/unknown-input tests; no motor packets.** B-Lite
+currently admits HAND only; existing UDP Voice code does not mean Voice is integrated.
+Model completion and Voice preparation proceed; essential deferred safety/ground
+admission/full B2/MOTOR-STARTUP-01 remain OPEN. No firmware/helper changes, build,
+flash/reset/device access or new motor tests by Codex.
+[Scoped STOP closeout](docs/testing/B_LITE_DEADMAN_STOP_HARDWARE_CLOSEOUT.md),
+[operator addendum and verified metrics](docs/testing/evidence/B_LITE/DEADMAN_STOP/closeout_20261213_01/).
+
+**Previous M9.1 / B-Lite checkpoint13December: physical motor motion observed in all four directions, operator-confirmed4/4.**
+FORWARD retains four saved encoder/Monitor proofs. BACKWARD/LEFT/RIGHT now have
+correct new START/generation/request, command and signed wheel targets; sampled
+PWM/initial signed encoder feedback plus inter-capture counts corroborate physical
+motion. Six new matching captures stop at the first START sample12–67ms later;
+Monitor remains STARTUP1, not yet sampled RUNNING. Full powered acceptance is
+not implied by this milestone. Hand Mount V2 logical4/4 stays accepted.
+Exact blocker is a confirmed helper defect: START guard required Motion state2
+(FORWARD) for every direction. Actual firmware correctly uses BACKWARD3/LEFT4/
+RIGHT5; every other START predicate is satisfied in all six traces. Minimal guard
+correction and realistic fixtures91/91 focused tests PASS; before/after replay6/6.
+No firmware/CLI adapter change, new helper/class/audio, build or flash.
+All16 existing B/L/R captures/1251 snapshots verified. No captured post-START
+release STOP or active loss acceptance; STOP counters do not progress within
+these captures. Inter-file STOP increments alone cannot establish the cause.
+RIGHT test with LEFT gesture is operator mismatch, not a confirmed firmware defect.
+**Next:** one targeted release-STOP trial using corrected first-backward, not a
+four-direction retest; then bounded active loss/reconnect/no-auto-resume with a
+separate fresh intent. Essential remaining Neutral/INVALID/reset/recovery/startup/
+source gates still precede controlled ground Hand motion, then Voice. Full B2 and
+MOTOR-STARTUP-01 OPEN. No repeated USB/Hand/boot/flash campaign or Codex device access.
+[Milestone/metrics and exact next command](docs/testing/B_LITE_M9_1_FOUR_DIRECTION_MOTION_CLOSEOUT.md),
+[saved verification](docs/testing/evidence/B_LITE/M9_1_PHYSICAL_MOTION/software_20261213_01/).
+
+**Previous13December: first-backward/first-left/first-right reuse FirstForward, terminal only; ST-LINK USB blocker identified.**
+Latest two captures (`7h_kgzn6`, `vrnjcrn1`) exit1 with explicit
+`ST-LINK error (DEV_USB_COMM_ERR)` at5.022/5.016s, within the existing30s Python
+identity budget.0 snapshots/0 cues; no BACKWARD motion exercised. This is a native
+USB/debug-link error, not an audio/capture deadline or Hand/Bridge runtime fault.
+Exact cable/port/probe/host cause is not uniquely established; no timeout increase
+or identity bypass. Error is now surfaced directly by the shared CLI adapter.
+Approved simplification removes speech/audio classes, sound gating and direction-stop
+mode; three named modes use the same existing FirstForward/Capture flow, plus
+signed direction checks and physical release STOP evidence. No new orchestration
+classes/helper.60s VM/Enter,30s Neutral≥5s,15s gesture,60s after-stop report; all
+firmware deadlines/output/fault protections and original artifacts unchanged.
+Focused host verification95/95 PASS (88 orchestration +7 CLI/deadline/identity
+cases), including native USB exit1 and wrong-readback rejection. Local candidate/
+preflight hashes PASS;192 firmware source hashes retained. [Saved tooling evidence](docs/testing/evidence/B_LITE/POWERED_DIRECTION_STOP/simple_20261213_01/).
+Next: VM OFF, close competing debug sessions and reconnect ST-LINK USB once
+(Hand/Bridge unchanged); then one first-backward command. Persistent USB error
+means stop, no repeated capture/reset/timeout loop. [Current commands/runbook](docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md).
+Four actual FORWARD starts and all failed captures preserved; new powered directions,
+essential STOP/loss/reset and full B2/MOTOR-STARTUP-01 remain OPEN. No build/flash
+or Codex board access.
+
+**Previous13December: six BACKWARD startups failed at CLI identity, before any operator cue or motion; bounded host deadline handling corrected.**
+All six saved attempts have0 snapshots/0 cues/no readback identity; the first
+read-only HOTPLUG `-u` subprocess is killed at≈5.008s. PRE-BRIEF only prints;
+audio is not invoked before that command. The same5s limit existed in successful
+FORWARD runs (readback≈0.26–0.27s), so no new audio-induced timeout is established.
+Why the real CLI now stalls at its visible banner remains unresolved.
+Tooling now separates VM-OFF startup identity (one30s full SHA256 check) from
+unchanged5s snapshot calls, and starts capture time after setup. Logs record stage
+and actual timeout. No automatic retry/reset; no VM/press cue without live gates.
+5 real timed-subprocess regressions PASS (6s identity/audio, old5s reproduction,
+snapshot5s retained, no late cue after capture expiry),87 powered-helper tests and
+decoder/output-gate check PASS.
+Firmware/artifacts/actual safety deadlines unchanged; no build/flash/device access.
+**Next: one BACKWARD direction-stop command**, VM OFF initially; startup may wait
+30s. If it still fails, remain VM OFF/stop, no repeated attempt or board reset.
+[Review](docs/testing/B_LITE_POWERED_STARTUP_DEADLINE_REVIEW.md) and
+[operator command](docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md).
+BACKWARD/LEFT/RIGHT powered acceptance remains NOT EXERCISED; four physical FORWARD
+proofs retained. Full B2/MOTOR-STARTUP-01 OPEN; no new hardware PASS.
+
+**Previous13December: approved powered direction/release-STOP helper continuation Implemented/Host-tested; hardware pending.**
+Existing powered helper now supports one independent BACKWARD/LEFT/RIGHT
+`direction-stop` case, combining motion with actual release STOP evidence.
+Short speech/bell cues,60s VM/Enter and report windows,30s Neutral press with≥5s
+preparation and15s natural gesture window; no fixed multi-direction timeline.
+Release cue is not input proof: require motion/Monitor, STOP counter progress,
+full output inhibition, fresh released source/stationary ending and two separate
+operator observations (physical direction; button release while pose/VM maintained).
+Safe STOP before the cue is retained. A held button, new error/soft/hard fault,
+unobserved revocation or additional START cannot become PASS or auto-resume.
+Firmware4s request/440ms Monitor/freshness/duty/hard-latch semantics unchanged;
+host active observation still bounded (3s worst-case), not an automatic cutoff.
+Focused powered tooling87/87 PASS; no firmware changes/build/flash or Codex device
+access. Hand/Bridge/both STM32 artifacts retained exactly. Four physical FORWARD
+starts and all failed/interrupted trials remain preserved; no FORWARD/Hand retest.
+**Next operator action:** audible check VM OFF, then BACKWARD+release STOP using
+[the self-contained commands/runbook](docs/testing/B_LITE_POWERED_DIRECTION_STOP_RUNBOOK.md).
+If case completes normally, LEFT and RIGHT are separately started, with VM OFF
+before each; any failure stops without automatic retry. Existing generation6
+Monitor fault may recover only through the eligible VM-OFF K0 gate, never VM ON.
+Independent Neutral/INVALID/loss/reset/recovery and startup/source adequacy remain
+essential bench gates before controlled ground motion, then Voice. Full B2 and
+MOTOR-STARTUP-01 OPEN; no new hardware acceptance claimed.
+[Tooling closeout/evidence](docs/testing/B_LITE_POWERED_DIRECTION_STOP_SOFTWARE_CLOSEOUT.md).
+
+**Previous checkpoint13December: end-to-end physical motor motion achieved in four wireless Hand FORWARD trials.**
+Operator confirms real wheel rotation. Saved generations1–4 each show a new START,
+targets +30/+30RPM, PI mask3, STBY/PWM, changing encoder counts, positive normalized
+speeds and Monitor RUNNING. Peak duty198permille/CCR158 remains below200/160 limits.
+All four trials still FAIL complete acceptance: Dead-man was not released (operator
+follow-up), so FORWARD/authority/output remained active when the helper's2s
+cue-relative abort fired. No released-input STOP defect or physical STOP latency
+is established; release/Neutral/INVALID/loss/reset acceptance remains OPEN.
+Some starts had VM already ON; per-attempt physical timing is unknown, not
+retrospectively procedural PASS. Hand Mount V2 logical4/4 PASS stays intact.
+Final `first-forward_bnanngu6` has existing generation6 B2_MONITOR8 / ICR_MOTION4,
+STARTUP_FAILURE1 at exactly440ms. First cause immutable; fresh sample ages0,
+outputs inhibited throughout; no successful K0 recovery observed before interrupt.
+Operator subsequently confirms a direct Dead-man/FORWARD attempt before starting
+that PC helper. FIRST_FAULT predates the first saved snapshot by12325ms and matches
+the current generation6 start. This is a pre-existing startup latch consistent
+with the outside-capture attempt, not evidence of helper/Bridge causation. Physical
+VM/individual-wheel startup conditions at that attempt remain unrecorded.
+Recurring low-session increments include both soft communication revocation and
+normal STOP revocation, not observed MCU resets. All four motion captures have
+stable sessions/error counters. No firmware correction/rebuild/flash justified.
+**Next:** minimal tooling-only continuation in the existing powered helper: human
+preparation/cue vs observed release semantics, terminal safe STOP handling and
+independent BACKWARD/LEFT/RIGHT selection, then missing bench motion/safety cases.
+Do not repeat Hand/FORWARD proof or a communication/reset campaign. Preserve the
+current latch; future K0 only under the existing eligible VM-OFF gate. Full B2,
+powered/ground safety and MOTOR-STARTUP-01 remain OPEN.
+[Offline findings](docs/testing/B_LITE_POWERED_MOTION_PROGRESS_REVIEW.md),
+[verified raw/hashes and four helper replays](docs/testing/evidence/B_LITE/powered_motion_progress_review_20261213_01/).
+No Codex device access, firmware/tooling changes, build, reset, flash or commit/push.
+
+**Previous checkpoint: new cold-boot RAM bundle completed; READY/VALID/release proof observed3/3, no READY firmware correction justified.**
+`ready-input-coldboot-XnWlcGEf`: three208-byte live RAM dumps match the exact powered
+ELF layout. StateREADY1/fault0, packetCOMMAND2/HAND1/flags0x01 in all; VALID1,
+ENABLE/NOT_RELEASED0, released/source_released1, intent/command/authorization/START0,
+output_inhibited1. Packets match runtime IDs/session/accepted sequence/beacon.
+Tick47960→48470 (510ms), accepted/seq956→981 (+25), RX+1470, loops+457; no new UART/
+parser/overflow/STOP/soft/resync/hard/recovery. Current UART553/parser1(PARTIAL at1896)/
+STOP225/soft1/resync1 are historical and unchanged. No reset observed during reads.
+Current input/release blocker is not reproduced; no Hand retest, threshold/source/
+helper/build/flash change needed. This new boot/calibration/session does not recover
+tpnov5ld flags or prove its soft callers/electrical cause.510ms RAM proof is not the
+2s baseline and does not expose STBY/CCRs/drive/PI; full powered admission not claimed.
+**Next separately started operator phase prepared:** existing first-forward with
+VM OFF, current unchanged firmware/USB/wiring and accepted fixture/cutoff/preflight;
+fresh same-capture READY/source/output gate remains mandatory before VM ON or press.
+No extra boot/reset/Hand/baseline campaign. No K0 needed; if new fault/K0 cue appears,
+keep VM OFF/stop. [Closeout and exact next-phase command](docs/testing/B_LITE_READY_INPUT_COLD_BOOT_CLOSEOUT.md).
+[Decoded raw/hashes](docs/testing/evidence/B_LITE/ready_input_cold_boot_closeout_20261213_01/).
+Existing Hand4/4 retained; full B2/powered safety/MOTOR-STARTUP-01 OPEN. No Codex device
+access/reset/flash/build/commit/push.
+
+**Previous instruction checkpoint: operator powered all boards off overnight; tpnov5ld live RAM lost. New cold-boot read-only input proof prepared, not executed.**
+No retrospective RAM reconstruction is possible; old tpnov5ld raw evidence and
+its conclusions remain preserved. Operator authorizes one new VM-OFF cold boot:
+STM32 logic+ST-LINK, Bridge immediately after, wait2s; then Hand held at accepted
+Neutral/released before power and8s after. Automatic Hand boot calibration is not
+a new mapping/gesture test or proof of PASS. No K0/manual reset/flash or VM ON.
+Use [one complete terminal block](docs/testing/B_LITE_READY_INPUT_COLD_BOOT_RUNBOOK.md):
+local candidate hash check then3 bounded HOTPLUG RAM reads of existing208-byte
+g_icr_stm32 at0x20000090, exact powered ELF layout; no serial console/target write.
+Unique ready-input-coldboot evidence/context separates new session/counters/input
+from tpnov5ld. READY now, if observed, would not prove the old failure's cause or
+admit powered motion. No firmware/helper/build change or Codex board access.
+Hand4/4 and existing images retained; full B2/MOTOR-STARTUP-01 OPEN.
+
+**Previous checkpoint —13/12/2026: corrected Bridge FLASH/MAC/FULL READBACK PASS; valid VM-OFF capture still IDLE, five soft incidents, no powered START.**
+`flash_bridge_1kaew5vt` independently verified (28 logs/all full hashes), matching
+Bridge757728/SHA212efe88…7c2/current manifest. `vm-on-check_tpnov5ld/capture_on_ygugf`:
+231 raw snapshots/30362ms, RX+88283 (~2907.68B/s); all IDLE0/fault0, UART413 fixed,
+parser/overflow0, STOP1 fixed, hard0/recoveries0; safe outputs/intent/START0. Soft/
+resync27→32, same high/session low+5; no runtime reset. Only WAIT, no ENABLE_VM.
+Operator confirms latest capture VM physically OFF/measured0V; previous VM-already-
+ON start is invalid for OFF-start admission and must not be conflated with this.
+Five incidents: saved RX/beacon ages84/167,115/204(already resynced),38/116,52/122,
+153/229ms. Source200 expiry excluded for all;3/4 also exclude beacon160 expiry,
+identifying local STM32 service/queued-byte20ms guard class. Exact guard/caller
+not stored;1/2/5 beacon expiry versus earlier guard remains unresolved. No received
+STOP/new parser/UART event explains them. No Bridge UART/physical cause invented.
+Crucially, after resync a hold-free epoch lasts13113ms, sequence4→653, still IDLE.
+Resync admits liveness, not VALID/release: flags absent in v3. Stable VALID/released
+input predicate remains missing; Hand logs from this run are unavailable. A longer
+READY wait, guard bypass, K0 or reset is not a justified fix. No source/helper/build/
+flash change in this review. Two existing guard host reproductions normal/san PASS.
+**One next action:** VM OFF, one bounded bundle of3 read-only RAM observations of
+existing g_icr_stm32 runtime/last_packet, using exact ELF layout/current CLI;
+no Hand port/test/gesture, reset, firmware or helper. [Findings and command](docs/testing/B_LITE_VM_OFF_READY_SOFT_INCIDENT_REVIEW.md).
+Operator hardware update recorded: extra470uF removed, VM-GND10kohm bleeder added,
+OUT+ cutoff retained, disconnected VM0V. Old readings/preflight preserved; no new
+powered acceptance inferred. [Record](docs/testing/evidence/B_LITE/hardware/powered_bench/hardware_configuration_20261213_02.json).
+Bridge deployment PASS is distinct from recovery/error-path HW acceptance; Hand4/4
+preserved. Powered motion/full B2/MOTOR-STARTUP-01 remain BLOCKED/OPEN. No Codex board
+access/reset/build/flash/commit/push. [Evidence](docs/testing/evidence/B_LITE/bridge_recovery_vmoff_review_20261213_01/).
+
+**Previous checkpoint —13/12/2026: approved Bridge-only UART recovery Implemented/Host-tested/Target-built; new Bridge hardware pending.**
+FRAME/PARITY/BREAK/DATA_BREAK now discard UART/parser/old STATUS/pending motion,
+send priority STOP, wait TX completion and discard pre-STOP input, then require
+advancing fresh STATUS and a current-session VALID released Neutral report before
+opening forwarding. Held/cached ENABLE cannot resume; release report reaches UART
+before ENABLE can replace it. Repeated errors stay inhibited; valid data permits
+resync. FIFO/capacity/queue/driver/flush/TX/schema/RF integrity hard faults and any
+existing latch remain hard. STM32 still revokes on STOP or original timeout;
+release/Neutral/new press and all deadlines/20ms guards/Monitor/PI/cutoff unchanged.
+35 actual Bridge scenarios × normal/ASan/UBSan PASS (70 runs/163556 checks), plus8
+unchanged STM32 output-gate runs and122 focused tooling tests. Isolated Bridge
+build -j1 PASS, no C warnings; existing SDK Kconfig warning retained. App757728 bytes,
+SHA256212efe88651f4ea6b468b1fbdcd88676f0177d934d2659465dc125aa358cd7c2.
+New [combined manifest](docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json)
+retains exact Hand770784/STM32 VM-OFF33984/powered34156 artifacts/configs;667 protected
+source hashes unchanged. Wire3/snapshotv3/88words retained. No Hand/STM32 rebuild.
+Existing helper gains --flash-bridge-only with MAC/full chunked readback and peer
+provenance; powered preflight reuses parent Hand4/4/unchanged STM32 history only
+after exact equality checks. New Bridge live READY gate remains mandatory.
+**Next operator action:** VM physically OFF, flash/verify/readback Bridge only;
+then one same-capture live recovery→VM ON→bounded FORWARD using
+[exact commands/runbook](docs/testing/B_LITE_BRIDGE_UART_RECOVERY_RETEST_RUNBOOK.md).
+No Hand retest, extra baseline/reset/helper campaign. Failure: cut VM/preserve/
+stop. Old hard STM32 latch still needs legitimate K0 if cued while VM OFF only.
+Previous physical UART/power trigger NOT uniquely proved/fixed. New Bridge NOT
+FLASHED/Hardware-verified; full B2/powered/active STOP/loss/reset and
+MOTOR-STARTUP-01 OPEN. No Codex device access/flash/reset/commit/push.
+[Closeout](docs/testing/B_LITE_BRIDGE_UART_RECOVERY_CLOSEOUT.md),
+[evidence](docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/).
+
+**Previous checkpoint —13/12/2026: stable-VM idle startup FAILED; stop power/reset/helper iterations. Next proposed action is a narrow Bridge UART fault-policy correction, software-only.**
+`idle-vm-on_bwyj0247/capture_5dney64s` has1 raw snapshot at tick19241: pre-existing
+TRANSPORT2/state3, session3670273253:1099347627, sequence0/RX14014, UART/parser/
+overflow0, soft0/hard1/resync0/recovery0; backend0/first_valid0 and all outputs/
+START0. Identity/raw/inventories verified, with419 snapshots across new+old cases.
+One snapshot cannot establish a persistent RX/error rate or fault-onset cause.
+This is different from earlier VM-switch soft/session retirement with fault0.
+VM-OFF PASS had accepted-source progress and one actual K0; it did not prove
+fault-free cold startup. B-Lite has no HELLO/ACK binding gate; session rejection
+alone does not explain a hard TRANSPORT. Strongest class is Bridge hard fault
+blocking reports; specific FIRST_FAULT/event and physical trigger remain unknown.
+Confirmed source/host behavior: Bridge treats even one UART_FRAME_ERR as fail(2),
+permanently blocks Hand commands and sends LINK_FAULT. Existing stable/unbound/
+uart_event binaries PASS normal+ASan/UBSan (6 runs); UART_FRAME_ERR case forwards0
+source commands vs15 stable/unbound. This reproduces the conditional availability
+bottleneck, not the episode's unique physical cause. No persistent STM32 UART
+storm, power cause or binding defect is established. Current source matches the
+retained Bridge build provenance.
+**One next action proposed:** Bridge-only recoverable FRAME/PARITY/BREAK handling:
+bounded discard/repair + priority STOP + fresh resync; fresh release/Neutral/press
+still required. Preserve actual capacity/driver/integrity hard latches and never
+auto-clear existing faults; no deadline/guard/output/Monitor/PI/cutoff relaxation.
+This is a proposed policy correction; NOT implemented/built/flashed in this review.
+No new helper/capture/reset/recovery loop or Hand retest. See
+[diagnosis and exact scope](docs/testing/B_LITE_VM_STABLE_BOOT_FAILURE_REVIEW.md),
+[verification/reproduction](docs/testing/evidence/B_LITE/vm_stable_boot_failure_review_20261213_01/).
+Existing firmware/manifests/Hand4/4/evidence retained; powered motion BLOCKED;
+full B2/MOTOR-STARTUP-01 OPEN. No Codex board access/build/flash/commit/push.
+
+**Previous checkpoint —13/12/2026: two OUT+ switch checks failed; next is one idle-only startup with stable VM and TB6612 VCC retained.**
+355 raw snapshots/inventories/full readbacks revalidated: old208 + relocated119/28.
+Final events: fault0, software session+1/soft hold, continuous STM32 counters and
+UART/parser/overflow delta0; no observed STM32 reset. Final saved RX/beacon ages
+35/96 and49/148ms below200/160ms. j6vuk1qt also has a soft retirement/resync BEFORE
+ENABLE_VM (1.837s vs3.907s); VM is not a uniquely established trigger. OUT+ relocation
+did not remove the final symptom. No firmware defect/electrical cause newly proved.
+Operator requests VM stable before startup, no K0/motion. Toshiba requires TB6612
+VCC before VM; TB VCC uses STM32 3V3. Keep STM32 USB/VCC on, apply VM with STBY LOW,
+then restart Bridge EN once (wait3s), STM32 RESET/NRST once (wait6s), all USB retained.
+Do not apply
+VM into unpowered TB VCC. This deliberate startup is not a recovery/reset loop;
+any hard fault/unsafe output fails, cut VM/stop, no K0 while VM ON.
+New `idle-vm-on --vm-on-confirmed` reuses preflight/identity/snapshot capture: READY
+within30s then10s stable idle/source progress,50s capture bound. No K0/press/direction
+path. Authority/intent/command/PI/duty/STBY/CCRs/START/generation0 required; session/
+incident/unsafe output stops. Independent VM_idle_check proof never counts as
+VM-OFF baseline, switch PASS or motion PASS.65 focused tooling tests PASS; local
+candidate/preflight PASS. Hardware NOT EXECUTED; firmware/manifest unchanged.
+Use [one idle-only command/procedure](docs/testing/B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md).
+Only after idle PASS review propose stable-VM FORWARD; suspend old OFF→ON/chained
+commands. Prior Hand4/4/evidence and source/fuse unknowns retained. Full B2/powered/
+MOTOR-STARTUP-01 OPEN. No Codex device access/build/flash/reset/commit/push.
+[Verification/checkpoint/tests](docs/testing/evidence/B_LITE/vm_stable_boot_idle_prep_20261213_01/).
+
+**Previous checkpoint —13/12/2026: operator completed VM switch relocation to LM2596 OUT+ and voltage check; one no-motion VM OFF→ON check with conditional same-capture FORWARD is prepared.**
+Operator confirms existing3A fuse near battery positive, GND/caps unchanged and
+post-change voltage requirements met. New exact readings/discharge time were not
+supplied; earlier numeric values stay historical. Hardware record/preflight updated
+with that provenance, not invented measurements or protection certification.
+Communication benefit is NOT yet Hardware-verified; Hand4/4, existing images and
+prior milestone evidence remain preserved. No rebuild/reflash or Hand retest.
+`tools/b_lite_powered_bench.py vm-on-check` reuses existing live READY/source gate,
+permits60s switch/Enter preparation (CLI30..60s), then10s no-motion observation.
+Same session/READY/source progress required; intent/authority/drive/PI/duties/STBY/
+CCRs/START stay0; renewal/hold/fault/error-counter increase/rollback aborts. No
+motion cue or command injection during the check; one physical OFF→ON transition.
+`VM_switch_check.json` saves independent pre/post proof BEFORE motion cues. With
+explicit `--then-forward`, only CHECK PASS transitions immediately to the existing
+fresh Neutral press/FORWARD in the SAME capture, no second VM toggle/readback.
+Without that flag the check ends without any press/direction phase. All source,
+Monitor440ms, service20ms, timeout, STOP/fault/no-auto-resume and PWM limits unchanged.
+53 focused tooling tests PASS, device/terminal inputs mocked. Tooling Implemented/
+Host-tested, new hardware verification pending. Exactly one next operator command
+in [runbook](docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md); VM starts OFF,
+logic power stable, Hand released/Neutral. No manual board reset or extra baseline
+campaign. If check fails, cut VM/preserve evidence/STOP, no loop. Current source/fuse
+conditional acceptance remains limited, actual current limiting unknown.
+[Preparation/hardware update/tests](docs/testing/evidence/B_LITE/vm_output_switch_check_20261213_01/).
+No Codex board access/build/flash/reset/commit/push. Full B2/powered/ground acceptance
+and MOTOR-STARTUP-01 OPEN; no powered START newly claimed.
+
+**Previous checkpoint —13/12/2026: VM-switch event is software session renewal, NOT an observed STM32 reset. No powered START; next is one physical power-path check.**
+`first-forward_8wac09wl/capture_bk32g_l4`:208 raw snapshots/identity/hashes verified.
+Last READY→event: tick2606053→2606185, sample242733→242743, ack209→210, RX+388,
+sequence940→945; initialized1, session high2053912167 unchanged, low1802→1803.
+Recoveries1/UART47/parser0/overflow0/hard1/resync1 retained; soft0→1/hold0→1,
+stateREADY1→IDLE0/fault0. Saved RX/beacon ages33/132ms are below200/160ms deadlines.
+This fits software interruption/revoke;20ms adapter service/queued-byte guards
+are source-supported candidates, no caller-reason counter proves one. No reset
+flags or ESP boot IDs are in snapshotv3; no ESP reset or brownout cause is proved.
+All outputs/START0. Live READY continued16.78s after ENABLE_VM cue; operator reports
+error immediately on physical closure, before Enter/Dead-man/FORWARD, no reset/USB.
+This differs from the earlier pair that already had a reinitialized STM32 runtime
+and hard TRANSPORT2. Do not call this event another STM32 restart.
+Operator wiring: switch on battery+→LM2596 IN+; all3boards use USB from the laptop.
+Each VM operation currently starts the buck. Power/GND/startup coupling is plausible,
+not measured root cause; no firmware fix/timeout change/extra regression justified.
+**Exactly one next hardware action:** with all supplies removed, move existing VM
+switch to OUT+→driver VM, retain fuse/input/direct power GND/caps/USB logic. Then
+DMM DC-V check before-switch5V and driver VM OFF/ON/discharge, no Hand/K0/capture/
+motion. This isolates buck startup; it is not yet a proven repair. No repeated
+recovery/Bridge reset/first-forward loop. [Diagnosis/procedure](docs/testing/B_LITE_VM_SWITCH_POWER_REVIEW.md).
+Source admission remains scoped operator acceptance, not electrical certification.
+Firmware/artifacts/raw evidence preserved; no Codex board access/build/flash/reset/
+commit/push. Full B2/powered/MOTOR-STARTUP-01 OPEN.
+
+**Previous checkpoint —13/12/2026: first powered START NOT EXERCISED; two attempts correctly blocked by new-runtime TRANSPORT2 before PRESS. Continuous live recovery→VM ON→FORWARD tooling prepared.**
+Both first-forward_8hgo9yhp/kpg35ory and first-forward_j0rwn_5l/my0v5tgg contain
+one raw sample: fault2/state3, comm_hold0, backend faults0, sequence0, recoveries0,
+UART/parser/overflow0; comm_hard1/soft0/resync0. All outputs/starts/generation0.
+Same new session2053912167:1511111801; cross-capture RX+4557/6349ms (~718B/s).
+Old baseline PASS session3337659186:527527581/recovery1/UART46 differs, and new
+request reset0/ack1 plus zeroed counters prove runtime reinitialization since it.
+Operator reports no intentional STM32 reset/logic cutoff after baseline, only VM ON;
+old Hand USB unplug preceded baseline. Power-related unintended restart is plausible,
+not uniquely proven; no VM switch marker/reset flags/Bridge FIRST_FAULT saved.
+The live gate worked; generic "fault/hold" hid hard TRANSPORT vs hold0. Firmware
+root cause unconfirmed, no speculative firmware patch/build/flash. Historical
+baseline PASS is preserved, but cannot certify the current runtime as READY.
+**One shortest next sequence:** VM physically OFF, logic power/USB unchanged,
+Hand released/Neutral; Bridge UART-board EN once, then `first-forward
+--vm-off-confirmed` with existing preflight/current manifest. One capture now
+recovers live VM-OFF READY/source (K0 once only if eligible), cues VM ON, requires
+operator Enter confirmation, then checks READY/fresh intent and permits one FORWARD.
+No separate baseline/readback loop. Context change/fault at VM ON aborts before
+PRESS; no K0/retry while VM may be ON. Existing source deadlines, Monitor440ms,
+PI/PWM/run limits and physical cutoff unchanged. Normal inhibited STOP retirement
+is allowed only during safe ending; hard faults/extra START still rejected.
+42 focused Python tooling tests PASS, not yet Hardware-verified. No repeated Hand,
+legacy communication, encoder or protection campaign. Existing-source conditional
+operator admission retained; electrical unknowns are not relabeled verified.
+[Review/command](docs/testing/B_LITE_FIRST_FORWARD_COMM_REVIEW.md),
+[evidence/tests](docs/testing/evidence/B_LITE/powered_first_forward_comm_review_20261213_01/).
+All raw evidence/artifacts preserved; no Codex device access/build/reset/flash/commit/
+push. Full B2/powered/ground/MOTOR-STARTUP-01 OPEN.
+
+**Previous checkpoint —13/12/2026: powered VM-OFF baseline Hardware PASS; operator accepts existing-source configuration for one CONDITIONAL unloaded first FORWARD trial.**
+Linked `baseline-vm-off_00kttptk/operator_result.json` independently verified offline:
+63 raw snapshots match CLI dumps/hashes and profile2 full readback; final stable
+READY2078ms, fault0, recoveries1, accepted sequence110 and all outputs/starts0.
+No baseline/Hand retest or STM32/ESP reflash/reset is required.
+Operator explicitly directs retaining the existing battery→LM2596(5V) and3A fuse
+near battery positive, and proceeding. Both protection gates are recorded as
+REVIEWED/OPERATOR-ACCEPTED for this bounded trial, not verified protection hardware.
+Actual output-current limit/setpoint/response and fuse type/DC rating/time curve/
+coordination remain UNKNOWN; nominal3A was not converted to a measured limit.
+User-reported physical checks/measurements retained: VM5V/0V, VCC3.3V, encoder3.2V,
+STBY idle0V, fixture/cutoff/common GND/decoupling/pulldown and solo plan confirmed.
+`preflight_20261213_01.json` now contains explicit conditional admission and retained
+unknowns. Offline `verify-preflight` PASS for recorded gates, actual Hand4/4 evidence,
+current combined manifest and successful baseline hashes. No measurement invented.
+**Next operator action:** one state-driven `first-forward` with secured chassis,
+both wheels clear/no occupant, free hand at physical cutoff. Release/cut on cue
+or about1s actual rotation, earlier on abnormality. No K0/retry with VM ON. No
+additional temporary supply is requested; current hardware remains unchanged.
+This is conditional operator risk acceptance, not full B2/powered/ground safety
+or MOTOR-STARTUP-01 closure. The first powered trial is NOT EXECUTED by Codex.
+Firmware/artifacts/runtime safety parameters and all raw historical evidence
+remain unchanged; no build/flash/reset/board access/commit/push. [Admission record](docs/testing/B_LITE_POWERED_PROTECTION_REVIEW.md),
+[runbook](docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md).
+
+**Previous checkpoint —13/12/2026: powered STM32 deployment FLASH/VERIFY/FULL READBACK PASS; profile2 VM-OFF READY baseline BLOCKED on absent accepted-source progress.**
+`deployment/flash_zjlx6x42` matches current powered34156-byte SHA849f7150…6ff.
+`baseline-vm-off_jp_te2pq/capture_nsk4j3ou`:234 raw snapshots/30399ms verified;
+RX+22099 bytes (726.96B/s), UART1 unchanged/parser0/overflow0, sequence0 throughout.
+State3=FAULT, fault2=TRANSPORT; session unchanged, soft1/hard1/resync0/recoveries0.
+All authorization/drive/PI/duty/STBY/CCRs/starts0; feedback valid. No K0 cue because
+accepted source sequence did not progress; RX bytes alone do not prove recovery
+eligibility. comm_hard is a cumulative counter, not a Bridge fault-reason enum.
+Strong hypothesis: retained Bridge hard flag after STM32-only deployment; its
+HELLO100ms + LINK_FAULT200ms traffic predicts735B/s. Packet types/Bridge FIRST_FAULT
+and original trigger were not captured, so unique root cause remains unproven.
+No evidence of current ORE storm/RX stall; no legacy diagnostics reopened.
+A separate host-reproduced helper bug was minimally fixed: rebase K0 source-proof
+reference on current-session transition, require subsequent sequence+RX progress
+in that session, keep30s deadline/one K0/all firmware recovery gates. New WAIT SOURCE
+cue explains blocked eligibility. This bug did not cause the saved fixed-session/
+sequence0 failure.29 focused tooling tests PASS; no firmware change/build/reflash.
+**Exactly one next operator procedure:** VM physically OFF, Hand/K0 released at
+verified Neutral, Bridge UART-board EN once, wait2s, run one powered-profile VM-OFF
+baseline; K0 once only on fresh-source cue, no Hand press/gesture. If it fails,
+STOP/preserve new evidence; no reset/cold-boot/reflash loop. This procedure is
+prepared/Host-tested, not yet Hardware-verified. [Review and exact command](docs/testing/B_LITE_POWERED_BASELINE_BOOT_REVIEW.md).
+Hand Mount V2 Hardware PASS4/4 remains closed. Powered motion stays BLOCKED until
+successful baseline and actual physical/source/cutoff preflight; full B2/powered
+safety/MOTOR-STARTUP-01 OPEN. All failed evidence/candidates preserved. No Codex
+board access/flash/reset/commit/push. [Evidence/tests](docs/testing/evidence/B_LITE/powered_baseline_boot_review_20261213_01/).
+
+**Previous checkpoint —13/12/2026: final Hand Mount V2 logical mapping Hardware PASS4/4 (VM-OFF); transition to controlled powered bench preflight.**
+RIGHT `right_w5aht6tr/capture_8ek43w6a` verified offline:90 raw snapshots/11678ms,
+4 coherent RIGHT mappings (right−30/left+30RPM), fresh Neutral intent1, same-session
+sequence/RX progress and new START/generation/request4→5. RX+34006 bytes; UART/
+parser/overflow/soft/resync/hard deltas0. STBY/CCRs0 throughout; final authorization/
+drive/PI/duties/command/intent0, no extra START. Full33984-byte STM32 identity and
+all inventories/CLI dumps match. Operator confirms RELEASE/Neutral ending. Monitor
+trip−START441ms observed with unchanged440ms startup protection; original first
+record immutable. This does not establish independent STOP cause or motor direction.
+Together with prior F/B/L mappings, Hand full readback and Neutral/button40/40,
+new-mount Hand admission is CLOSED PASS4/4. No additional Hand tests/reflash/reset.
+Current combined manifest/artifacts/wire3/snapshotv3 remain unchanged. New powered
+helper orchestration is state-driven READY30s→press30s (≥5s preparation, verified
+intent)→gesture15s→actual START/encoder/Monitor proof→release/cut→safe ending30s.
+No absolute17s/22s gesture schedule and no1s release timer from the tilt cue.
+Short host budget≤1s from actual target START, shortened on confirmed feedback,
+is not a physical cutoff guarantee. Operator independently cuts VM after about1s
+of actual rotation or earlier on cue/abnormality. Existing firmware Monitor,
+timeouts, PI/PWM limits and run bound unchanged. No K0/retry with VM ON.
+45 focused tooling tests PASS (26 powered helper +19
+single-direction compatibility); new powered flow is Host-tested, not Hardware-verified.
+**Powered motion remains BLOCKED pending actual physical preflight**: secure fixture,
+independent cutoff demonstrated, fuse markings/location/coordination, real numeric
+current-limit device/setpoint/response, VM5V/polarity, logic/GND, decoupling and
+STBY pulldown. Then operator-only powered STM32 flash/full readback with VM OFF,
+state-driven profile2 VM-OFF READY baseline, completed records/local preflight
+verification, and one bounded FORWARD pulse. No Hand/Bridge reflash or target build.
+[Hand hardware closeout](docs/testing/B_LITE_HAND_MOUNT_V2_HARDWARE_CLOSEOUT.md),
+[powered preflight/runbook/commands](docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md),
+[raw verification/templates/test evidence](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/final_acceptance_20261213_01/).
+Active release STOP remains PARTIAL; Neutral STOP and essential loss/reset/recovery
+hardware cases remain OPEN for the contained powered bench. Full B2/ground/powered
+safety and MOTOR-STARTUP-01 remain OPEN. No board access/flash/reset, firmware change,
+build, stage/commit/push by Codex. Previous failed/interrupted evidence preserved.
+
+**Previous checkpoint —13/12/2026: Hand Mount V2 full readback + Neutral/button PASS; logical mapping Hardware PASS3/4 (FORWARD/BACKWARD/LEFT); RIGHT only remains.**
+Offline verification checked exact current manifest/artifacts, full Hand bootloader/
+partition/application hashes, saved inventories and all1500 frozen snapshots
+against raw CLI dumps from the three interrupted/stopped captures. FORWARD has3
+coherent authorized mapping rows in `f2y8dsse` plus4 in `smnvxzgx`; BACKWARD4 and
+LEFT3 in `smnvxzgx`. Each supplies fresh press/intent/session, new START/generation/
+request, correct command/motion and wheel targets, feedback/PI/drive valid and
+VM-OFF STBY/CCRs0. The interrupted `nye110w2` has no START. RIGHT has no START or
+qualified targets: a soft incident followed its press, and fresh intent was lost.
+This is NOT EXERCISED, not a proved mapping defect. Across the three captures,
+UART/parser/overflow deltas0 and safe VM-OFF outputs throughout. First fault
+records are retained; no independent STOP, physical motor direction or powered PASS.
+Hand full readback `readback_hand_z7oe4e6e` and second20s Neutral/button capture
+(40/40 Neutral/cal1/need_neutral0 plus button/intent/release response) PASS. First
+console operator-missed cue remains PARTIAL for procedure; no repeat is needed.
+The114s four-direction CLI is retired. Single-direction orchestration now uses
+actual READY→fresh intent→coherent START/targets→safe ending; host windows30/30/15/
+30s with≥5s Neutral preparation and at most2 recorded pre-START soft retries for
+one same direction. K0 once only on eligible initial hardfault cue, never after
+mapping goal; no automatic next direction/reset/flash. Firmware deadlines/Monitor
+unchanged.96 focused tooling tests PASS; no firmware/build/device action in this
+phase. Current candidate unchanged (Hand SHAde743027…62761, wire3/snapshotv3).
+**Next operator action:** VM physically OFF, run only [state-driven RIGHT](docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md#4-right-only--one-state-driven-independent-case).
+After offline RIGHT acceptance, proceed directly to controlled powered bench
+physical preflight; powered motion remains gated. Full B2, essential bench safety
+and MOTOR-STARTUP-01 remain OPEN. Preserve previous mounting4/4 evidence separately.
+[Review](docs/testing/B_LITE_HAND_MOUNT_V2_OPERATOR_REVALIDATION.md),
+[raw verification/tests](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/operator_revalidation_20261213_01/).
+No commit/push.
+
+**Previous checkpoint —13/12/2026: Hand V2 WRITE PASS verified; FULL READBACK INCOMPLETE. Readback-only resume prepared/host-tested, no reflash.**
+Operator evidence `flash_hand_ysa9i_s_` confirms correct Hand MAC, current manifest,
+exact3artifact write offsets/byte counts, all esptool hashes and exit0 at38400baud.
+Offline byte comparisons confirm bootloader25984bytes and application first2×65536
+bytes (0x10000/0x20000). Read at0x30000 exited2 after65568/65536bytes; failed payload
+is excluded without trimming. Partition3072bytes remains unread. Original failed
+result remains unchanged: it does not mean the already-completed write failed.
+New `--resume-hand-readback --readback-from` uses only Hand read_mac/read_flash,
+validates prior write/MAC/manifest plus reusable expected bytes, copies verified
+chunks into a unique new session, reads partition then missing app in≤32KiB pieces
+at38400baud, and reconstructs all3full readbacks with exact SHA256. Per-command
+bounded timeout, no automatic retry/write/erase/STM32/Bridge action. Partial verified
+chunks/checkpoints support later resume from the newly printed directory; original
+evidence is preserved.14 new focused resume tests+50 existing helper tests PASS.
+No firmware modification/rebuild/candidate replacement or device access by Codex.
+**Next operator action:** [exact readback-only command](docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md),
+VM physically disconnected. Full-readback PASS is still pending live operator reads;
+then the subsequent revalidation recorded above (the114s timeline is now retired).
+No repeated flash, raw orientation, UART/ORE or old active STOP campaign. Corrected
+Hand control Hardware PASS, powered admission and MOTOR-STARTUP-01 remain OPEN.
+No stage/commit/push. [Preparation/evidence](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/readback_resume_20261213_01/existing_evidence_verification.json).
+
+**Previous checkpoint —13/12/2026: measured final Hand V2 correction IMPLEMENTED / HOST-TESTED / Hand TARGET-BUILT; NOT FLASHED / corrected Hand NOT HARDWARE-VERIFIED.**
+Completed44.001s orientation capture verified offline:88 raw IMU/88 HG rows,9 phases,
+all file hashes/received chunks/raw reparsing consistent,500ms log/25-sample counter
+steps, host/target progress discrepancy≤1.30ms. Native NeutralZ≈−1g, FORWARDX+,
+BACKWARDX−, LEFTY−, RIGHTY+. Selected proper rotation for both accel and gyro:
+Xh=−Ys,Yh=−Xs,Zh=−Zs;RᵀR=I,det+1. Applied exactly once before calibration/attitude;
+native decoder/logger unchanged. Existing forward=roll−/left=pitch− convention kept.
+Final measured relative pitch/roll F+3.39/−19.44°,B+4.12/+18.14°,L−22.35/−3.89°,
+R+32.34/+0.26°; final resting offset+4.33/−0.58°. This supports axis mapping, not
+corrected-image control Hardware PASS. No UART/ORE investigation reopened.
+Neutral widened6→10°, activation12° retained (2° hysteresis), dwell120/filter80ms,
+existing cross-axis gap10°, MAX_POSE60° and all validity/Dead-man/STOP/freshness/
+no-auto-resume protections preserved. Mount flag defaults OFF in other profiles.
+New measured-fixture/integration regression9cases/11085checks per mode normal+
+ASan/UBSan PASS; relevant gesture/MPU/actual Hand/Lite app regressions normal+san
+PASS. Tooling50 flash/retest+22 reader+13 bench-wrapper tests PASS. One sequential
+Hand-j1 build PASS; known ESP-IDF BT Kconfig warning only, no C compiler warning.
+New Hand770784bytes/SHAde743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761.
+Bridge756784 and STM32 VM-OFF33984/powered34156 exact artifacts/configs retained;
+436 protected source files unchanged. No Bridge/STM32 build, source change or board
+access. Wire3/snapshotv3 unchanged; no motor/protocol/PI/Monitor/timeout modification.
+[Closeout/results](docs/testing/B_LITE_HAND_MOUNT_V2_CLOSEOUT.md),
+[new manifest](docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/final_manifest.json),
+[Hand-only flash/calibration/revalidation](docs/testing/B_LITE_HAND_MOUNT_V2_RETEST_RUNBOOK.md).
+**Next operator action:** exact Hand-only MAC/flash/full-readback command in that
+runbook, VM physically disconnected; Neutral/released8s after final boot, one20s
+button/Neutral check and independent new-mount directions (superseded above;114s CLI retired).
+No repeated raw measurement/communication/old active STOP campaign. Preserve old-
+mount4/4 PASS and all failed/successful evidence. Only actual corrected-Hand VM-OFF
+acceptance returns to powered bench preflight; powered/full B2/ground admission
+and MOTOR-STARTUP-01 remain OPEN. No Codex flash/reset/stage/commit/push.
+
+**Previous checkpoint —13/12/2026: final Hand assembly V2 completed; raw orientation measurement pending, no firmware mapping/threshold changes or build.**
+Latest operator correction supersedes all previous mounting descriptions. Viewed
+from above, fingers up/wrist down: ESP32 longitudinal along wrist→fingers; MPU above
+ESP32 toward fingers, component side against plastic frame, connector row toward
+fingers, VCC LEFT/INT RIGHT. Extra~90° in-plane turn from the preceding prompt;
+VCC-toward-wrist and a guessed single-axis inversion must not be used.
+Source review confirms native X/Y/Z accel/16384 and gyro/131 copied unchanged into
+HG input before accel tilt/calibration; gyro is a motion/calibration check, not yaw
+fusion. Current angle zeros can be INVALID fallback and cannot identify mounting.
+Existing1152008N1 INFO logs contain all6 sensor-frame values every~500ms; no new
+firmware/diagnostic candidate is needed. Reader now adds a44s labeled orientation
+mode with button always released, fresh raw-log gate, nine fixed cues, per-pose
+medians/ranges/coverage, original raw bytes/timestamps/hashes and no automatic matrix
+selection.20/20 focused reader host tests PASS, including PTY/no-modem-writes,
+boot-abort and partial evidence; no unchanged C/sanitizer suites rerun.
+**Next operator action:** one44s command in
+[final mounting orientation runbook](docs/testing/B_LITE_FINAL_HAND_ORIENTATION_RUNBOOK.md),
+Neutral then four intuitive physical tilts with intermediate Neutral, no K0/reset/
+recalibration/button press. Codex has not accessed a board or collected measurements.
+Current manifest/all454 checked firmware sources remain unchanged; preserve prior
+old-mount4/4 Hardware PASS. New mounting is NOT mapping-verified. Neutral6°/enter12°/
+dwell120ms unchanged; proposed Neutral10° leaves only2° entry/exit separation and
+alters cross-axis/hysteresis behavior, so decide from actual pose/neutral data.
+After measurements support a proper consistent accel+gyro transform: one Hand-only
+correction/relevant normal+san tests, serial-j1 Hand build/new manifest preserving
+STM32/Bridge, operator Hand-only flash/full readback, calibration and VM-OFF Neutral/
+button/four directions; then return to the conditional powered bench gates.
+No firmware edit/build/flash/reset/board access/commit/push; no communication or
+old active STOP campaign reopened. MOTOR-STARTUP-01 and powered admission remain OPEN.
+
+**Retained execution decision —12/12/2026: conditional, secured wheels-off-ground powered bench replaces the solo manual-encoder arrangement. Powered motion NOT ADMITTED yet.**
+Operator prioritizes motor operation and has no assistant. The remaining active
+VM-OFF STOP/INVALID/loss/reset tests may move to a physically contained powered bench
+once essential admission gates pass; none is relabeled PASS. Preserve integration
+and old-mount logical direction4/4 Hardware PASS, startup Monitor evidence, release
+STOP PARTIAL, Neutral STOP NOT EXERCISED and46/46 STOP tooling host PASS.
+New rigid Hand mounting is in progress and may invert MPU6050 orientation. Final
+mount confirmation, actual Neutral recalibration and new-mount VM-OFF Neutral/
+button/intent/four-direction evidence are mandatory before powered motion. Compiled
+mapping flag does not verify new geometry. Current effective Neutral6°/enter12°/
+dwell120ms unchanged; proposed Neutral10° awaits final mounting/hysteresis review.
+No Hand/Bridge/STM32 firmware or thresholds/pins/protocol/gains/timeouts changed.
+Operator confirms installed3A fuse, reachable independent motor-power switch and
+frame stand freeing both wheels. Pack nominal7.4V/about7V measured; VM remains5V
+through buck for the first bench. Fuse type/time curve/DC rating/location, actual
+current-limiter device/setpoint/response and verified cutoff/fixture/decoupling/
+common-GND/STBY pull-down checks remain open. Do not infer safe source coordination
+from3A or LM2596 labels; no direct-pack feed in this plan.
+Existing powered STM32 artifact verified offline:34156bytes/SHA849f71505b561a02…,
+ICR_LITE1/B2_ALLOW_VM1/profile2, wire3/snapshotv3/88words. Exact build/artifact/source
+hashes and prior normal+sanitizer evidence match; no rebuild/flash/device access.
+New operator-only capture wrapper is Host-tested13/13, never flashes/resets/cuts
+power: powered-profile VM-OFF baseline, then one gated first FORWARD pulse with≥5s
+Neutral/fresh-intent proof and release/cutoff cue about1s after direction. Independent
+physical cutoff is mandatory; host timing is not a hard pulse/physical stop bound.
+Cap200permille/CCR160,30RPM targets,440ms startup,4s run bound and all protection
+remain intact. New helper is prepared only, NOT hardware-verified. Deferred active
+bench cases still block ground/full B2 acceptance; MOTOR-STARTUP-01 remains OPEN.
+[Current runbook/commands](docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md),
+[artifact review](docs/testing/evidence/B_LITE/powered_bench_review_20261212_01/artifact_review.json),
+[physical power history](docs/hardware/POWER_PROTECTION_STATUS.md).
+**Next action:** finish and confirm final Hand mounting orientation with VM OFF;
+then validate the new configuration before completing physical bench preflight.
+Sequence: preflight → bounded startup → actual directions/encoder feedback →
+independent STOP/essential faults on bench → accepted ground Hand demo → Voice.
+No manual encoder/assistant campaign, powered operation, reset, commit or push by
+Codex. Historical evidence and existing firmware manifests stay unchanged.
+
+**Previous checkpoint —12/12/2026: B-Lite four-direction logical mapping Hardware PASS4/4 (VM-OFF); independent STOP remains PARTIAL / feedback arrangement BLOCKED.**
+Offline re-decoded all1477 saved raw snapshots in the two STOP attempts plus the
+accepted FORWARD/combined-direction captures, verifying all log/manifest hashes and
+current33984-byte STM32 readbacks. FORWARD/BACKWARD/LEFT/RIGHT each show new START
+and correct right/left targets. Preserve4/4 PASS; do not repeat direction mapping.
+STOP attempts `stops_e20qhq9u` / `stops_0dsigyy2`:219/217 snapshots, current startup
+Monitor trips441/440ms after new START, STOP counter87 unchanged, stop_ms0. Physical
+release STOP is PARTIAL/preempted; second Neutral STOP/no-resume cycle was NOT
+EXERCISED. All sampled VM-OFF output invariants PASS; no physical stopping claim.
+First attempt's intent appeared after its direction cue; previous2s preparation
+was inadequate. Tooling now gives at least5s Neutral press, requires fresh same-
+session intent and RX/sequence progress before direction, and gates independent
+STOP actions on actual sustained MM_RUNNING. `stops` now requires a real-feedback
+arrangement flag; startup preemption ends the case without another trial.46 focused
+helper tests PASS; existing normal+sanitizer Lite/Hand/Bridge/B2 evidence source/log
+hashes still match. No firmware changes/rebuild/flash/reset/device access occurred.
+Five-second preparation cannot bypass440ms protection: source requires200ms
+stationary before START, then real movement of both encoder wheels within440ms.
+Single-operator zero-feedback repetition is not viable. **Next action: keep VM
+physically OFF and arrange an assistant or an existing legitimate real-feedback
+mechanical arrangement before any further STOP/active-loss/manual-reset attempt.**
+Assistant availability alone does not prove stationary/startup/sustain/settle timing;
+if infeasible, these mandatory gates stay BLOCKED. No new capture/reset requested
+now. [Review/independent verdicts](docs/testing/B_LITE_STOP_HARDWARE_LIMITATION_REVIEW.md),
+[guarded operator runbook](docs/testing/B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md),
+[offline verification](docs/testing/evidence/B_LITE/stop_test_review_20261212_01/saved_verification.json).
+All firmware/candidate identities and historical evidence preserved. Full B2 and
+powered validation remain BLOCKED; MOTOR-STARTUP-01 OPEN. No stage/commit/push.
+
+**Previous checkpoint —12/12/2026: immediate Hand INVALID/POSE blocker identified as retained-reference versus present-pose mismatch; no firmware defect established.**
+Offline verified all40 Hand diagnostics and40 raw accelerometer rows/hashes in
+`hand_console_20261212_123452_osa9tqnh`. Full log retains refP26.8/refR−136.6,
+while current acceleration0.01..0.02/−0.03..−0.01/+1.05..1.07g gives absolute
+pitch−1.09..−0.54/roll−1.64..−0.54 and relative roll+134.96..+136.06°, beyond60°.
+Magnitude/absolute pitch/relative pitch are valid in recorded data; rounding does
+not change the conclusion. `pitch_rel/roll_rel=0` is invalidate() fallback, not
+measured Neutral. Cal1 retains a previously established reference; current pose
+keeps failing runtime relative-roll validation. INVALID resets Hand debounce,
+explaining raw1/db0/whyINPUT_INVALID/q0 and absent VALID/release proof/STM32 READY.
+No GPIO/sensor defect or operator blame inferred; time/cause of pose change unknown.
+Calibration/runtime coordinate formulas are consistent; safety validation is correct.
+[Resolution/one physical correction](docs/testing/B_LITE_HAND_POSE_RESOLUTION.md):
+operator establishes intended mounted/worn Neutral first, resets only Hand once,
+holds still/released8s, then verifies the new reference/Neutral/button via existing
+20s reader. No K0/Bridge/STM32 reset, firmware change, build or flash needed. Then
+resume four independent directions only if Hand qualification actually passes.
+All firmware/candidate hashes and historical evidence unchanged; Codex has not
+accessed/reset a board. No hardware READY/motion PASS yet; full B2/powered gates
+and MOTOR-STARTUP-01 remain OPEN. No stage/commit/push.
+
+**Previous hardware checkpoint —12/12/2026: one cold boot restored communication; READY admission BLOCKED in IDLE0, no hard fault. Missing Hand diagnostics below have now been obtained; use the POSE resolution above.**
+Offline verified128 raw snapshots/CLI hashes/current33984-byte image in
+`hand-functional_rzwyhl31/capture_krw86jiu`:16.727s,seq992→1820,RX+48706,UART235
+unchanged,parser/overflow0; same session,STOP53 constant,comm_hold/saved_rx0,
+comm_soft2/resyncs2 unchanged. Fault0/IDLE0/no intent/START throughout; sampled
+outputs safe. Transport admission progresses; fresh VALID/release proof remains
+unobserved. Snapshotv3 lacks Hand calibration/classifier/button/packet flags, so
+INVALID versus not-released cannot be distinguished. K0 with fault0 is a no-op;
+premature Dead-man near the end cannot explain IDLE from the beginning.
+No firmware correction or operator-only cure established. No repeated capture/
+cold boot/K0, new board access, build or flash. Helper guidance now distinguishes
+WAIT/no K0, READY/wait, HARD FAULT/K0 and gated PRESS DEAD-MAN NOW;35 tooling tests
+PASS. Need only existing Hand diagnostics to distinguish calibration/input validity
+from release qualification. [Focused review](docs/testing/B_LITE_READY_ADMISSION_REVIEW.md).
+Current firmware manifest/artifacts unchanged; no commit/push. Full B2/powered
+safety remains blocked; MOTOR-STARTUP-01 OPEN.
+
+**Historical operator-only action (completed; not the current next step):** one20s existing Hand-console capture using
+`tools/capture_b_lite_hand.py` at the recorded Hand by-path port/UART0 1152008N1.
+No serial writes or explicit DTR/RTS changes, no reset/ROM query/retry. Kernel/USB
+first-open/last-close glitches cannot be guaranteed absent; boot-banner observation
+stops and invalidates same-boot continuity. Optional1s press/release is cued only
+after stable valid Neutral/released qualification; otherwise remain released.
+[Exact command/interpretation](docs/testing/B_LITE_HAND_CONSOLE_DIAGNOSTIC.md).
+Prepared/host-tested only; Codex has not opened a physical port. Firmware unchanged.
+
+**Previous hardware checkpoint —12/12/2026: communication-recovery STM32 readback verified; initial READY gate FAIL, directions NOT EXERCISED. The one cold boot below has now been completed; do not repeat it.**
+Offline verified129 full raw snapshots/log hashes in `hand-functional_fbiygigv`:
+16.808s,RX51303→63602 (+12299,731.735B/s),UART/parser/overflow0,seq0,
+saved source proof0,TRANSPORT2/comm_hard1, recoveries/resyncs0 throughout; sampled
+outputs safe. Exact VM-OFF33984/SHA1cb0ccaf792c readback matches current manifest.
+Only STM32 was flashed; ESP runtime states were retained. Rate closely matches
+Bridge hard-fault HELLO10/s + LINK_FAULT5/s at49bytes=735B/s; source blocks forwarding
+while that flag is latched. This supports retained Bridge fault state, not a proven
+FIRST_FAULT origin. Old session alone is rejected, not a TRANSPORT latch cause.
+Operator authorizes exactly one all-board logic cold boot, VM OFF, then immediate
+existing hand-functional capture. See active runbook's one-attempt section. No
+firmware edit/build/flash/device access by Codex; no analyzer/wiring/commit/push.
+If READY fails again, preserve new capture and stop; no reset/K0 loop. Full B2/
+powered safety remains blocked; MOTOR-STARTUP-01 OPEN.
+
+**Previous software checkpoint —12/12/2026: B-Lite automatic communication recovery IMPLEMENTED / HOST-TESTED / STM32 TARGET-BUILT; then new policy NOT FLASHED / NOT HARDWARE-VERIFIED.**
+Original B-Lite all3 flash/full readbacks verified offline. One90.470s baseline
+had RX+263360, error deltas0, READY76557ms; later FORWARD NOT EXERCISED. Second
+baseline actual transition is TRANSPORT2→OK0/IDLE after K0→LINK_TIMEOUT1, with no
+new parser/UART error. Saved beacon989436 expires989596, before receive989715;
+the old policy inherited this deadline through K0 and latched before new-session
+resync. Latest parse_reason2 is historical LENGTH,4 is PARTIAL, not fault origin.
+Earlier recurrent TRANSPORT2 exact origin remains unrecorded; no physical cause
+is claimed fixed and no old diagnostic campaign reopened.
+New policy rejects/STOPs/revokes for recoverable malformed input, source expiry,
+stale service and known line errors only after bounded successful repair. Fresh
+source restores link automatically; released VALID Neutral/new press is mandatory
+for motion. No held/cached command restart, deadline increase or repeated session
+churn. Hard capacity/schema/integrity/driver/unknown UART/LINK_FAULT and motor/
+encoder/PI/Monitor/startup440ms faults stay latched; K0/reset prerequisites retained.
+Abort/re-arm failure stops automatic retries. ORE SR→DR ordering retained.
+Normal+san PASS: Lite13cases/5328checks per mode, actual B2 gate14×2profiles/mode,
+actual Hand/Bridge and relevant legacy ICR/B2; old/new SRDR model;32 helper tests.
+STM32 sequential-j1 builds PASS/no warnings: VM-OFF33984/1cb0ccaf792c,
+powered34156/849f71505b56. Hand770720/b04278a54e45 and Bridge756784/fe7c2e0c7502
+retain exact verified images; changed central functions absent from ESP linked
+dependencies, app/codec/ABI/config unchanged. Wire3/snapshotv3/88words unchanged.
+[Closeout](docs/testing/B_LITE_COMM_RECOVERY_CLOSEOUT.md),
+[new manifest](docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json),
+[active runbook](docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md).
+No hardware access/reset/flash/VM, evidence deletion or commit/push. Next: operator
+verifies and flashes only new STM32 VM-OFF, then immediately runs combined102s
+baseline/four directions with fixed independent press cycles and15s K0 windows only
+for hard faults. Mandatory STOP/loss/held/reset safety and practical real-feedback
+preconditions remain required before powered validation. Full B2/powered BLOCKED;
+MOTOR-STARTUP-01 OPEN. Capture completion is never automatic hardware acceptance.
+
+**Previous checkpoint —12/12/2026: approved B-Lite pivot IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then NOT FLASHED / NOT HARDWARE-VERIFIED. The runbook next actions below are superseded by the new policy candidate.**
+Old bootstrap/analyzer/controlled-reset diagnostic next actions below are historical
+and canceled. B-Lite is the active develop path: periodic Hand current-state20ms,
+simple latest-report Bridge without distributed binding/RF-hold wait, STM32 final
+authority with unchanged freshness/STOP/K0/output/Monitor gates. Retained codec/layout
+uses wire3 to reject mixed semantics; legacy wire2 remains selectable. Snapshotv3/
+88words unchanged. ORE repair, pins/clocks/baud/channel/gains/encoder/backend unchanged.
+Normal+ASan/UBSan PASS: Lite core11cases/2608checks per mode, actual Hand3/Bridge7,
+actual B2 gate8cases×2 profiles, backend13cases/2764checks, relevant legacy ICR/
+Hand/Bridge/B2 and SRDR recovery regressions. Helper26tests PASS. Sequential-j1 builds
+PASS: VM-OFF33672/SHA478ca812af61; powered33836/e7beb1820bcd;
+Hand770720/b04278a54e45; Bridge756784/fe7c2e0c7502. Compiler warnings0; known ESP SDK
+configuration notices retained. Full identities/configs/test logs are in the
+[new manifest](docs/testing/evidence/B_LITE/software_20261212_01/final_manifest.json).
+No board access/flash/reset/VM, artifact/evidence deletion, OS changes or commit/push.
+Existing uncommitted work preserved; targeted ignore keeps raw payload local with
+hash preservation and visible summaries/manifests, not blanket evidence exclusion.
+[Software closeout](docs/testing/B_LITE_SOFTWARE_CLOSEOUT.md),
+[hygiene](docs/testing/B_LITE_REPOSITORY_HYGIENE.md),
+[architecture](docs/architecture/B_LITE.md).
+Physical UART/RF root cause and B2-UART-SYNC-01 remain unresolved; no claim that the
+pivot repairs electrical transport. Historical acceptance does not transfer to the
+new runtime. Full B2/powered/active-reset gates BLOCKED; MOTOR-STARTUP-01 OPEN.
+Next: operator follows [B-Lite VM-OFF runbook](docs/testing/B_LITE_HARDWARE_RUNBOOK.md),
+starting with its device-free exact-manifest verification, then three-board flash/
+readback and one READY baseline. If RX is absent, stop that phase. No renewed broad
+diagnostic campaign. Powered bench→ground demo→retained Whisper/UDP Voice integration
+follow only after each preceding real safety/functional gate passes.
+
+**Previous checkpoint —12/12/2026: post-ORE RX armed observed; Bridge/Hand bootstrap and B2 baseline remained BLOCKED. The next-action instructions in this and older entries are superseded by B-Lite.**
+One `rx_state_HZejaO` bundle verified against all9 raw reads/hashes and corrected ELF:
+SR0xD0 twice/no ORE/RXNE; BUSY_RX0x22/count1/ErrorCode0; RXNEIE/EIE/NVIC enabled,
+rx_error0,head=tail49.294ms/+814 loops,RX/error deltas0. Context bridge/hand/have_rx/
+accepted/rejected/seq0; no fresh source proof. Latest type3/source1 is HAND STOP
+with zero tuple, which Bridge forwards unchanged; source2 would mean Bridge.
+This supports armed reception at sampled instants, not successful future byte service.
+Source review confirms faulted STM32 still attempts STATUS40ms; healthy Bridge sends
+HELLO100ms. Bridge hard fault/rf_hold can suppress HELLO; rf_hold + unbound STM32
+bridge0 can create a conditional bootstrap wait. Actual Bridge flags/waveforms are
+unknown, so no unique cause or software fix is claimed. No firmware change/build/
+board access/device scan/reset/K0/flash/VM/commit/push; previous evidence preserved.
+Exactly one next action: one10s passive UART capture at both ends of both wires using
+the existing analyzer if suitable/available; no additional STM32 dump or Bridge reset.
+[Focused review, tap map and decision criteria](docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md).
+Full B2/powered validation remain BLOCKED; MOTOR-STARTUP-01 remains OPEN.
+
+**Previous hardware checkpoint —12/12/2026: ORE callback-storm suppression observed PASS (one window); UART/RX/READY baseline FAIL/BLOCKED.**
+Corrected VM-OFF33668/SHA c14ee44855e4 flash/readback PASS. Offline verified209 raw
+snapshots/422 CLI logs and both complete readbacks:24.933s, UART1→1/delta0 versus
+prior1886.70 callbacks/s; RX49→49,seq0,TRANSPORT2,session unchanged,recoveries0.
+Exactly one corrected baseline and one operator-confirmed K0; no recovery. All
+sampled auth/drive/PI/duty/STBY/CCRs0,feedback valid,inhibit1; no new downstream fault.
+Only storm absence in that window is closed; current SR/RX-arm state and Bridge
+TX/hold/context are unobserved. Wrong-session admission alone cannot explain flat
+processed-byte RX; Bridge suppression/bootstrap wait, inactive STM32 receive path
+and missing physical input remain distinguishable hypotheses, not proven causes.
+No firmware change/rebuild/board access/reset/K0/flash/ESP readback by Codex in this
+closeout. Existing evidence/candidates preserved; no commit/push. VM remains OFF.
+Full B2/powered validation BLOCKED; original ORE trigger and MOTOR-STARTUP-01 OPEN.
+[Hardware closeout/decision table](docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md).
+Exactly one next action: operator runs the prepared selective read-only ST-LINK
+RX/IRQ/context bundle, returns its evidence and stops. No Bridge reset or baseline retry.
+
+**Previous software checkpoint —12/12/2026: persistent ORE repair IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then corrected STM32 NOT FLASHED / NOT HARDWARE-VERIFIED.**
+Operator-flashed Policy C v3 identities/readbacks are confirmed; two baselines blocked
+with RX2295 frozen and~1887 UART callbacks/s. One read-only register bundle confirms
+ORE1/RXNE0 at both ends, HAL ErrorCode8/READY, valid BRR/clock config;138ms/+263 loops/
++264 callbacks/RX0 strongly corroborates the reproduced abort/re-arm loop. Original
+ORE trigger remains unknown. Minimal STM32 repair now aborts, clears hardware flags
+by SR→DR, discards queued/partial input, checks re-arm; failure stays inhibited and
+TRANSPORT latched. Policy C/freshness/K0/motor/PI/pins/baud unchanged. Host normal+
+ASan/UBSan PASS: old/new SRDR model,16 UART/gate runs416940 checks, ICR/B2 platform/
+Policy C/first-fault regressions,21 helper tests. Sequential-j1 STM32 builds PASS,
+0 compiler warnings: VM-OFF33668/SHA c14ee44855e4; powered33828/b674a09044a0.
+Snapshot v3/88words unchanged. Hand770688/396f6051e0bd and Bridge758048/a10dfde9553b
+retained, not rebuilt. Existing ESP full/chunked readback evidence retained.
+No board access/reset/flash/K0/VM, no OS/swap changes, artifact deletion or commit/push.
+Full B2/powered gates, original physical error cause and MOTOR-STARTUP-01 remain OPEN.
+[ORE software closeout](docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md),
+[new manifest](docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json),
+[STM32-only retest runbook](docs/testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md).
+Next single step: operator verifies/flashes only corrected STM32 VM-OFF, then accepts
+restored UART RX/READY baseline before RIGHT/remaining STOP/loss/active-reset cases.
+
+**Previous software checkpoint —12/12/2026: Policy C IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then NOT FLASHED / NOT HARDWARE-VERIFIED.**
+Recovered after reported OOM: old partial/stale records preserved, no old /tmp work
+survived. Current source suites rerun sequentially-j1 normal+ASan/UBSan PASS;
+independent unchanged Motion/Monitor/PI/Speed/driver evidence hash-verified/reused.
+New core6869 checks/mode,14 actual UART/gate cases x2 VM variants/mode; B2 existing
+and first-fault473/clock1200 regressions PASS;9 operator+10 legacy host tooling PASS.
+Final builds sequential with-j1 and768MiB IDE heap: STM32 VM-OFF33636/SHA bfb1c9c0a4b7,
+powered33804/4955cbc80f62; Hand770688/396f6051e0bd; Bridge758048/a10dfde9553b.
+Snapshot v3/0xB2000003/88words352B; wire v2 unchanged. STM32 compile0 warnings;
+ESP configs unchanged, only two pre-existing SDK Kconfig warnings per board.
+Isolated COBS/length/CRC/partial rejection now inhibits/revokes/session-renews once;
+source resync cannot auto-authorize. Release/VALID Neutral/new press required.
+Original freshness deadlines survive revocation; repeat-before-resync and all hard
+classes latch. Existing faults never auto-clear/downgrade; first_* survives K0.
+Physical error cause remains unresolved. No motor/PI/encoder/clock/pin change.
+No board access/capture/flash/reset/VM, no OS/swap changes or artifact deletion,
+no commit/push/B3. Original evidence preserved, develop HEAD427a7ea2/index unchanged.
+Diagnostic campaign remains CLOSED. Full B2/powered gates and MOTOR-STARTUP-01 OPEN.
+[Software closeout](docs/testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md),
+[new manifest](docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/final_manifest.json),
+[operator retest runbook](docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md).
+Next single step: operator reviews candidate and executes VM-OFF production retest;
+RIGHT/independent STOP/loss/reconnect/active reset gates still require evidence.
+
+**Previous decision checkpoint —12/12/2026: diagnostic campaign CLOSED after Attempt1; recommend policy option C, NOT IMPLEMENTED.**
+Offline verified all15 frozen/live/parser triples,62 raw command logs/66 payload
+hashes and corrected readback.4447ms/RX+12936; UART45 unchanged/overflow0; parser7→8.
+Live increment visible at index3, frozen detection index4; frozen bracket
+(4700429,4700807]ms. Transport2 was already latched, session unchanged throughout;
+no K0/START/generation; downstream faults0; first_* and output inhibit retained.
+Accepted+219/runtime rejected unchanged; parser rejected+1/packets+264. Earlier
+A3 parser1→current7 occurs across an unobserved2145068ms gap, not this attempt.
+No unique physical cause or specific parser defect confirmed. Campaign complete,
+no Attempt2 or additional capture. Proposed narrow recoverable-frame STOP/revoke/
+fresh-action policy retains hard integrity/schema/transport latches and original
+freshness deadlines, including across session renewal. This is a policy proposal,
+not a claim that hardware corruption or existing fault is resolved/auto-cleared.
+No firmware/helper changes, target build, board access/reset/flash/VM/commit/push.
+[Closeout and policy decision](docs/testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md).
+Next single step: separate SOFTWARE-ONLY implementation/regression/build of the
+minimal C proposal, then reviewed VM-OFF functional retest. Full B2/powered gates
+and MOTOR-STARTUP-01 remain OPEN.
+
+**Previous preparation checkpoint —12/12/2026: bounded B2 communication diagnostic READY FOR OPERATOR, NOT HARDWARE RUN.**
+Host-only helper pins the existing corrected VM-OFF image/manifest and v2 snapshot;
+local ELF-derived status/parser layout adds existing last_rx/beacon, accepted/
+rejected, last packet and parser context. Live reads are explicitly non-atomic.
+No target firmware/build changes. Optional passive2MHz/FX2 UART observation with
+exact tap wiring is prepared; inventory lists a USB analyzer but model/current
+availability not confirmed. Existing ST-LINK-only fallback needs no new hardware.
+Single campaign max2x90s, one K0 cue only if faulted, no Hand press/gesture/reset;
+new event ends after bounded tail, no retry after fault. Raw/hashes/short summaries
+saved automatically.10 host tests plus existing helper checks PASS; fixtures only,
+no board access/capture/flash/reset/VM. Old evidence and firmware unchanged.
+Communication root cause remains unresolved, targeted Motion correction PASS stays;
+full B2/powered gates and MOTOR-STARTUP-01 remain OPEN. Manual encoder movement is
+legitimate but cannot be presumed a reliable single-operator active reset setup.
+[Bounded operator runbook](docs/testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md).
+Next single step: operator executes the bounded diagnostic campaign, then returns
+evidence for offline decision; no open-ended retries or powered testing.
+
+**Previous investigation checkpoint —12/12/2026: B2 COMMUNICATION AVAILABILITY BLOCKED; offline review only.**
+Six remaining-VM-OFF captures/readbacks and878 raw v2 snapshots verified. Motion
+fault recovery PASS; BACKWARD and LEFT logical mapping PASS (startup440/441ms).
+Dead-man/Neutral STOP PARTIAL: monitor preempted. RIGHT blocked before new START.
+A3 new parser0→1/Transport2/session transition lies in(2554147,2554346]ms;
+RX+558 in199ms, UART45 unchanged/overflow0, downstream faults0; starts/gen3.
+A1 Source Timeout already latched at first saved sample; later30s reception
+RX+86828/seq+1477/error deltas0 cannot date or disprove the earlier expiry.
+No new firmware defect or unique RF/UART/session root cause confirmed. Seven
+focused host mechanisms337834 checks per mode normal+ASan/UBSan PASS, plus focused
+ICR/Bridge/Hand regressions. Injected host faults are not hardware reproductions.
+All first_* retains original FORWARD391822; K0 does not clear it. No firmware edit,
+target build/board access/reset/flash/VM/commit/push; previous evidence preserved.
+Targeted Motion Fault Correction PASS retained; full B2/powered gates and
+MOTOR-STARTUP-01 OPEN. B2-UART-SYNC-01 remains separately unresolved.
+[Focused investigation](docs/testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md).
+Next single step: prepare/review a bounded host-only communication diagnostic
+capture with missing source/parser evidence before further functional VM-OFF tests.
+
+**Previous hardware checkpoint —12/12/2026: B2 Motion Fault Correction HARDWARE RETEST PASS (bounded FORWARD / VM-OFF only). Full B2 hardware acceptance OPEN.**
+Operator flashed/verified corrected33228-byte image SHA489e70fc1ff6, schema2/profile1.
+Offline checked all5 sessions/readbacks,588 command logs and289 raw-decoded frozen
+snapshots. Initial RX0 baseline did not qualify; operator Bridge reset restored RX
+but TRANSPORT2 latched; K0→READY/recoveries1/session renewal with START0.38 settled
+samples support14/14 recomputed baseline conditions. B2-UART-SYNC-01 remains OPEN;
+post-flash UART/session cause unresolved, not an active Bridge-reset safety PASS.
+FORWARD145 samples:2 RUNNING/114 faulted. START391382→Monitor trip391822=440ms.
+First origin8 B2_MONITOR/stage4/reason1; first Motion reason2 STARTED, age/computed0/0.
+Starts/generation/request1, refreshes21, controls20, PI enables2, targets+30/+30RPM;
+logical duty150/194 observed. Fault auth/drive/PI/duty0, all sampled STBY/CCRs0.
+RX+86632, UART45 unchanged/parser0/overflow0. No unexpected B2_MOTION reproduced.
+First_* stable across114 fault snapshots. Do not uniquely attribute the old erased
+hardware fault, infer powered safety, physical STOP latency or full B2 acceptance.
+Current latch/first-fault preserved: no board/capture/K0/reset/flash/VM in this offline
+closeout. No firmware edit/rebuild, commit/push/B3. Existing B2 work remains uncommitted,
+develop HEAD427a7ea2/index unchanged.1819 earlier evidence files/code inputs preserved.
+MOTOR-STARTUP-01 OPEN. Remaining mapping/STOP/loss/reconnect/recovery and active
+Bridge/STM32 reset-safety evidence required before powered validation.
+[Hardware closeout](docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md),
+[UART/session limitation](docs/testing/B2_ICR_UART_SESSION_SYNC_LIMITATION.md),
+[continuation runbook](docs/testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md).
+Next single step: operator begins **remaining B2 VM-OFF validation**, no powered test.
+
+
+**Previous B2 software correction checkpoint —12/12/2026: IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-RETESTED.**
+Operator confirmed initial B2 VM-OFF flash/readback, init/encoder sampling, Hand link,
+K0→READY/no-auto-start, FORWARD Motion START/2 PIs/refresh without restart and inhibit.
+Original run faulted by385ms (<440ms), B2_MOTION4; original reason erased by cleanup.
+Confirmed HOST bug: second Motion evaluation advanced clock but retained speed age0;
++1ms triggers FEEDBACK7 then old adapter overwrote it as EXTERNAL14. Matches hardware
+pattern, but erased hardware cause prevents unique attribution/claim of hardware fix.
+Correction retimes only observer age/freshness (never sample timestamp/validity),
+keeps strict20ms feedback limit and both Motion checks, preserves first downstream
+fault before secondary cleanup. Frozen schema2/0xB2000002,78 words, first_* survives
+K0; helper supports explicit historical schema1. Parameters/limits/guard unchanged.
+New473-check cause regression,13cases/2764 B2 checks,20884/20785 platform checks,
+1200 normal/sanitized SysTick interleavings and focused Motion/Monitor suites PASS.
+Final STM32 builds0 warnings: VM-OFF33228/SHA489e70fc1ff6; Powered33396/SHAeac46560c949.
+No board/reset/flash/VM, no ESP rebuild, stage/commit/push or B3. develop HEAD427a7ea2
+unchanged; existing B2 work/evidence preserved, correction remains uncommitted.
+1125 earlier B2 evidence files +28 reused core inputs preserved. MOTOR-STARTUP-01,
+B1 intent/early-timeout/RF and reset/powered verification gaps remain OPEN.
+[Correction closeout](docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md),
+[one-case operator runbook](docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md).
+Next single step: operator repeats **one corrected FORWARD VM-OFF case**, not powered.
+
+
+**Previous software checkpoint — B2 Hand Motor Integration,12/12/2026: IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-TESTED.**
+Small ICR adapter now links existing Motion/Odometry/Monitor/PI and real encoder/
+dual-driver path. New request begins once; periodic same-direction refresh preserves
+startup/PI/monitor state. Direction change inhibits synchronously then waits real
+stationary200ms before new request. STOP/revoke/timeout/fault gates precede output;
+final-clock/IRQ-error commit guard prevents cached authority. Local downstream STOP
+renews session; recovery cannot auto-start. Existing max4s/90deg pivot contract,
+PI4/10/cap200permille/startup440ms/no boost, polarity/pins/timers/feedback parameters
+preserved. Track120mm measured; wheel43mm/CPR1400 remain nominal.
+13 new cases/2764 checks plus actual UART/platform21176 VM-OFF/21077 powered-mock
+checks normal+ASan/UBSan PASS; focused ICR/Hand/Bridge/Motion/Monitor/PI/Speed/driver
+regressions PASS. Historical21-profile checker failure retained; original profiles
+remain unchanged under new B2 boundary check. Final CubeIDE builds0 warnings:
+VMOff32612 bytes c36e4cf84186; Powered32772 bytes32f689f8e7ae; Communication9896
+bytes dec469babbc7. Selected B1 Hand770640/Bridge757920 retained, no ESP rebuild.
+No board/capture/flash/reset/VM, no B3/B4, no stage/commit/push. develop HEAD427a7ea2
+unchanged; working tree contains uncommitted B2 implementation/evidence.
+B1 Conditional Hardware PASS stays VM-OFF only; original FAIL/BLOCKED intact.
+Pending intent/early timeout/RF/reset gaps and MOTOR-STARTUP-01 remain OPEN.
+Operator-led Stage A must verify missing active Bridge/STM32 reset safety before
+powered testing. Zero real feedback still trips startup440ms; no synthetic bypass.
+[Software closeout](docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md),
+[architecture](docs/architecture/ICR_B2.md),
+[operator runbook](docs/testing/B2_ICR_HARDWARE_RUNBOOK.md).
+Next single step: operator begins **B2 Stage A — VM-OFF hardware verification**.
+
+
+**Previous operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
 Operator accepts the demonstrated firmware identity/button/qualification/intent,
 four independent directions (9 STARTs), release/Neutral/INVALID STOP, genuine
 source-loss safe-off, reconnect/held no-auto-resume, fresh-action restart, Hand

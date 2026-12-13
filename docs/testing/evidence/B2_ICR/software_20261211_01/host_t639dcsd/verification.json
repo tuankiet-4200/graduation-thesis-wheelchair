@@ -1,0 +1,256 @@
+{
+  "started_utc": "2026-12-11T16:53:12.865015+00:00",
+  "hardware_access": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:12.865303+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/gcc.txt",
+      "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_controller",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:12.869730+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_controller_build.txt",
+      "sha256": "4ba77b35233cf009c999fdd707023fc9aab6e734737f1f1c9975932abbe230c4"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:19.282983+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_controller_test.txt",
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_controller/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:19.293238+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_controller_sanitize.txt",
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/motion_monitor",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:19.311514+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_monitor_build.txt",
+      "sha256": "e1d9f861d33372e8457dd5d1e4583e40cc7eca5b13f631b8aa8ae3e45646ebad"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:23.283735+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_monitor_test.txt",
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/motion_monitor/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:23.293587+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/motion_monitor_sanitize.txt",
+      "sha256": "984b746f609d6284db868e3e1e031685facf0d15a94dd4934052ba307bbf9f1f"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/pi_speed",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/test",
+        "build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:23.313070+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/pi_speed_build.txt",
+      "sha256": "ee7863554a45807b434f3605396176f7e70f49fb3f8c0e2bee084836bfa37b5d"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed/build/test"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:26.030235+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/pi_speed_test.txt",
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/pi_speed/build/sanitize"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:26.047822+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/pi_speed_sanitize.txt",
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/encoder_speed",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/core",
+        "build/core_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:26.091786+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/encoder_speed_build.txt",
+      "sha256": "9f271a21200bfc51fae16040d43a54a7ee2b9ba28ec12bc88985e2315117ba71"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed/build/core"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:28.196041+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/encoder_speed_core.txt",
+      "sha256": "d78ce0206604c675a766e4b4ded953a33e9894a0985d238cc4f7c298f57ac967"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/encoder_speed/build/core_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:28.207611+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/encoder_speed_core_san.txt",
+      "sha256": "d78ce0206604c675a766e4b4ded953a33e9894a0985d238cc4f7c298f57ac967"
+    },
+    {
+      "argv": [
+        "make",
+        "-B",
+        "-C",
+        "tests/dual_motor_encoder",
+        "SANFLAGS=-O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -no-pie",
+        "build/off",
+        "build/powered_mock",
+        "build/off_san",
+        "build/powered_mock_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:28.237043+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/dual_motor_encoder_build.txt",
+      "sha256": "2154bc672ac90037365c16baaccea5e56d6053da3094ccf91fc86c0c7dcd7c2a"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/off"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:35.121571+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/dual_motor_encoder_off.txt",
+      "sha256": "ced8291b091b4dc0261918c58879cd6e22acc4e2323ec72f4a1d3174bf5a87f8"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/powered_mock"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:35.131408+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/dual_motor_encoder_powered_mock.txt",
+      "sha256": "69ae2175af6ce644bb4951d742b97ed7729a6b0e774393c6f2cd4c1951f05e47"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/off_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:35.140632+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/dual_motor_encoder_off_san.txt",
+      "sha256": "ced8291b091b4dc0261918c58879cd6e22acc4e2323ec72f4a1d3174bf5a87f8"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/tests/dual_motor_encoder/build/powered_mock_san"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "started_utc": "2026-12-11T16:53:35.157161+00:00",
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B2_ICR/software_20261211_01/host_t639dcsd/dual_motor_encoder_powered_mock_san.txt",
+      "sha256": "69ae2175af6ce644bb4951d742b97ed7729a6b0e774393c6f2cd4c1951f05e47"
+    }
+  ]
+}

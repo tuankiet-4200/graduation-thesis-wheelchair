@@ -1,0 +1,211 @@
+{
+  "status": "POWERED BENCH REVIEW / OPERATOR PREPARATION COMPLETE; LIVE MOTION NOT YET ADMITTED",
+  "closed_utc": "2026-12-12T16:35:29.043195+00:00",
+  "branch": "develop",
+  "head_unchanged": "427a7ea2a1d909635b9d1dff4d144895f742d790",
+  "index_empty": true,
+  "hardware_access": false,
+  "firmware_changes": false,
+  "target_rebuild": false,
+  "flash_reset_power_actions": false,
+  "firmware_source_files_unchanged": 454,
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_02_comm_recovery/final_manifest.json",
+    "bytes": 50434,
+    "sha256": "5ce2f506a60b07e64588c3141d52449981c8e5a57ae5dff1893dfd662a8e6ddd"
+  },
+  "classification": {
+    "Implemented": "Operator capture wrapper and execution-order documentation only; runtime safety unchanged",
+    "Host-tested": "13/13 focused wrapper tests PASS; existing46 STOP-tooling PASS retained, prior normal+san runtime evidence hashes verified; no unchanged firmware suites rerun",
+    "Target-built": "Existing powered34156-byte/VM-OFF33984-byte artifacts and build/source hashes verified; no new target build",
+    "Hardware-verified": "Prior old-Hand-mount4/4 logical VM-OFF mapping preserved. No new powered/new-mount hardware result."
+  },
+  "operator_report": {
+    "fuse": "3A installed; type/time curve/DC rating/location not yet specified",
+    "cutoff": "Operator confirms switch reachable by other hand while holding Hand",
+    "source": "7.4V nominal pack/about7V measured; motor VM5V via buck, current-limiting capability asserted but present device/setpoint/response not specified",
+    "fixture": "Operator confirms frame support allows both wheels to rotate clear of ground",
+    "Hand": "New rigid mounting in progress, final orientation unknown; previous4/4 PASS belongs to old mount"
+  },
+  "conditional_order": [
+    "New Hand mounting VM-OFF qualification plus essential physical/source preflight",
+    "Powered-profile VM-OFF readback and safe baseline",
+    "One bounded contained first powered FORWARD",
+    "Actual wheel/encoder direction and startup",
+    "Independent STOP/INVALID/loss/held/reconnect/reset/recovery bench acceptance",
+    "Ground Hand demo only after safety/source/startup acceptance",
+    "Voice integration"
+  ],
+  "current_blockers": [
+    "Final rigid Hand mounting orientation unknown; new-mount calibration/button/4directions VM-OFF evidence pending",
+    "Fuse3A reported but type/DC/time curve/location/coordination pending; actual current-limiter device/setpoint/response pending",
+    "Physical cutoff/fixture/GND/decoupling/STBY and powered-profile VM-OFF baseline checks not completed"
+  ],
+  "deferred_tests": [
+    "release STOP PARTIAL, Monitor preempted",
+    "Neutral STOP NOT EXERCISED",
+    "Independent INVALID while running",
+    "Active source loss/reconnect/held no-resume",
+    "Active Hand/Bridge/STM32 reset and recovery"
+  ],
+  "MOTOR-STARTUP-01": "OPEN",
+  "powered_motion_admitted_now": false,
+  "ground_or_full_B2_acceptance": false,
+  "next_operator_action": "Finish and confirm actual Hand rigid mounting orientation with VM physically disconnected. Keep current firmware/thresholds; validate new mounting VM-OFF before live bench motion.",
+  "tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_b_lite_powered_bench.py",
+      "-v"
+    ],
+    "log": "docs/testing/evidence/B_LITE/powered_bench_review_20261212_01/tooling_tests_final.txt",
+    "bytes": 1890,
+    "sha256": "ec68e23a028168c3333897ef105b4c85a475d43c8a92582e8dbe563acf712352",
+    "tested_sources": {
+      "tools/b_lite_powered_bench.py": {
+        "bytes": 7570,
+        "sha256": "afc04e6694ecd6ce798fd6c5f88ca6077256135402d8f3c3ebe54ad8a5e71c61"
+      },
+      "tests/test_b_lite_powered_bench.py": {
+        "bytes": 8334,
+        "sha256": "773fea66aeb24adf051fa0b572f8f586cbb03290af70ed1a97f7215f56b04e7f"
+      }
+    }
+  },
+  "changed_files": {
+    "tools/b_lite_powered_bench.py": {
+      "bytes": 7570,
+      "sha256": "afc04e6694ecd6ce798fd6c5f88ca6077256135402d8f3c3ebe54ad8a5e71c61"
+    },
+    "tests/test_b_lite_powered_bench.py": {
+      "bytes": 8334,
+      "sha256": "773fea66aeb24adf051fa0b572f8f586cbb03290af70ed1a97f7215f56b04e7f"
+    },
+    "PROJECT_STATUS.md": {
+      "bytes": 168767,
+      "sha256": "dc60c4d17d3e534b9fc84d098281018bdf1818d4587fab4c31298f1c3610db4a"
+    },
+    "AGENTS.md": {
+      "bytes": 11597,
+      "sha256": "c2297a5ee9c8f987037ca47f819dbc146b1784868b3a5e592cc1b8e87441b2d1"
+    },
+    "docs/architecture/B_LITE.md": {
+      "bytes": 3422,
+      "sha256": "fd6b7af317f8258a9a946bbaab6b759ec8f7ba3420a4d8c10b0052ecc813c90e"
+    },
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md": {
+      "bytes": 32212,
+      "sha256": "10ee46a44933c4d3539cc9a38dc12e2d8b4a764f46f7d4f93e04a7d687a0d043"
+    },
+    "docs/hardware/POWER_PROTECTION_STATUS.md": {
+      "bytes": 3542,
+      "sha256": "b3d4323306a5ab33667495adcfa8cb12a65f8537bd70db5506e9ef0e9fdd7854"
+    },
+    "docs/testing/B_LITE_POWERED_BENCH_RUNBOOK.md": {
+      "bytes": 15731,
+      "sha256": "a5eec20d164b8d8463f36eefd249f27e8a5532f7925e61d2215050bf34d26c30"
+    },
+    "docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md": {
+      "bytes": 12539,
+      "sha256": "fd570eab84c65c0d2a2921781ba7405bfe4f2c1e7c9919c69c7abec8a0e4646a"
+    },
+    "docs/testing/B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md": {
+      "bytes": 9565,
+      "sha256": "7594e2d50df8f1fc89bbf1a7969b0491c56815a160828989663333c3a9d4203d"
+    }
+  },
+  "commit_push": false,
+  "evidence_files": {
+    "tooling_tests_final.txt": {
+      "bytes": 1890,
+      "sha256": "ec68e23a028168c3333897ef105b4c85a475d43c8a92582e8dbe563acf712352"
+    },
+    "B_LITE.patch": {
+      "bytes": 1234,
+      "sha256": "351824aafae9a33a489515cad17c77c9a6a37489fd7af5ce3842366381e78c83"
+    },
+    "local_verify.txt": {
+      "bytes": 153,
+      "sha256": "cb8063acc563c88dc90df1f02e24dd3537f9e77953b430542601a42a9e337134"
+    },
+    "checkpoint.json": {
+      "bytes": 79987,
+      "sha256": "42cce5bc13c67c9c445cd2c7dbbcfe4f226ee4e4e82d5418128222636d8da681"
+    },
+    "IMPLEMENTATION_ROADMAP.patch": {
+      "bytes": 4060,
+      "sha256": "cf2d273de4ef9c035b42818cb55419a0236fd593c372fb85254fee1dada683e4"
+    },
+    "AGENTS.patch": {
+      "bytes": 1080,
+      "sha256": "2ae3ab047e7133c36d7600d16ce84b7239b603895a36ee6465291a49c8e68d54"
+    },
+    "PROJECT_STATUS.patch": {
+      "bytes": 3896,
+      "sha256": "05d10591a9b9468b4acb063d23ec505bae4479fefa376f7626e6c8d61ea6a172"
+    },
+    "B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.patch": {
+      "bytes": 777,
+      "sha256": "cb11a8622714fb267a58928b78d07397ee383cfe1ee6cee334ba129cf94906d9"
+    },
+    "git_status_final.txt": {
+      "bytes": 3127,
+      "sha256": "78f17f0ea3b59e86238035063ea27d865c97dfdcb8c4e4ba0c2bb78d63f45a4c"
+    },
+    "tooling_tests_01.txt": {
+      "bytes": 1489,
+      "sha256": "a423bb9cd2511712611de0fe559cbf8ba5e99d4d7e3053f29c1e1089de4b30fc"
+    },
+    "B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.patch": {
+      "bytes": 752,
+      "sha256": "c569694c5fa9e0c04c99b9450b399ab5a09a09b6508000a59e730a3d16bf90e4"
+    },
+    "artifact_review.json": {
+      "bytes": 1977,
+      "sha256": "2309c4b24ed629432cf651ce002519cf5a3211c4c8560cf548c5a4e6445591f6"
+    },
+    "POWER_PROTECTION_STATUS.patch": {
+      "bytes": 1584,
+      "sha256": "eca11814534c7ca8ab92bff08d29032e83ca3426a5c4d5047a0c476107b21216"
+    },
+    "preflight_template.json": {
+      "bytes": 1182,
+      "sha256": "ed1a4af0c735f087baae09e53485a7bc59e0369fd22b0bf48d08527404289f5b"
+    },
+    "before/PROJECT_STATUS.md": {
+      "bytes": 165654,
+      "sha256": "f19b965d5a06bd42379819cbae6802f97f7fa57455db008093d538a10d6518f3"
+    },
+    "before/AGENTS.md": {
+      "bytes": 10863,
+      "sha256": "be965e364f5df0fc37685318fdace93c70c571be5301def3ddfc6db85a10f55b"
+    },
+    "before/docs/testing/B_LITE_COMM_RECOVERY_RETEST_RUNBOOK.md": {
+      "bytes": 12147,
+      "sha256": "d652709159d01611557fbdaef67572920af13451531f56c4abeaaab1596e7300"
+    },
+    "before/docs/testing/B_LITE_STOP_SAFETY_CONTINUATION_RUNBOOK.md": {
+      "bytes": 9163,
+      "sha256": "949218779d582a4e8fe3641827c8dfb299e9de1d8ed686449601401ada3c0da9"
+    },
+    "before/docs/hardware/POWER_PROTECTION_STATUS.md": {
+      "bytes": 2280,
+      "sha256": "025da5a0006668972288167261d050e42dd0a27531f26dd6fb4c58ea029dc1c5"
+    },
+    "before/docs/architecture/B_LITE.md": {
+      "bytes": 3031,
+      "sha256": "d0e8f0c306408cbecdbe719bbaad7f0806183eba923d56586e41df7abd82dc1b"
+    },
+    "before/docs/architecture/IMPLEMENTATION_ROADMAP.md": {
+      "bytes": 31976,
+      "sha256": "31ad0284a723ed21ebac2750cc9b6ee3dd6f578c5d5f96a85117842bda690ea9"
+    }
+  }
+}

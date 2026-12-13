@@ -1,0 +1,61 @@
+--- task-start/tools/b2_policy_retest.py
++++ tools/b2_policy_retest.py
+@@ -84,12 +84,12 @@
+  if value<=0:raise argparse.ArgumentTypeError('Must be a positive integer')
+  return value
+ 
+-def previous_stm32_flash(v):
++def previous_stm32_flash(v,manifest=M):
+  """Offline reference only; this never connects to or verifies a live board."""
+  path=STM32_FLASH/'manifest.json';saved=json.loads(path.read_text())
+  image=next(x for x in v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin'))
+  assert saved['status']=='FLASH/VERIFY/READBACK PASS' and saved['mode']=='flash' and saved['phase']=='vmoff','Prior STM32 flash did not pass'
+- assert saved['started_manifest_sha256']==hw.sha(M),'Prior STM32 candidate differs'
++ assert saved['started_manifest_sha256']==hw.sha(manifest),'Prior STM32 candidate differs'
+  assert saved['firmware_identity']=={k:image[k] for k in ('bytes','sha256')},'Prior STM32 image differs'
+  for name,rec in saved['files'].items():
+   file=STM32_FLASH/name
+@@ -125,28 +125,29 @@
+  ap=argparse.ArgumentParser(description=__doc__);mode=ap.add_mutually_exclusive_group(required=True);mode.add_argument('--verify-local',action='store_true');mode.add_argument('--flash-all',action='store_true');mode.add_argument('--flash-esp-only',action='store_true',help='Flash Hand/Bridge only; reference the preserved STM32 flash evidence, no STM32 access');mode.add_argument('--case',choices=['baseline','right','stops','loss','bridge-reset','stm32-reset'])
+  ap.add_argument('--esp-baud',type=positive_int,default=460800,help='ESP esptool baud for MAC/write/readback (default: 460800)')
+  ap.add_argument('--esp-timeout',type=positive_int,default=120,help='Positive bounded seconds per ESP subprocess (default: 120)')
+- ap.add_argument('--session',type=Path,default=ROOT_SESSION);ap.add_argument('--stlink',default='37FF71064E57343643E71443');ap.add_argument('--hand-port',default=PORTS['hand']);ap.add_argument('--bridge-port',default=PORTS['bridge']);ap.add_argument('--active-fixture-confirmed',action='store_true');a=ap.parse_args();v=load()
++ ap.add_argument('--manifest',type=Path,default=M,help='Explicit production candidate manifest; defaults to the original Policy C set')
++ ap.add_argument('--session',type=Path,default=ROOT_SESSION);ap.add_argument('--stlink',default='37FF71064E57343643E71443');ap.add_argument('--hand-port',default=PORTS['hand']);ap.add_argument('--bridge-port',default=PORTS['bridge']);ap.add_argument('--active-fixture-confirmed',action='store_true');a=ap.parse_args();v=load(a.manifest)
+  if a.verify_local:print('PASS exact candidate hashes/configs; VM-OFF v3/88 words, production candidates only; no device access.');return
+  if a.case in ['loss','bridge-reset'] and not a.active_fixture_confirmed:ap.error('Real sustained feedback/action arrangement must be confirmed; otherwise keep active case NOT RUN')
+  a.session.mkdir(parents=True,exist_ok=True)
+  if a.flash_all or a.flash_esp_only:
+   out=Path(tempfile.mkdtemp(prefix='flash_esp_' if a.flash_esp_only else 'flash_',dir=a.session));old=sys.argv;flash_status='INCOMPLETE';reference=None;completed=[];started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+   try:
+-   if a.flash_esp_only:reference=previous_stm32_flash(v)
++   if a.flash_esp_only:reference=previous_stm32_flash(v,a.manifest)
+    else:
+-    sys.argv=['b2_hardware','--flash','--phase','vmoff','--manifest',str(M),'--session',str(out),'--stlink',a.stlink];hw.main()
++    sys.argv=['b2_hardware','--flash','--phase','vmoff','--manifest',str(a.manifest),'--session',str(out),'--stlink',a.stlink];hw.main()
+    for board,port in [('hand',a.hand_port),('bridge',a.bridge_port)]:
+     flash_esp(board,port,v,out,a.esp_baud,a.esp_timeout);completed.append(board)
+    flash_status='ESP FLASH AND FULL READBACK PASS' if a.flash_esp_only else 'FLASH AND FULL READBACK PASS'
+   except BaseException as ex:flash_status='FAIL: '+str(ex);raise
+   finally:
+-   sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','mode':'flash-esp-only' if a.flash_esp_only else 'flash-all','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hw.sha(M),'esp_baud':a.esp_baud,'esp_timeout_s':a.esp_timeout,'completed_esp':completed,'previous_stm32_flash':reference},indent=2)+'\n')
++   sys.argv=old;(out/'result.json').write_text(json.dumps({'status':flash_status,'VM':'OFF','mode':'flash-esp-only' if a.flash_esp_only else 'flash-all','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'manifest_sha256':hw.sha(a.manifest),'esp_baud':a.esp_baud,'esp_timeout_s':a.esp_timeout,'completed_esp':completed,'previous_stm32_flash':reference},indent=2)+'\n')
+   print('Release/Neutral, allow Hand calibration6s; next baseline. Evidence:',out);return
+  secs={'baseline':90,'right':25,'stops':40,'loss':55,'bridge-reset':50,'stm32-reset':45}[a.case]
+  print('VM OFF. Single fixed cue sequence; no continuous terminal monitoring. Start released/Neutral. End released/Neutral.',flush=True)
+  outer=Path(tempfile.mkdtemp(prefix=a.case+'_',dir=a.session));old=sys.argv;handler=Operator(a.case,next(x for x in v['profiles']['vmoff']['artifacts'] if x['path'].endswith('.bin')),a.active_fixture_confirmed);error=None
+  try:
+-  sys.argv=['b2_hardware','--capture','--phase','vmoff','--manifest',str(M),'--session',str(outer),'--stlink',a.stlink,'--seconds',str(secs),'--interval','0.05','--allow-fault','1','2','4','--quiet'];hw.main(handler)
++  sys.argv=['b2_hardware','--capture','--phase','vmoff','--manifest',str(a.manifest),'--session',str(outer),'--stlink',a.stlink,'--seconds',str(secs),'--interval','0.05','--allow-fault','1','2','4','--quiet'];hw.main(handler)
+  except (Exception,KeyboardInterrupt) as ex:error=str(ex);print('STOP:',error)
+  finally:
+   sys.argv=old;captures=list(outer.glob('capture_*'));rows=[]
+@@ -163,7 +164,7 @@
+     else:span=0
+    assessment['longest_sampled_READY_ms']=longest
+    assessment['reset_command_sent']=handler.reset_done
+-  (outer/'assessment.json').write_text(json.dumps(assessment,indent=2)+'\n');(outer/'operator_manifest.json').write_text(json.dumps({'manifest_sha256':hw.sha(M),'files':{str(p.relative_to(outer)):{'bytes':p.stat().st_size,'sha256':hw.sha(p)} for p in outer.rglob('*') if p.is_file()}},indent=2)+'\n')
++  (outer/'assessment.json').write_text(json.dumps(assessment,indent=2)+'\n');(outer/'operator_manifest.json').write_text(json.dumps({'manifest_sha256':hw.sha(a.manifest),'files':{str(p.relative_to(outer)):{'bytes':p.stat().st_size,'sha256':hw.sha(p)} for p in outer.rglob('*') if p.is_file()}},indent=2)+'\n')
+   print('\aDONE: Hand released/Neutral. '+('STOP/review; no retry.' if error else 'Capture complete; return evidence for independent case verdicts.')+' Evidence: '+str(outer))
+  if error:raise SystemExit(2)
+ if __name__=='__main__':main()

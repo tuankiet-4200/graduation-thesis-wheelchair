@@ -1,0 +1,57 @@
+{
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr",
+        "policy",
+        "policy_sanitize"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-11T20:04:27.304197+00:00",
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/core_policy_final.txt",
+      "sha256": "43cdd7b0917f09becc88af79fd917deb7f83ea7af6ef08d8742a2f1722288120"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_motion",
+        "comm",
+        "comm_sanitize"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-11T20:04:27.327108+00:00",
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/platform_policy_final.txt",
+      "sha256": "af4edf6d53dd6838d2228560cf3eb311d431ef783df54f55a0ad25fff7391330"
+    },
+    {
+      "argv": [
+        "make",
+        "-C",
+        "tests/icr_motion",
+        "fault",
+        "fault_sanitize",
+        "clock_sweep",
+        "clock_sweep_sanitize"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-11T20:04:45.387167+00:00",
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/motion_fault_clock_final.txt",
+      "sha256": "6ecd23c16dfa3a175c8882ad906f916324d05cbd80d04ed8bcc3f45de28b9f10"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/icr_motion/test_hardware_tool.py"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-12-11T20:05:27.374507+00:00",
+      "log": "docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/hardware_tool_final.txt",
+      "sha256": "ae543fda605cb6f41b05877e68bb14c3d8a3c12a451e165926d779faabe1f6b5"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,5 +1,6 @@
 #include "mpu6050.h"
 #include "sdkconfig.h"
+#include "hand_mounting.h"
 #include "esp_idf_version.h"
 #include "driver/i2c_master.h"
 #include "esp_log.h"
@@ -259,6 +260,9 @@ static void imu_task(void *unused)
         for(unsigned i=0;i<3;++i) {
             input.accel_g[i]=sample.accel_g[i]; input.gyro_dps[i]=sample.gyro_dps[i];
         }
+#ifdef CONFIG_HAND_GESTURE_FINAL_MOUNT_V2
+        hg_final_mount_v2(&input);
+#endif
         (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
         control_publish(true,acquired_ms);

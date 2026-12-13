@@ -1,0 +1,26 @@
+--- tools/b_lite_powered_bench.py before task
++++ tools/b_lite_powered_bench.py after task
+@@ -22,13 +22,20 @@
+     assert all(p.get('gates',{}).get(k) is True for k in GATES),'Physical/Hand gates incomplete; no device access'
+     for key in ['hand_vmoff_evidence','power_protection_record']:
+         assert p.get(key) and (R/p[key]).exists(),'Missing physical/Hand evidence: '+key
++    allowed={hw.sha(manifest)};candidate=json.loads(manifest.read_text())
++    retained=candidate.get('retained_peers',{})
++    if retained.get('update')=='bridge-only':
++        policy.retained_peers(candidate) # Exact Hand AND both STM32 profiles must match the verified parent.
++        allowed.add(retained['parent_manifest_sha256'])
++        p['candidate_provenance']={'retained_parent_sha256':retained['parent_manifest_sha256'],
++            'scope':'Hand4/4 and unchanged STM32 baseline history only; new Bridge still requires the live same-capture READY/source gate before VM/motion'}
+     hand=json.loads((R/p['hand_vmoff_evidence']).read_text())
+-    assert hand['manifest_sha256']==hw.sha(manifest) and all(hand['combined_logical_mapping'].get(k)=='Logical direction mapping Hardware PASS' for k in policy.DIRECTIONS),'Current Hand4/4 acceptance missing'
++    assert hand['manifest_sha256'] in allowed and all(hand['combined_logical_mapping'].get(k)=='Logical direction mapping Hardware PASS' for k in policy.DIRECTIONS),'Current Hand4/4 acceptance missing'
+     baseline=R/p['powered_profile_VM_OFF_baseline']
+     b=json.loads(baseline.read_text())
+-    assert b['mode']=='baseline-vm-off' and b['manifest_sha256']==hw.sha(manifest) and b['baseline_gate_pass'] and not b['error'],'Powered-profile VM-OFF baseline not accepted'
++    assert b['mode']=='baseline-vm-off' and b['manifest_sha256'] in allowed and b['baseline_gate_pass'] and not b['error'],'Powered-profile VM-OFF baseline not accepted'
+     saved=json.loads((baseline.parent/'operator_manifest.json').read_text())
+-    assert saved['manifest_sha256']==hw.sha(manifest),'Baseline candidate differs'
++    assert saved['manifest_sha256']==b['manifest_sha256'],'Baseline candidate differs'
+     for name,record in saved['files'].items():
+         file=baseline.parent/name
+         assert file.stat().st_size==record['bytes'] and hw.sha(file)==record['sha256'],'Baseline evidence changed: '+name

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_policy_retest.py",
+        "--verify-local",
+        "--manifest",
+        "docs/testing/evidence/B_LITE/software_20261212_01/final_manifest.json"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/host/08_local_0.txt",
+      "sha256": "73d5f731690b737b6cf5ab15b88f8029ae320405a2bcbf4b6a5d193f7247443f"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/b2_hardware.py",
+        "--verify-local",
+        "--manifest",
+        "docs/testing/evidence/B_LITE/software_20261212_01/final_manifest.json"
+      ],
+      "exit_code": 0,
+      "log": "docs/testing/evidence/B_LITE/software_20261212_01/host/08_local_1.txt",
+      "sha256": "c7cbf08b9c9e2f6008246f89c4188dac1130578efd9f3e2cf35a09cf8886269b"
+    }
+  ],
+  "utc": "2026-12-12T10:53:22.049137+00:00"
+}

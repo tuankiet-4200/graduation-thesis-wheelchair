@@ -1,0 +1,1016 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 77616cf3..fe6573df 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -15,7 +15,13 @@ Main components:
+ - PC: future voice recognition using Whisper/whisper.cpp.
+ 
+ B1 has operator-accepted Conditional Hardware PASS — Core Hand Control (VM-OFF).
+-Next is B2 Hand Motor Integration — SOFTWARE-ONLY; not implemented by closeout.
++B2 targeted Motion Fault Correction has Hardware Retest PASS for bounded FORWARD/
++VM-OFF: expected zero-feedback startup440ms, first cause preserved, no unexpected
++B2_MOTION reproduced. Full B2 hardware acceptance/powered safety remain OPEN.
++Read docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md; next is operator-led
++remaining VM-OFF validation under B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md. Preserve
++current latched fault/first record until that separately started phase. Recurring
++post-flash UART/session synchronization limitation B2-UART-SYNC-01 remains OPEN.
+ B1 motor output remains permanently inhibited; no full B1/powered safety PASS. Historical motor/encoder bench
+ results remain valid only within their recorded scope.
+ 
+@@ -162,8 +168,11 @@ Do not claim physical safety based only on simulation.
+ ## 10. Current Hardware Limitations
+ 
+ Motor/encoder hardware has historical bench integration results documented
+-in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path;
+-B1 does not activate PWM/STBY. Do not generalize bench results to the model.
++in PROJECT_STATUS.md. It is not integrated into the ICR B1 execution path; B1 does not activate PWM/STBY.
++B2 now has a software integration adapter and distinct VM-OFF/powered build profiles,
++with a targeted corrected FORWARD VM-OFF retest PASS; other B2 cases remain pending.
++VM-OFF holds STBY LOW/CCR0. Do not generalize
++bench or host results to the model.
+ 
+ Allowed:
+ - Mock commands.
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index b96ced7e..0cb6ccfa 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,9 +1,219 @@
+ # GRADUATION THESIS — PROJECT STATUS
+ 
+-**Last updated:** 11/12/2026
++**Last updated:** 12/12/2026
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ 
+-**Current operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
++**Current checkpoint —12/12/2026: post-ORE RX armed observed; Bridge/Hand bootstrap and B2 baseline remain BLOCKED.**
++One `rx_state_HZejaO` bundle verified against all9 raw reads/hashes and corrected ELF:
++SR0xD0 twice/no ORE/RXNE; BUSY_RX0x22/count1/ErrorCode0; RXNEIE/EIE/NVIC enabled,
++rx_error0,head=tail49.294ms/+814 loops,RX/error deltas0. Context bridge/hand/have_rx/
++accepted/rejected/seq0; no fresh source proof. Latest type3/source1 is HAND STOP
++with zero tuple, which Bridge forwards unchanged; source2 would mean Bridge.
++This supports armed reception at sampled instants, not successful future byte service.
++Source review confirms faulted STM32 still attempts STATUS40ms; healthy Bridge sends
++HELLO100ms. Bridge hard fault/rf_hold can suppress HELLO; rf_hold + unbound STM32
++bridge0 can create a conditional bootstrap wait. Actual Bridge flags/waveforms are
++unknown, so no unique cause or software fix is claimed. No firmware change/build/
++board access/device scan/reset/K0/flash/VM/commit/push; previous evidence preserved.
++Exactly one next action: one10s passive UART capture at both ends of both wires using
++the existing analyzer if suitable/available; no additional STM32 dump or Bridge reset.
++[Focused review, tap map and decision criteria](docs/testing/B2_ICR_POST_ORE_BOOTSTRAP_REVIEW.md).
++Full B2/powered validation remain BLOCKED; MOTOR-STARTUP-01 remains OPEN.
++
++**Previous hardware checkpoint —12/12/2026: ORE callback-storm suppression observed PASS (one window); UART/RX/READY baseline FAIL/BLOCKED.**
++Corrected VM-OFF33668/SHA c14ee44855e4 flash/readback PASS. Offline verified209 raw
++snapshots/422 CLI logs and both complete readbacks:24.933s, UART1→1/delta0 versus
++prior1886.70 callbacks/s; RX49→49,seq0,TRANSPORT2,session unchanged,recoveries0.
++Exactly one corrected baseline and one operator-confirmed K0; no recovery. All
++sampled auth/drive/PI/duty/STBY/CCRs0,feedback valid,inhibit1; no new downstream fault.
++Only storm absence in that window is closed; current SR/RX-arm state and Bridge
++TX/hold/context are unobserved. Wrong-session admission alone cannot explain flat
++processed-byte RX; Bridge suppression/bootstrap wait, inactive STM32 receive path
++and missing physical input remain distinguishable hypotheses, not proven causes.
++No firmware change/rebuild/board access/reset/K0/flash/ESP readback by Codex in this
++closeout. Existing evidence/candidates preserved; no commit/push. VM remains OFF.
++Full B2/powered validation BLOCKED; original ORE trigger and MOTOR-STARTUP-01 OPEN.
++[Hardware closeout/decision table](docs/testing/B2_ICR_ORE_RECOVERY_HARDWARE_CLOSEOUT.md).
++Exactly one next action: operator runs the prepared selective read-only ST-LINK
++RX/IRQ/context bundle, returns its evidence and stops. No Bridge reset or baseline retry.
++
++**Previous software checkpoint —12/12/2026: persistent ORE repair IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then corrected STM32 NOT FLASHED / NOT HARDWARE-VERIFIED.**
++Operator-flashed Policy C v3 identities/readbacks are confirmed; two baselines blocked
++with RX2295 frozen and~1887 UART callbacks/s. One read-only register bundle confirms
++ORE1/RXNE0 at both ends, HAL ErrorCode8/READY, valid BRR/clock config;138ms/+263 loops/
+++264 callbacks/RX0 strongly corroborates the reproduced abort/re-arm loop. Original
++ORE trigger remains unknown. Minimal STM32 repair now aborts, clears hardware flags
++by SR→DR, discards queued/partial input, checks re-arm; failure stays inhibited and
++TRANSPORT latched. Policy C/freshness/K0/motor/PI/pins/baud unchanged. Host normal+
++ASan/UBSan PASS: old/new SRDR model,16 UART/gate runs416940 checks, ICR/B2 platform/
++Policy C/first-fault regressions,21 helper tests. Sequential-j1 STM32 builds PASS,
++0 compiler warnings: VM-OFF33668/SHA c14ee44855e4; powered33828/b674a09044a0.
++Snapshot v3/88words unchanged. Hand770688/396f6051e0bd and Bridge758048/a10dfde9553b
++retained, not rebuilt. Existing ESP full/chunked readback evidence retained.
++No board access/reset/flash/K0/VM, no OS/swap changes, artifact deletion or commit/push.
++Full B2/powered gates, original physical error cause and MOTOR-STARTUP-01 remain OPEN.
++[ORE software closeout](docs/testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md),
++[new manifest](docs/testing/evidence/B2_ICR/ORE_RECOVERY/software_20261212_01/final_manifest.json),
++[STM32-only retest runbook](docs/testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md).
++Next single step: operator verifies/flashes only corrected STM32 VM-OFF, then accepts
++restored UART RX/READY baseline before RIGHT/remaining STOP/loss/active-reset cases.
++
++**Previous software checkpoint —12/12/2026: Policy C IMPLEMENTED / HOST-TESTED / TARGET-BUILT; then NOT FLASHED / NOT HARDWARE-VERIFIED.**
++Recovered after reported OOM: old partial/stale records preserved, no old /tmp work
++survived. Current source suites rerun sequentially-j1 normal+ASan/UBSan PASS;
++independent unchanged Motion/Monitor/PI/Speed/driver evidence hash-verified/reused.
++New core6869 checks/mode,14 actual UART/gate cases x2 VM variants/mode; B2 existing
++and first-fault473/clock1200 regressions PASS;9 operator+10 legacy host tooling PASS.
++Final builds sequential with-j1 and768MiB IDE heap: STM32 VM-OFF33636/SHA bfb1c9c0a4b7,
++powered33804/4955cbc80f62; Hand770688/396f6051e0bd; Bridge758048/a10dfde9553b.
++Snapshot v3/0xB2000003/88words352B; wire v2 unchanged. STM32 compile0 warnings;
++ESP configs unchanged, only two pre-existing SDK Kconfig warnings per board.
++Isolated COBS/length/CRC/partial rejection now inhibits/revokes/session-renews once;
++source resync cannot auto-authorize. Release/VALID Neutral/new press required.
++Original freshness deadlines survive revocation; repeat-before-resync and all hard
++classes latch. Existing faults never auto-clear/downgrade; first_* survives K0.
++Physical error cause remains unresolved. No motor/PI/encoder/clock/pin change.
++No board access/capture/flash/reset/VM, no OS/swap changes or artifact deletion,
++no commit/push/B3. Original evidence preserved, develop HEAD427a7ea2/index unchanged.
++Diagnostic campaign remains CLOSED. Full B2/powered gates and MOTOR-STARTUP-01 OPEN.
++[Software closeout](docs/testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md),
++[new manifest](docs/testing/evidence/B2_ICR/COMM_POLICY/software_20261212_01/final_manifest.json),
++[operator retest runbook](docs/testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md).
++Next single step: operator reviews candidate and executes VM-OFF production retest;
++RIGHT/independent STOP/loss/reconnect/active reset gates still require evidence.
++
++**Previous decision checkpoint —12/12/2026: diagnostic campaign CLOSED after Attempt1; recommend policy option C, NOT IMPLEMENTED.**
++Offline verified all15 frozen/live/parser triples,62 raw command logs/66 payload
++hashes and corrected readback.4447ms/RX+12936; UART45 unchanged/overflow0; parser7→8.
++Live increment visible at index3, frozen detection index4; frozen bracket
++(4700429,4700807]ms. Transport2 was already latched, session unchanged throughout;
++no K0/START/generation; downstream faults0; first_* and output inhibit retained.
++Accepted+219/runtime rejected unchanged; parser rejected+1/packets+264. Earlier
++A3 parser1→current7 occurs across an unobserved2145068ms gap, not this attempt.
++No unique physical cause or specific parser defect confirmed. Campaign complete,
++no Attempt2 or additional capture. Proposed narrow recoverable-frame STOP/revoke/
++fresh-action policy retains hard integrity/schema/transport latches and original
++freshness deadlines, including across session renewal. This is a policy proposal,
++not a claim that hardware corruption or existing fault is resolved/auto-cleared.
++No firmware/helper changes, target build, board access/reset/flash/VM/commit/push.
++[Closeout and policy decision](docs/testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md).
++Next single step: separate SOFTWARE-ONLY implementation/regression/build of the
++minimal C proposal, then reviewed VM-OFF functional retest. Full B2/powered gates
++and MOTOR-STARTUP-01 remain OPEN.
++
++**Previous preparation checkpoint —12/12/2026: bounded B2 communication diagnostic READY FOR OPERATOR, NOT HARDWARE RUN.**
++Host-only helper pins the existing corrected VM-OFF image/manifest and v2 snapshot;
++local ELF-derived status/parser layout adds existing last_rx/beacon, accepted/
++rejected, last packet and parser context. Live reads are explicitly non-atomic.
++No target firmware/build changes. Optional passive2MHz/FX2 UART observation with
++exact tap wiring is prepared; inventory lists a USB analyzer but model/current
++availability not confirmed. Existing ST-LINK-only fallback needs no new hardware.
++Single campaign max2x90s, one K0 cue only if faulted, no Hand press/gesture/reset;
++new event ends after bounded tail, no retry after fault. Raw/hashes/short summaries
++saved automatically.10 host tests plus existing helper checks PASS; fixtures only,
++no board access/capture/flash/reset/VM. Old evidence and firmware unchanged.
++Communication root cause remains unresolved, targeted Motion correction PASS stays;
++full B2/powered gates and MOTOR-STARTUP-01 remain OPEN. Manual encoder movement is
++legitimate but cannot be presumed a reliable single-operator active reset setup.
++[Bounded operator runbook](docs/testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md).
++Next single step: operator executes the bounded diagnostic campaign, then returns
++evidence for offline decision; no open-ended retries or powered testing.
++
++**Previous investigation checkpoint —12/12/2026: B2 COMMUNICATION AVAILABILITY BLOCKED; offline review only.**
++Six remaining-VM-OFF captures/readbacks and878 raw v2 snapshots verified. Motion
++fault recovery PASS; BACKWARD and LEFT logical mapping PASS (startup440/441ms).
++Dead-man/Neutral STOP PARTIAL: monitor preempted. RIGHT blocked before new START.
++A3 new parser0→1/Transport2/session transition lies in(2554147,2554346]ms;
++RX+558 in199ms, UART45 unchanged/overflow0, downstream faults0; starts/gen3.
++A1 Source Timeout already latched at first saved sample; later30s reception
++RX+86828/seq+1477/error deltas0 cannot date or disprove the earlier expiry.
++No new firmware defect or unique RF/UART/session root cause confirmed. Seven
++focused host mechanisms337834 checks per mode normal+ASan/UBSan PASS, plus focused
++ICR/Bridge/Hand regressions. Injected host faults are not hardware reproductions.
++All first_* retains original FORWARD391822; K0 does not clear it. No firmware edit,
++target build/board access/reset/flash/VM/commit/push; previous evidence preserved.
++Targeted Motion Fault Correction PASS retained; full B2/powered gates and
++MOTOR-STARTUP-01 OPEN. B2-UART-SYNC-01 remains separately unresolved.
++[Focused investigation](docs/testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md).
++Next single step: prepare/review a bounded host-only communication diagnostic
++capture with missing source/parser evidence before further functional VM-OFF tests.
++
++**Previous hardware checkpoint —12/12/2026: B2 Motion Fault Correction HARDWARE RETEST PASS (bounded FORWARD / VM-OFF only). Full B2 hardware acceptance OPEN.**
++Operator flashed/verified corrected33228-byte image SHA489e70fc1ff6, schema2/profile1.
++Offline checked all5 sessions/readbacks,588 command logs and289 raw-decoded frozen
++snapshots. Initial RX0 baseline did not qualify; operator Bridge reset restored RX
++but TRANSPORT2 latched; K0→READY/recoveries1/session renewal with START0.38 settled
++samples support14/14 recomputed baseline conditions. B2-UART-SYNC-01 remains OPEN;
++post-flash UART/session cause unresolved, not an active Bridge-reset safety PASS.
++FORWARD145 samples:2 RUNNING/114 faulted. START391382→Monitor trip391822=440ms.
++First origin8 B2_MONITOR/stage4/reason1; first Motion reason2 STARTED, age/computed0/0.
++Starts/generation/request1, refreshes21, controls20, PI enables2, targets+30/+30RPM;
++logical duty150/194 observed. Fault auth/drive/PI/duty0, all sampled STBY/CCRs0.
++RX+86632, UART45 unchanged/parser0/overflow0. No unexpected B2_MOTION reproduced.
++First_* stable across114 fault snapshots. Do not uniquely attribute the old erased
++hardware fault, infer powered safety, physical STOP latency or full B2 acceptance.
++Current latch/first-fault preserved: no board/capture/K0/reset/flash/VM in this offline
++closeout. No firmware edit/rebuild, commit/push/B3. Existing B2 work remains uncommitted,
++develop HEAD427a7ea2/index unchanged.1819 earlier evidence files/code inputs preserved.
++MOTOR-STARTUP-01 OPEN. Remaining mapping/STOP/loss/reconnect/recovery and active
++Bridge/STM32 reset-safety evidence required before powered validation.
++[Hardware closeout](docs/testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md),
++[UART/session limitation](docs/testing/B2_ICR_UART_SESSION_SYNC_LIMITATION.md),
++[continuation runbook](docs/testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md).
++Next single step: operator begins **remaining B2 VM-OFF validation**, no powered test.
++
++
++**Previous B2 software correction checkpoint —12/12/2026: IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-RETESTED.**
++Operator confirmed initial B2 VM-OFF flash/readback, init/encoder sampling, Hand link,
++K0→READY/no-auto-start, FORWARD Motion START/2 PIs/refresh without restart and inhibit.
++Original run faulted by385ms (<440ms), B2_MOTION4; original reason erased by cleanup.
++Confirmed HOST bug: second Motion evaluation advanced clock but retained speed age0;
+++1ms triggers FEEDBACK7 then old adapter overwrote it as EXTERNAL14. Matches hardware
++pattern, but erased hardware cause prevents unique attribution/claim of hardware fix.
++Correction retimes only observer age/freshness (never sample timestamp/validity),
++keeps strict20ms feedback limit and both Motion checks, preserves first downstream
++fault before secondary cleanup. Frozen schema2/0xB2000002,78 words, first_* survives
++K0; helper supports explicit historical schema1. Parameters/limits/guard unchanged.
++New473-check cause regression,13cases/2764 B2 checks,20884/20785 platform checks,
++1200 normal/sanitized SysTick interleavings and focused Motion/Monitor suites PASS.
++Final STM32 builds0 warnings: VM-OFF33228/SHA489e70fc1ff6; Powered33396/SHAeac46560c949.
++No board/reset/flash/VM, no ESP rebuild, stage/commit/push or B3. develop HEAD427a7ea2
++unchanged; existing B2 work/evidence preserved, correction remains uncommitted.
++1125 earlier B2 evidence files +28 reused core inputs preserved. MOTOR-STARTUP-01,
++B1 intent/early-timeout/RF and reset/powered verification gaps remain OPEN.
++[Correction closeout](docs/testing/B2_ICR_MOTION_FAULT_CORRECTION.md),
++[one-case operator runbook](docs/testing/B2_ICR_MOTION_FAULT_RETEST_RUNBOOK.md).
++Next single step: operator repeats **one corrected FORWARD VM-OFF case**, not powered.
++
++
++**Previous software checkpoint — B2 Hand Motor Integration,12/12/2026: IMPLEMENTED / HOST-TESTED / TARGET-BUILT; NOT FLASHED / NOT HARDWARE-TESTED.**
++Small ICR adapter now links existing Motion/Odometry/Monitor/PI and real encoder/
++dual-driver path. New request begins once; periodic same-direction refresh preserves
++startup/PI/monitor state. Direction change inhibits synchronously then waits real
++stationary200ms before new request. STOP/revoke/timeout/fault gates precede output;
++final-clock/IRQ-error commit guard prevents cached authority. Local downstream STOP
++renews session; recovery cannot auto-start. Existing max4s/90deg pivot contract,
++PI4/10/cap200permille/startup440ms/no boost, polarity/pins/timers/feedback parameters
++preserved. Track120mm measured; wheel43mm/CPR1400 remain nominal.
++13 new cases/2764 checks plus actual UART/platform21176 VM-OFF/21077 powered-mock
++checks normal+ASan/UBSan PASS; focused ICR/Hand/Bridge/Motion/Monitor/PI/Speed/driver
++regressions PASS. Historical21-profile checker failure retained; original profiles
++remain unchanged under new B2 boundary check. Final CubeIDE builds0 warnings:
++VMOff32612 bytes c36e4cf84186; Powered32772 bytes32f689f8e7ae; Communication9896
++bytes dec469babbc7. Selected B1 Hand770640/Bridge757920 retained, no ESP rebuild.
++No board/capture/flash/reset/VM, no B3/B4, no stage/commit/push. develop HEAD427a7ea2
++unchanged; working tree contains uncommitted B2 implementation/evidence.
++B1 Conditional Hardware PASS stays VM-OFF only; original FAIL/BLOCKED intact.
++Pending intent/early timeout/RF/reset gaps and MOTOR-STARTUP-01 remain OPEN.
++Operator-led Stage A must verify missing active Bridge/STM32 reset safety before
++powered testing. Zero real feedback still trips startup440ms; no synthetic bypass.
++[Software closeout](docs/testing/B2_ICR_SOFTWARE_CLOSEOUT.md),
++[architecture](docs/architecture/ICR_B2.md),
++[operator runbook](docs/testing/B2_ICR_HARDWARE_RUNBOOK.md).
++Next single step: operator begins **B2 Stage A — VM-OFF hardware verification**.
++
++
++**Previous operator decision — B1 Conditional Hardware PASS — Core Hand Control (VM-OFF), 11/12/2026.**
+ Operator accepts the demonstrated firmware identity/button/qualification/intent,
+ four independent directions (9 STARTs), release/Neutral/INVALID STOP, genuine
+ source-loss safe-off, reconnect/held no-auto-resume, fresh-action restart, Hand
+diff --git a/docs/architecture/IMPLEMENTATION_ROADMAP.md b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+index b0e9fe77..bcd0c5dd 100644
+--- a/docs/architecture/IMPLEMENTATION_ROADMAP.md
++++ b/docs/architecture/IMPLEMENTATION_ROADMAP.md
+@@ -9,11 +9,14 @@ Reduce communication/command/runtime coupling and complete the thesis model:
+ | Internal stage | Scope / current verification |
+ |---|---|
+ | B1 Communication & Safety | **Conditional Hardware PASS — Core Hand Control (VM-OFF)**; original FAIL/BLOCKED and limitations retained in separate decision record |
+-| B2 Hand Motor Integration | **Next: SOFTWARE-ONLY** Motion adapter/PI/Encoder/Motor; operator-led VM-OFF must cover missing active Bridge/STM32 reset safety before powered testing; MOTOR-STARTUP-01 OPEN |
++| B2 Hand Motor Integration | Persistent ORE repair Implemented/Host-tested/Target-built (2 STM32 targets, serial-j1; ESP images retained). Corrected STM32 Hardware NOT VERIFIED. Prior v3 flash/readbacks PASS but baselines blocked; ORE1/RXNE0 register evidence corroborates recovery loop, original trigger unknown. Next STM32-only VM-OFF flash/RX/READY gate, then RIGHT/independent STOP/loss/active resets. Full B2/powered gates and MOTOR-STARTUP-01 OPEN |
+ | B3 Voice Integration | Existing PC/Whisper, English, Wi-Fi/UDP,10s confirmation, exclusive HAND/VOICE, STOP/timeout |
+ | B4 Obstacle & System Integration | Real VL53L0X acquisition, preserved M8 cores, faults, integrated model |
+ | B5 Final Demo & Closeout | Functional demonstration, measured experiments/evidence, technical documentation and thesis |
+ 
++[ORE correction closeout](../testing/B2_ICR_ORE_RECOVERY_SOFTWARE_CLOSEOUT.md), [current STM32-only retest](../testing/B2_ICR_ORE_RECOVERY_RETEST_RUNBOOK.md), [Policy C software closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md), [functional action schedules](../testing/B2_ICR_COMM_POLICY_RETEST_RUNBOOK.md), [historical diagnostic closeout/policy proposal](../testing/B2_ICR_COMM_DIAGNOSTIC_CLOSEOUT_POLICY_REVIEW.md), [closed diagnostic runbook](../testing/B2_ICR_BOUNDED_COMM_DIAGNOSTIC_RUNBOOK.md), [communication blocker investigation](../testing/B2_ICR_COMMUNICATION_BLOCKER_INVESTIGATION.md),
++[B2 targeted hardware closeout](../testing/B2_ICR_MOTION_FAULT_HARDWARE_RETEST_CLOSEOUT.md), [remaining VM-OFF runbook](../testing/B2_ICR_VM_OFF_CONTINUATION_RUNBOOK.md).
++[B2 software integration](ICR_B2.md), [B2 operator runbook](../testing/B2_ICR_HARDWARE_RUNBOOK.md).
+ [Architecture](ICR_B1.md), [B1 software closeout](../testing/B1_ICR_SOFTWARE_CLOSEOUT.md).
+ [Conditional operator decision](../testing/B1_ICR_CONDITIONAL_ACCEPTANCE.md): pending-intent
+ revocation/early LINK_TIMEOUT unexplained; RF callback recovery and exact STOP latency
+diff --git a/docs/protocols/ICR_B1.md b/docs/protocols/ICR_B1.md
+index 78a9ec44..0a391495 100644
+--- a/docs/protocols/ICR_B1.md
++++ b/docs/protocols/ICR_B1.md
+@@ -122,3 +122,19 @@ loop, safety between bytes/frames and before logical sink publication. STM32
+ transport errors abort/rearm RX in main, fault remains latched. No global RX-clean
+ barrier, Atomic Closure or Work Budget. PWM never started; PD2 driven LOW.
+ B1 does not exercise M7/M8 adapters or synthesize obstacle CLEAR.
++
++## Approved B2 STM32 isolated-frame policy C (software candidate)
++
++Wire v2 and all10/20/40/120/160/200ms limits are unchanged. The approved implementation
++is documented in [policy closeout](../testing/B2_ICR_COMM_POLICY_SOFTWARE_CLOSEOUT.md).
++STM32 classifies bounded COBS/length/CRC/partial-frame rejection separately from
++capacity/internal/valid-CRC schema failures. One recoverable frame causes immediate
++output inhibit, intent revocation and one session renewal; no frame contents are
++admitted. Source resynchronization is separate from motion requalification.
++The pre-error last_rx/beacon deadlines remain enforced across STOP/HELLO/session
++changes until new valid source proof. With no prior proof, resync is bounded by200ms.
++A second error before resync and all hard classes still latch; old faults never
++clear/downgrade. Fresh current-session reports (including INVALID) can resync link,
++never restart motion. Release/VALID Neutral/new press remains mandatory. RF and
++Bridge's hard-error policy are unchanged; historical B1 binaries/evidence retain
++their original behavior. Candidate is not hardware-verified by this document.
+diff --git a/firmware/common/icr/icr.c b/firmware/common/icr/icr.c
+index 9d5a9a9b..baf083ef 100644
+--- a/firmware/common/icr/icr.c
++++ b/firmware/common/icr/icr.c
+@@ -34,17 +34,21 @@ bool icr_encode(const icr_packet_t *p,uint8_t raw[ICR_RAW_SIZE])
+     put(raw+40,p->age,2);raw[42]=p->command;raw[43]=p->state;
+     uint16_t crc=0;(void)proto_crc16(raw,44,&crc);put(raw+44,crc,2);return true;
+ }
+-bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p)
++static int decode_result(const uint8_t *raw,size_t n,icr_packet_t *p)
+ {
+-    uint16_t crc=0;if(!raw || !p || n!=ICR_RAW_SIZE || raw[0]!=2) return false;
+-    (void)proto_crc16(raw,44,&crc);if(crc!=get(raw+44,2)) return false;
++    uint16_t crc=0;if(!raw || !p) return ICR_PARSE_INTERNAL;
++    if(n!=ICR_RAW_SIZE) return ICR_PARSE_LENGTH;
++    (void)proto_crc16(raw,44,&crc);if(crc!=get(raw+44,2)) return ICR_PARSE_CRC;
++    if(raw[0]!=2) return ICR_PARSE_SCHEMA;
+     icr_packet_t v={.type=raw[1],.source=raw[2],.flags=raw[3],.session=get(raw+4,8),
+         .bridge=get(raw+12,8),.hand=get(raw+20,8),.seq=(uint32_t)get(raw+28,4),
+         .intent=(uint32_t)get(raw+32,4),.beacon=(uint32_t)get(raw+36,4),
+         .age=(uint16_t)get(raw+40,2),.command=raw[42],.state=raw[43]};
+-    if(!schema(&v)) return false;
+-    *p=v;return true;
++    if(!schema(&v)) return ICR_PARSE_SCHEMA;
++    *p=v;return 1;
+ }
++bool icr_decode(const uint8_t *raw,size_t n,icr_packet_t *p)
++{ return decode_result(raw,n,p)==1; }
+ size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE])
+ {
+     uint8_t raw[ICR_RAW_SIZE];size_t n=0;if(!out || !icr_encode(p,raw)) return 0;
+@@ -53,19 +57,25 @@ size_t icr_frame(const icr_packet_t *p,uint8_t out[ICR_FRAME_SIZE])
+ }
+ int icr_expire(icr_parser_t *p,uint32_t now)
+ {
+-    if(p->used && (uint32_t)(now-p->last_ms)>=10u) { p->used=0;p->collecting=false;++p->rejected;return -1; }return 0;
++    if(!p) return ICR_PARSE_INTERNAL;
++    if(p->used>sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_INTERNAL; }
++    if(p->used && (uint32_t)(now-p->last_ms)>=10u) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_PARTIAL; }return 0;
+ }
+ int icr_parse(icr_parser_t *p,uint8_t byte,uint32_t at,icr_packet_t *out)
+ {
++    if(!p || !out) return ICR_PARSE_INTERNAL;
+     int expired=icr_expire(p,at);
+     if(!p->collecting) { if(!byte) p->collecting=true;return expired; }
+     if(!byte) {
+         if(!p->used) return expired;
+         uint8_t raw[ICR_RAW_SIZE];size_t n=0;
+-        bool ok=proto_cobs_decode(p->encoded,p->used,raw,sizeof raw,&n)==PROTO_OK && icr_decode(raw,n,out);
+-        p->used=0;if(ok) { ++p->packets;return 1; }++p->rejected;return -1;
++        proto_status_t status=proto_cobs_decode(p->encoded,p->used,raw,sizeof raw,&n);
++        int result=status==PROTO_OK?decode_result(raw,n,out):
++            (status==PROTO_ERR_COBS?ICR_PARSE_COBS:
++             (status==PROTO_ERR_CAPACITY?ICR_PARSE_CAPACITY:ICR_PARSE_INTERNAL));
++        p->used=0;if(result==1) { ++p->packets;return 1; }++p->rejected;return result;
+     }
+-    if(p->used==sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return -1; }
++    if(p->used==sizeof p->encoded) { p->used=0;p->collecting=false;++p->rejected;return ICR_PARSE_CAPACITY; }
+     p->encoded[p->used++]=byte;p->last_ms=at;return expired;
+ }
+ static void revoke(icr_runtime_t *r)
+@@ -75,6 +85,7 @@ static void revoke(icr_runtime_t *r)
+     if(r->session==UINT64_MAX || !r->session) { r->session=0;r->fault=ICR_EXHAUSTED; }
+     else ++r->session;
+     r->state=r->fault?ICR_FAULT:ICR_IDLE;
++    if(r->fault) r->comm_hold=false; /* Includes exhaustion caused by STOP/HELLO while resyncing. */
+ }
+ void icr_init(icr_runtime_t *r,uint64_t seed)
+ {
+@@ -82,7 +93,23 @@ void icr_init(icr_runtime_t *r,uint64_t seed)
+     if(!seed || seed==UINT64_MAX) icr_fault(r,ICR_EXHAUSTED);
+ }
+ void icr_fault(icr_runtime_t *r,uint8_t reason)
+-{ if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;revoke(r); } }
++{ if(!r->fault) { r->fault=reason?reason:ICR_TRANSPORT;r->comm_hold=false;revoke(r); } }
++bool icr_parse_recoverable(int result)
++{ return result==ICR_PARSE_COBS || result==ICR_PARSE_LENGTH ||
++         result==ICR_PARSE_CRC || result==ICR_PARSE_PARTIAL; }
++void icr_frame_error(icr_runtime_t *r,int result,uint32_t now)
++{
++    icr_tick(r,now); /* An expired source wins; a frame error cannot restart time. */
++    if(r->fault) return; /* Never downgrade, clear or churn an existing latch. */
++    if(!icr_parse_recoverable(result) || r->comm_hold) {
++        ++r->comm_hard;icr_fault(r,ICR_TRANSPORT);return;
++    }
++    r->comm_saved_rx=r->have_rx;r->comm_rx=r->last_rx;r->comm_beacon=r->beacon;
++    r->comm_since=now;r->comm_hold=true;++r->comm_soft;
++    icr_stop_local(r); /* Once per incident; all pending/active intent is gone. */
++}
++void icr_stop_local(icr_runtime_t *r)
++{ ++r->stops;revoke(r); }
+ void icr_mode(icr_runtime_t *r,uint8_t source)
+ { if(r->selected!=source) { revoke(r);r->selected=source; } }
+ void icr_tick(icr_runtime_t *r,uint32_t now)
+@@ -90,6 +117,14 @@ void icr_tick(icr_runtime_t *r,uint32_t now)
+     r->output_inhibited=true;
+     if(r->have_rx && ((uint32_t)(now-r->last_rx)>=ICR_TIMEOUT_MS ||
+         (uint32_t)(now-r->beacon)>=ICR_DEADLINE_MS)) icr_fault(r,ICR_LINK_TIMEOUT);
++    if(r->comm_hold) {
++        if(r->comm_saved_rx) {
++            if((uint32_t)(now-r->comm_rx)>=ICR_TIMEOUT_MS ||
++               (uint32_t)(now-r->comm_beacon)>=ICR_DEADLINE_MS) icr_fault(r,ICR_LINK_TIMEOUT);
++        } else if((uint32_t)(now-r->comm_since)>=ICR_TIMEOUT_MS) {
++            ++r->comm_hard;icr_fault(r,ICR_TRANSPORT);
++        }
++    }
+     if(r->fault || r->state!=ICR_RUNNING || r->selected!=ICR_HAND) { r->authorized=false;r->command=0; }
+ }
+ static bool tuple(const icr_runtime_t *r,const icr_packet_t *p)
+@@ -109,6 +144,7 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
+     if(p->type!=ICR_COMMAND || !tuple(r,p) || r->selected!=ICR_HAND ||
+         (r->have_seq && p->seq<=r->seq) || (uint32_t)(now-p->beacon)>ICR_BEACON_MS) { ++r->rejected;return false; }
+     r->seq=p->seq;r->have_seq=true;r->last_rx=now;r->beacon=p->beacon;r->have_rx=true;++r->accepted;
++    if(r->comm_hold) { r->comm_hold=false;++r->comm_resyncs; }
+     /* Fresh source liveness is independent of gesture eligibility. Sequence,
+      * tuple and STM32 beacon bounds still apply to INVALID messages. They can
+      * never sustain motion, qualify release, or clear a fault. A never-started
+diff --git a/firmware/common/icr/icr.h b/firmware/common/icr/icr.h
+index 5210d643..11af7920 100644
+--- a/firmware/common/icr/icr.h
++++ b/firmware/common/icr/icr.h
+@@ -20,7 +20,7 @@
+ enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT };
+ enum { ICR_HAND=1, ICR_BRIDGE, ICR_STM32, ICR_VOICE };
+ enum { ICR_IDLE, ICR_READY, ICR_RUNNING, ICR_FAULT };
+-enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED };
++enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED, ICR_MOTION };
+ typedef struct {
+     uint64_t session, bridge, hand;
+     uint32_t seq, intent, beacon;
+@@ -34,19 +34,34 @@ typedef struct {
+     uint8_t encoded[ICR_RAW_SIZE+1]; size_t used;
+     uint32_t last_ms, rejected, packets; bool collecting;
+ } icr_parser_t;
+-/* -1 malformed/lost partial, 0 no complete frame, 1 validated frame. */
++/* Negative results classify discarded frames; none admits packet contents.
++ * Capacity/internal and valid-CRC schema failures are always hard faults. */
++enum { ICR_PARSE_COBS=-1, ICR_PARSE_LENGTH=-2, ICR_PARSE_CRC=-3,
++       ICR_PARSE_PARTIAL=-4, ICR_PARSE_CAPACITY=-5, ICR_PARSE_SCHEMA=-6,
++       ICR_PARSE_INTERNAL=-7 };
+ int icr_parse(icr_parser_t *p,uint8_t byte,uint32_t at,icr_packet_t *out);
+ int icr_expire(icr_parser_t *p,uint32_t now);
++bool icr_parse_recoverable(int result);
+ typedef struct {
+     uint64_t session, bridge, hand;
+     uint32_t seq, intent, floor, last_rx, beacon;
+     uint32_t accepted, rejected, stops, starts;
+     uint8_t state, fault, selected, command;
+     bool have_seq, have_rx, released, authorized, output_inhibited;
++    /* A frame incident revokes authority but retains its original source proof.
++     * STOP/HELLO/session changes must not erase this deadline. */
++    bool comm_hold, comm_saved_rx;
++    uint32_t comm_since, comm_rx, comm_beacon;
++    uint32_t comm_soft, comm_resyncs, comm_hard;
+ } icr_runtime_t;
+ void icr_init(icr_runtime_t *r,uint64_t seed);
+ void icr_tick(icr_runtime_t *r,uint32_t now);
+ void icr_fault(icr_runtime_t *r,uint8_t reason);
++/* STM32 UART policy only. Bridge keeps its existing hard-error handler. */
++void icr_frame_error(icr_runtime_t *r,int result,uint32_t now);
++/* Local downstream completion/stop: renew session, revoke intent, never resume.
++ * Does not fabricate a received Hand/Bridge packet. B1/ESP behavior unchanged. */
++void icr_stop_local(icr_runtime_t *r);
+ void icr_mode(icr_runtime_t *r,uint8_t source);
+ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now);
+ bool icr_recover(icr_runtime_t *r,bool new_press,bool transport_ok,uint32_t now);
+diff --git a/firmware/stm32_controller/.cproject b/firmware/stm32_controller/.cproject
+index 0057df76..e8a17bd1 100644
+--- a/firmware/stm32_controller/.cproject
++++ b/firmware/stm32_controller/.cproject
+@@ -712,6 +712,316 @@
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
+ <entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++</sourceEntries>
++				</configuration>
++			</storageModule>
++			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
++		</cconfiguration>
++<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered">
++			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered" moduleId="org.eclipse.cdt.core.settings" name="ICR_Motion_Powered">
++				<externalSettings/>
++				<extensions>
++					<extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser"/>
++					<extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++				</extensions>
++			</storageModule>
++			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
++				<configuration artifactExtension="elf" artifactName="${ProjName}_ICR_Motion_Powered" buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" cleanCommand="rm -rf" description="ICR B1 HAND communication and Safety; permanent output inhibit" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered" name="ICR_Motion_Powered" parent="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug">
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_powered." name="/" resourcePath="">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.326315292.icr_motion_powered" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.663710346.icr_motion_powered" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu" useByScannerDiscovery="true" value="STM32F407VETx" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.26677301.icr_motion_powered" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.1529941761.icr_motion_powered" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.798284653.icr_motion_powered" name="Floating-point unit" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.value.fpv4-sp-d16" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.839918237.icr_motion_powered" name="Floating-point ABI" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.value.hard" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.512811379.icr_motion_powered" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="genericBoard" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.487797476.icr_motion_powered" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || ICR_Motion_Powered || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || STM32F407VETx || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F4xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F407xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  ||  || ::" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.1435840901.icr_motion_powered" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="16" valueType="string"/>
++							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.551320396.icr_motion_powered" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
++							<builder buildPath="${workspace_loc:/STM32_GPIO_Register}/ICR_Motion_Powered" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.595562795.icr_motion_powered" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.47202269.icr_motion_powered" name="MCU/MPU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.2073607215.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols.1755206199.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input.1204233051.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1577578727.icr_motion_powered" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.2006998093.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.953241768.icr_motion_powered" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1431278842.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++
++
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1268995760.icr_motion_powered" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
++									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../ICR/Inc"/>
++<listOptionValue builtIn="false" value="../ICRMotion/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Vendor/Inc"/>
++<listOptionValue builtIn="false" value="../M6EncoderBench/Inc"/>
++<listOptionValue builtIn="false" value="../M6DualBench/Inc"/>
++<listOptionValue builtIn="false" value="../EncoderSpeed/Inc"/>
++<listOptionValue builtIn="false" value="../SpeedControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionMonitor/Inc"/>
++									<listOptionValue builtIn="false" value="../../common/input"/>
++									<listOptionValue builtIn="false" value="../../common/protocol"/>
++									<listOptionValue builtIn="false" value="../../common/icr"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F4xx/Include"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++								</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1093303347.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1657130411.icr_motion_powered" name="MCU/MPU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.1780927227.icr_motion_powered" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.959731493.icr_motion_powered" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols.icr_motion_powered" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=1"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.171133953.icr_motion_powered" name="MCU/MPU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.994945105.icr_motion_powered" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld}" valueType="string"/>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1204885836.icr_motion_powered" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
++									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
++									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
++								</inputType>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1053638351.icr_motion_powered" name="MCU/MPU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.632982747.icr_motion_powered" name="MCU/MPU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1616500374.icr_motion_powered" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1970990666.icr_motion_powered" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1502456206.icr_motion_powered" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1105312155.icr_motion_powered" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.1407385109.icr_motion_powered" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1542713542.icr_motion_powered" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479277766.icr_motion_powered" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
++						</toolChain>
++					</folderInfo>
++					<sourceEntries>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICR"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICRMotion" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6EncoderBench" excluding="Src/encoder_main.c|Src/encoder_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6DualBench" excluding="Src/dual_main.c|Src/dual_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="EncoderSpeed" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="SpeedControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionMonitor" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6Bench" excluding="Src/bench_main.c|Src/m6_bench.c|Src/tb6612_motor.c"/>
++</sourceEntries>
++				</configuration>
++			</storageModule>
++			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
++		</cconfiguration>
++<cconfiguration id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff">
++			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff" moduleId="org.eclipse.cdt.core.settings" name="ICR_Motion_VMOff">
++				<externalSettings/>
++				<extensions>
++					<extension id="org.eclipse.cdt.core.ELF" point="org.eclipse.cdt.core.BinaryParser"/>
++					<extension id="org.eclipse.cdt.core.GASErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GLDErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.CWDLocator" point="org.eclipse.cdt.core.ErrorParser"/>
++					<extension id="org.eclipse.cdt.core.GCCErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
++				</extensions>
++			</storageModule>
++			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
++				<configuration artifactExtension="elf" artifactName="${ProjName}_ICR_Motion_VMOff" buildArtefactType="org.eclipse.cdt.build.core.buildArtefactType.exe" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=org.eclipse.cdt.build.core.buildArtefactType.exe,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" cleanCommand="rm -rf" description="ICR B1 HAND communication and Safety; permanent output inhibit" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff" name="ICR_Motion_VMOff" parent="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug">
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1802196689.icr_motion_vmoff." name="/" resourcePath="">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.326315292.icr_motion_vmoff" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.663710346.icr_motion_vmoff" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu" useByScannerDiscovery="true" value="STM32F407VETx" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.26677301.icr_motion_vmoff" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.1529941761.icr_motion_vmoff" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.798284653.icr_motion_vmoff" name="Floating-point unit" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.fpu.value.fpv4-sp-d16" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.839918237.icr_motion_vmoff" name="Floating-point ABI" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi" useByScannerDiscovery="true" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.floatabi.value.hard" valueType="enumerated"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.512811379.icr_motion_vmoff" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="genericBoard" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.487797476.icr_motion_vmoff" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || ICR_Motion_VMOff || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || STM32F407VETx || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc | ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F4xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F407xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  ||  || ::" valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.1435840901.icr_motion_vmoff" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="16" valueType="string"/>
++							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.551320396.icr_motion_vmoff" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
++							<builder buildPath="${workspace_loc:/STM32_GPIO_Register}/ICR_Motion_VMOff" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.595562795.icr_motion_vmoff" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.47202269.icr_motion_vmoff" name="MCU/MPU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.2073607215.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols.1755206199.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.option.definedsymbols" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input.1204233051.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.input"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1577578727.icr_motion_vmoff" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.2006998093.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.953241768.icr_motion_vmoff" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1431278842.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++
++
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1268995760.icr_motion_vmoff" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
++									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../ICR/Inc"/>
++<listOptionValue builtIn="false" value="../ICRMotion/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Inc"/>
++<listOptionValue builtIn="false" value="../M6Bench/Vendor/Inc"/>
++<listOptionValue builtIn="false" value="../M6EncoderBench/Inc"/>
++<listOptionValue builtIn="false" value="../M6DualBench/Inc"/>
++<listOptionValue builtIn="false" value="../EncoderSpeed/Inc"/>
++<listOptionValue builtIn="false" value="../SpeedControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionControl/Inc"/>
++<listOptionValue builtIn="false" value="../MotionMonitor/Inc"/>
++									<listOptionValue builtIn="false" value="../../common/input"/>
++									<listOptionValue builtIn="false" value="../../common/protocol"/>
++									<listOptionValue builtIn="false" value="../../common/icr"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc"/>
++									<listOptionValue builtIn="false" value="../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F4xx/Include"/>
++									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++								</option>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1093303347.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1657130411.icr_motion_vmoff" name="MCU/MPU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.1780927227.icr_motion_vmoff" name="Debug level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.debuglevel.value.g3" valueType="enumerated"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.959731493.icr_motion_vmoff" name="Optimization level" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level" useByScannerDiscovery="false" value="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.optimization.level.value.os" valueType="enumerated"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols.icr_motion_vmoff" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
++									<listOptionValue builtIn="false" value="DEBUG"/>
++<listOptionValue builtIn="false" value="STM32_ICR_RUNTIME=1"/>
++<listOptionValue builtIn="false" value="STM32_ICR_MOTION=1"/>
++<listOptionValue builtIn="false" value="B2_ALLOW_VM=0"/>
++<listOptionValue builtIn="false" value="HAL_TIM_MODULE_ENABLED"/>
++									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
++									<listOptionValue builtIn="false" value="STM32F407xx"/>
++									<listOptionValue builtIn="false" value="STM32_UART_PROFILE=0"/>
++									<listOptionValue builtIn="false" value="STM32_UART_DIAGNOSTIC_MODE=0"/>
++
++
++
++
++
++
++
++									<listOptionValue builtIn="false" value="STM32_PREFAULT_TRACE=0"/>
++									<listOptionValue builtIn="false" value="STM32_RX_BACKLOG_TRACE=0"/>
++</option>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.171133953.icr_motion_vmoff" name="MCU/MPU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.994945105.icr_motion_vmoff" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F407VETX_FLASH.ld}" valueType="string"/>
++								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1204885836.icr_motion_vmoff" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
++									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
++									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
++								</inputType>
++							</tool>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1053638351.icr_motion_vmoff" name="MCU/MPU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.632982747.icr_motion_vmoff" name="MCU/MPU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1616500374.icr_motion_vmoff" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1970990666.icr_motion_vmoff" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1502456206.icr_motion_vmoff" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1105312155.icr_motion_vmoff" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.1407385109.icr_motion_vmoff" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1542713542.icr_motion_vmoff" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479277766.icr_motion_vmoff" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
++						</toolChain>
++					</folderInfo>
++					<sourceEntries>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICR"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Shared" excluding="control|protocol/uart_parser.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core" excluding="Src/demo_runtime.c|Src/grant_link.c|Src/prefault_trace.c|Src/runtime_foundation.c|Src/rx_backlog_trace.c|Src/rx_commit.c|Src/stm32_app.c|Src/stm32_runtime.c|Src/stm32_uart2.c|Src/uart_profile.c|Src/uart_transport.c|Src/usart2_fault_test.c|Src/usart2_loopback.c|Src/work_budget.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ICRMotion" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6EncoderBench" excluding="Src/encoder_main.c|Src/encoder_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6DualBench" excluding="Src/dual_main.c|Src/dual_bench.c"/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="EncoderSpeed" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="SpeedControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionControl" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MotionMonitor" excluding=""/>
++<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="M6Bench" excluding="Src/bench_main.c|Src/m6_bench.c|Src/tb6612_motor.c"/>
+ </sourceEntries>
+ 				</configuration>
+ 			</storageModule>
+diff --git a/firmware/stm32_controller/Core/Inc/runtime_profile.h b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+index 7d18fad0..c0221bfb 100644
+--- a/firmware/stm32_controller/Core/Inc/runtime_profile.h
++++ b/firmware/stm32_controller/Core/Inc/runtime_profile.h
+@@ -1,5 +1,14 @@
+ #ifndef WHEELCHAIR_RUNTIME_PROFILE_H
+ #define WHEELCHAIR_RUNTIME_PROFILE_H
++#ifndef STM32_ICR_MOTION
++#define STM32_ICR_MOTION 0
++#endif
++#ifndef B2_ALLOW_VM
++#define B2_ALLOW_VM 0
++#endif
++#if STM32_ICR_MOTION && !STM32_ICR_RUNTIME
++#error B2_requires_ICR_runtime
++#endif
+ #ifndef STM32_ICR_RUNTIME
+ #define STM32_ICR_RUNTIME 0
+ #endif
+diff --git a/firmware/stm32_controller/ICR/Inc/icr_stm32.h b/firmware/stm32_controller/ICR/Inc/icr_stm32.h
+index d9c69471..9a73c28a 100644
+--- a/firmware/stm32_controller/ICR/Inc/icr_stm32.h
++++ b/firmware/stm32_controller/ICR/Inc/icr_stm32.h
+@@ -7,6 +7,7 @@ typedef struct {
+     icr_runtime_t runtime;
+     icr_packet_t last_packet;
+     const char *build;
++    uint32_t parse_reason, parse_ms; /* Positive ICR_PARSE_* magnitude; observation only. */
+ } icr_stm32_status_t;
+ extern volatile icr_stm32_status_t g_icr_stm32;
+ void icr_stm32_init(UART_HandleTypeDef *uart);
+diff --git a/firmware/stm32_controller/ICR/Src/icr_stm32.c b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+index c20fec86..8c24c8c3 100644
+--- a/firmware/stm32_controller/ICR/Src/icr_stm32.c
++++ b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+@@ -1,5 +1,8 @@
+ #include "icr_stm32.h"
+ #include "momentary_button.h"
++#if STM32_ICR_MOTION
++#include "icr_motion_hw.h"
++#endif
+ static UART_HandleTypeDef *port;
+ extern RNG_HandleTypeDef hrng;
+ extern void MX_RNG_Init(void);
+@@ -15,10 +18,33 @@ static volatile bool rx_error,tx_busy;
+ static uint8_t rx_byte,tx_frame[ICR_FRAME_SIZE];
+ static uint32_t status_at,last_step;
+ volatile icr_stm32_status_t g_icr_stm32;
++#if STM32_ICR_MOTION
++#if B2_ALLOW_VM
++const char g_icr_build[]="ICR_B2_POWERED_BOUNDED";
++#else
++const char g_icr_build[]="ICR_B2_VM_OFF";
++#endif
++#else
+ const char g_icr_build[]="ICR_B1_COMMUNICATION_OUTPUT_INHIBITED";
++#endif
+ static uint32_t lock(void) { uint32_t p=__get_PRIMASK();__disable_irq();__DMB();return p; }
+ static void unlock(uint32_t p) { __DMB();__set_PRIMASK(p); }
+-static void inhibit(void) { HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET); }
++static void inhibit(void)
++{
++#if STM32_ICR_MOTION
++    icr_motion_hw_restrict(&runtime,HAL_GetTick());
++#else
++    HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET);
++#endif
++}
++#if STM32_ICR_MOTION
++bool icr_stm32_motion_guard(uint32_t now)
++{
++    icr_tick(&runtime,now);
++    if(rx_error) icr_fault(&runtime,ICR_TRANSPORT);
++    return runtime.authorized && !runtime.fault && runtime.state==ICR_RUNNING;
++}
++#endif
+ void icr_stm32_init(UART_HandleTypeDef *uart)
+ {
+     port=uart;
+@@ -31,6 +57,9 @@ void icr_stm32_init(UART_HandleTypeDef *uart)
+     if(HAL_RNG_GenerateRandomNumber(&hrng,&a)==HAL_OK && HAL_RNG_GenerateRandomNumber(&hrng,&b)==HAL_OK)
+         seed=((uint64_t)a<<32)|b;
+     icr_init(&runtime,seed);
++#if STM32_ICR_MOTION
++    icr_motion_hw_init(&runtime);
++#endif
+     g_icr_stm32.build=g_icr_build;
+     if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
+     last_step=HAL_GetTick();status_at=last_step-ICR_STATUS_MS;
+@@ -49,14 +78,25 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
+ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) { if(uart==port) tx_busy=false; }
+ static void repair(void)
+ {
+-    icr_fault(&runtime,ICR_TRANSPORT);
++    icr_fault(&runtime,ICR_TRANSPORT);inhibit();
+     /* RX abort/rearm is main-only; TX status may finish independently. */
+     HAL_NVIC_DisableIRQ(USART2_IRQn);
+-    (void)HAL_UART_AbortReceive(port);
+-    uint32_t mask=lock();tail=head;rx_error=false;parser=(icr_parser_t){0};unlock(mask);
+-    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
++    HAL_StatusTypeDef aborted=HAL_UART_AbortReceive(port);
++    /* F407 error flags need SR then DR even when RXNE=0. Abort alone does not
++     * clear them. Discard this DR value and all queued/partial input before
++     * re-arming; none of it may become an application command. */
++    __HAL_UART_CLEAR_OREFLAG(port);
++    uint32_t mask=lock();tail=head;rx_error=true;parser=(icr_parser_t){0};unlock(mask);
++    if(aborted==HAL_OK && HAL_UART_Receive_IT(port,&rx_byte,1)==HAL_OK) rx_error=false;
+     HAL_NVIC_EnableIRQ(USART2_IRQn);
+ }
++static void frame_error(int result)
++{
++    uint32_t now=HAL_GetTick();
++    ++g_icr_stm32.parse_errors;
++    g_icr_stm32.parse_reason=0u-(uint32_t)result;g_icr_stm32.parse_ms=now;
++    icr_frame_error(&runtime,result,now);inhibit();
++}
+ void icr_stm32_step(void)
+ {
+     inhibit();
+@@ -69,27 +109,35 @@ void icr_stm32_step(void)
+         uint32_t mask=lock();have=tail!=head;
+         if(have) { entry=ring[tail];tail=(uint16_t)((tail+1u)&255u); }unlock(mask);
+         if(!have) break;
+-        icr_tick(&runtime,HAL_GetTick());
+-        if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);break; }
+-        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);continue; }
++        icr_tick(&runtime,HAL_GetTick());inhibit();
++        if(rx_error) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();break; }
++        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) { icr_fault(&runtime,ICR_TRANSPORT);inhibit();continue; }
+         icr_packet_t p;int result=icr_parse(&parser,entry.byte,entry.at,&p);
+-        if(result<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
++        if(result<0) frame_error(result);
+         if(result>0) { g_icr_stm32.last_packet=p;(void)icr_receive(&runtime,&p,HAL_GetTick()); }
++        inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
+     }
+     /* Expire against wall clock only when no already-timestamped bytes await.
+      * This is a parser timeout check, never a condition for accepting frames. */
+     uint32_t mask=lock();bool empty=head==tail;unlock(mask);
+-    if(empty && icr_expire(&parser,HAL_GetTick())<0) { ++g_icr_stm32.parse_errors;icr_fault(&runtime,ICR_TRANSPORT); }
++    if(empty) { int result=icr_expire(&parser,HAL_GetTick());if(result<0) frame_error(result); }
++    #if STM32_ICR_MOTION
++    icr_motion_hw_step(&runtime,HAL_GetTick());
++#endif
+     mb_event_t edge=mb_poll(&recovery,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,HAL_GetTick());
++    #if STM32_ICR_MOTION
++    if(icr_motion_hw_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
++#else
+     if(icr_recover(&runtime,edge.pressed,!rx_error,HAL_GetTick())) ++g_icr_stm32.recoveries;
++#endif
+     icr_tick(&runtime,HAL_GetTick());
+     if(rx_error) icr_fault(&runtime,ICR_TRANSPORT);
+-    inhibit(); /* B1 sink: logical authorization only; no motor/PI interface linked. */
++    inhibit(); /* Final restriction before STATUS; B1 remains permanently inhibited. */
+     if(!tx_busy && (uint32_t)(HAL_GetTick()-status_at)>=ICR_STATUS_MS) {
+         icr_packet_t status=icr_status(&runtime,HAL_GetTick());size_t n=icr_frame(&status,tx_frame);
+         if(n) {
+             tx_busy=true;
+-            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT); }
++            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit(); }
+         }
+         status_at=HAL_GetTick();
+     }
+@@ -97,10 +145,16 @@ void icr_stm32_step(void)
+     g_icr_stm32.runtime=runtime;g_icr_stm32.tick=HAL_GetTick();++g_icr_stm32.loops;
+     g_icr_stm32.rx_bytes+=count;if(count>g_icr_stm32.max_slice) g_icr_stm32.max_slice=count;
+     __DMB();++g_icr_stm32.publication;
++#if STM32_ICR_MOTION
++    icr_motion_hw_publish((const icr_stm32_status_t *)&g_icr_stm32);
++#endif
+ }
+ 
+ void icr_stm32_fatal(void)
+ {
++#if STM32_ICR_MOTION
++    icr_motion_hw_fatal(&runtime);
++#endif
+     __HAL_RCC_GPIOD_CLK_ENABLE();inhibit();
+     GPIO_InitTypeDef gpio={.Pin=GPIO_PIN_2,.Mode=GPIO_MODE_OUTPUT_PP,.Pull=GPIO_NOPULL,.Speed=GPIO_SPEED_FREQ_LOW};
+     HAL_GPIO_Init(GPIOD,&gpio);inhibit();icr_fault(&runtime,ICR_TRANSPORT);
+diff --git a/tests/icr/Makefile b/tests/icr/Makefile
+index 905f0d66..5662283f 100644
+--- a/tests/icr/Makefile
++++ b/tests/icr/Makefile
+@@ -37,3 +37,16 @@ build/rf: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_s
+ build/rf_sanitize: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
+ 	mkdir -p build
+ 	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(RF_INC) $(RF_SRC) -o $@
++
++POLICY_SRC = test_comm_policy.c $(filter-out test_icr.c,$(SRC))
++build/policy: $(POLICY_SRC) test_icr.c ../../firmware/common/icr/icr.h
++	mkdir -p build
++	$(CC) $(FLAGS) $(INC) $(POLICY_SRC) -o $@
++build/policy_san: $(POLICY_SRC) test_icr.c ../../firmware/common/icr/icr.h
++	mkdir -p build
++	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(POLICY_SRC) -o $@
++.PHONY: policy policy_sanitize
++policy: build/policy
++	./build/policy
++policy_sanitize: build/policy_san
++	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/policy_san
+diff --git a/tests/icr/shim/main.h b/tests/icr/shim/main.h
+index b55f4ed6..d7b04919 100644
+--- a/tests/icr/shim/main.h
++++ b/tests/icr/shim/main.h
+@@ -36,6 +36,8 @@ HAL_StatusTypeDef HAL_RNG_GenerateRandomNumber(RNG_HandleTypeDef *rng,uint32_t *
+ HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *uart,uint8_t *data,uint16_t n);
+ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *uart,uint8_t *data,uint16_t n);
+ HAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *uart);
++void fake_uart_clear_errors(UART_HandleTypeDef *uart);
++#define __HAL_UART_CLEAR_OREFLAG(uart) fake_uart_clear_errors(uart)
+ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart);
+ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart);
+ void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart);
+diff --git a/tests/icr/test_stm32.c b/tests/icr/test_stm32.c
+index 9680d20b..11b62dd4 100644
+--- a/tests/icr/test_stm32.c
++++ b/tests/icr/test_stm32.c
+@@ -34,6 +34,8 @@ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *u,uint8_t *data,uint1
+ { CHECK(u==&uart && n==ICR_FRAME_SIZE && data[0]==0 && data[n-1]==0);HAL_UART_TxCpltCallback(u);return HAL_OK; }
+ HAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *u)
+ { CHECK(u==&uart);return HAL_OK; }
++void fake_uart_clear_errors(UART_HandleTypeDef *u)
++{ CHECK(u==&uart && !stby_high); }
+ static void byte(uint8_t v) { CHECK(receive && !mask);*receive=v;HAL_UART_RxCpltCallback(&uart); }
+ static void frame(icr_packet_t p)
+ {

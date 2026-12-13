@@ -1,0 +1,5414 @@
+{
+  "status": "FAIL/INTERRUPTED: START/targets proof inconsistent: RELEASE and CUT VM",
+  "mode": "capture",
+  "phase": "powered",
+  "started_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+  "stlink": "37FF71064E57343643E71443",
+  "samples": 111,
+  "elapsed_s": 13.48132082400025,
+  "timing": {
+    "identity_cli_timeout_s": 30,
+    "snapshot_cli_timeout_s": 5,
+    "capture_budget_s": 300.0,
+    "setup_elapsed_s": 0.30645483900025283,
+    "capture_elapsed_s": 13.174825306999992
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-u",
+        "0x08000000",
+        "34156",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest/first-backward_weh4j1j7/capture_375tdmvf/stm32_readback.bin"
+      ],
+      "at_utc": "2026-12-13T09:01:59.323673+00:00",
+      "elapsed_s": 0.2731222180000259,
+      "exit_code": 0,
+      "log": "cli_0000.txt",
+      "sha256": "51d4c9317cb5419387316157aecd2ae7a8f5f7d0d8871295a80fc1ace95b366c",
+      "timeout_s": 30,
+      "stage": "identity_read"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a64",
+        "4"
+      ],
+      "at_utc": "2026-12-13T09:01:59.596903+00:00",
+      "elapsed_s": 0.03253386300002603,
+      "exit_code": 0,
+      "log": "cli_0001.txt",
+      "sha256": "1fde418512f6f28fb17cbc2eea515c5996d19b1259f578f3ecd7fd69576f3799",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x83e"
+      ],
+      "at_utc": "2026-12-13T09:01:59.629682+00:00",
+      "elapsed_s": 0.035617994999483926,
+      "exit_code": 0,
+      "log": "cli_0002.txt",
+      "sha256": "918c940fa414a594db1dc3c449c20d31212b782de464f43066e34ea01dab6cd3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:01:59.665342+00:00",
+      "elapsed_s": 0.040636349999658705,
+      "exit_code": 0,
+      "log": "cli_0003.txt",
+      "sha256": "af6982ab47f0b380b092eea0166695c199d051fb28579406cc8221927be5fbf9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x83f"
+      ],
+      "at_utc": "2026-12-13T09:01:59.756725+00:00",
+      "elapsed_s": 0.03349045000049955,
+      "exit_code": 0,
+      "log": "cli_0004.txt",
+      "sha256": "fac8a1bc7f05c8a5eaed1af7b616e92e02477d19a7283314628ae66db3a63312",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:01:59.790278+00:00",
+      "elapsed_s": 0.04327238699988811,
+      "exit_code": 0,
+      "log": "cli_0005.txt",
+      "sha256": "68531382b0b0fa21f3a0e5ce46169309f3a6632e62905c7acb0a906b274415aa",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x840"
+      ],
+      "at_utc": "2026-12-13T09:01:59.884187+00:00",
+      "elapsed_s": 0.042109617999813054,
+      "exit_code": 0,
+      "log": "cli_0006.txt",
+      "sha256": "1ad874bed0b736ca08d38b954376a49758cbde0b19b0ff9d3eea426947f7c8aa",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:01:59.926402+00:00",
+      "elapsed_s": 0.0459697980004421,
+      "exit_code": 0,
+      "log": "cli_0007.txt",
+      "sha256": "18fb456711821229f3f7dfb245e63804a2f67601c2f220f065e5fb86a0ac28bd",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x841"
+      ],
+      "at_utc": "2026-12-13T09:02:00.022903+00:00",
+      "elapsed_s": 0.03603441799987195,
+      "exit_code": 0,
+      "log": "cli_0008.txt",
+      "sha256": "2406ea70b3bc40285acd871af30dc8e31dce43d1b8c3ccd523f114c532b33908",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.058986+00:00",
+      "elapsed_s": 0.034537558000010904,
+      "exit_code": 0,
+      "log": "cli_0009.txt",
+      "sha256": "58cdd3d11a010f3cf0ffc51370785a11d5f48f4326585c5abf07674ad84f5a11",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x842"
+      ],
+      "at_utc": "2026-12-13T09:02:00.144122+00:00",
+      "elapsed_s": 0.03342188099941268,
+      "exit_code": 0,
+      "log": "cli_0010.txt",
+      "sha256": "6313c4f5d7280c3ab708fc371841616ae31080cde1b4a5deed2e6a950a2c28d0",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.177589+00:00",
+      "elapsed_s": 0.040437771000142675,
+      "exit_code": 0,
+      "log": "cli_0011.txt",
+      "sha256": "67d8e15f74f95df5ff3726696ecdb696fd4dad25230ffe29d62577df9e2f0935",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x843"
+      ],
+      "at_utc": "2026-12-13T09:02:00.268673+00:00",
+      "elapsed_s": 0.03177019899976585,
+      "exit_code": 0,
+      "log": "cli_0012.txt",
+      "sha256": "f9b77f5dfe9c095e68915591719afad7b660b4bcd436de9f9dc21e0360509346",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.300494+00:00",
+      "elapsed_s": 0.0341867529996307,
+      "exit_code": 0,
+      "log": "cli_0013.txt",
+      "sha256": "4258aa4a23430d0fde119a0a3bde9c211b7f3d28a4a1718ecb58dd614f91cf2e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x844"
+      ],
+      "at_utc": "2026-12-13T09:02:00.385314+00:00",
+      "elapsed_s": 0.03127367399974901,
+      "exit_code": 0,
+      "log": "cli_0014.txt",
+      "sha256": "4e1609d7ddbbab95616fa992e4aa95ec1c3b5a4c8a096d3b0800309817d3a94b",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.416637+00:00",
+      "elapsed_s": 0.03357479799979046,
+      "exit_code": 0,
+      "log": "cli_0015.txt",
+      "sha256": "9c54d1d37d855636e0853deff0ec87681ec76f7c18c0f055601f9348942e0663",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x845"
+      ],
+      "at_utc": "2026-12-13T09:02:00.501031+00:00",
+      "elapsed_s": 0.03145419799966476,
+      "exit_code": 0,
+      "log": "cli_0016.txt",
+      "sha256": "7999c74cf105018d6b8ddbea730051e697a3799a582638d7a0132183d2598d23",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.532537+00:00",
+      "elapsed_s": 0.033348737999403966,
+      "exit_code": 0,
+      "log": "cli_0017.txt",
+      "sha256": "c33c6fbd00d9a2772149db0253a92963649d34d123d7a251d53b993c21ad9845",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x846"
+      ],
+      "at_utc": "2026-12-13T09:02:00.616701+00:00",
+      "elapsed_s": 0.03265924300012557,
+      "exit_code": 0,
+      "log": "cli_0018.txt",
+      "sha256": "68a16445fb506e0de16b61ad394b874de6baa81aa70ab5bf8c3bedc4c8cdb3ca",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.649413+00:00",
+      "elapsed_s": 0.0333725010004855,
+      "exit_code": 0,
+      "log": "cli_0019.txt",
+      "sha256": "16e8822815595d8c6a6684bec9a621d368ea8a9c75eaa5a18b1a3a5ca3ac4597",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x847"
+      ],
+      "at_utc": "2026-12-13T09:02:00.733381+00:00",
+      "elapsed_s": 0.030990148999990197,
+      "exit_code": 0,
+      "log": "cli_0020.txt",
+      "sha256": "a23f88474e6b5dc8b2e68c58310a6d08fd7c1c80fb35144da7865cf765bae806",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.764417+00:00",
+      "elapsed_s": 0.044997986999987916,
+      "exit_code": 0,
+      "log": "cli_0021.txt",
+      "sha256": "9f6f4cc3774f03e8eb9e7b1547c6b080120511052aacef815967aff14f4bee70",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x848"
+      ],
+      "at_utc": "2026-12-13T09:02:00.860404+00:00",
+      "elapsed_s": 0.03285488600067765,
+      "exit_code": 0,
+      "log": "cli_0022.txt",
+      "sha256": "53405301f9f3dc82e9b5327cb77c3694ff854e6425ab31db99ce624850c86d14",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:00.893325+00:00",
+      "elapsed_s": 0.03863634599929355,
+      "exit_code": 0,
+      "log": "cli_0023.txt",
+      "sha256": "f8c5a7056933f77e5fb6d2950e9c35633e8edc67fc259d50225fe2259a5dfdd1",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x849"
+      ],
+      "at_utc": "2026-12-13T09:02:00.982648+00:00",
+      "elapsed_s": 0.036975547000110964,
+      "exit_code": 0,
+      "log": "cli_0024.txt",
+      "sha256": "7343e78b10b8021d4a4f0a748f4cdf6afbbd414c3c786dcfde5cb235f3aa8308",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.019673+00:00",
+      "elapsed_s": 0.034615578999364516,
+      "exit_code": 0,
+      "log": "cli_0025.txt",
+      "sha256": "23474497110d5a6649e2930d51d49f565ca99690991022d756975f758fcab7bf",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84a"
+      ],
+      "at_utc": "2026-12-13T09:02:01.104896+00:00",
+      "elapsed_s": 0.03322740099974908,
+      "exit_code": 0,
+      "log": "cli_0026.txt",
+      "sha256": "9debd9f43a45ea3a381b7c5c4acef7c1a799be7b5a719214bf62bdd11d8ef4f5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.138180+00:00",
+      "elapsed_s": 0.03247277800073789,
+      "exit_code": 0,
+      "log": "cli_0027.txt",
+      "sha256": "39c9d2aae3ee1f28768e366d8df94d40ad1b4edcad747918aed4cc32d0097c73",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84b"
+      ],
+      "at_utc": "2026-12-13T09:02:01.221287+00:00",
+      "elapsed_s": 0.03227204300037556,
+      "exit_code": 0,
+      "log": "cli_0028.txt",
+      "sha256": "cbe762b7c5d0e75d0a7a178bf1e1de842438a28c45f242237f14aacca4a197c6",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.253604+00:00",
+      "elapsed_s": 0.03345345500019903,
+      "exit_code": 0,
+      "log": "cli_0029.txt",
+      "sha256": "9bd02ccf180b39eb4b26d6b5c5fa823db9b8bd487ba32899253f85ed8853a5af",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84c"
+      ],
+      "at_utc": "2026-12-13T09:02:01.337506+00:00",
+      "elapsed_s": 0.0315365809992727,
+      "exit_code": 0,
+      "log": "cli_0030.txt",
+      "sha256": "5f94cd5b4343bbf59445fc022f292567ba059a5bcd448c2c8ed56fc9893e4813",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.369098+00:00",
+      "elapsed_s": 0.034212830999422295,
+      "exit_code": 0,
+      "log": "cli_0031.txt",
+      "sha256": "453bbb3ad6f5d94a71a9a48347b9ac1a67e995010d64b235f42dcd9955edb2d5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84d"
+      ],
+      "at_utc": "2026-12-13T09:02:01.453965+00:00",
+      "elapsed_s": 0.03168339100011508,
+      "exit_code": 0,
+      "log": "cli_0032.txt",
+      "sha256": "f0d6ee6c1f019d5317412e4a6683c15d987546f7f13c29faa13340be79dc6b43",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.485691+00:00",
+      "elapsed_s": 0.03554253300080745,
+      "exit_code": 0,
+      "log": "cli_0033.txt",
+      "sha256": "5102b1c126ae557fec444fb44f649c6bbd83d6d49cf338e34b1ceebaae0e2e33",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84e"
+      ],
+      "at_utc": "2026-12-13T09:02:01.572078+00:00",
+      "elapsed_s": 0.03181895899979281,
+      "exit_code": 0,
+      "log": "cli_0034.txt",
+      "sha256": "23ec4e90cf9b25538272faafd65c9fc581fd6221917ffebd6e42fb19e7e405c4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.603964+00:00",
+      "elapsed_s": 0.03331596200041531,
+      "exit_code": 0,
+      "log": "cli_0035.txt",
+      "sha256": "6deb767634f66cdaa44bd3f2ae94e0cea5e1db37207fde24ab875feb91f19281",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x84f"
+      ],
+      "at_utc": "2026-12-13T09:02:01.688151+00:00",
+      "elapsed_s": 0.0325033720000647,
+      "exit_code": 0,
+      "log": "cli_0036.txt",
+      "sha256": "a584ab18f87cd52c9af344fbfb518d660de1c09a291eee796a915ddee3332b7f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.720712+00:00",
+      "elapsed_s": 0.039653075999922294,
+      "exit_code": 0,
+      "log": "cli_0037.txt",
+      "sha256": "85bf87f948c7aaf32f2f7f8aeb55a79230cd6a35aa8056a78da316427aa1d9cc",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x850"
+      ],
+      "at_utc": "2026-12-13T09:02:01.813143+00:00",
+      "elapsed_s": 0.032352545999856375,
+      "exit_code": 0,
+      "log": "cli_0038.txt",
+      "sha256": "5ea19ac9051b8d24855d748f89eb65b84c704d04b6372add7fb6419d173edbaf",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.845551+00:00",
+      "elapsed_s": 0.03468345900000713,
+      "exit_code": 0,
+      "log": "cli_0039.txt",
+      "sha256": "4c1e27d2006ab9fdaadd197223e17587f8fc8bfd237e2dc82095d39a752258a3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x851"
+      ],
+      "at_utc": "2026-12-13T09:02:01.931051+00:00",
+      "elapsed_s": 0.03338236499985214,
+      "exit_code": 0,
+      "log": "cli_0040.txt",
+      "sha256": "ea2770faab7be87ecf57ba7ad7518be3f920a4a4b5b7ba64ede9df08c69c4c6f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:01.964499+00:00",
+      "elapsed_s": 0.03505523700005142,
+      "exit_code": 0,
+      "log": "cli_0041.txt",
+      "sha256": "aeb423d6b7cbe954754d7fefc3257432a8575eec1aa4f8034bbfc71f593c8e7b",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x852"
+      ],
+      "at_utc": "2026-12-13T09:02:02.050226+00:00",
+      "elapsed_s": 0.03125237699987338,
+      "exit_code": 0,
+      "log": "cli_0042.txt",
+      "sha256": "18fc298c23375e43fc625a0aa01164268ce598b61dbd52907bb8b89387f27869",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.081530+00:00",
+      "elapsed_s": 0.03374438100036059,
+      "exit_code": 0,
+      "log": "cli_0043.txt",
+      "sha256": "13249291251eb73cc555fd67095a45f72d0a5f63dda7a7b46096c1f04f976833",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x853"
+      ],
+      "at_utc": "2026-12-13T09:02:02.165956+00:00",
+      "elapsed_s": 0.03214954999930342,
+      "exit_code": 0,
+      "log": "cli_0044.txt",
+      "sha256": "2c2140a0d55e5806216b1c789fc8d7c54766e2e27938b2cad416ce31ea5853bd",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.198160+00:00",
+      "elapsed_s": 0.033378453999830526,
+      "exit_code": 0,
+      "log": "cli_0045.txt",
+      "sha256": "ded2682bcfbcf4932874c9eab3e504cb39f2b90292f67d16fa953bd7e2cb32ce",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x854"
+      ],
+      "at_utc": "2026-12-13T09:02:02.282105+00:00",
+      "elapsed_s": 0.0320434169998407,
+      "exit_code": 0,
+      "log": "cli_0046.txt",
+      "sha256": "5ae74ffceb08196e016861ebe29b3fcb91a75cf46ea7b518cb3530b6108483a5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.314201+00:00",
+      "elapsed_s": 0.0340380150000783,
+      "exit_code": 0,
+      "log": "cli_0047.txt",
+      "sha256": "c05eef10655af41833effc37d5933cecff1d236f5ccd59c3e595db9684d20a65",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x855"
+      ],
+      "at_utc": "2026-12-13T09:02:02.398856+00:00",
+      "elapsed_s": 0.03217597700040642,
+      "exit_code": 0,
+      "log": "cli_0048.txt",
+      "sha256": "49e2f08a7c0f0ee49d991f62d9042f11f44da524cff76bddec1748df5848f64e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.431081+00:00",
+      "elapsed_s": 0.03333643099995243,
+      "exit_code": 0,
+      "log": "cli_0049.txt",
+      "sha256": "456f2d60d6b4c3341ece3f9a185610853bc0089b08e5da72c1014c91f6b60add",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x856"
+      ],
+      "at_utc": "2026-12-13T09:02:02.515011+00:00",
+      "elapsed_s": 0.032229243999609025,
+      "exit_code": 0,
+      "log": "cli_0050.txt",
+      "sha256": "0fb590bfc041ca4ed985bd6539103c097e78de4a8ba21574c200da5cf9a89596",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.547287+00:00",
+      "elapsed_s": 0.03925277600046684,
+      "exit_code": 0,
+      "log": "cli_0051.txt",
+      "sha256": "1476320a05b73b08f08ecca33e7a836a218104ce55a640eda833d00ae9feaabc",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x857"
+      ],
+      "at_utc": "2026-12-13T09:02:02.637212+00:00",
+      "elapsed_s": 0.03308882499914034,
+      "exit_code": 0,
+      "log": "cli_0052.txt",
+      "sha256": "d2f0269ec34db38ba0da2e1287b7efb097d7ad29d89ec959f84fea8d37819317",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.670358+00:00",
+      "elapsed_s": 0.036016328999721736,
+      "exit_code": 0,
+      "log": "cli_0053.txt",
+      "sha256": "71e8b9654a7338749390821e70bd855d4cb8b0e79838375b2a4d9bb6a3262752",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x858"
+      ],
+      "at_utc": "2026-12-13T09:02:02.757318+00:00",
+      "elapsed_s": 0.03251415599970642,
+      "exit_code": 0,
+      "log": "cli_0054.txt",
+      "sha256": "4bff5da7b8474893743656e86c2ff0fd7b41091bee96222593692d03ba291600",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.789896+00:00",
+      "elapsed_s": 0.03332362200035277,
+      "exit_code": 0,
+      "log": "cli_0055.txt",
+      "sha256": "9bd44a8ed9b4b9b5e279ae853405bf407936be9e9398c8f64f7e00c4878e62c2",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x859"
+      ],
+      "at_utc": "2026-12-13T09:02:02.873938+00:00",
+      "elapsed_s": 0.03201417800028139,
+      "exit_code": 0,
+      "log": "cli_0056.txt",
+      "sha256": "2a82834eee57b0091f4a8fb5e7c1ba07826906b06db719235539f44ac4de48f4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:02.906001+00:00",
+      "elapsed_s": 0.03355716100031714,
+      "exit_code": 0,
+      "log": "cli_0057.txt",
+      "sha256": "1896a27c9362396d3c423464dd76ec8115af5e2cb9ec1f12c47225afab72aec7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85a"
+      ],
+      "at_utc": "2026-12-13T09:02:02.990145+00:00",
+      "elapsed_s": 0.03173576399967715,
+      "exit_code": 0,
+      "log": "cli_0058.txt",
+      "sha256": "6bf2dae96074f86438aa626d0738dfc6b9af8d4dc01995914fd2efde6068284b",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.021942+00:00",
+      "elapsed_s": 0.03295222399992781,
+      "exit_code": 0,
+      "log": "cli_0059.txt",
+      "sha256": "2d6fc3ff979a59d4fc1a1551f5d7d8cc47d0d3baf96063ff899225f08575ac52",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85b"
+      ],
+      "at_utc": "2026-12-13T09:02:03.105562+00:00",
+      "elapsed_s": 0.03240074699988327,
+      "exit_code": 0,
+      "log": "cli_0060.txt",
+      "sha256": "4b8e0fe6c0277575fb867d96f8f929c37b993a02f3288713bc8de489915abd87",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.138017+00:00",
+      "elapsed_s": 0.03316968800027098,
+      "exit_code": 0,
+      "log": "cli_0061.txt",
+      "sha256": "3377266e9937aa24a6c569573777c772700dc0393cf354700104a3ae23a0cec6",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85c"
+      ],
+      "at_utc": "2026-12-13T09:02:03.221849+00:00",
+      "elapsed_s": 0.03292750899981911,
+      "exit_code": 0,
+      "log": "cli_0062.txt",
+      "sha256": "c18b0d3b92a187421d5e62beaf62a7178178f1a6f3761f9b110489188d8397c7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.254825+00:00",
+      "elapsed_s": 0.03232784299962077,
+      "exit_code": 0,
+      "log": "cli_0063.txt",
+      "sha256": "52ed6b0d9a66f5f77186305e488a50f2a2433163f53a587db79e512325955506",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85d"
+      ],
+      "at_utc": "2026-12-13T09:02:03.337734+00:00",
+      "elapsed_s": 0.03264855599991279,
+      "exit_code": 0,
+      "log": "cli_0064.txt",
+      "sha256": "8715d7d4fed484d57c0f99a58887cd673ab3ee003fcbe6ee4fd3b7d36649a26e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.370432+00:00",
+      "elapsed_s": 0.03928853399975196,
+      "exit_code": 0,
+      "log": "cli_0065.txt",
+      "sha256": "0c29e8f6dbdfba3a56b1afdcd0d9d1257af02782f5f711be5ae0b9e98b999f6d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85e"
+      ],
+      "at_utc": "2026-12-13T09:02:03.460403+00:00",
+      "elapsed_s": 0.031088689000171144,
+      "exit_code": 0,
+      "log": "cli_0066.txt",
+      "sha256": "261175db245d1d1442cb7c3f791abb513160b0a24178b1bd2b67f9dc76c27140",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.491538+00:00",
+      "elapsed_s": 0.033149003999824345,
+      "exit_code": 0,
+      "log": "cli_0067.txt",
+      "sha256": "ee887a0ea355f9fd1605fe7f2211f0710a02b8673dc709f2f93b96d50d68e126",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x85f"
+      ],
+      "at_utc": "2026-12-13T09:02:03.575343+00:00",
+      "elapsed_s": 0.03221844500058069,
+      "exit_code": 0,
+      "log": "cli_0068.txt",
+      "sha256": "a424aa895b6f26c730a7b5e8f856f3ceb1207ba4b76d8ad8c689c2f1c0e8c6b4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.607611+00:00",
+      "elapsed_s": 0.034164881999458885,
+      "exit_code": 0,
+      "log": "cli_0069.txt",
+      "sha256": "9c9a4113ff6b798429efc17efb698d653cbaf9f518327169b138b398dd747c8e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x860"
+      ],
+      "at_utc": "2026-12-13T09:02:03.692346+00:00",
+      "elapsed_s": 0.032010481999350304,
+      "exit_code": 0,
+      "log": "cli_0070.txt",
+      "sha256": "efcb690f7dae5a2ae0e4bf3f12f4d6eea651698ee5649940e9c745fcd6f145d0",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.724402+00:00",
+      "elapsed_s": 0.03377559500040661,
+      "exit_code": 0,
+      "log": "cli_0071.txt",
+      "sha256": "8b7c09aeda6a0047a9cc06a3787bd468a0204324369b2045bcb3235f231aabf9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x861"
+      ],
+      "at_utc": "2026-12-13T09:02:03.808715+00:00",
+      "elapsed_s": 0.03255365899985918,
+      "exit_code": 0,
+      "log": "cli_0072.txt",
+      "sha256": "814276717372801dca43b6759480a70895a0588d2dc7a2d4898025644e38be59",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.841316+00:00",
+      "elapsed_s": 0.03324346800036437,
+      "exit_code": 0,
+      "log": "cli_0073.txt",
+      "sha256": "ee13c27fb3a95855cc82b3fdf68c11df20fdd4626085a49dc8df7ac72e3a03fd",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x862"
+      ],
+      "at_utc": "2026-12-13T09:02:03.925974+00:00",
+      "elapsed_s": 0.03796804699959466,
+      "exit_code": 0,
+      "log": "cli_0074.txt",
+      "sha256": "c8eea00030d346cb85110fc7259389fcc9a464c7adcd3d59aece10e972ae21e9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:03.963991+00:00",
+      "elapsed_s": 0.041667859000881435,
+      "exit_code": 0,
+      "log": "cli_0075.txt",
+      "sha256": "909434d13348a2fc527c6d7321b63f6fabd3b0abf2281e8076edf0213ec2415d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x863"
+      ],
+      "at_utc": "2026-12-13T09:02:04.056776+00:00",
+      "elapsed_s": 0.03333081799974025,
+      "exit_code": 0,
+      "log": "cli_0076.txt",
+      "sha256": "f56305dd436b17d4d4396fb3e76fb0cbdc2b75ddd6d6ddcfc8e2503e4cacbdc4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.090170+00:00",
+      "elapsed_s": 0.04153175400006148,
+      "exit_code": 0,
+      "log": "cli_0077.txt",
+      "sha256": "56caafac5c504df5e544366b5e11111ca7f756d404825f48f0f074026e22ba7e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x864"
+      ],
+      "at_utc": "2026-12-13T09:02:04.182394+00:00",
+      "elapsed_s": 0.03540284300015628,
+      "exit_code": 0,
+      "log": "cli_0078.txt",
+      "sha256": "82594e0342d94c53a09bc79fd90b8abee9135cde671d5146e1a4a08a33aa518f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.217847+00:00",
+      "elapsed_s": 0.03633695999997144,
+      "exit_code": 0,
+      "log": "cli_0079.txt",
+      "sha256": "3db9955387130eddacbea4c8dc793284c9f45647e156e5b685f40657d7c9b154",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x865"
+      ],
+      "at_utc": "2026-12-13T09:02:04.305072+00:00",
+      "elapsed_s": 0.03169315699960862,
+      "exit_code": 0,
+      "log": "cli_0080.txt",
+      "sha256": "9888a4cd5c15dc4f8456950b8c5639882b086a09ab85f005171f55e207badb82",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.336816+00:00",
+      "elapsed_s": 0.03289449000021705,
+      "exit_code": 0,
+      "log": "cli_0081.txt",
+      "sha256": "af316df988e78f35e551844ee91fda13e86b81397188b83e77ed813937c724b9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x866"
+      ],
+      "at_utc": "2026-12-13T09:02:04.420386+00:00",
+      "elapsed_s": 0.0329351520003911,
+      "exit_code": 0,
+      "log": "cli_0082.txt",
+      "sha256": "78863efc5fc5b8b023718f2882b8ce543989fc6750b42cc138a883549a54306e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.453368+00:00",
+      "elapsed_s": 0.03544715299995005,
+      "exit_code": 0,
+      "log": "cli_0083.txt",
+      "sha256": "ad0db112d5221b4e4a5fbac06329df58e42b19947cc0763d91ac52554bc0cbf8",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x867"
+      ],
+      "at_utc": "2026-12-13T09:02:04.539491+00:00",
+      "elapsed_s": 0.0355496790007237,
+      "exit_code": 0,
+      "log": "cli_0084.txt",
+      "sha256": "b7584b7912131d4cfecf0f404be2ea731262fcc327b2b28d307339eed563699b",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.575092+00:00",
+      "elapsed_s": 0.03826864500024385,
+      "exit_code": 0,
+      "log": "cli_0085.txt",
+      "sha256": "ff7e94f6cef2397b878f9fe3528c4f94acf848925d8890c25deb6ed136d1f1dd",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x868"
+      ],
+      "at_utc": "2026-12-13T09:02:04.664015+00:00",
+      "elapsed_s": 0.032666876999428496,
+      "exit_code": 0,
+      "log": "cli_0086.txt",
+      "sha256": "4a17a2d14954ce58446a97f784383e4d5b03f70215a4cd99477cc623c99d3232",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.696731+00:00",
+      "elapsed_s": 0.03991867399963667,
+      "exit_code": 0,
+      "log": "cli_0087.txt",
+      "sha256": "92b9454201d2a2bf0ec8d08098f4cdec699a31c25144f21f0c9cfcb4e30c53a6",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x869"
+      ],
+      "at_utc": "2026-12-13T09:02:04.787208+00:00",
+      "elapsed_s": 0.028626054999222106,
+      "exit_code": 0,
+      "log": "cli_0088.txt",
+      "sha256": "f2abe08bad0cbe920830d5f4820569b489509ad1211cb0a6a317e02fce71e8e4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.815893+00:00",
+      "elapsed_s": 0.02919939200000954,
+      "exit_code": 0,
+      "log": "cli_0089.txt",
+      "sha256": "f458a7219637376cf3a280410df37748868dde7e91c6caeabbbab949d5364514",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86a"
+      ],
+      "at_utc": "2026-12-13T09:02:04.895610+00:00",
+      "elapsed_s": 0.02899268400051369,
+      "exit_code": 0,
+      "log": "cli_0090.txt",
+      "sha256": "6b3829c17251ed8998eea1da4eee710d9fd6d0486c35b2b11a6e0fe9e70a7db6",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:04.924645+00:00",
+      "elapsed_s": 0.03417980300037016,
+      "exit_code": 0,
+      "log": "cli_0091.txt",
+      "sha256": "dd54d45c2550b66e967c0147b1bf04398f405421d2bd261701af8ea6042e042a",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86b"
+      ],
+      "at_utc": "2026-12-13T09:02:05.009388+00:00",
+      "elapsed_s": 0.030749892999665462,
+      "exit_code": 0,
+      "log": "cli_0092.txt",
+      "sha256": "4bdf1b0704603e2f25fffa6438050f16f24c0bf1858b2772e0d48970f2b4a06a",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.040185+00:00",
+      "elapsed_s": 0.035299121999742056,
+      "exit_code": 0,
+      "log": "cli_0093.txt",
+      "sha256": "37a5aea450b48ebee64308b7627c80a4ae4fa2c0db59a6bc489ee08f0a593a58",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86c"
+      ],
+      "at_utc": "2026-12-13T09:02:05.126022+00:00",
+      "elapsed_s": 0.029900419000114198,
+      "exit_code": 0,
+      "log": "cli_0094.txt",
+      "sha256": "6af8b168704ac980cf62e9982fcc1e0fcdad2e33e235ca2d8d56c50967609088",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.155970+00:00",
+      "elapsed_s": 0.034117479999622446,
+      "exit_code": 0,
+      "log": "cli_0095.txt",
+      "sha256": "0c8f6781dcc89a803bb72f4cdf8ae3b1a6884e2edad90531db01d3bce3c22283",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86d"
+      ],
+      "at_utc": "2026-12-13T09:02:05.240929+00:00",
+      "elapsed_s": 0.03182859600019583,
+      "exit_code": 0,
+      "log": "cli_0096.txt",
+      "sha256": "cf82f3a72db08c8dc9b31bb964951a23b9d2125ebc8ebd79bf4cc8e2b74ea778",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.272808+00:00",
+      "elapsed_s": 0.032651181000801444,
+      "exit_code": 0,
+      "log": "cli_0097.txt",
+      "sha256": "517bf5ac8c196463a8f52c70b339295a7442dc5b1b3d9603fd5fda485a25bee7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86e"
+      ],
+      "at_utc": "2026-12-13T09:02:05.356164+00:00",
+      "elapsed_s": 0.03163974600010988,
+      "exit_code": 0,
+      "log": "cli_0098.txt",
+      "sha256": "dd33f5c512bae00f999f975bb506252c3eba01da5fb8f80e0b730b39c6d12d5f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.387860+00:00",
+      "elapsed_s": 0.03257224200024211,
+      "exit_code": 0,
+      "log": "cli_0099.txt",
+      "sha256": "4c89d924338afea6fab9427698f51ad3f746c63938ada3d2a4fc16a43652a9a1",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x86f"
+      ],
+      "at_utc": "2026-12-13T09:02:05.471040+00:00",
+      "elapsed_s": 0.031365511000331026,
+      "exit_code": 0,
+      "log": "cli_0100.txt",
+      "sha256": "3844b84c88766b4918ef3a906b4f1f8a66a538c501ae0085aa69a28260b8e0ed",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.502458+00:00",
+      "elapsed_s": 0.030814862000625,
+      "exit_code": 0,
+      "log": "cli_0101.txt",
+      "sha256": "222234301b6c6904b982bea0e02b375afc5987db424fe23b8486b4d03964569d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x870"
+      ],
+      "at_utc": "2026-12-13T09:02:05.583928+00:00",
+      "elapsed_s": 0.02812096700017719,
+      "exit_code": 0,
+      "log": "cli_0102.txt",
+      "sha256": "d47599a907683e9640772d2a7263344fdd8ab10842c6b0ed7b966f0350176389",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.612097+00:00",
+      "elapsed_s": 0.03321465099998022,
+      "exit_code": 0,
+      "log": "cli_0103.txt",
+      "sha256": "5939c45ddb73945350d0b4bd35dec836698026ead78bb8bd9a0ab58034ab0e8e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x871"
+      ],
+      "at_utc": "2026-12-13T09:02:05.696024+00:00",
+      "elapsed_s": 0.032415351000054216,
+      "exit_code": 0,
+      "log": "cli_0104.txt",
+      "sha256": "c67aef41bc2b694b2cea4caa5e00aaaad117993fe0d56a121c01098d3e4ee511",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.728487+00:00",
+      "elapsed_s": 0.03226415200060728,
+      "exit_code": 0,
+      "log": "cli_0105.txt",
+      "sha256": "1adc38eafa13bea53db55b0c3aa894d2238f289c35dc735f03b4af4b49359a68",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x872"
+      ],
+      "at_utc": "2026-12-13T09:02:05.811464+00:00",
+      "elapsed_s": 0.038127560000248195,
+      "exit_code": 0,
+      "log": "cli_0106.txt",
+      "sha256": "cc023682bb18e6d6169a5449d56e723357b138e258351c93e4dc4860f232363f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.849640+00:00",
+      "elapsed_s": 0.04100293400006194,
+      "exit_code": 0,
+      "log": "cli_0107.txt",
+      "sha256": "7e9d363af5aed3b47ed1f3d4f043f2da42ba62df35aff017e27d08e18bc47f9f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x873"
+      ],
+      "at_utc": "2026-12-13T09:02:05.941314+00:00",
+      "elapsed_s": 0.03072343700023339,
+      "exit_code": 0,
+      "log": "cli_0108.txt",
+      "sha256": "1cfe6dad9c87930a982d065f806fc1ac55c9f10875a5fb78cdc5c390efb7d902",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:05.972087+00:00",
+      "elapsed_s": 0.032950153999991016,
+      "exit_code": 0,
+      "log": "cli_0109.txt",
+      "sha256": "f940b96627a7c2df64ffb6baec2e1cae1d141a228cf357d6f1334148f359a2b1",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x874"
+      ],
+      "at_utc": "2026-12-13T09:02:06.057155+00:00",
+      "elapsed_s": 0.03220639099981781,
+      "exit_code": 0,
+      "log": "cli_0110.txt",
+      "sha256": "deba435eb035ba6556d09c6ca8ff0285b97354a82235861c26ac4101a5e22a5f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.089416+00:00",
+      "elapsed_s": 0.03226647799965576,
+      "exit_code": 0,
+      "log": "cli_0111.txt",
+      "sha256": "c240bd59a37ed7e9a7e2753a3dc7cf7b45c13408e66f75183ea1c9637877764e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x875"
+      ],
+      "at_utc": "2026-12-13T09:02:06.172427+00:00",
+      "elapsed_s": 0.03210560899970005,
+      "exit_code": 0,
+      "log": "cli_0112.txt",
+      "sha256": "b9fa1ff03125f9f05ba7862f540e62b459fe05d7c1648d0c2b449e9cb8586c23",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.204581+00:00",
+      "elapsed_s": 0.0327462530003686,
+      "exit_code": 0,
+      "log": "cli_0113.txt",
+      "sha256": "6e4df1560ae327552e1cc83273e0a24571c0a9540ae223d4c2c04defea612c6f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x876"
+      ],
+      "at_utc": "2026-12-13T09:02:06.288022+00:00",
+      "elapsed_s": 0.032036786999924516,
+      "exit_code": 0,
+      "log": "cli_0114.txt",
+      "sha256": "b371642f526ff9ec65a91c2e753feefd9756da33ed12376b28db719ffec60217",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.320113+00:00",
+      "elapsed_s": 0.0340580800002499,
+      "exit_code": 0,
+      "log": "cli_0115.txt",
+      "sha256": "e44425bc81779e3fbeb1c0c01ab97c9c4cba95d3d380f29f6e48d5067ba5e5c8",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x877"
+      ],
+      "at_utc": "2026-12-13T09:02:06.404897+00:00",
+      "elapsed_s": 0.03188752000005479,
+      "exit_code": 0,
+      "log": "cli_0116.txt",
+      "sha256": "9e8ab5baa1126b5b3b757d2975b0516f8c5e36eb83401460fa138009cd136a71",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.436840+00:00",
+      "elapsed_s": 0.03267782900002203,
+      "exit_code": 0,
+      "log": "cli_0117.txt",
+      "sha256": "ef6a13678b4ae4eccf5e17b53e93eb5f54161935b645dde8451a949c01e86094",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x878"
+      ],
+      "at_utc": "2026-12-13T09:02:06.520143+00:00",
+      "elapsed_s": 0.03285417999995843,
+      "exit_code": 0,
+      "log": "cli_0118.txt",
+      "sha256": "d78e391fd031718ede75ce71fede40514eaeb7a972b808b0f134d46f7135f156",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.553045+00:00",
+      "elapsed_s": 0.03966290900007152,
+      "exit_code": 0,
+      "log": "cli_0119.txt",
+      "sha256": "a8e111676d500b13b3d83b46933a7c72a1b805edafa168816267928dad340093",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x879"
+      ],
+      "at_utc": "2026-12-13T09:02:06.643163+00:00",
+      "elapsed_s": 0.03158269699997618,
+      "exit_code": 0,
+      "log": "cli_0120.txt",
+      "sha256": "63b3ef8688865fd9fd0c8672f33fb16a0939e21153aa74a0cfc28242a6b4b25d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.674796+00:00",
+      "elapsed_s": 0.03390654499980883,
+      "exit_code": 0,
+      "log": "cli_0121.txt",
+      "sha256": "8baf3072d89788d6abd8883940c96d72478a7fc6cd9b0b4a84de3192aa77012d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87a"
+      ],
+      "at_utc": "2026-12-13T09:02:06.759374+00:00",
+      "elapsed_s": 0.03950936399996863,
+      "exit_code": 0,
+      "log": "cli_0122.txt",
+      "sha256": "4b6a364a19887c655edd58fb117afe4d28fe4f5bfb4afb77c3c950125300964e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.798931+00:00",
+      "elapsed_s": 0.03737669000020105,
+      "exit_code": 0,
+      "log": "cli_0123.txt",
+      "sha256": "1df50711f3fe984a994f868e58670bf517f0ba6d073b18d78f625e756a100619",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87b"
+      ],
+      "at_utc": "2026-12-13T09:02:06.887238+00:00",
+      "elapsed_s": 0.0319471570001042,
+      "exit_code": 0,
+      "log": "cli_0124.txt",
+      "sha256": "b33c8d0dcc06f2e09ebf12011283d8c77676a3210446cceee50de8c8ed16db4f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:06.919241+00:00",
+      "elapsed_s": 0.03854855400004453,
+      "exit_code": 0,
+      "log": "cli_0125.txt",
+      "sha256": "27f29e3539ce41775480879dda2670b8f147d580fb90a62a67afe712511063ec",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87c"
+      ],
+      "at_utc": "2026-12-13T09:02:07.008359+00:00",
+      "elapsed_s": 0.03456624600039504,
+      "exit_code": 0,
+      "log": "cli_0126.txt",
+      "sha256": "bac6d61f1c0ef56398aea69c1331218e35dd8acf6682926e5655ff46a46bdb4b",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.042975+00:00",
+      "elapsed_s": 0.03633297800024593,
+      "exit_code": 0,
+      "log": "cli_0127.txt",
+      "sha256": "461625e2d76e72a72ee4fb9512a6f60b8a203a03ee801645889ae9d9c2273fbe",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87d"
+      ],
+      "at_utc": "2026-12-13T09:02:07.130012+00:00",
+      "elapsed_s": 0.03246522100016591,
+      "exit_code": 0,
+      "log": "cli_0128.txt",
+      "sha256": "ad63e8f731f72e5833ed3b18de978c864fff2f178142741c4c53f2093e4d62fe",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.162531+00:00",
+      "elapsed_s": 0.032165839999834134,
+      "exit_code": 0,
+      "log": "cli_0129.txt",
+      "sha256": "8ce0306faf81d1ef726f5efdfaf062ebd4c6faaae032fbb71022e40ba02b80c3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87e"
+      ],
+      "at_utc": "2026-12-13T09:02:07.245379+00:00",
+      "elapsed_s": 0.03507390300001134,
+      "exit_code": 0,
+      "log": "cli_0130.txt",
+      "sha256": "5cbf00c4bda09d68fcbfc75a391c767cecf7d15e14a73735326d7c880bd8dbc2",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.280515+00:00",
+      "elapsed_s": 0.04161195699998643,
+      "exit_code": 0,
+      "log": "cli_0131.txt",
+      "sha256": "621d9ec8d4662eece83c6cc61b118b93d61872e2cf613b760c0c3361a94b307a",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x87f"
+      ],
+      "at_utc": "2026-12-13T09:02:07.372998+00:00",
+      "elapsed_s": 0.032088898999973026,
+      "exit_code": 0,
+      "log": "cli_0132.txt",
+      "sha256": "30f217c7de3799430fa97c671764aad71e3446093aad5e9ae4678df898592271",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.405140+00:00",
+      "elapsed_s": 0.03314114200020413,
+      "exit_code": 0,
+      "log": "cli_0133.txt",
+      "sha256": "2fc95918e35c0c898950b652280c0dbc60a165572ca472011988245b6e5633af",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x880"
+      ],
+      "at_utc": "2026-12-13T09:02:07.488959+00:00",
+      "elapsed_s": 0.031161644000349042,
+      "exit_code": 0,
+      "log": "cli_0134.txt",
+      "sha256": "4d6bad6f2b783c75f9b403651549f99e4e21d0ee5e621631cd3ac7b39bfa27f0",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.520170+00:00",
+      "elapsed_s": 0.035557078999772784,
+      "exit_code": 0,
+      "log": "cli_0135.txt",
+      "sha256": "0fb427ddb3c64e2012f8afdc7133f3e1a1b1a8419ed96ae228e49a1e4c2a0295",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x881"
+      ],
+      "at_utc": "2026-12-13T09:02:07.606497+00:00",
+      "elapsed_s": 0.032845529000042006,
+      "exit_code": 0,
+      "log": "cli_0136.txt",
+      "sha256": "d5b57f6bd9b3dbe061b55bd0a2c8b0b99b3f2cb22d6794ed37c563e993fde339",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.639406+00:00",
+      "elapsed_s": 0.03383655500056193,
+      "exit_code": 0,
+      "log": "cli_0137.txt",
+      "sha256": "82e90d79abe3c4ae5a5cebca5b7b4265c64a80f713c57800b8fdc4671589004e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x882"
+      ],
+      "at_utc": "2026-12-13T09:02:07.723931+00:00",
+      "elapsed_s": 0.03182852800000546,
+      "exit_code": 0,
+      "log": "cli_0138.txt",
+      "sha256": "ff5464fafb1dc9b352df307fa79722eccb4fda37e9d038627fbdca84062c7ba7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.755809+00:00",
+      "elapsed_s": 0.0325722229999883,
+      "exit_code": 0,
+      "log": "cli_0139.txt",
+      "sha256": "79bbb7bdabfae06283d2acf4464fe106bad9f24f738a230633f1dd303c31c5b9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x883"
+      ],
+      "at_utc": "2026-12-13T09:02:07.839043+00:00",
+      "elapsed_s": 0.0328964439995616,
+      "exit_code": 0,
+      "log": "cli_0140.txt",
+      "sha256": "3d55554bd2a3d813fcf7abbffc965e30965593506254111f5b549c1527dd9e91",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.871989+00:00",
+      "elapsed_s": 0.03753481399962766,
+      "exit_code": 0,
+      "log": "cli_0141.txt",
+      "sha256": "26db6296c73fc1db63e57c6d5eed2869929ca9b48ab78a0b9479282c2aed2182",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x884"
+      ],
+      "at_utc": "2026-12-13T09:02:07.960314+00:00",
+      "elapsed_s": 0.03134040399982041,
+      "exit_code": 0,
+      "log": "cli_0142.txt",
+      "sha256": "04a0bdd6471fc9ad074a311b5d184c9e9a94c6717333a5d88b10f550e753f620",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:07.991707+00:00",
+      "elapsed_s": 0.03297448000012082,
+      "exit_code": 0,
+      "log": "cli_0143.txt",
+      "sha256": "21d051f8b872e8cfa5371f001d7335fba948ac23a27a3cdcee0a5056c3ef73a7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x885"
+      ],
+      "at_utc": "2026-12-13T09:02:08.075591+00:00",
+      "elapsed_s": 0.034564550000141026,
+      "exit_code": 0,
+      "log": "cli_0144.txt",
+      "sha256": "fc1f56f20bb371147c37c3e9afa0137eb88d4edcda66cf4b73078afd44396f3f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.110210+00:00",
+      "elapsed_s": 0.032464889000038966,
+      "exit_code": 0,
+      "log": "cli_0145.txt",
+      "sha256": "36166e35103eff4873a09e8bb7b730c4b9646549ba3dcab9d4a93414c9146678",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x886"
+      ],
+      "at_utc": "2026-12-13T09:02:08.193369+00:00",
+      "elapsed_s": 0.032882545999200374,
+      "exit_code": 0,
+      "log": "cli_0146.txt",
+      "sha256": "6bc175c4632a1f424ed1caec1de1097df5914d0b5663acd28d09dadd5a934e86",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.226302+00:00",
+      "elapsed_s": 0.034814237000318826,
+      "exit_code": 0,
+      "log": "cli_0147.txt",
+      "sha256": "b2a70802a926326d55e01a8439ff6d105b936c09cf78abb644c80aa09eefbaf5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x887"
+      ],
+      "at_utc": "2026-12-13T09:02:08.311832+00:00",
+      "elapsed_s": 0.032607155000732746,
+      "exit_code": 0,
+      "log": "cli_0148.txt",
+      "sha256": "b0cc4e39f285c9f2f3a64611216aae68de7787c80c509732e549c625fb9d9188",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.344489+00:00",
+      "elapsed_s": 0.03298997700039763,
+      "exit_code": 0,
+      "log": "cli_0149.txt",
+      "sha256": "025d888d939ad12590706deb9a3aa28cbe91dd9b09fcc95611a8c4cee0a85099",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x888"
+      ],
+      "at_utc": "2026-12-13T09:02:08.427960+00:00",
+      "elapsed_s": 0.036982347999583,
+      "exit_code": 0,
+      "log": "cli_0150.txt",
+      "sha256": "8ea893eee7a718ccec42a05828baeeeacd7e0a3f1e0f4e95e29f7abb7c14d06c",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.464992+00:00",
+      "elapsed_s": 0.04117774299993471,
+      "exit_code": 0,
+      "log": "cli_0151.txt",
+      "sha256": "19bfd8f0b47216d69536a56932d3bb69106308a2409bd80efdc36c6cbdf908f3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x889"
+      ],
+      "at_utc": "2026-12-13T09:02:08.556880+00:00",
+      "elapsed_s": 0.03138067300005787,
+      "exit_code": 0,
+      "log": "cli_0152.txt",
+      "sha256": "4310744b4e36a817004bbc69674d3477430f572d4db756c236fc7ff995ca52ca",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.588307+00:00",
+      "elapsed_s": 0.034930028000417224,
+      "exit_code": 0,
+      "log": "cli_0153.txt",
+      "sha256": "3b3b5159e5e943e1d570a4a09abad907ed789217ee2a8cd751753fd62adc98f4",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88a"
+      ],
+      "at_utc": "2026-12-13T09:02:08.673962+00:00",
+      "elapsed_s": 0.031427203999555786,
+      "exit_code": 0,
+      "log": "cli_0154.txt",
+      "sha256": "2261fda27d25880bddbcd1268863f30e6ac0c3119467a378ff5c26fa8db94eca",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.705465+00:00",
+      "elapsed_s": 0.02910540300035791,
+      "exit_code": 0,
+      "log": "cli_0155.txt",
+      "sha256": "42d59d9ec8bbe631ddc9c42533b3ca1f4879fab312698b6e4c8ba5a32f3628f3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88b"
+      ],
+      "at_utc": "2026-12-13T09:02:08.785158+00:00",
+      "elapsed_s": 0.033592216999750235,
+      "exit_code": 0,
+      "log": "cli_0156.txt",
+      "sha256": "834781fca85fb7483c0a1b42ad50cf862d782a41e2e5e2457f6d66b5c8559d14",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.818814+00:00",
+      "elapsed_s": 0.035230628999670444,
+      "exit_code": 0,
+      "log": "cli_0157.txt",
+      "sha256": "c0c0e25fdd18bc72fd9335699ebceb52c37898f59e661e19af94632b223ba8e8",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88c"
+      ],
+      "at_utc": "2026-12-13T09:02:08.904654+00:00",
+      "elapsed_s": 0.034646536999389355,
+      "exit_code": 0,
+      "log": "cli_0158.txt",
+      "sha256": "72cd557b18ef718705fed32ee07794ec25c1c4dee0d53b09602991bcb6391643",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:08.939347+00:00",
+      "elapsed_s": 0.034012411000730935,
+      "exit_code": 0,
+      "log": "cli_0159.txt",
+      "sha256": "b285ffa22640b33aa5b25966387a3236e560cbc684cee0a15b0826737d50bd13",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88d"
+      ],
+      "at_utc": "2026-12-13T09:02:09.024235+00:00",
+      "elapsed_s": 0.039074684000297566,
+      "exit_code": 0,
+      "log": "cli_0160.txt",
+      "sha256": "8896fded2334fdf67650bd38cc2ca8aa56388cd80c065f882cc5b0e8480b46c7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.063358+00:00",
+      "elapsed_s": 0.03608939300011116,
+      "exit_code": 0,
+      "log": "cli_0161.txt",
+      "sha256": "f932d27c3d9c3f2cadd3d4ceaa05af0b6d871200be010eadae5ad3d3052dbcb8",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88e"
+      ],
+      "at_utc": "2026-12-13T09:02:09.150133+00:00",
+      "elapsed_s": 0.03112291599973105,
+      "exit_code": 0,
+      "log": "cli_0162.txt",
+      "sha256": "f36a8cb11378e3689c83336142484c08414695bc08585a845fbcca596e0d55eb",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.181297+00:00",
+      "elapsed_s": 0.03326486600053613,
+      "exit_code": 0,
+      "log": "cli_0163.txt",
+      "sha256": "a6109ecc19fc93c6457275774d71bf50b29b858072728570fb7fb472d994ad37",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x88f"
+      ],
+      "at_utc": "2026-12-13T09:02:09.265481+00:00",
+      "elapsed_s": 0.03376487300010922,
+      "exit_code": 0,
+      "log": "cli_0164.txt",
+      "sha256": "61ef155ea4a55b2abd534dfe3b3c672c6b67ed8c2d2a2fd0ee26aa35c1757d88",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.299303+00:00",
+      "elapsed_s": 0.039062614000613394,
+      "exit_code": 0,
+      "log": "cli_0165.txt",
+      "sha256": "ad70abca2d87f9acfc515ed1649e323dfd645381603416a662097ba5eb1eee84",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x890"
+      ],
+      "at_utc": "2026-12-13T09:02:09.388993+00:00",
+      "elapsed_s": 0.0317852429998311,
+      "exit_code": 0,
+      "log": "cli_0166.txt",
+      "sha256": "a959e0d18d6d7c4147af709379279a401f0b71d5c7c06be9444bb837a58bed1f",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.420834+00:00",
+      "elapsed_s": 0.03490356800011796,
+      "exit_code": 0,
+      "log": "cli_0167.txt",
+      "sha256": "b003cc5eeeeca7b9d98774e76483e18bf7f23e84b6880f822bf9bbab6bdff2da",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x891"
+      ],
+      "at_utc": "2026-12-13T09:02:09.506325+00:00",
+      "elapsed_s": 0.03208799600088241,
+      "exit_code": 0,
+      "log": "cli_0168.txt",
+      "sha256": "81b3d16a1878236cb9dd7a760bb72a55dd38730ac2594340a3d66c61bd429f4c",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.538456+00:00",
+      "elapsed_s": 0.03222931700020126,
+      "exit_code": 0,
+      "log": "cli_0169.txt",
+      "sha256": "cda1ea38a4bfc3953b7dff0c1d0c8be3929c857df36557cca7d2d6112f3822bb",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x892"
+      ],
+      "at_utc": "2026-12-13T09:02:09.621370+00:00",
+      "elapsed_s": 0.032176721000723774,
+      "exit_code": 0,
+      "log": "cli_0170.txt",
+      "sha256": "3a5eb5ddba3ee568c591c13f2e941944b8917b21b153b4350787f660f02b054c",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.653598+00:00",
+      "elapsed_s": 0.03348737800024537,
+      "exit_code": 0,
+      "log": "cli_0171.txt",
+      "sha256": "ccad8c7ca0a4ed8f2b3f8dedc5ae7681bf2764ec0f380f1cc85d7ce30269ff39",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x893"
+      ],
+      "at_utc": "2026-12-13T09:02:09.737848+00:00",
+      "elapsed_s": 0.03356747699945117,
+      "exit_code": 0,
+      "log": "cli_0172.txt",
+      "sha256": "25f81d298a899c18d804cba9dae4dd3e757ed9c114540ab8ac59bc626e646cb3",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.771460+00:00",
+      "elapsed_s": 0.03502651400049217,
+      "exit_code": 0,
+      "log": "cli_0173.txt",
+      "sha256": "8052ec5b8b236a977c5b7ce0b4c84715512ff15fdd2112e4e387d91a7e3bd823",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x894"
+      ],
+      "at_utc": "2026-12-13T09:02:09.857154+00:00",
+      "elapsed_s": 0.03193024200027139,
+      "exit_code": 0,
+      "log": "cli_0174.txt",
+      "sha256": "ce1ccb7a2d82ef8df2771fcc9e21bec6068ad4128bc2274dd191e451a1f05f02",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:09.889133+00:00",
+      "elapsed_s": 0.04040484000051947,
+      "exit_code": 0,
+      "log": "cli_0175.txt",
+      "sha256": "4d2a73d6ab80800e92208dfabbbec1d546afc3e673bc1113dd9c52951c9c4453",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x895"
+      ],
+      "at_utc": "2026-12-13T09:02:09.980162+00:00",
+      "elapsed_s": 0.03149146200030373,
+      "exit_code": 0,
+      "log": "cli_0176.txt",
+      "sha256": "9c465ae2a3e39593b0d45f176dce164c74a769547fcb0135fcb3069879a55155",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.011698+00:00",
+      "elapsed_s": 0.032987648000016634,
+      "exit_code": 0,
+      "log": "cli_0177.txt",
+      "sha256": "d3145922dc5a6428c75e77ce7a5902889802f431b6cbc6a042aa053095ac7c87",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x896"
+      ],
+      "at_utc": "2026-12-13T09:02:10.095435+00:00",
+      "elapsed_s": 0.030562087000362226,
+      "exit_code": 0,
+      "log": "cli_0178.txt",
+      "sha256": "bfe7e79e75bc22ab217b5678cc39c8837c63217519c035517e2924b8b381ce22",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.126059+00:00",
+      "elapsed_s": 0.03360081499977241,
+      "exit_code": 0,
+      "log": "cli_0179.txt",
+      "sha256": "fdcf3402ef95a2397b80354ab448bc730a3255a3a699255ab81f78c7d6e26e7e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x897"
+      ],
+      "at_utc": "2026-12-13T09:02:10.210145+00:00",
+      "elapsed_s": 0.03196713599936629,
+      "exit_code": 0,
+      "log": "cli_0180.txt",
+      "sha256": "b5805042bff50b31684de7d4f6e8eb0ecdfea1c83da0709f12d4eed35e48eb3e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.242165+00:00",
+      "elapsed_s": 0.03317497799980629,
+      "exit_code": 0,
+      "log": "cli_0181.txt",
+      "sha256": "a838511b7ed116733adec38feba9b1268d32e6b6158eab40f512c6485026d522",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x898"
+      ],
+      "at_utc": "2026-12-13T09:02:10.326167+00:00",
+      "elapsed_s": 0.04039809200003219,
+      "exit_code": 0,
+      "log": "cli_0182.txt",
+      "sha256": "22526a0e318ef5f0f77ce248d4f9221a25dbcf9bd47a3173de51413a0fff718a",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.366617+00:00",
+      "elapsed_s": 0.039331109000158904,
+      "exit_code": 0,
+      "log": "cli_0183.txt",
+      "sha256": "97c37048282d4360f5748dad612645530a61ade07e5dc79b20998737ea2cdf79",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x899"
+      ],
+      "at_utc": "2026-12-13T09:02:10.456662+00:00",
+      "elapsed_s": 0.031900957000289054,
+      "exit_code": 0,
+      "log": "cli_0184.txt",
+      "sha256": "3b0e46e6200e825a64dfc6574180e48f4d252a824a8a6969e40e6a4eaf519f14",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.488636+00:00",
+      "elapsed_s": 0.032992581999678805,
+      "exit_code": 0,
+      "log": "cli_0185.txt",
+      "sha256": "e9b9d0cbce24a49b4caf2f815575d8b67304b224e54dedb6e760e2dfe6bf0057",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89a"
+      ],
+      "at_utc": "2026-12-13T09:02:10.572331+00:00",
+      "elapsed_s": 0.031371027000204776,
+      "exit_code": 0,
+      "log": "cli_0186.txt",
+      "sha256": "9c3aa5455cb90f0213ad35ac739bf68e66b3727f9d0dc18817acdd7416241afd",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.603752+00:00",
+      "elapsed_s": 0.033256074999371776,
+      "exit_code": 0,
+      "log": "cli_0187.txt",
+      "sha256": "09d59fad47cb0a7d462df719f5c48a9efc0e01702db90c3388546dbe856dc68e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89b"
+      ],
+      "at_utc": "2026-12-13T09:02:10.687680+00:00",
+      "elapsed_s": 0.03237230200011254,
+      "exit_code": 0,
+      "log": "cli_0188.txt",
+      "sha256": "ae988141272610af7eee1d1035fca517c32f89087f208e6305a870841d9725bc",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.720129+00:00",
+      "elapsed_s": 0.038883813000211376,
+      "exit_code": 0,
+      "log": "cli_0189.txt",
+      "sha256": "6c50c24747884da6072dd28b5e95d288248bb2bcb2b0581df7bf684d4c51b222",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89c"
+      ],
+      "at_utc": "2026-12-13T09:02:10.809754+00:00",
+      "elapsed_s": 0.03236039300008997,
+      "exit_code": 0,
+      "log": "cli_0190.txt",
+      "sha256": "f79906d07230d9bddd15861cb6a4e31107768e478418f64af36c02a7ad85d977",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.842187+00:00",
+      "elapsed_s": 0.038667615999656846,
+      "exit_code": 0,
+      "log": "cli_0191.txt",
+      "sha256": "c14cd8770e714246af1c8342ebb6a410fd207073e4452a1b65a5cdd2cc9b0e64",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89d"
+      ],
+      "at_utc": "2026-12-13T09:02:10.931524+00:00",
+      "elapsed_s": 0.03925021400027617,
+      "exit_code": 0,
+      "log": "cli_0192.txt",
+      "sha256": "6884382727cedc937650ef3f13529798ca3f422ed60ced09bce4bc79949404cc",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:10.970841+00:00",
+      "elapsed_s": 0.039613793999706104,
+      "exit_code": 0,
+      "log": "cli_0193.txt",
+      "sha256": "f50dd3686f83fd1171f6663d75aaa014f5570af7af2400654cb9354b096b5622",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89e"
+      ],
+      "at_utc": "2026-12-13T09:02:11.063285+00:00",
+      "elapsed_s": 0.03272368799935066,
+      "exit_code": 0,
+      "log": "cli_0194.txt",
+      "sha256": "3232c805cff7ba345bd4b9861bca8465990b3f012a8fe5d93760aac2f379248c",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.096057+00:00",
+      "elapsed_s": 0.034838844000660174,
+      "exit_code": 0,
+      "log": "cli_0195.txt",
+      "sha256": "04b7930f92039f5a96016b1600f3619b2824b82949e369e1c13d2ea7f443083e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x89f"
+      ],
+      "at_utc": "2026-12-13T09:02:11.181580+00:00",
+      "elapsed_s": 0.031644216000131564,
+      "exit_code": 0,
+      "log": "cli_0196.txt",
+      "sha256": "214c922ecf384201ef6208b961c4d5efbe6a4957c31438b26f1689b155526b9e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.213268+00:00",
+      "elapsed_s": 0.03651817999980267,
+      "exit_code": 0,
+      "log": "cli_0197.txt",
+      "sha256": "7b5de97d95043dbdda5bd4537c440fd885afb1e96abacdb147320645ebb3df94",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a0"
+      ],
+      "at_utc": "2026-12-13T09:02:11.300435+00:00",
+      "elapsed_s": 0.032176708000406506,
+      "exit_code": 0,
+      "log": "cli_0198.txt",
+      "sha256": "cb3c8f3128cd2adfce0736ea9fb74d50ac374c1372631cb162bb39718489e829",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.332654+00:00",
+      "elapsed_s": 0.03540905899990321,
+      "exit_code": 0,
+      "log": "cli_0199.txt",
+      "sha256": "9b34df23c201b1468c8d25acf70008b6c8de094fc49c2bc3bb01f1e29a0aff00",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a1"
+      ],
+      "at_utc": "2026-12-13T09:02:11.418690+00:00",
+      "elapsed_s": 0.03982638999968913,
+      "exit_code": 0,
+      "log": "cli_0200.txt",
+      "sha256": "3d7be8d8b815f8dfa8a68c0b27be3e0c3914cb59a743f443f11bf6b3e51857f5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.458580+00:00",
+      "elapsed_s": 0.032288297999912174,
+      "exit_code": 0,
+      "log": "cli_0201.txt",
+      "sha256": "0917389b43d5c0b82ebbeedccfeec4bbefb223b0f2e031447ab628acc08ab6fa",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a2"
+      ],
+      "at_utc": "2026-12-13T09:02:11.541480+00:00",
+      "elapsed_s": 0.038479783999719075,
+      "exit_code": 0,
+      "log": "cli_0202.txt",
+      "sha256": "8b27cabf9245afa59047aa6a3f959c841b517278a1572ed6b41a1eb110e55289",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.580007+00:00",
+      "elapsed_s": 0.034122701000342204,
+      "exit_code": 0,
+      "log": "cli_0203.txt",
+      "sha256": "f6363b933fca77995750250c8bb51eae0e02772f8c3587dac7d723680a05286e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a3"
+      ],
+      "at_utc": "2026-12-13T09:02:11.664781+00:00",
+      "elapsed_s": 0.03482764899945323,
+      "exit_code": 0,
+      "log": "cli_0204.txt",
+      "sha256": "40baef438c70824fd39e3671aac5c3e81b98276f96a384ded844e3f9a66d046e",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.699651+00:00",
+      "elapsed_s": 0.037095577000400226,
+      "exit_code": 0,
+      "log": "cli_0205.txt",
+      "sha256": "7c4d403351825dfa3d564177f2c5ac69469baee4e3f12aedaa4c942ea9222381",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a4"
+      ],
+      "at_utc": "2026-12-13T09:02:11.787216+00:00",
+      "elapsed_s": 0.03208033000009891,
+      "exit_code": 0,
+      "log": "cli_0206.txt",
+      "sha256": "d9aff48cf2cff87732e4e6de06b03e199af5cd13bb2400499f121055bbc29ac9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.819340+00:00",
+      "elapsed_s": 0.03371329599940509,
+      "exit_code": 0,
+      "log": "cli_0207.txt",
+      "sha256": "1735308d92f3d6615d136b8f95246080f0f3753ede59e64702c9f0cfc02f62f0",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a5"
+      ],
+      "at_utc": "2026-12-13T09:02:11.903700+00:00",
+      "elapsed_s": 0.03360724100002699,
+      "exit_code": 0,
+      "log": "cli_0208.txt",
+      "sha256": "123db4c3eaedf5f849228db5f0e52d57595701de10e63bf766f5ebd10f28ffe7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:11.937357+00:00",
+      "elapsed_s": 0.03605409900046652,
+      "exit_code": 0,
+      "log": "cli_0209.txt",
+      "sha256": "f97a0f05fabfd92ac5318fd18719cba575cb5ecef6126a60979bd4544d2b25b9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a6"
+      ],
+      "at_utc": "2026-12-13T09:02:12.024037+00:00",
+      "elapsed_s": 0.03121288799957256,
+      "exit_code": 0,
+      "log": "cli_0210.txt",
+      "sha256": "e1b9ad5d4681b60847bf981e6094f542fa30cbd0ef51a7ceea7e2ee30f90b0d7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.055294+00:00",
+      "elapsed_s": 0.042284083999220456,
+      "exit_code": 0,
+      "log": "cli_0211.txt",
+      "sha256": "2a58f03677c99b6b2fce56ae2024c8329715c9a1a5fdcd60861610a4f60cfece",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a7"
+      ],
+      "at_utc": "2026-12-13T09:02:12.148246+00:00",
+      "elapsed_s": 0.030958004999774857,
+      "exit_code": 0,
+      "log": "cli_0212.txt",
+      "sha256": "8823a9ff485e3f778e019db5a79a448bd538dd9da9c5b5f2049ff7dafad25b2d",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.179255+00:00",
+      "elapsed_s": 0.0327517710002212,
+      "exit_code": 0,
+      "log": "cli_0213.txt",
+      "sha256": "4511dc38fc095ed7d8db678179fcb91fdcee3869dc50232d3cc75e6a21546b70",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a8"
+      ],
+      "at_utc": "2026-12-13T09:02:12.262657+00:00",
+      "elapsed_s": 0.03192942700025014,
+      "exit_code": 0,
+      "log": "cli_0214.txt",
+      "sha256": "5ac550610bba0875bf5942a9c393ef42c29ae9a183c0fadf189859d0af533f12",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.294644+00:00",
+      "elapsed_s": 0.03937558399957197,
+      "exit_code": 0,
+      "log": "cli_0215.txt",
+      "sha256": "1ea6c12834dc0476edfb959fb59bbc3713b5207284535398c7acb4bf6d10c5f7",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8a9"
+      ],
+      "at_utc": "2026-12-13T09:02:12.384690+00:00",
+      "elapsed_s": 0.03266830799930176,
+      "exit_code": 0,
+      "log": "cli_0216.txt",
+      "sha256": "8ab06a4f985d3b9e06c4284024e2375c05a88cbd9b7c683d99e6657baf4b9d92",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.417408+00:00",
+      "elapsed_s": 0.0331181209994611,
+      "exit_code": 0,
+      "log": "cli_0217.txt",
+      "sha256": "8dba65838818c1255e88b5095b777fcf20817e28e192761699712bc28e423ca5",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8aa"
+      ],
+      "at_utc": "2026-12-13T09:02:12.501018+00:00",
+      "elapsed_s": 0.03388461400027154,
+      "exit_code": 0,
+      "log": "cli_0218.txt",
+      "sha256": "0514bf6c685dc2aa06e56edea12443c3eb8274bc5671a39f3feb604b765465e6",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.534948+00:00",
+      "elapsed_s": 0.03234071000042604,
+      "exit_code": 0,
+      "log": "cli_0219.txt",
+      "sha256": "9574ed9c5c74f48c8543f7d0a70e9d0d3b58974c738d6b2e4068e94646f73ab9",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8ab"
+      ],
+      "at_utc": "2026-12-13T09:02:12.617949+00:00",
+      "elapsed_s": 0.03138829599993187,
+      "exit_code": 0,
+      "log": "cli_0220.txt",
+      "sha256": "487efe639ddf95ef76b41484ac775e6d711f70af748008b3c738f7328630e244",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.649387+00:00",
+      "elapsed_s": 0.03507205799996882,
+      "exit_code": 0,
+      "log": "cli_0221.txt",
+      "sha256": "2bae19f3328bb63aa069c248909a8c7e81eaaef20b4e9e09699c3bd41c86d994",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-w32",
+        "0x20000a64",
+        "0x8ac"
+      ],
+      "at_utc": "2026-12-13T09:02:12.735465+00:00",
+      "elapsed_s": 0.03236419000040769,
+      "exit_code": 0,
+      "log": "cli_0222.txt",
+      "sha256": "ae1a89b42f315763fcb34db03628a32789a136005de9a700e19ae7ad7e49e823",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    },
+    {
+      "argv": [
+        "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+        "-c",
+        "port=SWD",
+        "sn=37FF71064E57343643E71443",
+        "mode=HOTPLUG",
+        "freq=4000",
+        "-r32",
+        "0x20000a68",
+        "352"
+      ],
+      "at_utc": "2026-12-13T09:02:12.767885+00:00",
+      "elapsed_s": 0.03365954499986401,
+      "exit_code": 0,
+      "log": "cli_0223.txt",
+      "sha256": "95c5248e235816cc6fc7c0b4879250f2cc12c4841139ef9f2808c7edcb7de321",
+      "timeout_s": 5,
+      "stage": "snapshot"
+    }
+  ],
+  "files": {
+    "cli_0126.txt": {
+      "bytes": 1247,
+      "sha256": "bac6d61f1c0ef56398aea69c1331218e35dd8acf6682926e5655ff46a46bdb4b"
+    },
+    "cli_0015.txt": {
+      "bytes": 2597,
+      "sha256": "9c54d1d37d855636e0853deff0ec87681ec76f7c18c0f055601f9348942e0663"
+    },
+    "cli_0022.txt": {
+      "bytes": 1247,
+      "sha256": "53405301f9f3dc82e9b5327cb77c3694ff854e6425ab31db99ce624850c86d14"
+    },
+    "cli_0042.txt": {
+      "bytes": 1247,
+      "sha256": "18fc298c23375e43fc625a0aa01164268ce598b61dbd52907bb8b89387f27869"
+    },
+    "cli_0006.txt": {
+      "bytes": 1247,
+      "sha256": "1ad874bed0b736ca08d38b954376a49758cbde0b19b0ff9d3eea426947f7c8aa"
+    },
+    "cli_0162.txt": {
+      "bytes": 1247,
+      "sha256": "f36a8cb11378e3689c83336142484c08414695bc08585a845fbcca596e0d55eb"
+    },
+    "cli_0077.txt": {
+      "bytes": 2597,
+      "sha256": "56caafac5c504df5e544366b5e11111ca7f756d404825f48f0f074026e22ba7e"
+    },
+    "cli_0057.txt": {
+      "bytes": 2597,
+      "sha256": "1896a27c9362396d3c423464dd76ec8115af5e2cb9ec1f12c47225afab72aec7"
+    },
+    "cli_0131.txt": {
+      "bytes": 2597,
+      "sha256": "621d9ec8d4662eece83c6cc61b118b93d61872e2cf613b760c0c3361a94b307a"
+    },
+    "cli_0097.txt": {
+      "bytes": 2597,
+      "sha256": "517bf5ac8c196463a8f52c70b339295a7442dc5b1b3d9603fd5fda485a25bee7"
+    },
+    "cli_0206.txt": {
+      "bytes": 1247,
+      "sha256": "d9aff48cf2cff87732e4e6de06b03e199af5cd13bb2400499f121055bbc29ac9"
+    },
+    "cli_0047.txt": {
+      "bytes": 2597,
+      "sha256": "c05eef10655af41833effc37d5933cecff1d236f5ccd59c3e595db9684d20a65"
+    },
+    "cli_0027.txt": {
+      "bytes": 2597,
+      "sha256": "39c9d2aae3ee1f28768e366d8df94d40ad1b4edcad747918aed4cc32d0097c73"
+    },
+    "cli_0192.txt": {
+      "bytes": 1247,
+      "sha256": "6884382727cedc937650ef3f13529798ca3f422ed60ced09bce4bc79949404cc"
+    },
+    "cli_0004.txt": {
+      "bytes": 1247,
+      "sha256": "fac8a1bc7f05c8a5eaed1af7b616e92e02477d19a7283314628ae66db3a63312"
+    },
+    "cli_0014.txt": {
+      "bytes": 1247,
+      "sha256": "4e1609d7ddbbab95616fa992e4aa95ec1c3b5a4c8a096d3b0800309817d3a94b"
+    },
+    "cli_0024.txt": {
+      "bytes": 1247,
+      "sha256": "7343e78b10b8021d4a4f0a748f4cdf6afbbd414c3c786dcfde5cb235f3aa8308"
+    },
+    "cli_0186.txt": {
+      "bytes": 1247,
+      "sha256": "9c3aa5455cb90f0213ad35ac739bf68e66b3727f9d0dc18817acdd7416241afd"
+    },
+    "cli_0092.txt": {
+      "bytes": 1247,
+      "sha256": "4bdf1b0704603e2f25fffa6438050f16f24c0bf1858b2772e0d48970f2b4a06a"
+    },
+    "cli_0093.txt": {
+      "bytes": 2597,
+      "sha256": "37a5aea450b48ebee64308b7627c80a4ae4fa2c0db59a6bc489ee08f0a593a58"
+    },
+    "cli_0166.txt": {
+      "bytes": 1247,
+      "sha256": "a959e0d18d6d7c4147af709379279a401f0b71d5c7c06be9444bb837a58bed1f"
+    },
+    "cli_0100.txt": {
+      "bytes": 1247,
+      "sha256": "3844b84c88766b4918ef3a906b4f1f8a66a538c501ae0085aa69a28260b8e0ed"
+    },
+    "cli_0158.txt": {
+      "bytes": 1247,
+      "sha256": "72cd557b18ef718705fed32ee07794ec25c1c4dee0d53b09602991bcb6391643"
+    },
+    "cli_0087.txt": {
+      "bytes": 2597,
+      "sha256": "92b9454201d2a2bf0ec8d08098f4cdec699a31c25144f21f0c9cfcb4e30c53a6"
+    },
+    "cli_0066.txt": {
+      "bytes": 1247,
+      "sha256": "261175db245d1d1442cb7c3f791abb513160b0a24178b1bd2b67f9dc76c27140"
+    },
+    "cli_0083.txt": {
+      "bytes": 2597,
+      "sha256": "ad0db112d5221b4e4a5fbac06329df58e42b19947cc0763d91ac52554bc0cbf8"
+    },
+    "cli_0174.txt": {
+      "bytes": 1247,
+      "sha256": "ce1ccb7a2d82ef8df2771fcc9e21bec6068ad4128bc2274dd191e451a1f05f02"
+    },
+    "cli_0219.txt": {
+      "bytes": 2597,
+      "sha256": "9574ed9c5c74f48c8543f7d0a70e9d0d3b58974c738d6b2e4068e94646f73ab9"
+    },
+    "cli_0187.txt": {
+      "bytes": 2597,
+      "sha256": "09d59fad47cb0a7d462df719f5c48a9efc0e01702db90c3388546dbe856dc68e"
+    },
+    "cli_0212.txt": {
+      "bytes": 1247,
+      "sha256": "8823a9ff485e3f778e019db5a79a448bd538dd9da9c5b5f2049ff7dafad25b2d"
+    },
+    "cli_0019.txt": {
+      "bytes": 2597,
+      "sha256": "16e8822815595d8c6a6684bec9a621d368ea8a9c75eaa5a18b1a3a5ca3ac4597"
+    },
+    "cli_0091.txt": {
+      "bytes": 2597,
+      "sha256": "dd54d45c2550b66e967c0147b1bf04398f405421d2bd261701af8ea6042e042a"
+    },
+    "cli_0079.txt": {
+      "bytes": 2597,
+      "sha256": "3db9955387130eddacbea4c8dc793284c9f45647e156e5b685f40657d7c9b154"
+    },
+    "cli_0210.txt": {
+      "bytes": 1247,
+      "sha256": "e1b9ad5d4681b60847bf981e6094f542fa30cbd0ef51a7ceea7e2ee30f90b0d7"
+    },
+    "cli_0150.txt": {
+      "bytes": 1247,
+      "sha256": "8ea893eee7a718ccec42a05828baeeeacd7e0a3f1e0f4e95e29f7abb7c14d06c"
+    },
+    "cli_0153.txt": {
+      "bytes": 2597,
+      "sha256": "3b3b5159e5e943e1d570a4a09abad907ed789217ee2a8cd751753fd62adc98f4"
+    },
+    "cli_0085.txt": {
+      "bytes": 2597,
+      "sha256": "ff7e94f6cef2397b878f9fe3528c4f94acf848925d8890c25deb6ed136d1f1dd"
+    },
+    "cli_0044.txt": {
+      "bytes": 1247,
+      "sha256": "2c2140a0d55e5806216b1c789fc8d7c54766e2e27938b2cad416ce31ea5853bd"
+    },
+    "cli_0125.txt": {
+      "bytes": 2597,
+      "sha256": "27f29e3539ce41775480879dda2670b8f147d580fb90a62a67afe712511063ec"
+    },
+    "cli_0180.txt": {
+      "bytes": 1247,
+      "sha256": "b5805042bff50b31684de7d4f6e8eb0ecdfea1c83da0709f12d4eed35e48eb3e"
+    },
+    "cli_0107.txt": {
+      "bytes": 2597,
+      "sha256": "7e9d363af5aed3b47ed1f3d4f043f2da42ba62df35aff017e27d08e18bc47f9f"
+    },
+    "cli_0176.txt": {
+      "bytes": 1247,
+      "sha256": "9c465ae2a3e39593b0d45f176dce164c74a769547fcb0135fcb3069879a55155"
+    },
+    "cli_0181.txt": {
+      "bytes": 2597,
+      "sha256": "a838511b7ed116733adec38feba9b1268d32e6b6158eab40f512c6485026d522"
+    },
+    "cli_0208.txt": {
+      "bytes": 1247,
+      "sha256": "123db4c3eaedf5f849228db5f0e52d57595701de10e63bf766f5ebd10f28ffe7"
+    },
+    "cli_0069.txt": {
+      "bytes": 2597,
+      "sha256": "9c9a4113ff6b798429efc17efb698d653cbaf9f518327169b138b398dd747c8e"
+    },
+    "cli_0038.txt": {
+      "bytes": 1247,
+      "sha256": "5ea19ac9051b8d24855d748f89eb65b84c704d04b6372add7fb6419d173edbaf"
+    },
+    "cli_0138.txt": {
+      "bytes": 1247,
+      "sha256": "ff5464fafb1dc9b352df307fa79722eccb4fda37e9d038627fbdca84062c7ba7"
+    },
+    "cli_0132.txt": {
+      "bytes": 1247,
+      "sha256": "30f217c7de3799430fa97c671764aad71e3446093aad5e9ae4678df898592271"
+    },
+    "cli_0168.txt": {
+      "bytes": 1247,
+      "sha256": "81b3d16a1878236cb9dd7a760bb72a55dd38730ac2594340a3d66c61bd429f4c"
+    },
+    "cli_0073.txt": {
+      "bytes": 2597,
+      "sha256": "ee13c27fb3a95855cc82b3fdf68c11df20fdd4626085a49dc8df7ac72e3a03fd"
+    },
+    "cli_0152.txt": {
+      "bytes": 1247,
+      "sha256": "4310744b4e36a817004bbc69674d3477430f572d4db756c236fc7ff995ca52ca"
+    },
+    "cli_0202.txt": {
+      "bytes": 1247,
+      "sha256": "8b27cabf9245afa59047aa6a3f959c841b517278a1572ed6b41a1eb110e55289"
+    },
+    "cli_0053.txt": {
+      "bytes": 2597,
+      "sha256": "71e8b9654a7338749390821e70bd855d4cb8b0e79838375b2a4d9bb6a3262752"
+    },
+    "cli_0018.txt": {
+      "bytes": 1247,
+      "sha256": "68a16445fb506e0de16b61ad394b874de6baa81aa70ab5bf8c3bedc4c8cdb3ca"
+    },
+    "cli_0205.txt": {
+      "bytes": 2597,
+      "sha256": "7c4d403351825dfa3d564177f2c5ac69469baee4e3f12aedaa4c942ea9222381"
+    },
+    "cli_0075.txt": {
+      "bytes": 2597,
+      "sha256": "909434d13348a2fc527c6d7321b63f6fabd3b0abf2281e8076edf0213ec2415d"
+    },
+    "cli_0120.txt": {
+      "bytes": 1247,
+      "sha256": "63b3ef8688865fd9fd0c8672f33fb16a0939e21153aa74a0cfc28242a6b4b25d"
+    },
+    "cli_0055.txt": {
+      "bytes": 2597,
+      "sha256": "9bd44a8ed9b4b9b5e279ae853405bf407936be9e9398c8f64f7e00c4878e62c2"
+    },
+    "cli_0222.txt": {
+      "bytes": 1247,
+      "sha256": "ae1a89b42f315763fcb34db03628a32789a136005de9a700e19ae7ad7e49e823"
+    },
+    "cli_0217.txt": {
+      "bytes": 2597,
+      "sha256": "8dba65838818c1255e88b5095b777fcf20817e28e192761699712bc28e423ca5"
+    },
+    "cli_0025.txt": {
+      "bytes": 2597,
+      "sha256": "23474497110d5a6649e2930d51d49f565ca99690991022d756975f758fcab7bf"
+    },
+    "cli_0191.txt": {
+      "bytes": 2597,
+      "sha256": "c14cd8770e714246af1c8342ebb6a410fd207073e4452a1b65a5cdd2cc9b0e64"
+    },
+    "cli_0058.txt": {
+      "bytes": 1247,
+      "sha256": "6bf2dae96074f86438aa626d0738dfc6b9af8d4dc01995914fd2efde6068284b"
+    },
+    "cli_0155.txt": {
+      "bytes": 2597,
+      "sha256": "42d59d9ec8bbe631ddc9c42533b3ca1f4879fab312698b6e4c8ba5a32f3628f3"
+    },
+    "cli_0167.txt": {
+      "bytes": 2597,
+      "sha256": "b003cc5eeeeca7b9d98774e76483e18bf7f23e84b6880f822bf9bbab6bdff2da"
+    },
+    "stm32_readback.bin": {
+      "bytes": 34156,
+      "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+    },
+    "cli_0052.txt": {
+      "bytes": 1247,
+      "sha256": "d2f0269ec34db38ba0da2e1287b7efb097d7ad29d89ec959f84fea8d37819317"
+    },
+    "cli_0102.txt": {
+      "bytes": 1247,
+      "sha256": "d47599a907683e9640772d2a7263344fdd8ab10842c6b0ed7b966f0350176389"
+    },
+    "cli_0005.txt": {
+      "bytes": 2597,
+      "sha256": "68531382b0b0fa21f3a0e5ce46169309f3a6632e62905c7acb0a906b274415aa"
+    },
+    "cli_0072.txt": {
+      "bytes": 1247,
+      "sha256": "814276717372801dca43b6759480a70895a0588d2dc7a2d4898025644e38be59"
+    },
+    "cli_0081.txt": {
+      "bytes": 2597,
+      "sha256": "af316df988e78f35e551844ee91fda13e86b81397188b83e77ed813937c724b9"
+    },
+    "cli_0140.txt": {
+      "bytes": 1247,
+      "sha256": "3d55554bd2a3d813fcf7abbffc965e30965593506254111f5b549c1527dd9e91"
+    },
+    "cli_0059.txt": {
+      "bytes": 2597,
+      "sha256": "2d6fc3ff979a59d4fc1a1551f5d7d8cc47d0d3baf96063ff899225f08575ac52"
+    },
+    "cli_0020.txt": {
+      "bytes": 1247,
+      "sha256": "a23f88474e6b5dc8b2e68c58310a6d08fd7c1c80fb35144da7865cf765bae806"
+    },
+    "cli_0096.txt": {
+      "bytes": 1247,
+      "sha256": "cf82f3a72db08c8dc9b31bb964951a23b9d2125ebc8ebd79bf4cc8e2b74ea778"
+    },
+    "cli_0182.txt": {
+      "bytes": 1247,
+      "sha256": "22526a0e318ef5f0f77ce248d4f9221a25dbcf9bd47a3173de51413a0fff718a"
+    },
+    "cli_0121.txt": {
+      "bytes": 2597,
+      "sha256": "8baf3072d89788d6abd8883940c96d72478a7fc6cd9b0b4a84de3192aa77012d"
+    },
+    "cli_0045.txt": {
+      "bytes": 2597,
+      "sha256": "ded2682bcfbcf4932874c9eab3e504cb39f2b90292f67d16fa953bd7e2cb32ce"
+    },
+    "cli_0074.txt": {
+      "bytes": 1247,
+      "sha256": "c8eea00030d346cb85110fc7259389fcc9a464c7adcd3d59aece10e972ae21e9"
+    },
+    "cli_0188.txt": {
+      "bytes": 1247,
+      "sha256": "ae988141272610af7eee1d1035fca517c32f89087f208e6305a870841d9725bc"
+    },
+    "cli_0204.txt": {
+      "bytes": 1247,
+      "sha256": "40baef438c70824fd39e3671aac5c3e81b98276f96a384ded844e3f9a66d046e"
+    },
+    "cli_0149.txt": {
+      "bytes": 2597,
+      "sha256": "025d888d939ad12590706deb9a3aa28cbe91dd9b09fcc95611a8c4cee0a85099"
+    },
+    "cli_0032.txt": {
+      "bytes": 1247,
+      "sha256": "f0d6ee6c1f019d5317412e4a6683c15d987546f7f13c29faa13340be79dc6b43"
+    },
+    "cli_0197.txt": {
+      "bytes": 2597,
+      "sha256": "7b5de97d95043dbdda5bd4537c440fd885afb1e96abacdb147320645ebb3df94"
+    },
+    "cli_0209.txt": {
+      "bytes": 2597,
+      "sha256": "f97a0f05fabfd92ac5318fd18719cba575cb5ecef6126a60979bd4544d2b25b9"
+    },
+    "cli_0104.txt": {
+      "bytes": 1247,
+      "sha256": "c67aef41bc2b694b2cea4caa5e00aaaad117993fe0d56a121c01098d3e4ee511"
+    },
+    "cli_0113.txt": {
+      "bytes": 2597,
+      "sha256": "6e4df1560ae327552e1cc83273e0a24571c0a9540ae223d4c2c04defea612c6f"
+    },
+    "cli_0198.txt": {
+      "bytes": 1247,
+      "sha256": "cb3c8f3128cd2adfce0736ea9fb74d50ac374c1372631cb162bb39718489e829"
+    },
+    "cli_0063.txt": {
+      "bytes": 2597,
+      "sha256": "52ed6b0d9a66f5f77186305e488a50f2a2433163f53a587db79e512325955506"
+    },
+    "cli_0046.txt": {
+      "bytes": 1247,
+      "sha256": "5ae74ffceb08196e016861ebe29b3fcb91a75cf46ea7b518cb3530b6108483a5"
+    },
+    "cli_0165.txt": {
+      "bytes": 2597,
+      "sha256": "ad70abca2d87f9acfc515ed1649e323dfd645381603416a662097ba5eb1eee84"
+    },
+    "cli_0154.txt": {
+      "bytes": 1247,
+      "sha256": "2261fda27d25880bddbcd1268863f30e6ac0c3119467a378ff5c26fa8db94eca"
+    },
+    "cli_0076.txt": {
+      "bytes": 1247,
+      "sha256": "f56305dd436b17d4d4396fb3e76fb0cbdc2b75ddd6d6ddcfc8e2503e4cacbdc4"
+    },
+    "cli_0199.txt": {
+      "bytes": 2597,
+      "sha256": "9b34df23c201b1468c8d25acf70008b6c8de094fc49c2bc3bb01f1e29a0aff00"
+    },
+    "cli_0144.txt": {
+      "bytes": 1247,
+      "sha256": "fc1f56f20bb371147c37c3e9afa0137eb88d4edcda66cf4b73078afd44396f3f"
+    },
+    "cli_0000.txt": {
+      "bytes": 1564,
+      "sha256": "51d4c9317cb5419387316157aecd2ae7a8f5f7d0d8871295a80fc1ace95b366c"
+    },
+    "cli_0135.txt": {
+      "bytes": 2597,
+      "sha256": "0fb427ddb3c64e2012f8afdc7133f3e1a1b1a8419ed96ae228e49a1e4c2a0295"
+    },
+    "cli_0070.txt": {
+      "bytes": 1247,
+      "sha256": "efcb690f7dae5a2ae0e4bf3f12f4d6eea651698ee5649940e9c745fcd6f145d0"
+    },
+    "cli_0050.txt": {
+      "bytes": 1247,
+      "sha256": "0fb590bfc041ca4ed985bd6539103c097e78de4a8ba21574c200da5cf9a89596"
+    },
+    "cli_0160.txt": {
+      "bytes": 1247,
+      "sha256": "8896fded2334fdf67650bd38cc2ca8aa56388cd80c065f882cc5b0e8480b46c7"
+    },
+    "cli_0195.txt": {
+      "bytes": 2597,
+      "sha256": "04b7930f92039f5a96016b1600f3619b2824b82949e369e1c13d2ea7f443083e"
+    },
+    "cli_0159.txt": {
+      "bytes": 2597,
+      "sha256": "b285ffa22640b33aa5b25966387a3236e560cbc684cee0a15b0826737d50bd13"
+    },
+    "cli_0169.txt": {
+      "bytes": 2597,
+      "sha256": "cda1ea38a4bfc3953b7dff0c1d0c8be3929c857df36557cca7d2d6112f3822bb"
+    },
+    "cli_0030.txt": {
+      "bytes": 1247,
+      "sha256": "5f94cd5b4343bbf59445fc022f292567ba059a5bcd448c2c8ed56fc9893e4813"
+    },
+    "cli_0124.txt": {
+      "bytes": 1247,
+      "sha256": "b33c8d0dcc06f2e09ebf12011283d8c77676a3210446cceee50de8c8ed16db4f"
+    },
+    "cli_0034.txt": {
+      "bytes": 1247,
+      "sha256": "23ec4e90cf9b25538272faafd65c9fc581fd6221917ffebd6e42fb19e7e405c4"
+    },
+    "cli_0060.txt": {
+      "bytes": 1247,
+      "sha256": "4b8e0fe6c0277575fb867d96f8f929c37b993a02f3288713bc8de489915abd87"
+    },
+    "cli_0164.txt": {
+      "bytes": 1247,
+      "sha256": "61ef155ea4a55b2abd534dfe3b3c672c6b67ed8c2d2a2fd0ee26aa35c1757d88"
+    },
+    "cli_0143.txt": {
+      "bytes": 2597,
+      "sha256": "21d051f8b872e8cfa5371f001d7335fba948ac23a27a3cdcee0a5056c3ef73a7"
+    },
+    "cli_0178.txt": {
+      "bytes": 1247,
+      "sha256": "bfe7e79e75bc22ab217b5678cc39c8837c63217519c035517e2924b8b381ce22"
+    },
+    "cli_0041.txt": {
+      "bytes": 2597,
+      "sha256": "aeb423d6b7cbe954754d7fefc3257432a8575eec1aa4f8034bbfc71f593c8e7b"
+    },
+    "cli_0129.txt": {
+      "bytes": 2597,
+      "sha256": "8ce0306faf81d1ef726f5efdfaf062ebd4c6faaae032fbb71022e40ba02b80c3"
+    },
+    "cli_0117.txt": {
+      "bytes": 2597,
+      "sha256": "ef6a13678b4ae4eccf5e17b53e93eb5f54161935b645dde8451a949c01e86094"
+    },
+    "cli_0109.txt": {
+      "bytes": 2597,
+      "sha256": "f940b96627a7c2df64ffb6baec2e1cae1d141a228cf357d6f1334148f359a2b1"
+    },
+    "cli_0146.txt": {
+      "bytes": 1247,
+      "sha256": "6bc175c4632a1f424ed1caec1de1097df5914d0b5663acd28d09dadd5a934e86"
+    },
+    "cli_0119.txt": {
+      "bytes": 2597,
+      "sha256": "a8e111676d500b13b3d83b46933a7c72a1b805edafa168816267928dad340093"
+    },
+    "cli_0112.txt": {
+      "bytes": 1247,
+      "sha256": "b9fa1ff03125f9f05ba7862f540e62b459fe05d7c1648d0c2b449e9cb8586c23"
+    },
+    "cli_0011.txt": {
+      "bytes": 2597,
+      "sha256": "67d8e15f74f95df5ff3726696ecdb696fd4dad25230ffe29d62577df9e2f0935"
+    },
+    "cli_0137.txt": {
+      "bytes": 2597,
+      "sha256": "82e90d79abe3c4ae5a5cebca5b7b4265c64a80f713c57800b8fdc4671589004e"
+    },
+    "cli_0002.txt": {
+      "bytes": 1247,
+      "sha256": "918c940fa414a594db1dc3c449c20d31212b782de464f43066e34ea01dab6cd3"
+    },
+    "cli_0189.txt": {
+      "bytes": 2597,
+      "sha256": "6c50c24747884da6072dd28b5e95d288248bb2bcb2b0581df7bf684d4c51b222"
+    },
+    "cli_0065.txt": {
+      "bytes": 2597,
+      "sha256": "0c29e8f6dbdfba3a56b1afdcd0d9d1257af02782f5f711be5ae0b9e98b999f6d"
+    },
+    "cli_0105.txt": {
+      "bytes": 2597,
+      "sha256": "1adc38eafa13bea53db55b0c3aa894d2238f289c35dc735f03b4af4b49359a68"
+    },
+    "cli_0184.txt": {
+      "bytes": 1247,
+      "sha256": "3b0e46e6200e825a64dfc6574180e48f4d252a824a8a6969e40e6a4eaf519f14"
+    },
+    "cli_0061.txt": {
+      "bytes": 2597,
+      "sha256": "3377266e9937aa24a6c569573777c772700dc0393cf354700104a3ae23a0cec6"
+    },
+    "cli_0099.txt": {
+      "bytes": 2597,
+      "sha256": "4c89d924338afea6fab9427698f51ad3f746c63938ada3d2a4fc16a43652a9a1"
+    },
+    "cli_0123.txt": {
+      "bytes": 2597,
+      "sha256": "1df50711f3fe984a994f868e58670bf517f0ba6d073b18d78f625e756a100619"
+    },
+    "cli_0010.txt": {
+      "bytes": 1247,
+      "sha256": "6313c4f5d7280c3ab708fc371841616ae31080cde1b4a5deed2e6a950a2c28d0"
+    },
+    "cli_0098.txt": {
+      "bytes": 1247,
+      "sha256": "dd33f5c512bae00f999f975bb506252c3eba01da5fb8f80e0b730b39c6d12d5f"
+    },
+    "cli_0223.txt": {
+      "bytes": 2597,
+      "sha256": "95c5248e235816cc6fc7c0b4879250f2cc12c4841139ef9f2808c7edcb7de321"
+    },
+    "cli_0151.txt": {
+      "bytes": 2597,
+      "sha256": "19bfd8f0b47216d69536a56932d3bb69106308a2409bd80efdc36c6cbdf908f3"
+    },
+    "cli_0084.txt": {
+      "bytes": 1247,
+      "sha256": "b7584b7912131d4cfecf0f404be2ea731262fcc327b2b28d307339eed563699b"
+    },
+    "cli_0213.txt": {
+      "bytes": 2597,
+      "sha256": "4511dc38fc095ed7d8db678179fcb91fdcee3869dc50232d3cc75e6a21546b70"
+    },
+    "cli_0148.txt": {
+      "bytes": 1247,
+      "sha256": "b0cc4e39f285c9f2f3a64611216aae68de7787c80c509732e549c625fb9d9188"
+    },
+    "cli_0161.txt": {
+      "bytes": 2597,
+      "sha256": "f932d27c3d9c3f2cadd3d4ceaa05af0b6d871200be010eadae5ad3d3052dbcb8"
+    },
+    "cli_0201.txt": {
+      "bytes": 2597,
+      "sha256": "0917389b43d5c0b82ebbeedccfeec4bbefb223b0f2e031447ab628acc08ab6fa"
+    },
+    "cli_0026.txt": {
+      "bytes": 1247,
+      "sha256": "9debd9f43a45ea3a381b7c5c4acef7c1a799be7b5a719214bf62bdd11d8ef4f5"
+    },
+    "cli_0130.txt": {
+      "bytes": 1247,
+      "sha256": "5cbf00c4bda09d68fcbfc75a391c767cecf7d15e14a73735326d7c880bd8dbc2"
+    },
+    "cli_0185.txt": {
+      "bytes": 2597,
+      "sha256": "e9b9d0cbce24a49b4caf2f815575d8b67304b224e54dedb6e760e2dfe6bf0057"
+    },
+    "cli_0095.txt": {
+      "bytes": 2597,
+      "sha256": "0c8f6781dcc89a803bb72f4cdf8ae3b1a6884e2edad90531db01d3bce3c22283"
+    },
+    "cli_0147.txt": {
+      "bytes": 2597,
+      "sha256": "b2a70802a926326d55e01a8439ff6d105b936c09cf78abb644c80aa09eefbaf5"
+    },
+    "cli_0035.txt": {
+      "bytes": 2597,
+      "sha256": "6deb767634f66cdaa44bd3f2ae94e0cea5e1db37207fde24ab875feb91f19281"
+    },
+    "cli_0103.txt": {
+      "bytes": 2597,
+      "sha256": "5939c45ddb73945350d0b4bd35dec836698026ead78bb8bd9a0ab58034ab0e8e"
+    },
+    "cli_0114.txt": {
+      "bytes": 1247,
+      "sha256": "b371642f526ff9ec65a91c2e753feefd9756da33ed12376b28db719ffec60217"
+    },
+    "cli_0090.txt": {
+      "bytes": 1247,
+      "sha256": "6b3829c17251ed8998eea1da4eee710d9fd6d0486c35b2b11a6e0fe9e70a7db6"
+    },
+    "cli_0082.txt": {
+      "bytes": 1247,
+      "sha256": "78863efc5fc5b8b023718f2882b8ce543989fc6750b42cc138a883549a54306e"
+    },
+    "cli_0172.txt": {
+      "bytes": 1247,
+      "sha256": "25f81d298a899c18d804cba9dae4dd3e757ed9c114540ab8ac59bc626e646cb3"
+    },
+    "cli_0023.txt": {
+      "bytes": 2597,
+      "sha256": "f8c5a7056933f77e5fb6d2950e9c35633e8edc67fc259d50225fe2259a5dfdd1"
+    },
+    "cli_0115.txt": {
+      "bytes": 2597,
+      "sha256": "e44425bc81779e3fbeb1c0c01ab97c9c4cba95d3d380f29f6e48d5067ba5e5c8"
+    },
+    "cli_0049.txt": {
+      "bytes": 2597,
+      "sha256": "456f2d60d6b4c3341ece3f9a185610853bc0089b08e5da72c1014c91f6b60add"
+    },
+    "cli_0056.txt": {
+      "bytes": 1247,
+      "sha256": "2a82834eee57b0091f4a8fb5e7c1ba07826906b06db719235539f44ac4de48f4"
+    },
+    "cli_0013.txt": {
+      "bytes": 2597,
+      "sha256": "4258aa4a23430d0fde119a0a3bde9c211b7f3d28a4a1718ecb58dd614f91cf2e"
+    },
+    "cli_0106.txt": {
+      "bytes": 1247,
+      "sha256": "cc023682bb18e6d6169a5449d56e723357b138e258351c93e4dc4860f232363f"
+    },
+    "cli_0139.txt": {
+      "bytes": 2597,
+      "sha256": "79bbb7bdabfae06283d2acf4464fe106bad9f24f738a230633f1dd303c31c5b9"
+    },
+    "cli_0211.txt": {
+      "bytes": 2597,
+      "sha256": "2a58f03677c99b6b2fce56ae2024c8329715c9a1a5fdcd60861610a4f60cfece"
+    },
+    "cli_0068.txt": {
+      "bytes": 1247,
+      "sha256": "a424aa895b6f26c730a7b5e8f856f3ceb1207ba4b76d8ad8c689c2f1c0e8c6b4"
+    },
+    "cli_0145.txt": {
+      "bytes": 2597,
+      "sha256": "36166e35103eff4873a09e8bb7b730c4b9646549ba3dcab9d4a93414c9146678"
+    },
+    "cli_0008.txt": {
+      "bytes": 1247,
+      "sha256": "2406ea70b3bc40285acd871af30dc8e31dce43d1b8c3ccd523f114c532b33908"
+    },
+    "cli_0033.txt": {
+      "bytes": 2597,
+      "sha256": "5102b1c126ae557fec444fb44f649c6bbd83d6d49cf338e34b1ceebaae0e2e33"
+    },
+    "cli_0116.txt": {
+      "bytes": 1247,
+      "sha256": "9e8ab5baa1126b5b3b757d2975b0516f8c5e36eb83401460fa138009cd136a71"
+    },
+    "cli_0156.txt": {
+      "bytes": 1247,
+      "sha256": "834781fca85fb7483c0a1b42ad50cf862d782a41e2e5e2457f6d66b5c8559d14"
+    },
+    "cli_0128.txt": {
+      "bytes": 1247,
+      "sha256": "ad63e8f731f72e5833ed3b18de978c864fff2f178142741c4c53f2093e4d62fe"
+    },
+    "cli_0048.txt": {
+      "bytes": 1247,
+      "sha256": "49e2f08a7c0f0ee49d991f62d9042f11f44da524cff76bddec1748df5848f64e"
+    },
+    "cli_0163.txt": {
+      "bytes": 2597,
+      "sha256": "a6109ecc19fc93c6457275774d71bf50b29b858072728570fb7fb472d994ad37"
+    },
+    "cli_0031.txt": {
+      "bytes": 2597,
+      "sha256": "453bbb3ad6f5d94a71a9a48347b9ac1a67e995010d64b235f42dcd9955edb2d5"
+    },
+    "cli_0193.txt": {
+      "bytes": 2597,
+      "sha256": "f50dd3686f83fd1171f6663d75aaa014f5570af7af2400654cb9354b096b5622"
+    },
+    "cli_0221.txt": {
+      "bytes": 2597,
+      "sha256": "2bae19f3328bb63aa069c248909a8c7e81eaaef20b4e9e09699c3bd41c86d994"
+    },
+    "cli_0216.txt": {
+      "bytes": 1247,
+      "sha256": "8ab06a4f985d3b9e06c4284024e2375c05a88cbd9b7c683d99e6657baf4b9d92"
+    },
+    "cli_0039.txt": {
+      "bytes": 2597,
+      "sha256": "4c1e27d2006ab9fdaadd197223e17587f8fc8bfd237e2dc82095d39a752258a3"
+    },
+    "cli_0133.txt": {
+      "bytes": 2597,
+      "sha256": "2fc95918e35c0c898950b652280c0dbc60a165572ca472011988245b6e5633af"
+    },
+    "cli_0071.txt": {
+      "bytes": 2597,
+      "sha256": "8b7c09aeda6a0047a9cc06a3787bd468a0204324369b2045bcb3235f231aabf9"
+    },
+    "cli_0043.txt": {
+      "bytes": 2597,
+      "sha256": "13249291251eb73cc555fd67095a45f72d0a5f63dda7a7b46096c1f04f976833"
+    },
+    "cli_0179.txt": {
+      "bytes": 2597,
+      "sha256": "fdcf3402ef95a2397b80354ab448bc730a3255a3a699255ab81f78c7d6e26e7e"
+    },
+    "cli_0196.txt": {
+      "bytes": 1247,
+      "sha256": "214c922ecf384201ef6208b961c4d5efbe6a4957c31438b26f1689b155526b9e"
+    },
+    "cli_0170.txt": {
+      "bytes": 1247,
+      "sha256": "3a5eb5ddba3ee568c591c13f2e941944b8917b21b153b4350787f660f02b054c"
+    },
+    "cli_0054.txt": {
+      "bytes": 1247,
+      "sha256": "4bff5da7b8474893743656e86c2ff0fd7b41091bee96222593692d03ba291600"
+    },
+    "cli_0012.txt": {
+      "bytes": 1247,
+      "sha256": "f9b77f5dfe9c095e68915591719afad7b660b4bcd436de9f9dc21e0360509346"
+    },
+    "cli_0200.txt": {
+      "bytes": 1247,
+      "sha256": "3d7be8d8b815f8dfa8a68c0b27be3e0c3914cb59a743f443f11bf6b3e51857f5"
+    },
+    "cli_0203.txt": {
+      "bytes": 2597,
+      "sha256": "f6363b933fca77995750250c8bb51eae0e02772f8c3587dac7d723680a05286e"
+    },
+    "cli_0183.txt": {
+      "bytes": 2597,
+      "sha256": "97c37048282d4360f5748dad612645530a61ade07e5dc79b20998737ea2cdf79"
+    },
+    "cli_0142.txt": {
+      "bytes": 1247,
+      "sha256": "04a0bdd6471fc9ad074a311b5d184c9e9a94c6717333a5d88b10f550e753f620"
+    },
+    "cli_0127.txt": {
+      "bytes": 2597,
+      "sha256": "461625e2d76e72a72ee4fb9512a6f60b8a203a03ee801645889ae9d9c2273fbe"
+    },
+    "cli_0021.txt": {
+      "bytes": 2597,
+      "sha256": "9f6f4cc3774f03e8eb9e7b1547c6b080120511052aacef815967aff14f4bee70"
+    },
+    "cli_0111.txt": {
+      "bytes": 2597,
+      "sha256": "c240bd59a37ed7e9a7e2753a3dc7cf7b45c13408e66f75183ea1c9637877764e"
+    },
+    "cli_0190.txt": {
+      "bytes": 1247,
+      "sha256": "f79906d07230d9bddd15861cb6a4e31107768e478418f64af36c02a7ad85d977"
+    },
+    "cli_0009.txt": {
+      "bytes": 2597,
+      "sha256": "58cdd3d11a010f3cf0ffc51370785a11d5f48f4326585c5abf07674ad84f5a11"
+    },
+    "cli_0078.txt": {
+      "bytes": 1247,
+      "sha256": "82594e0342d94c53a09bc79fd90b8abee9135cde671d5146e1a4a08a33aa518f"
+    },
+    "cli_0214.txt": {
+      "bytes": 1247,
+      "sha256": "5ac550610bba0875bf5942a9c393ef42c29ae9a183c0fadf189859d0af533f12"
+    },
+    "cli_0064.txt": {
+      "bytes": 1247,
+      "sha256": "8715d7d4fed484d57c0f99a58887cd673ab3ee003fcbe6ee4fd3b7d36649a26e"
+    },
+    "cli_0028.txt": {
+      "bytes": 1247,
+      "sha256": "cbe762b7c5d0e75d0a7a178bf1e1de842438a28c45f242237f14aacca4a197c6"
+    },
+    "cli_0086.txt": {
+      "bytes": 1247,
+      "sha256": "4a17a2d14954ce58446a97f784383e4d5b03f70215a4cd99477cc623c99d3232"
+    },
+    "cli_0080.txt": {
+      "bytes": 1247,
+      "sha256": "9888a4cd5c15dc4f8456950b8c5639882b086a09ab85f005171f55e207badb82"
+    },
+    "cli_0215.txt": {
+      "bytes": 2597,
+      "sha256": "1ea6c12834dc0476edfb959fb59bbc3713b5207284535398c7acb4bf6d10c5f7"
+    },
+    "cli_0040.txt": {
+      "bytes": 1247,
+      "sha256": "ea2770faab7be87ecf57ba7ad7518be3f920a4a4b5b7ba64ede9df08c69c4c6f"
+    },
+    "cli_0171.txt": {
+      "bytes": 2597,
+      "sha256": "ccad8c7ca0a4ed8f2b3f8dedc5ae7681bf2764ec0f380f1cc85d7ce30269ff39"
+    },
+    "cli_0173.txt": {
+      "bytes": 2597,
+      "sha256": "8052ec5b8b236a977c5b7ce0b4c84715512ff15fdd2112e4e387d91a7e3bd823"
+    },
+    "cli_0141.txt": {
+      "bytes": 2597,
+      "sha256": "26db6296c73fc1db63e57c6d5eed2869929ca9b48ab78a0b9479282c2aed2182"
+    },
+    "cli_0003.txt": {
+      "bytes": 2597,
+      "sha256": "af6982ab47f0b380b092eea0166695c199d051fb28579406cc8221927be5fbf9"
+    },
+    "cli_0218.txt": {
+      "bytes": 1247,
+      "sha256": "0514bf6c685dc2aa06e56edea12443c3eb8274bc5671a39f3feb604b765465e6"
+    },
+    "cli_0108.txt": {
+      "bytes": 1247,
+      "sha256": "1cfe6dad9c87930a982d065f806fc1ac55c9f10875a5fb78cdc5c390efb7d902"
+    },
+    "cli_0136.txt": {
+      "bytes": 1247,
+      "sha256": "d5b57f6bd9b3dbe061b55bd0a2c8b0b99b3f2cb22d6794ed37c563e993fde339"
+    },
+    "cli_0207.txt": {
+      "bytes": 2597,
+      "sha256": "1735308d92f3d6615d136b8f95246080f0f3753ede59e64702c9f0cfc02f62f0"
+    },
+    "cli_0194.txt": {
+      "bytes": 1247,
+      "sha256": "3232c805cff7ba345bd4b9861bca8465990b3f012a8fe5d93760aac2f379248c"
+    },
+    "cli_0094.txt": {
+      "bytes": 1247,
+      "sha256": "6af8b168704ac980cf62e9982fcc1e0fcdad2e33e235ca2d8d56c50967609088"
+    },
+    "cli_0029.txt": {
+      "bytes": 2597,
+      "sha256": "9bd02ccf180b39eb4b26d6b5c5fa823db9b8bd487ba32899253f85ed8853a5af"
+    },
+    "cli_0037.txt": {
+      "bytes": 2597,
+      "sha256": "85bf87f948c7aaf32f2f7f8aeb55a79230cd6a35aa8056a78da316427aa1d9cc"
+    },
+    "cli_0016.txt": {
+      "bytes": 1247,
+      "sha256": "7999c74cf105018d6b8ddbea730051e697a3799a582638d7a0132183d2598d23"
+    },
+    "cli_0007.txt": {
+      "bytes": 2597,
+      "sha256": "18fb456711821229f3f7dfb245e63804a2f67601c2f220f065e5fb86a0ac28bd"
+    },
+    "cli_0177.txt": {
+      "bytes": 2597,
+      "sha256": "d3145922dc5a6428c75e77ce7a5902889802f431b6cbc6a042aa053095ac7c87"
+    },
+    "cli_0122.txt": {
+      "bytes": 1247,
+      "sha256": "4b6a364a19887c655edd58fb117afe4d28fe4f5bfb4afb77c3c950125300964e"
+    },
+    "cli_0036.txt": {
+      "bytes": 1247,
+      "sha256": "a584ab18f87cd52c9af344fbfb518d660de1c09a291eee796a915ddee3332b7f"
+    },
+    "cli_0089.txt": {
+      "bytes": 2597,
+      "sha256": "f458a7219637376cf3a280410df37748868dde7e91c6caeabbbab949d5364514"
+    },
+    "cli_0118.txt": {
+      "bytes": 1247,
+      "sha256": "d78e391fd031718ede75ce71fede40514eaeb7a972b808b0f134d46f7135f156"
+    },
+    "cli_0051.txt": {
+      "bytes": 2597,
+      "sha256": "1476320a05b73b08f08ecca33e7a836a218104ce55a640eda833d00ae9feaabc"
+    },
+    "cli_0088.txt": {
+      "bytes": 1247,
+      "sha256": "f2abe08bad0cbe920830d5f4820569b489509ad1211cb0a6a317e02fce71e8e4"
+    },
+    "snapshots.jsonl": {
+      "bytes": 218859,
+      "sha256": "e4b1f33a7d10859d90fd964fad550ade848645d301524696aa483b460f519e12"
+    },
+    "cli_0110.txt": {
+      "bytes": 1247,
+      "sha256": "deba435eb035ba6556d09c6ca8ff0285b97354a82235861c26ac4101a5e22a5f"
+    },
+    "operator_events.json": {
+      "bytes": 18462,
+      "sha256": "1f5a94fb35d486257b7d3b932a186c5b951add3faabbff364e64b09647a79a4c"
+    },
+    "cli_0062.txt": {
+      "bytes": 1247,
+      "sha256": "c18b0d3b92a187421d5e62beaf62a7178178f1a6f3761f9b110489188d8397c7"
+    },
+    "cli_0067.txt": {
+      "bytes": 2597,
+      "sha256": "ee887a0ea355f9fd1605fe7f2211f0710a02b8673dc709f2f93b96d50d68e126"
+    },
+    "cli_0175.txt": {
+      "bytes": 2597,
+      "sha256": "4d2a73d6ab80800e92208dfabbbec1d546afc3e673bc1113dd9c52951c9c4453"
+    },
+    "cli_0001.txt": {
+      "bytes": 1141,
+      "sha256": "1fde418512f6f28fb17cbc2eea515c5996d19b1259f578f3ecd7fd69576f3799"
+    },
+    "cli_0220.txt": {
+      "bytes": 1247,
+      "sha256": "487efe639ddf95ef76b41484ac775e6d711f70af748008b3c738f7328630e244"
+    },
+    "cli_0017.txt": {
+      "bytes": 2597,
+      "sha256": "c33c6fbd00d9a2772149db0253a92963649d34d123d7a251d53b993c21ad9845"
+    },
+    "cli_0134.txt": {
+      "bytes": 1247,
+      "sha256": "4d6bad6f2b783c75f9b403651549f99e4e21d0ee5e621631cd3ac7b39bfa27f0"
+    },
+    "cli_0101.txt": {
+      "bytes": 2597,
+      "sha256": "222234301b6c6904b982bea0e02b375afc5987db424fe23b8486b4d03964569d"
+    },
+    "cli_0157.txt": {
+      "bytes": 2597,
+      "sha256": "c0c0e25fdd18bc72fd9335699ebceb52c37898f59e661e19af94632b223ba8e8"
+    }
+  },
+  "firmware_identity": {
+    "bytes": 34156,
+    "sha256": "849f71505b561a0295e77b8e787ff938513d9ef29564fc9482f193ca294b66ff"
+  },
+  "limitations": "SWD polling is not a tight STOP latency measurement. Capture termination does not physically stop motors; operator must release Hand/remove VM."
+}

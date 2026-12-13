@@ -37,3 +37,16 @@ build/rf: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_s
 build/rf_sanitize: $(RF_SRC) $(RF)/include/espnow_link.h ../hand/test_idf.c ../hand/idf_shim.h ../hand/build/sdk_stubs
 	mkdir -p build
 	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(RF_INC) $(RF_SRC) -o $@
+
+POLICY_SRC = test_comm_policy.c $(filter-out test_icr.c,$(SRC))
+build/policy: $(POLICY_SRC) test_icr.c ../../firmware/common/icr/icr.h
+	mkdir -p build
+	$(CC) $(FLAGS) $(INC) $(POLICY_SRC) -o $@
+build/policy_san: $(POLICY_SRC) test_icr.c ../../firmware/common/icr/icr.h
+	mkdir -p build
+	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(INC) $(POLICY_SRC) -o $@
+.PHONY: policy policy_sanitize
+policy: build/policy
+	./build/policy
+policy_sanitize: build/policy_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/policy_san

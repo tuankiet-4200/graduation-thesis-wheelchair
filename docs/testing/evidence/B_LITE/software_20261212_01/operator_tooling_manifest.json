@@ -1,0 +1,20 @@
+{
+  "status": "HOST-TESTED; NOT HARDWARE-EXECUTED",
+  "created_utc": "2026-12-12T10:58:35.526266+00:00",
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_01/final_manifest.json",
+    "sha256": "f0196c2d592b2fe0625790e6e405076c6d4372f15b494f35be818654accffcb8"
+  },
+  "tooling_tests": {
+    "path": "docs/testing/evidence/B_LITE/software_20261212_01/host/09_tooling.json",
+    "sha256": "1ae5dfc594b3ace097c8465012123ad841e08960a8acab7fe539d950d4da652d"
+  },
+  "source_sha256": {
+    "tools/b2_policy_retest.py": "632f27d543d87f78fc4f2bee52f88fe43c5b1ccdaca48bf27b0e656c8de870f8",
+    "tests/test_b2_policy_retest.py": "f85d05be069628c3c75a575cf015c2a22c89f17e1082253c4103214e33904277",
+    "tools/evidence_inventory.py": "9da9f63715f0b1673f2014be2f037b24ce8ec811beb11415ef69429d05a5cb0e",
+    "tools/build_b_lite.py": "717b8e323eb7f3034c37c71ec0ab80640a185f9129f6f44c6c12c4ab63666ee8"
+  },
+  "note": "Supplement to firmware seal: current operator cues require physical release/VALID Neutral before K0 after held no-resume observation. Firmware artifacts unchanged. First helper25-test record retained; final26-test record verifies all three release-before-recovery cues.",
+  "hardware_access": false
+}

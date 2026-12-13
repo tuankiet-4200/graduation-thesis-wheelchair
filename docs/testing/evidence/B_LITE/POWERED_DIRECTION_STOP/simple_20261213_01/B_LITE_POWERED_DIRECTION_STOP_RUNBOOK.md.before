@@ -1,0 +1,157 @@
+# Powered BACKWARD / LEFT / RIGHT + independent release STOP
+
+**Latest startup correction:** six BACKWARD attempts stopped in the first CLI
+identity read at5s, with no snapshots/cues. Audio was not called before that read;
+the same5s limit existed in the old FORWARD path. See [bounded findings/correction](B_LITE_POWERED_STARTUP_DEADLINE_REVIEW.md).
+Current helper allows one30s full read-only identity check while VM remains OFF,
+then starts the capture clock. Snapshot CLI and firmware safety deadlines are
+unchanged. The reason the real CLI now stalls is not uniquely known. Audio check
+already passed; next is **one BACKWARD command below**, no repeated startup loop.
+If identity still fails at30s, keep VM OFF and stop; no reset or next direction.
+
+13 December2026. **Tooling Implemented/Host-tested; new hardware cases pending.**
+Reuses `tools/b_lite_powered_bench.py`, the current combined Bridge UART recovery
+manifest and existing firmware/readbacks. No firmware/source/configuration change,
+build, flash, Hand retest, separate baseline or cold-boot/communication campaign.
+Four physical FORWARD starts remain recorded; do not repeat startup proof.
+
+Scope: one independently started case per missing powered direction. Each combines
+that direction with physical Dead-man release STOP when sufficient evidence exists.
+All current runtime protections remain:4s request,440ms Monitor, freshness/timeout,
+200permille duty cap, hard faults and fresh release/Neutral/press. No automatic
+motion, reset, retry, fault clearing or transition to another direction.
+
+## Preparation, once; repeat the action briefing before each case
+
+- Chassis secured, both wheels free of the floor/table, unloaded/no rider. Same
+  accepted wiring/source/fuse/STBY hardware and Hand mounting. Free hand can reach
+  independent VM cutoff. VM physically OFF before each command, Hand released at
+  accepted Neutral. Keep logic USB powered; no reset/reflash/recalibration.
+- The continuation preflight preserves all source/fuse uncertainties and old
+  evidence. It records the user's approval for these three contained trials;
+  it is not current-limit certification, ground permission or a new hardware PASS.
+- **Read the entire action:** WAIT → optional eligible K0 → ENABLE VM/Enter →
+  PRESS at Neutral → verified direction cue → tilt naturally → after about1s of
+  real wheel rotation RELEASE BUTTON, keeping the pose and VM ON → STOP/CUT POWER
+  cue → cut VM → Neutral → report. Do not wait to read a RUNNING snapshot.
+- On wrong motion, a fault, continued wheel motion after release, strange noise or
+  unexpected output: release and cut VM immediately. Stop; no next case/reset loop.
+  A safety cutoff remains correct action, but cannot prove independent button STOP.
+
+Test audio **with VM OFF**, before running any motion command:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair
+timeout 20s spd-say -w -P important -l en \
+  "Audio check. Backward. Release button. Cut motor power."
+```
+
+Proceed only if this is clearly audible. The CLI flag attests that you heard it;
+it does not verify sound hardware. Runtime speech is short/nonblocking, with bell
+and saved text cues; it is supplementary to the pre-briefed action and cutoff.
+If audio is absent or the command fails, keep VM OFF; do not assert the flag.
+
+## State-driven cues and operator actions
+
+| Cue / phase | Action and window |
+|---|---|
+| WAIT | Released/Neutral; up to30s for same-session READY/source progress. Current generation6 startup latch may need recovery. K0 only if explicitly cued, once, VM OFF; otherwise no K0 |
+| ENABLE MOTOR POWER | Enable only VM; Hand remains released. Observe idle wheels, then Enter when comfortable. **60s** shared window, no rapid switch/Enter requirement. If idle motion/incident, cut and stop |
+| PRESS | Press and hold at Neutral. Up to30s and at least5s preparation; wait for actual fresh-intent proof |
+| BACKWARD / LEFT / RIGHT | Tilt naturally within15s. Free hand at cutoff. After about1s of actual rotation, release the button while still holding this direction pose; do not wait for the screen or a subsecond cue |
+| RELEASE BUTTON | Reminder only, never evidence of release. Keep pose and VM ON for STOP observation. If you already released, continue holding pose. Cut immediately if abnormal |
+| STOP SAVED / CUT MOTOR POWER | Helper recorded STOP counter progress, full inhibition, stationary feedback and fresh released source. Now cut VM, then Neutral. No new press |
+| REPORT | With VM OFF and hands free, within60s type two words and Enter, as below |
+
+The active host observation abort is at3s after target START, retaining the previous
+worst-case1s pulse +2s reaction bound. It is **not** a button-edge STOP deadline or
+an automatic power cutoff. No generous preparation/report window extends powered
+authority or any firmware deadline. No subsecond response to a host cue is required;
+the short release action is explained before activation. Delayed/omitted release
+causes a failed bounded trial, not an inferred firmware STOP defect.
+
+Reports are two independent observations:
+
+1. Did **both wheels** rotate in the direction stated below?
+2. Did you actually release Dead-man while keeping the pose, leave VM ON until
+   the wheels stopped, and only then cut VM? No Neutral gesture or cutoff may be
+   substituted for the release under test.
+
+Type `yes yes` only if both are true. Use `yes no`, `no yes` or `no no` otherwise;
+uncertainty means `no`. A negative response retains separate direction/STOP evidence
+but exits PARTIAL/FAIL. Do not repeat the case or silently award PASS.
+
+## Exact commands: one at a time, only missing directions
+
+Use the same accepted Hand pose conventions. Values below are normalized vehicle
+right/left targets; electrical polarity is handled by the unchanged adapter.
+
+| Case | Gesture | Expected right / left wheel motion |
+|---|---|---|
+| BACKWARD | Raise fingertips | Both backward (−30 /−30RPM) |
+| LEFT | Lower left hand edge | Right forward, left backward (+30 /−30RPM) |
+| RIGHT | Lower right hand edge | Right backward, left forward (−30 /+30RPM) |
+
+Start with BACKWARD:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair
+python3 -B tools/b_lite_powered_bench.py direction-stop \
+  --direction backward --vm-off-confirmed --audible-cues-confirmed \
+  --vm-on-window 60 \
+  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json \
+  --manifest docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json \
+  --session docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest
+```
+
+Only after `CASE EVIDENCE SAVED`, no error/abnormality and VM physically OFF, run LEFT:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair
+python3 -B tools/b_lite_powered_bench.py direction-stop \
+  --direction left --vm-off-confirmed --audible-cues-confirmed \
+  --vm-on-window 60 \
+  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json \
+  --manifest docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json \
+  --session docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest
+```
+
+Under the same conditions, run RIGHT:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair
+python3 -B tools/b_lite_powered_bench.py direction-stop \
+  --direction right --vm-off-confirmed --audible-cues-confirmed \
+  --vm-on-window 60 \
+  --preflight docs/testing/evidence/B_LITE/hardware/powered_bench/preflight_direction_stop_20261213_01.json \
+  --manifest docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json \
+  --session docs/testing/evidence/B_LITE/hardware/powered_bench/bridge_uart_recovery_retest
+```
+
+No shell loop or automatic next case. A new fault/soft incident/reset/source change
+aborts; preserve evidence and stop the affected run. No automatic Bridge/Hand reset
+or recovery when VM ON. Do not perform extra direct Hand movements outside capture.
+
+## What is recorded; what remains open
+
+Each unique `direction-stop_<direction>_*/capture_*` preserves the existing raw
+snapshots/CLI logs, firmware readback and manifests. Operator events, START/output/
+signed-speed/Monitor proofs, source STOP count and inhibited snapshot, snapshot
+spacing, safe stationary ending and the two operator observations are saved. A safe
+terminal STOP before the release reminder is retained; absent motion/Monitor proof
+still makes direction acceptance PARTIAL. A cue alone cannot complete the case.
+
+`direction_STOP_evidence` reports motion and release evidence separately and sets
+`hardware_PASS_automatic=false`. Existing first downstream fault records remain
+untouched across legitimate K0; an old `first_valid` is not a new fault or authority.
+v3 has no raw button/VM telemetry. Source STOP plus inhibition and operator-held-pose/
+VM-on confirmation support independent release attribution; SWD snapshot spacing
+does not measure GPIO-to-PWM latency or physical stopping latency.
+
+After these three cases, review saved results together with the four existing
+physical FORWARD proofs. No extra FORWARD/Hand proof is scheduled. Complete remaining
+independent Neutral STOP, INVALID, active loss/reconnect/no-auto-resume and essential
+reset/recovery bench gates using the same protections before controlled ground
+motion. Review startup repeatability/MOTOR-STARTUP-01 and source adequacy for the
+intended load. This helper does not waive those gates. Ground Hand demo is next
+only once essential acceptance passes; Voice follows. Full B2 remains OPEN.

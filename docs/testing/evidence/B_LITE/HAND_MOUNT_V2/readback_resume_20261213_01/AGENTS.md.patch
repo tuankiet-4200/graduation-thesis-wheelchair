@@ -1,0 +1,19 @@
+--- before/AGENTS.md
++++ AGENTS.md
+@@ -30,6 +30,16 @@
+ Do not assume that planned features are implemented.
+ 
+ ## Current approved architecture — 12/12/2026
++
++Latest Hand deployment update13December: operator write PASS at38400baud; full
++readback INCOMPLETE (bootloader and first128KiB app verified,0x30000 read failed,
++partition missing). Do not reflash. Use tools/b2_policy_retest.py
++--resume-hand-readback per docs/testing/B_LITE_HAND_READBACK_RESUME_RUNBOOK.md,
++operator-only, VM disconnected. Reuse only validated chunks; read_mac/read_flash
++allowlist, no write/erase or peer access. Full readback, calibration and corrected-
++Hand VM-OFF control hardware acceptance are separate pending gates. The earlier
++software closeout's NOT FLASHED label is historical; current write PASS does not
++mean full verification PASS.
+ 
+ 13December final Hand V2 update: raw44s/88-row capture verified. Proper mounting
+ rotation Xh=-Ys,Yh=-Xs,Zh=-Zs applies to both accel and gyro before HG calibration;

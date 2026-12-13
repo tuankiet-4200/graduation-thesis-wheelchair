@@ -1,0 +1,19 @@
+--- task-start/firmware/stm32_controller/ICR/Src/icr_stm32.c
++++ firmware/stm32_controller/ICR/Src/icr_stm32.c
+@@ -81,9 +81,13 @@
+     icr_fault(&runtime,ICR_TRANSPORT);inhibit();
+     /* RX abort/rearm is main-only; TX status may finish independently. */
+     HAL_NVIC_DisableIRQ(USART2_IRQn);
+-    (void)HAL_UART_AbortReceive(port);
+-    uint32_t mask=lock();tail=head;rx_error=false;parser=(icr_parser_t){0};unlock(mask);
+-    if(HAL_UART_Receive_IT(port,&rx_byte,1)!=HAL_OK) rx_error=true;
++    HAL_StatusTypeDef aborted=HAL_UART_AbortReceive(port);
++    /* F407 error flags need SR then DR even when RXNE=0. Abort alone does not
++     * clear them. Discard this DR value and all queued/partial input before
++     * re-arming; none of it may become an application command. */
++    __HAL_UART_CLEAR_OREFLAG(port);
++    uint32_t mask=lock();tail=head;rx_error=true;parser=(icr_parser_t){0};unlock(mask);
++    if(aborted==HAL_OK && HAL_UART_Receive_IT(port,&rx_byte,1)==HAL_OK) rx_error=false;
+     HAL_NVIC_EnableIRQ(USART2_IRQn);
+ }
+ static void frame_error(int result)

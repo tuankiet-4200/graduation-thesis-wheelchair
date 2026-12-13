@@ -1,0 +1,14 @@
+--- docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md before this task
++++ docs/testing/B_LITE_VM_OUTPUT_SWITCH_CHECK_RUNBOOK.md after this task
+@@ -1,4 +1,11 @@
+ # OUT+ VM switch — one no-motion check, then conditional first FORWARD
++
++**Superseded next action13December:** j6vuk1qt and zlpwh9aw both failed after the
++switch cue (soft/session renewal, fault0, no observed STM32 reset). Do not repeat
++this command/configuration or its conditional FORWARD path. Operator requests
++[one stable-VM startup/idle-only capture](B_LITE_VM_STABLE_BOOT_IDLE_RUNBOOK.md).
++Retain TB VCC before VM; no K0/motion during that capture. Historical instructions
++and failed evidence below are preserved.
+ 
+ 13December2026. Operator confirms the switch now cuts LM2596 OUT+→driver VM,
+ the3A fuse remains near battery positive, GND/caps unchanged, and post-change

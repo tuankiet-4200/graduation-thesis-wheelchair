@@ -1,0 +1,61 @@
+--- tests/test_b2_policy_retest.py before task
++++ tests/test_b2_policy_retest.py after task
+@@ -235,10 +235,11 @@
+    if 'read_mac' in cmd:data=('MAC: '+p.MACS[board]+'\n').encode()
+    else:data=b'fixture success\n'
+    if 'read_flash' in cmd:
+-    offset=cmd[cmd.index('read_flash')+1];files={Path(x['path']).name:x for x in self.v['esp_builds'][board]['artifacts']}
++    offset=int(cmd[cmd.index('read_flash')+1],0);length=int(cmd[cmd.index('read_flash')+2]);files={Path(x['path']).name:x for x in self.v['esp_builds'][board]['artifacts']}
+     args=json.loads((R/files['flasher_args.json']['path']).read_text())
+-    source=R/files[args['flash_files'][offset].replace('/','__')]['path']
+-    Path(cmd[-1]).write_bytes(source.read_bytes())
++    base,name=next((int(base,0),name) for base,name in args['flash_files'].items() if int(base,0)<=offset<int(base,0)+files[name.replace('/','__')]['bytes'])
++    source=R/files[name.replace('/','__')]['path']
++    Path(cmd[-1]).write_bytes(source.read_bytes()[offset-base:offset-base+length])
+    return subprocess.CompletedProcess(cmd,0,data)
+   return run
+  def invoke(self,session,args,runner):
+@@ -250,6 +251,43 @@
+    self.assertEqual(len(calls),5);self.assertTrue(all(p.PORTS['hand'] in cmd and p.PORTS['bridge'] not in cmd for cmd,_ in calls))
+    saved=self.result(Path(tmp));self.assertEqual(saved['mode'],'flash-hand-only');self.assertEqual(saved['completed_esp'],['hand']);self.assertIsNone(saved['previous_stm32_flash']);self.assertIn('not a new live verification',saved['retained_peers']['scope'])
+    self.assertFalse(list(Path(tmp).rglob('bridge_*')));self.assertFalse(list(Path(tmp).rglob('stm32*')))
++ def bridge_only_fixture(self):
++  self.v=json.loads(json.dumps(type(self).v))
++  self.v['retained_peers']={'update':'bridge-only','parent_manifest':str(p.M),'parent_manifest_sha256':hw.sha(p.M)}
++ def test_bridge_only_MAC_write_and_chunked_full_readback_no_peers(self):
++  self.bridge_only_fixture()
++  with tempfile.TemporaryDirectory() as tmp:
++   calls=[];self.invoke(Path(tmp),['--flash-bridge-only','--manifest',str(p.M),'--esp-baud','38400','--esp-timeout','300','--esp-read-chunk','32768'],self.fake_esptool(calls))
++   self.assertTrue(all(p.PORTS['bridge'] in cmd and p.PORTS['hand'] not in cmd for cmd,_ in calls))
++   self.assertTrue(all(cmd[cmd.index('--baud')+1]=='38400' and kw['timeout']==300 for cmd,kw in calls))
++   self.assertEqual(sum('write_flash' in cmd for cmd,_ in calls),1)
++   self.assertTrue(all(int(cmd[cmd.index('read_flash')+2])<=32768 for cmd,_ in calls if 'read_flash' in cmd))
++   saved=self.result(Path(tmp));self.assertEqual(saved['mode'],'flash-bridge-only');self.assertEqual(saved['completed_esp'],['bridge'])
++   self.assertIn('FULL READBACK PASS',saved['status']);self.assertIn('Hand',saved['retained_peers']);self.assertNotIn('Bridge',saved['retained_peers'])
++   self.assertFalse(list(Path(tmp).rglob('hand_*')));self.assertFalse(list(Path(tmp).rglob('stm32*')))
++   self.assertEqual(len(list(Path(tmp).rglob('*_readback.bin'))),3)
++ def test_bridge_only_requires_explicit_manifest_and_retention(self):
++  for args in [['--flash-bridge-only'],['--flash-bridge-only','--manifest',str(p.M)]]:
++   with self.subTest(args=args),patch.object(sys,'argv',['helper',*args]),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')),contextlib.redirect_stderr(io.StringIO()):
++    with self.assertRaises(SystemExit):p.main()
++ def test_bridge_only_wrong_MAC_or_partial_failure_preserves_evidence(self):
++  self.bridge_only_fixture()
++  for failure in ['MAC','readback']:
++   with self.subTest(failure=failure),tempfile.TemporaryDirectory() as tmp:
++    calls=[]
++    def fail(board,cmd):
++     if failure=='MAC' and 'read_mac' in cmd:return subprocess.CompletedProcess(cmd,0,b'MAC: 00:00:00:00:00:01\n')
++     if failure=='readback' and 'read_flash' in cmd:return subprocess.CompletedProcess(cmd,2,b'HOST FIXTURE readback failure')
++    with self.assertRaises((AssertionError,RuntimeError)):self.invoke(Path(tmp),['--flash-bridge-only','--manifest',str(p.M)],self.fake_esptool(calls,fail))
++    self.assertEqual(self.result(Path(tmp))['completed_esp'],[]);self.assertIn('FAIL',self.result(Path(tmp))['status'])
++    self.assertTrue(all(p.PORTS['bridge'] in cmd for cmd,_ in calls))
++    if failure=='MAC':self.assertFalse(any('write_flash' in cmd for cmd,_ in calls))
++ def test_bridge_only_parent_rejects_Hand_or_STM32_change(self):
++  for peer in ['Hand','STM32']:
++   v=json.loads(json.dumps(type(self).v));v['retained_peers']={'update':'bridge-only','parent_manifest':str(p.M),'parent_manifest_sha256':hw.sha(p.M)}
++   if peer=='Hand':v['esp_builds']['hand']['changed_fixture']=True
++   else:v['profiles']['powered']['changed_fixture']=True
++   with self.subTest(peer=peer),self.assertRaisesRegex(AssertionError,peer+' candidate'):p.retained_peers(v)
+  def test_hand_only_requires_manifest_before_device(self):
+   with patch.object(sys,'argv',['helper','--flash-hand-only']),patch.object(p,'load',side_effect=AssertionError('No load')),patch.object(p.subprocess,'run',side_effect=AssertionError('No device')),contextlib.redirect_stderr(io.StringIO()):
+    with self.assertRaises(SystemExit) as ex:p.main()

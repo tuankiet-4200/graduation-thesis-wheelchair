@@ -1,0 +1,41 @@
+--- tests/test_b_lite_powered_bench.py before task
++++ tests/test_b_lite_powered_bench.py after task
+@@ -509,4 +509,38 @@
+             rec=json.loads(file.read_text());self.assertIsNotNone(rec['error']);self.assertIsNone(rec['VM_idle_check_pass'])
+             self.assertTrue((file.parent/'operator_manifest.json').exists())
+ 
++class BridgeCandidatePreflightTests(unittest.TestCase):
++    def fixture(self,root):
++        parent=p.policy.load(p.M);candidate=json.loads(json.dumps(parent))
++        candidate['esp_builds']['bridge']['host_fixture_updated']=True
++        candidate['retained_peers']={'update':'bridge-only','parent_manifest':str(p.M),'parent_manifest_sha256':p.hw.sha(p.M)}
++        manifest=root/'candidate.json';manifest.write_text(json.dumps(candidate))
++        hand=root/'hand.json';hand.write_text(json.dumps({'manifest_sha256':p.hw.sha(p.M),'combined_logical_mapping':{k:'Logical direction mapping Hardware PASS' for k in p.policy.DIRECTIONS}}))
++        baseline=root/'baseline.json';baseline.write_text(json.dumps({'mode':'baseline-vm-off','manifest_sha256':p.hw.sha(p.M),'baseline_gate_pass':True,'error':None}))
++        (root/'operator_manifest.json').write_text(json.dumps({'manifest_sha256':p.hw.sha(p.M),'files':{'baseline.json':{'bytes':baseline.stat().st_size,'sha256':p.hw.sha(baseline)}}}))
++        path=root/'preflight.json';path.write_text(json.dumps({'gates':{k:True for k in p.GATES},'hand_vmoff_evidence':str(hand),'power_protection_record':str(hand),'powered_profile_VM_OFF_baseline':str(baseline)}))
++        return candidate,manifest,path,baseline
++    def test_retained_Hand_and_STM32_history_without_claiming_new_Bridge_baseline(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            _,manifest,path,_=self.fixture(Path(tmp));before=path.read_bytes()
++            with patch.object(p.hw,'main',side_effect=AssertionError('No device')):record=p.preflight(path,manifest)
++            self.assertIn('new Bridge still requires the live',record['candidate_provenance']['scope'])
++            self.assertEqual(path.read_bytes(),before)
++    def test_changed_Hand_STM32_or_parent_hash_cannot_reuse_acceptance(self):
++        for target in ['Hand','STM32','parent']:
++            with self.subTest(target=target),tempfile.TemporaryDirectory() as tmp:
++                candidate,manifest,path,_=self.fixture(Path(tmp))
++                if target=='Hand':candidate['esp_builds']['hand']['changed_fixture']=True
++                elif target=='STM32':candidate['profiles']['powered']['changed_fixture']=True
++                else:candidate['retained_peers']['parent_manifest_sha256']='0'*64
++                manifest.write_text(json.dumps(candidate))
++                with self.assertRaises(AssertionError):p.preflight(path,manifest)
++    def test_no_retention_or_tampered_baseline_cannot_pass(self):
++        for kind in ['missing_proof','tampered_baseline']:
++            with self.subTest(kind=kind),tempfile.TemporaryDirectory() as tmp:
++                candidate,manifest,path,baseline=self.fixture(Path(tmp))
++                if kind=='missing_proof':candidate.pop('retained_peers');manifest.write_text(json.dumps(candidate))
++                else:baseline.write_text(baseline.read_text()+' ')
++                with self.assertRaises(AssertionError):p.preflight(path,manifest)
++
+ if __name__=='__main__':unittest.main()
