@@ -14,6 +14,21 @@ static bool schema(const icr_packet_t *p)
 {
     if(p->command>4 || p->age>ICR_SAMPLE_MS) return false;
     switch(p->type) {
+#if ICR_LITE
+    case ICR_MODE:
+        return p->source==ICR_BRIDGE && !p->flags && !p->state && !p->age &&
+            !p->hand && !p->intent && p->bridge && p->seq &&
+            (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE);
+    case ICR_VOICE_REQUEST:
+        return p->source==ICR_VOICE && p->flags<=ICR_V_CLOSE && !p->age && !p->state &&
+            p->bridge && p->hand && p->seq &&
+            ((p->flags==ICR_V_START || p->flags==ICR_V_KEEP)?
+                (p->command>=1 && p->command<=4 && p->intent!=0):(!p->command && !p->intent));
+    case ICR_RESULT:
+        return p->source==ICR_STM32 && p->flags<=ICR_R_MODE && !p->age &&
+            p->state<=ICR_FAULT &&
+            (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE);
+#endif
     case ICR_COMMAND: return p->source==ICR_HAND && (!ICR_LITE || p->hand!=0) && p->state==0 && (p->flags&~7u)==0 &&
         (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent!=0)) &&
         (!p->command || (p->flags&ICR_ENABLE));

@@ -1,0 +1,164 @@
+{
+  "status": "PASS focused software gates; real microphone/physical new firmware pending operator validation",
+  "HAND30_VOICE4": {
+    "cases": 12,
+    "checks_each_normal_sanitizer": 69256,
+    "normal_sanitizer": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/demo_final_gates_01.log",
+    "includes": "30s bounds/fresh authorization/held no-restart/release/Neutral/per-intent budget/direction gate/wrap/Voice4/90 target/strict incomplete-turn timeout/concurrent fault/settle failure"
+  },
+  "actual_UART_output_final_hand30": {
+    "profiles": [
+      0,
+      1
+    ],
+    "normal_sanitizer": true,
+    "checks_profile0": 195585,
+    "checks_profile1": 195413,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/demo_platform_03.log"
+  },
+  "actual_unchanged_Hand_core": {
+    "checks_each_normal_sanitizer": 688,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/demo_duration_02.log",
+    "behavior": "Cannot rearm while held through Neutral; four successive deliberate directions require release+Neutral+press, no script/board reset"
+  },
+  "startup_assist_retained": {
+    "cases": 13,
+    "checks_each_normal_sanitizer": 3031,
+    "actual_output_both_profiles": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/retained_gates_01.log"
+  },
+  "PC": {
+    "new_tests_final": 27,
+    "existing_tests": 83,
+    "initial_combined_tests": 108,
+    "combined_log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/pc_regression_01.log",
+    "final_new_log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/interactive_final.log",
+    "no_real_mic_or_board": true
+  },
+  "actual_STM32_Bridge_PC_V2": {
+    "retained_tests": 33,
+    "interactive_tests": 6,
+    "logs": [
+      "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/retained_gates_01.log",
+      "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/interactive_platform_final.log"
+    ],
+    "audio_and_network_virtual": true
+  },
+  "strict_legacy_Motion": {
+    "cases_each_normal_sanitizer": 10,
+    "checks_each": 1100,
+    "normal_log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/motion_strict_normal.log",
+    "sanitizer_log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/motion_strict_sanitize.log",
+    "legacy_TIME_OUT_not_globally_suppressed": true
+  },
+  "PI_isolation": {
+    "status": "RESOLVED/PASS full make test sanitize",
+    "cause": "Obsolete21-profile count and incomplete allow-list. HEAD/current .cproject identical27,8 approved PI consumers/19 excluded. Root configs/ioc unchanged. New5 mutation/negative tests reject leaks/removals/duplicates/changes.",
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/pi_isolation_resolved.log",
+    "negative_tests_log": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/isolation_regression.log",
+    "PI_cases_each": 20,
+    "PI_checks_each": 1956944
+  },
+  "real_ASR": {
+    "restoration": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/whisper_restore.json",
+    "scope": "v1.8.2/tiny.en CPU only, prerecorded synthetic smoke; no microphone opened",
+    "Stop_recognized": true,
+    "synthetic_Forward_mismatch_safely_rejected": true,
+    "raw_smoke": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/real_whisper_smoke.json",
+    "interpretation": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/asr_smoke_interpretation.json",
+    "concurrent_owner_test": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/real_asr_concurrency.json"
+  },
+  "current_backend_output_regression": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/current_backend_gates.log",
+  "logs": {
+    "whisper_help.log": {
+      "bytes": 5437,
+      "sha256": "57a47bc894c8b171dbf88f6790305ae95789a06a7ac1519ba7218c1bff38d38f"
+    },
+    "demo_duration_02.log": {
+      "bytes": 6151,
+      "sha256": "985b737cd53497d6f005b527733297c812938584d644c9e8ae442df16d4f8ca9"
+    },
+    "demo_platform_02.log": {
+      "bytes": 4001,
+      "sha256": "f6fe07aaf5f6a67d4e93e686a6e65cf0cd1334055c9ca26bb1369b2dc3420299"
+    },
+    "real_asr_concurrency.log": {
+      "bytes": 156,
+      "sha256": "2367aad06e8a74abc675269028317c302e31b575f98fc9c47ee2661ade8b1abb"
+    },
+    "isolation_current.log": {
+      "bytes": 116,
+      "sha256": "81a2ae0ecc84a6daff983b1b5de95c66c2e0088164fe8dca3565b3421f76bec2"
+    },
+    "interactive_01.log": {
+      "bytes": 4254,
+      "sha256": "36803ce489ed5e8e09902e2cd6681dffe48c760b39c37f62873d8242b2477d55"
+    },
+    "retained_gates_01.log": {
+      "bytes": 24001,
+      "sha256": "c985dce7e3accc5d9cb316ad711c2a8186dba49e9b394eda9e99846018c2d86a"
+    },
+    "interactive_platform_final.log": {
+      "bytes": 104,
+      "sha256": "031ddcd913a2db7b0f7456019a62ccace8a3d71f5591d3662c6912b150cbe21b"
+    },
+    "motion_strict_sanitize.log": {
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    "interactive_platform_02.log": {
+      "bytes": 104,
+      "sha256": "7fef6d6d64671aee4fcdf0e8ff22d837d1191e16cfe6ffdaa1b788dad47e0b10"
+    },
+    "interactive_final.log": {
+      "bytes": 3880,
+      "sha256": "1f3f2e4c285e324b76ffe620209e423858aa351f183fb833821166f6b53debe0"
+    },
+    "interactive_platform_01.log": {
+      "bytes": 789,
+      "sha256": "2eb4fa1d932c9cb6763f51ee6bfe78fd3a6e13033336d9d9184024d3de4cc154"
+    },
+    "motion_strict_normal.log": {
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    "demo_final_gates_01.log": {
+      "bytes": 8033,
+      "sha256": "df12dd5b078ab7479d51d42adead7af24bf1e348a0fc106cd008cecce5679aa9"
+    },
+    "whisper_restore.log": {
+      "bytes": 6755,
+      "sha256": "1cc075c865a071affa618e4c3f448339855520867901ac7f27de9e10f3a1848a"
+    },
+    "demo_duration_01.log": {
+      "bytes": 1767,
+      "sha256": "50fbb17e9447ba4b0f26194f605ca0fef3bd35431affe9a7fd36fc0b22eb914e"
+    },
+    "pc_regression_01.log": {
+      "bytes": 12683,
+      "sha256": "397344a4d51770bed1e15f3a58da4ad7a2060a392d8dbaa0f44292294d64b199"
+    },
+    "motion_strict_compile.log": {
+      "bytes": 1864,
+      "sha256": "83c73fd3125a1588b537ad88afc62bd140279519160d44d8a93a3337695a4301"
+    },
+    "isolation_regression.log": {
+      "bytes": 715,
+      "sha256": "20d89827dfd5c4bb5a2eb00c80289379efd9350e9628bde4aadf7445ba3750a4"
+    },
+    "current_backend_gates.log": {
+      "bytes": 25157,
+      "sha256": "8e6b30a2ce617c9ddbbf04349ae27c5cbf11ca4ca611c27d7828ee8e16d442d1"
+    },
+    "demo_platform_03.log": {
+      "bytes": 8489,
+      "sha256": "42b92d1e12b3aedfddc5244b0f3aa3615e4d0bea6a96be45a7bc848beeff3a47"
+    },
+    "pi_isolation_resolved.log": {
+      "bytes": 630,
+      "sha256": "eb379b28330fe2a790714fa6a7a0fddb0dcc8186bb7f96f7d65d2aac7971bfd2"
+    }
+  },
+  "retained_development_failures": "Previous expiry integration exposed old hard TIMEOUT policy; fixed only after explicit approval. Test fixture failures and async counter observation race retained. No raw failure rewritten."
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS; production source unchanged from prebuild gates; final retirement-race case also PASS without production edit/rebuild",
+  "hardware_access": false,
+  "native": {
+    "cases": 17,
+    "checks": 824,
+    "normal": "PASS",
+    "asan_ubsan": "PASS",
+    "prebuild_cases": 16,
+    "prebuild_checks": 789
+  },
+  "pc_real_C_virtual_network": 16,
+  "pc_legacy_contract": 6,
+  "pc_existing_regressions": 68,
+  "voice_backend": {
+    "cases": 12,
+    "checks": 4280,
+    "normal": "PASS",
+    "asan_ubsan": "PASS"
+  },
+  "platform_output_gate_profiles": "VM-OFF/powered,normal+sanitizer PASS; fake peripherals only",
+  "bridge_recovery_cases": 35,
+  "bridge_recovery_executions": 70,
+  "hand_wire_frames": 14,
+  "logs": {
+    "final_native.log": "7c9cbaa267986e22595b0779e217341ff7417ed67c007194bfdb091060b5cca2",
+    "final_host.log": "f24794ac4c2824799cc1d0e3faf35e73013ebf8356ccf0b38139f155fa9eb429",
+    "final_pc_regression.log": "12cf8b932e4f7dce6277a1234874d6a975bb1429312ee67b372e6ba62883f829",
+    "bridge_recovery.log": "5a468bc56bb210bc4bc6c14081c9a10248959cc9f32ba42265bdef7790cc3f8c",
+    "hand_compat.log": "d2e9fd27633c2549c72450e88cf5fb491ef224998cc0b1f5b96ef6db52038f16",
+    "final_native_with_retirement_race.log": "ea66ff5670f1e5dffe8e74bd3992e0453cf2bf9a46ca4c79d037a56e32d204d6"
+  },
+  "tested_production_sources": {
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/main/voice_b_lite.c": "cd8ac26c084cae8900b7b516f77710258cfbd2600dde7633c8d6918f3b818992",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/firmware/esp32_bridge/main/voice_b_lite.h": "6c2650da1b2dd0d0a03be00deeabbe3b21902a4e1a59c9b49e9338a693557870",
+    "/home/kietnt/Projects/graduation-thesis-voice/tools/voice/voice_control/udp_transport.py": "112b3012c9c1a5143d36a44dbd62d1f36bf8099c86dfec0b09b55dade93520e3",
+    "/home/kietnt/Projects/graduation-thesis-voice/tools/voice/voice_control/__main__.py": "16edb697b1d1b69f9369263c3ac91fd043da6eb228b56a175d917f9be46957f9"
+  },
+  "timing_comparison": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/timing_comparison.json",
+    "sha256": "3d6d0aea1123cb681c61b7fe2f57ecab80e0b4dc7128e639e07c1cae8eaa7d08"
+  }
+}

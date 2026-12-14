@@ -85,7 +85,7 @@ static bool keys(const cJSON *o,const char *const *names,unsigned count)
     return found==count;
 }
 /* 0: drop; 1: trusted header, invalid schema; 2: full valid request. */
-static unsigned decode(const void *raw,size_t n,vudp_request_t *r)
+unsigned vudp_decode(const void *raw,size_t n,vudp_request_t *r)
 {
     if(n==0 || n>VUDP_MAX_PACKET || !preflight(raw,n)) return 0;
     char buffer[VUDP_MAX_PACKET+1]; memcpy(buffer,raw,n); buffer[n]='\0';
@@ -98,17 +98,22 @@ static unsigned decode(const void *raw,size_t n,vudp_request_t *r)
        !field(o,"v") || !field(o,"type")) goto done;
     memcpy(r->session,field(o,"session")->valuestring,33);
     r->voice=text(field(o,"source"),"VOICE"); result=1;
-    if(!number(field(o,"v"),1,&version) || version!=1) goto done;
+    if(!number(field(o,"v"),1,&version) || version>2) goto done;
+    r->version=version;
     const char *const names[]={"OPEN","START","KEEP","STOP","CLOSE"};
     unsigned kind=0;
-    for(;kind<5;++kind) if(text(field(o,"type"),names[kind])) break;
+    for(;kind<5;++kind) if(text(field(o,"type"),(version==2 && kind==0)?"ARM":names[kind])) break;
     if(kind==5) goto done;
     r->type=(vudp_type_t)kind;
-    const char *base[]={"v","type","source","session","request","token","command"};
+    const char *base[]={"v","type","source","session","request","token","command","elapsed"};
     unsigned count=5;
     if(r->type==VUDP_START || r->type==VUDP_KEEP) {
         if(!id(field(o,"token"))) goto done;
         memcpy(r->token,field(o,"token")->valuestring,33); count=7;
+        if(version==2){
+            if(!number(field(o,"elapsed"),0,&r->elapsed) || r->elapsed>5000u)goto done;
+            count=8;
+        }
     }
     if(r->type==VUDP_KEEP) {
         base[6]="active";
@@ -155,9 +160,10 @@ size_t vudp_receive(vudp_t *s,const void *raw,size_t n,vudp_peer_t peer,uint32_t
                     char *response,size_t capacity)
 {
     vudp_request_t r={0}; ++s->received;
-    unsigned decoded=decode(raw,n,&r);
+    unsigned decoded=vudp_decode(raw,n,&r);
     const char *authority="REJECTED",*reason="BAD_PACKET";
     if(decoded<2) { ++s->malformed; if(decoded==0) return 0; goto reply; }
+    if(r.version!=1){reason="VERSION";goto reply;}
     if(!r.voice) { reason="WRONG_SOURCE"; goto reply; }
     if(r.type==VUDP_STOP) {
         /* Only local bookkeeping. This is NOT a stop acknowledgement from STM32. */

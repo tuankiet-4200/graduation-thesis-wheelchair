@@ -1,0 +1,139 @@
+{
+  "status": "PASS conditional logical model; NOT measured physical STOP latency",
+  "nominal_source_ms": 460,
+  "nominal_feedback_ms": 610,
+  "STM_service_assumption_ms": 20,
+  "envelopes_with_20ms_service": [
+    480,
+    630
+  ],
+  "clock_contract": "Pairwise cooperative monotonic rate ratio <=1.01,relative elapsed<=5000ms; floor(E/1.01)-2ms lower bound; feedback guard148pc-ms/0.9901<150bridge-ms. Absolute oscillator accuracy not measured.",
+  "Bridge_service": "Expiry rechecked before every UART take; delayed Bridge service cannot publish a newer proof after expiry. Genuine STATUS proof created before publication.",
+  "STM_service": "Requires safety/output guard serviced within20 nominal ms. CPU halt has no certified bound; motor coast not modeled.",
+  "quantization": "Host reports allow1ms sampling quantization; no physical measurement claim",
+  "clock_property_points": 2145,
+  "cases": [
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 0.9901,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 276.0,
+      "logical_envelope_ms": 461,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 0.9901,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 430.0,
+      "logical_envelope_ms": 611,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.0,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 278.0,
+      "logical_envelope_ms": 461,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.0,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 430.0,
+      "logical_envelope_ms": 611,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.01,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 278.0,
+      "logical_envelope_ms": 461,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.01,
+      "STM_service_period_ms": 1,
+      "observed_host_inhibit_ms": 430.0,
+      "logical_envelope_ms": 611,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 0.9901,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 297.0,
+      "logical_envelope_ms": 480,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 0.9901,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 451.0,
+      "logical_envelope_ms": 630,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.0,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 299.0,
+      "logical_envelope_ms": 480,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.0,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 451.0,
+      "logical_envelope_ms": 630,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "PC_disconnect_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.01,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 299.0,
+      "logical_envelope_ms": 480,
+      "starts": 1,
+      "motor_output": 0
+    },
+    {
+      "failure": "feedback_and_STOP_lost",
+      "PC_to_Bridge_clock_ratio": 1.01,
+      "STM_service_period_ms": 20,
+      "observed_host_inhibit_ms": 451.0,
+      "logical_envelope_ms": 630,
+      "starts": 1,
+      "motor_output": 0
+    }
+  ],
+  "clock_conversion": {
+    "Bridge_to_STM_tick_rate_ratio_max_assumed": 1.01,
+    "PC_silence_in_Bridge_ms_max": 149.48,
+    "equal_nominal_rate_envelopes_with_STM_service20_ms": [
+      480,
+      630
+    ],
+    "drift_conservative_envelopes_in_Bridge_clock_ms": [
+      482,
+      632
+    ],
+    "proof": "Genuine central beacon is minted before last UART publication. Every take revalidates source; therefore last publication <generation_lower_B+300B. Inhibit follows <=160STM+serviceSTM. Convert (160+20)STM to at most181.8B. 148PC converts to <=149.48B, rounded to150B for feedback bound.",
+    "not_established": "Absolute oscillator accuracy and measured physical motor STOP/coast. Pairwise1% clock model is an assumption, not hardware measurement; no certified CPU-halt bound."
+  }
+}

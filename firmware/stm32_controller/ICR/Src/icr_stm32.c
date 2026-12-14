@@ -28,6 +28,10 @@ static void mark_rx_error(bool hard)
 #endif
 static uint8_t rx_byte,tx_frame[ICR_FRAME_SIZE];
 static uint32_t status_at,last_step;
+#if ICR_LITE
+static icr_packet_t result_packet;
+static bool result_pending;
+#endif
 volatile icr_stm32_status_t g_icr_stm32;
 #if STM32_ICR_MOTION
 #if B2_ALLOW_VM
@@ -210,7 +214,23 @@ void icr_stm32_step(void)
         }
         icr_packet_t p;int result=icr_parse(&parser,entry.byte,entry.at,&p);
         if(result<0) frame_error(result);
-        if(result>0) { g_icr_stm32.last_packet=p;(void)icr_receive(&runtime,&p,HAL_GetTick()); }
+        if(result>0) {
+            g_icr_stm32.last_packet=p;
+#if ICR_LITE
+            if(p.type==ICR_MODE || p.type==ICR_VOICE_REQUEST){
+                bool restrictive=p.type==ICR_MODE || p.flags==ICR_V_STOP || p.flags==ICR_V_CLOSE;
+                if(!result_pending || restrictive){
+                    bool stationary=false;
+#if STM32_ICR_MOTION
+                    stationary=icr_motion_hw_stationary();
+#endif
+                    result_packet=icr_voice_receive(&runtime,&p,stationary,HAL_GetTick());
+                    result_pending=result_packet.type==ICR_RESULT;
+                }
+            }else
+#endif
+            (void)icr_receive(&runtime,&p,HAL_GetTick());
+        }
         inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
     }
     /* Expire against wall clock only when no already-timestamped bytes await.
@@ -235,6 +255,25 @@ void icr_stm32_step(void)
 #endif
     }
     inhibit(); /* Final restriction before STATUS; B1 remains permanently inhibited. */
+#if ICR_LITE
+    if(!tx_busy && result_pending){
+        result_packet.session=runtime.session;result_packet.beacon=HAL_GetTick();
+        result_packet.command=runtime.selected;result_packet.state=runtime.state;
+        if((result_packet.flags==ICR_R_ACCEPTED || result_packet.flags==ICR_R_CONTINUING ||
+            result_packet.flags==ICR_R_AUTHORIZED) &&
+           (runtime.fault ||
+            (result_packet.flags==ICR_R_AUTHORIZED?
+                (runtime.state!=ICR_READY || !runtime.released || runtime.selected!=ICR_VOICE ||
+                 runtime.voice!=result_packet.hand):!runtime.authorized)))
+            result_packet.flags=runtime.fault?ICR_R_FAULT:ICR_R_REVOKED;
+        size_t n=icr_frame(&result_packet,tx_frame);result_pending=false;
+        if(n){tx_busy=true;
+            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK){
+                tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit();
+            }
+        }
+    }
+#endif
     if(!tx_busy && (uint32_t)(HAL_GetTick()-status_at)>=ICR_STATUS_MS) {
         icr_packet_t status=icr_status(&runtime,HAL_GetTick());size_t n=icr_frame(&status,tx_frame);
         if(n) {

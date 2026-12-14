@@ -1,0 +1,343 @@
+{
+  "status": "POWERED VOICE trial incomplete \u2014 confirmed source-beacon expiry after205ms; no powered motion acceptance",
+  "hardware_access_by_codex": false,
+  "created_utc": "2026-12-13T15:28:36.285777+00:00",
+  "original_inventory": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/powered_revoke_review_20261213_01/original_inventory.json",
+    "files": 6175,
+    "bytes": 24372085,
+    "sha256": "372d0489732987aa5dcd497a5cefcf60df9f294d2a267abd6ebeb3b964a4eae4",
+    "prior4833_originals_unchanged": 4833
+  },
+  "candidate_manifest_sha256": "b8ac59e04be69f3602d0d9ce90b5ffc43b00ff99262d319019ff258692cc9dd1",
+  "manifest_checks": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_deploy_stm32/flash_icedn9s7/manifest.json",
+      "original_status": "FLASH/VERIFY/READBACK PASS",
+      "files_verified": 3,
+      "CLI_calls_exit0": 2,
+      "samples": 0,
+      "readback_sha256": "63774c7000fbd1647ccc30438ce0e9b09f74ca044db13538947bc91cf7c1cdd3"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_first_voice/capture_gmlgqbs8/manifest.json",
+      "original_status": "FAIL/INTERRUPTED: ",
+      "files_verified": 849,
+      "CLI_calls_exit0": 847,
+      "samples": 422,
+      "readback_sha256": "63774c7000fbd1647ccc30438ce0e9b09f74ca044db13538947bc91cf7c1cdd3"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_first_voice/capture_zv89xxx2/manifest.json",
+      "original_status": "FAIL/INTERRUPTED: ",
+      "files_verified": 482,
+      "CLI_calls_exit0": 480,
+      "samples": 239,
+      "readback_sha256": "63774c7000fbd1647ccc30438ce0e9b09f74ca044db13538947bc91cf7c1cdd3"
+    }
+  ],
+  "matched_capture": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_first_voice/capture_zv89xxx2",
+    "original_status": "FAIL/INTERRUPTED: ",
+    "samples": 239,
+    "host_UTC_first": "2026-12-13T15:20:11.292946+00:00",
+    "host_UTC_last": "2026-12-13T15:20:51.395405+00:00",
+    "snapshot_profile": 2,
+    "readback_sha256": "63774c7000fbd1647ccc30438ce0e9b09f74ca044db13538947bc91cf7c1cdd3",
+    "START_tick": 764738,
+    "STOP_tick": 764943,
+    "commanded_run_ms": 205,
+    "is_measured_mechanical_motion_duration": false,
+    "starts_generation_request": [
+      1,
+      1,
+      1
+    ],
+    "controls_final": 10,
+    "active_row": 102,
+    "active_host_snapshot_UTC": "2026-12-13T15:20:28.531954+00:00",
+    "first_inhibited_host_snapshot_UTC": "2026-12-13T15:20:28.692801+00:00",
+    "active_fields": {
+      "tick": 764810,
+      "output_inhibited": 0,
+      "stby": 1,
+      "ccr1": 100,
+      "ccr2": 101,
+      "pi_enabled_mask": 3,
+      "pi_enables": 2,
+      "drive_permit": 1,
+      "target_right_millirpm": 30000,
+      "target_left_millirpm": 30000,
+      "duty_right": 125,
+      "duty_left": 127,
+      "electrical_a": -125,
+      "electrical_b": 127,
+      "monitor_state": 1,
+      "monitor_reason": 0
+    },
+    "encoder_samples": [
+      {
+        "row": 101,
+        "tick": 764650,
+        "A_raw_u32": 0,
+        "A_signed": 0,
+        "B_raw": 0,
+        "normalized_right_count": 0,
+        "normalized_left_count": 0,
+        "speed_milliRPM": [
+          0,
+          0
+        ]
+      },
+      {
+        "row": 102,
+        "tick": 764810,
+        "A_raw_u32": 4294967286,
+        "A_signed": -10,
+        "B_raw": 9,
+        "normalized_right_count": 10,
+        "normalized_left_count": 9,
+        "speed_milliRPM": [
+          4120,
+          3708
+        ]
+      },
+      {
+        "row": 103,
+        "tick": 764972,
+        "A_raw_u32": 4294967234,
+        "A_signed": -62,
+        "B_raw": 67,
+        "normalized_right_count": 62,
+        "normalized_left_count": 67,
+        "speed_milliRPM": [
+          12857,
+          14142
+        ]
+      },
+      {
+        "row": 104,
+        "tick": 765134,
+        "A_raw_u32": 4294967236,
+        "A_signed": -60,
+        "B_raw": 68,
+        "normalized_right_count": 60,
+        "normalized_left_count": 68,
+        "speed_milliRPM": [
+          382,
+          0
+        ]
+      },
+      {
+        "row": 105,
+        "tick": 765301,
+        "A_raw_u32": 4294967236,
+        "A_signed": -60,
+        "B_raw": 68,
+        "normalized_right_count": 60,
+        "normalized_left_count": 68,
+        "speed_milliRPM": [
+          0,
+          0
+        ]
+      },
+      {
+        "row": 106,
+        "tick": 765467,
+        "A_raw_u32": 4294967236,
+        "A_signed": -60,
+        "B_raw": 68,
+        "normalized_right_count": 60,
+        "normalized_left_count": 68,
+        "speed_milliRPM": [
+          0,
+          0
+        ]
+      },
+      {
+        "row": 238,
+        "tick": 787919,
+        "A_raw_u32": 4294967236,
+        "A_signed": -60,
+        "B_raw": 68,
+        "normalized_right_count": 60,
+        "normalized_left_count": 68,
+        "speed_milliRPM": [
+          0,
+          0
+        ]
+      }
+    ],
+    "operator_observation": "No visible motor rotation, per user; preserved separately from raw encoder progression",
+    "post_stop_inhibited_rows": 136,
+    "post_stop_inhibited_span_ms": 22947,
+    "first_idle_tick": 765467,
+    "FIRST_FAULT_valid": 0,
+    "monitor_trip_ms": 0,
+    "monitor_state_at_active": 1,
+    "monitor_note": "STARTUP only; revoked235ms before440ms startup deadline. Not monitor failure or proof of reliable startup.",
+    "counter_first_last": {
+      "starts": [
+        0,
+        1
+      ],
+      "refreshes": [
+        0,
+        2
+      ],
+      "comm_soft": [
+        80,
+        81
+      ],
+      "comm_resyncs": [
+        79,
+        80
+      ],
+      "comm_hard": [
+        0,
+        0
+      ],
+      "uart_errors": [
+        80,
+        80
+      ],
+      "parse_errors": [
+        1,
+        1
+      ],
+      "overflows": [
+        0,
+        0
+      ],
+      "recoveries": [
+        0,
+        0
+      ]
+    },
+    "stops_before_after_revoke": [
+      83,
+      83
+    ],
+    "later_cleanup_stop_count": 84
+  },
+  "revocation": {
+    "confirmed_direct_cause": "Echoed source-beacon160ms expiry",
+    "saved_beacon": 764783,
+    "source_deadline": 764943,
+    "saved_RX": 764834,
+    "RX200_deadline": 765034,
+    "at_stop_RX_age_ms": 109,
+    "at_stop_beacon_age_ms": 160,
+    "cause_not_monitor_or_hard_fault": true,
+    "no_application_STOP_counter_increment_at_revoke": true
+  },
+  "PC": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/forward_fresh_stop_18_20261213_222023.log",
+    "sha256": "be56261e7a6f35357de0f901f7b5d8c51ed81a620008f780605784373f951d98",
+    "program_launch_UTC": "2026-12-13T15:20:23.508170+00:00",
+    "launch_is_START_timestamp": false,
+    "result": {
+      "state": "ERROR",
+      "error": "Unexpected terminal/revocation; stop case",
+      "outputs": [
+        {
+          "v": 1,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b259593344654d098321320b064742cd",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "6858755ebc473490000bab4400000002"
+        },
+        {
+          "v": 1,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b259593344654d098321320b064742cd",
+          "request": 3,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "CONTINUING",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "6858755ebc473490000bab6f00000003"
+        },
+        {
+          "v": 1,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b259593344654d098321320b064742cd",
+          "request": 4,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "CONTINUING",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "6858755ebc473490000baba200000004"
+        },
+        {
+          "v": 1,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b259593344654d098321320b064742cd",
+          "request": 5,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "REVOKED",
+          "reason": "AUTHORITY_REVOKED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": ""
+        }
+      ],
+      "transport_state": "REVOKED"
+    },
+    "central_result_beacons": [
+      764740,
+      764783,
+      764834
+    ],
+    "central_result_spacing_ms": [
+      43,
+      51
+    ],
+    "remaining_after_KEEP2_result_mint_ms": 109,
+    "per_request_host_send_receive_times_in_original_log": false
+  },
+  "attribution": {
+    "PC_scheduler": "Current code uses send-based50ms, not50ms+RTT. Blocking reply wait can delay next send if RTT is late; actual host timestamps absent.",
+    "Bridge_UART": "Req2/3/4 admitted, req5 receives a matched terminal STM32 RESULT. No recorded UART/parser/overflow growth or Bridge FIRST_FAULT in matching console; not evidence of a specific UART forwarding defect.",
+    "STM32_service": "Exact expiry time plus zero hard/Monitor/PI fault explains shutdown normally. Snapshot has no first-cause service-gap timestamp; no demonstrated service-timing defect.",
+    "upstream_delay_location": "Not uniquely identified by saved evidence"
+  },
+  "network_configuration_read_only": {
+    "profile_name": "wheelchair-b-lite",
+    "profile_powersave": "default",
+    "effective_global_connection_wifi_powersave": 3,
+    "meaning": "Enable Wi-Fi power saving",
+    "global_config_file": "/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf",
+    "verified_using": "Read-only nmcli connection show; NetworkManager --print-config; installed nm-settings-nmcli man page",
+    "scope": "Post-trial configuration observation, not a runtime trace proving sleep during the trial",
+    "configuration_modified_by_codex": false,
+    "suggested_operator_profile_override": 2
+  },
+  "next_step": "PC-only disable power saving for wheelchair-b-lite and one existing bounded FORWARD retry with per-RPC send/receive timing; keep50ms and all firmware/deadlines unchanged. No reflash or VM-OFF repetition.",
+  "no_speculative_motor_changes": [
+    "No pin/PWM/gain/source-voltage change",
+    "No Monitor bypass",
+    "No timeout relaxation",
+    "No cached command restamp/replay",
+    "No protocol redesign"
+  ]
+}

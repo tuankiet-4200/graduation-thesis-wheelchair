@@ -1,0 +1,428 @@
+{
+  "status": "SCOPED M9.2 VM-OFF HARDWARE PASS \u2014 remaining batch complete",
+  "hardware_access_by_codex": false,
+  "created_utc": "2026-12-13T14:59:33.673127+00:00",
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/final_manifest.json",
+    "sha256": "b8ac59e04be69f3602d0d9ce90b5ffc43b00ff99262d319019ff258692cc9dd1"
+  },
+  "original_inventory": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/hardware_review_20261213_02/original_inventory.json",
+    "sha256": "fceb524f7853f5e3ca47826c1c335dc3d8355b168e917511906a79c0ebf07ff8",
+    "files": 4833,
+    "bytes": 19409041,
+    "prior_review_originals_unchanged": 3142
+  },
+  "capture": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/remaining_vmoff/capture_3zte9zmb",
+    "manifest_sha256": "66dbca22e6ac61ac3b0bf122a56d0c5fd883590194dc249c69ce2679061b56bf",
+    "original_status": "FAIL/INTERRUPTED: ",
+    "samples": 840,
+    "CLI_calls_exit0": 1682,
+    "full_image_readback_sha256": "5defbb5972d0d079523328e83be5ac5b53e2d99da33a602f8f56812325efa582",
+    "host_UTC_first": "2026-12-13T14:50:05.295850+00:00",
+    "host_UTC_last": "2026-12-13T14:52:27.614956+00:00",
+    "tick_first": 2623495,
+    "tick_last": 2767351,
+    "starts_generation_request_first_last": [
+      1,
+      3
+    ],
+    "start_transition_indices": [
+      151,
+      235
+    ],
+    "physical_outputs_always_inhibited": true,
+    "hard_faults": 0,
+    "uart_parser_overflow_hard_delta": {
+      "uart_errors": 0,
+      "parse_errors": 0,
+      "overflows": 0,
+      "comm_hard": 0
+    },
+    "comm_soft_first_last": [
+      100,
+      114
+    ],
+    "comm_resyncs_first_last": [
+      99,
+      113
+    ]
+  },
+  "loss": {
+    "start_tick": 2649373,
+    "start_ms": 2649343,
+    "first_inhibited_tick": 2649542,
+    "stop_ms": 2649476,
+    "saved_beacon_ms": 2649316,
+    "expiry_ms": 2649476,
+    "saved_rx_ms": 2649343,
+    "backend_run_ms": 133,
+    "STOP_counter_active_first_inhibited": [
+      52,
+      52
+    ],
+    "comm_soft_active_first_inhibited": [
+      100,
+      101
+    ],
+    "idle_between_cases_rows": 82,
+    "idle_between_cases_span_ms": 13918,
+    "no_START_until_new_confirmed_session": true
+  },
+  "fresh_STOP": {
+    "start_tick": 2663788,
+    "start_ms": 2663736,
+    "first_inhibited_tick": 2663962,
+    "stop_ms": 2663900,
+    "saved_beacon_ms": 2663780,
+    "expiry_ms": 2663940,
+    "before_expiry_ms": 40,
+    "saved_rx_ms": 2663836,
+    "rx_timeout_ms": 2664036,
+    "before_rx_timeout_ms": 136,
+    "backend_run_ms": 164,
+    "STOP_counter_active_first_inhibited": [
+      53,
+      55
+    ],
+    "sequence_final": 4,
+    "refreshes_first_final": [
+      2,
+      4
+    ],
+    "comm_soft_active_first_inhibited": [
+      101,
+      102
+    ],
+    "soft_counter_note": "First inhibited snapshot2663962 is22ms after retained deadline2663940. Counter increase does not make stop_ms2663900 an expiry stop.",
+    "inhibited_tail_rows": 604,
+    "inhibited_tail_span_ms": 103389,
+    "physical_STOP_latency_measured": false,
+    "scope": "Voice-commanded logical STOP path with valid proof, VM-OFF only; no physical or active cross-source STOP acceptance"
+  },
+  "PC_logs": {
+    "loss": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/voice_loss_20261213_215023.log",
+      "sha256": "c23962151026c385400a8afd55967cdaa2b8d2679cce841f124972491b6f965e",
+      "result": {
+        "state": "REVOKED",
+        "error": "",
+        "outputs": [
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "c50babf24f6a49318a4ff7910ece2484",
+            "request": 2,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "ACCEPTED",
+            "reason": "OK",
+            "mode": "VOICE",
+            "state": "ACTIVE",
+            "active": 2,
+            "token": "35177809d6df2ecd00286d0100000002"
+          },
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "c50babf24f6a49318a4ff7910ece2484",
+            "request": 3,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "REVOKED",
+            "reason": "AUTHORITY_REVOKED",
+            "mode": "VOICE",
+            "state": "IDLE",
+            "active": 0,
+            "token": ""
+          }
+        ],
+        "transport_state": "REVOKED"
+      }
+    },
+    "backward_stop": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/backward_fresh_stop_2_20261213_215038.log",
+      "sha256": "44c3d8294afc7492adbbad9fd529a8fc72172db5f41b10c1ad2dcccc21a76153",
+      "result": {
+        "state": "DEVICE_OUTPUT",
+        "error": "",
+        "outputs": [
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "23a4b6e4a236415ca808762fd3582a53",
+            "request": 2,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "ACCEPTED",
+            "reason": "OK",
+            "mode": "VOICE",
+            "state": "ACTIVE",
+            "active": 2,
+            "token": "35177809d6df2ece0028a53a00000002"
+          },
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "23a4b6e4a236415ca808762fd3582a53",
+            "request": 3,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "CONTINUING",
+            "reason": "OK",
+            "mode": "VOICE",
+            "state": "ACTIVE",
+            "active": 2,
+            "token": "35177809d6df2ece0028a56400000003"
+          },
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "23a4b6e4a236415ca808762fd3582a53",
+            "request": 4,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "CONTINUING",
+            "reason": "OK",
+            "mode": "VOICE",
+            "state": "ACTIVE",
+            "active": 2,
+            "token": "35177809d6df2ece0028a59d00000004"
+          },
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "23a4b6e4a236415ca808762fd3582a53",
+            "request": 5,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "STOPPED",
+            "reason": "OK",
+            "mode": "VOICE",
+            "state": "IDLE",
+            "active": 0,
+            "token": ""
+          }
+        ],
+        "transport_state": "STOPPED"
+      }
+    },
+    "off_reject": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/off_reject_20261213_215117.log",
+      "sha256": "5909c078789f56f5b0925450339838799d6e322325928e8ac05790fa5944b133",
+      "result": {
+        "state": "ERROR",
+        "error": "WRONG_MODE",
+        "outputs": [
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "372dccdac6ee4abf986b5dd50b787ee7",
+            "request": 1,
+            "source": "VOICE",
+            "status": "REJECT",
+            "authority": "REJECTED",
+            "reason": "WRONG_MODE",
+            "mode": "OFF",
+            "state": "IDLE",
+            "active": 0,
+            "token": ""
+          },
+          {
+            "kind": "B_LITE_DEVICE",
+            "status": "REJECTED",
+            "reason": "WRONG_MODE",
+            "authority": "NOT_CONFIRMED"
+          }
+        ],
+        "transport_state": "REJECTED"
+      }
+    },
+    "hand_reject": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/hand_reject_20261213_215137.log",
+      "sha256": "6020d6664fadf08acf95d25f60c893e3e4c019b4188d69275819c0b9bff56630",
+      "result": {
+        "state": "ERROR",
+        "error": "WRONG_MODE",
+        "outputs": [
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "f6cbd066985e4e6f88c72e67ab80b140",
+            "request": 1,
+            "source": "VOICE",
+            "status": "REJECT",
+            "authority": "REJECTED",
+            "reason": "WRONG_MODE",
+            "mode": "HAND",
+            "state": "IDLE",
+            "active": 0,
+            "token": ""
+          },
+          {
+            "kind": "B_LITE_DEVICE",
+            "status": "REJECTED",
+            "reason": "WRONG_MODE",
+            "authority": "NOT_CONFIRMED"
+          }
+        ],
+        "transport_state": "REJECTED"
+      }
+    },
+    "hand_stop": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/hand_voice_stop_20261213_215150.log",
+      "sha256": "007df13bb550bb21bf2e57b12ca32b7d0ff812ae42a83a4838db64480eae404f",
+      "result": {
+        "state": "DEVICE_OUTPUT",
+        "error": "",
+        "outputs": [
+          {
+            "v": 1,
+            "kind": "B_LITE_DEVICE",
+            "bridge": "RECEIVED",
+            "session": "6a02f9ac60b349b0a77b6e25956b66b3",
+            "request": 1,
+            "source": "VOICE",
+            "status": "ACK",
+            "authority": "STOPPED",
+            "reason": "OK",
+            "mode": "HAND",
+            "state": "IDLE",
+            "active": 0,
+            "token": ""
+          }
+        ],
+        "transport_state": "STOPPED"
+      }
+    }
+  },
+  "console": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/console/batch_biy72dxy.log",
+    "sha256": "674ebb9f8319969c799787a28878650be4be047ba04a7ad7b377aff96dbda69e",
+    "mode_results": [
+      {
+        "request": 1,
+        "outcome": 10,
+        "selected": 4,
+        "state": 0,
+        "session": "35177809d6df2ecd"
+      },
+      {
+        "request": 2,
+        "outcome": 10,
+        "selected": 0,
+        "state": 0,
+        "session": "35177809d6df2ed0"
+      },
+      {
+        "request": 3,
+        "outcome": 10,
+        "selected": 1,
+        "state": 0,
+        "session": "35177809d6df2ed1"
+      },
+      {
+        "request": 4,
+        "outcome": 10,
+        "selected": 4,
+        "state": 0,
+        "session": "35177809d6df2ede"
+      }
+    ],
+    "mode_sent_host_UTC": [
+      [
+        "2026-12-13T14:49:48.124634+00:00",
+        "voice"
+      ],
+      [
+        "2026-12-13T14:51:08.826647+00:00",
+        "off"
+      ],
+      [
+        "2026-12-13T14:51:30.397354+00:00",
+        "hand"
+      ],
+      [
+        "2026-12-13T14:52:06.802268+00:00",
+        "voice"
+      ]
+    ],
+    "anomaly": {
+      "raw_bytes": 13309,
+      "NUL_bytes": 32,
+      "ROM_banner_fragments": 45,
+      "entry_string_occurrences": 129,
+      "complete_rst_reason_strings": 0,
+      "complete_application_readiness_lines": 1,
+      "logged_Bridge_boot_IDs": [
+        "43d0bc00a5683f50"
+      ],
+      "ROM_fragments_after_readiness": 0,
+      "classification": "Duplicated/truncated startup console data; not a verified physical reset count or firmware root cause"
+    }
+  },
+  "mode_windows": {
+    "off": {
+      "rows": 127,
+      "first_index": 376,
+      "last_index": 502,
+      "first_tick": 2687817,
+      "last_tick": 2709476,
+      "starts": 3,
+      "active_samples": 0,
+      "comm_soft_first_last": [
+        102,
+        102
+      ]
+    },
+    "hand": {
+      "rows": 215,
+      "first_index": 503,
+      "last_index": 717,
+      "first_tick": 2709652,
+      "last_tick": 2746292,
+      "starts": 3,
+      "active_samples": 0,
+      "comm_soft_first_last": [
+        102,
+        113
+      ]
+    },
+    "voice_final": {
+      "rows": 122,
+      "first_index": 718,
+      "last_index": 839,
+      "first_tick": 2746454,
+      "last_tick": 2767351,
+      "starts": 3,
+      "active_samples": 0,
+      "comm_soft_first_last": [
+        114,
+        114
+      ]
+    }
+  },
+  "progression": {
+    "operator_may_proceed": "Existing first powered Voice bench runbook section3, one scoped trial",
+    "conditions": "Necessary STM32-only powered profile deployment VM OFF, exact readback, existing fixture/source/cutoff and powered-profile VM-OFF/VM-ON-idle gates",
+    "powered_hardware_pass": false,
+    "no_Codex_device_operations": true
+  },
+  "limits": [
+    "No powered motion or physical STOP acceptance",
+    "No active cross-source STOP or simultaneous-source competition acceptance",
+    "No microphone/ASR accuracy or active spoken STOP acceptance",
+    "No physical reset/root-cause conclusion from boot fragments",
+    "Hand-selected idle soft/resync incidents retained; not stable-communication certification",
+    "Active Hand-loss DEFERRED; ground/standalone/full B2/MOTOR-STARTUP-01 OPEN"
+  ]
+}

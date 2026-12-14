@@ -7,13 +7,25 @@ typedef int b2_excluded_from_other_profiles_t;
 static bool eligible(const icr_runtime_t *r)
 {
     return r && !r->fault && r->state==ICR_RUNNING && r->authorized &&
-        r->selected==ICR_HAND && r->session && r->bridge && r->hand &&
+        (r->selected==ICR_HAND
+#if ICR_LITE
+         || r->selected==ICR_VOICE
+#endif
+        ) && r->session && r->bridge &&
+        (r->selected==ICR_HAND?r->hand:
+#if ICR_LITE
+         r->voice
+#else
+         0
+#endif
+        ) &&
         r->have_rx && r->have_seq && r->intent && r->intent==r->floor &&
         r->command>=1 && r->command<=4;
 }
 static void off(b2_motion_t *b)
 {
     if(b->io.off) b->io.off(b->io.context); /* STBY first, then software PI stop. */
+    b->startup_assist_a=false;
     for(unsigned i=0;i<2;++i) { pi_speed_stop(&b->pi[i]);b->duty[i]=0; }
 }
 /* age_ms describes the evaluation clock, not the immutable acquisition. A
@@ -59,6 +71,10 @@ bool b2_init(b2_motion_t *b,const dd_geometry_t *geometry,const b2_io_t *io)
     if(!b || !io) return false;
     *b=(b2_motion_t){0};b->io=*io;b->stage=B2_AT_INIT;off(b);
     motion_config_t mc=motion_defaults(geometry);mm_config_t mm=mm_defaults();
+#if ICR_LITE
+    mc.bounded_demo=true;mc.max_run_ms=B2_HAND_DEMO_MS;
+    mc.max_authorization_ms=B2_HAND_DEMO_MS+1000u;
+#endif
     pi_speed_config_t pc={4.0f,10.0f,200,100};
     bool ok=io->off && io->begin && io->apply && io->now;
     ok=motion_init(&b->motion,&mc) && ok;
@@ -71,6 +87,14 @@ void b2_restrict(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
 {
     icr_tick(r,now);
     bool same=b->session==r->session && b->intent==r->intent;
+#if ICR_LITE
+    /* A direction transition/settling cannot renew the same held intent budget.
+     * Active Motion enforces its own remaining duration before any apply. */
+    if(!b->active && b->have_budget && same && b->budget_source==r->selected && eligible(r) &&
+       (uint32_t)(now-b->budget_deadline)<UINT32_C(0x80000000)) {
+        off(b);icr_voice_end(r,ICR_R_LIMIT);icr_stop_local(r);
+    }
+#endif
     if(b->active && eligible(r) && same && r->command!=b->command) {
         off(b);motion_stop(&b->motion,now);mm_disarm(&b->monitor);
         b->active=false;b->input.authorized=false;r->output_inhibited=true;++b->changes;
@@ -102,14 +126,32 @@ static bool start(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     if(b->generation==UINT32_MAX || b->request==UINT32_MAX) {
         b2_trip(b,r,B2_SEQUENCE);return false;
     }
+    uint32_t duration=4000u;
+#if ICR_LITE
+    if(r->selected==ICR_HAND)duration=B2_HAND_DEMO_MS;
+    if(!b->have_budget || b->session!=r->session || b->intent!=r->intent || b->budget_source!=r->selected) {
+        b->budget_deadline=now+duration;b->budget_source=r->selected;b->have_budget=true;
+    }
+    duration=b->budget_deadline-now;
+    if(!duration || duration>=UINT32_C(0x80000000)) {
+        off(b);icr_voice_end(r,ICR_R_LIMIT);icr_stop_local(r);return false;
+    }
+#endif
     b->input.authorized=true;b->input.authorization_generation=b->generation+1u;
     /* Fixed backend envelope, never refreshed/restarted by periodic commands.
      * ICR independently gates every step/apply using its120/160/200ms proof. */
-    b->input.authorization_deadline_ms=now+5000u;
+    b->input.authorization_deadline_ms=now+duration+1000u;
     if(!motion_arm(&b->motion,&b->input)) return false;
     ++b->generation;++b->request;
-    motion_request_t request={(motion_intent_t)r->command,b->request,4000};
-    if(!motion_start(&b->motion,&request,&b->input)) {
+    motion_request_t request={(motion_intent_t)r->command,b->request,duration};
+    bool started;
+#if ICR_LITE
+    bool normal_limit=r->selected==ICR_HAND || (r->selected==ICR_VOICE && r->command<=MOTION_INTENT_BACKWARD);
+    started=normal_limit?motion_start_bounded(&b->motion,&request,&b->input):motion_start(&b->motion,&request,&b->input);
+#else
+    started=motion_start(&b->motion,&request,&b->input);
+#endif
+    if(!started) {
         b2_trip(b,r,B2_MOTION);return false;
     }
     b->session=r->session;b->intent=r->intent;b->command=r->command;
@@ -124,7 +166,10 @@ static bool start(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     }
     b->pi_enables+=2u;
     if(!b->io.begin(b->io.context,direction[0],direction[1])) { b2_trip(b,r,B2_DRIVER);return false; }
-    b->last_control=now;++b->starts;return true;
+#if ICR_LITE
+    b->startup_assist_a=r->selected==ICR_VOICE && r->command==MOTION_INTENT_FORWARD;
+#endif
+    b->last_control=b->last_control_a=now;++b->starts;return true;
 }
 void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uint32_t now)
 {
@@ -141,14 +186,29 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
         b->active=false;b->input.authorized=false;++b->changes;
     }
     bool was_active=b->active;
+    mm_input_t before_step=monitor_input(b,now);
     b->stage=B2_AT_STEP;
     motion_step(&b->motion,&b->input,NULL);
     if(b->motion.output.state==MOTION_FAULT) {
         if(!b->faults) b2_trip(b,r,B2_MOTION);
     }
     if(was_active && !b->motion.output.drive_permit) {
+        if(b->motion.normal_duration_end && b->motion.output.pending_result==MOTION_REASON_TIMEOUT && !b->faults) {
+            /* Output off immediately; a detector already due at this sample
+             * must retain priority over the normal duration terminal. */
+            b->io.off(b->io.context);
+            if(mm_update(&b->monitor,&before_step,NULL)!=MM_OK || b->monitor.output.state==MM_FAULT_LATCHED) {
+                b->stage=B2_AT_MONITOR;b2_trip(b,r,B2_MONITOR);
+            }
+        }
         off(b);b->active=false;mm_disarm(&b->monitor);
-        if(!r->fault && eligible(r)) icr_stop_local(r); /* Complete/timeout is terminal for this intent. */
+        if(!r->fault && eligible(r)) {
+#if ICR_LITE
+            icr_voice_end(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
+                b->motion.output.pending_result==MOTION_REASON_COMPLETED?ICR_R_COMPLETED:ICR_R_LIMIT);
+#endif
+            icr_stop_local(r);
+        } /* Complete/timeout is terminal for this intent. */
     }
     mm_input_t mi=monitor_input(b,now);
     b->stage=B2_AT_MONITOR;
@@ -160,16 +220,30 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
         b->motion.output.stationary_ms>=b->motion.config.stationary_ms) (void)start(b,r,now);
     if(!b->active || !eligible(r)) { off(b);return; }
     if(r->seq!=b->last_seq) { ++b->refreshes;b->last_seq=r->seq; }
+    /* Motion/Monitor have already validated current paired feedback. Consume
+     * immediately, even between ordinary20ms PI cycles; never extend boost to
+     * smooth a target-speed handover or reactivate it after a speed drop. */
+    bool assist_end=b->startup_assist_a &&
+        ((b->monitor.output.confirmed_mask&MM_WHEEL_A)!=0u ||
+         b->input.right_speed.rpm>=b->motion.output.targets.right_rpm);
+    if(assist_end) b->startup_assist_a=false;
     uint32_t dt=now-b->last_control;
-    if(dt<20u) return;
+    if(dt<20u && !assist_end) return;
     if(dt>50u) { b2_trip(b,r,B2_TIMING);return; }
     b->stage=B2_AT_PI;
     for(unsigned i=0;i<2;++i) {
         const encoder_speed_result_t *s=i==0?&b->input.right_speed:&b->input.left_speed;
         pi_speed_feedback_t fb={s->rpm,s->valid,s->fresh};
         float target=i==0?b->motion.output.targets.right_rpm:b->motion.output.targets.left_rpm;
-        if(pi_speed_update(&b->pi[i],target,&fb,dt)!=PI_OK) { b2_trip(b,r,B2_PI);return; }
+        /* B keeps its original20ms cadence, including an early A handover. */
+        if(i==1u && dt<20u) continue;
+        uint32_t elapsed=i==0u?now-b->last_control_a:dt;
+        pi_speed_reason_t result=(i==0u && (b->startup_assist_a || elapsed==0u))?
+            pi_speed_update_hold_integral(&b->pi[i],target,&fb,elapsed):
+            pi_speed_update(&b->pi[i],target,&fb,elapsed);
+        if(result!=PI_OK) { b2_trip(b,r,B2_PI);return; }
         b->duty[i]=b->pi[i].result.signed_duty_permille;
+        if(i==0u && b->startup_assist_a) b->duty[i]=(int32_t)PI_SPEED_DUTY_CAP;
     }
     /* Time can advance during floating-point control. Revalidate actual clock
      * and backend BEFORE apply; hardware callback also checks ISR error under IRQ lock. */
@@ -178,11 +252,30 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
     if(!b->active) return;
     retime_feedback(&b->input,decision,b->motion.config.feedback_age_ms);
     b->stage=B2_AT_COMMIT_STEP;
+    mm_input_t before_commit=monitor_input(b,decision);
     motion_step(&b->motion,&b->input,NULL);
     if(!b->motion.output.drive_permit) {
+        b->io.off(b->io.context);
         if(b->motion.output.state==MOTION_FAULT) b2_trip(b,r,B2_MOTION);
-        else { off(b);b->active=false;icr_stop_local(r); }
+        else if(b->motion.normal_duration_end && b->motion.output.pending_result==MOTION_REASON_TIMEOUT &&
+                (mm_update(&b->monitor,&before_commit,NULL)!=MM_OK || b->monitor.output.state==MM_FAULT_LATCHED)) {
+            b->stage=B2_AT_MONITOR;b2_trip(b,r,B2_MONITOR);
+        }
+        else { off(b);b->active=false;
+#if ICR_LITE
+            icr_voice_end(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
+                b->motion.output.pending_result==MOTION_REASON_COMPLETED?ICR_R_COMPLETED:ICR_R_LIMIT);
+#endif
+            icr_stop_local(r); }
         return;
+    }
+    if(b->startup_assist_a) {
+        /* No assisted apply past original startup deadline if time advanced
+         * during PI. Duplicate acquisition earns no Monitor dwell. */
+        mm_input_t commit=monitor_input(b,decision);
+        if(mm_update(&b->monitor,&commit,NULL)!=MM_OK || b->monitor.output.state==MM_FAULT_LATCHED) {
+            b->stage=B2_AT_MONITOR;b2_trip(b,r,B2_MONITOR);return;
+        }
     }
     b->stage=B2_AT_APPLY;
     if(!b->io.apply(b->io.context,b->duty[0],b->duty[1])) {
@@ -192,7 +285,10 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
         else b2_trip(b,r,B2_DRIVER);
         return;
     }
-    b->last_control=decision;++b->controls;
+    /* Early A-only handover must not shift B's normal schedule/integration dt. */
+    if(dt>=20u) b->last_control=decision;
+    b->last_control_a=decision;
+    ++b->controls;
 }
 bool b2_recover(b2_motion_t *b,icr_runtime_t *r,bool pressed,bool transport_ok,uint32_t now)
 {

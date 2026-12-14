@@ -1,0 +1,28 @@
+{
+  "kind": "Offline arithmetic/current pure-scheduler checks, not measured hardware RTT",
+  "scheduler": "send-based; no extra RTT added; late reply sends next immediately",
+  "scheduler_checks": [
+    {
+      "last_send_s": 0,
+      "reply_s": 0.02,
+      "next_send_s": 0.05
+    },
+    {
+      "last_send_s": 0,
+      "reply_s": 0.12,
+      "next_send_s": 0.12
+    }
+  ],
+  "device_period_ms": 50.0,
+  "client_response_timeout_ms": 150.0,
+  "hardware_REPLY4_clock": 764834,
+  "hardware_current_authority_deadline": 764943,
+  "remaining_ms": 109,
+  "counterexample": {
+    "assumed_reply_delivery_delay_ms": 110,
+    "within_existing_PC_timeout": true,
+    "earliest_next_send_clock_without_uplink_delay": 764944,
+    "authority_already_expired": true,
+    "actual_delay_measured": false
+  }
+}

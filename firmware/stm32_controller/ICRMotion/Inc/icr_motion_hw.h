@@ -45,6 +45,7 @@ _Static_assert(sizeof(b2_status_t)==88u*sizeof(uint32_t),"B2_snapshot_v3_words")
 #undef B2_DECLARE
 extern volatile b2_status_t g_b2_status,g_b2_snapshot;
 extern volatile uint32_t g_b2_snapshot_request;
+bool icr_motion_hw_stationary(void);
 void icr_motion_hw_init(icr_runtime_t *r);
 void icr_motion_hw_restrict(icr_runtime_t *r,uint32_t now);
 void icr_motion_hw_step(icr_runtime_t *r,uint32_t now);

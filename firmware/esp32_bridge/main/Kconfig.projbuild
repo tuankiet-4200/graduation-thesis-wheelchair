@@ -1,4 +1,8 @@
 menu "Wheelchair Bridge M4.1 (no Hand, no motor authority)"
+config B_LITE_VOICE
+    bool "M9.2 B-Lite Voice UDP adapter and channel6 bench SoftAP"
+    depends on ICR_LITE
+    default y
 config BRIDGE_OBSERVATION_ISOLATION
     bool "D4.2A-R3-FIX2 ESP-NOW observation RX only, NO UART/control"
     depends on RF_POLICY_ENABLED && RF_OBSERVATION_ENABLED && !RF_BENCH_ENABLED

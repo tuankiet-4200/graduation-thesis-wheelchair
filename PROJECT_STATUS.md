@@ -1,7 +1,341 @@
 # GRADUATION THESIS — PROJECT STATUS
 
-**Last updated:** 13/12/2026
+**Latest14December HAND interactive rehearsal on final36308-byte STM32: deployed/readback PASS; scoped unloaded wheels-raised evidence.**
+Operator confirms Neutral+dead-man press+gesture start, dead-man release STOP,
+and successive motion sessions without script/board restart. Complete180s capture
+1062 raw-verified samples:19 sessions F6/B8/L2/R3, START→STOP217–3831ms, allSTOPPED,
+authority/outputs/PI off and settled. Both encoder speed channels/output recorded.
+No sampled hard/Monitor/encoder/first fault; UART39 pre-existing/unchanged, parse/
+overflow0. Soft communication113→154(+41), resync+52/hard0: availability remains
+imperfect;7 share STOP poll intervals, but all19 saved STOPs precede160/200ms
+freshness deadlines. Do not attribute every STOP to communication loss or a
+specific input without packet/button timing. Original early19-row idle capture
+FAIL/INTERRUPTED retained; termination cause not confirmed, no firmware fault.
+HAND usability: release+Neutral+fresh press for each new direction; cannot hold
+through Neutral. Initial~2s Neutral wait cause OPEN. No hardware30s expiry or90deg
+completion demonstrated; no new Voice/microphone/startup-assist acceptance.
+Frozen final36308 SHA20640400…9640607 and35820 c561 rollback preserved; no source,
+build, regression, hardware/flash changes in review. Local checkpoint/tag
+`demo-hand-interactive-v1` authorized, no push. Ground/standalone/full B2/safety,
+controlled active loss/reset and Motor A efficacy remain OPEN/deferred.
+[HAND rehearsal closeout](docs/testing/B_LITE_HAND_INTERACTIVE_REHEARSAL_CLOSEOUT.md),
+[offline review](docs/testing/evidence/DEMO_HAND_INTERACTIVE/session_20261214_01/hardware_review.json).
+Older NOT FLASHED/next-deployment statements below retain their historical scope.
+
+**Latest14December final interactive raised-wheel demo package software/host/one STM32 build PASS; NOT FLASHED.**
+Approved HAND30s per authorized source session/intent, VOICE4s, fixed budget through
+same-held-intent direction changes; no mode-wide timer or automatic renewal.
+Existing90deg targets retained for Hand/Voice turns; Voice incomplete turn timeout
+strict. Only opted-in HAND/Voice F/B normal expiry off/retire +200ms stationary/
+1000ms settle is nonfault terminal; Monitor/encoder/time/comm/settle faults retain
+priority. Default/legacy Motion strict TIMEOUT retained, source120/160/200/startup
+440/PWM20percent unchanged. Retain A-only Voice FORWARD assist, original35820-byte
+c5613f36…ddf2cca artifact/manifest unchanged as rollback. Bridge/Hand/common/PC UDPv2
+unchanged; no timestamp-window/clock redesign. Hand actual firmware does NOT rearm
+while button held through Neutral: release+Neutral+new press after retirement.
+Successive commands need no scripts/reset/reflash. New PC persistent actual mic:
+separate capture/ASR processes, UDP single owner50ms, priority STOP/no confirmation,
+fresh movement confirmation/genuine ACCEPTED, bounded queues/stale-audio barriers,
+worker failure stops/ceases renewal; /pause /resume and keyboard STOP fallback.
+Installed real Voice repo, v1.8.2/tiny.en restored persistent/checksum/CPU PASS.
+12 duration/fault cases69256 checks×normal/san, final-macro UART/output0/1×2,
+Hand688×2,startup13/3031×2,27 new+83 existing PC,33 retained+6 interactive platform,
+strict legacy Motion/PI/current backend gates PASS. Isolation21/27 resolved/test
+fixed strictly: root HEAD/current27 configs identical,8 PI consumers/19 exclusions,
+5 negative tests/full PI target PASS. Real ASR Stop! smoke/priority + fake-motion
+owner40 KEEP50–52ms PASS; synthetic Forward→Far away rejected, not real mic acceptance.
+One final powered build36308-byte SHA20640400518ec36a87b76fa3944b1218dc963358ef16aba52cee612309640607,
+no warnings, no Bridge/Hand rebuild. Candidate NOT FLASHED/hardware-verified.
+[Closeout](docs/testing/B_LITE_FINAL_INTERACTIVE_DEMO_CLOSEOUT.md),
+[final manifest](docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/final_manifest.json),
+[complete offline interactive/fallback runbook](docs/testing/B_LITE_FINAL_INTERACTIVE_DEMO_RUNBOOK.md).
+Next separate approval for operator STM32-only deployment/raised-wheel demo;
+no Codex hardware/mic/reset/flash/commit/push. Main demo HAND; no old pulse/batch
+campaign or tuning. Motor A efficacy/real mic/physical new30s/full powered safety/
+active cross-source STOP/ground/standalone/full B2 pending/deferred. Older notes
+below retain their historical scope.
+
+**Latest14December A startup-assist implemented/host-tested/STM32-powered-built once; candidate NOT FLASHED.**
+Approved A RIGHT/VOICE FORWARD only:200permille/CCR160 at first permitted PI cycle,
+one-shot per authorized generation. End at Monitor A confirmation OR valid fresh
+A speed>=target first; no rearm after later speed loss/KEEP. Integral held during
+override; immediate current-feedback PI handover/separate A dt preserves B cadence
+and prevents double integration. STOP/revoke/mode/fault/off consumes assist.
+440ms/Monitor5RPM/60ms/6counts/UART120/160/200/output20percent/4s unchanged.
+B/Hand behavior and Bridge/Hand/PC Voice sources/artifacts unchanged;161 protected
+hashes match. No cross-coupling/heading/perfect PI tuning. UDPv2 hardware-tested
+scope/loss PASS and both-wheel observation retained, no loss-gate repetition.
+13 cases/3031 checks normal+ASan/UBSan, actual UART/output profiles0/1×2, existing
+PI20/1956944 checks each, backend13/2764 plus Hand/output gates and33 UDPv2 tests
+PASS. Historical PI isolation fails fixed21/current27 profile assumption; raw
+failure retained, direct logic/current gates PASS, no unrelated test relaxation.
+One jobs1 STM32 powered build PASS/no warnings:35820 bytes SHA c5613f36…ddf2cca.
+NOT FLASHED/hardware-verified; bounded candidate, not a proved motor fix. No
+hardware/reset/flash/commit/push. Current deployed STM32 still old35556-byte image.
+Next requires separate deployment approval: powered STM32-only identity/flash/
+readback then one secured FORWARD18, sample mismatch/A lead/overshoot, all A/B/C
+ready before one Wi-Fi switch. No accepted source-loss repeat or motor tuning.
+[Closeout](docs/testing/B_LITE_M9_2_STARTUP_ASSIST_CLOSEOUT.md),
+[manifest](docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/final_manifest.json),
+[future retest](docs/testing/B_LITE_M9_2_STARTUP_ASSIST_RETEST_RUNBOOK.md).
+Motor A/MOTOR-STARTUP-01, explicit powered Voice STOP/cross-source STOP/microphone/
+full B2/ground remain OPEN. Earlier proposal-only next actions are historical.
+
+**Latest14December UDPv2 hardware: Bridge deployed/readback PASS; source-loss gate scoped PASS; BOTH wheels physically rotated; FORWARD18/STOP incomplete due to Motor Monitor startup fault.**
+`flash_bridge_ruu12t6_` verifies exact806384-byte c8ba16ba…47872ba candidate,
+Bridge-only; retained powered STM32/Hand unchanged. `capture_hyf2geq0`:533 raw
+snapshots/1068 CLI exit0, exact profile2 readback. First confirmation timeout sent
+no requests/no START. Real loss START6895899→STOP6896181=282ms,103ms before
+beacon160 expiry; actual REVOKED/inhibition and278 safe samples47.512s/no restart.
+Required new-contract VM-disconnected loss gate CLOSED within recorded scope;
+do not repeat it/old VM-OFF batch. Powered START6943947→FIRST_FAULT6944387=440ms:
+origin8 B2_MONITOR/stage4/reason1 STARTUP_FAILURE/status0; output off, PI reasons0.
+Saved RX16ms/beacon32ms old at trip, comm_soft98 unchanged/errors unchanged;
+Voice remained valid through motor fault, no transport redesign justified.
+Operator observed BOTH wheels rotating, A RIGHT slightly slower. Preserve that
+physical observation separately from incomplete18-heartbeat/explicit STOP case.
+Last active sampled A0RPM/2 forward counts vs B17.142RPM/103; postfault A29/B150
+counts include coast, not exact fault counts. Fault wheel mask/RPM-at-trip absent.
+Original capture FAIL/INTERRUPTED is actual unexpected fault, not operator Ctrl+C;
+only one postfault sample, no long-tail no-restart claim.1136 originals unchanged.
+Review-only proposal: Voice FORWARD A-only one-shot startup floor at existing
+200permille/CCR160, genuine Monitor confirmation or original440ms end, all STOP/
+freshness/Monitor/output/4s guards retained, B/Hand behavior unchanged. Needs
+separate software approval; no production change/build/hardware/reset/flash/
+commit/push in review. Motor A startup/MOTOR-STARTUP-01 remains OPEN; slight
+steady speed mismatch does not require perfect PI tuning for demo.
+[Hardware closeout/fault review/proposal](docs/testing/B_LITE_M9_2_VOICE_SESSION_HARDWARE_REVIEW.md),
+[offline verification](docs/testing/evidence/B_LITE/M9_2_VOICE/session_hardware_review_20261214_01/verification.json).
+Powered explicit Voice STOP/cross-source STOP/microphone/full B2/ground remain OPEN.
+All earlier NOT FLASHED/deployment/next-trial notes below are historical.
+
+**Earlier14December software closeout — implemented/host-tested/Bridge-built PASS; NOT FLASHED at that checkpoint.**
+Operator approved replacing end-to-end PC proof RPC with UDPv2 ARM/session and a
+bounded Bridge publisher. ARM500ms single-use for START/nonmoving; confirmation
+and actual central ACCEPTED mandatory. PC generation-stamped heartbeat50ms,
+source age300ms from conservative clock anchor, never arrival alone. Bridge50ms
+publishes genuine UART proof only while source valid, no per-KEEP result wait.
+STOP/expiry/mode/reset/revoke retires nonce/cache, no auto restart. STM32/common/
+Hand source/config/artifacts unchanged; UART120/160/200, Monitor/output/source
+exclusion/4s limit retained. Pairwise clock model<=1.01 is an assumption, not a
+measurement: nominal460/610ms plus20ms STM32 service ->480/630 equal-rate, or
+conservative482/632 Bridge-ms under relative drift. No physical STOP/coast claim.
+33 actual-UART/platform integration tests,32 native normal/sanitizer executions,
+68 PC regressions, backend/old output/Bridge recovery/Hand wire and legacy C UDP
+PASS. One Bridge target build806384-byte BIN SHA c8ba16ba…47872ba, same SDK config.
+Existing on-board Bridge is still previous c3a0fd29… candidate whose sustained
+hardware retest failed; new PCv2 requires the NEW Bridge, no silent v1 fallback.
+No hardware/flash/commit/push. New deployment/hardware approval needed before one
+essential VM-disconnected source-loss gate and one secured powered pulse, all
+A/B/C prepared before one Wi-Fi switch. Do not repeat old VM-OFF batch/powered
+trials or tune motor A. Prior raw evidence/statuses remain preserved.
+[Session closeout](docs/testing/B_LITE_M9_2_VOICE_SESSION_CLOSEOUT.md),
+[manifest](docs/testing/evidence/B_LITE/M9_2_VOICE/voice_session_20261214_01/final_manifest.json),
+[concise retest](docs/testing/B_LITE_M9_2_VOICE_SESSION_RETEST_RUNBOOK.md).
+Powered Voice/startup A/physical and cross-source STOP/microphone/full B2/ground/
+MOTOR-STARTUP-01 remain OPEN. Earlier proposal-only notes below are historical.
+
+
+**Last updated:** 14/12/2026
 **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+
+**Latest14December hardware retest — corrected Bridge deployed/readback PASS; KEEP send cadence demonstrated, sustained powered Voice FAILED/OPEN.**
+`deploy_keep_corrected_bridge/bridge_0bvoti0g`: exact corrected824432-byte app,
+MAC/full bootloader/partition/app readbacks PASS; STM32/Hand not written. Matching
+`powered_keep_corrected_once/capture_1l26dqaq`:1060 snapshots/2122 CLI exit0, exact
+retained powered profile2. Trial1 START845755→STOP845917=162ms, proof845757+160;
+KEEP3 admitted845803/sequence3/refresh1 despite no PC ACK. KEEP4 PC send50.124ms
+afterKEEP3, same START proof; no second admission. PC local proof guard is distinct
+from central expiry; cancellation timestamp absent. Exact loss/delay point of
+RESULT3 not observable; no unique Wi-Fi/UART/STM32 service root cause established.
+Trial2 OPEN RX862480 echoSTATUS862429, RESULT862482; READY deadline862589 leaves
+107ms after RESULT. OPEN RTT130.739ms, next START Bridge-local STALE_SESSION,
+no new START; session/comm_soft advance, output remains inhibited. READY expiry
+fits sampled retirement window; exact retirement tick/first cause not directly saved. Core proof
+roundtrip/READY budget remains too tight for demonstrated latency despite async
+sender. FIRST_FAULT/Monitor/hard faults0, UART25390/parser2/overflow0 unchanged.
+Trial1 STBY/CCR/PI enabled, targets30/30RPM; A transient1 normalized count then0,
+B56 counts final. Operator saw neither motor rotate; preserve visual report,
+no powered-motion PASS/startup A claim.656 inhibited tail snapshots/no restart.
+[Evidence-backed review/proposal](docs/testing/B_LITE_M9_2_VOICE_KEEP_HARDWARE_REVIEW.md),
+[verification](docs/testing/evidence/B_LITE/M9_2_VOICE/keep_hardware_review_20261214_01/verification.json).
+Stop current powered retries. Proposal ONLY, needs approval: bounded Voice source
+session/publisher Bridge+PC, PC generation-age300ms/ARM500ms, central UART160/RX200
+unchanged; logical loss bound460ms from last genuine PC source generation (feedback worst610ms from last valid receipt if STOP lost). Explicit trust/bound change, not a scheduler fix.
+Target retain exact STM32/Hand/Monitor; no production/deadline edit, build, hardware,
+flash, commit/push in this review. Original10504 raw files/statuses preserved.
+Prior software Host PASS remains scoped; old NOT FLASHED/next-powered notes below
+are historical. VM-OFF accepted scope retained, new contract not implemented or
+accepted; powered/full B2/physical STOP/microphone/MOTOR-STARTUP-01 still OPEN.
+
+**Latest14December — KEEP correction Implemented / Host-tested / Bridge-built PASS; new Bridge NOT FLASHED, hardware acceptance PENDING.**
+Operator separately approved software-only Bridge+PC correction/tests/one Bridge
+build. Bridge bounded issued-proof history4, reply slots4, one UART awaiting+one
+queued KEEP;20ms/120ms waits unchanged. PC active CLI now sends KEEP50ms independent
+of ACK, max4 outstanding/150ms timeout, genuine received proof only/120ms bound.
+Out-of-order ACK cannot roll proof back; STOP/terminal/uncertainty cancels pending,
+no auto START/replay. Terminal-only outcome query after retirement never renews
+authority. STM32/common/Hand sources and exact artifacts unchanged; no motor tuning.
+17 native cases/824 checks normal+ASan/UBSan,16 PC+production-C virtual-network
+tests,6 PC legacy tests,68 existing PC regressions,12 Voice backend cases/4280
+checks normal+sanitizer, both output-gate profiles normal+sanitizer,35 Bridge
+recovery cases×2 and14 valid retained Hand wire frames PASS. Same113ms fixture
+revokes synchronous sender; pipeline completes18 KEEP→STOP/one START/no comm_soft.
+Beyond freshness budget or request reordering still fails closed; physical latency
+origin not localized. One jobs1 Bridge target build PASS:824432-byte app BIN
+SHA c3a0fd29d85a745be060b6e80d749c237d65bdcd3ae7996f6e8573e7f424bfc7.
+Exact prior SDK config; only existing BT Kconfig warning. No target STM32/Hand
+rebuild, flash, hardware access, commit/push. Preserve all raw/interrupted evidence.
+[Closeout](docs/testing/B_LITE_M9_2_VOICE_KEEP_CORRECTION_CLOSEOUT.md),
+[deployment manifest](docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/final_manifest.json),
+[one conditional powered retest/complete Terminal C](docs/testing/B_LITE_M9_2_VOICE_KEEP_RETEST_RUNBOOK.md).
+Next requires separate operator deployment/hardware authorization: Bridge-only
+VM-OFF MAC/flash/full readback then one powered pulse with A/B/C ready before Wi-Fi
+switch. Do not use old synchronous pulse wrapper or repeat VM-OFF batch. Powered
+Voice/startup A/physical and cross-source STOP/microphone/full B2/ground remain
+OPEN; MOTOR-STARTUP-01 separate/untuned. Older pending-software-approval notes below
+are historical, as are prior software-only NOT FLASHED assertions for retained
+STM32/old Bridge images; this new Bridge candidate is still NOT FLASHED.
+
+**Latest13December KEEP review — power-save-off trial expires after203ms; synchronous PC ACK bottleneck confirmed; PC-only pipelining incompatible with current Bridge contract.**
+`powered_ps_off_once/capture_kza5vl_7`,1066 snapshots/2134 CLI exit0 and exact
+powered35556-byte readback: START2039514→STOP2039717=beacon2039557+160. Saved
+RX2039614+200 is later; comm_soft81→82, FIRST_FAULT/Monitor/hard fault0, UART/parser/
+overflow unchanged. Profile2/STBY/CCR/PI/drive enabled, targets+30/+30RPM. Operator
+saw motor B rotate, encoder68→135(+67); A no visible rotation, signed−60 unchanged
+while active, final−59. A startup issue remains separate/unresolved, not normal.
+680 inhibited tail samples/116.297s, no restart. PC sessionf6b9be8a905c4db49b3f3b28dbf2ccb6:
+KEEP2 RTT113.045ms blocks next send to113.138ms gap,63.138ms late; next send0.093ms
+after ACK. Physical latency origin not localized; power-save-off is operator confirmed.
+Production Bridge rejects concurrent KEEP as BUSY and rotates exact-match token
+before PC receives ACK; stale-token background sends are unsafe/incompatible.
+No production PC/firmware correction implemented. Need separate approval for bounded
+Bridge issued-proof/pending handling + PC nonblocking KEEP, retaining all deadlines,
+proof/STOP/confirmation/no-replay semantics and exact STM32/Hand. Host regression:
+8 C cases/222 checks normal+ASan/UBSan,6 PC tests including113ms spike PASS, proving
+current blocker and safety handling, not a corrected sender. All8313 raw files
+unchanged during task; old console prefix retained despite pre-task append.
+[Review/proposed minimum correction](docs/testing/B_LITE_M9_2_VOICE_KEEP_CONTRACT_REVIEW.md),
+[verification](docs/testing/evidence/B_LITE/M9_2_VOICE/keep_contract_20261213_01/verification.json),
+[one conditional retest](docs/testing/B_LITE_M9_2_VOICE_KEEP_RETEST_RUNBOOK.md).
+No hardware access/target build/flash/commit/push. VM-OFF scoped PASS retained;
+powered Voice, both-motor startup, physical/cross-source STOP/microphone/full B2/
+ground/MOTOR-STARTUP-01 OPEN. Old power-save-only retry and first-trial instructions
+below are superseded; do not repeat current synchronous powered trial.
+
+**Latest13December powered Voice review — START reached powered outputs, then source expiry at205ms; powered acceptance incomplete.**
+Already deployed STM32 profile2 `powered_deploy_stm32/flash_icedn9s7` full readback
+matches35556-byte SHA63774c70…cdd3. Matched `powered_first_voice/capture_zv89xxx2`
+has239 snapshots, PC sessionb259593344654d098321320b064742cd; ACCEPTED/two
+CONTINUING then request5 REVOKED. START764738→STOP764943=205ms. Actual active
+sample764810 has output_inhibited0/STBY1/CCR100,101/PI mask3, duty125/127permille,
+targets+30/+30RPM and signed encoderA−10→−62/B9→67 (finalA−60/B68). Preserve
+operator report: no visible motor rotation; no sustained/physical motion PASS.
+Exact stopping cause: saved beacon764783+160=764943; last admitted RX764834,
+RX200 deadline765034. comm_soft80→81, STOP counter stays83 until later cleanup;
+FIRST_FAULT0/Monitor STARTUP/no trip/fault0, UART/parser/overflow counters unchanged.
+Not VM-OFF inhibition, Monitor440ms failure,4s limit or planned STOP.136 inhibited
+tail snapshots/no restart. Original interrupted captures and all6175 files preserved.
+Upstream delay not localized: original log lacks host send/receive times. PC
+scheduler is send-based50ms, but synchronous reply wait can exceed remaining109ms
+budget after KEEP2 RESULT; no specific Bridge UART or STM32 service defect proven.
+Read-only laptop inspection: wheelchair-b-lite profile powersave=default, effective
+global wifi.powersave3(enable). This is a correction candidate, not proof of sleep
+causing the trial. Shortest continuation: operator sets only this profile to2(disable),
+one existing bounded retry with per-RPC timestamps; keep50ms/deadlines/protocol/
+Motor Monitor/gains/output gate unchanged. No VM-OFF repetition, rebuild/reflash,
+source/helper modification or Codex hardware/configuration change in this review.
+[Diagnosis and PC-only next step](docs/testing/B_LITE_M9_2_POWERED_VOICE_EARLY_REVOKE_REVIEW.md),
+[verified evidence](docs/testing/evidence/B_LITE/M9_2_VOICE/powered_revoke_review_20261213_01/verification.json).
+Powered/physical STOP, active cross-source STOP/microphone/full B2/ground/
+MOTOR-STARTUP-01 remain unaccepted/OPEN; active Hand-loss DEFERRED. Earlier
+powered-not-yet-deployed/first-trial-permission notes below are historical.
+
+**Latest13December — remaining M9.2 VM-OFF batch scoped Hardware PASS; first powered Voice trial may proceed under existing gates.**
+`remaining_vmoff/capture_3zte9zmb`:840 snapshots, exact VM-OFF readback,1682 recorded
+CLI calls exit0. Exactly two additional START/generation/request edges1→2→3:
+FORWARD Voice silence revokes at2649476=beacon2649316+160 (STOP counter unchanged),
+then new confirmed BACKWARD with two KEEP ACKs stops at2663900,40ms before
+beacon2663780+160 and136ms before RX200ms. Central STOPPED, full inhibition and604
+safe tail samples103.389s/no restart; no physical STOP latency/motion claim.
+All samples profile1/output_inhibited1/STBY/CCR0/fault0. UART/parser/overflow/hard
+counters unchanged. Console batch_biy72dxy has four accepted mode requests
+VOICE→OFF→HAND→VOICE; PC OFF/HAND rejection and idle Voice STOP under HAND agree
+with timestamps/sessions, no extra START in any idle/mode/rejection interval.
+Original capture remains FAIL/INTERRUPTED; operator Ctrl+C after completed batch
+is recorded separately, not firmware failure. All4833 raw originals hashed,
+including unchanged previous3142. Startup duplicated/truncated ROM/entry fragments
+and32 NULs are retained as a console anomaly, not physical reset counts or a
+firmware root cause; normal readiness and four mode ACKs follow. HAND idle soft/
+resync incidents remain recorded; no stable-link/root-cause acceptance implied.
+VM-OFF adapter gates closed within scope: no repeated successful tests/Hand
+mapping/deploy/regression. Operator may proceed to existing one first powered Voice
+bench trial, with required STM32-only powered profile/readback (not yet deployed),
+VM-OFF/VM-ON-idle baseline and retained fixture/source/cutoff gates. Prepare A=SWD
+powered capture, B=persistent console, C=PC before one Wi-Fi switch per session.
+No Codex board access/build/flash/helper/source change/commit/push in this review.
+[Latest scoped closeout](docs/testing/B_LITE_M9_2_VOICE_VM_OFF_HARDWARE_CLOSEOUT.md),
+[powered instructions, section3](docs/testing/B_LITE_M9_2_VOICE_NEXT_SESSION_RUNBOOK.md),
+[verified evidence](docs/testing/evidence/B_LITE/M9_2_VOICE/hardware_review_20261213_02/verification.json).
+Powered/physical STOP, active cross-source STOP, microphone, active reset/mode
+competition, physical90deg/continuous>4s/full B2/ground/MOTOR-STARTUP-01 remain
+unaccepted/OPEN; active Hand-loss DEFERRED. Previous pending-batch notes below
+are historical; the original FORWARD STOP ambiguity is preserved, with its separate
+gate now covered by the new BACKWARD fresh-proof STOP.
+
+**Latest13December operator M9.2 hardware update — scoped VM-OFF FORWARD/KEEP/STOP-ACK PASS.**
+STM32 VM-OFF `deploy_stm32/flash_uyi0ar63` and Bridge
+`deploy_bridge/bridge_68or4rp2` exact full readbacks match software02; Hand unchanged.
+New deployed pair is M9.2 VM-OFF/Bridge, not the older M9.1 STM32/Bridge images.
+Powered profile remains built only. All3142 original files/1518 snapshots verified;
+failed deployments and all original capture statuses retained.265 snapshots in
+`capture_4ekhq16r` show one FORWARD START/generation1, targets+30/+30RPM, two KEEP
+refreshes, central STOPPED ACK and189 inhibited tail samples22.591s/no restart;
+all STBY/CCR0, output_inhibited1, fault0, no UART/parser/overflow delta. Raw capture
+still `FAIL/INTERRUPTED: `; operator Ctrl+C after PC completion is a separate addendum.
+**STOP first cause is not isolated:** stop_ms1315614 equals saved beacon1315454+160ms,
+with comm_soft99→100. Accept STOP delivery/ACK/inhibited ending, not independent
+active STOP priority or measured latency. Earlier idle UART/soft incidents remain.
+Console readiness workaround: open once VM OFF, wait≥5s/readiness, then mode voice;
+require STM32 MODE_RESULT outcome10/selected4/state0. Boot banners were observed on
+serial open; keep one console open through the batch, no claimed reset-free open.
+Next is one Wi-Fi session for remaining VM-OFF Voice silence/no replay, fresh
+BACKWARD intent + fresh-proof STOP, OFF/HAND exclusion and Voice STOP under HAND;
+no repeated successful FORWARD/mapping/deployment. Prepare three terminals before
+switching home Wi-Fi→wheelchair-b-lite, return home once for offline review, then
+one conditional powered Voice session. No helper/firmware change/build/regression
+rerun/Codex hardware access/commit/push in this review.
+[Hardware closeout](docs/testing/B_LITE_M9_2_VOICE_VM_OFF_HARDWARE_CLOSEOUT.md),
+[complete offline-ready batch + conditional powered commands](docs/testing/B_LITE_M9_2_VOICE_NEXT_SESSION_RUNBOOK.md).
+Active Hand-loss remains DEFERRED; powered Voice, active source-switch/reset,
+physical90deg/long continuous/active spoken STOP/standalone/full B2/ground and
+MOTOR-STARTUP-01 remain unaccepted/OPEN. Earlier software/deployment-pending notes
+below are historical for their recorded phase.
+
+**Latest13December — M9.2 Voice-to-B-Lite adapter SOFTWARE/BUILD PASS; hardware pending.**
+The operator separately authorized implementation beyond the M9.1 stop point.
+Existing English Voice/ASR/parser/confirmation are reused: explicit device profile,
+central results, send-based KEEP50ms (mock100ms unchanged). Bridge integrates the
+existing bounded UDP parser/listener with one UART owner and channel6 SoftAP/STA
+Wi-Fi owner. USB HAND/OFF/VOICE requests are selected centrally by STM32, with
+STOP/revoke, stationary admission and exclusive freshness. STOP from either source,
+no cached restamp/replay, original120/160/200/40/20ms limits, startup440ms and4s run
+bound remain. Completion/LIMIT/revocation/fault are terminal; no repeated START.
+67 PC tests,12 Voice cases×normal/sanitizer, actual UART/output gates in both profiles,
+150 retained HAND/core/backend/Bridge executions,5575 UDP checks×normal/sanitizer and
+14 byte-identical retained Hand frames PASS. Final sequential-j1 Bridge/VM-OFF/
+powered builds PASS; full artifact/source provenance PASS. Candidate:
+`docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/final_manifest.json`.
+Exact Hand artifact retained, no Hand rebuild/retest. Current deployed hardware
+still uses the M9.1 manifest; new Bridge/STM32 are NOT FLASHED/HARDWARE-VERIFIED.
+No Codex device access/commit/tag/push. Initial attempts and ACK regression failures
+are retained separately. Next: operator-led Voice VM-OFF deployment/check only;
+[closeout/artifacts](docs/testing/B_LITE_M9_2_VOICE_CLOSEOUT.md),
+[exact runbook](docs/testing/B_LITE_M9_2_VOICE_VM_OFF_RUNBOOK.md).
+4s+ continuous, active spoken STOP, physical90-degree accuracy/real network timing
+and Voice hard-fault recovery workflow remain unaccepted. Active Hand-loss stays
+PENDING/DEFERRED; ground/standalone/full B2/MOTOR-STARTUP-01 OPEN. Earlier stop/proposal
+statements below are historical, superseded only within this software-only scope.
 
 **M9.1 local checkpoint13December — operator-authorized commit/tag; STOP here before M9.2 implementation.**
 Restorable baseline: existing B-Lite Hand controls actual motors in four directions

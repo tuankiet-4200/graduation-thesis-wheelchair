@@ -1,0 +1,83 @@
+{
+  "scope": "SAMPLED ONLY; estimator RPM, not tachometer/true transient peaks or physical STOP latency",
+  "capture": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/voice_session_once/capture_hyf2geq0",
+  "generation": 3,
+  "startup_0_to_440ms": {
+    "samples": 3,
+    "max_absolute_mismatch_RPM": 17.142,
+    "max_A_lead_RPM": 0,
+    "max_A_target_overshoot_RPM": 0,
+    "max_B_target_overshoot_RPM": 0,
+    "peak_RPM_A": 0.382,
+    "peak_RPM_B": 17.142
+  },
+  "entire_active_pulse": {
+    "samples": 3,
+    "max_absolute_mismatch_RPM": 17.142,
+    "max_A_lead_RPM": 0,
+    "max_A_target_overshoot_RPM": 0,
+    "max_B_target_overshoot_RPM": 0,
+    "peak_RPM_A": 0.382,
+    "peak_RPM_B": 17.142
+  },
+  "rows": [
+    {
+      "host_utc": "2026-12-13T21:18:53.971091+00:00",
+      "tick": 6944001,
+      "age_ms": 54,
+      "rpm_A": 0.382,
+      "rpm_B": 0.382,
+      "target_A": 30.0,
+      "target_B": 30.0,
+      "raw_a": 4294967295,
+      "raw_b": 57,
+      "duty_right": 130,
+      "duty_left": 130,
+      "ccr1": 104,
+      "ccr2": 104,
+      "integral_right_milli": 11915,
+      "integral_left_milli": 11915,
+      "monitor_state": 1,
+      "monitor_reason": 0
+    },
+    {
+      "host_utc": "2026-12-13T21:18:54.137019+00:00",
+      "tick": 6944169,
+      "age_ms": 222,
+      "rpm_A": 0.0,
+      "rpm_B": 14.142,
+      "target_A": 30.0,
+      "target_B": 30.0,
+      "raw_a": 4294967295,
+      "raw_b": 90,
+      "duty_right": 185,
+      "duty_left": 122,
+      "ccr1": 148,
+      "ccr2": 97,
+      "integral_right_milli": 65594,
+      "integral_left_milli": 59423,
+      "monitor_state": 1,
+      "monitor_reason": 0
+    },
+    {
+      "host_utc": "2026-12-13T21:18:54.302134+00:00",
+      "tick": 6944336,
+      "age_ms": 389,
+      "rpm_A": 0.0,
+      "rpm_B": 17.142,
+      "target_A": 30.0,
+      "target_B": 30.0,
+      "raw_a": 4294967294,
+      "raw_b": 159,
+      "duty_right": 197,
+      "duty_left": 126,
+      "ccr1": 157,
+      "ccr2": 100,
+      "integral_right_milli": 77509,
+      "integral_left_milli": 75456,
+      "monitor_state": 1,
+      "monitor_reason": 0
+    }
+  ],
+  "limitations": "SWD polling may miss target crossing, assist release and transient overshoot. Zero sampled overshoot does not prove no overshoot. Post-STOP/coast excluded."
+}

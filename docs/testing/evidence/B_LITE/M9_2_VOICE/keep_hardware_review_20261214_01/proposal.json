@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSED_ONLY / NOT APPROVED / NOT IMPLEMENTED",
+  "scope": "Bridge+PC Voice source session/publisher; target exact retained STM32 and Hand; no Monitor/gain/output changes",
+  "PC_generation_age_ms": 300,
+  "ARM_nonmotion_ms": 500,
+  "PC_heartbeat_ms": 50,
+  "Bridge_publish_ms": 50,
+  "feedback_silence_ms": 150,
+  "central_admission_ms_unchanged": 120,
+  "central_expiry_ms_unchanged": 160,
+  "central_RX_ms_unchanged": 200,
+  "Monitor_startup_ms_unchanged": 440,
+  "request_cap_ms_unchanged": 4000,
+  "model_loss_bound_from_last_genuine_PC_generation_ms": 460,
+  "conditional_model_bound_from_last_valid_feedback_receipt_if_STOP_lost_ms": 610,
+  "qualifications": [
+    "Not measured physical STOP latency; existing service bound also applies; not a bound from unknown physical RF failure time",
+    "Requires conservative anchor/elapsed timestamp age, drift/wrap/future/replay validation and feedback age validation; last_rx-only is insufficient",
+    "Retired source/terminal ACK cannot restart; no automatic START replay",
+    "If unchanged STM32 cannot satisfy finite platform host gates, report necessity for separate approval; do not silently modify it",
+    "New software/deployment/hardware approval required; no further current powered retries"
+  ]
+}

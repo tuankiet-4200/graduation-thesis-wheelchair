@@ -1,5 +1,19 @@
 # B-Lite wire3 — approved simplification,12/12/2026
 
+**Voice14December:** PC UDPv2 ARM/bounded source session and Bridge publisher is
+now the current Voice path. Hand/wire3/STM32 firmware remain unchanged; trust and
+PC freshness policy are explicitly different from the original proof chain.
+See [Voice session contract](B_LITE_VOICE.md#approved14december-voice-session-publisher-udp-v2)
+and [software closeout](../testing/B_LITE_M9_2_VOICE_SESSION_CLOSEOUT.md).
+Earlier HAND-only/Voice-not-integrated statements below are historical.
+
+**M9.2 software extension13December:** exclusive HAND/OFF/VOICE and UART-only
+mode/request/result are now implemented/host-tested/target-built. Hand wire3
+bytes/artifact and all safety limits are retained; new Bridge/STM32 hardware
+acceptance is pending. [Current contract/closeout](B_LITE_VOICE.md).
+The first-candidate HAND-only statements below describe the retained M9.1 baseline.
+
+
 Same46-byte little-endian layout, CRC16 over0..43 and UART49-byte COBS envelope
 as [ICR wire2](ICR_B1.md). Byte0 is **3** for B-Lite,2 for retained legacy ICR.
 Different versions fail validation; do not mix firmware. No changed GPIO,1152008N1,

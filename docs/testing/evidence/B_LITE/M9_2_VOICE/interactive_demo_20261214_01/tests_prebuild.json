@@ -1,0 +1,116 @@
+{
+  "status": "PASS focused/current software gates before one final STM32 build",
+  "checks": {
+    "demo_duration": "demo_final_gates_01.log",
+    "demo_platform": "demo_platform_03.log",
+    "Hand_neutral_release": "demo_duration_02.log",
+    "startup_transport": "retained_gates_01.log",
+    "PC_existing_and_first_new": "pc_regression_01.log",
+    "PC_final_new27": "interactive_final.log",
+    "actual_platform_interactive6": "interactive_platform_final.log",
+    "strict_motion": "motion_strict_normal.log",
+    "strict_motion_san": "motion_strict_sanitize.log",
+    "PI_complete_wrapper_fixed": "pi_isolation_resolved.log",
+    "current_backend": "current_backend_gates.log",
+    "isolation_mutations": "isolation_regression.log",
+    "CPU_ASR_concurrency": "real_asr_concurrency.log"
+  },
+  "logs": {
+    "whisper_help.log": {
+      "bytes": 5437,
+      "sha256": "57a47bc894c8b171dbf88f6790305ae95789a06a7ac1519ba7218c1bff38d38f"
+    },
+    "demo_duration_02.log": {
+      "bytes": 6151,
+      "sha256": "985b737cd53497d6f005b527733297c812938584d644c9e8ae442df16d4f8ca9"
+    },
+    "demo_platform_02.log": {
+      "bytes": 4001,
+      "sha256": "f6fe07aaf5f6a67d4e93e686a6e65cf0cd1334055c9ca26bb1369b2dc3420299"
+    },
+    "real_asr_concurrency.log": {
+      "bytes": 156,
+      "sha256": "2367aad06e8a74abc675269028317c302e31b575f98fc9c47ee2661ade8b1abb"
+    },
+    "isolation_current.log": {
+      "bytes": 116,
+      "sha256": "81a2ae0ecc84a6daff983b1b5de95c66c2e0088164fe8dca3565b3421f76bec2"
+    },
+    "interactive_01.log": {
+      "bytes": 4254,
+      "sha256": "36803ce489ed5e8e09902e2cd6681dffe48c760b39c37f62873d8242b2477d55"
+    },
+    "retained_gates_01.log": {
+      "bytes": 24001,
+      "sha256": "c985dce7e3accc5d9cb316ad711c2a8186dba49e9b394eda9e99846018c2d86a"
+    },
+    "interactive_platform_final.log": {
+      "bytes": 104,
+      "sha256": "031ddcd913a2db7b0f7456019a62ccace8a3d71f5591d3662c6912b150cbe21b"
+    },
+    "motion_strict_sanitize.log": {
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    "interactive_platform_02.log": {
+      "bytes": 104,
+      "sha256": "7fef6d6d64671aee4fcdf0e8ff22d837d1191e16cfe6ffdaa1b788dad47e0b10"
+    },
+    "interactive_final.log": {
+      "bytes": 3880,
+      "sha256": "1f3f2e4c285e324b76ffe620209e423858aa351f183fb833821166f6b53debe0"
+    },
+    "interactive_platform_01.log": {
+      "bytes": 789,
+      "sha256": "2eb4fa1d932c9cb6763f51ee6bfe78fd3a6e13033336d9d9184024d3de4cc154"
+    },
+    "motion_strict_normal.log": {
+      "bytes": 824,
+      "sha256": "ee8c9dcace343829024d2a3a3afff519d3e70ff7b144d91603bd9cecf70e92ad"
+    },
+    "demo_final_gates_01.log": {
+      "bytes": 8033,
+      "sha256": "df12dd5b078ab7479d51d42adead7af24bf1e348a0fc106cd008cecce5679aa9"
+    },
+    "whisper_restore.log": {
+      "bytes": 6755,
+      "sha256": "1cc075c865a071affa618e4c3f448339855520867901ac7f27de9e10f3a1848a"
+    },
+    "demo_duration_01.log": {
+      "bytes": 1767,
+      "sha256": "50fbb17e9447ba4b0f26194f605ca0fef3bd35431affe9a7fd36fc0b22eb914e"
+    },
+    "pc_regression_01.log": {
+      "bytes": 12683,
+      "sha256": "397344a4d51770bed1e15f3a58da4ad7a2060a392d8dbaa0f44292294d64b199"
+    },
+    "motion_strict_compile.log": {
+      "bytes": 1864,
+      "sha256": "83c73fd3125a1588b537ad88afc62bd140279519160d44d8a93a3337695a4301"
+    },
+    "isolation_regression.log": {
+      "bytes": 715,
+      "sha256": "20d89827dfd5c4bb5a2eb00c80289379efd9350e9628bde4aadf7445ba3750a4"
+    },
+    "current_backend_gates.log": {
+      "bytes": 25157,
+      "sha256": "8e6b30a2ce617c9ddbbf04349ae27c5cbf11ca4ca611c27d7828ee8e16d442d1"
+    },
+    "demo_platform_03.log": {
+      "bytes": 8489,
+      "sha256": "42b92d1e12b3aedfddc5244b0f3aa3615e4d0bea6a96be45a7bc848beeff3a47"
+    },
+    "pi_isolation_resolved.log": {
+      "bytes": 630,
+      "sha256": "eb379b28330fe2a790714fa6a7a0fddb0dcc8186bb7f96f7d65d2aac7971bfd2"
+    }
+  },
+  "firmware_changed_only": [
+    "firmware/stm32_controller/MotionControl/Src/motion_controller.c",
+    "firmware/stm32_controller/MotionControl/Inc/motion_controller.h",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c",
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion.h"
+  ],
+  "rollback_unchanged": true,
+  "no_hardware_access": true
+}

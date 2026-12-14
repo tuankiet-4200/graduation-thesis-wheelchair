@@ -1,0 +1,1050 @@
+{
+  "status": "M9.2 KEEP correction Implemented/Host-tested/Bridge-built PASS; new Bridge NOT FLASHED / hardware pending",
+  "classification": {
+    "Implemented": true,
+    "Host-tested": true,
+    "Bridge-target-built": true,
+    "New-Bridge-flashed": false,
+    "New-candidate-hardware-verified": false
+  },
+  "created_utc": "2026-12-13T18:15:19.534775+00:00",
+  "hardware_access": false,
+  "wire_version": 3,
+  "snapshot_schema": "0xB2000003 /88 words /352 bytes",
+  "repositories": {
+    "wheelchair": {
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair",
+      "head": "2f39dd5b612830e4f30d7abc00a0d7b085a2eedf",
+      "branch": "develop"
+    },
+    "voice": {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice",
+      "head": "16db48ab75d24496ba17f5bcdaa3c67262192a66",
+      "branch": "feature/voice-whisper"
+    }
+  },
+  "profiles": {
+    "vmoff": {
+      "verification": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/vmoff/verification.json",
+      "profile": "ICR_Motion_VMOff",
+      "snapshot": {
+        "version": 2986344451,
+        "words": 88,
+        "fields": [
+          [
+            "uint32_t",
+            "version"
+          ],
+          [
+            "uint32_t",
+            "profile"
+          ],
+          [
+            "uint32_t",
+            "tick"
+          ],
+          [
+            "uint32_t",
+            "initialized"
+          ],
+          [
+            "uint32_t",
+            "faults"
+          ],
+          [
+            "uint32_t",
+            "icr_state"
+          ],
+          [
+            "uint32_t",
+            "icr_fault"
+          ],
+          [
+            "uint32_t",
+            "command"
+          ],
+          [
+            "uint32_t",
+            "authorized"
+          ],
+          [
+            "uint32_t",
+            "output_inhibited"
+          ],
+          [
+            "uint32_t",
+            "session_lo"
+          ],
+          [
+            "uint32_t",
+            "session_hi"
+          ],
+          [
+            "uint32_t",
+            "intent"
+          ],
+          [
+            "uint32_t",
+            "sequence"
+          ],
+          [
+            "uint32_t",
+            "icr_starts"
+          ],
+          [
+            "uint32_t",
+            "icr_stops"
+          ],
+          [
+            "uint32_t",
+            "rx_bytes"
+          ],
+          [
+            "uint32_t",
+            "uart_errors"
+          ],
+          [
+            "uint32_t",
+            "parse_errors"
+          ],
+          [
+            "uint32_t",
+            "overflows"
+          ],
+          [
+            "uint32_t",
+            "recoveries"
+          ],
+          [
+            "uint32_t",
+            "request"
+          ],
+          [
+            "uint32_t",
+            "generation"
+          ],
+          [
+            "uint32_t",
+            "motion_state"
+          ],
+          [
+            "uint32_t",
+            "motion_reason"
+          ],
+          [
+            "uint32_t",
+            "start_ms"
+          ],
+          [
+            "uint32_t",
+            "stop_ms"
+          ],
+          [
+            "uint32_t",
+            "stationary_ms"
+          ],
+          [
+            "uint32_t",
+            "drive_permit"
+          ],
+          [
+            "uint32_t",
+            "monitor_state"
+          ],
+          [
+            "uint32_t",
+            "monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "pi_enabled_mask"
+          ],
+          [
+            "uint32_t",
+            "pi_enables"
+          ],
+          [
+            "uint32_t",
+            "starts"
+          ],
+          [
+            "uint32_t",
+            "refreshes"
+          ],
+          [
+            "uint32_t",
+            "changes"
+          ],
+          [
+            "uint32_t",
+            "controls"
+          ],
+          [
+            "uint32_t",
+            "sample_id"
+          ],
+          [
+            "uint32_t",
+            "sample_ms"
+          ],
+          [
+            "uint32_t",
+            "raw_a"
+          ],
+          [
+            "uint32_t",
+            "raw_b"
+          ],
+          [
+            "uint32_t",
+            "feedback_valid"
+          ],
+          [
+            "int32_t",
+            "target_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "target_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "duty_right"
+          ],
+          [
+            "int32_t",
+            "duty_left"
+          ],
+          [
+            "int32_t",
+            "electrical_a"
+          ],
+          [
+            "int32_t",
+            "electrical_b"
+          ],
+          [
+            "uint32_t",
+            "stby"
+          ],
+          [
+            "uint32_t",
+            "ccr1"
+          ],
+          [
+            "uint32_t",
+            "ccr2"
+          ],
+          [
+            "int32_t",
+            "integral_right_milli"
+          ],
+          [
+            "int32_t",
+            "integral_left_milli"
+          ],
+          [
+            "uint32_t",
+            "first_valid"
+          ],
+          [
+            "uint32_t",
+            "first_tick"
+          ],
+          [
+            "uint32_t",
+            "first_origin"
+          ],
+          [
+            "uint32_t",
+            "first_stage"
+          ],
+          [
+            "uint32_t",
+            "first_evaluation_ms"
+          ],
+          [
+            "uint32_t",
+            "first_motion_reason"
+          ],
+          [
+            "uint32_t",
+            "first_odom_reason"
+          ],
+          [
+            "uint32_t",
+            "first_motion_state"
+          ],
+          [
+            "uint32_t",
+            "first_motion_last_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_id"
+          ],
+          [
+            "uint32_t",
+            "first_speed_age"
+          ],
+          [
+            "uint32_t",
+            "first_computed_age"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_state"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_status"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "first_pi_right_reason"
+          ],
+          [
+            "uint32_t",
+            "first_pi_left_reason"
+          ],
+          [
+            "uint32_t",
+            "comm_hold"
+          ],
+          [
+            "uint32_t",
+            "comm_saved_rx"
+          ],
+          [
+            "uint32_t",
+            "comm_start_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_rx_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_beacon_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_soft"
+          ],
+          [
+            "uint32_t",
+            "comm_resyncs"
+          ],
+          [
+            "uint32_t",
+            "comm_hard"
+          ],
+          [
+            "uint32_t",
+            "parse_reason"
+          ],
+          [
+            "uint32_t",
+            "parse_ms"
+          ],
+          [
+            "uint32_t",
+            "ack"
+          ]
+        ],
+        "addresses": {
+          "g_b2_snapshot": 536873696,
+          "g_b2_snapshot_request": 536873692
+        }
+      },
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.elf",
+          "bytes": 1412520,
+          "sha256": "c44e43650ae52e7187cc891166bae42e5e990a7f0c6d31781d72287e931f9a08"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.bin",
+          "bytes": 35384,
+          "sha256": "5defbb5972d0d079523328e83be5ac5b53e2d99da33a602f8f56812325efa582"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/vmoff/artifacts/STM32_GPIO_Register_ICR_Motion_VMOff.map",
+          "bytes": 459447,
+          "sha256": "424aab3f28ee41cc2406d13f98dfbfe34d3be0868a3497cc0c96d9977bfa108f"
+        }
+      ]
+    },
+    "powered": {
+      "verification": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/powered/verification.json",
+      "profile": "ICR_Motion_Powered",
+      "snapshot": {
+        "version": 2986344451,
+        "words": 88,
+        "fields": [
+          [
+            "uint32_t",
+            "version"
+          ],
+          [
+            "uint32_t",
+            "profile"
+          ],
+          [
+            "uint32_t",
+            "tick"
+          ],
+          [
+            "uint32_t",
+            "initialized"
+          ],
+          [
+            "uint32_t",
+            "faults"
+          ],
+          [
+            "uint32_t",
+            "icr_state"
+          ],
+          [
+            "uint32_t",
+            "icr_fault"
+          ],
+          [
+            "uint32_t",
+            "command"
+          ],
+          [
+            "uint32_t",
+            "authorized"
+          ],
+          [
+            "uint32_t",
+            "output_inhibited"
+          ],
+          [
+            "uint32_t",
+            "session_lo"
+          ],
+          [
+            "uint32_t",
+            "session_hi"
+          ],
+          [
+            "uint32_t",
+            "intent"
+          ],
+          [
+            "uint32_t",
+            "sequence"
+          ],
+          [
+            "uint32_t",
+            "icr_starts"
+          ],
+          [
+            "uint32_t",
+            "icr_stops"
+          ],
+          [
+            "uint32_t",
+            "rx_bytes"
+          ],
+          [
+            "uint32_t",
+            "uart_errors"
+          ],
+          [
+            "uint32_t",
+            "parse_errors"
+          ],
+          [
+            "uint32_t",
+            "overflows"
+          ],
+          [
+            "uint32_t",
+            "recoveries"
+          ],
+          [
+            "uint32_t",
+            "request"
+          ],
+          [
+            "uint32_t",
+            "generation"
+          ],
+          [
+            "uint32_t",
+            "motion_state"
+          ],
+          [
+            "uint32_t",
+            "motion_reason"
+          ],
+          [
+            "uint32_t",
+            "start_ms"
+          ],
+          [
+            "uint32_t",
+            "stop_ms"
+          ],
+          [
+            "uint32_t",
+            "stationary_ms"
+          ],
+          [
+            "uint32_t",
+            "drive_permit"
+          ],
+          [
+            "uint32_t",
+            "monitor_state"
+          ],
+          [
+            "uint32_t",
+            "monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "pi_enabled_mask"
+          ],
+          [
+            "uint32_t",
+            "pi_enables"
+          ],
+          [
+            "uint32_t",
+            "starts"
+          ],
+          [
+            "uint32_t",
+            "refreshes"
+          ],
+          [
+            "uint32_t",
+            "changes"
+          ],
+          [
+            "uint32_t",
+            "controls"
+          ],
+          [
+            "uint32_t",
+            "sample_id"
+          ],
+          [
+            "uint32_t",
+            "sample_ms"
+          ],
+          [
+            "uint32_t",
+            "raw_a"
+          ],
+          [
+            "uint32_t",
+            "raw_b"
+          ],
+          [
+            "uint32_t",
+            "feedback_valid"
+          ],
+          [
+            "int32_t",
+            "target_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "target_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_right_millirpm"
+          ],
+          [
+            "int32_t",
+            "speed_left_millirpm"
+          ],
+          [
+            "int32_t",
+            "duty_right"
+          ],
+          [
+            "int32_t",
+            "duty_left"
+          ],
+          [
+            "int32_t",
+            "electrical_a"
+          ],
+          [
+            "int32_t",
+            "electrical_b"
+          ],
+          [
+            "uint32_t",
+            "stby"
+          ],
+          [
+            "uint32_t",
+            "ccr1"
+          ],
+          [
+            "uint32_t",
+            "ccr2"
+          ],
+          [
+            "int32_t",
+            "integral_right_milli"
+          ],
+          [
+            "int32_t",
+            "integral_left_milli"
+          ],
+          [
+            "uint32_t",
+            "first_valid"
+          ],
+          [
+            "uint32_t",
+            "first_tick"
+          ],
+          [
+            "uint32_t",
+            "first_origin"
+          ],
+          [
+            "uint32_t",
+            "first_stage"
+          ],
+          [
+            "uint32_t",
+            "first_evaluation_ms"
+          ],
+          [
+            "uint32_t",
+            "first_motion_reason"
+          ],
+          [
+            "uint32_t",
+            "first_odom_reason"
+          ],
+          [
+            "uint32_t",
+            "first_motion_state"
+          ],
+          [
+            "uint32_t",
+            "first_motion_last_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_ms"
+          ],
+          [
+            "uint32_t",
+            "first_sample_id"
+          ],
+          [
+            "uint32_t",
+            "first_speed_age"
+          ],
+          [
+            "uint32_t",
+            "first_computed_age"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_state"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_reason"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_status"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_start_ms"
+          ],
+          [
+            "uint32_t",
+            "first_monitor_trip_ms"
+          ],
+          [
+            "uint32_t",
+            "first_pi_right_reason"
+          ],
+          [
+            "uint32_t",
+            "first_pi_left_reason"
+          ],
+          [
+            "uint32_t",
+            "comm_hold"
+          ],
+          [
+            "uint32_t",
+            "comm_saved_rx"
+          ],
+          [
+            "uint32_t",
+            "comm_start_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_rx_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_beacon_ms"
+          ],
+          [
+            "uint32_t",
+            "comm_soft"
+          ],
+          [
+            "uint32_t",
+            "comm_resyncs"
+          ],
+          [
+            "uint32_t",
+            "comm_hard"
+          ],
+          [
+            "uint32_t",
+            "parse_reason"
+          ],
+          [
+            "uint32_t",
+            "parse_ms"
+          ],
+          [
+            "uint32_t",
+            "ack"
+          ]
+        ],
+        "addresses": {
+          "g_b2_snapshot": 536873696,
+          "g_b2_snapshot_request": 536873692
+        }
+      },
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf",
+          "bytes": 1413164,
+          "sha256": "6e898b511307d29102d2bc4080273d624da1d102bbe9f0e193a26eb9e89c07b7"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+          "bytes": 35556,
+          "sha256": "63774c7000fbd1647ccc30438ce0e9b09f74ca044db13538947bc91cf7c1cdd3"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.map",
+          "bytes": 459488,
+          "sha256": "e54ac49eeae0e163d10d0e7d082010ff66ce8b38a4a975f68bfb91ab11858f0d"
+        }
+      ]
+    }
+  },
+  "esp_builds": {
+    "hand": {
+      "verification": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/verification.json",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.elf",
+          "bytes": 7868492,
+          "sha256": "682ffe45c446d30c3bc8a968381b1cb27d494d5996998d0f07e8a587a6002058"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+          "bytes": 770784,
+          "sha256": "de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.map",
+          "bytes": 7549433,
+          "sha256": "94562795cc0e006507344273bb5d3ca57b9bb543f81de975336e7120a99afd6c"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/sdkconfig",
+          "bytes": 63527,
+          "sha256": "8c8d7e75432cbef7eb90028720f9598381e41fa079fe921d024eb648c8cc2519"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/config__sdkconfig.h",
+          "bytes": 40141,
+          "sha256": "80fc152c3e85a713a60dbefe9b0f1a32a90a368667214bf8fd719c59679475e9"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/flasher_args.json",
+          "bytes": 937,
+          "sha256": "7c0a84fea2aa7021325764087bd7bc6490c1edf39388f68d1440c5292b72c1bf"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/bootloader__bootloader.bin",
+          "bytes": 25984,
+          "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/partition_table__partition-table.bin",
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        }
+      ],
+      "effective_config_sha256": "8c8d7e75432cbef7eb90028720f9598381e41fa079fe921d024eb648c8cc2519",
+      "input_accepted_config_sha256": "473a761e023a8d5dce263f2f8ee3e06161e2157eebba8867827e2db27f534638",
+      "config_delta": {
+        "CONFIG_HAND_GESTURE_FINAL_MOUNT_V2": {
+          "before": null,
+          "after": "y"
+        },
+        "CONFIG_HAND_GESTURE_NEUTRAL_DEG": {
+          "before": "6",
+          "after": "10"
+        },
+        "CONFIG_ICR_LITE": {
+          "before": null,
+          "after": "y"
+        }
+      },
+      "ICR_LITE": 1,
+      "warnings": [
+        "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs"
+      ],
+      "config_delta_from_parent_candidate": {
+        "CONFIG_HAND_GESTURE_FINAL_MOUNT_V2": {
+          "before": null,
+          "after": "y"
+        },
+        "CONFIG_HAND_GESTURE_NEUTRAL_DEG": {
+          "before": "6",
+          "after": "10"
+        }
+      }
+    },
+    "bridge": {
+      "verification": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/verification.json",
+      "artifacts": [
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/wheelchair_bridge_m4_1.elf",
+          "bytes": 8119648,
+          "sha256": "54fd8a42fe47ca2d1b921eb1bce465d35e706627495de8b0b5e94c1c0972c659"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+          "bytes": 824432,
+          "sha256": "c3a0fd29d85a745be060b6e80d749c237d65bdcd3ae7996f6e8573e7f424bfc7"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/wheelchair_bridge_m4_1.map",
+          "bytes": 7646624,
+          "sha256": "315ccb279e641766ed50cd37aa2ae30b464b665e2e085c7e8ec2cb8d7293d18e"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/sdkconfig",
+          "bytes": 62677,
+          "sha256": "ae8b76edbf1f3d8ca5958c0633cc514f40a9131c7d074c4b6f780ce6140628b1"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/config__sdkconfig.h",
+          "bytes": 39655,
+          "sha256": "57b772f4de899cbccdbfe415db76bfd51930a031fa65614764d5f072dd8f3709"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/flasher_args.json",
+          "bytes": 939,
+          "sha256": "5d759b92cd9b334fde077ea4784fdc19558ba8460a86bfadc7c39c876912a26d"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/bootloader__bootloader.bin",
+          "bytes": 25984,
+          "sha256": "f77c5e2dd7c83f3f2799dacd400bb81923eb1568581046e721ba9e7a4e6a302d"
+        },
+        {
+          "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/artifacts/partition_table__partition-table.bin",
+          "bytes": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        }
+      ],
+      "board": "bridge",
+      "ICR_LITE": 1,
+      "B_LITE_VOICE": true
+    }
+  },
+  "retained_hand": {
+    "parent_manifest": "docs/testing/evidence/B_LITE/BRIDGE_UART_RECOVERY/software_20261213_01/final_manifest.json",
+    "parent_manifest_sha256": "a75df329b11b779aa13ba97387ca3d0dc61365fa33be1297d7d25ddc3e6ec559",
+    "wire_compatibility": {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/hand_wire_compat.json",
+      "bytes": 205,
+      "sha256": "d2e9fd27633c2549c72450e88cf5fb491ef224998cc0b1f5b96ef6db52038f16"
+    },
+    "flashed_or_rebuilt": false
+  },
+  "retained_profiles_note": "Exact old STM32/Hand artifacts, not rebuilt or flashed in this task; previous hardware acceptance stays scoped.",
+  "source_provenance": {
+    "wheelchair_changed_sha256": {
+      "firmware/common/icr/icr.c": "cb15cd02f5fa821fd00024536ee4bf03243d96787f9739f08f0be111500fda43",
+      "firmware/common/icr/icr.h": "e070e074e40a4d9cbb4f9948a8cb439f9bfd973c3d92e627e15d5d74a3ec17a0",
+      "firmware/common/icr/icr_lite.c": "3ba06e2ae3bccd85d59d922b95187b9c74fc28f26d65532cef644afeb4d985e3",
+      "firmware/esp32_bridge/main/CMakeLists.txt": "2fc0ae078ddedf39c269a7c5311b53b87798fd9287e41557c8e0b4ee01a71150",
+      "firmware/esp32_bridge/main/Kconfig.projbuild": "d29070bbefb8aa8f6b1e4a9e1b954a2ddd58b00fa9e68891ea27fc2e8fd98de0",
+      "firmware/esp32_bridge/main/app_b_lite.c": "482334f286689189bcd346624a7428a3fccf7efb2615be767fdace03c740f5d8",
+      "firmware/esp32_bridge/main/voice_b_lite.c": "cd8ac26c084cae8900b7b516f77710258cfbd2600dde7633c8d6918f3b818992",
+      "firmware/esp32_bridge/main/voice_b_lite.h": "6c2650da1b2dd0d0a03be00deeabbe3b21902a4e1a59c9b49e9338a693557870",
+      "firmware/esp32_bridge/main/voice_udp_listener.c": "588e029bf37f6b35a263e156f770539318d8508c917ac6d4aaf684ab7625fb34",
+      "firmware/esp32_bridge/main/voice_udp_listener.h": "074b9d943a02fec552e77f0851cbf38ab7fe7d8a5bc0870cd16ee0cc442a9235",
+      "firmware/esp32_bridge/main/voice_udp_protocol.c": "66e400053b90049db277c0eb9f98a042b9e820588f79a874692f05d0735be50e",
+      "firmware/esp32_bridge/main/voice_udp_protocol.h": "bb1b5693c59707facce6fab7dd710464912b8e02f8b3e800a82adec3dd9d90cd",
+      "firmware/esp32_components/espnow_link/espnow_link.c": "f0502aad4fdc02a514e40a1a51e3b89fc9314d4e4f3f7082410d7e927a738513",
+      "firmware/stm32_controller/ICR/Src/icr_stm32.c": "d3a33cab5438e2a39934d11371cf99dcbf7c0f3feef1a658f8bf042cb0d33fe6",
+      "firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h": "ca3a9b9ddb89dd554e2edfaed063fe35899e3ccfa487b82440d7c1fd4110f006",
+      "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "e9b39a5c23f4049d71fe430dc4e54a2be334086d5b35ccee061ed437d7759541",
+      "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "39837fa09e9b00b868a665cb924a461f4c5eedcc5c4bc39e323d8bf148a81951",
+      "tests/icr_lite/Makefile": "6af20510dd61001d39fe758d76c2da6ec56f0ff99fee0d03a3de3cf480ededa2",
+      "tests/icr_lite/check_hand_compat.py": "6f35fac72e548e8debb593aa78007b383dd130c2d3228b659ea59167163a4c73",
+      "tests/icr_lite/test_voice.c": "a176b20d39664b4d59c5643d5d4f8536a5320b104bee5860885e09043d5c06c9",
+      "tests/icr_lite/test_voice_platform.c": "7cfb84b93de4255d3c7b62bb87ad92905db211625b69698ade12242e888ded6f",
+      "tests/icr_lite/voice_host_server.c": "33f4a7f116aa474407d52d8582a28771801c48db94dd620a048a9124493dc666",
+      "tests/icr_lite/test_keep_contract.c": "1eb1388b1d0af8f2c54111ec994aaf8b357dfe3f2dcf80b687c2befa492f0cab",
+      "tests/icr_lite/test_keep_client.py": "800d9b76c31eacf385d1167ccd02aca681885d9e0e3eb3da89a44188e6dd8b8d",
+      "tests/icr_lite/keep_pipeline_fixture.c": "6e78edb44bc5c665e72b8456924657e3cc6e6749b1e9d2d02d4e4d4526e13e19",
+      "tests/icr_lite/test_keep_pipeline.py": "610a2c611a78e4cc9babb30c0eb2defbcd719003fec19b598820179b355f7214"
+    },
+    "voice_changed_sha256": {
+      "tools/voice/tests/test_device.py": "988a698a8cc67e9d21845241d6161844a2f1738b45602f06ab27a66a0f5c91b4",
+      "tools/voice/voice_control/__main__.py": "16edb697b1d1b69f9369263c3ac91fd043da6eb228b56a175d917f9be46957f9",
+      "tools/voice/voice_control/core.py": "4f0a148a727ed6d071020951dcb465bf0e2b4b185f35570e4d9661744f928538",
+      "tools/voice/voice_control/pc_protocol.py": "6ea587d5f7b10dcdec924ebbd4da5f4d2275fb5354a17b51baadfbdc73cc2305",
+      "tools/voice/voice_control/udp_transport.py": "112b3012c9c1a5143d36a44dbd62d1f36bf8099c86dfec0b09b55dade93520e3"
+    },
+    "unchanged_main_modules": [
+      "firmware/esp32_hand",
+      "firmware/stm32_controller/MotionControl",
+      "firmware/stm32_controller/MotionMonitor",
+      "firmware/stm32_controller/SpeedControl",
+      "firmware/stm32_controller/Core",
+      "firmware/stm32_controller/M6DualBench"
+    ],
+    "unchanged_voice": "audio.py/shared grammar + AST Command/Intent/Parser",
+    "build_receipts": {
+      "bridge": {
+        "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/bridge/verification.json",
+        "bytes": 21550,
+        "sha256": "614eb3c553e0c99683b4f87f218ac6be9d302a3a6d67dc4b085abb4256905033"
+      },
+      "vmoff": {
+        "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/vmoff/verification.json",
+        "bytes": 35290,
+        "sha256": "f6c9f36d12f31ca2d595b8d9be96115f008bd95c950d3278ff0e3c140cf21a73"
+      },
+      "powered": {
+        "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/powered/verification.json",
+        "bytes": 35342,
+        "sha256": "bf6ae9b45fb0bf27ad48fe77578288a7ecba8a675ba116599039e166e0c49b51"
+      }
+    }
+  },
+  "tests": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/tests.json",
+    "sha256": "3bd22f3df9c6a787b75e4031cacd01dc0310caa98803c968fe5f918e7f8d665c"
+  },
+  "build": {
+    "bridge_target_builds": 1,
+    "configure_calls": 1,
+    "build_calls": 1,
+    "jobs": 1,
+    "SDK": "ESP-IDF5.4.1",
+    "MCU": "ESP32",
+    "effective_config_sha256": "ae8b76edbf1f3d8ca5958c0633cc514f40a9131c7d074c4b6f780ce6140628b1",
+    "same_effective_config_as_previous": true,
+    "warnings": [
+      "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs"
+    ],
+    "warnings_disposition": "Existing ESP-IDF5.4.1 BT Kconfig visible-if warning only; no C compiler warning; existing SDK values unchanged except the explicitly recorded approved Hand overrides"
+  },
+  "contract": {
+    "KEEP_period_ms": 50,
+    "PC_outstanding": 4,
+    "PC_response_ms": 150,
+    "proof_history": 4,
+    "reply_capacity": 4,
+    "UART_awaiting": 1,
+    "UART_queue": 1,
+    "UART_response_ms": 120,
+    "queue_ms": 20,
+    "central_admission_ms": 120,
+    "central_source_expiry_ms": 160,
+    "central_receive_ms": 200,
+    "proof_source": "Previously emitted central RESULT only; original session/beacon; no STATUS restamp; origin age never reset by delayed emission/receive",
+    "STOP": "Cancel pending/proofs before send; supersede queued/awaiting/replies; terminal latches no replay",
+    "retired_context": "Terminal query only after restrictive STOP; no successful CONTINUING may restore retired epoch; terminal-query loss/race remains uncertainty"
+  },
+  "retention": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/keep_correction_20261214_01/retention.json",
+    "sha256": "169e439eb546713b8e677d6a6d4d482c236a9dcde15dd502dde103f46a83824f"
+  },
+  "previous_manifest": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/final_manifest.json",
+    "sha256": "b8ac59e04be69f3602d0d9ce90b5ffc43b00ff99262d319019ff258692cc9dd1"
+  },
+  "runbook": "docs/testing/B_LITE_M9_2_VOICE_KEEP_RETEST_RUNBOOK.md",
+  "closeout": "docs/testing/B_LITE_M9_2_VOICE_KEEP_CORRECTION_CLOSEOUT.md",
+  "limitations": [
+    "No hardware access, new Bridge NOT FLASHED; hardware integration acceptance pending",
+    "VM-OFF acceptance retained; no powered/physical STOP, cross-source STOP, microphone, full B2 or ground acceptance from host tests",
+    "Motor A startup/MOTOR-STARTUP-01 separately OPEN; no tuning",
+    "RTT spike fixture does not identify physical latency source; insufficient freshness or uplink request reorder stops safely",
+    "Separate deployment/hardware authorization required; one powered retest only"
+  ],
+  "git_mutations": {
+    "commit": false,
+    "tag": false,
+    "push": false
+  }
+}

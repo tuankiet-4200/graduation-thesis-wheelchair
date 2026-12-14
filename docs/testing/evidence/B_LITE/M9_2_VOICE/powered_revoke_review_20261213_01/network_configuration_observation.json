@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only observations during powered review, not a captured runtime power state",
+  "nmcli_read_command": [
+    "nmcli",
+    "-g",
+    "connection.id,802-11-wireless.powersave",
+    "connection",
+    "show",
+    "wheelchair-b-lite"
+  ],
+  "observed_stdout": "wheelchair-b-lite\ndefault\n",
+  "effective_config_printed_value": {
+    "section": "connection",
+    "wifi.powersave": "3"
+  },
+  "installed_config_file": {
+    "path": "/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf",
+    "sha256": "77b1584f71b7ae30085df5c8df25f09d81e3910ce99d1b72b1f87047671efc3d"
+  },
+  "installed_man_document": "/usr/share/man/man5/nm-settings-nmcli.5.gz",
+  "enum_values": {
+    "default": 0,
+    "ignore": 1,
+    "disable": 2,
+    "enable": 3
+  },
+  "configuration_or_connection_changes_performed": false,
+  "causality_proven_for_trial": false
+}

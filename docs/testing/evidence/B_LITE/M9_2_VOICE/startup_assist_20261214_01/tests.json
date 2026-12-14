@@ -1,0 +1,104 @@
+{
+  "status": "PASS focused startup/current regression gates; legacy profile-count isolation check remains incompatible",
+  "focused_startup": {
+    "cases": 13,
+    "checks_per_normal_or_sanitizer": 3031,
+    "normal": true,
+    "ASan_UBSan": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_startup_final.log"
+  },
+  "actual_UART_output": {
+    "profiles": [
+      0,
+      1
+    ],
+    "normal_and_sanitizer": true,
+    "expected_A_duty_CCR": [
+      200,
+      160
+    ],
+    "B_unchanged": true,
+    "VM_OFF_physical_output_zero": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_platform_final.log"
+  },
+  "PI_existing_logic": {
+    "cases": 20,
+    "checks_per_normal_or_sanitizer": 1956944,
+    "normal": true,
+    "sanitizer": true
+  },
+  "backend_Hand_current_platform": {
+    "backend_cases": 13,
+    "checks_per_backend_run": 2764,
+    "normal_and_sanitizer": true,
+    "Hand_four_directions_and_original_output_gates": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_backend_gates.log"
+  },
+  "existing_Voice_UDPv2_actual_platform": {
+    "tests": 33,
+    "status": "PASS",
+    "Bridge_and_PC_production_unchanged": true,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_voice_session.log"
+  },
+  "legacy_isolation": {
+    "status": "NOT PASS: historical fixed21 profile expectation, current unchanged config27",
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_pi.log",
+    "no_test_relaxation_or_config_change": true,
+    "replacement_scope": "Existing PI math binaries and current B-Lite/Hand/output gates passed; protected source hashes unchanged, frozen build original config retained"
+  },
+  "development_failures": "Preserved host_startup_01(float exact assertion), platform01/02/03(fixture identity/start/sample publication), legacy PI profile-count failure. Final focused fixtures fixed, no firmware safety deadline weakened.",
+  "logs": {
+    "host_pi_sanitize.log": {
+      "bytes": 99,
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    "host_startup_02.log": {
+      "bytes": 5113,
+      "sha256": "1e9e4a659ca6a4d990ba89a5e556dc962740f5b14ea4f24dcce11229210540fe"
+    },
+    "host_startup_final.log": {
+      "bytes": 5255,
+      "sha256": "e8a413f9f596da27ce0561ee8889895c3e0c5890eb02dcd537b6b8ee26c0ebc4"
+    },
+    "host_platform_final.log": {
+      "bytes": 8265,
+      "sha256": "4fd0e7821b742eac95e718b476c2df2faa00d5474205298e821d012c7ad0719a"
+    },
+    "host_pi.log": {
+      "bytes": 692,
+      "sha256": "16fffc7a8e4398ac063aa0107a95d3ad57f6dc1e431d9f1d3d44df33014d7444"
+    },
+    "host_pi_normal.log": {
+      "bytes": 99,
+      "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+    },
+    "host_backend_gates.log": {
+      "bytes": 25157,
+      "sha256": "8e6b30a2ce617c9ddbbf04349ae27c5cbf11ca4ca611c27d7828ee8e16d442d1"
+    },
+    "host_startup_01.log": {
+      "bytes": 1829,
+      "sha256": "f7ffc395ba155143a5623919b7a496235e2b399d9fd41e7ea75f5873b830eb23"
+    },
+    "host_platform_01.log": {
+      "bytes": 3971,
+      "sha256": "ea31a6e1cc002a554b6d992e3166b37abf1c4c4b1b9966803c0ad8a96d141003"
+    },
+    "host_platform_03.log": {
+      "bytes": 4022,
+      "sha256": "9bb58cc5e69bd4fbe6ff82e96a520d4143c1761d44ba34a88a3d2cae9beaf4c3"
+    },
+    "host_platform_02.log": {
+      "bytes": 4039,
+      "sha256": "7f4ca88dd218d0e61659bd8055ff6c0a1bf6b95efdfc3f08eb24ac8a22046855"
+    },
+    "host_voice_session.log": {
+      "bytes": 9153,
+      "sha256": "48ae29e50bd8d66707e3a5ddc98efab7f9ebf9d85002ce106deb5961f7738e23"
+    },
+    "host_pi_binaries.log": {
+      "bytes": 546,
+      "sha256": "0898947981f8154ea9200d5ea7592603123a1509862a3b0fdf9b2e6aa879004d"
+    }
+  }
+}

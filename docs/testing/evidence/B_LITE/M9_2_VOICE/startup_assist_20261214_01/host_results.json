@@ -1,0 +1,100 @@
+[
+  {
+    "name": "platform_final",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/icr_lite",
+      "startup_platform",
+      "startup_platform_sanitize"
+    ],
+    "started_utc": "2026-12-13T21:42:55.388843+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_platform_final.log",
+    "sha256": "4fd0e7821b742eac95e718b476c2df2faa00d5474205298e821d012c7ad0719a"
+  },
+  {
+    "name": "pi",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/pi_speed",
+      "test",
+      "sanitize"
+    ],
+    "started_utc": "2026-12-13T21:43:02.431780+00:00",
+    "exit_code": 2,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_pi.log",
+    "sha256": "16fffc7a8e4398ac063aa0107a95d3ad57f6dc1e431d9f1d3d44df33014d7444"
+  },
+  {
+    "name": "pi_binaries",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/pi_speed",
+      "build/test",
+      "build/sanitize"
+    ],
+    "started_utc": "2026-12-13T21:43:28.095552+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_pi_binaries.log",
+    "sha256": "0898947981f8154ea9200d5ea7592603123a1509862a3b0fdf9b2e6aa879004d"
+  },
+  {
+    "name": "pi_normal",
+    "argv": [
+      "tests/pi_speed/build/test"
+    ],
+    "started_utc": "2026-12-13T21:43:28.542988+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_pi_normal.log",
+    "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+  },
+  {
+    "name": "pi_sanitize",
+    "argv": [
+      "tests/pi_speed/build/sanitize"
+    ],
+    "started_utc": "2026-12-13T21:43:28.548672+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_pi_sanitize.log",
+    "sha256": "119673ffeed4b18c6644206ba65a8578c76f196bb5f0c61dd667d26a2f5c80b5"
+  },
+  {
+    "name": "backend_gates",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/icr_lite",
+      "backend",
+      "backend_sanitize",
+      "platform",
+      "platform_sanitize",
+      "voice_platform",
+      "voice_platform_sanitize"
+    ],
+    "started_utc": "2026-12-13T21:43:28.560129+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_backend_gates.log",
+    "sha256": "8e6b30a2ce617c9ddbbf04349ae27c5cbf11ca4ca611c27d7828ee8e16d442d1"
+  },
+  {
+    "name": "voice_session",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/icr_lite",
+      "voice_session"
+    ],
+    "started_utc": "2026-12-13T21:43:48.478819+00:00",
+    "exit_code": 0,
+    "log": "docs/testing/evidence/B_LITE/M9_2_VOICE/startup_assist_20261214_01/host_voice_session.log",
+    "sha256": "48ae29e50bd8d66707e3a5ddc98efab7f9ebf9d85002ce106deb5961f7738e23"
+  }
+]

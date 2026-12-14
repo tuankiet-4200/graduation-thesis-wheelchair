@@ -4,8 +4,14 @@
 #include "motion_controller.h"
 #include "motion_monitor.h"
 #include "pi_speed.h"
+#ifndef B2_HAND_DEMO_MS
+#define B2_HAND_DEMO_MS 4000u
+#endif
+#if B2_HAND_DEMO_MS < 4000u || B2_HAND_DEMO_MS > 30000u || B2_HAND_DEMO_MS % 1000u != 0u
+#error B2_HAND_DEMO_MS_must_be_4000_to_30000_in_whole_seconds
+#endif
 /* Single main owner. No HAL, packet cache, synthetic feedback or authority API.
- * Existing bounded motion contract retained: <=4s, pivots stop at90 degrees. */
+ * Voice<=4s; explicit unloaded HAND demo build4..30s, pivots stop at90 degrees. */
 enum { B2_CONFIG=1u, B2_FEEDBACK=2u, B2_MOTION=4u, B2_MONITOR=8u,
        B2_PI=16u, B2_DRIVER=32u, B2_SEQUENCE=64u, B2_TIMING=128u };
 enum { B2_AT_INIT=1, B2_AT_ACQUIRE, B2_AT_STEP, B2_AT_MONITOR,
@@ -32,12 +38,18 @@ typedef struct {
     motion_inputs_t input;
     b2_io_t io;
     uint64_t session;
-    uint32_t intent, command, generation, request, last_seq, last_control;
+    uint32_t intent, command, generation, request, last_seq, last_control, last_control_a;
+    uint32_t budget_deadline;
+    uint8_t budget_source;
     uint32_t faults, starts, refreshes, changes, controls, pi_enables;
     int32_t duty[2];
     b2_first_fault_t first;
     uint32_t stage;
     bool configured, active;
+    /* Armed only by a new VOICE FORWARD generation, consumed on confirmation/
+     * target-speed/off. Never rearmed by refresh or later speed loss. */
+    bool startup_assist_a;
+    bool have_budget;
 } b2_motion_t;
 bool b2_init(b2_motion_t *b,const dd_geometry_t *geometry,const b2_io_t *io);
 /* Synchronous restriction point: call after every decoded packet/fault/tick,

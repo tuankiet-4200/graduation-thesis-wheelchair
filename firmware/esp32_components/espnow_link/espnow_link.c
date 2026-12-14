@@ -131,7 +131,17 @@ bool rl_init(uint8_t out[6])
     wifi_init_config_t c=WIFI_INIT_CONFIG_DEFAULT();
     if (e==ESP_OK) e=esp_wifi_init(&c);
     if (e==ESP_OK) e=esp_wifi_set_storage(WIFI_STORAGE_RAM);
+#ifdef CONFIG_B_LITE_VOICE
+    /* rl_init remains the sole Wi-Fi owner. STA MAC/channel serve ESP-NOW;
+     * a same-channel SoftAP provides PC UDP without external STA roaming. */
+    if(e==ESP_OK && esp_netif_create_default_wifi_ap()==NULL)e=ESP_ERR_NO_MEM;
+    if(e==ESP_OK)e=esp_wifi_set_mode(WIFI_MODE_APSTA);
+    wifi_config_t ap={.ap={.ssid="wheelchair-b-lite",.ssid_len=17,
+        .channel=CONFIG_RF_POLICY_CHANNEL,.max_connection=1,.authmode=WIFI_AUTH_OPEN}};
+    if(e==ESP_OK)e=esp_wifi_set_config(WIFI_IF_AP,&ap);
+#else
     if (e==ESP_OK) e=esp_wifi_set_mode(WIFI_MODE_STA);
+#endif
     if (e==ESP_OK) e=esp_wifi_start();
     if (e==ESP_OK) e=esp_wifi_set_channel(CONFIG_RF_POLICY_CHANNEL,WIFI_SECOND_CHAN_NONE);
     if (e==ESP_OK) e=esp_wifi_set_ps(WIFI_PS_NONE);

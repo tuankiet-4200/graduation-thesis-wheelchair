@@ -12,8 +12,9 @@ typedef enum { VUDP_OPEN, VUDP_START, VUDP_KEEP, VUDP_STOP, VUDP_CLOSE } vudp_ty
 typedef struct {
     char session[33], token[33];
     uint32_t request, active;
+    uint32_t version, elapsed;
     vudp_type_t type;
-    unsigned command; /* 1..4; never converted into UART/control commands. */
+    unsigned command; /* Validated five-command grammar: movement IDs1..4. */
     bool voice;
 } vudp_request_t;
 typedef struct {
@@ -28,6 +29,7 @@ typedef struct {
 /* Single owner, monotonic uint32 milliseconds. Reset invalidates binding;
  * bounded retired history survives listener/link resets, not power loss. */
 void vudp_reset(vudp_t *s);
+unsigned vudp_decode(const void *raw,size_t n,vudp_request_t *r);
 /* Returns response bytes, or zero if no trustworthy identity exists.
  * No UART, STM32, motion, mode selector or authorization API is exposed. */
 size_t vudp_receive(vudp_t *s, const void *raw, size_t length, vudp_peer_t peer,

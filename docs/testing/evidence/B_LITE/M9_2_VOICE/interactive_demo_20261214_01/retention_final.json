@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "original_hardware_files_preserved": 1136,
+  "byte_identical_files": 1135,
+  "preexisting_append_only": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/console/voice_session_x7wa_jfl.log",
+      "original_bytes": 6274,
+      "original_prefix_sha256": "500ee4419e7b84cbcaecd06ae19548de98b9fcfacbe096dc29bfb966441392f4",
+      "current_bytes": 6340,
+      "current_sha256": "36d63f088748fe46b5872a0bf592b04d2f96052572eddbfe3745cf9df39adf08",
+      "append_bytes": 66,
+      "append_predates_current_task": true,
+      "append": "W (2227259) b_lite_bridge: UART_RECOVERY STOP/discard at=2226777\r\n"
+    }
+  ],
+  "original_hardware_bytes": 5709805,
+  "rollback_artifacts_manifest_unchanged": true,
+  "firmware_changed_only": [
+    "firmware/stm32_controller/ICRMotion/Inc/icr_motion.h",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c",
+    "firmware/stm32_controller/MotionControl/Inc/motion_controller.h",
+    "firmware/stm32_controller/MotionControl/Src/motion_controller.c"
+  ],
+  "all_other_firmware_unchanged": true,
+  "production_sources_match_tested_built_freeze": true,
+  "Voice_production_root": "/home/kietnt/Projects/graduation-thesis-voice",
+  "Voice_config_matches_manifest": true
+}

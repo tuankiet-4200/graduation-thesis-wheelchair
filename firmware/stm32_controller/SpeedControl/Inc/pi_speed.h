@@ -52,5 +52,12 @@ void pi_speed_disable(pi_speed_t *p);
 void pi_speed_reset(pi_speed_t *p);
 pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target_rpm,
                                 const pi_speed_feedback_t *feedback, uint32_t elapsed_ms);
+/* External bounded startup effort: validate/compute proportional output normally,
+ * but hold the existing integral (no accumulation or output-tracking seed).
+ * elapsed_ms=0 is allowed ONLY here for a same-clock proportional recomputation
+ * when removing that external effort; no time/integration credit is invented.
+ * Caller still owns all authority/output guards. Normal update is unchanged. */
+pi_speed_reason_t pi_speed_update_hold_integral(pi_speed_t *p, float target_rpm,
+                                const pi_speed_feedback_t *feedback, uint32_t elapsed_ms);
 bool pi_speed_get(const pi_speed_t *p, pi_speed_result_t *out);
 #endif

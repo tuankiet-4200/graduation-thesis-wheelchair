@@ -75,8 +75,9 @@ static float clamp_integral(float value, float limit)
 {
     return value < 0.0f ? 0.0f : value > limit ? limit : value;
 }
-pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target,
-                                const pi_speed_feedback_t *f, uint32_t elapsed_ms)
+static pi_speed_reason_t update(pi_speed_t *p, float target,
+                                const pi_speed_feedback_t *f, uint32_t elapsed_ms,
+                                bool hold_integral)
 {
     if (p == NULL) return PI_ARGUMENT;
     if (!configured(p)) return p->result.reason;
@@ -99,7 +100,7 @@ pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target,
     p->result.elapsed_ms = elapsed_ms;
     if (p->result.target_valid == 0) return fault(p, PI_BAD_TARGET);
     if (p->result.feedback_usable == 0) return fault(p, PI_BAD_FEEDBACK);
-    if (elapsed_ms == 0 || elapsed_ms > p->config.max_dt_ms) return fault(p, PI_BAD_DT);
+    if ((!hold_integral && elapsed_ms == 0) || elapsed_ms > p->config.max_dt_ms) return fault(p, PI_BAD_DT);
     if (target == 0.0f) { off(p, PI_ZERO_TARGET); return PI_ZERO_TARGET; }
     int32_t direction = target > 0.0f ? 1 : -1;
     if (direction != p->result.permitted_direction) {
@@ -119,7 +120,7 @@ pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target,
     float previous = p->result.integral_permille;
     bool blocked = (candidate_output > limit && candidate > previous) ||
                    (candidate_output < 0.0f && candidate < previous);
-    float integral = blocked ? previous : candidate;
+    float integral = (blocked || hold_integral) ? previous : candidate;
     float raw = proportional + integral; /* Recompute after acceptance/rejection. */
     if (!isfinite(raw)) return fault(p, PI_ARITHMETIC);
     float magnitude = raw <= 0.0f ? 0.0f : raw >= limit ? limit : raw;
@@ -127,12 +128,18 @@ pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target,
     int32_t duty = (int32_t)magnitude;
     p->result.error_rpm = error; p->result.p_permille = proportional;
     p->result.integral_permille = integral; p->result.unsaturated_permille = raw;
-    p->result.integration_blocked = blocked ? 1u : 0u;
+    p->result.integration_blocked = (blocked || hold_integral) ? 1u : 0u;
     p->result.integral_limited = candidate != unbounded_candidate ? 1u : 0u;
     p->result.saturation = raw <= 0.0f ? PI_SAT_LOWER : raw >= limit ? PI_SAT_UPPER : PI_SAT_NONE;
     p->result.signed_duty_permille = direction * duty; p->result.reason = PI_OK;
     return PI_OK;
 }
+pi_speed_reason_t pi_speed_update(pi_speed_t *p, float target,
+                                const pi_speed_feedback_t *f, uint32_t elapsed_ms)
+{ return update(p,target,f,elapsed_ms,false); }
+pi_speed_reason_t pi_speed_update_hold_integral(pi_speed_t *p, float target,
+                                const pi_speed_feedback_t *f, uint32_t elapsed_ms)
+{ return update(p,target,f,elapsed_ms,true); }
 bool pi_speed_get(const pi_speed_t *p, pi_speed_result_t *out)
 {
     if (p == NULL || out == NULL) return false;

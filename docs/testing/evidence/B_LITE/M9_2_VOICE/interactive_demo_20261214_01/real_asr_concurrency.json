@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "scope": "Actual whisper.cpp v1.8.2/tiny.en CPU2 + prerecorded synthetic Stop; fake ongoing motion/client; no real mic/network/boards",
+  "KEEP_count": 40,
+  "KEEP_interval_min_mean_max_ms": [
+    50.054640996677335,
+    51.383201974273945,
+    52.1478640002897
+  ],
+  "spoken_STOP_mailbox": 1,
+  "fake_START_count": 1,
+  "reports": [
+    {
+      "event": "TRANSCRIPT",
+      "text": "forward",
+      "asr_s": null
+    },
+    {
+      "event": "PENDING_CONFIRMATION",
+      "command": {
+        "intent": "FORWARD",
+        "continuous": true
+      },
+      "prompt": "/confirm 1",
+      "timeout_s": 10
+    },
+    {
+      "event": "CONFIRM_RESULT",
+      "state": "DEVICE_OUTPUT",
+      "error": "",
+      "response": {
+        "authority": "ACCEPTED"
+      }
+    },
+    {
+      "event": "STOP",
+      "reason": "spoken/keyboard STOP priority mailbox",
+      "confirmed": true,
+      "error": "",
+      "instruction": "No new movement without fresh speech/confirmation"
+    },
+    {
+      "event": "TRANSPORT_END",
+      "reason": "spoken/keyboard STOP priority mailbox",
+      "state": "STOPPED",
+      "last_response": {
+        "authority": "STOPPED"
+      },
+      "request_trace": [
+        {
+          "type": "ARM"
+        },
+        {
+          "type": "START"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "KEEP"
+        },
+        {
+          "type": "STOP"
+        },
+        {
+          "type": "CLOSE"
+        }
+      ],
+      "trace_dropped": 0
+    }
+  ],
+  "not_claimed": "No physical STOP/microphone quality or real-network latency measurement"
+}

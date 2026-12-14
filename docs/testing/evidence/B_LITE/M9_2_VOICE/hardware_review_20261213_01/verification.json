@@ -1,0 +1,271 @@
+{
+  "status": "SCOPED HARDWARE PASS \u2014 VM-OFF FORWARD admission/KEEP/central STOP ACK and inhibited ending",
+  "independent_active_STOP_cause": "NOT ISOLATED: stop_ms equals final source-beacon+160ms and comm_soft increments. STOPPED ACK is real; relative STOP/expiry order is not uniquely recorded.",
+  "hardware_operations_by_codex": false,
+  "created_utc": "2026-12-13T14:36:32.210332+00:00",
+  "candidate_manifest": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/software_20261213_02/final_manifest.json",
+    "sha256": "b8ac59e04be69f3602d0d9ce90b5ffc43b00ff99262d319019ff258692cc9dd1"
+  },
+  "original_inventory": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/hardware_review_20261213_01/original_inventory.json",
+    "files": 3142,
+    "bytes": 13202465,
+    "sha256": "a9e40660b59aee5f1a268a7af48cc44c2b0ce6be43a285fb50a2ab931746ee9b"
+  },
+  "manifest_checks": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_44iu8yw6/manifest.json",
+      "status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "files_verified": 2006,
+      "commands": 2004,
+      "samples": 1001
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_4ekhq16r/manifest.json",
+      "status": "FAIL/INTERRUPTED: ",
+      "files_verified": 534,
+      "commands": 532,
+      "samples": 265
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_ay1wrek3/manifest.json",
+      "status": "FAIL/INTERRUPTED: ",
+      "files_verified": 508,
+      "commands": 506,
+      "samples": 252
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_stm32/flash_1lhtcczq/manifest.json",
+      "status": "FAIL/INTERRUPTED: ST-LINK USB communication failed (DEV_USB_COMM_ERR); release Hand, CUT/KEEP VM OFF; close other debug sessions and check/reconnect ST-LINK USB; no automatic retry",
+      "files_verified": 1,
+      "commands": 1,
+      "samples": 0
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_stm32/flash_gg2lj7mo/manifest.json",
+      "status": "FAIL/INTERRUPTED: ",
+      "files_verified": 1,
+      "commands": 1,
+      "samples": 0
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_stm32/flash_rtttd2x2/manifest.json",
+      "status": "FLASH/VERIFY/READBACK PASS",
+      "files_verified": 3,
+      "commands": 2,
+      "samples": 0
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_stm32/flash_uyi0ar63/manifest.json",
+      "status": "FLASH/VERIFY/READBACK PASS",
+      "files_verified": 3,
+      "commands": 2,
+      "samples": 0
+    }
+  ],
+  "deployments": {
+    "stm32": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_stm32/flash_uyi0ar63",
+    "bridge": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_bridge/bridge_68or4rp2",
+    "bridge_readbacks": [
+      {
+        "offset": "0x1000",
+        "bytes": 25984,
+        "sha256": "102bc165d2d148bc12d54d86bee2230ea7189f55c9d35574f1b62d5967190cf8",
+        "chunks": 1
+      },
+      {
+        "offset": "0x10000",
+        "bytes": 823440,
+        "sha256": "f396d212db71dde63970daeee816ae1157f89790f3105e3b602af4bd00bf23dd",
+        "chunks": 26
+      },
+      {
+        "offset": "0x8000",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "chunks": 1
+      }
+    ]
+  },
+  "capture": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_4ekhq16r",
+    "original_status": "FAIL/INTERRUPTED: ",
+    "operator_interruption": "User confirms Ctrl+C after Terminal B completed; separate addendum, original unchanged",
+    "snapshots": 265,
+    "recorded_CLI_calls": 532,
+    "all_recorded_CLI_exit0": true,
+    "tick_first": 1306553,
+    "tick_last": 1338226,
+    "start_tick": 1315412,
+    "backend_start_ms": 1315410,
+    "keep_tick": 1315519,
+    "refreshes": 2,
+    "first_inhibited_tick": 1315635,
+    "backend_stop_ms": 1315614,
+    "backend_run_ms": 204,
+    "last_active_to_first_inhibited_sample_ms": 116,
+    "is_physical_STOP_latency": false,
+    "inhibited_tail_rows": 189,
+    "inhibited_tail_span_ms": 22591,
+    "first_idle_tick": 1315880,
+    "last_saved_source_rx_ms": 1315504,
+    "last_saved_source_beacon_ms": 1315454,
+    "source_deadline_ms": 1315614,
+    "comm_soft_first_last": [
+      99,
+      100
+    ],
+    "uart_parse_overflow_delta": {
+      "uart_errors": 0,
+      "parse_errors": 0,
+      "overflows": 0
+    }
+  },
+  "pc_log": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/pc/forward_stop_20261213_212822.log",
+    "sha256": "562a74837ffb9b4295f0f667f602dd48f872e6f3ed5b5f9d577ead442ee4a850",
+    "outputs": [
+      {
+        "v": 1,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "2c83961bc23d44c7ba3c3b7910b405bc",
+        "request": 2,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "ACCEPTED",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "35177809d6df2ecb0014125400000002"
+      },
+      {
+        "v": 1,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "2c83961bc23d44c7ba3c3b7910b405bc",
+        "request": 3,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "35177809d6df2ecb0014127e00000003"
+      },
+      {
+        "v": 1,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "2c83961bc23d44c7ba3c3b7910b405bc",
+        "request": 4,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "35177809d6df2ecb001412b100000004"
+      },
+      {
+        "v": 1,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "2c83961bc23d44c7ba3c3b7910b405bc",
+        "request": 5,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "STOPPED",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "IDLE",
+        "active": 0,
+        "token": ""
+      }
+    ]
+  },
+  "console_log": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/console/voice_delayed_fiv17uaw.log",
+    "sha256": "815063f3db51578d913d99b7edc8b46690ea4262ff67690ccacc056535d5d301",
+    "central_session": "35177809d6df2ecb",
+    "workaround": "Open console once with VM OFF; wait at least5s / readiness banner before sending mode; keep open across batch. Logs show boot banners on previous serial openings; no guaranteed reset-free claim."
+  },
+  "other_captures": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_44iu8yw6",
+      "samples": 1001,
+      "tick_first": 744166,
+      "tick_last": 865331,
+      "starts_first_last": [
+        0,
+        0
+      ],
+      "uart_errors_first_last": [
+        27843,
+        27881
+      ],
+      "comm_soft_first_last": [
+        63,
+        73
+      ],
+      "comm_resyncs_first_last": [
+        63,
+        73
+      ]
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_4ekhq16r",
+      "samples": 265,
+      "tick_first": 1306553,
+      "tick_last": 1338226,
+      "starts_first_last": [
+        0,
+        1
+      ],
+      "uart_errors_first_last": [
+        27963,
+        27963
+      ],
+      "comm_soft_first_last": [
+        99,
+        100
+      ],
+      "comm_resyncs_first_last": [
+        98,
+        99
+      ]
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/capture/capture_ay1wrek3",
+      "samples": 252,
+      "tick_first": 945783,
+      "tick_last": 976191,
+      "starts_first_last": [
+        0,
+        0
+      ],
+      "uart_errors_first_last": [
+        27881,
+        27918
+      ],
+      "comm_soft_first_last": [
+        82,
+        86
+      ],
+      "comm_resyncs_first_last": [
+        82,
+        86
+      ]
+    }
+  ],
+  "limitations": [
+    "No powered/physical motion/ASR accuracy or standalone acceptance",
+    "No sustained connectivity PASS: older idle captures retain UART/soft incidents",
+    "Voice silence/no replay and source exclusion remain next scoped VM-OFF checks",
+    "M9.1 active Hand loss/reconnect remains PENDING/DEFERRED; full B2/ground/MOTOR-STARTUP-01 OPEN"
+  ]
+}

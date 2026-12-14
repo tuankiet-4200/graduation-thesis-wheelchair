@@ -111,8 +111,8 @@ bool motion_init(motion_t *m, const motion_config_t *config)
         !isfinite(c.nominal_rpm) || c.nominal_rpm < 20.0f || c.nominal_rpm > 30.0f ||
         !isfinite(c.stationary_rpm_max) || c.stationary_rpm_max < 0.0f || c.stationary_rpm_max >= c.nominal_rpm ||
         !isfinite(c.minimum_pivot_fraction) || c.minimum_pivot_fraction <= 0.0 || c.minimum_pivot_fraction > 1.0 ||
-        !interval(c.max_run_ms) || c.max_run_ms > 4000 ||
-        !interval(c.max_authorization_ms) || c.max_authorization_ms > 5000 ||
+        !interval(c.max_run_ms) || c.max_run_ms > (c.bounded_demo ? 30000u : 4000u) ||
+        !interval(c.max_authorization_ms) || c.max_authorization_ms > (c.bounded_demo ? 31000u : 5000u) ||
         !interval(c.stationary_ms) || !interval(c.settle_timeout_ms) || c.settle_timeout_ms <= c.stationary_ms ||
         !interval(c.feedback_age_ms) || c.feedback_age_ms > c.odometry.stale_ms ||
         !interval(c.max_step_gap_ms) || c.max_step_gap_ms > 50 ||
@@ -206,7 +206,8 @@ void motion_step(motion_t *m, const motion_inputs_t *in, motion_output_t *out)
                 (m->output.progress_rad < DD_PI / 2.0 || !pivot_contributed(m,&in->feedback))) {
                 r = MOTION_REASON_PIVOT_INCOMPLETE; m->output.pending_result = r;
             }
-            m->output.state = (r == MOTION_REASON_STOPPED || r == MOTION_REASON_COMPLETED) ? MOTION_DISABLED : MOTION_FAULT;
+            m->output.state = (r == MOTION_REASON_STOPPED || r == MOTION_REASON_COMPLETED ||
+                (r == MOTION_REASON_TIMEOUT && m->normal_duration_end)) ? MOTION_DISABLED : MOTION_FAULT;
             m->output.reason = r;
         }
     }
@@ -228,7 +229,8 @@ bool motion_arm(motion_t *m, const motion_inputs_t *in)
     m->output.state = MOTION_ARMED_IDLE; m->output.reason = MOTION_REASON_ARMED; no_output(m);
     return true;
 }
-bool motion_start(motion_t *m, const motion_request_t *request, const motion_inputs_t *in)
+static bool start_request(motion_t *m, const motion_request_t *request, const motion_inputs_t *in,
+                          bool normal_duration_end)
 {
     if (m == NULL || in == NULL) return false;
     motion_step(m,in,NULL);
@@ -239,6 +241,7 @@ bool motion_start(motion_t *m, const motion_request_t *request, const motion_inp
     dd_targets_t targets;
     if (request == NULL || request->intent == MOTION_INTENT_STOP || !authority_good(m,in) ||
         !interval(request->duration_ms) || request->duration_ms > m->config.max_run_ms || request->duration_ms > remaining ||
+        (normal_duration_end && !m->config.bounded_demo) || (!normal_duration_end && request->duration_ms > 4000u) ||
         request->request_id == 0 || (m->have_request && !newer(request->request_id,m->last_request)) ||
         m->output.stationary_ms < m->config.stationary_ms || !feedback_good(m,in) ||
         !dd_demo_targets(&m->config.odometry.geometry,request->intent,m->config.nominal_rpm,&targets) ||
@@ -261,9 +264,14 @@ bool motion_start(motion_t *m, const motion_request_t *request, const motion_inp
     m->start_heading = m->odometry.result.heading_rad;
     m->start_right_count = in->feedback.right_a.position; m->start_left_count = in->feedback.left_b.position;
     m->start_ms = in->now_ms; m->duration_ms = request->duration_ms;
+    m->normal_duration_end=normal_duration_end;
     m->stationary_candidate = m->have_stationary_sample = false;
     return true;
 }
+bool motion_start(motion_t *m, const motion_request_t *request, const motion_inputs_t *in)
+{ return start_request(m,request,in,false); }
+bool motion_start_bounded(motion_t *m, const motion_request_t *request, const motion_inputs_t *in)
+{ return start_request(m,request,in,true); }
 bool motion_reset_fault(motion_t *m, const motion_inputs_t *in)
 {
     if (m == NULL || in == NULL) return false;

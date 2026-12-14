@@ -25,7 +25,7 @@
 #define ICR_VALID 1u
 #define ICR_ENABLE 2u
 #define ICR_PRESS 4u
-enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT };
+enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT, ICR_MODE, ICR_VOICE_REQUEST, ICR_RESULT };
 enum { ICR_HAND=1, ICR_BRIDGE, ICR_STM32, ICR_VOICE };
 enum { ICR_IDLE, ICR_READY, ICR_RUNNING, ICR_FAULT };
 enum { ICR_OK, ICR_LINK_TIMEOUT, ICR_TRANSPORT, ICR_EXHAUSTED, ICR_MOTION };
@@ -63,6 +63,10 @@ typedef struct {
     uint32_t comm_since, comm_rx, comm_beacon;
     uint32_t comm_soft, comm_resyncs, comm_hard;
 #if ICR_LITE
+    uint64_t voice;
+    uint32_t voice_seq, voice_active, mode_seq;
+    uint64_t mode_bridge;
+    uint8_t voice_outcome;
     bool source_released; /* Latest fresh VALID/Neutral/debounced-release report. */
     bool comm_incident; /* Count/revoke once until genuine fresh-source resync. */
 #endif
@@ -73,6 +77,12 @@ void icr_fault(icr_runtime_t *r,uint8_t reason);
 #if ICR_LITE
 /* Recoverable loss rejects/revokes, never clears a hard latch or authorizes. */
 void icr_comm_interrupt(icr_runtime_t *r,uint32_t now);
+enum { ICR_V_OPEN, ICR_V_START, ICR_V_KEEP, ICR_V_STOP, ICR_V_CLOSE };
+enum { ICR_R_REJECTED, ICR_R_AUTHORIZED, ICR_R_ACCEPTED, ICR_R_CONTINUING,
+       ICR_R_STOPPED, ICR_R_CLOSED, ICR_R_COMPLETED, ICR_R_LIMIT,
+       ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE };
+icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now);
+void icr_voice_end(icr_runtime_t *r,uint8_t outcome);
 #endif
 /* STM32 UART policy only. Bridge keeps its existing hard-error handler. */
 void icr_frame_error(icr_runtime_t *r,int result,uint32_t now);

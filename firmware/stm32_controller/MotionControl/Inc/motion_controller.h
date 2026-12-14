@@ -19,6 +19,7 @@ typedef struct {
     double minimum_pivot_fraction; /* (0,1], default0.5 of EACH ideal wheel travel. */
     uint32_t max_run_ms, max_authorization_ms, stationary_ms, settle_timeout_ms;
     uint32_t feedback_age_ms, max_step_gap_ms;
+    bool bounded_demo; /* Explicit B-Lite opt-in; default strict4s/5s remains. */
 } motion_config_t;
 typedef struct {
     wheel_feedback_t feedback; /* Already normalized exactly once. */
@@ -60,11 +61,16 @@ typedef struct {
     int32_t turn_sign;
     bool configured, have_time, stationary_candidate, have_stationary_sample;
     bool have_request, have_authorization;
+    bool normal_duration_end; /* Set only by bounded-start API after full validation. */
 } motion_t;
 motion_config_t motion_defaults(const dd_geometry_t *geometry);
 bool motion_init(motion_t *m, const motion_config_t *config);
 bool motion_arm(motion_t *m, const motion_inputs_t *in);
 bool motion_start(motion_t *m, const motion_request_t *request, const motion_inputs_t *in);
+/* Explicit demo policy: duration expiry is terminal only after normal off/settle.
+ * Requires bounded_demo config; does not clear/preempt real faults or reauthorize.
+ * Legacy motion_start remains strict, including failed90-degree turn timeouts. */
+bool motion_start_bounded(motion_t *m, const motion_request_t *request, const motion_inputs_t *in);
 void motion_stop(motion_t *m, uint32_t now_ms);
 void motion_fault(motion_t *m, uint32_t fault_code);
 void motion_step(motion_t *m, const motion_inputs_t *in, motion_output_t *out);

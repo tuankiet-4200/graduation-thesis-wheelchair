@@ -15,6 +15,8 @@ static void save_proof(icr_runtime_t *r)
 static void revoke(icr_runtime_t *r)
 {
     save_proof(r);
+    if(r->voice_active && r->voice_outcome==ICR_R_CONTINUING)
+        r->voice_outcome=r->fault?ICR_R_FAULT:ICR_R_REVOKED;
     r->authorized=false;r->command=0;r->released=false;r->have_seq=false;r->have_rx=false;
     r->intent=0;r->floor=0;r->output_inhibited=true;
     r->source_released=false;
@@ -59,7 +61,7 @@ void icr_tick(icr_runtime_t *r,uint32_t now)
         ((uint32_t)(now-r->comm_rx)>=ICR_TIMEOUT_MS || (uint32_t)(now-r->comm_beacon)>=ICR_DEADLINE_MS):
         (uint32_t)(now-r->comm_since)>=ICR_TIMEOUT_MS);
     if(expired)icr_comm_interrupt(r,now);
-    if(r->fault || r->state!=ICR_RUNNING || r->selected!=ICR_HAND){r->authorized=false;r->command=0;}
+    if(r->fault || r->state!=ICR_RUNNING || (r->selected!=ICR_HAND && r->selected!=ICR_VOICE)){r->authorized=false;r->command=0;}
 }
 bool icr_parse_recoverable(int result)
 {return result==ICR_PARSE_COBS || result==ICR_PARSE_LENGTH || result==ICR_PARSE_CRC || result==ICR_PARSE_PARTIAL;}
@@ -75,7 +77,69 @@ void icr_stop_local(icr_runtime_t *r)
     if(r->authorized || r->intent || r->released || r->state==ICR_RUNNING)revoke(r);
 }
 void icr_mode(icr_runtime_t *r,uint8_t source)
-{if(source!=r->selected){revoke(r);r->selected=source;}}
+{if((source==0 || source==ICR_HAND || source==ICR_VOICE) && source!=r->selected){revoke(r);r->selected=source;}}
+void icr_voice_end(icr_runtime_t *r,uint8_t outcome)
+{
+    if(r->selected==ICR_VOICE && r->voice_active && r->voice_outcome==ICR_R_CONTINUING)
+        r->voice_outcome=outcome;
+}
+icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
+{
+    icr_tick(r,now);
+    uint8_t outcome=ICR_R_REJECTED,raw[ICR_RAW_SIZE];
+    if(!p || !icr_encode(p,raw))return (icr_packet_t){0};
+    if(p->type==ICR_MODE){
+        if(p->session==r->session && (uint32_t)(now-p->beacon)<=ICR_BEACON_MS &&
+           (r->mode_bridge!=p->bridge || p->seq>r->mode_seq)){
+            r->mode_bridge=p->bridge;r->mode_seq=p->seq;r->bridge=p->bridge;
+            /* Restrictive even when physical settling prevents selection. */
+            revoke(r);
+            if(stationary && !r->fault){r->selected=p->command;outcome=ICR_R_MODE;}
+        }
+    }else if(p->type==ICR_VOICE_REQUEST){
+        if(p->flags==ICR_V_STOP || p->flags==ICR_V_CLOSE){
+            icr_voice_end(r,p->flags==ICR_V_STOP?ICR_R_STOPPED:ICR_R_CLOSED);
+            icr_stop_local(r);outcome=p->flags==ICR_V_STOP?ICR_R_STOPPED:ICR_R_CLOSED;
+        }else if(p->flags==ICR_V_KEEP && p->hand==r->voice &&
+                 p->intent==r->voice_active && p->seq>r->voice_seq &&
+                 r->voice_outcome!=ICR_R_CONTINUING){
+            /* Read terminal only: no source freshness/authority update. */
+            r->voice_seq=p->seq;outcome=r->voice_outcome;
+        }else if(r->selected==ICR_VOICE && !r->fault && p->session==r->session &&
+                 (uint32_t)(now-p->beacon)<=ICR_BEACON_MS &&
+                 (!r->bridge || p->bridge==r->bridge)){
+            if(p->flags==ICR_V_OPEN && stationary && !r->authorized && !r->intent &&
+               (p->hand!=r->voice || p->seq>r->voice_seq)){
+                r->voice=p->hand;r->voice_active=0;r->voice_outcome=ICR_R_AUTHORIZED;
+                r->released=true;r->source_released=true;r->state=ICR_READY;
+                outcome=ICR_R_AUTHORIZED;
+            }else if(p->hand==r->voice && p->seq>r->voice_seq){
+                if(p->flags==ICR_V_START && stationary && r->released &&
+                   r->state==ICR_READY && !r->voice_active && p->intent==p->seq){
+                    r->voice_active=p->intent;r->voice_outcome=ICR_R_CONTINUING;
+                    r->intent=r->floor=p->intent;r->command=p->command;
+                    r->source_released=false;r->authorized=true;r->state=ICR_RUNNING;
+                    ++r->starts;outcome=ICR_R_ACCEPTED;
+                }else if(p->flags==ICR_V_KEEP && r->authorized && r->state==ICR_RUNNING &&
+                         p->intent==r->voice_active && p->command==r->command){
+                    outcome=ICR_R_CONTINUING;
+                }
+            }
+            if(outcome==ICR_R_AUTHORIZED || outcome==ICR_R_ACCEPTED || outcome==ICR_R_CONTINUING){
+                r->bridge=p->bridge;r->voice_seq=r->seq=p->seq;r->have_seq=true;
+                r->last_rx=now;r->beacon=p->beacon;r->have_rx=true;++r->accepted;
+                if(r->comm_hold){r->comm_hold=false;++r->comm_resyncs;}
+                r->comm_incident=false;r->comm_saved_rx=false;
+            }
+        }
+        if(outcome==ICR_R_REJECTED && r->fault)outcome=ICR_R_FAULT;
+    }
+    if(outcome==ICR_R_REJECTED)++r->rejected;
+    return (icr_packet_t){.type=ICR_RESULT,.source=ICR_STM32,.flags=outcome,
+        .session=r->session,.bridge=p->bridge,.hand=p->hand,.seq=p->seq,
+        .intent=(p->flags==ICR_V_START)?p->seq:p->intent,.beacon=now,
+        .command=r->selected,.state=r->state};
+}
 bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
 {
     icr_tick(r,now);

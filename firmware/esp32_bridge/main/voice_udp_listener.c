@@ -14,6 +14,7 @@ void vudp_listener_close(vudp_listener_t *s)
 {
     if(s->fd>=0) close(s->fd);
     s->fd=-1; s->bound_port=0; vudp_reset(&s->protocol);
+    if(s->reset)s->reset(s->context);
 }
 static void failed(vudp_listener_t *s,uint32_t now)
 {
@@ -52,11 +53,21 @@ void vudp_listener_poll(vudp_listener_t *s,bool online,uint32_t generation,uint3
         }
         if(address_length!=sizeof peer || peer.sin_family!=AF_INET) continue;
         vudp_peer_t identity={.ip=peer.sin_addr.s_addr,.port=peer.sin_port};
-        size_t length=vudp_receive(&s->protocol,buffer,(size_t)n,identity,now,response,sizeof response);
+        size_t length=s->receive?s->receive(s->context,buffer,(size_t)n,identity,now,response,sizeof response):
+            vudp_receive(&s->protocol,buffer,(size_t)n,identity,now,response,sizeof response);
         if(length) {
             ssize_t sent=sendto(s->fd,response,length,0,(const struct sockaddr *)&peer,sizeof peer);
             if(sent!=(ssize_t)length) ++s->send_errors;
             else ++s->replies;
+        }
+    }
+    if(s->reply){
+        vudp_peer_t identity={0};char response[VUDP_MAX_PACKET+1];
+        size_t length=s->reply(s->context,&identity,response,sizeof response);
+        if(length){
+            struct sockaddr_in peer={.sin_family=AF_INET,.sin_port=identity.port,.sin_addr.s_addr=identity.ip};
+            ssize_t sent=sendto(s->fd,response,length,0,(const struct sockaddr *)&peer,sizeof peer);
+            if(sent!=(ssize_t)length)++s->send_errors;else ++s->replies;
         }
     }
 }

@@ -1,0 +1,5146 @@
+{
+  "status": "SCOPED INTERACTIVE HAND REHEARSAL EVIDENCE VERIFIED OFFLINE; NOT FULL HARDWARE ACCEPTANCE",
+  "deployment": {
+    "manifest": {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/deploy_final_interactive_stm32/flash_yjuv3z43/manifest.json",
+      "bytes": 2834,
+      "sha256": "2ea6e2a25e601584411e109b867e4c0d4b08f426abd43f01a0914877a571946d"
+    },
+    "original_status": "FLASH/VERIFY/READBACK PASS",
+    "firmware_identity": {
+      "bytes": 36308,
+      "sha256": "20640400518ec36a87b76fa3944b1218dc963358ef16aba52cee612309640607"
+    },
+    "target_manifest": {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/final_manifest.json",
+      "bytes": 33954,
+      "sha256": "10184aef72bd10e4f66e169f9d381fa167171dfdd9de0248f49cd02ca10ac8f9"
+    }
+  },
+  "console": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/console/interactive_demo_ultijg_i.log",
+    "central_ack": "MODE_RESULT request=1 outcome=10 selected=1 state=0 session=12a4d7cd81cea45d",
+    "no_timestamped_physical_reset_or_button_trace": true
+  },
+  "captures": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/final_interactive_once/capture__3swxymr/manifest.json",
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "classification": "Completed rehearsal capture",
+      "rows": 1062,
+      "raw_CLI_commands_verified": 2126,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T04:36:46.494281+00:00",
+        "2026-12-14T04:39:46.325379+00:00"
+      ],
+      "tick_first_last": [
+        543161,
+        724841
+      ],
+      "tick_strictly_monotonic": true,
+      "generation_never_decreases": true,
+      "faults_unique": {
+        "faults": [
+          0
+        ],
+        "icr_fault": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ],
+        "monitor_trip_ms": [
+          0
+        ],
+        "parse_reason": [
+          0
+        ]
+      },
+      "counter_changes": {
+        "starts": {
+          "first": 0,
+          "last": 19,
+          "delta": 19
+        },
+        "icr_starts": {
+          "first": 0,
+          "last": 19,
+          "delta": 19
+        },
+        "icr_stops": {
+          "first": 64,
+          "last": 114,
+          "delta": 50
+        },
+        "pi_enables": {
+          "first": 0,
+          "last": 38,
+          "delta": 38
+        },
+        "refreshes": {
+          "first": 0,
+          "last": 1606,
+          "delta": 1606
+        },
+        "changes": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "uart_errors": {
+          "first": 39,
+          "last": 39,
+          "delta": 0
+        },
+        "parse_errors": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "overflows": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "recoveries": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "comm_soft": {
+          "first": 113,
+          "last": 154,
+          "delta": 41
+        },
+        "comm_resyncs": {
+          "first": 113,
+          "last": 165,
+          "delta": 52
+        },
+        "comm_hard": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        }
+      },
+      "motion_sessions": [
+        {
+          "generation": 1,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 580211,
+          "stop_ms": 581932,
+          "motion_duration_ms": 1721,
+          "first_active_sample_host_utc": "2026-12-14T04:37:23.225297+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:37:24.907471+00:00",
+          "previous_tick": 581800,
+          "first_stop_sample_tick": 581983,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 110,
+          "stop_before_saved_rx200_ms": 195,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 581927,
+            "comm_beacon_ms": 581882
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            27857,
+            27857
+          ],
+          "max_abs_duty_right_left_permille": [
+            180,
+            144
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            144,
+            115
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              0,
+              3
+            ],
+            [
+              4294966528,
+              819
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 2,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474,
+          "motion_duration_ms": 1816,
+          "first_active_sample_host_utc": "2026-12-14T04:37:28.646400+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:37:30.367261+00:00",
+          "previous_tick": 587310,
+          "first_stop_sample_tick": 587481,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 93,
+          "stop_before_saved_rx200_ms": 193,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 587467,
+            "comm_beacon_ms": 587407
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            27857,
+            27857
+          ],
+          "max_abs_duty_right_left_permille": [
+            172,
+            144
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            137,
+            115
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966411,
+              920
+            ],
+            [
+              4294967244,
+              80
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 3,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 599529,
+          "stop_ms": 603360,
+          "motion_duration_ms": 3831,
+          "first_active_sample_host_utc": "2026-12-14T04:37:42.441175+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:37:46.152614+00:00",
+          "previous_tick": 603269,
+          "first_stop_sample_tick": 603437,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 82,
+          "stop_before_saved_rx200_ms": 194,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 603354,
+            "comm_beacon_ms": 603282
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            30000,
+            30000
+          ],
+          "max_abs_duty_right_left_permille": [
+            199,
+            152
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            159,
+            121
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              84,
+              65524
+            ],
+            [
+              4294965131,
+              2230
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 4,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 618748,
+          "stop_ms": 619254,
+          "motion_duration_ms": 506,
+          "first_active_sample_host_utc": "2026-12-14T04:38:01.429773+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:01.952779+00:00",
+          "previous_tick": 619201,
+          "first_stop_sample_tick": 619394,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 37,
+          "stop_before_saved_rx200_ms": 191,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 619245,
+            "comm_beacon_ms": 619131
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            19285,
+            18857
+          ],
+          "max_abs_duty_right_left_permille": [
+            152,
+            116
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            121,
+            92
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965039,
+              2300
+            ],
+            [
+              4294965157,
+              2164
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 5,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 624671,
+          "stop_ms": 625056,
+          "motion_duration_ms": 385,
+          "first_active_sample_host_utc": "2026-12-14T04:38:07.253454+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:07.584674+00:00",
+          "previous_tick": 624917,
+          "first_stop_sample_tick": 625096,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 36,
+          "stop_before_saved_rx200_ms": 194,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 625050,
+            "comm_beacon_ms": 624932
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            5142,
+            14571
+          ],
+          "max_abs_duty_right_left_permille": [
+            168,
+            128
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            134,
+            102
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965207,
+              2114
+            ],
+            [
+              4294965219,
+              2050
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 6,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 628592,
+          "stop_ms": 631640,
+          "motion_duration_ms": 3048,
+          "first_active_sample_host_utc": "2026-12-14T04:38:11.154250+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:14.223882+00:00",
+          "previous_tick": 631601,
+          "first_stop_sample_tick": 631782,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 80,
+          "stop_before_saved_rx200_ms": 194,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 631634,
+            "comm_beacon_ms": 631560
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            29571,
+            30000
+          ],
+          "max_abs_duty_right_left_permille": [
+            160,
+            152
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            128,
+            121
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965289,
+              1989
+            ],
+            [
+              4294963543,
+              3756
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 7,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 634373,
+          "stop_ms": 635042,
+          "motion_duration_ms": 669,
+          "first_active_sample_host_utc": "2026-12-14T04:38:16.815399+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:17.507777+00:00",
+          "previous_tick": 634931,
+          "first_stop_sample_tick": 635108,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 35,
+          "stop_before_saved_rx200_ms": 180,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 635022,
+            "comm_beacon_ms": 634917
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            19714,
+            20142
+          ],
+          "max_abs_duty_right_left_permille": [
+            126,
+            126
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            100,
+            100
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294963484,
+              3818
+            ],
+            [
+              4294963688,
+              3606
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 8,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 637552,
+          "stop_ms": 640234,
+          "motion_duration_ms": 2682,
+          "first_active_sample_host_utc": "2026-12-14T04:38:20.075418+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:22.616938+00:00",
+          "previous_tick": 640094,
+          "first_stop_sample_tick": 640279,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 96,
+          "stop_before_saved_rx200_ms": 194,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 640228,
+            "comm_beacon_ms": 640170
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            29142,
+            29142
+          ],
+          "max_abs_duty_right_left_permille": [
+            158,
+            151
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            126,
+            120
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294963803,
+              3489
+            ],
+            [
+              4294965199,
+              2075
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 9,
+          "direction": "TURN_RIGHT",
+          "command": 4,
+          "start_ms": 642711,
+          "stop_ms": 642928,
+          "motion_duration_ms": 217,
+          "first_active_sample_host_utc": "2026-12-14T04:38:25.145877+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:25.310568+00:00",
+          "previous_tick": 642824,
+          "first_stop_sample_tick": 642996,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 51,
+          "stop_before_saved_rx200_ms": 195,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 642923,
+            "comm_beacon_ms": 642819
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            12000,
+            14142
+          ],
+          "max_abs_duty_right_left_permille": [
+            98,
+            88
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            78,
+            70
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965359,
+              1976
+            ],
+            [
+              4294965359,
+              1976
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 10,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 649587,
+          "stop_ms": 651288,
+          "motion_duration_ms": 1701,
+          "first_active_sample_host_utc": "2026-12-14T04:38:31.966558+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:33.650407+00:00",
+          "previous_tick": 651237,
+          "first_stop_sample_tick": 651417,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 99,
+          "stop_before_saved_rx200_ms": 185,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 651273,
+            "comm_beacon_ms": 651227
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            28285,
+            27857
+          ],
+          "max_abs_duty_right_left_permille": [
+            154,
+            143
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            123,
+            114
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965403,
+              1988
+            ],
+            [
+              4294966234,
+              1163
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 11,
+          "direction": "TURN_RIGHT",
+          "command": 4,
+          "start_ms": 654155,
+          "stop_ms": 655997,
+          "motion_duration_ms": 1842,
+          "first_active_sample_host_utc": "2026-12-14T04:38:36.512139+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:38.197025+00:00",
+          "previous_tick": 655835,
+          "first_stop_sample_tick": 656009,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 96,
+          "stop_before_saved_rx200_ms": 198,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 655995,
+            "comm_beacon_ms": 655933
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            27857,
+            27428
+          ],
+          "max_abs_duty_right_left_permille": [
+            150,
+            145
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            120,
+            116
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966346,
+              1140
+            ],
+            [
+              4294967161,
+              1969
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 12,
+          "direction": "TURN_LEFT",
+          "command": 3,
+          "start_ms": 667291,
+          "stop_ms": 669135,
+          "motion_duration_ms": 1844,
+          "first_active_sample_host_utc": "2026-12-14T04:38:49.388489+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:38:51.254644+00:00",
+          "previous_tick": 669036,
+          "first_stop_sample_tick": 669205,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 75,
+          "stop_before_saved_rx200_ms": 182,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 669117,
+            "comm_beacon_ms": 669050
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            27428,
+            28285
+          ],
+          "max_abs_duty_right_left_permille": [
+            153,
+            144
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            122,
+            115
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4,
+              2109
+            ],
+            [
+              4294966396,
+              1186
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 13,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 680180,
+          "stop_ms": 682250,
+          "motion_duration_ms": 2070,
+          "first_active_sample_host_utc": "2026-12-14T04:39:02.245720+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:04.274743+00:00",
+          "previous_tick": 682182,
+          "first_stop_sample_tick": 682362,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 59,
+          "stop_before_saved_rx200_ms": 180,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 682230,
+            "comm_beacon_ms": 682149
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            28429,
+            28429
+          ],
+          "max_abs_duty_right_left_permille": [
+            155,
+            147
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            124,
+            117
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966268,
+              1128
+            ],
+            [
+              4294965230,
+              2184
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 14,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 685770,
+          "stop_ms": 687865,
+          "motion_duration_ms": 2095,
+          "first_active_sample_host_utc": "2026-12-14T04:39:07.782949+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:09.816222+00:00",
+          "previous_tick": 687773,
+          "first_stop_sample_tick": 687956,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 14,
+          "stop_before_saved_rx200_ms": 172,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 687837,
+            "comm_beacon_ms": 687719
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            28429,
+            28429
+          ],
+          "max_abs_duty_right_left_permille": [
+            156,
+            148
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            124,
+            118
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965190,
+              2233
+            ],
+            [
+              4294966229,
+              1175
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 15,
+          "direction": "TURN_RIGHT",
+          "command": 4,
+          "start_ms": 689788,
+          "stop_ms": 690839,
+          "motion_duration_ms": 1051,
+          "first_active_sample_host_utc": "2026-12-14T04:39:11.649415+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:12.666997+00:00",
+          "previous_tick": 690667,
+          "first_stop_sample_tick": 690840,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 115,
+          "stop_before_saved_rx200_ms": 193,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 690832,
+            "comm_beacon_ms": 690794
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            23571,
+            24000
+          ],
+          "max_abs_duty_right_left_permille": [
+            134,
+            129
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            107,
+            103
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966320,
+              1080
+            ],
+            [
+              4294966695,
+              1464
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 16,
+          "direction": "TURN_LEFT",
+          "command": 3,
+          "start_ms": 696665,
+          "stop_ms": 697804,
+          "motion_duration_ms": 1139,
+          "first_active_sample_host_utc": "2026-12-14T04:39:18.433019+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:19.648050+00:00",
+          "previous_tick": 697712,
+          "first_stop_sample_tick": 697891,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 83,
+          "stop_before_saved_rx200_ms": 188,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 697792,
+            "comm_beacon_ms": 697727
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            25714,
+            25285
+          ],
+          "max_abs_duty_right_left_permille": [
+            183,
+            134
+          ],
+          "permitted_but_inhibited_samples": [
+            {
+              "tick": 696667,
+              "start_ms": 696665,
+              "stby": 0,
+              "output_inhibited": 1
+            }
+          ],
+          "max_ccr1_ccr2": [
+            146,
+            107
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966820,
+              1591
+            ],
+            [
+              4294966398,
+              1109
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 17,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 700708,
+          "stop_ms": 701914,
+          "motion_duration_ms": 1206,
+          "first_active_sample_host_utc": "2026-12-14T04:39:22.516015+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:23.706950+00:00",
+          "previous_tick": 701825,
+          "first_stop_sample_tick": 702005,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 113,
+          "stop_before_saved_rx200_ms": 192,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 701906,
+            "comm_beacon_ms": 701867
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            27000,
+            25285
+          ],
+          "max_abs_duty_right_left_permille": [
+            189,
+            136
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            151,
+            108
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294966316,
+              1044
+            ],
+            [
+              4294965843,
+              1555
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 18,
+          "direction": "FORWARD",
+          "command": 1,
+          "start_ms": 712716,
+          "stop_ms": 715366,
+          "motion_duration_ms": 2650,
+          "first_active_sample_host_utc": "2026-12-14T04:39:34.425858+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:36.964133+00:00",
+          "previous_tick": 715219,
+          "first_stop_sample_tick": 715397,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 105,
+          "stop_before_saved_rx200_ms": 193,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 1,
+            "comm_saved_rx": 1,
+            "comm_rx_ms": 715359,
+            "comm_beacon_ms": 715311
+          },
+          "comm_soft_same_poll_delta": 0,
+          "target_right_left_millirpm": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            30252,
+            29142
+          ],
+          "max_abs_duty_right_left_permille": [
+            199,
+            148
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            159,
+            118
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294965755,
+              1664
+            ],
+            [
+              4294964358,
+              3076
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        },
+        {
+          "generation": 19,
+          "direction": "BACKWARD",
+          "command": 2,
+          "start_ms": 721620,
+          "stop_ms": 723871,
+          "motion_duration_ms": 2251,
+          "first_active_sample_host_utc": "2026-12-14T04:39:43.240661+00:00",
+          "first_stop_sample_host_utc": "2026-12-14T04:39:45.477355+00:00",
+          "previous_tick": 723816,
+          "first_stop_sample_tick": 723990,
+          "reason": 3,
+          "reason_name": "STOPPED",
+          "STOP_outputs_off": true,
+          "later_disabled_sample": true,
+          "stop_before_saved_beacon160_ms": 38,
+          "stop_before_saved_rx200_ms": 190,
+          "saved_proof_fields_at_first_stop": {
+            "comm_hold": 0,
+            "comm_saved_rx": 0,
+            "comm_rx_ms": 723861,
+            "comm_beacon_ms": 723749
+          },
+          "comm_soft_same_poll_delta": 1,
+          "target_right_left_millirpm": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_right_left_millirpm": [
+            29142,
+            29142
+          ],
+          "max_abs_duty_right_left_permille": [
+            153,
+            147
+          ],
+          "permitted_but_inhibited_samples": [],
+          "max_ccr1_ccr2": [
+            122,
+            117
+          ],
+          "encoder_raw_first_last_active": [
+            [
+              4294964227,
+              3186
+            ],
+            [
+              4294965434,
+              1984
+            ]
+          ],
+          "exact_button_release_or_Neutral_cause": "Not present in STM32 snapshot; operator confirms dead-man release stops, not individually timestamped"
+        }
+      ],
+      "directions_count": {
+        "FORWARD": 6,
+        "BACKWARD": 8,
+        "TURN_RIGHT": 3,
+        "TURN_LEFT": 2
+      },
+      "authorization_transitions": [
+        {
+          "previous_tick": 544525,
+          "tick": 544710,
+          "host_utc": "2026-12-14T04:36:48.016807+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803380,
+              2177803381
+            ]
+          }
+        },
+        {
+          "previous_tick": 544710,
+          "tick": 544863,
+          "host_utc": "2026-12-14T04:36:48.182861+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 548296,
+          "tick": 548457,
+          "host_utc": "2026-12-14T04:36:51.743977+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803381,
+              2177803382
+            ]
+          }
+        },
+        {
+          "previous_tick": 552356,
+          "tick": 552531,
+          "host_utc": "2026-12-14T04:36:55.766932+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 552531,
+          "tick": 552700,
+          "host_utc": "2026-12-14T04:36:55.939362+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 552700,
+          "tick": 552868,
+          "host_utc": "2026-12-14T04:36:56.104904+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 557858,
+          "tick": 558036,
+          "host_utc": "2026-12-14T04:37:01.217704+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 558372,
+          "tick": 558541,
+          "host_utc": "2026-12-14T04:37:01.710389+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803382,
+              2177803383
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 560222,
+          "tick": 560387,
+          "host_utc": "2026-12-14T04:37:03.544606+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 560739,
+          "tick": 560916,
+          "host_utc": "2026-12-14T04:37:04.069811+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803383,
+              2177803384
+            ]
+          }
+        },
+        {
+          "previous_tick": 560916,
+          "tick": 561095,
+          "host_utc": "2026-12-14T04:37:04.236257+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 564022,
+          "tick": 564201,
+          "host_utc": "2026-12-14T04:37:07.330208+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803384,
+              2177803385
+            ]
+          }
+        },
+        {
+          "previous_tick": 564201,
+          "tick": 564386,
+          "host_utc": "2026-12-14T04:37:07.501595+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 568324,
+          "tick": 568480,
+          "host_utc": "2026-12-14T04:37:11.552852+00:00",
+          "changes": {
+            "session_lo": [
+              2177803385,
+              2177803386
+            ]
+          }
+        },
+        {
+          "previous_tick": 571891,
+          "tick": 572076,
+          "host_utc": "2026-12-14T04:37:15.106966+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803386,
+              2177803387
+            ]
+          }
+        },
+        {
+          "previous_tick": 572076,
+          "tick": 572248,
+          "host_utc": "2026-12-14T04:37:15.286738+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 577041,
+          "tick": 577209,
+          "host_utc": "2026-12-14T04:37:20.197613+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803387,
+              2177803388
+            ]
+          }
+        },
+        {
+          "previous_tick": 577209,
+          "tick": 577382,
+          "host_utc": "2026-12-14T04:37:20.362425+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ],
+            "session_lo": [
+              2177803388,
+              2177803389
+            ]
+          }
+        },
+        {
+          "previous_tick": 577382,
+          "tick": 577563,
+          "host_utc": "2026-12-14T04:37:20.537832+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 580109,
+          "tick": 580266,
+          "host_utc": "2026-12-14T04:37:23.225297+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              0,
+              1
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 581800,
+          "tick": 581983,
+          "host_utc": "2026-12-14T04:37:24.907471+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803389,
+              2177803390
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 582320,
+          "tick": 582493,
+          "host_utc": "2026-12-14T04:37:25.422249+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 583699,
+          "tick": 583857,
+          "host_utc": "2026-12-14T04:37:26.775505+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 583857,
+          "tick": 584025,
+          "host_utc": "2026-12-14T04:37:26.945387+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 584025,
+          "tick": 584204,
+          "host_utc": "2026-12-14T04:37:27.116518+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 584712,
+          "tick": 584889,
+          "host_utc": "2026-12-14T04:37:27.794406+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 585580,
+          "tick": 585749,
+          "host_utc": "2026-12-14T04:37:28.646400+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              1,
+              2
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 587310,
+          "tick": 587481,
+          "host_utc": "2026-12-14T04:37:30.367261+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803390,
+              2177803391
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 587481,
+          "tick": 587664,
+          "host_utc": "2026-12-14T04:37:30.534968+00:00",
+          "changes": {
+            "session_lo": [
+              2177803391,
+              2177803392
+            ]
+          }
+        },
+        {
+          "previous_tick": 587830,
+          "tick": 588004,
+          "host_utc": "2026-12-14T04:37:30.876137+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ],
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 589070,
+          "tick": 589240,
+          "host_utc": "2026-12-14T04:37:32.104343+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 589419,
+          "tick": 589582,
+          "host_utc": "2026-12-14T04:37:32.449307+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803392,
+              2177803393
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 589770,
+          "tick": 589940,
+          "host_utc": "2026-12-14T04:37:32.788597+00:00",
+          "changes": {
+            "session_lo": [
+              2177803393,
+              2177803394
+            ]
+          }
+        },
+        {
+          "previous_tick": 591480,
+          "tick": 591644,
+          "host_utc": "2026-12-14T04:37:34.470080+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 591644,
+          "tick": 591803,
+          "host_utc": "2026-12-14T04:37:34.636628+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 591803,
+          "tick": 591967,
+          "host_utc": "2026-12-14T04:37:34.808294+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 591967,
+          "tick": 592149,
+          "host_utc": "2026-12-14T04:37:34.975533+00:00",
+          "changes": {
+            "session_lo": [
+              2177803394,
+              2177803395
+            ]
+          }
+        },
+        {
+          "previous_tick": 592149,
+          "tick": 592313,
+          "host_utc": "2026-12-14T04:37:35.152543+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 593537,
+          "tick": 593714,
+          "host_utc": "2026-12-14T04:37:36.533398+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803395,
+              2177803396
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 594941,
+          "tick": 595103,
+          "host_utc": "2026-12-14T04:37:37.900996+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 595633,
+          "tick": 595793,
+          "host_utc": "2026-12-14T04:37:38.580568+00:00",
+          "changes": {
+            "session_lo": [
+              2177803396,
+              2177803397
+            ]
+          }
+        },
+        {
+          "previous_tick": 597630,
+          "tick": 597797,
+          "host_utc": "2026-12-14T04:37:40.567825+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803397,
+              2177803398
+            ]
+          }
+        },
+        {
+          "previous_tick": 597797,
+          "tick": 597977,
+          "host_utc": "2026-12-14T04:37:40.744287+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 598650,
+          "tick": 598832,
+          "host_utc": "2026-12-14T04:37:41.601972+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 599512,
+          "tick": 599681,
+          "host_utc": "2026-12-14T04:37:42.441175+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              2,
+              3
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 603269,
+          "tick": 603437,
+          "host_utc": "2026-12-14T04:37:46.152614+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803398,
+              2177803399
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 603437,
+          "tick": 603595,
+          "host_utc": "2026-12-14T04:37:46.318433+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 603769,
+          "tick": 603949,
+          "host_utc": "2026-12-14T04:37:46.662693+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 603949,
+          "tick": 604134,
+          "host_utc": "2026-12-14T04:37:46.843217+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 604650,
+          "tick": 604819,
+          "host_utc": "2026-12-14T04:37:47.516042+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 605505,
+          "tick": 605682,
+          "host_utc": "2026-12-14T04:37:48.383698+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803399,
+              2177803400
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 606919,
+          "tick": 607090,
+          "host_utc": "2026-12-14T04:37:49.776621+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 607090,
+          "tick": 607269,
+          "host_utc": "2026-12-14T04:37:49.953539+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 607269,
+          "tick": 607446,
+          "host_utc": "2026-12-14T04:37:50.125578+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 608965,
+          "tick": 609142,
+          "host_utc": "2026-12-14T04:37:51.806535+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 609670,
+          "tick": 609824,
+          "host_utc": "2026-12-14T04:37:52.483899+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803400,
+              2177803401
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 611294,
+          "tick": 611470,
+          "host_utc": "2026-12-14T04:37:54.108043+00:00",
+          "changes": {
+            "session_lo": [
+              2177803401,
+              2177803402
+            ]
+          }
+        },
+        {
+          "previous_tick": 611470,
+          "tick": 611638,
+          "host_utc": "2026-12-14T04:37:54.267292+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 611638,
+          "tick": 611797,
+          "host_utc": "2026-12-14T04:37:54.426749+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803402,
+              2177803403
+            ]
+          }
+        },
+        {
+          "previous_tick": 613959,
+          "tick": 614121,
+          "host_utc": "2026-12-14T04:37:56.723290+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 616657,
+          "tick": 616835,
+          "host_utc": "2026-12-14T04:37:59.421361+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 618688,
+          "tick": 618860,
+          "host_utc": "2026-12-14T04:38:01.429773+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              3,
+              4
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 619201,
+          "tick": 619394,
+          "host_utc": "2026-12-14T04:38:01.952779+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803403,
+              2177803404
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 619575,
+          "tick": 619740,
+          "host_utc": "2026-12-14T04:38:02.298854+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 620252,
+          "tick": 620428,
+          "host_utc": "2026-12-14T04:38:02.971441+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 621443,
+          "tick": 621623,
+          "host_utc": "2026-12-14T04:38:04.165622+00:00",
+          "changes": {
+            "session_lo": [
+              2177803404,
+              2177803405
+            ]
+          }
+        },
+        {
+          "previous_tick": 622146,
+          "tick": 622309,
+          "host_utc": "2026-12-14T04:38:04.847803+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 624569,
+          "tick": 624742,
+          "host_utc": "2026-12-14T04:38:07.253454+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              4,
+              5
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 624917,
+          "tick": 625096,
+          "host_utc": "2026-12-14T04:38:07.584674+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803405,
+              2177803406
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 625424,
+          "tick": 625592,
+          "host_utc": "2026-12-14T04:38:08.086791+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 625592,
+          "tick": 625767,
+          "host_utc": "2026-12-14T04:38:08.257453+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 625929,
+          "tick": 626107,
+          "host_utc": "2026-12-14T04:38:08.598181+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 626107,
+          "tick": 626290,
+          "host_utc": "2026-12-14T04:38:08.784249+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 626290,
+          "tick": 626472,
+          "host_utc": "2026-12-14T04:38:08.953495+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 628499,
+          "tick": 628680,
+          "host_utc": "2026-12-14T04:38:11.154250+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              5,
+              6
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 631601,
+          "tick": 631782,
+          "host_utc": "2026-12-14T04:38:14.223882+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803406,
+              2177803407
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 631954,
+          "tick": 632131,
+          "host_utc": "2026-12-14T04:38:14.560884+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 632312,
+          "tick": 632495,
+          "host_utc": "2026-12-14T04:38:14.933367+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 633007,
+          "tick": 633195,
+          "host_utc": "2026-12-14T04:38:15.612507+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 634233,
+          "tick": 634404,
+          "host_utc": "2026-12-14T04:38:16.815399+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              6,
+              7
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 634931,
+          "tick": 635108,
+          "host_utc": "2026-12-14T04:38:17.507777+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803407,
+              2177803408
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 635273,
+          "tick": 635445,
+          "host_utc": "2026-12-14T04:38:17.840826+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 635610,
+          "tick": 635775,
+          "host_utc": "2026-12-14T04:38:18.175580+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 635775,
+          "tick": 635958,
+          "host_utc": "2026-12-14T04:38:18.357969+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 635958,
+          "tick": 636151,
+          "host_utc": "2026-12-14T04:38:18.540291+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 636660,
+          "tick": 636836,
+          "host_utc": "2026-12-14T04:38:19.213994+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 637525,
+          "tick": 637698,
+          "host_utc": "2026-12-14T04:38:20.075418+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              7,
+              8
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 640094,
+          "tick": 640279,
+          "host_utc": "2026-12-14T04:38:22.616938+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803408,
+              2177803409
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 640435,
+          "tick": 640604,
+          "host_utc": "2026-12-14T04:38:22.949438+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 640604,
+          "tick": 640785,
+          "host_utc": "2026-12-14T04:38:23.113284+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 641453,
+          "tick": 641618,
+          "host_utc": "2026-12-14T04:38:23.960276+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 642653,
+          "tick": 642824,
+          "host_utc": "2026-12-14T04:38:25.145877+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              4
+            ],
+            "generation": [
+              8,
+              9
+            ],
+            "motion_state": [
+              0,
+              5
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 642824,
+          "tick": 642996,
+          "host_utc": "2026-12-14T04:38:25.310568+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              4,
+              0
+            ],
+            "session_lo": [
+              2177803409,
+              2177803410
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              5,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 643155,
+          "tick": 643335,
+          "host_utc": "2026-12-14T04:38:25.654627+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 643517,
+          "tick": 643698,
+          "host_utc": "2026-12-14T04:38:26.003296+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 643867,
+          "tick": 644047,
+          "host_utc": "2026-12-14T04:38:26.360946+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 644047,
+          "tick": 644227,
+          "host_utc": "2026-12-14T04:38:26.527428+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 644227,
+          "tick": 644396,
+          "host_utc": "2026-12-14T04:38:26.704304+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 644733,
+          "tick": 644897,
+          "host_utc": "2026-12-14T04:38:27.197003+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803410,
+              2177803411
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 645066,
+          "tick": 645237,
+          "host_utc": "2026-12-14T04:38:27.535289+00:00",
+          "changes": {
+            "session_lo": [
+              2177803411,
+              2177803412
+            ]
+          }
+        },
+        {
+          "previous_tick": 646102,
+          "tick": 646266,
+          "host_utc": "2026-12-14T04:38:28.557476+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 646442,
+          "tick": 646614,
+          "host_utc": "2026-12-14T04:38:28.899367+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 646792,
+          "tick": 646959,
+          "host_utc": "2026-12-14T04:38:29.239127+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803412,
+              2177803413
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 647803,
+          "tick": 647981,
+          "host_utc": "2026-12-14T04:38:30.244276+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 648326,
+          "tick": 648496,
+          "host_utc": "2026-12-14T04:38:30.761066+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 649541,
+          "tick": 649714,
+          "host_utc": "2026-12-14T04:38:31.966558+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              9,
+              10
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 651237,
+          "tick": 651417,
+          "host_utc": "2026-12-14T04:38:33.650407+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              1
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803413,
+              2177803414
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 651417,
+          "tick": 651585,
+          "host_utc": "2026-12-14T04:38:33.822213+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 651585,
+          "tick": 651764,
+          "host_utc": "2026-12-14T04:38:34.002770+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ],
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 652954,
+          "tick": 653129,
+          "host_utc": "2026-12-14T04:38:35.342407+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 654146,
+          "tick": 654311,
+          "host_utc": "2026-12-14T04:38:36.512139+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              4
+            ],
+            "generation": [
+              10,
+              11
+            ],
+            "motion_state": [
+              0,
+              5
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 655835,
+          "tick": 656009,
+          "host_utc": "2026-12-14T04:38:38.197025+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              4,
+              0
+            ],
+            "session_lo": [
+              2177803414,
+              2177803415
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              5,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 656358,
+          "tick": 656528,
+          "host_utc": "2026-12-14T04:38:38.715733+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 656528,
+          "tick": 656709,
+          "host_utc": "2026-12-14T04:38:38.882424+00:00",
+          "changes": {
+            "session_lo": [
+              2177803415,
+              2177803416
+            ]
+          }
+        },
+        {
+          "previous_tick": 656874,
+          "tick": 657051,
+          "host_utc": "2026-12-14T04:38:39.213709+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 657903,
+          "tick": 658078,
+          "host_utc": "2026-12-14T04:38:40.232113+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 658580,
+          "tick": 658750,
+          "host_utc": "2026-12-14T04:38:40.904288+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803416,
+              2177803417
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 664212,
+          "tick": 664375,
+          "host_utc": "2026-12-14T04:38:46.474048+00:00",
+          "changes": {
+            "session_lo": [
+              2177803417,
+              2177803418
+            ]
+          }
+        },
+        {
+          "previous_tick": 664722,
+          "tick": 664898,
+          "host_utc": "2026-12-14T04:38:46.989095+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 665405,
+          "tick": 665585,
+          "host_utc": "2026-12-14T04:38:47.671651+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 667150,
+          "tick": 667319,
+          "host_utc": "2026-12-14T04:38:49.388489+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              3
+            ],
+            "generation": [
+              11,
+              12
+            ],
+            "motion_state": [
+              0,
+              4
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 669036,
+          "tick": 669205,
+          "host_utc": "2026-12-14T04:38:51.254644+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              3,
+              0
+            ],
+            "session_lo": [
+              2177803418,
+              2177803419
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              4,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 669545,
+          "tick": 669711,
+          "host_utc": "2026-12-14T04:38:51.752288+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 670051,
+          "tick": 670217,
+          "host_utc": "2026-12-14T04:38:52.252311+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 670380,
+          "tick": 670558,
+          "host_utc": "2026-12-14T04:38:52.589602+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 672949,
+          "tick": 673106,
+          "host_utc": "2026-12-14T04:38:55.115052+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 673287,
+          "tick": 673465,
+          "host_utc": "2026-12-14T04:38:55.459223+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 674321,
+          "tick": 674488,
+          "host_utc": "2026-12-14T04:38:56.483101+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803419,
+              2177803420
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 677267,
+          "tick": 677429,
+          "host_utc": "2026-12-14T04:38:59.383880+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 679125,
+          "tick": 679290,
+          "host_utc": "2026-12-14T04:39:01.231074+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 680156,
+          "tick": 680313,
+          "host_utc": "2026-12-14T04:39:02.245720+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              12,
+              13
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 682182,
+          "tick": 682362,
+          "host_utc": "2026-12-14T04:39:04.274743+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803420,
+              2177803421
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 682700,
+          "tick": 682866,
+          "host_utc": "2026-12-14T04:39:04.774030+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 684075,
+          "tick": 684235,
+          "host_utc": "2026-12-14T04:39:06.133712+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 684235,
+          "tick": 684405,
+          "host_utc": "2026-12-14T04:39:06.305833+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 684405,
+          "tick": 684581,
+          "host_utc": "2026-12-14T04:39:06.465634+00:00",
+          "changes": {
+            "session_lo": [
+              2177803421,
+              2177803422
+            ]
+          }
+        },
+        {
+          "previous_tick": 684581,
+          "tick": 684740,
+          "host_utc": "2026-12-14T04:39:06.628809+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 684740,
+          "tick": 684909,
+          "host_utc": "2026-12-14T04:39:06.795112+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 685736,
+          "tick": 685904,
+          "host_utc": "2026-12-14T04:39:07.782949+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              13,
+              14
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 687773,
+          "tick": 687956,
+          "host_utc": "2026-12-14T04:39:09.816222+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803422,
+              2177803423
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 687956,
+          "tick": 688138,
+          "host_utc": "2026-12-14T04:39:09.985485+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 688138,
+          "tick": 688296,
+          "host_utc": "2026-12-14T04:39:10.152878+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 688640,
+          "tick": 688798,
+          "host_utc": "2026-12-14T04:39:10.641751+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 689651,
+          "tick": 689809,
+          "host_utc": "2026-12-14T04:39:11.649415+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              4
+            ],
+            "generation": [
+              14,
+              15
+            ],
+            "motion_state": [
+              0,
+              5
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 690667,
+          "tick": 690840,
+          "host_utc": "2026-12-14T04:39:12.666997+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              4,
+              0
+            ],
+            "session_lo": [
+              2177803423,
+              2177803424
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              5,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 690840,
+          "tick": 691013,
+          "host_utc": "2026-12-14T04:39:12.852269+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 691013,
+          "tick": 691192,
+          "host_utc": "2026-12-14T04:39:13.022080+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 691192,
+          "tick": 691372,
+          "host_utc": "2026-12-14T04:39:13.188410+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ],
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 692565,
+          "tick": 692742,
+          "host_utc": "2026-12-14T04:39:14.556153+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 692914,
+          "tick": 693100,
+          "host_utc": "2026-12-14T04:39:14.901272+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803424,
+              2177803425
+            ],
+            "intent": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 694449,
+          "tick": 694620,
+          "host_utc": "2026-12-14T04:39:16.408392+00:00",
+          "changes": {
+            "session_lo": [
+              2177803425,
+              2177803426
+            ]
+          }
+        },
+        {
+          "previous_tick": 694785,
+          "tick": 694968,
+          "host_utc": "2026-12-14T04:39:16.747902+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 695149,
+          "tick": 695312,
+          "host_utc": "2026-12-14T04:39:17.086049+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 696505,
+          "tick": 696667,
+          "host_utc": "2026-12-14T04:39:18.433019+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              3
+            ],
+            "generation": [
+              15,
+              16
+            ],
+            "motion_state": [
+              0,
+              4
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 696667,
+          "tick": 696836,
+          "host_utc": "2026-12-14T04:39:18.605468+00:00",
+          "changes": {
+            "output_inhibited": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 697712,
+          "tick": 697891,
+          "host_utc": "2026-12-14T04:39:19.648050+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              3,
+              0
+            ],
+            "session_lo": [
+              2177803426,
+              2177803427
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              4,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 697891,
+          "tick": 698067,
+          "host_utc": "2026-12-14T04:39:19.816399+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 698067,
+          "tick": 698234,
+          "host_utc": "2026-12-14T04:39:19.991013+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 699249,
+          "tick": 699427,
+          "host_utc": "2026-12-14T04:39:21.180254+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 700622,
+          "tick": 700787,
+          "host_utc": "2026-12-14T04:39:22.516015+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              16,
+              17
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 701825,
+          "tick": 702005,
+          "host_utc": "2026-12-14T04:39:23.706950+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803427,
+              2177803428
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 702005,
+          "tick": 702172,
+          "host_utc": "2026-12-14T04:39:23.885575+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 702172,
+          "tick": 702345,
+          "host_utc": "2026-12-14T04:39:24.059505+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 702345,
+          "tick": 702526,
+          "host_utc": "2026-12-14T04:39:24.225572+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803428,
+              2177803429
+            ]
+          }
+        },
+        {
+          "previous_tick": 702526,
+          "tick": 702692,
+          "host_utc": "2026-12-14T04:39:24.391875+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 707478,
+          "tick": 707646,
+          "host_utc": "2026-12-14T04:39:29.297986+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 707812,
+          "tick": 707990,
+          "host_utc": "2026-12-14T04:39:29.631817+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 709548,
+          "tick": 709726,
+          "host_utc": "2026-12-14T04:39:31.347651+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 710069,
+          "tick": 710232,
+          "host_utc": "2026-12-14T04:39:31.859702+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 710575,
+          "tick": 710742,
+          "host_utc": "2026-12-14T04:39:32.373690+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 710742,
+          "tick": 710923,
+          "host_utc": "2026-12-14T04:39:32.552055+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 711792,
+          "tick": 711956,
+          "host_utc": "2026-12-14T04:39:33.562969+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 712656,
+          "tick": 712818,
+          "host_utc": "2026-12-14T04:39:34.425858+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              1
+            ],
+            "generation": [
+              17,
+              18
+            ],
+            "motion_state": [
+              0,
+              2
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 715219,
+          "tick": 715397,
+          "host_utc": "2026-12-14T04:39:36.964133+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803429,
+              2177803430
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              2,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 715744,
+          "tick": 715908,
+          "host_utc": "2026-12-14T04:39:37.476161+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 715908,
+          "tick": 716080,
+          "host_utc": "2026-12-14T04:39:37.641413+00:00",
+          "changes": {
+            "session_lo": [
+              2177803430,
+              2177803431
+            ]
+          }
+        },
+        {
+          "previous_tick": 720022,
+          "tick": 720175,
+          "host_utc": "2026-12-14T04:39:41.702625+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 720527,
+          "tick": 720694,
+          "host_utc": "2026-12-14T04:39:42.216439+00:00",
+          "changes": {
+            "intent": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 721547,
+          "tick": 721725,
+          "host_utc": "2026-12-14T04:39:43.240661+00:00",
+          "changes": {
+            "authorized": [
+              0,
+              1
+            ],
+            "output_inhibited": [
+              1,
+              0
+            ],
+            "icr_state": [
+              1,
+              2
+            ],
+            "command": [
+              0,
+              2
+            ],
+            "generation": [
+              18,
+              19
+            ],
+            "motion_state": [
+              0,
+              3
+            ],
+            "drive_permit": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "previous_tick": 723816,
+          "tick": 723990,
+          "host_utc": "2026-12-14T04:39:45.477355+00:00",
+          "changes": {
+            "authorized": [
+              1,
+              0
+            ],
+            "output_inhibited": [
+              0,
+              1
+            ],
+            "icr_state": [
+              2,
+              0
+            ],
+            "command": [
+              2,
+              0
+            ],
+            "session_lo": [
+              2177803431,
+              2177803432
+            ],
+            "intent": [
+              1,
+              0
+            ],
+            "motion_state": [
+              3,
+              6
+            ],
+            "drive_permit": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 724170,
+          "tick": 724332,
+          "host_utc": "2026-12-14T04:39:45.811045+00:00",
+          "changes": {
+            "motion_state": [
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "previous_tick": 724675,
+          "tick": 724841,
+          "host_utc": "2026-12-14T04:39:46.325379+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "communication_incidents": [
+        {
+          "previous_tick": 544710,
+          "tick": 544863,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 544675,
+          "comm_beacon_ms": 544559,
+          "comm_soft": 114,
+          "comm_resyncs": 114,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 548296,
+          "tick": 548457,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 548333,
+          "comm_beacon_ms": 548235,
+          "comm_soft": 115,
+          "comm_resyncs": 115,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 558372,
+          "tick": 558541,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 558370,
+          "comm_beacon_ms": 558261,
+          "comm_soft": 116,
+          "comm_resyncs": 116,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 560739,
+          "tick": 560916,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 560824,
+          "comm_beacon_ms": 560736,
+          "comm_soft": 117,
+          "comm_resyncs": 117,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 564022,
+          "tick": 564201,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 564122,
+          "comm_beacon_ms": 564006,
+          "comm_soft": 118,
+          "comm_resyncs": 117,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 568324,
+          "tick": 568480,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 568319,
+          "comm_beacon_ms": 568266,
+          "comm_soft": 119,
+          "comm_resyncs": 119,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 571891,
+          "tick": 572076,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 571964,
+          "comm_beacon_ms": 571847,
+          "comm_soft": 120,
+          "comm_resyncs": 119,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 577041,
+          "tick": 577209,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 577142,
+          "comm_beacon_ms": 577044,
+          "comm_soft": 121,
+          "comm_resyncs": 120,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 577209,
+          "tick": 577382,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 577245,
+          "comm_beacon_ms": 577181,
+          "comm_soft": 122,
+          "comm_resyncs": 122,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        },
+        {
+          "previous_tick": 581983,
+          "tick": 582147,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 581927,
+          "comm_beacon_ms": 581882,
+          "comm_soft": 123,
+          "comm_resyncs": 123,
+          "generation": 1,
+          "start_ms": 580211,
+          "stop_ms": 581932
+        },
+        {
+          "previous_tick": 587481,
+          "tick": 587664,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 587617,
+          "comm_beacon_ms": 587497,
+          "comm_soft": 124,
+          "comm_resyncs": 124,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 589770,
+          "tick": 589940,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 589886,
+          "comm_beacon_ms": 589770,
+          "comm_soft": 125,
+          "comm_resyncs": 126,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 591967,
+          "tick": 592149,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 591983,
+          "comm_beacon_ms": 591868,
+          "comm_soft": 126,
+          "comm_resyncs": 128,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 593537,
+          "tick": 593714,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 593527,
+          "comm_beacon_ms": 593423,
+          "comm_soft": 127,
+          "comm_resyncs": 129,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 595633,
+          "tick": 595793,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 595609,
+          "comm_beacon_ms": 595492,
+          "comm_soft": 128,
+          "comm_resyncs": 130,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 597797,
+          "tick": 597977,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 597776,
+          "comm_beacon_ms": 597666,
+          "comm_soft": 129,
+          "comm_resyncs": 131,
+          "generation": 2,
+          "start_ms": 585658,
+          "stop_ms": 587474
+        },
+        {
+          "previous_tick": 605505,
+          "tick": 605682,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 605607,
+          "comm_beacon_ms": 605504,
+          "comm_soft": 130,
+          "comm_resyncs": 132,
+          "generation": 3,
+          "start_ms": 599529,
+          "stop_ms": 603360
+        },
+        {
+          "previous_tick": 609670,
+          "tick": 609824,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 609714,
+          "comm_beacon_ms": 609653,
+          "comm_soft": 131,
+          "comm_resyncs": 133,
+          "generation": 3,
+          "start_ms": 599529,
+          "stop_ms": 603360
+        },
+        {
+          "previous_tick": 611294,
+          "tick": 611470,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 611393,
+          "comm_beacon_ms": 611276,
+          "comm_soft": 132,
+          "comm_resyncs": 134,
+          "generation": 3,
+          "start_ms": 599529,
+          "stop_ms": 603360
+        },
+        {
+          "previous_tick": 611638,
+          "tick": 611797,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 611726,
+          "comm_beacon_ms": 611679,
+          "comm_soft": 133,
+          "comm_resyncs": 136,
+          "generation": 3,
+          "start_ms": 599529,
+          "stop_ms": 603360
+        },
+        {
+          "previous_tick": 619201,
+          "tick": 619394,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 619245,
+          "comm_beacon_ms": 619131,
+          "comm_soft": 134,
+          "comm_resyncs": 137,
+          "generation": 4,
+          "start_ms": 618748,
+          "stop_ms": 619254
+        },
+        {
+          "previous_tick": 621443,
+          "tick": 621623,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 621418,
+          "comm_beacon_ms": 621300,
+          "comm_soft": 135,
+          "comm_resyncs": 138,
+          "generation": 4,
+          "start_ms": 618748,
+          "stop_ms": 619254
+        },
+        {
+          "previous_tick": 624917,
+          "tick": 625096,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 625050,
+          "comm_beacon_ms": 624932,
+          "comm_soft": 136,
+          "comm_resyncs": 138,
+          "generation": 5,
+          "start_ms": 624671,
+          "stop_ms": 625056
+        },
+        {
+          "previous_tick": 634931,
+          "tick": 635108,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 635022,
+          "comm_beacon_ms": 634917,
+          "comm_soft": 137,
+          "comm_resyncs": 140,
+          "generation": 7,
+          "start_ms": 634373,
+          "stop_ms": 635042
+        },
+        {
+          "previous_tick": 640279,
+          "tick": 640435,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 640228,
+          "comm_beacon_ms": 640170,
+          "comm_soft": 138,
+          "comm_resyncs": 142,
+          "generation": 8,
+          "start_ms": 637552,
+          "stop_ms": 640234
+        },
+        {
+          "previous_tick": 642824,
+          "tick": 642996,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 642923,
+          "comm_beacon_ms": 642819,
+          "comm_soft": 139,
+          "comm_resyncs": 142,
+          "generation": 9,
+          "start_ms": 642711,
+          "stop_ms": 642928
+        },
+        {
+          "previous_tick": 644733,
+          "tick": 644897,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 644713,
+          "comm_beacon_ms": 644620,
+          "comm_soft": 140,
+          "comm_resyncs": 144,
+          "generation": 9,
+          "start_ms": 642711,
+          "stop_ms": 642928
+        },
+        {
+          "previous_tick": 645066,
+          "tick": 645237,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 645035,
+          "comm_beacon_ms": 644934,
+          "comm_soft": 141,
+          "comm_resyncs": 145,
+          "generation": 9,
+          "start_ms": 642711,
+          "stop_ms": 642928
+        },
+        {
+          "previous_tick": 656528,
+          "tick": 656709,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 656569,
+          "comm_beacon_ms": 656471,
+          "comm_soft": 142,
+          "comm_resyncs": 149,
+          "generation": 11,
+          "start_ms": 654155,
+          "stop_ms": 655997
+        },
+        {
+          "previous_tick": 658580,
+          "tick": 658750,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 658674,
+          "comm_beacon_ms": 658568,
+          "comm_soft": 143,
+          "comm_resyncs": 149,
+          "generation": 11,
+          "start_ms": 654155,
+          "stop_ms": 655997
+        },
+        {
+          "previous_tick": 664212,
+          "tick": 664375,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 664340,
+          "comm_beacon_ms": 664249,
+          "comm_soft": 144,
+          "comm_resyncs": 150,
+          "generation": 11,
+          "start_ms": 654155,
+          "stop_ms": 655997
+        },
+        {
+          "previous_tick": 669205,
+          "tick": 669371,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 669117,
+          "comm_beacon_ms": 669050,
+          "comm_soft": 145,
+          "comm_resyncs": 152,
+          "generation": 12,
+          "start_ms": 667291,
+          "stop_ms": 669135
+        },
+        {
+          "previous_tick": 674321,
+          "tick": 674488,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 674440,
+          "comm_beacon_ms": 674321,
+          "comm_soft": 146,
+          "comm_resyncs": 152,
+          "generation": 12,
+          "start_ms": 667291,
+          "stop_ms": 669135
+        },
+        {
+          "previous_tick": 682182,
+          "tick": 682362,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 682230,
+          "comm_beacon_ms": 682149,
+          "comm_soft": 147,
+          "comm_resyncs": 154,
+          "generation": 13,
+          "start_ms": 680180,
+          "stop_ms": 682250
+        },
+        {
+          "previous_tick": 684405,
+          "tick": 684581,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 684480,
+          "comm_beacon_ms": 684363,
+          "comm_soft": 148,
+          "comm_resyncs": 154,
+          "generation": 13,
+          "start_ms": 680180,
+          "stop_ms": 682250
+        },
+        {
+          "previous_tick": 687773,
+          "tick": 687956,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 687837,
+          "comm_beacon_ms": 687719,
+          "comm_soft": 149,
+          "comm_resyncs": 155,
+          "generation": 14,
+          "start_ms": 685770,
+          "stop_ms": 687865
+        },
+        {
+          "previous_tick": 692914,
+          "tick": 693100,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 693009,
+          "comm_beacon_ms": 692928,
+          "comm_soft": 150,
+          "comm_resyncs": 157,
+          "generation": 15,
+          "start_ms": 689788,
+          "stop_ms": 690839
+        },
+        {
+          "previous_tick": 694449,
+          "tick": 694620,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 694527,
+          "comm_beacon_ms": 694415,
+          "comm_soft": 151,
+          "comm_resyncs": 158,
+          "generation": 15,
+          "start_ms": 689788,
+          "stop_ms": 690839
+        },
+        {
+          "previous_tick": 702345,
+          "tick": 702526,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 702367,
+          "comm_beacon_ms": 702272,
+          "comm_soft": 152,
+          "comm_resyncs": 161,
+          "generation": 17,
+          "start_ms": 700708,
+          "stop_ms": 701914
+        },
+        {
+          "previous_tick": 715908,
+          "tick": 716080,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 715942,
+          "comm_beacon_ms": 715824,
+          "comm_soft": 153,
+          "comm_resyncs": 164,
+          "generation": 18,
+          "start_ms": 712716,
+          "stop_ms": 715366
+        },
+        {
+          "previous_tick": 723816,
+          "tick": 723990,
+          "delta": 1,
+          "previous_authorized": 1,
+          "previous_drive_permit": 1,
+          "comm_hold": 0,
+          "comm_saved_rx": 0,
+          "comm_rx_ms": 723861,
+          "comm_beacon_ms": 723749,
+          "comm_soft": 154,
+          "comm_resyncs": 165,
+          "generation": 19,
+          "start_ms": 721620,
+          "stop_ms": 723871
+        }
+      ],
+      "initial_authorization_2s_cause": "Unverified: no synchronized raw Hand button/Neutral/calibration timing in this capture",
+      "limitations": [
+        "Snapshot intervals cannot measure physical release-to-STOP latency or prove unobserved between-sample events",
+        "No session reaches4s or30s; normal cap expiry/fresh authorization after expiry remains host-tested only",
+        "19 STOPPED records do not identify individual button/Neutral/source STOP causes",
+        "Same-poll comm_soft increases are not proof that communication expiry caused preceding STOP",
+        "No real microphone or new startup-assist Voice validation in this HAND rehearsal"
+      ]
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/final_interactive_once/capture_jk0lxxm2/manifest.json",
+      "original_status": "FAIL/INTERRUPTED: ",
+      "classification": "Interrupted initial idle capture; termination cause unspecified, not a firmware fault finding",
+      "rows": 19,
+      "raw_CLI_commands_verified": 40,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T04:32:38.354752+00:00",
+        "2026-12-14T04:32:41.406402+00:00"
+      ],
+      "tick_first_last": [
+        292474,
+        295555
+      ],
+      "tick_strictly_monotonic": true,
+      "generation_never_decreases": true,
+      "faults_unique": {
+        "faults": [
+          0
+        ],
+        "icr_fault": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ],
+        "monitor_trip_ms": [
+          0
+        ],
+        "parse_reason": [
+          0
+        ]
+      },
+      "counter_changes": {
+        "starts": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "icr_starts": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "icr_stops": {
+          "first": 30,
+          "last": 30,
+          "delta": 0
+        },
+        "pi_enables": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "refreshes": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "changes": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "uart_errors": {
+          "first": 39,
+          "last": 39,
+          "delta": 0
+        },
+        "parse_errors": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "overflows": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "recoveries": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        },
+        "comm_soft": {
+          "first": 57,
+          "last": 58,
+          "delta": 1
+        },
+        "comm_resyncs": {
+          "first": 57,
+          "last": 58,
+          "delta": 1
+        },
+        "comm_hard": {
+          "first": 0,
+          "last": 0,
+          "delta": 0
+        }
+      },
+      "motion_sessions": [],
+      "directions_count": {},
+      "authorization_transitions": [
+        {
+          "previous_tick": 292474,
+          "tick": 292645,
+          "host_utc": "2026-12-14T04:32:38.529278+00:00",
+          "changes": {
+            "icr_state": [
+              1,
+              0
+            ],
+            "session_lo": [
+              2177803324,
+              2177803325
+            ]
+          }
+        },
+        {
+          "previous_tick": 292645,
+          "tick": 292816,
+          "host_utc": "2026-12-14T04:32:38.698071+00:00",
+          "changes": {
+            "icr_state": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "communication_incidents": [
+        {
+          "previous_tick": 292474,
+          "tick": 292645,
+          "delta": 1,
+          "previous_authorized": 0,
+          "previous_drive_permit": 0,
+          "comm_hold": 1,
+          "comm_saved_rx": 1,
+          "comm_rx_ms": 292551,
+          "comm_beacon_ms": 292453,
+          "comm_soft": 58,
+          "comm_resyncs": 57,
+          "generation": 0,
+          "start_ms": 0,
+          "stop_ms": 0
+        }
+      ],
+      "initial_authorization_2s_cause": "Unverified: no synchronized raw Hand button/Neutral/calibration timing in this capture",
+      "limitations": [
+        "Snapshot intervals cannot measure physical release-to-STOP latency or prove unobserved between-sample events",
+        "No session reaches4s or30s; normal cap expiry/fresh authorization after expiry remains host-tested only",
+        "19 STOPPED records do not identify individual button/Neutral/source STOP causes",
+        "Same-poll comm_soft increases are not proof that communication expiry caused preceding STOP",
+        "No real microphone or new startup-assist Voice validation in this HAND rehearsal"
+      ]
+    }
+  ],
+  "no_build_firmware_mutation_or_device_access": true
+}

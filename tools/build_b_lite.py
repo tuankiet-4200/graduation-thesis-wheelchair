@@ -5,7 +5,11 @@ from pathlib import Path
 import argparse,datetime,hashlib,json,os,re,shutil,subprocess,sys,fcntl
 R=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['tests','vmoff','powered','hand','bridge']);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();O=a.out.resolve();O.mkdir(parents=True,exist_ok=True);assert R in O.parents, 'Evidence output must be inside this repository'
+ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['tests','vmoff','powered','hand','bridge']);ap.add_argument('--out',type=Path,required=True)
+ap.add_argument('--hand-demo-ms',type=int,choices=range(4000,30001,1000),default=4000,help='Explicit raised-wheel HAND duration; powered build only, default4000')
+a=ap.parse_args()
+if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
+O=a.out.resolve();O.mkdir(parents=True,exist_ok=True);assert R in O.parents, 'Evidence output must be inside this repository'
 lock=(O/'software_stage.lock').open('a')
 try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 except BlockingIOError:raise SystemExit('Another software stage is running; wait, do not parallelize')
@@ -69,10 +73,15 @@ try:
    v['source_sha256']={str(p.relative_to(W)):sha(p) for p in W.rglob('*') if p.is_file()}
    assert all(sha(R/n)==h for n,h in v['source_sha256'].items()),'Incomplete clone differs; preserve it and use a new output namespace'
    config=(P/'.cproject').read_text();assert '<?fileVersion 4.0.0?>' in config
-   config=config.replace('parallelizationNumber="optimal"','parallelizationNumber="1"');assert config.count('value="STM32_ICR_MOTION=1"/>')==6;config=config.replace('value="STM32_ICR_MOTION=1"/>','value="STM32_ICR_MOTION=1"/><listOptionValue builtIn="false" value="ICR_LITE=1"/>');(P/'.cproject').write_text(config)
-   v['isolated_cproject_sha256']=sha(P/'.cproject');v['configuration_note']='Isolated clone: jobs1 and ICR_LITE=1 for the two B2 profiles; original config untouched'
+   config=config.replace('parallelizationNumber="optimal"','parallelizationNumber="1"');assert config.count('value="STM32_ICR_MOTION=1"/>')==6
+   extra='<listOptionValue builtIn="false" value="ICR_LITE=1"/>'
+   if a.hand_demo_ms!=4000:extra+='<listOptionValue builtIn="false" value="B2_HAND_DEMO_MS='+str(a.hand_demo_ms)+'"/>'
+   config=config.replace('value="STM32_ICR_MOTION=1"/>','value="STM32_ICR_MOTION=1"/>'+extra);(P/'.cproject').write_text(config)
+   v['hand_demo_ms']=a.hand_demo_ms
+   v['isolated_cproject_sha256']=sha(P/'.cproject');v['configuration_note']='Isolated clone: jobs1, ICR_LITE=1, explicitly selected HAND demo duration; original config untouched'
    (W/'prepared.json').write_text(json.dumps(v['source_sha256'],indent=2)+'\n');save()
   assert all(sha(R/n)==h for n,h in v['source_sha256'].items()),'Source changed; preserve work and use new recovery stage'
+  assert v.get('hand_demo_ms',4000)==a.hand_demo_ms,'Prepared HAND duration differs; preserve work/use new namespace'
   profile='ICR_Motion_VMOff' if a.stage=='vmoff' else 'ICR_Motion_Powered';v['profile']=profile;save()
   ide=Path('/opt/st/stm32cubeide_2.2.0');tool=next((ide/'plugins').glob('com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*/tools/bin'))
   log=run('build',[ide/'headless-build.sh','-no-indexer','-configuration',W/'ide_config_serial','-data',W/'workspace_serial','-import',P,'-build','STM32_GPIO_Register/'+profile,'-vmargs','-Xms64m','-Xmx768m'])

@@ -1,3 +1,13 @@
+**14December demo HAND checkpoint exception:** operator authorizes local commit
+and annotated `demo-hand-interactive-v1`, no push. Existing M9.2 software/test/docs
+and current scoped HAND rehearsal metadata are included. Raw captures, readbacks,
+artifacts and previous-source copies stay at original paths and in a new ignored
+hash-indexed local archive; no deletion/move/untracking. Exact external Voice
+source snapshot is archived without a separate Voice commit. A Git clone/tag
+alone lacks payload/model; copy the matching archive. See
+[HAND rehearsal closeout](B_LITE_HAND_INTERACTIVE_REHEARSAL_CLOSEOUT.md).
+Older no-commit rules below are historical for their stated task scope.
+
 # Evidence retention and Git policy — 12/12/2026
 
 **13December M9.1 exception authorized by operator:** local checkpoint commit and

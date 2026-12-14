@@ -67,3 +67,120 @@ backend: build/backend
 	./build/backend
 backend_sanitize: build/backend_san
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/backend_san
+
+build/startup_assist: test_startup_assist.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/SpeedControl/Inc/*.h) | build
+	$(CC) $(FLAGS) $(M_INC) test_startup_assist.c $(CORE) $(MOTION) -lm -o $@
+build/startup_assist_san: test_startup_assist.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/SpeedControl/Inc/*.h) | build
+	$(CC) $(FLAGS) $(SAN) $(M_INC) test_startup_assist.c $(CORE) $(MOTION) -lm -o $@
+.PHONY: startup_assist startup_assist_sanitize
+startup_assist: build/startup_assist
+	./build/startup_assist
+startup_assist_sanitize: build/startup_assist_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/startup_assist_san
+
+build/demo_duration: test_demo_duration.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/MotionControl/Inc/*.h) | build
+	$(CC) $(FLAGS) -DB2_HAND_DEMO_MS=30000 $(M_INC) test_demo_duration.c $(CORE) $(MOTION) -lm -o $@
+build/demo_duration_san: test_demo_duration.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/MotionControl/Inc/*.h) | build
+	$(CC) $(FLAGS) $(SAN) -DB2_HAND_DEMO_MS=30000 $(M_INC) test_demo_duration.c $(CORE) $(MOTION) -lm -o $@
+build/hand_interactive: test_hand_interactive.c test_lite.c $(CORE) | build
+	$(CC) $(FLAGS) $(INC) test_hand_interactive.c $(CORE) -o $@
+build/hand_interactive_san: test_hand_interactive.c test_lite.c $(CORE) | build
+	$(CC) $(FLAGS) $(SAN) $(INC) test_hand_interactive.c $(CORE) -o $@
+.PHONY: demo_duration demo_duration_sanitize hand_interactive hand_interactive_sanitize
+demo_duration: build/demo_duration
+	./build/demo_duration
+demo_duration_sanitize: build/demo_duration_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/demo_duration_san
+hand_interactive: build/hand_interactive
+	./build/hand_interactive
+hand_interactive_sanitize: build/hand_interactive_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_interactive_san
+
+V_APP = ../../firmware/esp32_bridge/main
+V_JSON = $(HOME)/esp/esp-idf/components/json/cJSON
+V_SRC = $(V_APP)/voice_b_lite.c $(V_APP)/voice_udp_protocol.c $(V_JSON)/cJSON.c
+V_INC = $(M_INC) -I$(V_APP) -I$(V_JSON)
+build/voice: test_voice.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(V_SRC)
+	$(CC) $(FLAGS) $(V_INC) test_voice.c $(CORE) $(MOTION) $(V_SRC) -lm -o $@
+build/voice_san: test_voice.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(V_SRC)
+	$(CC) $(FLAGS) $(SAN) $(V_INC) test_voice.c $(CORE) $(MOTION) $(V_SRC) -lm -o $@
+voice: session_native
+voice_sanitize: session_sanitize
+build/voice_host_server: voice_host_server.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(V_SRC) $(V_APP)/voice_udp_listener.c
+	$(CC) $(FLAGS) $(V_INC) voice_host_server.c $(CORE) $(MOTION) $(V_SRC) $(V_APP)/voice_udp_listener.c -lm -o $@
+VOICE_PLATFORM = test_voice_platform.c $(filter-out test_platform.c,$(PLATFORM))
+build/voice_platform_%: $(VOICE_PLATFORM) ../icr_motion/test_platform.c
+	$(CC) $(FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(VOICE_PLATFORM) -lm -o $@
+build/voice_platform_san_%: $(VOICE_PLATFORM) ../icr_motion/test_platform.c
+	$(CC) $(FLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(VOICE_PLATFORM) -lm -o $@
+voice_platform: build/voice_platform_0 build/voice_platform_1
+	./build/voice_platform_0
+	./build/voice_platform_1
+voice_platform_sanitize: build/voice_platform_san_0 build/voice_platform_san_1
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/voice_platform_san_0
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/voice_platform_san_1
+
+STARTUP_PLATFORM = test_startup_platform.c $(filter-out test_platform.c,$(PLATFORM))
+DEMO_PLATFORM = test_demo_platform.c $(filter-out test_platform.c,$(PLATFORM))
+build/demo_platform_%: $(DEMO_PLATFORM) ../icr_motion/test_platform.c $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/MotionControl/Inc/*.h)
+	$(CC) $(FLAGS) -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(DEMO_PLATFORM) -lm -o $@
+build/demo_platform_san_%: $(DEMO_PLATFORM) ../icr_motion/test_platform.c $(wildcard $(FW)/ICRMotion/Inc/*.h $(FW)/MotionControl/Inc/*.h)
+	$(CC) $(FLAGS) $(SAN) -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(DEMO_PLATFORM) -lm -o $@
+.PHONY: demo_platform demo_platform_sanitize
+demo_platform: build/demo_platform_0 build/demo_platform_1
+	./build/demo_platform_0
+	./build/demo_platform_1
+demo_platform_sanitize: build/demo_platform_san_0 build/demo_platform_san_1
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/demo_platform_san_0
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/demo_platform_san_1
+build/startup_platform_%: $(STARTUP_PLATFORM) ../icr_motion/test_platform.c
+	$(CC) $(FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(STARTUP_PLATFORM) -lm -o $@
+build/startup_platform_san_%: $(STARTUP_PLATFORM) ../icr_motion/test_platform.c
+	$(CC) $(FLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(STARTUP_PLATFORM) -lm -o $@
+.PHONY: startup_platform startup_platform_sanitize
+startup_platform: build/startup_platform_0 build/startup_platform_1
+	./build/startup_platform_0
+	./build/startup_platform_1
+startup_platform_sanitize: build/startup_platform_san_0 build/startup_platform_san_1
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/startup_platform_san_0
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/startup_platform_san_1
+
+.PHONY: voice voice_sanitize voice_platform voice_platform_sanitize
+
+# Characterize current single-flight proof contract; no target build or hardware.
+build/keep_contract: test_keep_contract.c $(CORE) $(V_SRC) $(V_APP)/voice_b_lite.h $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(V_INC) test_keep_contract.c $(CORE) $(V_SRC) -lm -o $@
+build/keep_contract_san: test_keep_contract.c $(CORE) $(V_SRC) $(V_APP)/voice_b_lite.h $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(SAN) $(V_INC) test_keep_contract.c $(CORE) $(V_SRC) -lm -o $@
+build:
+	mkdir -p $@
+.PHONY: keep_contract keep_contract_sanitize keep_client
+keep_contract: build/keep_contract
+	./build/keep_contract
+keep_contract_sanitize: build/keep_contract_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/keep_contract_san
+keep_client:
+	python3 -B test_keep_client.py
+build/keep_pipeline.so: keep_pipeline_fixture.c $(CORE) $(V_SRC) $(V_APP)/voice_b_lite.h $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) -fPIC -shared $(V_INC) keep_pipeline_fixture.c $(CORE) $(V_SRC) -lm -o $@
+.PHONY: keep_pipeline
+keep_pipeline: build/keep_pipeline.so
+	python3 -B test_keep_pipeline.py
+
+# Current Voice-session contract; retained old proof-chain tests are historical.
+SESSION_PLATFORM = voice_session_fixture.c $(filter-out test_platform.c,$(PLATFORM)) $(V_SRC)
+build/voice_session_%.so: $(SESSION_PLATFORM) ../icr_motion/test_platform.c $(V_APP)/voice_b_lite.h | build
+	$(CC) $(FLAGS) -fPIC -shared -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_PLATFORM) -lm -o $@
+.PHONY: voice_session
+voice_session: build/voice_session_0.so build/voice_session_1.so
+	python3 -B test_voice_session.py
+SESSION_NATIVE = test_voice_session_native.c $(filter-out voice_session_fixture.c,$(SESSION_PLATFORM))
+build/session_native_%: $(SESSION_NATIVE) voice_session_fixture.c ../icr_motion/test_platform.c $(V_APP)/voice_b_lite.h | build
+	$(CC) $(FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_NATIVE) -lm -o $@
+build/session_san_%: $(SESSION_NATIVE) voice_session_fixture.c ../icr_motion/test_platform.c $(V_APP)/voice_b_lite.h | build
+	$(CC) $(FLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_NATIVE) -lm -o $@
+.PHONY: session_native session_sanitize
+session_native: build/session_native_0 build/session_native_1
+	for p in 0 1; do for c in arm run results wrap loss uart replay future; do ./build/session_native_$$p $$c || exit 1; done; done
+session_sanitize: build/session_san_0 build/session_san_1
+	for p in 0 1; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/session_san_$$p $$c || exit 1; done; done

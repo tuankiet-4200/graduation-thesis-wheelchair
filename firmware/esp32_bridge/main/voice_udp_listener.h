@@ -3,6 +3,10 @@
 #include "voice_udp_protocol.h"
 typedef struct {
     vudp_t protocol;
+    void *context;
+    size_t (*receive)(void *,const void *,size_t,vudp_peer_t,uint32_t,char *,size_t);
+    size_t (*reply)(void *,vudp_peer_t *,char *,size_t);
+    void (*reset)(void *);
     int fd;
     uint32_t generation, retry_ms, replies, send_errors, restarts;
     uint16_t bound_port;

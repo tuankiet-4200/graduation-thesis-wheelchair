@@ -9,6 +9,37 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#ifdef CONFIG_B_LITE_VOICE
+#include "voice_b_lite.h"
+#include "voice_udp_listener.h"
+#include <stdio.h>
+#include <string.h>
+#include <fcntl.h>
+#include <unistd.h>
+static vbl_t voice;
+static vudp_listener_t listener;
+static char console_line[32];
+static unsigned console_used;
+static bool console_overflow;
+static void console_poll(uint32_t now)
+{
+    for(unsigned i=0;i<32;++i){
+        char c;if(read(STDIN_FILENO,&c,1)!=1)break;
+        if(c=='\r' || c=='\n'){
+            console_line[console_used]='\0';
+            if(!console_overflow && console_used){
+                int mode=strcmp(console_line,"mode hand")==0?ICR_HAND:
+                    strcmp(console_line,"mode voice")==0?ICR_VOICE:
+                    strcmp(console_line,"mode off")==0?0:-1;
+                if(mode<0 || !vbl_mode(&voice,(uint8_t)mode,now))
+                    ESP_LOGW("voice","MODE request not queued; need fresh context/exact command");
+            }
+            console_used=0;console_overflow=false;
+        }else if(console_used+1<sizeof console_line)console_line[console_used++]=c;
+        else console_overflow=true;
+    }
+}
+#endif
 #if !ICR_LITE || !CONFIG_ICR_ENABLED || !CONFIG_BRIDGE_BOARD_CONFIRMED || CONFIG_BRIDGE_UART_PORT != 2 || CONFIG_BRIDGE_UART_TX_GPIO != 17 || CONFIG_BRIDGE_UART_RX_GPIO != 16 || CONFIG_FREERTOS_HZ != 1000
 #error B_Lite_requires_confirmed_existing_hardware
 #endif
@@ -26,6 +57,9 @@ static struct {
 static uint32_t ms(void){return (uint32_t)((uint64_t)esp_timer_get_time()/1000u);}
 static void safe_stop(void)
 {
+#ifdef CONFIG_B_LITE_VOICE
+    vbl_reset(&voice);
+#endif
     bridge.have_pending=false;
     if(!bridge.fault){bridge.have_stop=true;bridge.stop=(icr_packet_t){.type=ICR_STOP,.source=ICR_BRIDGE,.bridge=bridge.id};}
 }
@@ -53,6 +87,17 @@ static void line_error(void)
 }
 static void status_report(const icr_packet_t *p,uint32_t now)
 {
+#ifdef CONFIG_B_LITE_VOICE
+    if(p->type==ICR_RESULT){
+        vbl_tick(&voice,now); /* Late RESULT cannot beat source/session expiry. */
+        bool console=p->hand==0 && voice.awaiting && p->seq==voice.pending.seq;
+        vbl_result(&voice,p);
+        if(console)ESP_LOGI("voice","MODE_RESULT request=%lu outcome=%u selected=%u state=%u session=%016llx",
+            (unsigned long)p->seq,p->flags,p->command,p->state,(unsigned long long)p->session);
+        return;
+    }
+    if(!uart_recovery.active || uart_recovery.proof)vbl_status(&voice,p,now);
+#endif
     if(p->type!=ICR_STATUS || !p->session)return;
     if(uart_recovery.active){
         if(!uart_recovery.drained)return;
@@ -95,6 +140,13 @@ void app_main(void)
        uart_driver_install(UART_NUM_2,512,0,32,&events,0)!=ESP_OK)return;
     if(uart_set_rx_timeout(UART_NUM_2,2)!=ESP_OK || uart_enable_intr_mask(UART_NUM_2,UART_INTR_FRAM_ERR)!=ESP_OK)return;
     icr_bridge_init(&bridge,id);
+#ifdef CONFIG_B_LITE_VOICE
+    vbl_init(&voice,id);vudp_listener_init(&listener);
+    listener.context=&voice;listener.receive=vbl_receive;listener.reply=vbl_reply;listener.reset=vbl_reset;
+    int flags=fcntl(STDIN_FILENO,F_GETFL,0);
+    if(flags<0 || fcntl(STDIN_FILENO,F_SETFL,flags|O_NONBLOCK)<0)return;
+    ESP_LOGI("voice","M9.2 SoftAP wheelchair-b-lite channel6 192.168.4.1 UDP8765; mode hand|off|voice");
+#endif
     ESP_LOGI("b_lite_bridge","B_LITE_BRIDGE wire3 boot=%016llx",(unsigned long long)id);
     uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),suspensions=0,notice_at=ms();
     for(;;){
@@ -125,11 +177,18 @@ void app_main(void)
         }
         int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired);
         rl_poll(ms());rl_event_t event;
-        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;safe_stop();}
+        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
+#ifdef CONFIG_B_LITE_VOICE
+            if(voice.mode!=ICR_VOICE)
+#endif
+            safe_stop();}
         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
             if(!event.tx){
                 icr_packet_t p;int result=icr_decode_result(event.raw,event.length,&p);
                 if(result>0){
+#ifdef CONFIG_B_LITE_VOICE
+                    if(p.source!=ICR_HAND || (voice.mode!=ICR_HAND && p.type!=ICR_STOP))continue;
+#endif
                     if(uart_recovery.active && p.type!=ICR_STOP){
                         if(!released_report(&p,event.at_ms,ms())){++bridge.rejected;continue;}
                         (void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());
@@ -137,12 +196,24 @@ void app_main(void)
                 }else frame_error(result);
             }
         }
-        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;safe_stop();}
+        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
+#ifdef CONFIG_B_LITE_VOICE
+            if(voice.mode!=ICR_VOICE)
+#endif
+            safe_stop();}
         if(!rl_healthy())fail(5); /* Integrity remains sticky; availability RX/TX is separate. */
+#ifdef CONFIG_B_LITE_VOICE
+        vbl_tick(&voice,ms());console_poll(ms());
+        vudp_listener_poll(&listener,!bridge.fault && (!uart_recovery.active || uart_recovery.proof),
+            1,ms(),8765);
+#endif
         if(bridge.fault && (uint32_t)(ms()-notice_at)>=ICR_TIMEOUT_MS){icr_bridge_fault(&bridge);notice_at=ms();}
         if(uart_wait_tx_done(UART_NUM_2,0)==ESP_OK){
             icr_packet_t p;bool send=false;
             if(bridge.have_stop)send=icr_bridge_take(&bridge,ms(),&p);
+#ifdef CONFIG_B_LITE_VOICE
+            else if(vbl_take(&voice,ms(),&p))send=true;
+#endif
             else if((uint32_t)(ms()-hello_at)>=100u){
                 p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=id};hello_at=ms();send=true;
             }else send=icr_bridge_take(&bridge,ms(),&p);
@@ -151,7 +222,11 @@ void app_main(void)
                 if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length)fail(6);
                 else if(p.type==ICR_LINK_FAULT)notice_sent=true;
                 else if(p.type==ICR_STOP && uart_recovery.active)uart_recovery.stop_sent=true;
-                else if(p.type==ICR_COMMAND && uart_recovery.active){
+                else if((p.type==ICR_COMMAND
+#ifdef CONFIG_B_LITE_VOICE
+                    || (p.type==ICR_VOICE_REQUEST && p.flags==ICR_V_OPEN)
+#endif
+                    ) && uart_recovery.active){
                     /* Do not let ENABLE replace a queued release report before
                      * that report has actually been submitted to the UART. */
                     uart_recovery.active=false;++uart_recovery.resyncs;

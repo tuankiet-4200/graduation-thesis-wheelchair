@@ -106,6 +106,13 @@ void icr_motion_hw_step(icr_runtime_t *r,uint32_t now)
     b2_step(&hw.control,r,&hw.feedback,now);
     icr_motion_hw_restrict(r,HAL_GetTick());
 }
+bool icr_motion_hw_stationary(void)
+{
+    const b2_motion_t *b=&hw.control;
+    return hw.initialized && b->configured && !b->faults && !b->active &&
+        b->motion.output.state==MOTION_DISABLED &&
+        b->motion.output.stationary_ms>=b->motion.config.stationary_ms;
+}
 bool icr_motion_hw_recover(icr_runtime_t *r,bool pressed,bool transport_ok,uint32_t now)
 { return hw.initialized && b2_recover(&hw.control,r,pressed,transport_ok,now); }
 void icr_motion_hw_fatal(icr_runtime_t *r)
