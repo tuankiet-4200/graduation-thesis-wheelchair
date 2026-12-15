@@ -1,0 +1,30 @@
+{
+  "classification": "OPERATOR-REPORTED PHYSICAL OBSERVATIONS; NOT INSTRUMENTED ACCEPTANCE",
+  "source": "Operator decision update: retain RF4, cancel V1 fallback; 2026-12-15 Asia/Bangkok",
+  "event_timestamps": null,
+  "synchronized_capture": null,
+  "firmware_reported_by_operator": {"Hand_bytes": 772608, "Bridge_bytes": 811344, "STM32_Option_C_bytes": 38092},
+  "observations": {
+    "forward_backward_left_right_work": true,
+    "both_wheels_rotate_in_correct_directions": true,
+    "neutral_while_holding_deadman_stops_motion": true,
+    "all_four_directions_selectable_within_one_hold": true,
+    "deadman_release_stops_wheels": true,
+    "unexpected_stops_while_tilted_and_held": true,
+    "unexpected_stop_timing": "Often within the first few seconds; informal operator estimate"
+  },
+  "successful_operation_estimate": {
+    "reported_percent_range": [85, 90],
+    "method": "Informal operator observation",
+    "trial_count": null,
+    "statistically_measured": false,
+    "acceptance_rate_claim": false
+  },
+  "decision": "Retain RF4; cancel V1 rollback/redeployment; stop firmware optimization and rehearsal-wrapper development",
+  "existing_instrumented_results": {
+    "zero_incident_120s_baseline": "FAIL, unchanged",
+    "limited_powered_rehearsal": "FAIL/INTERRUPTED, unchanged",
+    "bounded_idle_rehearsal": "FAIL/INTERRUPTED, unchanged"
+  },
+  "limitations": "No synchronized input, START/STOP, encoder, RPM or PWM evidence for these informal observations. No communication reliability, physical STOP latency, ground-motion or full safety acceptance inferred. New passive collection requires operator approval; VM remains disconnected."
+}

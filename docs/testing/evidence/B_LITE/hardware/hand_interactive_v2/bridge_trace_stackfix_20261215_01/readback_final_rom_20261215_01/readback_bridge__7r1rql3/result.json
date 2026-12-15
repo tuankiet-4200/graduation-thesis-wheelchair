@@ -1,0 +1,44 @@
+{
+  "status": "FULL IDENTITY PASS (verified prior chunks + live missing reads)",
+  "error": null,
+  "manifest_sha256": "e0cbc357a0552053ca8d6f1f4cd76abc1f1de8c5f3e93058f35b6187a362f87b",
+  "VM": "OFF",
+  "source_directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/bridge_trace_stackfix_20261215_01/deploy_bridge/flash_bridge_853i38fg",
+  "source_metadata_sha256": "35fd0579446ff902776804627670d8a7f8c98bb8171a7dd6d305e78eebf35dbf",
+  "source_result_sha256": "141247d3944a24376f6bb2f67dcf64ae034f1e4b250009d030bc7b0a6adbbba4",
+  "prior_write": "PASS: prior exit0/all3 hashes/address+length verified",
+  "write_performed": false,
+  "erase_performed": false,
+  "actions": {
+    "bridge_rom_reset_requested": true,
+    "rom_connected": true,
+    "rom_mac_verified": true,
+    "ram_stub_requested": true,
+    "ram_stub_running": true
+  },
+  "full_readbacks": {
+    "0x1000": {
+      "bytes": 25984,
+      "sha256": "c9641a8c23947397ed4f0ce732f2bdf67f1608a8e71a87a421ed577cde7d4d6e",
+      "file": "bridge_0x1000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x8000": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "file": "bridge_0x8000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x10000": {
+      "bytes": 808832,
+      "sha256": "ce99b123914aad4f6b8e1d2db81851a69dfd384523ad4add61c40f01fc69dce2",
+      "file": "bridge_0x10000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    }
+  },
+  "live_mac_verified": true,
+  "elapsed_s": 26.998917916998835,
+  "timeout_s": 180,
+  "scope": "Existing complete chunks reused after byte comparison. Historical prefix + present missing reads; assumes no intervening flash writes. Not an all-live readback or runtime acceptance.",
+  "post_read": "Closed only; no application reset"
+}

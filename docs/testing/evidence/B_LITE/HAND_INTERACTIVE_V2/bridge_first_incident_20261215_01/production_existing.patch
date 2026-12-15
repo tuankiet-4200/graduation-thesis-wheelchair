@@ -1,0 +1,274 @@
+--- before/firmware/esp32_bridge/main/app_b_lite.c
++++ firmware/esp32_bridge/main/app_b_lite.c
+@@ -9,7 +9,9 @@
+ #include "esp_timer.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+-#ifdef CONFIG_B_LITE_VOICE
++#include "bridge_trace.h"
++#ifdef CONFIG_B_LITE_VOICE
++static bool trace_arm(uint32_t now);
+ #include "voice_b_lite.h"
+ #include "voice_udp_listener.h"
+ #include <stdio.h>
+@@ -28,11 +30,17 @@
+         if(c=='\r' || c=='\n'){
+             console_line[console_used]='\0';
+             if(!console_overflow && console_used){
++                if(strcmp(console_line,"trace arm")==0){
++                    bool armed=trace_arm(now);
++                    (void)armed; /* Host SDK shims can discard log arguments. */
++                    ESP_LOGI("bridge_trace","BT_ARM result=%u at=%lu",armed?1u:0u,(unsigned long)now);
++                }else{
+                 int mode=strcmp(console_line,"mode hand")==0?ICR_HAND:
+                     strcmp(console_line,"mode voice")==0?ICR_VOICE:
+                     strcmp(console_line,"mode off")==0?0:-1;
+                 if(mode<0 || !vbl_mode(&voice,(uint8_t)mode,now))
+                     ESP_LOGW("voice","MODE request not queued; need fresh context/exact command");
++                }
+             }
+             console_used=0;console_overflow=false;
+         }else if(console_used+1<sizeof console_line)console_line[console_used++]=c;
+@@ -50,13 +58,82 @@
+ static unsigned fault_reason;
+ static uint32_t fault_at;
+ static bool fault_reported,notice_sent;
++static bt_t trace;
++static icr_packet_t trace_hand;
++static bool trace_hand_seen;
++static uint32_t trace_hand_at,trace_hand_admitted,trace_rf_at,trace_rf_age,trace_rf_length;
++static int trace_rf_result;
++static uint32_t trace_line_mask;
++static uint32_t trace_parser_used,trace_parser_last,trace_uart_buffered,trace_uart_slice;
+ static struct {
+     bool active,stop_sent,drained,have_status,proof;
+     uint32_t beacon,incidents,resyncs;
+ } uart_recovery;
+ static uint32_t ms(void){return (uint32_t)((uint64_t)esp_timer_get_time()/1000u);}
+-static void safe_stop(void)
+-{
++#ifdef CONFIG_B_LITE_VOICE
++static bool trace_arm(uint32_t now)
++{
++    /* Diagnostic arming grants no motion and changes no runtime state. */
++    if(voice.mode!=ICR_HAND || voice.queued || voice.awaiting || voice.phase!=VBL_IDLE)return false;
++    if(!bridge.have_status || bridge.have_stop || bridge.fault || !trace_hand_seen ||
++       bridge.status.state!=ICR_READY || trace_hand.session!=bridge.status.session ||
++       trace_hand.flags!=ICR_VALID || trace_hand.command || trace_hand.intent ||
++       (uint32_t)(now-trace_hand_at)>=ICR_TIMEOUT_MS)return false;
++    return bt_arm(&trace,now);
++}
++#endif
++static void trace_capture(uint32_t reason,int detail)
++{
++    if(!trace.armed || trace.frozen)return;
++    rl_status_t rf=g_rf_link_status;
++    const rl_diag_t *d=&rf.diagnostic;const rl_timeout_diag_t *f=&d->first_timeout;
++    const icr_packet_t *s=&bridge.status,*h=&trace_hand;
++    bt_record_t r={.event_at=ms(),.reason=reason,.detail=(uint32_t)detail,
++        .boot_lo=(uint32_t)bridge.id,.boot_hi=(uint32_t)(bridge.id>>32),
++        .status_at=bridge.status_at,.have_status=bridge.have_status,
++        .status_session_lo=(uint32_t)s->session,.status_session_hi=(uint32_t)(s->session>>32),
++        .status_beacon=s->beacon,.status_state=s->state,.status_command=s->command,.status_fault=s->intent,
++        .hand_at=trace_hand_at,.hand_seen=trace_hand_seen,
++        .hand_session_lo=(uint32_t)h->session,.hand_session_hi=(uint32_t)(h->session>>32),
++        .hand_bridge_lo=(uint32_t)h->bridge,.hand_bridge_hi=(uint32_t)(h->bridge>>32),
++        .hand_id_lo=(uint32_t)h->hand,.hand_id_hi=(uint32_t)(h->hand>>32),
++        .hand_seq=h->seq,.hand_intent=h->intent,.hand_beacon=h->beacon,.hand_age=h->age,
++        .hand_flags=h->flags,.hand_command=h->command,.hand_admitted=trace_hand_admitted,
++        .rf_event_at=trace_rf_at,.rf_event_age=trace_rf_age,.rf_event_length=trace_rf_length,.rf_decode_result=(uint32_t)trace_rf_result,
++        .pending=bridge.have_pending,.pending_at=bridge.pending_at,.stop_pending=bridge.have_stop,
++        .bridge_fault=bridge.fault,.bridge_rejected=bridge.rejected,
++        .parser_used=(uint32_t)parser.used,.parser_last=parser.last_ms,.parser_packets=parser.packets,.parser_rejected=parser.rejected,
++        .uart_line_mask=trace_line_mask,.parser_used_before=trace_parser_used,.parser_last_before=trace_parser_last,
++        .uart_buffered=trace_uart_buffered,.uart_slice=trace_uart_slice,
++        .recovery_active=uart_recovery.active,.recovery_stop_sent=uart_recovery.stop_sent,
++        .recovery_drained=uart_recovery.drained,.recovery_proof=uart_recovery.proof,.recovery_beacon=uart_recovery.beacon,
++        .recovery_incidents=uart_recovery.incidents,.recovery_resyncs=uart_recovery.resyncs,
++        .rf_suspensions=rf.suspensions,.rf_send_errors=rf.send_errors,.rf_timeouts=rf.timeouts,
++        .rf_suspended=rf.tx_suspended,.rf_recovered=rf.recovered,.rf_mac_ok=rf.mac_ok,.rf_mac_fail=rf.mac_fail,
++        .rf_stale=rf.stale,.rf_fault=rf.fault,.rf_sends=rf.sends,
++        .cb_count=d->callback.count,.cb_queued=d->callback.queued,.cb_dropped=d->callback.dropped,.cb_bad=d->callback.bad,
++        .cb_at=d->callback.at_ms,.cb_ticket=d->callback.ticket,.cb_owner=(uint32_t)d->callback.owner,
++        .cb_latency=d->callback.latency_ms,.cb_result=(uint32_t)d->callback.result,
++        .cb_consumed=d->consumed,.event_lag_max=d->max_event_lag_ms,.poll_gap_max=d->max_poll_gap_ms,
++        .submit_at=d->submit_ms,.return_at=d->return_ms,.submit_delay=d->submit_delay_ms,
++        .send_call_ms=d->call_ms,.send_result=(uint32_t)d->send_result,
++        .first_timeout_valid=f->valid,.first_timeout_at=f->at_ms,.first_timeout_observed=f->observed_ms,
++        .first_timeout_ticket=f->ticket,.first_timeout_owner=(uint32_t)f->owner,.first_timeout_start=f->start_ms,
++        .first_timeout_submit=f->submit_ms,.first_timeout_return=f->return_ms,.first_timeout_gap=f->poll_gap_ms,
++        .first_timeout_queue=f->queue_depth,.first_timeout_waiting=f->callback_waiting,
++        .first_timeout_cb_at=f->callback.at_ms,.first_timeout_cb_ticket=f->callback.ticket,
++        .first_timeout_cb_latency=f->callback.latency_ms,.first_timeout_cb_result=(uint32_t)f->callback.result,
++        .first_timeout_consumed=f->consumed};
++#ifdef CONFIG_B_LITE_VOICE
++    r.voice_mode=voice.mode;r.voice_phase=(uint32_t)voice.phase;r.voice_queued=voice.queued;
++    r.voice_awaiting=voice.awaiting;r.voice_stop_pending=voice.stop_pending;r.voice_bound=voice.protocol.bound;
++    r.voice_source_valid=voice.source_valid;r.voice_epoch_lo=(uint32_t)voice.epoch;r.voice_epoch_hi=(uint32_t)(voice.epoch>>32);
++#endif
++    (void)bt_freeze(&trace,&r);
++}
++static void safe_stop(uint32_t reason,int detail)
++{
++    trace_capture(reason,detail); /* First event only: fixed RAM copy, no I/O. */
+ #ifdef CONFIG_B_LITE_VOICE
+     vbl_reset(&voice);
+ #endif
+@@ -65,7 +142,7 @@
+ }
+ static void fail(unsigned reason)
+ {
+-    if(!bridge.fault){fault_reason=reason;fault_at=ms();icr_bridge_fault(&bridge);}
++    if(!bridge.fault){trace_capture(BT_HARD_FAULT,(int)reason);fault_reason=reason;fault_at=ms();icr_bridge_fault(&bridge);}
+ }
+ static void discard_uart(void)
+ {
+@@ -78,11 +155,12 @@
+ {
+     ++bridge.rejected;
+     if(bridge.fault)return; /* Never downgrade or clear an existing hard latch. */
++    trace_capture(BT_UART_LINE,(int)trace_line_mask);
+     bool first=!uart_recovery.active;
+     if(first)++uart_recovery.incidents;
+     uart_recovery.active=true;uart_recovery.stop_sent=false;uart_recovery.drained=false;
+     uart_recovery.have_status=false;uart_recovery.proof=false;
+-    safe_stop();discard_uart();
++    safe_stop(BT_UART_LINE,(int)trace_line_mask);discard_uart();
+     if(first)ESP_LOGW("b_lite_bridge","UART_RECOVERY STOP/discard at=%lu",(unsigned long)ms());
+ }
+ static void status_report(const icr_packet_t *p,uint32_t now)
+@@ -123,10 +201,11 @@
+         (uint32_t)(p->beacon-uart_recovery.beacon)<UINT32_C(0x80000000) &&
+         (uint32_t)(bridge.status.beacon-p->beacon)<=ICR_BEACON_MS;
+ }
+-static void frame_error(int result)
+-{
++static void frame_error(int result,uint32_t origin)
++{
++    trace_capture(origin,result);
+     ++bridge.rejected;
+-    if(icr_parse_recoverable(result))safe_stop();else fail(4);
++    if(icr_parse_recoverable(result))safe_stop(origin,result);else fail(4);
+ }
+ void app_main(void)
+ {
+@@ -140,6 +219,9 @@
+        uart_driver_install(UART_NUM_2,512,0,32,&events,0)!=ESP_OK)return;
+     if(uart_set_rx_timeout(UART_NUM_2,2)!=ESP_OK || uart_enable_intr_mask(UART_NUM_2,UART_INTR_FRAM_ERR)!=ESP_OK)return;
+     icr_bridge_init(&bridge,id);
++    /* Static one-slot diagnostic exporter. Failure only disables export, never
++     * changes transport admission, fault handling or motion behavior. */
++    bool trace_export_ok=bt_export_init();(void)trace_export_ok;
+ #ifdef CONFIG_B_LITE_VOICE
+     vbl_init(&voice,id);vudp_listener_init(&listener);
+     listener.context=&voice;listener.receive=vbl_receive;listener.reply=vbl_reply;listener.reset=vbl_reset;
+@@ -148,14 +230,15 @@
+     ESP_LOGI("voice","M9.2 SoftAP wheelchair-b-lite channel6 192.168.4.1 UDP8765; mode hand|off|voice");
+ #endif
+     ESP_LOGI("b_lite_bridge","B_LITE_BRIDGE wire3 boot=%016llx",(unsigned long long)id);
++    ESP_LOGI("bridge_trace","BT_READY export=%u version=%08lx words=%u",trace_export_ok?1u:0u,(unsigned long)BT_VERSION,(unsigned)BT_WORDS);
+     uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),suspensions=0,notice_at=ms();
+     for(;;){
+         uint32_t now=ms();
+         if(uxQueueMessagesWaiting(events)>=32u)fail(1);
+         uart_event_t e;
+-        bool line=false;
++        bool line=false;trace_line_mask=0;
+         for(unsigned i=0;i<32 && xQueueReceive(events,&e,0)==pdTRUE;++i){
+-            if(e.type==UART_FRAME_ERR || e.type==UART_PARITY_ERR || e.type==UART_BREAK || e.type==UART_DATA_BREAK)line=true;
++            if(e.type==UART_FRAME_ERR || e.type==UART_PARITY_ERR || e.type==UART_BREAK || e.type==UART_DATA_BREAK){line=true;trace_line_mask|=1u<<(unsigned)e.type;}
+             else if(e.type!=UART_DATA)fail(2);
+         }
+         if(line)line_error();
+@@ -166,41 +249,52 @@
+         }
+         size_t pending=0;
+         if(uart_get_buffered_data_len(UART_NUM_2,&pending)!=ESP_OK)fail(3);
++        trace_uart_buffered=(uint32_t)pending;
+         if(pending && (uint32_t)(now-last_service)>ICR_QUEUE_MS)fail(3);
+         last_service=now;
+         uint8_t bytes[ICR_UART_SLICE];int n=uart_read_bytes(UART_NUM_2,bytes,sizeof bytes,0);
+         if(n<0)fail(3);
++        trace_uart_slice=n>0?(uint32_t)n:0;
+         if(uart_recovery.active && !uart_recovery.drained)n=0; /* Drain, never parse pre-STOP bytes. */
+         for(int i=0;i<n;++i){
++            trace_parser_used=(uint32_t)parser.used;trace_parser_last=parser.last_ms;
+             icr_packet_t p;int result=icr_parse(&parser,bytes[i],now,&p);
+-            if(result>0)status_report(&p,now);else if(result<0)frame_error(result);
+-        }
+-        int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired);
++            if(result>0)status_report(&p,now);else if(result<0)frame_error(result,BT_UART_PARSE);
++        }
++        trace_parser_used=(uint32_t)parser.used;trace_parser_last=parser.last_ms;
++        int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired,BT_UART_EXPIRE);
+         rl_poll(ms());rl_event_t event;
+         if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
+ #ifdef CONFIG_B_LITE_VOICE
+             if(voice.mode!=ICR_VOICE)
+ #endif
+-            safe_stop();}
++            safe_stop(BT_RF_SUSPEND,1);}
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
+             if(!event.tx){
+                 icr_packet_t p;int result=icr_decode_result(event.raw,event.length,&p);
++                trace_rf_at=event.at_ms;trace_rf_age=ms()-event.at_ms;
++                trace_rf_length=(uint32_t)event.length;trace_rf_result=result;
+                 if(result>0){
++                    if(p.source==ICR_HAND && p.type==ICR_COMMAND){trace_hand=p;trace_hand_seen=true;trace_hand_at=event.at_ms;trace_hand_admitted=0;}
+ #ifdef CONFIG_B_LITE_VOICE
+                     if(p.source!=ICR_HAND || (voice.mode!=ICR_HAND && p.type!=ICR_STOP))continue;
+ #endif
+                     if(uart_recovery.active && p.type!=ICR_STOP){
+                         if(!released_report(&p,event.at_ms,ms())){++bridge.rejected;continue;}
+-                        (void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());
+-                    }else (void)icr_bridge_receive(&bridge,&p,event.at_ms,ms());
+-                }else frame_error(result);
++                        trace_hand_admitted=icr_bridge_receive(&bridge,&p,event.at_ms,ms())?1u:0u;
++                    }else {
++                        if(p.type==ICR_STOP)trace_capture(BT_HAND_STOP,0);
++                        bool admitted=icr_bridge_receive(&bridge,&p,event.at_ms,ms());
++                        if(p.type==ICR_COMMAND && p.source==ICR_HAND)trace_hand_admitted=admitted?1u:0u;
++                    }
++                }else frame_error(result,BT_RF_DECODE);
+             }
+         }
+         if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
+ #ifdef CONFIG_B_LITE_VOICE
+             if(voice.mode!=ICR_VOICE)
+ #endif
+-            safe_stop();}
++            safe_stop(BT_RF_SUSPEND,2);}
+         if(!rl_healthy())fail(5); /* Integrity remains sticky; availability RX/TX is separate. */
+ #ifdef CONFIG_B_LITE_VOICE
+         vbl_tick(&voice,ms());console_poll(ms());
+@@ -212,14 +306,17 @@
+             icr_packet_t p;bool send=false;
+             if(bridge.have_stop)send=icr_bridge_take(&bridge,ms(),&p);
+ #ifdef CONFIG_B_LITE_VOICE
+-            else if(vbl_take(&voice,ms(),&p))send=true;
++            else if(vbl_take(&voice,ms(),&p)){send=true;if(p.type==ICR_STOP)trace_capture(BT_VOICE_STOP,0);}
+ #endif
+             else if((uint32_t)(ms()-hello_at)>=100u){
+                 p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=id};hello_at=ms();send=true;
+             }else send=icr_bridge_take(&bridge,ms(),&p);
+             if(send){
+                 uint8_t frame[ICR_FRAME_SIZE];size_t length=icr_frame(&p,frame);
+-                if(!length || uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length)!=(int)length)fail(6);
++                int written=length?uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length):-1;
++                if((p.type==ICR_STOP || p.type==ICR_LINK_FAULT) && bt_tx(&trace,ms(),p.type,p.source,written,length))
++                    bt_export_submit(&trace.record); /* zero-wait; STOP submitted first */
++                if(!length || written!=(int)length)fail(6);
+                 else if(p.type==ICR_LINK_FAULT)notice_sent=true;
+                 else if(p.type==ICR_STOP && uart_recovery.active)uart_recovery.stop_sent=true;
+                 else if((p.type==ICR_COMMAND
+--- before/firmware/esp32_bridge/main/CMakeLists.txt
++++ firmware/esp32_bridge/main/CMakeLists.txt
+@@ -4,7 +4,7 @@
+     message(FATAL_ERROR "UDP bring-up and R3 observation isolation are exclusive")
+ endif()
+ if(CONFIG_ICR_LITE)
+-    idf_component_register(SRCS "app_b_lite.c" "voice_b_lite.c" "voice_udp_protocol.c" "voice_udp_listener.c"
++    idf_component_register(SRCS "app_b_lite.c" "bridge_trace.c" "voice_b_lite.c" "voice_udp_protocol.c" "voice_udp_listener.c"
+         INCLUDE_DIRS "." REQUIRES icr espnow_link esp_driver_uart esp_timer
+         esp_hw_support bootloader_support PRIV_REQUIRES hal json)
+ elseif(CONFIG_ICR_ENABLED)

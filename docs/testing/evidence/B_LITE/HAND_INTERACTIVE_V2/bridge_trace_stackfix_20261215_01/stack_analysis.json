@@ -1,0 +1,65 @@
+{
+  "status": "Confirmed diagnostic stack allocation regression; not original STOP-cause evidence",
+  "exact_deployed_ELF": {
+    "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.elf",
+    "sha256": "7956c70a1482ff07a51c808d641a896583fff21f68ed9933f8b4b9353e35373b",
+    "prefix_matches_console": "7956c70a1"
+  },
+  "backtrace": {
+    "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_trace_stackfix_20261215_01/backtrace.txt",
+    "decoded": "panic_abort -> esp_system_abort -> vApplicationStackOverflowHook -> vTaskSwitchContext -> _frxt_dispatch -> _frxt_int_exit",
+    "limit": "Scheduler stack-canary detection path, not the precise task instruction that first overwrote stack"
+  },
+  "raw_counts": {
+    "bridge_trace_stack_overflow": 4,
+    "complete_SW_CPU_RESET": 4,
+    "BT_BEGIN": 0,
+    "BT_ARM": 0,
+    "MODE_RESULT": 0
+  },
+  "root_cause": "Actual Xtensa portSTACK_TYPE uint8_t: StackType_t[1024] allocated1024 bytes and sizeof passed1024. Host fake uint32_t incorrectly passed4096 and concealed ABI defect. Old target ELF symbol independently confirms1024. Logger608-byte automatic frame plus RTOS/context/library nested frames exhausted available storage.",
+  "stack_bytes": {
+    "old_allocated": 1024,
+    "new_allocated": 4096,
+    "StackType_t_bytes": 1,
+    "port_context_frame": 192,
+    "port_coprocessor_save_area": 96,
+    "ELF_TLS_bytes": 0
+  },
+  "individual_compiler_frame_bytes": {
+    "logger": [
+      608,
+      48
+    ],
+    "bt_checksum": [
+      496,
+      48
+    ],
+    "bt_line": [
+      496,
+      64
+    ]
+  },
+  "analysis_method": "Exact deployed ELF nm/objdump + isolated old/new trace objects compiled with the saved exact Xtensa command and -fstack-usage; no extra firmware image build. New linked ELF confirms same reduced frame values.",
+  "library_frames": {
+    "ELF": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.elf",
+    "individual_frame_bytes": {
+      "vPortTaskWrapper": 32,
+      "vTaskPlaceOnEventList": 32,
+      "prvAddCurrentTaskToDelayedList": 32,
+      "__sbprintf": 288,
+      "snprintf": 192,
+      "_snprintf_r": 192,
+      "_vfprintf_r": 800,
+      "_svfprintf_r": 800,
+      "esp_log_write": 80,
+      "esp_log_writev": 48,
+      "vprintf": 48,
+      "xQueueReceive": 64
+    },
+    "limits": "Individual frame entries only. Indirect libc/VFS callbacks, buffering/lock branches and window/context spills prevent treating a sum as proven stack bound. Not runtime high-water measurement."
+  },
+  "stack_allocation_rationale": "Real4096 bytes plus static record/line, scalar-only helper scratch. New direct logger->line->snprintf->_svfprintf_r listed frames48+64+192+800=1104 before other library branches/context. ESP_LOG path includes80/48/48/800-byte library frames; indirect/buffering/locks/spills prevent a certified sum.4096 is bounded engineering provision with substantial room beyond identified frames, stack canary unchanged, VM-OFF startup gate still required.",
+  "runtime_HWM": "NOT MEASURED; no hardware access. Static per-function frame reports are not ESP32 task high-water marks or complete worst-case bounds.",
+  "synchronization": "Producer copies frozen record into independent static one-slot RTOS queue; single logger alone writes static logger_record/line. Helpers use scalar-local memcpy words and remain reentrant; no shared mutable scratch. STOP submission before zero-wait export unchanged."
+}

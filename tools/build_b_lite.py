@@ -7,8 +7,10 @@ R=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['tests','vmoff','powered','hand','bridge']);ap.add_argument('--out',type=Path,required=True)
 ap.add_argument('--hand-demo-ms',type=int,choices=range(4000,30001,1000),default=4000,help='Explicit raised-wheel HAND duration; powered build only, default4000')
+ap.add_argument('--hand-interactive-v2',action='store_true',help='Explicit paired Hand/STM32 natural transition candidate; Bridge image retained')
 a=ap.parse_args()
 if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
+if a.hand_interactive_v2 and a.stage not in ('powered','hand'):ap.error('HAND V2 builds only the affected powered STM32/Hand images')
 O=a.out.resolve();O.mkdir(parents=True,exist_ok=True);assert R in O.parents, 'Evidence output must be inside this repository'
 lock=(O/'software_stage.lock').open('a')
 try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -75,13 +77,16 @@ try:
    config=(P/'.cproject').read_text();assert '<?fileVersion 4.0.0?>' in config
    config=config.replace('parallelizationNumber="optimal"','parallelizationNumber="1"');assert config.count('value="STM32_ICR_MOTION=1"/>')==6
    extra='<listOptionValue builtIn="false" value="ICR_LITE=1"/>'
+   if a.hand_interactive_v2:extra+='<listOptionValue builtIn="false" value="ICR_HAND_INTERACTIVE_V2=1"/>'
    if a.hand_demo_ms!=4000:extra+='<listOptionValue builtIn="false" value="B2_HAND_DEMO_MS='+str(a.hand_demo_ms)+'"/>'
    config=config.replace('value="STM32_ICR_MOTION=1"/>','value="STM32_ICR_MOTION=1"/>'+extra);(P/'.cproject').write_text(config)
    v['hand_demo_ms']=a.hand_demo_ms
+   v['hand_interactive_v2']=a.hand_interactive_v2
    v['isolated_cproject_sha256']=sha(P/'.cproject');v['configuration_note']='Isolated clone: jobs1, ICR_LITE=1, explicitly selected HAND demo duration; original config untouched'
    (W/'prepared.json').write_text(json.dumps(v['source_sha256'],indent=2)+'\n');save()
   assert all(sha(R/n)==h for n,h in v['source_sha256'].items()),'Source changed; preserve work and use new recovery stage'
   assert v.get('hand_demo_ms',4000)==a.hand_demo_ms,'Prepared HAND duration differs; preserve work/use new namespace'
+  assert v.get('hand_interactive_v2',False)==a.hand_interactive_v2,'Prepared HAND behavior differs; preserve work/use new namespace'
   profile='ICR_Motion_VMOff' if a.stage=='vmoff' else 'ICR_Motion_Powered';v['profile']=profile;save()
   ide=Path('/opt/st/stm32cubeide_2.2.0');tool=next((ide/'plugins').glob('com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*/tools/bin'))
   log=run('build',[ide/'headless-build.sh','-no-indexer','-configuration',W/'ide_config_serial','-data',W/'workspace_serial','-import',P,'-build','STM32_GPIO_Register/'+profile,'-vmargs','-Xms64m','-Xmx768m'])
@@ -90,8 +95,13 @@ try:
   sym=run('symbols',[tool/'arm-none-eabi-nm',elf]).read_text();defs={x.split()[-1]:int(x.split()[0],16) for x in sym.splitlines() if len(x.split())>=3}
   for n in ['g_b2_snapshot','icr_frame_error','motion_step','mm_update','pi_speed_update']:assert n in defs
   assert not any(n.startswith(('ge_','gl_','wb_','stm32_runtime_','demo_runtime_')) for n in defs)
-  header=(orig/'ICRMotion/Inc/icr_motion_hw.h').read_text();fields=re.findall(r'X\((uint32_t|int32_t),(\w+)\)',header)
+  header=(orig/'ICRMotion/Inc/icr_motion_hw.h').read_text();status_fields=header.split('#define B2_STATUS_FIELDS(X)',1)[1].split('#define B2_DECLARE',1)[0];fields=re.findall(r'X\((uint32_t|int32_t),(\w+)\)',status_fields)
   v['snapshot']={'version':int(re.search(r'B2_SNAPSHOT_VERSION\s+UINT32_C\((0x[\da-fA-F]+)\)',header)[1],16),'words':len(fields),'fields':fields,'addresses':{n:defs[n] for n in ['g_b2_snapshot','g_b2_snapshot_request']}}
+  if a.hand_interactive_v2:
+   diag=header.split('#define B2_HAND_DIAG_FIELDS(Y)',1)[1].split('#define B2_DIAG_DECLARE',1)[0]
+   df=re.findall(r'Y\((uint32_t|int32_t),(\w+)\)',diag);assert len(df)==45
+   dv=int(re.search(r'B2_HAND_DIAG_VERSION\s+UINT32_C\((0x[\da-fA-F]+)\)',header)[1],16);assert dv==0xB2D20002
+   v['hand_diagnostics']={'version':dv,'words':len(df),'fields':df,'address':defs['g_b2_hand_diag'],'same_snapshot_request_ack':True}
   assert v['snapshot']['version']==0xB2000003 and len(fields)==88
   v['warnings']=[x for x in log.read_text().splitlines() if 'warning:'in x or 'error:'in x];assert not v['warnings']
   dest=D/'artifacts';dest.mkdir(exist_ok=True);v['artifacts']=[]
@@ -108,14 +118,21 @@ try:
    out.mkdir();shutil.copyfile(cfg,out/'sdkconfig.base');effective=cfg.read_text()+'\nCONFIG_ICR_LITE=y\n'
    v['approved_config_overrides']={}
    if board=='hand' and 'CONFIG_HAND_GESTURE_FINAL_MOUNT_V2=y' in (P/'sdkconfig.b_lite').read_text().splitlines():
-    assert 'CONFIG_HAND_GESTURE_NEUTRAL_DEG=10' in (P/'sdkconfig.b_lite').read_text().splitlines()
-    effective=re.sub(r'^CONFIG_HAND_GESTURE_NEUTRAL_DEG=\d+$','CONFIG_HAND_GESTURE_NEUTRAL_DEG=10',effective,flags=re.M)
+    settings=dict(re.findall(r'^(CONFIG_HAND_GESTURE_(?:ENTER_DEG|NEUTRAL_DEG|NEUTRAL_DWELL_MS))=(\d+)$',(P/'sdkconfig.b_lite').read_text(),re.M))
+    assert settings=={'CONFIG_HAND_GESTURE_ENTER_DEG':'14','CONFIG_HAND_GESTURE_NEUTRAL_DEG':'12','CONFIG_HAND_GESTURE_NEUTRAL_DWELL_MS':'40'}
+    for key,val in settings.items():
+     if re.search(r'^'+key+r'=.*$',effective,re.M):effective=re.sub(r'^'+key+r'=.*$',key+'='+val,effective,flags=re.M)
+     else:effective+='\n'+key+'='+val+'\n'
     effective+='\nCONFIG_HAND_GESTURE_FINAL_MOUNT_V2=y\n'
-    v['approved_config_overrides']={'CONFIG_HAND_GESTURE_NEUTRAL_DEG':'10','CONFIG_HAND_GESTURE_FINAL_MOUNT_V2':'y'}
+    v['approved_config_overrides']={**settings,'CONFIG_HAND_GESTURE_FINAL_MOUNT_V2':'y'}
    (out/'sdkconfig').write_text(effective);v['input_config_sha256']=sha(cfg);(W/'prepared.json').write_text(json.dumps(v['source_sha256'],indent=2)+'\n');save()
   assert all(sha(R/n)==h for n,h in v['source_sha256'].items())
   prefix=['bash','-c','source "$1/export.sh" >/dev/null && shift && export PATH="$1:$PATH" && shift && exec "$@"','b2-serial-idf',Path.home()/'esp/esp-idf',B]
-  if not (out/'build.ninja').exists():run('configure',[*prefix,'idf.py','-C',P,'-B',out,'-DSDKCONFIG='+str(out/'sdkconfig'),'-DSDKCONFIG_DEFAULTS='+str(P/'sdkconfig.defaults')+';'+str(P/'sdkconfig.b_lite'),'-DIDF_TARGET=esp32','reconfigure'])
+  if not (out/'build.ninja').exists():
+   v['hand_interactive_v2']=a.hand_interactive_v2;save()
+   selection=['-DICR_HAND_INTERACTIVE_V2=ON'] if a.hand_interactive_v2 else []
+   run('configure',[*prefix,'idf.py','-C',P,'-B',out,'-DSDKCONFIG='+str(out/'sdkconfig'),'-DSDKCONFIG_DEFAULTS='+str(P/'sdkconfig.defaults')+';'+str(P/'sdkconfig.b_lite'),'-DIDF_TARGET=esp32',*selection,'reconfigure'])
+  assert v.get('hand_interactive_v2',False)==a.hand_interactive_v2,'Prepared HAND behavior differs; preserve work/use new namespace'
   log=run('build',[*prefix,'ninja','-C',out,'-j1','all'])
   base_values=dict(re.findall(r'^(CONFIG_\w+)=(.*)$',(out/'sdkconfig.base').read_text(),re.M));new_values=dict(re.findall(r'^(CONFIG_\w+)=(.*)$',(out/'sdkconfig').read_text(),re.M));assert new_values.get('CONFIG_ICR_LITE')=='y';expected={**base_values,**v.get('approved_config_overrides',{})};assert all(new_values.get(k)==val for k,val in expected.items()), 'Unapproved existing SDK value changed'
   disabled=re.findall(r'^# (CONFIG_\w+) is not set$',(out/'sdkconfig.base').read_text(),re.M);assert not any(new_values.get(k)=='y' for k in disabled),'Previously disabled SDK value enabled';v['effective_config_sha256']=sha(out/'sdkconfig');elf=next(out.glob('*.elf'))

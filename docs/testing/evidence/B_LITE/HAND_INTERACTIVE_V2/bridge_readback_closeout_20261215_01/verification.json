@@ -1,0 +1,38 @@
+{
+  "status": "BRIDGE STACKFIX DEPLOYMENT CLOSED: PRIOR WRITE + MAC + FULL IDENTITY PASS",
+  "recovery": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/bridge_trace_stackfix_20261215_01/readback_final_rom_20261215_01/readback_bridge__7r1rql3",
+  "result_sha256": "a3c063beda3e9900d4fd7aed2365629aa578324d76c3e733a3c18fc5dd264391",
+  "operator_manifest_sha256": "76658e08a76011427537bd05580cdf64a875f7013337ecf5ee58a81b46cc01db",
+  "manifest_sha256": "e0cbc357a0552053ca8d6f1f4cd76abc1f1de8c5f3e93058f35b6187a362f87b",
+  "MAC": "38:3e:51:cb:11:dc",
+  "regions": {
+    "0x1000": {
+      "bytes": 25984,
+      "sha256": "c9641a8c23947397ed4f0ce732f2bdf67f1608a8e71a87a421ed577cde7d4d6e",
+      "file": "bridge_0x1000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x8000": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "file": "bridge_0x8000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x10000": {
+      "bytes": 808832,
+      "sha256": "ce99b123914aad4f6b8e1d2db81851a69dfd384523ad4add61c40f01fc69dce2",
+      "file": "bridge_0x10000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    }
+  },
+  "verified_reused_chunks": 23,
+  "verified_live_reads": 23,
+  "live_read_bytes": 91008,
+  "identity_scope": "Complete artifact identity combining validated earlier chunks with present missing reads; not an all-live full reread or runtime acceptance.",
+  "previous_failures_preserved": true,
+  "bridge_expected_state": "RAM flasher stub, based on operator report and recorded no post-read reset; not live inspected by Codex",
+  "next_authorization": "Operator-only one Bridge application reset then existing VM-OFF startup/HAND ACK/STM identity+READY/trace arm; no agent hardware execution",
+  "hardware_access_this_review": false,
+  "powered": "BLOCKED",
+  "original_STOP_cause": "UNRESOLVED"
+}

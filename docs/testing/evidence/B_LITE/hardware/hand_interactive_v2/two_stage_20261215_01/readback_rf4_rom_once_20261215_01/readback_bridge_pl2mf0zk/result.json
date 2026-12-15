@@ -1,0 +1,44 @@
+{
+  "status": "FULL IDENTITY PASS (verified prior chunks + live missing reads)",
+  "error": null,
+  "manifest_sha256": "6316f535774e1f1ecbc0b3f8bf7bb224aed077706714f4eba744867434254025",
+  "VM": "OFF",
+  "source_directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o",
+  "source_metadata_sha256": "f26fb05bb91b4ba03c804124e71899eee894acc5eecf703aaec837c5e115873f",
+  "source_result_sha256": "cd8b176d40a747863521c7bef06f4c97042f9f7aac07575224ab795aa4b74f7b",
+  "prior_write": "PASS: prior exit0/all3 hashes/address+length verified",
+  "write_performed": false,
+  "erase_performed": false,
+  "actions": {
+    "Bridge_ROM_entry_requested": true,
+    "ROM_connected": true,
+    "ROM_MAC_verified": true,
+    "RAM_stub_requested": true,
+    "RAM_stub_running": true
+  },
+  "live_mac_verified": true,
+  "full_readbacks": {
+    "0x1000": {
+      "bytes": 25984,
+      "sha256": "ac6262693c0dbdc8c9bfe7667b0f7ebd210d3ed001ab55906f74ba6a55ec2879",
+      "file": "bridge_0x1000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x8000": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "file": "bridge_0x8000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    },
+    "0x10000": {
+      "bytes": 811344,
+      "sha256": "d17b297147e03b3f443e7e9ecb009b12225634109a205a5d295e113c61f4e1a3",
+      "file": "bridge_0x10000_readback.bin",
+      "status": "FULL BYTE IDENTITY PASS (verified cache + missing reads)"
+    }
+  },
+  "elapsed_s": 144.8492352189969,
+  "timeout_s": 600,
+  "limits": "Existing complete chunks reused after byte comparison. Historical prefix + present missing reads; assumes no intervening flash writes. Not an all-live readback or runtime acceptance.",
+  "post_read": "Port closed only; no application reset or baseline started"
+}

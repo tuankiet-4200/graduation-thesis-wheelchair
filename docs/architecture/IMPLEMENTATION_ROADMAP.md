@@ -1,3 +1,210 @@
+**15December RF4 HAND closeout supersedes earlier pending-deployment advice.**
+Hand772608/Bridge811344/STM32 Option C38092 deployment identity PASS; retain exact
+firmware. Physical functionality observed; instrumented motor acceptance incomplete;
+communication reliability limited. Baseline/rehearsal/passive admission failures
+remain failures; no V1 rollback, HAND optimization or automatic hardware operation.
+[RF4 checkpoint/restore](../testing/DEMO_HAND_RF4_CHECKPOINT.md), [HAND evidence closeout](../testing/B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md).
+Current PC Voice runtime/microphone/VAD changes are outside this HAND checkpoint.
+
+**15December final HAND architecture: RF4 two-stage freshness selected and implemented.**
+Hand–Bridge uses issued challenge120ms/4 entries and strict post-challenge samples;
+Bridge becomes RF freshness validator, forwards only new source reports with
+actual STM32 STATUS proof. UART wire3/Option C38092/deadlines/output/Monitor/V2/
+Voice remain unchanged. No callback-dependent TX gate, cached-command KEEP,
+clock-offset inference or automatic restart. New Hand772608/f5dfbd47… and corrected
+Bridge811344/d17b2971… built, NOT FLASHED;166 focused host executions PASS.
+First Bridge build rejected for blocked K0 source proof in FAULT; minimal binding-
+marker correction preserves central fault latches and manual fresh-input recovery,
+extra Bridge build explicitly approved. Total Hand1/Bridge2/STM320 target builds.
+308ms lost-STOP bound assumes timer0.99..1.01 and central service≤20ms; not measured
+physical stopping or WCET. Source checks/immutable genuine proof bound queued frames.
+Next separate operator Hand+Bridge deployment approval, one VM-OFF baseline then
+separately gated raised-wheel rehearsal. Current deployed callback candidate still
+failed baseline+7 soft expiries with no new STOP; no physical communication PASS.
+No further callback micro-fix/first-incident campaign; V1 fallback preserved.
+[Contract and full bound](../protocols/B_LITE_HAND_RF4.md),
+[closeout](../testing/B_LITE_HAND_TWO_STAGE_CLOSEOUT.md),
+[runbook](../testing/B_LITE_HAND_TWO_STAGE_RUNBOOK.md).
+Prior Hand-wire3/Bridge-transparent/pending-trace instructions below are historical.
+
+**15December RF callback correction SOFTWARE COMPLETE, NOT FLASHED.**
+First-incident trace proves outgoing STATUS50ms callback timeout -> Bridge STOP,
+then central retirement/proof expiry37ms later; physical callback delay cause OPEN.
+Keep Option C38092 scheduling improvement/Hand771360/Voice/RF owner intact.
+Bridge app only: timeout counters/retained single ticket no longer force STOP on
+valid Hand proof; API errors, integrity and genuine central120/160/200ms freshness
+remain fail-closed.122 focused host executions and one Bridge build808832 SHA
+9c2a7283…3f33df PASS. New candidate needs separate manual deployment approval,
+one VM-OFF120s baseline and separately approved raised-wheel HAND rehearsal.
+No further first-event diagnostic, deadline tuning or automatic retries.
+Powered HAND blocked; Voice physical integration deferred until stable HAND.
+[Closeout](../testing/B_LITE_BRIDGE_RF_CALLBACK_CLOSEOUT.md),
+[runbook](../testing/B_LITE_BRIDGE_RF_CALLBACK_RETEST_RUNBOOK.md).
+Earlier immediate STOP-unresolved/incomplete deployment notes are historical.
+
+**15December stackfix prior write PASS/full identity INCOMPLETE; resume readback only.**
+853i38fg write0/all3 hashes PASS,boot25984+app704KiB byte match. Missing app87936
+from0xC0000 and partition3072 at0x8000. Preserve both failed transports/raw;
+no reflash/build/reset. New no-reset single-existing-stub readback tool9 host
+tests PASS, hardware NOT RUN; one live MAC+23 missing reads, stop on error/no
+stub. No deployment PASS until all3 regions verify. Hand/STM38092/Voice exact,
+powered blocked; startup trace paused pending recovery review.
+[Recovery](../testing/B_LITE_BRIDGE_STACKFIX_READBACK_RESUME.md).
+
+**15December diagnostic stack regression correction COMPLETE; NOT FLASHED.**
+Failed808832/2da0ad47… deployed then real bridge_trace stack overflow/reset loop;
+not original STOP evidence. Confirmed Xtensa1-byte stack type meant1024 not4096
+bytes, masked by host shim. New actual4096/static record+line/scalar scratch;
+canary enabled, schema/STOP/communication/Voice/STM38092/Hand771360 unchanged.
+50 focused evaluations/one Bridge build PASS. New BIN808832 SHAce99b123…69dce2;
+size alone cannot distinguish. Next separate manual Bridge-only approval, VM-OFF
+startup and one first-event capture; powered blocked, no retry/cold-boot campaign.
+[Correction/evidence](../testing/B_LITE_BRIDGE_TRACE_STACKFIX_CLOSEOUT.md),
+[updated runbook](../testing/B_LITE_BRIDGE_FIRST_INCIDENT_RUNBOOK.md).
+Old artifacts/raw/V1 retained; prior4096-byte claim for failed candidate incorrect.
+
+**15December bounded Bridge first-incident trace COMPLETE; NOT FLASHED.**
+67 focused evaluations/one Bridge build808832 SHA2da0ad47…5057d5 PASS. Diagnostic
+arm once, first STOP producer/context freeze, post-UART finite checksum export
+via static idle logger; transport/Voice/deadlines/safety unchanged. STM38092,
+Hand771360/old Bridge806384/V1/raw preserved. Next separate deployment approval,
+manual Bridge-only MAC/full readback VM OFF, one automatic first-event trace.
+No fast operator reaction/cold-boot/diagnostic loops or powered continuation.
+After first hardware record prioritize concrete fix or explicit fallback.
+[Closeout](../testing/B_LITE_BRIDGE_FIRST_INCIDENT_CLOSEOUT.md),
+[offline runbook](../testing/B_LITE_BRIDGE_FIRST_INCIDENT_RUNBOOK.md).
+Older trace-proposal-only notes below historical; powered HAND remains BLOCKED.
+
+**15December Option C38092 deployed/readback PASS; functional baseline FAIL/powered BLOCKED.**
+334 verified88+45 pairs: service max4/RX3/residence3ms,64/tail0; retain runtime.
+soft/resync/STOP/session each+8; no new UART/parser/overflow/START/hard fault.
+Gate line20 at tick172310 is comm_hold1. Seven cached new expiry events follow
+Bridge STOP23–56ms; saved-versus-initiating timing cannot be uniquely resolved
+without pre-STOP qualification. soft9 overwritten. Need Bridge STOP producer/
+RF or UART-parser reason; no justified functional firmware correction.22 core
+normal/san characterization evaluations PASS, no production edit/build/device
+access. Proposed bounded Bridge first-STOP trace only, not implemented/approved
+for deployment. No RX tuning/deadline changes/rollback or powered retry.
+[Evidence and scoped next step](../testing/B_LITE_HAND_OPTION_C_FRESHNESS_HARDWARE_REVIEW.md).
+Hand/Bridge/Voice/V1/artifacts retained; older deployment-pending advice historical.
+
+**15December approved Option C implemented/76 focused host executions/ONE STM32 build PASS.**
+Candidate38092/1bfef681…e5e647 NOT FLASHED; deployed37980 remains rejected powered.
+Fixed64 bytes, partial carry with original timestamps; lightweight per-byte
+time/error/off-state checks and full restriction at packet/revoke/error/control
+boundaries.98-byte two-step host counts200→6 full restrictions,410→22 PI-stop;
+models not MCU WCET. Source/mode/dead-man/STOP/rearm/deadlines/Monitor/PI unchanged.
+Only3 STM32 files changed; Hand771360/Bridge806384/Voice/common and V1/37524/37980/
+raw evidence preserved. Next separate deployment approval then one VM-OFF120s
+zero-new-incident gate and conditional raised-wheel HAND rehearsal. No extra cold
+boots, hardware/flash/reset/commit/push. Voice hardware and full safety deferred.
+[Closeout/artifact](../testing/B_LITE_HAND_RX_RUNTIME_CLOSEOUT.md),
+[offline operator runbook](../testing/B_LITE_HAND_RX_RUNTIME_RUNBOOK.md).
+Earlier scope-awaiting-approval/NOT IMPLEMENTED statements below are historical.
+
+**15December RX37980 deployed/readback PASS; functional readiness FAIL; powered BLOCKED.**
+Raw334 pairs: soft+737/resync+736/session+737; service max23ms/RX max21ms against
+whole-loop20ms. Per-byte full motor restriction work amplified by frame extension;
+fresh recovery then another service failure churns sessions. No new UART/parser/
+overflow or sampled hard fault. Six focused normal/sanitizer characterization
+executions PASS, no production change/build. Recommend contained STM32-only C
+simplification: fixed64 RX, lightweight per-byte guards, full effects at state/
+safety/control boundaries, all existing deadlines/rearm/Monitor retained. Proposal
+only; implementation needs scope approval and eventual deployment separate approval.
+Hand/Bridge/Voice and V1/37524/37980 artifacts/raw evidence preserved. Console boot
+fragment anomaly separate OPEN; no physical reset count inferred. Do not execute
+the old37980 powered continuation. Voice hardware deferred.
+[Evidence and exact proposal](../testing/B_LITE_HAND_RX_RUNTIME_REGRESSION_REVIEW.md).
+Earlier NOT FLASHED/next-powered statements below are historical.
+
+**15December STM32 RX frame-completion candidate: targeted fix/HOST/ONE BUILD PASS; NOT FLASHED.**
+Quiet/live comparison raw192+192 verified: quiet8 soft/61084ms, live4/59266ms,
+no new Bridge STOP/UART/parser/overflow/fault. Quiet residence event10904ms before
+endpoint excludes polling as necessary cause; single pair does not prove polling
+helps. Reproduced valid HELLO+Hand98-byte burst cut at64, deferred tail exceeding
+20ms under modeled17ms service intervals. Current STM allows only partial-frame
+completion, at most49 extra/113 total and only while elapsed RX<20; original
+per-byte freshness/CRC/STOP/service/Monitor gates retained. This fixes a demonstrated
+scheduler mechanism, not proof of every physical incident or all end-to-end delay.
+New frozen45-word companion records queue/tail/phase/proof metrics; snapshot88/wire
+unchanged. Only STM runtime/diagnostics +builder metadata changed. Hand771360,
+Bridge806384/common/Voice/PI/Monitor/classifier preserved. Core/console14, tail20,
+HAND76, shared Voice16/default UART16 host executions and decoder2 tests PASS.
+Exactly1 STM32 build37980 SHA3868e2fb…dab505/no warnings; currently deployed37524
+candidate/V1/raw preserved. No hardware/flash/reset/commit/push. Mode double input
+root remains unverified: mode_seq counts allocations, timeout preserves it;
+context rejection/overflow/late-result characterized, no speculative Bridge edit.
+Next after separate deployment approval: STM32-only +ONE released-Neutral120s
+VM-disconnected gate, then conditional wheels-raised rehearsal. No repeat generic
+comparison/cold-boot campaign; Voice hardware remains deferred.
+[Closeout](../testing/B_LITE_HAND_RX_FRAME_CLOSEOUT.md),
+[manifest](../testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rx_frame_completion_20261215_01/final_manifest.json),
+[exact operator runbook](../testing/B_LITE_HAND_RX_FRAME_RUNBOOK.md).
+
+**15December HAND V2 responsiveness deployment/readback PASS; communication readiness remains BLOCKED.**
+Operator Hand flash_hand_hgy_qh8r and STM32 flash_drg_bjs1 verify exact771360/
+37524 artifacts; Bridge retained. First capture_nc6w_8mp:277 raw snapshots/276
+companion/832 CLI verified. Operator tilted with VM disconnected: TURN_LEFT START
+291383, FIRST_FAULT291825 (+442ms), B2_MONITOR/MM_STARTUP_FAILURE, both encoders0;
+outputs off,22 refreshes, fresh retirement RX11/beacon39ms, comm_soft44 unchanged
+through motion. Actual induced Monitor fault, not automatic regression/physical
+motion evidence; original FAIL retained. Communication32→44 splits7 residence,
+2 initiating proof expiry,3 saved-proof expiry after Bridge STOP;6 Bridge-origin
+STOPs need trigger attribution. service_max17 is not byte-residence/WCET. UART/
+parser/overflow unchanged; peer IDs stable. Hand serial40 valid calibrated Neutral
+rows; no classifier tuning justified. Proof path latency/central queued bytes are
+confirmed restrictions; unique physical/Bridge/SWD cause unresolved. No firmware
+edit/build/flash/reset/commit/push. Frozen artifacts and906 input files preserved.
+Next ONE released-Neutral VM-disconnected quiet60s vs live-polling60s comparison;
+no powered continuation until communication gate reviewed. Voice software ready,
+hardware remains deferred. Earlier NOT FLASHED/next-powered statements historical.
+[Review](../testing/B_LITE_HAND_V2_READINESS_COMM_REVIEW.md),
+[targeted operator diagnostic](../testing/B_LITE_HAND_V2_CAPTURE_INFLUENCE_RUNBOOK.md).
+
+**Latest14December HAND V2 stability/responsiveness supersedes old deadline/identity advice.**
+No immediate demo deadline. Full live Hand identity PASS; V2 already hardware-
+observed held four directions, but readiness soft incidents persist/unique cause
+unresolved. New14/12deg +Neutral40ms/direct-transition recovery candidate host/
+paired builds PASS, NOT FLASHED. True safety revocation/fresh re-arm retained;
+stationary200/UART120/160/200/Monitor/PWM/Voice unchanged. Bridge kept exact.
+Next: separate operator deployment approval, targeted cold boots VM-OFF, conditional
+raised-wheel rehearsal. No automatic hardware/flash/reset/commit/push or V1 rollback.
+Voice remains deferred until HAND stable. Preserve V1/V2/raw artifacts.
+[Current closeout](../testing/B_LITE_HAND_V2_RESPONSIVENESS_CLOSEOUT.md). Older UNVERIFIED/17:00 statements are historical.
+
+**Operator update14December: demonstration deadline is17:00 Asia/Bangkok.**
+Recover HAND V2; rollback to V1 is NOT approved at this time. Next: one full-live
+Hand readback (zero cache reuse), then controlled cold boot of all3 boards with
+VM physically disconnected, fresh HAND ACK/calibration/Neutral/dead-man/link/
+source readiness. Only after baseline passes: one powered wheels-raised rehearsal.
+Use existing diagnostics; no repeated broad host campaign. Any concrete software
+fix remains targeted; any new firmware deployment needs separate approval.
+No Codex hardware/flash/reset/commit/push. Voice mic rehearsal still outstanding.
+Older16:00/immediate-rollback recommendations below are superseded.
+
+**14December V2 hardware blocker:** Hand identity UNVERIFIED; only saved write
+PASS plus partial readback/transport failure. Unsupported second PASS withdrawn.
+STM32 V2 verified,815 snapshots zero authorization/START; no new hard/Monitor fault.
+Mode ACK exists, late UART warning not uniquely attributed. No demonstrated source
+logic defect;5 separately compiled retained-Bridge/V2 host cases PASS, RF/boot
+coverage gap retained. No firmware changes/build. Next single full-live Hand read
++released-Neutral readiness; otherwise exact V1 rollback for16:00, separate operator
+approval. Bridge/PC unchanged; V1/all failed evidence preserved.
+[Review](../testing/B_LITE_HAND_INTERACTIVE_V2_HARDWARE_REVIEW.md),
+[commands](../testing/B_LITE_HAND_INTERACTIVE_V2_HARDWARE_RECOVERY_RUNBOOK.md).
+
+**14December HAND Interactive V2 — software/host/one paired build each PASS, NOT FLASHED.**
+Hand+STM32 opt-in, Bridge image unchanged. Continuous control through genuine
+Neutral, separate new motion intent; current fresh direction waits for stationary
+200ms, no500ms dwell/queue. Safety revoke/expiry still needs release/new press;
+90deg no held auto-repeat. Urgent first-press Neutral marker race fixed; physical
+~2s cause OPEN. Source/Monitor/PWM/Voice4/UDPv2/assist unchanged. New STM3236588/
+858589eb…ffdb0d +Hand771232/83bc0586…fe1425,64 coupled platform executions and
+focused core/classifier/cap/fault/Voice/V1 regressions PASS. Current hardware remains
+verified V1; new paired deployment needs separate approval. No hardware/commit/push.
+[Closeout](../testing/B_LITE_HAND_INTERACTIVE_V2_CLOSEOUT.md),
+[runbook/V1 rollback](../testing/B_LITE_HAND_INTERACTIVE_V2_RUNBOOK.md).
+
 **14December interactive HAND hardware checkpoint:** final36308 image deployed/
 readback PASS,19 fresh sessions F6/B8/L2/R3 without script/board restart per operator,
 dead-man release STOP confirmed on secured raised-wheel bench. STOP217–3831ms;

@@ -1,0 +1,63 @@
+{
+  "status": "PASS focused affected software gates; hardware pending",
+  "logs_sha256": {
+    "final_affected_gates.log": "670d78dc4ede74cff0caf27856be68b6301c79ebce99043eeec9b1faaed0e5f3",
+    "retained_v2_01.log": "bc46d6a6fdd37c84b1444ba7639a08d0b7b47fe31ef83c666003d7868f3e8fb5",
+    "voice_final.log": "f10a891ceb7f72fe744f42aa843f62b45daf091cdbdf5a0bc27bd3a8e9e718ca",
+    "press_marker_before.log": "a8807cb7db68079699351326564287f39d3ae06cf181e4bce1f8410ba69cc827"
+  },
+  "HAND_V2_core": {
+    "cases": 10,
+    "checks_each": 2723,
+    "normal_sanitizer": true,
+    "publisher_phases": 20
+  },
+  "actual_Hand_Bridge_STM32_UART_output": {
+    "cases": 16,
+    "profiles": [
+      0,
+      1
+    ],
+    "normal_sanitizer": true,
+    "executions": 64,
+    "fake_peripherals_only": true
+  },
+  "actual_classifier": {
+    "checks_each": 296,
+    "normal_sanitizer": true,
+    "modeled_Neutral_detection_ms": [
+      170,
+      171
+    ],
+    "not_measured_physical_latency": true
+  },
+  "actual_cap_fault_priority": {
+    "cases": 6,
+    "checks_each": 54166,
+    "normal_sanitizer": true
+  },
+  "Voice": {
+    "final_actual_platform_PC_UDPv2_tests": 33,
+    "interactive_PC_tests": 6,
+    "native_profile_normal_sanitizer_executions": 32,
+    "retained_startup_cases": 13,
+    "retained_startup_checks_each": 3031,
+    "unchanged_actual_Hand_Bridge_app_safety_tests": true
+  },
+  "V1_default_regression": {
+    "core_cases": 13,
+    "core_checks": 5328,
+    "Hand_interactive_checks": 688,
+    "backend_cases": 13,
+    "backend_checks": 2764,
+    "all_normal_sanitizer": true
+  },
+  "firmware_changed_from_V1": [
+    "firmware/common/icr/icr.h",
+    "firmware/common/icr/icr_lite.c",
+    "firmware/esp32_components/icr/CMakeLists.txt",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c"
+  ],
+  "V1_tag_archive_and_manifest_protected": true,
+  "development_failures_retained": "Early fixture compiler errors, timing/export-phase assumptions and corrected encoder half-range injection kept in original logs; urgent initial press marker race independently reproduced; no safety deadlines relaxed"
+}

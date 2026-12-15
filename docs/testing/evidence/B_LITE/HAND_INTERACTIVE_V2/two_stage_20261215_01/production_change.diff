@@ -1,0 +1,381 @@
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/before/firmware/esp32_bridge/main/app_b_lite.c	2026-12-15 04:31:44.590191960 +0700
++++ firmware/esp32_bridge/main/app_b_lite.c	2026-12-15 13:43:27.814834669 +0700
+@@ -10,6 +10,10 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+ #include "bridge_trace.h"
++#ifdef HAND_RF_TWO_STAGE
++#include "hand_rf.h"
++static hr_bridge_t hand_rf;
++#endif
+ #ifdef CONFIG_B_LITE_VOICE
+ static bool trace_arm(uint32_t now);
+ #include "voice_b_lite.h"
+@@ -40,6 +44,9 @@
+                     strcmp(console_line,"mode off")==0?0:-1;
+                 if(mode<0 || !vbl_mode(&voice,(uint8_t)mode,now))
+                     ESP_LOGW("voice","MODE request not queued; need fresh context/exact command");
++#ifdef HAND_RF_TWO_STAGE
++                else hr_bridge_invalidate(&hand_rf);
++#endif
+                 }
+             }
+             console_used=0;console_overflow=false;
+@@ -133,6 +140,9 @@
+ }
+ static void safe_stop(uint32_t reason,int detail)
+ {
++#ifdef HAND_RF_TWO_STAGE
++    hr_bridge_invalidate(&hand_rf);
++#endif
+     trace_capture(reason,detail); /* First event only: fixed RAM copy, no I/O. */
+ #ifdef CONFIG_B_LITE_VOICE
+     vbl_reset(&voice);
+@@ -142,6 +152,9 @@
+ }
+ static void fail(unsigned reason)
+ {
++#ifdef HAND_RF_TWO_STAGE
++    hr_bridge_invalidate(&hand_rf);
++#endif
+     if(!bridge.fault){trace_capture(BT_HARD_FAULT,(int)reason);fault_reason=reason;fault_at=ms();icr_bridge_fault(&bridge);}
+ }
+ static void discard_uart(void)
+@@ -190,6 +203,9 @@
+         uart_recovery.have_status=true;
+     }
+     icr_bridge_status(&bridge,p,now);
++#ifdef HAND_RF_TWO_STAGE
++    hr_bridge_context(&hand_rf,p->session);
++#endif
+ }
+ static bool released_report(const icr_packet_t *p,uint32_t arrived,uint32_t now)
+ {
+@@ -212,13 +228,20 @@
+     uint64_t id=0;bootloader_random_enable();
+     for(unsigned i=0;i<4 && !id;++i)esp_fill_random(&id,sizeof id);
+     bootloader_random_disable();if(!id)return;
+-    uint8_t peer[6];if(!rl_init(peer))return;
++    uint8_t peer[6];
++#ifdef HAND_RF_TWO_STAGE
++    if(!rl_use_latest())return;
++#endif
++    if(!rl_init(peer))return;
+     const uart_config_t c={.baud_rate=115200,.data_bits=UART_DATA_8_BITS,.parity=UART_PARITY_DISABLE,
+         .stop_bits=UART_STOP_BITS_1,.flow_ctrl=UART_HW_FLOWCTRL_DISABLE,.source_clk=UART_SCLK_DEFAULT};
+     if(uart_param_config(UART_NUM_2,&c)!=ESP_OK || uart_set_pin(UART_NUM_2,17,16,UART_PIN_NO_CHANGE,UART_PIN_NO_CHANGE)!=ESP_OK ||
+        uart_driver_install(UART_NUM_2,512,0,32,&events,0)!=ESP_OK)return;
+     if(uart_set_rx_timeout(UART_NUM_2,2)!=ESP_OK || uart_enable_intr_mask(UART_NUM_2,UART_INTR_FRAM_ERR)!=ESP_OK)return;
+     icr_bridge_init(&bridge,id);
++#ifdef HAND_RF_TWO_STAGE
++    hr_bridge_init(&hand_rf,id);
++#endif
+     /* Static one-slot diagnostic exporter. Failure only disables export, never
+      * changes transport admission, fault handling or motion behavior. */
+     bool trace_export_ok=bt_export_init();(void)trace_export_ok;
+@@ -231,7 +254,12 @@
+ #endif
+     ESP_LOGI("b_lite_bridge","B_LITE_BRIDGE wire3 boot=%016llx",(unsigned long long)id);
+     ESP_LOGI("bridge_trace","BT_READY export=%u version=%08lx words=%u",trace_export_ok?1u:0u,(unsigned long)BT_VERSION,(unsigned)BT_WORDS);
+-    uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),send_errors=0,notice_at=ms();
++    uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),notice_at=ms();
++#ifndef HAND_RF_TWO_STAGE
++    uint32_t send_errors=0;
++#else
++    bool previous_hand_mode=true;
++#endif
+     for(;;){
+         uint32_t now=ms();
+         if(uxQueueMessagesWaiting(events)>=32u)fail(1);
+@@ -264,6 +292,9 @@
+         trace_parser_used=(uint32_t)parser.used;trace_parser_last=parser.last_ms;
+         int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired,BT_UART_EXPIRE);
+         rl_poll(ms());rl_event_t event;
++#ifdef HAND_RF_TWO_STAGE
++        if(hr_bridge_expire(&hand_rf,ms()))safe_stop(BT_RF_SUSPEND,3);
++#else
+         /* The only outgoing RF transaction here is genuine STM32 STATUS,
+          * not Hand permission. A callback timeout retains its original TX
+          * owner/buffer and blocks further sends in rl_idle(), but does not
+@@ -277,9 +308,32 @@
+             if(voice.mode!=ICR_VOICE)
+ #endif
+             safe_stop(BT_RF_SUSPEND,1);}
++#endif
+         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
+             if(!event.tx){
+-                icr_packet_t p;int result=icr_decode_result(event.raw,event.length,&p);
++                icr_packet_t p;
++#ifdef HAND_RF_TWO_STAGE
++                hr_packet_t report;int result=hr_decode(event.raw,event.length,&report);
++                if(result>0){
++                    /* Never accept a delayed FIFO report at its arrival time. */
++                    if(report.type!=HR_STOP && (uint32_t)(ms()-event.at_ms)>ICR_QUEUE_MS){++bridge.rejected;continue;}
++#ifdef CONFIG_B_LITE_VOICE
++                    if(report.type!=HR_STOP && (voice.mode!=ICR_HAND || voice.queued || voice.awaiting)){++bridge.rejected;continue;}
++#endif
++                    unsigned accepted=hr_bridge_receive(&hand_rf,&report,ms(),&p);
++                    if(accepted==HR_STOP){
++                        safe_stop(p.source==ICR_HAND?BT_HAND_STOP:BT_RF_SUSPEND,3);
++                        if(p.source==ICR_HAND && !bridge.fault)bridge.stop.source=ICR_HAND;
++                        continue;
++                    }
++                    if(accepted!=HR_REPORT){++bridge.rejected;continue;}
++                    /* Genuine cached STATUS only; never fabricate central time. */
++                    if(!bridge.have_status || (uint32_t)(ms()-bridge.status_at)>=ICR_STATUS_MS){++bridge.rejected;continue;}
++                    p.beacon=bridge.status.beacon;
++                }
++#else
++                int result=icr_decode_result(event.raw,event.length,&p);
++#endif
+                 trace_rf_at=event.at_ms;trace_rf_age=ms()-event.at_ms;
+                 trace_rf_length=(uint32_t)event.length;trace_rf_result=result;
+                 if(result>0){
+@@ -298,11 +352,13 @@
+                 }else frame_error(result,BT_RF_DECODE);
+             }
+         }
++#ifndef HAND_RF_TWO_STAGE
+         if(g_rf_link_status.send_errors!=send_errors){send_errors=g_rf_link_status.send_errors;
+ #ifdef CONFIG_B_LITE_VOICE
+             if(voice.mode!=ICR_VOICE)
+ #endif
+             safe_stop(BT_RF_SUSPEND,2);}
++#endif
+         if(!rl_healthy())fail(5); /* Integrity remains sticky; availability RX/TX is separate. */
+ #ifdef CONFIG_B_LITE_VOICE
+         vbl_tick(&voice,ms());console_poll(ms());
+@@ -320,6 +376,16 @@
+                 p=(icr_packet_t){.type=ICR_HELLO,.source=ICR_BRIDGE,.bridge=id};hello_at=ms();send=true;
+             }else send=icr_bridge_take(&bridge,ms(),&p);
+             if(send){
++#ifdef HAND_RF_TWO_STAGE
++                if(p.type==ICR_COMMAND && p.source==ICR_HAND){
++                    /* Freeze proof BEFORE the final current-time source check.
++                     * No callback/queued packet may stamp it with a later proof.
++                     * Queue/wire time consumes this proof's160ms lifetime. */
++                    p.beacon=bridge.status.beacon;
++                    if(!bridge.have_status || (uint32_t)(ms()-bridge.status_at)>=ICR_STATUS_MS ||
++                       !hr_bridge_pending(&hand_rf,&p,ms())){++bridge.rejected;vTaskDelay(1);continue;}
++                }
++#endif
+                 uint8_t frame[ICR_FRAME_SIZE];size_t length=icr_frame(&p,frame);
+                 int written=length?uart_tx_chars(UART_NUM_2,(const char *)frame,(uint32_t)length):-1;
+                 if((p.type==ICR_STOP || p.type==ICR_LINK_FAULT) && bt_tx(&trace,ms(),p.type,p.source,written,length))
+@@ -341,12 +407,31 @@
+         }
+         /* STATUS is a clock/reboot proof, not motor permission. No bridge-ID
+          * binding, application RF hold, or fault-clear acknowledgement gate. */
++#ifdef HAND_RF_TWO_STAGE
++        bool hand_mode=true;
++#ifdef CONFIG_B_LITE_VOICE
++        hand_mode=voice.mode==ICR_HAND && !(voice.pending.type==ICR_MODE && (voice.queued || voice.awaiting));
++#endif
++        if(hand_mode!=previous_hand_mode){hr_bridge_invalidate(&hand_rf);bridge.have_pending=false;previous_hand_mode=hand_mode;}
++        /* Keep genuine session context reaching Hand in OFF/VOICE as before.
++         * A new central epoch revokes its local gesture hold; mode filtering
++         * above prevents any Hand command authority outside HAND. */
++        if(!bridge.fault && (!uart_recovery.active || uart_recovery.proof) &&
++           bridge.have_status && (uint32_t)(ms()-bridge.status_at)<ICR_STATUS_MS &&
++           (uint32_t)(ms()-rf_at)>=HR_PERIOD_MS){
++            hr_packet_t challenge;uint8_t raw[HR_BYTES];rf_at=ms();
++            if(hr_bridge_challenge(&hand_rf,&bridge.status,rf_at,&challenge) && hr_encode(&challenge,raw))
++                (void)rl_send_latest(raw,sizeof raw,ms());
++            if(hand_rf.exhausted)fail(7);
++        }
++#else
+         if(bridge.have_status && (uint32_t)(ms()-bridge.status_at)<ICR_TIMEOUT_MS &&
+            (uint32_t)(ms()-rf_at)>=ICR_STATUS_MS && rl_idle()){
+             uint8_t raw[ICR_RAW_SIZE];
+             if(icr_encode(&bridge.status,raw))(void)rl_send_raw(raw,sizeof raw,ms());
+             rf_at=ms();
+         }
++#endif
+         if(bridge.fault && !fault_reported && ((notice_sent && uart_wait_tx_done(UART_NUM_2,0)==ESP_OK) || (uint32_t)(ms()-fault_at)>=ICR_TIMEOUT_MS)){
+             fault_reported=true;ESP_LOGE("b_lite_bridge","FIRST_FAULT reason=%u at=%lu",fault_reason,(unsigned long)fault_at);
+         }
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/before/firmware/esp32_hand/main/app_icr.c	2026-12-12 17:24:37.970119747 +0700
++++ firmware/esp32_hand/main/app_icr.c	2026-12-15 13:41:19.916806672 +0700
+@@ -11,6 +11,9 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+ #include "freertos/queue.h"
++#ifdef HAND_RF_TWO_STAGE
++#include "hand_rf.h"
++#endif
+ #if !CONFIG_ICR_ENABLED || !CONFIG_HAND_MPU6050_ENABLED || !CONFIG_HAND_GESTURE_ENABLED || !CONFIG_HAND_GESTURE_MAPPING_VERIFIED
+ #error ICR_requires_verified_physical_input
+ #endif
+@@ -37,10 +40,55 @@
+     const gpio_config_t c={.pin_bit_mask=UINT64_C(1)<<GPIO_NUM_27,.mode=GPIO_MODE_INPUT,
+         .pull_up_en=GPIO_PULLUP_ENABLE,.pull_down_en=GPIO_PULLDOWN_DISABLE,.intr_type=GPIO_INTR_DISABLE};
+     uint8_t peer[6];
+-    if(gpio_config(&c)!=ESP_OK || !rl_init(peer)) return;
++    if(gpio_config(&c)!=ESP_OK) return;
++#ifdef HAND_RF_TWO_STAGE
++    if(!rl_use_latest())return;
++#endif
++    if(!rl_init(peer))return;
+     icr_hand_init(&hand,id);
+     diag_queue=xQueueCreateStatic(1,sizeof(hc_icr_diag_t),diag_storage,&diag_control);
+     mpu6050_bringup_start();
++#ifdef HAND_RF_TWO_STAGE
++    hr_hand_t rf={0};uint32_t publish_at=ms()-ICR_PERIOD_MS;
++    ESP_LOGI("icr_hand","HAND RF4 two-stage boot=%016llx",(unsigned long long)id);
++    for(;;){
++        rl_poll(ms());rl_event_t event;
++        for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
++            hr_packet_t p;
++            if(!event.tx && (uint32_t)(ms()-event.at_ms)<=ICR_QUEUE_MS && hr_decode(event.raw,event.length,&p)>0)
++                (void)hr_hand_challenge(&rf,&hand,&p,event.at_ms);
++        }
++        hc_snapshot_t s={0};bool available=mpu6050_control_read(&s);uint32_t now=ms();
++        /* Calibrated transitional samples are fresh source data, but never a
++         * directional permit. Preserve V2's restrictive pause/Neutral recovery. */
++        bool sensor=available && (s.ready || s.transitioning) && s.have_sample &&
++            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS;
++        bool valid=s.ready && sensor && s.state>=HG_NEUTRAL && s.state<=HG_RIGHT;
++        uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
++        bool high=gpio_get_level(GPIO_NUM_27)!=0;
++        bool link=rl_healthy() && hr_hand_fresh(&rf,now);
++        if(!link)icr_hand_input(&hand,high,false,false,0,now,now);
++        else icr_hand_input(&hand,high,valid,sensor && s.transitioning,command,s.acquired_ms,now);
++        /* STOP may preempt a fixed slot once; all repeated/current reports use
++         *20ms slots. Do not consume a press-in-Neutral publication before a
++         * genuinely post-challenge sample is available. */
++        if(rl_healthy() && rf.have && (hand.stop_pending ||
++#if ICR_HAND_INTERACTIVE_V2
++            hand.restrict_pending ||
++#endif
++            (uint32_t)(now-publish_at)>=ICR_PERIOD_MS)){
++            if(hand.stop_pending || (sensor && hr_hand_sample(&rf,s.acquired_ms,now))){
++                icr_packet_t p;hr_packet_t report;uint8_t raw[HR_BYTES];publish_at=now;
++                if(icr_hand_take(&hand,now,s.acquired_ms,valid,&p)){
++                    p.hand=id;
++                    if(hr_hand_report(&rf,&p,s.acquired_ms,ms(),sensor,&report) && hr_encode(&report,raw))
++                        (void)rl_send_latest(raw,sizeof raw,ms());
++                }
++            }
++        }
++        publish_diag(high,ms(),!link);g_icr_hand=hand;vTaskDelay(1);
++    }
++#else
+     ESP_LOGI("icr_hand","%s boot=%016llx",ICR_LITE?"B_LITE_HAND wire3":"ICR_B1_HAND output inhibited;",(unsigned long long)id);
+     uint32_t rf_suspensions=0;
+     for(;;) {
+@@ -71,4 +119,5 @@
+             (void)rl_send_raw(raw,sizeof raw,ms());
+         publish_diag(high,ms(),false);g_icr_hand=hand;vTaskDelay(1);
+     }
++#endif
+ }
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/before/firmware/esp32_components/icr/CMakeLists.txt	2026-12-14 12:10:39.602080904 +0700
++++ firmware/esp32_components/icr/CMakeLists.txt	2026-12-15 13:29:48.393316585 +0700
+@@ -1,7 +1,8 @@
+ set(ICR "${CMAKE_CURRENT_LIST_DIR}/../../common/icr")
+-idf_component_register(SRCS "${ICR}/icr.c" "${ICR}/icr_lite.c" INCLUDE_DIRS "${ICR}" "../../common/input" REQUIRES protocol)
++idf_component_register(SRCS "${ICR}/icr.c" "${ICR}/icr_lite.c" "${ICR}/hand_rf.c" INCLUDE_DIRS "${ICR}" "../../common/input" REQUIRES protocol)
+ if(CONFIG_ICR_LITE)
+     target_compile_definitions(${COMPONENT_LIB} PUBLIC ICR_LITE=1)
++    target_compile_definitions(${COMPONENT_LIB} PUBLIC HAND_RF_TWO_STAGE=1)
+ endif()
+ if(ICR_HAND_INTERACTIVE_V2)
+     target_compile_definitions(${COMPONENT_LIB} PUBLIC ICR_HAND_INTERACTIVE_V2=1)
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/before/firmware/esp32_components/espnow_link/espnow_link.c	2026-12-13 20:19:28.652155066 +0700
++++ firmware/esp32_components/espnow_link/espnow_link.c	2026-12-15 13:47:41.257257322 +0700
+@@ -39,6 +39,12 @@
+ static uint32_t cb_submit_ms;
+ static uint32_t last_poll_ms;
+ static bool polled;
++#ifdef CONFIG_ICR_ENABLED
++static bool latest;
++static uint32_t latest_ok,latest_fail;
++bool rl_use_latest(void)
++{if(queue!=NULL)return false;latest=true;return true;}
++#endif
+ static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
+ static void push(const rl_event_t *e)
+ {
+@@ -73,6 +79,17 @@
+ }
+ static void sent_cb(const uint8_t *mac, esp_now_send_status_t result)
+ {
++#ifdef CONFIG_ICR_ENABLED
++    if(latest){
++        /* No packet/ticket association exists in this policy. Late/duplicate
++         * notifications cannot release a slot, renew proof or change input. */
++        portENTER_CRITICAL(&mux);
++        ++callback_diag.count;callback_diag.at_ms=ms();callback_diag.result=(int32_t)result;
++        if(mac==NULL || memcmp(mac,peer,6)!=0){bad_callback=true;++callback_diag.bad;}
++        else if(result==ESP_NOW_SEND_SUCCESS)++latest_ok;else ++latest_fail;
++        portEXIT_CRITICAL(&mux);return;
++    }
++#endif
+     rl_event_t e={.tx=true,.success=result==ESP_NOW_SEND_SUCCESS,.at_ms=ms()};
+     portENTER_CRITICAL(&mux);
+     if (!waiting || mac==NULL || memcmp(mac,peer,6)!=0) {
+@@ -175,7 +192,16 @@
+ #endif
+     status.diagnostic.callback=callback_diag;
+     bool callback_waiting=waiting;
++#ifdef CONFIG_ICR_ENABLED
++    if(latest){status.mac_ok=latest_ok;status.mac_fail=latest_fail;}
++#endif
+     portEXIT_CRITICAL(&mux);
++#ifdef CONFIG_ICR_ENABLED
++    if(latest){
++        if(lost)status.fault=true;
++        g_rf_link_status=status;return;
++    }
++#endif
+     uint32_t timeouts=tx.timeouts;
+ #ifdef CONFIG_ICR_ENABLED
+     /* ICR has no per-report Grant deadline. A matching callback received
+@@ -233,6 +259,9 @@
+ }
+ static bool send_packet(const proto_packet_t *p,rl_owner_t owner,uint32_t now)
+ {
++#ifdef CONFIG_ICR_ENABLED
++    if(latest)return false;
++#endif
+     uint8_t raw[PROTO_RAW_MAX]; size_t n;
+     rl_poll(now);
+     if (!rl_idle() || proto_raw_encode(p,raw,sizeof raw,&n)!=PROTO_OK || !rl_tx_start(&tx,raw,n,now)) return false;
+@@ -252,8 +281,24 @@
+     g_rf_link_status=status; return !status.fault;
+ }
+ #ifdef CONFIG_ICR_ENABLED
++bool rl_send_latest(const uint8_t *raw,size_t n,uint32_t now)
++{
++    rl_poll(now);
++    if(!latest || !raw || n!=RL_RAW_MAX || !rl_healthy())return false;
++    /* SDK5.4.1 esp_now.h: caller buffer need not survive API return. There is
++     * no application TX queue/retained directional buffer or callback owner.
++     * SDK NO_MEM drops this publication; next fixed slot samples current input.
++     * It never retries this packet or renews application source freshness. */
++    ++status.sends;esp_err_t result=esp_now_send(peer,raw,n);
++    if(result!=ESP_OK){
++        ++status.send_errors;
++        if(result!=ESP_ERR_ESPNOW_NO_MEM){status.fault=true;}
++    }
++    rl_poll(ms());return result==ESP_OK && !status.fault;
++}
+ bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
+ {
++    if(latest)return false;
+     rl_poll(now);
+     if(!raw || n!=RL_RAW_MAX || !rl_idle() || !rl_tx_start(&tx,raw,n,now)) return false;
+     uint32_t submit=ms();
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/before/firmware/esp32_components/espnow_link/include/espnow_link.h	2026-12-11 13:56:35.496245328 +0700
++++ firmware/esp32_components/espnow_link/include/espnow_link.h	2026-12-15 13:30:34.777514830 +0700
+@@ -8,6 +8,10 @@
+ #ifdef CONFIG_ICR_ENABLED
+ #define RL_RAW_MAX 46u
+ bool rl_send_raw(const uint8_t *raw,size_t length,uint32_t now);
++/* Select once BEFORE rl_init. Fixed-rate latest-state applications only:
++ * callbacks are aggregate diagnostics, never transaction completions. */
++bool rl_use_latest(void);
++bool rl_send_latest(const uint8_t *raw,size_t length,uint32_t now);
+ #else
+ #define RL_RAW_MAX PROTO_RAW_MAX
+ #endif

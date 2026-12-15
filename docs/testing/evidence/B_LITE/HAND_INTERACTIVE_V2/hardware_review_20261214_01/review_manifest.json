@@ -1,0 +1,88 @@
+{
+  "status": "HARDWARE ZERO-AUTHORIZATION FAILURE; HAND IDENTITY UNVERIFIED; NO NEW FIX IMAGE",
+  "current_V2_manifest": {
+    "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/software_20261214_01/final_manifest.json",
+    "sha256": "7cc4e4152c47f3b81d69fe6c4901a12991093e7736bfd098112030284a51b3ac"
+  },
+  "current_STM32": {
+    "identity": "36588/858589ebef985d290510c9c7be19abeb829fe9381bac1c466689f1bde7ffdb0d",
+    "readback": "PASS"
+  },
+  "intended_Hand_V2": {
+    "bytes": 771232,
+    "sha256": "83bc0586e6bab4e8704c50142abbe3184322c05b9b551c5d9d111d0c4bfe1425",
+    "prior_write": "PASS",
+    "full_current_readback": "UNVERIFIED"
+  },
+  "new_firmware_images": [],
+  "production_source_changes": false,
+  "target_builds": 0,
+  "Bridge_Hand_STM32_PC_safety_changes": false,
+  "rollback_manifest": {
+    "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/final_manifest.json",
+    "sha256": "10184aef72bd10e4f66e169f9d381fa167171dfdd9de0248f49cd02ca10ac8f9"
+  },
+  "rollback_Hand": [
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.elf",
+      "bytes": 7868492,
+      "sha256": "682ffe45c446d30c3bc8a968381b1cb27d494d5996998d0f07e8a587a6002058"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 770784,
+      "sha256": "de743027cc15e32ae51e738a38a8ddfbed1ac6405e46f2664eb2c43f55e62761"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/wheelchair_hand_m4_2a.map",
+      "bytes": 7549433,
+      "sha256": "94562795cc0e006507344273bb5d3ca57b9bb543f81de975336e7120a99afd6c"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/sdkconfig",
+      "bytes": 63527,
+      "sha256": "8c8d7e75432cbef7eb90028720f9598381e41fa079fe921d024eb648c8cc2519"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/config__sdkconfig.h",
+      "bytes": 40141,
+      "sha256": "80fc152c3e85a713a60dbefe9b0f1a32a90a368667214bf8fd719c59679475e9"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/flasher_args.json",
+      "bytes": 937,
+      "sha256": "7c0a84fea2aa7021325764087bd7bc6490c1edf39388f68d1440c5292b72c1bf"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "b882f1e3dc37e41f8fd9b9d6fb10daf93ee748d36dab4c7c1b0581c30d1d9bdc"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/HAND_MOUNT_V2/software_20261213_01/hand/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "rollback_STM32": [
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf",
+      "bytes": 1417804,
+      "sha256": "5ad259cf271fe5b2d98d63823d13e0bf0cc6b247aebeda49da22a1017962efe3"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 36308,
+      "sha256": "20640400518ec36a87b76fa3944b1218dc963358ef16aba52cee612309640607"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/interactive_demo_20261214_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.map",
+      "bytes": 460040,
+      "sha256": "496971f2f16db5f09c392e7ac83dc82daa927555dd97c33f78db9b7377796a30"
+    }
+  ],
+  "rollback_tag": "demo-hand-interactive-v1",
+  "rollback_commit": "31c3c96371dd50e0e099d04f2bbbbb7df6796c57",
+  "runbook": "docs/testing/B_LITE_HAND_INTERACTIVE_V2_HARDWARE_RECOVERY_RUNBOOK.md",
+  "deployment_requires_operator_approval": true
+}

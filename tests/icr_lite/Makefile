@@ -24,10 +24,10 @@ HAND_SRC = $(CORE) $(APP)/components/hand_gesture/hand_gesture.c $(APP)/componen
 	$(MAKE) -j1 -C ../icr_bridge build/stubs
 ../icr_hand/build/stubs:
 	$(MAKE) -j1 -C ../icr_hand build/stubs
-build/bridge: test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/app_b_lite.c | ../icr_bridge/build/stubs
-	$(CC) $(FLAGS) $(APP_INC) test_bridge_app.c $(CORE) -o $@
-build/bridge_san: test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/app_b_lite.c | ../icr_bridge/build/stubs
-	$(CC) $(FLAGS) $(SAN) $(APP_INC) test_bridge_app.c $(CORE) -o $@
+build/bridge: test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/app_b_lite.c ../../firmware/esp32_bridge/main/bridge_trace.c | ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(APP_INC) test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/bridge_trace.c -o $@
+build/bridge_san: test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/app_b_lite.c ../../firmware/esp32_bridge/main/bridge_trace.c | ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(SAN) $(APP_INC) test_bridge_app.c $(CORE) ../../firmware/esp32_bridge/main/bridge_trace.c -o $@
 BRIDGE_RECOVERY_CASES = stable unbound suspend_missing suspend_no_session uart_corrupt rf_link uart_event uart_parity uart_break uart_data_break uart_repeated uart_persistent uart_no_neutral uart_stale_status uart_old_beacon uart_delayed_stop event_queue fifo buffer_full unknown_event rx_query rx_read rx_residence tx_short flush_fail flush_fail_late hard_then_line soft_then_hard line_and_fifo first_cause recovery_held recovery_repeated recovery_persistent recovery_silence recovery_stop_lost
 .PHONY: bridge_recovery bridge_recovery_sanitize
 bridge_recovery: build/bridge
@@ -184,3 +184,55 @@ session_native: build/session_native_0 build/session_native_1
 	for p in 0 1; do for c in arm run results wrap loss uart replay future; do ./build/session_native_$$p $$c || exit 1; done; done
 session_sanitize: build/session_san_0 build/session_san_1
 	for p in 0 1; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/session_san_$$p $$c || exit 1; done; done
+
+# Explicit paired V2 candidate; V1/default regression remains independently selectable.
+HAND_V2_FLAGS = -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000
+HAND_V2_PLATFORM = test_hand_v2_platform.c $(filter-out test_platform.c,$(PLATFORM))
+HAND_V2_CASES = natural waiting_neutral waiting_release waiting_change waiting_loss ambiguous direct loss mode stop reset expiry expiry_neutral turn monitor encoder settle waiting_fault service_gap
+build/hand_v2: test_hand_v2.c test_lite.c $(CORE) $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(INC) test_hand_v2.c $(CORE) -o $@
+build/hand_v2_san: test_hand_v2.c test_lite.c $(CORE) $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) $(INC) test_hand_v2.c $(CORE) -o $@
+build/hand_v2_platform_%: $(HAND_V2_PLATFORM) ../icr_motion/test_platform.c $(COMMON)/icr/icr.h
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(HAND_V2_PLATFORM) -lm -o $@
+build/hand_v2_platform_san_%: $(HAND_V2_PLATFORM) ../icr_motion/test_platform.c $(COMMON)/icr/icr.h
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(M_INC) $(HAND_V2_PLATFORM) -lm -o $@
+.PHONY: hand_v2 hand_v2_sanitize hand_v2_platform hand_v2_platform_sanitize
+hand_v2: build/hand_v2
+	./build/hand_v2
+hand_v2_sanitize: build/hand_v2_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_san
+hand_v2_platform: build/hand_v2_platform_0 build/hand_v2_platform_1
+	for p in 0 1; do for c in $(HAND_V2_CASES); do ./build/hand_v2_platform_$$p $$c || exit 1; done; done
+hand_v2_platform_sanitize: build/hand_v2_platform_san_0 build/hand_v2_platform_san_1
+	for p in 0 1; do for c in $(HAND_V2_CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_platform_san_$$p $$c || exit 1; done; done
+
+build/hand_v2_gesture: test_hand_v2_gesture.c test_lite.c $(HAND_SRC) $(COMMON)/icr/icr.h | build ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(APP_INC) test_hand_v2_gesture.c $(HAND_SRC) -lm -o $@
+build/hand_v2_gesture_san: test_hand_v2_gesture.c test_lite.c $(HAND_SRC) $(COMMON)/icr/icr.h | build ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) $(APP_INC) test_hand_v2_gesture.c $(HAND_SRC) -lm -o $@
+.PHONY: hand_v2_gesture hand_v2_gesture_sanitize
+hand_v2_gesture: build/hand_v2_gesture
+	./build/hand_v2_gesture
+hand_v2_gesture_sanitize: build/hand_v2_gesture_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_gesture_san
+
+build/hand_v2_faults: test_hand_v2_faults.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(M_INC) test_hand_v2_faults.c $(CORE) $(MOTION) -lm -o $@
+build/hand_v2_faults_san: test_hand_v2_faults.c ../icr_motion/test_motion.c $(CORE) $(MOTION) $(COMMON)/icr/icr.h | build
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) $(M_INC) test_hand_v2_faults.c $(CORE) $(MOTION) -lm -o $@
+.PHONY: hand_v2_faults hand_v2_faults_sanitize
+hand_v2_faults: build/hand_v2_faults
+	./build/hand_v2_faults
+hand_v2_faults_sanitize: build/hand_v2_faults_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_faults_san
+
+build/hand_responsive: test_hand_responsiveness.c test_lite.c $(HAND_SRC) $(COMMON)/icr/icr.h | build ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(APP_INC) test_hand_responsiveness.c $(HAND_SRC) -lm -o $@
+build/hand_responsive_san: test_hand_responsiveness.c test_lite.c $(HAND_SRC) $(COMMON)/icr/icr.h | build ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) $(APP_INC) test_hand_responsiveness.c $(HAND_SRC) -lm -o $@
+.PHONY: hand_responsive hand_responsive_sanitize
+hand_responsive: build/hand_responsive
+	./build/hand_responsive
+hand_responsive_sanitize: build/hand_responsive_san
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_responsive_san

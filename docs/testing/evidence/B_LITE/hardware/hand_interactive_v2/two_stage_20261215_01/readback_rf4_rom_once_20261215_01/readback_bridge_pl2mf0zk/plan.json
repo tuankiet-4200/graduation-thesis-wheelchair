@@ -1,0 +1,797 @@
+{
+  "manifest": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/final_manifest.json",
+  "manifest_sha256": "6316f535774e1f1ecbc0b3f8bf7bb224aed077706714f4eba744867434254025",
+  "source": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o",
+  "source_result_sha256": "cd8b176d40a747863521c7bef06f4c97042f9f7aac07575224ab795aa4b74f7b",
+  "source_metadata_sha256": "f26fb05bb91b4ba03c804124e71899eee894acc5eecf703aaec837c5e115873f",
+  "write_status": "PASS: prior exit0/all3 hashes/address+length verified",
+  "write_log_sha256": "78698f62b7c4aada8425920382c80814007ddcfe691ea7fd05533d3f921bb293",
+  "MAC": "38:3e:51:cb:11:dc",
+  "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+  "esptool_version": "4.13.0",
+  "baud": 38400,
+  "before": "one default_reset ROM connection explicitly authorized",
+  "after": "close only; leave RAM stub running",
+  "connect_attempts": 1,
+  "regions": [
+    {
+      "address": 4096,
+      "artifact": {
+        "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_faultfix_20261215_01/bridge/artifacts/bootloader__bootloader.bin",
+        "bytes": 25984,
+        "sha256": "ac6262693c0dbdc8c9bfe7667b0f7ebd210d3ed001ab55906f74ba6a55ec2879"
+      },
+      "expected_sha256": "ac6262693c0dbdc8c9bfe7667b0f7ebd210d3ed001ab55906f74ba6a55ec2879",
+      "header_changed_offsets": []
+    },
+    {
+      "address": 32768,
+      "artifact": {
+        "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_faultfix_20261215_01/bridge/artifacts/partition_table__partition-table.bin",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      },
+      "expected_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "header_changed_offsets": []
+    },
+    {
+      "address": 65536,
+      "artifact": {
+        "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_faultfix_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+        "bytes": 811344,
+        "sha256": "d17b297147e03b3f443e7e9ecb009b12225634109a205a5d295e113c61f4e1a3"
+      },
+      "expected_sha256": "d17b297147e03b3f443e7e9ecb009b12225634109a205a5d295e113c61f4e1a3",
+      "header_changed_offsets": []
+    }
+  ],
+  "reused_chunks": [
+    {
+      "address": 4096,
+      "bytes": 25984,
+      "sha256": "ac6262693c0dbdc8c9bfe7667b0f7ebd210d3ed001ab55906f74ba6a55ec2879",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x1000_chunk_00000000.bin",
+      "source_command": 2,
+      "region": 4096
+    },
+    {
+      "address": 65536,
+      "bytes": 32768,
+      "sha256": "0c28ab0ea6a1c9387a9abe73653119fb274faf4f385516ccba7263d8d31fa8cb",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00000000.bin",
+      "source_command": 3,
+      "region": 65536
+    },
+    {
+      "address": 98304,
+      "bytes": 32768,
+      "sha256": "34485d9de7f8253eb652be0e9aecfc988b63aee714acf3b263b0e0ecec959cb3",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00008000.bin",
+      "source_command": 4,
+      "region": 65536
+    },
+    {
+      "address": 131072,
+      "bytes": 32768,
+      "sha256": "24f9a72643d4cff269d9c91caee11fc21bf7a9171aa4ce2ccd05bb38ea3ec931",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00010000.bin",
+      "source_command": 5,
+      "region": 65536
+    },
+    {
+      "address": 163840,
+      "bytes": 32768,
+      "sha256": "140150dd4f2fa7df24091f32c437024b49e41b138db8484a79bbaf7f4ba1e58b",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00018000.bin",
+      "source_command": 6,
+      "region": 65536
+    },
+    {
+      "address": 196608,
+      "bytes": 32768,
+      "sha256": "67ca5040580e99207e26bb4af27305b24e5f35713ce805f29464918082dfee45",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00020000.bin",
+      "source_command": 7,
+      "region": 65536
+    },
+    {
+      "address": 229376,
+      "bytes": 32768,
+      "sha256": "08442316401e5b4403b7be6503f00dfb2180b6243c728238108a6730f8f2e8f9",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00028000.bin",
+      "source_command": 8,
+      "region": 65536
+    },
+    {
+      "address": 262144,
+      "bytes": 32768,
+      "sha256": "c16369cc66788e67e3e253b1c12e6af0efd27d2d43225092563638da7b04aa52",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00030000.bin",
+      "source_command": 9,
+      "region": 65536
+    },
+    {
+      "address": 294912,
+      "bytes": 32768,
+      "sha256": "f0508a1713e393d9015b613719d8621fdb21949bbc4cd83e97ad30f41bc57454",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00038000.bin",
+      "source_command": 10,
+      "region": 65536
+    },
+    {
+      "address": 327680,
+      "bytes": 32768,
+      "sha256": "82abb14552530f16e58b6b2dd49655006ce61655b400e0a0403ba5a54e967ae9",
+      "source_file": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_bridge/flash_bridge_6ukaxa1o/bridge_0x10000_chunk_00040000.bin",
+      "source_command": 11,
+      "region": 65536
+    }
+  ],
+  "excluded_reads": [
+    {
+      "address": 360448,
+      "requested_bytes": 32768,
+      "log": "bridge_12.txt",
+      "exit_code": 2,
+      "reason": "Entire failed read excluded; no salvaging/trimming partial bytes"
+    }
+  ],
+  "missing": [
+    {
+      "address": 32768,
+      "bytes": 3072,
+      "region": 32768
+    },
+    {
+      "address": 360448,
+      "bytes": 516432,
+      "region": 65536
+    }
+  ],
+  "requests": [
+    {
+      "address": 32768,
+      "bytes": 3072,
+      "region": 32768
+    },
+    {
+      "address": 360448,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 364544,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 368640,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 372736,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 376832,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 380928,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 385024,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 389120,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 393216,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 397312,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 401408,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 405504,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 409600,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 413696,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 417792,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 421888,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 425984,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 430080,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 434176,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 438272,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 442368,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 446464,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 450560,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 454656,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 458752,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 462848,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 466944,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 471040,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 475136,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 479232,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 483328,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 487424,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 491520,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 495616,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 499712,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 503808,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 507904,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 512000,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 516096,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 520192,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 524288,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 528384,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 532480,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 536576,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 540672,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 544768,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 548864,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 552960,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 557056,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 561152,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 565248,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 569344,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 573440,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 577536,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 581632,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 585728,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 589824,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 593920,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 598016,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 602112,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 606208,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 610304,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 614400,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 618496,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 622592,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 626688,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 630784,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 634880,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 638976,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 643072,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 647168,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 651264,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 655360,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 659456,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 663552,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 667648,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 671744,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 675840,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 679936,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 684032,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 688128,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 692224,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 696320,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 700416,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 704512,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 708608,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 712704,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 716800,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 720896,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 724992,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 729088,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 733184,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 737280,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 741376,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 745472,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 749568,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 753664,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 757760,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 761856,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 765952,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 770048,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 774144,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 778240,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 782336,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 786432,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 790528,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 794624,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 798720,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 802816,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 806912,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 811008,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 815104,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 819200,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 823296,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 827392,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 831488,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 835584,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 839680,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 843776,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 847872,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 851968,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 856064,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 860160,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 864256,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 868352,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 872448,
+      "bytes": 4096,
+      "region": 65536
+    },
+    {
+      "address": 876544,
+      "bytes": 336,
+      "region": 65536
+    }
+  ],
+  "scope": "Existing complete chunks reused after byte comparison. Historical prefix + present missing reads; assumes no intervening flash writes. Not an all-live readback or runtime acceptance.",
+  "timeout_s": 600,
+  "wire_payload_s": 135.2875,
+  "VM": "PHYSICALLY DISCONNECTED: operator confirmation"
+}

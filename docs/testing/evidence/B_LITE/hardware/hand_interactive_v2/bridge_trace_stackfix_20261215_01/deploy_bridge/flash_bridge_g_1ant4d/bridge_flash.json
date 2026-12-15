@@ -1,0 +1,24 @@
+[
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "source \"$1/export.sh\" >/dev/null && shift && exec python -m esptool \"$@\"",
+      "b2-policy-operator",
+      "/home/kietnt/esp/esp-idf",
+      "--chip",
+      "esp32",
+      "--port",
+      "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+      "--baud",
+      "38400",
+      "read_mac"
+    ],
+    "at_utc": "2026-12-14T20:40:16.175817+00:00",
+    "elapsed_s": 6.09247848799896,
+    "timeout_s": 300,
+    "exit_code": 2,
+    "log": "bridge_0.txt",
+    "sha256": "ac8e36c6fbe83ce7edff6bb78fdf0b02e3bb7059525e38e238f91ff58923ba4d"
+  }
+]

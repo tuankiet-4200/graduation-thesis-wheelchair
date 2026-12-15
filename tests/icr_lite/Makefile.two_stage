@@ -1,0 +1,34 @@
+O=../../docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01
+include Makefile.bridge_trace
+HR=$(COMMON)/icr/hand_rf.c
+NEWFLAGS=$(FLAGS) $(HAND_V2_FLAGS) -DHAND_RF_TWO_STAGE=1
+$(O)/lease: test_hand_rf.c $(HR) $(CORE)
+	$(CC) $(NEWFLAGS) $(INC) $^ -o $@
+$(O)/lease_san: test_hand_rf.c $(HR) $(CORE)
+	$(CC) $(NEWFLAGS) $(SAN) $(INC) $^ -o $@
+.PHONY: lease_tests
+lease_tests: $(O)/lease $(O)/lease_san
+	$(O)/lease
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/lease_san
+$(O)/hand_app: test_hand_rf_app.c $(HR) $(CORE)
+	$(CC) $(NEWFLAGS) $(APP_INC) $^ -o $@
+$(O)/hand_app_san: test_hand_rf_app.c $(HR) $(CORE)
+	$(CC) $(NEWFLAGS) $(SAN) $(APP_INC) $^ -o $@
+.PHONY: hand_tests
+hand_tests: $(O)/hand_app $(O)/hand_app_san
+	for b in hand_app hand_app_san; do for c in normal callbacks pressure loss lost_stop challenge_loss duplicate reorder sample_before reset transition long; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+BR2=test_bridge_two_stage.c $(HR) $(CORE) $(T) $(V_SRC)
+$(O)/bridge_app: $(BR2) test_bridge_app.c
+	$(CC) $(NEWFLAGS) -DCONFIG_B_LITE_VOICE=1 $(APP_INC) -I$(V_JSON) $(BR2) -Wl,--wrap=read -Wl,--wrap=fcntl -o $@
+$(O)/bridge_app_san: $(BR2) test_bridge_app.c
+	$(CC) $(NEWFLAGS) $(SAN) -DCONFIG_B_LITE_VOICE=1 $(APP_INC) -I$(V_JSON) $(BR2) -Wl,--wrap=read -Wl,--wrap=fcntl -o $@
+.PHONY: bridge_tests
+bridge_tests: $(O)/bridge_app $(O)/bridge_app_san
+	for b in bridge_app bridge_app_san; do for c in normal callbacks rf_pressure loss lost_stop uart_loss uart_queue queued_rf stale_session replay release stop mode_voice mode_voice_held fault_recover; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+$(O)/voice: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(NEWFLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+$(O)/voice_san: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(NEWFLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+.PHONY: voice_tests
+voice_tests: $(O)/voice $(O)/voice_san
+	for b in voice voice_san; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done

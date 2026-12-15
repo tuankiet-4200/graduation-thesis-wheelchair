@@ -8,6 +8,14 @@ typedef struct {
     icr_packet_t last_packet;
     const char *build;
     uint32_t parse_reason, parse_ms; /* Positive ICR_PARSE_* magnitude; observation only. */
+#if ICR_HAND_INTERACTIVE_V2
+    icr_packet_t last_hand;
+    uint32_t last_hand_ms, stop_source, stop_at, service_gap, service_gap_max;
+    uint32_t rx_pending_max, rx_oldest_age_max, rx_slice_ms_max;
+    uint32_t rx_tail_batches, rx_tail_bytes, rx_left_max;
+    uint32_t rx_incident_depth, rx_incident_byte_at, rx_incident_at;
+    uint32_t feedback_ms_max, publish_ms_max;
+#endif
 } icr_stm32_status_t;
 extern volatile icr_stm32_status_t g_icr_stm32;
 void icr_stm32_init(UART_HandleTypeDef *uart);

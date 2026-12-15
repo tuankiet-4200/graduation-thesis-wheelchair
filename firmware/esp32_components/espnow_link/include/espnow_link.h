@@ -8,6 +8,10 @@
 #ifdef CONFIG_ICR_ENABLED
 #define RL_RAW_MAX 46u
 bool rl_send_raw(const uint8_t *raw,size_t length,uint32_t now);
+/* Select once BEFORE rl_init. Fixed-rate latest-state applications only:
+ * callbacks are aggregate diagnostics, never transaction completions. */
+bool rl_use_latest(void);
+bool rl_send_latest(const uint8_t *raw,size_t length,uint32_t now);
 #else
 #define RL_RAW_MAX PROTO_RAW_MAX
 #endif

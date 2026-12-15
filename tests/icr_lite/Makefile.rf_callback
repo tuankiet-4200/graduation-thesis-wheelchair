@@ -1,0 +1,17 @@
+O=../../docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rf_callback_recovery_20261215_01
+include Makefile.bridge_trace
+RF_CONTRACT=test_bridge_rf_freshness.c $(CORE) $(T) $(RF)/rf_tx.c
+$(O)/rf_contract: $(RF_CONTRACT) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(APP_INC) $(RF_CONTRACT) -o $@
+$(O)/rf_contract_san: $(RF_CONTRACT) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(SAN) $(APP_INC) $(RF_CONTRACT) -o $@
+$(O)/session: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+$(O)/session_san: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+.PHONY: callback_test
+callback_test: $(O)/rf_contract $(O)/rf_contract_san $(O)/trace $(O)/trace_san $(O)/trace_voice $(O)/trace_voice_san $(O)/session $(O)/session_san
+	for b in rf_contract rf_contract_san; do for c in delayed missing consecutive loss stale_session stale_proof release stop rearm send_error; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+	for b in trace trace_san; do for c in neutral suspend recovered send_error line uart_crc partial rf_crc hand_stop; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+	for b in trace_voice trace_voice_san; do for c in neutral suspend recovered send_error line uart_crc partial rf_crc hand_stop voice_stop; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+	for b in session session_san; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done

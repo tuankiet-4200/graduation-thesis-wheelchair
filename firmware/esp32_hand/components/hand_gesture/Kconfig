@@ -19,6 +19,10 @@ config HAND_GESTURE_DWELL_MS
     int "Stable candidate dwell (ms)"
     range 100 500
     default 120
+config HAND_GESTURE_NEUTRAL_DWELL_MS
+    int "Neutral-only candidate dwell (0 inherits direction dwell)"
+    range 0 500
+    default 0
 config HAND_GESTURE_CAL_SETTLE_MS
     int "Calibration settling (ms, samples still validated)"
     range 0 1000

@@ -1,0 +1,28 @@
+include Makefile
+O?=../../docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01
+T=../../firmware/esp32_bridge/main/bridge_trace.c
+S=test_bridge_trace.c $(CORE) $(T)
+$(O)/trace: $(S) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(APP_INC) $(S) -Wl,--wrap=icr_decode_result -o $@
+$(O)/trace_san: $(S) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(SAN) $(APP_INC) $(S) -Wl,--wrap=icr_decode_result -o $@
+VTRACE=$(S) ../../firmware/esp32_bridge/main/voice_b_lite.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c $(V_JSON)/cJSON.c
+$(O)/trace_voice: $(VTRACE) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) -DCONFIG_B_LITE_VOICE=1 $(APP_INC) -I$(V_JSON) $(VTRACE) -Wl,--wrap=icr_decode_result -Wl,--wrap=read -Wl,--wrap=fcntl -o $@
+$(O)/trace_voice_san: $(VTRACE) test_bridge_app.c ../../firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(SAN) -DCONFIG_B_LITE_VOICE=1 $(APP_INC) -I$(V_JSON) $(VTRACE) -Wl,--wrap=icr_decode_result -Wl,--wrap=read -Wl,--wrap=fcntl -o $@
+$(O)/trace $(O)/trace_san $(O)/trace_voice $(O)/trace_voice_san: ../../firmware/esp32_bridge/main/bridge_trace.h
+$(O)/export: test_bridge_trace_export.c $(T) ../../firmware/esp32_bridge/main/bridge_trace.h
+	$(CC) $(FLAGS) $(APP_INC) test_bridge_trace_export.c -o $@
+$(O)/export_san: test_bridge_trace_export.c $(T) ../../firmware/esp32_bridge/main/bridge_trace.h
+	$(CC) $(FLAGS) $(SAN) $(APP_INC) test_bridge_trace_export.c -o $@
+.PHONY: first_trace
+first_trace: $(O)/trace $(O)/trace_san $(O)/trace_voice $(O)/trace_voice_san
+	for b in trace trace_san; do for c in neutral suspend recovered line uart_crc partial rf_crc hand_stop; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+	for b in trace_voice trace_voice_san; do for c in neutral suspend recovered line uart_crc partial rf_crc hand_stop voice_stop; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+
+$(O)/old_bridge: test_bridge_app.c $(CORE) $(O)/before/firmware/esp32_bridge/main/app_b_lite.c
+	$(CC) $(FLAGS) $(APP_INC) -DBRIDGE_APP_INCLUDE='"$(abspath $(O)/before/firmware/esp32_bridge/main/app_b_lite.c)"' test_bridge_app.c $(CORE) -o $@
+.PHONY: retained_trace
+retained_trace: build/bridge build/bridge_san $(O)/old_bridge
+	for b in build/bridge build/bridge_san $(O)/old_bridge; do for c in stable uart_corrupt uart_event suspend_missing recovery_held recovery_stop_lost fifo stale_duplicate; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $$b $$c || exit 1; done; done

@@ -22,6 +22,20 @@ static bool eligible(const icr_runtime_t *r)
         r->have_rx && r->have_seq && r->intent && r->intent==r->floor &&
         r->command>=1 && r->command<=4;
 }
+static void terminal(icr_runtime_t *r,bool completed)
+{
+#if ICR_LITE
+#if ICR_HAND_INTERACTIVE_V2
+    /* Genuine Hand turn completion consumes this intent, not the control hold.
+     * Duration expiry and every safety revocation still retire the session. */
+    if(completed && r->command>=MOTION_INTENT_TURN_LEFT && icr_hand_complete(r))return;
+#endif
+    icr_voice_end(r,completed?ICR_R_COMPLETED:ICR_R_LIMIT);
+#else
+    (void)completed;
+#endif
+    icr_stop_local(r);
+}
 static void off(b2_motion_t *b)
 {
     if(b->io.off) b->io.off(b->io.context); /* STBY first, then software PI stop. */
@@ -88,6 +102,14 @@ void b2_restrict(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     icr_tick(r,now);
     bool same=b->session==r->session && b->intent==r->intent;
 #if ICR_LITE
+#if ICR_HAND_INTERACTIVE_V2
+    /* A Neutral/new-intent packet serviced exactly at the old motion cap must
+     * not turn an already-expired run into a continuously held reauthorization.
+     * Leave the ordinary active path to Motion/Monitor (fault priority intact). */
+    if(b->active && b->have_budget && b->budget_source==ICR_HAND && r->hand_control &&
+       (!eligible(r) || !same) && (uint32_t)(now-b->budget_deadline)<UINT32_C(0x80000000))
+        icr_stop_local(r);
+#endif
     /* A direction transition/settling cannot renew the same held intent budget.
      * Active Motion enforces its own remaining duration before any apply. */
     if(!b->active && b->have_budget && same && b->budget_source==r->selected && eligible(r) &&
@@ -203,11 +225,8 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
         }
         off(b);b->active=false;mm_disarm(&b->monitor);
         if(!r->fault && eligible(r)) {
-#if ICR_LITE
-            icr_voice_end(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
-                b->motion.output.pending_result==MOTION_REASON_COMPLETED?ICR_R_COMPLETED:ICR_R_LIMIT);
-#endif
-            icr_stop_local(r);
+            terminal(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
+                b->motion.output.pending_result==MOTION_REASON_COMPLETED);
         } /* Complete/timeout is terminal for this intent. */
     }
     mm_input_t mi=monitor_input(b,now);
@@ -262,11 +281,8 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
             b->stage=B2_AT_MONITOR;b2_trip(b,r,B2_MONITOR);
         }
         else { off(b);b->active=false;
-#if ICR_LITE
-            icr_voice_end(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
-                b->motion.output.pending_result==MOTION_REASON_COMPLETED?ICR_R_COMPLETED:ICR_R_LIMIT);
-#endif
-            icr_stop_local(r); }
+            terminal(r,b->motion.output.reason==MOTION_REASON_COMPLETED ||
+                b->motion.output.pending_result==MOTION_REASON_COMPLETED); }
         return;
     }
     if(b->startup_assist_a) {

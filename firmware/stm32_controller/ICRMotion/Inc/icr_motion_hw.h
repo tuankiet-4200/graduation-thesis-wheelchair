@@ -45,9 +45,36 @@ _Static_assert(sizeof(b2_status_t)==88u*sizeof(uint32_t),"B2_snapshot_v3_words")
 #undef B2_DECLARE
 extern volatile b2_status_t g_b2_status,g_b2_snapshot;
 extern volatile uint32_t g_b2_snapshot_request;
+#if ICR_HAND_INTERACTIVE_V2
+#define B2_HAND_DIAG_VERSION UINT32_C(0xB2D20002)
+#define B2_HAND_DIAG_FIELDS(Y) \
+ Y(uint32_t,version) Y(uint32_t,tick) Y(uint32_t,selected) \
+ Y(uint32_t,control) Y(uint32_t,neutral) Y(uint32_t,released) \
+ Y(uint32_t,flags) Y(uint32_t,command) Y(uint32_t,intent) Y(uint32_t,seq) Y(uint32_t,source_age) \
+ Y(uint32_t,received_at) Y(uint32_t,packet_session_lo) Y(uint32_t,packet_session_hi) \
+ Y(uint32_t,packet_bridge_lo) Y(uint32_t,packet_bridge_hi) Y(uint32_t,packet_hand_lo) Y(uint32_t,packet_hand_hi) \
+ Y(uint32_t,accepted) Y(uint32_t,rejected) Y(uint32_t,comm_cause) Y(uint32_t,comm_at) \
+ Y(uint32_t,comm_rx_age) Y(uint32_t,comm_beacon_age) Y(uint32_t,stop_source) Y(uint32_t,stop_at) \
+ Y(uint32_t,service_gap) Y(uint32_t,service_gap_max) \
+ Y(uint32_t,rx_pending_max) Y(uint32_t,rx_oldest_age_max) Y(uint32_t,rx_slice_bytes_max) Y(uint32_t,rx_slice_ms_max) \
+ Y(uint32_t,rx_tail_batches) Y(uint32_t,rx_tail_bytes) Y(uint32_t,rx_left_max) \
+ Y(uint32_t,rx_incident_depth) Y(uint32_t,rx_incident_byte_at) Y(uint32_t,rx_incident_at) \
+ Y(uint32_t,feedback_ms_max) Y(uint32_t,publish_ms_max) \
+ Y(uint32_t,accepted_rx_at) Y(uint32_t,accepted_beacon) Y(uint32_t,received_beacon) Y(uint32_t,accepted_live) Y(uint32_t,ack)
+#define B2_DIAG_DECLARE(type,name) type name;
+typedef struct { B2_HAND_DIAG_FIELDS(B2_DIAG_DECLARE) } b2_hand_diag_t;
+#undef B2_DIAG_DECLARE
+_Static_assert(sizeof(b2_hand_diag_t)==45u*sizeof(uint32_t),"B2_Hand_diagnostic_words");
+extern volatile b2_hand_diag_t g_b2_hand_diag;
+#endif
 bool icr_motion_hw_stationary(void);
 void icr_motion_hw_init(icr_runtime_t *r);
 void icr_motion_hw_restrict(icr_runtime_t *r,uint32_t now);
+#if ICR_HAND_INTERACTIVE_V2
+/* RX-byte guard only: never grants output. Re-run full restriction on revoked
+ * authority with live software/output state, including unexpected CCR/STBY. */
+void icr_motion_hw_check_inhibited(icr_runtime_t *r,uint32_t now);
+#endif
 void icr_motion_hw_step(icr_runtime_t *r,uint32_t now);
 bool icr_motion_hw_recover(icr_runtime_t *r,bool pressed,bool transport_ok,uint32_t now);
 void icr_motion_hw_fatal(icr_runtime_t *r);

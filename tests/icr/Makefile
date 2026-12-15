@@ -50,3 +50,9 @@ policy: build/policy
 	./build/policy
 policy_sanitize: build/policy_san
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/policy_san
+
+# RF4 latest-state transport only; host mocks, no hardware.
+build/rf_latest: $(filter-out test_rf.c,$(RF_SRC)) test_rf_latest.c test_rf.c
+	$(CC) $(FLAGS) $(RF_INC) test_rf_latest.c $(filter-out test_rf.c,$(RF_SRC)) -o $@
+build/rf_latest_san: $(filter-out test_rf.c,$(RF_SRC)) test_rf_latest.c test_rf.c
+	$(CC) $(FLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -no-pie $(RF_INC) test_rf_latest.c $(filter-out test_rf.c,$(RF_SRC)) -o $@

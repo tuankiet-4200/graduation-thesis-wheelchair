@@ -1,0 +1,19 @@
+{
+  "status": "PASS software/host only",
+  "logs_sha256": {
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/focused_final.log": "94bd4e7a04504a39b033db87539e6399d6fa241b9feaa651e7ff2d95b861d06d",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/retained.log": "cfbd623d63258f2600a34adabce4a4aeed9b55eaa4a966160e4bde7942ed297c",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/decoder.log": "83166b089fbcb82fac63f22522fa6ae99bb5e46368cd35d756277fd463dd6346",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/export_final.log": "2ded81825f095e7ef1531efa436202f7293029bc2b0fe4a9f35c085d8e7a5ddd",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/export_san_final.log": "2ded81825f095e7ef1531efa436202f7293029bc2b0fe4a9f35c085d8e7a5ddd"
+  },
+  "new_actual_app_trace": 34,
+  "retained_before_after": 24,
+  "Python_decoder": 7,
+  "actual_exporter_normal_sanitizer": 2,
+  "total_evaluations": 67,
+  "retained_comparison": "8 exact result lines match old/current/current sanitizer; unarmed transport behavior unchanged in modeled scenarios",
+  "coverage": "RF timeout/suspension and recovered same-loop; UART COBS/partial, RF CRC; line recovery; valid released Neutral; Hand/Voice dispatcher STOP; first-event immutability/one export; post-UART-submit and finite chunk/static task/queue; checksum/missing/duplicate/reorder/corruption",
+  "limits": "Fake HAL/RF/RTOS clocks, not measured ESP runtime overhead/physical STOP. Voice source code unchanged; compile/test actual dispatcher with Voice enabled.",
+  "development_logs": "focused01: fixture hook did not run; focused02: encoded byte corruption failed before CRC; focused04: shim discarded log arguments; corrected fixtures/shim compatibility. export_san.log retains LeakSanitizer ptrace unsupported error; final sanitizer uses standard detect_leaks=0,ASan/UBSan halt_on_error. No safety behavior changed to satisfy tests."
+}

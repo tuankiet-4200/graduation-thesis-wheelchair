@@ -1,0 +1,15 @@
+{
+  "status": "PASS focused software only",
+  "evaluations": 50,
+  "actual_app_trace_normal_sanitizer": 34,
+  "exporter_startup_storage_normal_sanitizer": 2,
+  "decoder_and_startup_console": 14,
+  "logs_sha256": {
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_trace_stackfix_20261215_01/host_tests.log": "37380dcd17499f7731870e9ef1769f3a4a81e94e4b0e3f81edfb3c448f02548f",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_trace_stackfix_20261215_01/export.log": "2ded81825f095e7ef1531efa436202f7293029bc2b0fe4a9f35c085d8e7a5ddd",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_trace_stackfix_20261215_01/export_san.log": "2ded81825f095e7ef1531efa436202f7293029bc2b0fe4a9f35c085d8e7a5ddd",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_trace_stackfix_20261215_01/console_tests_final.log": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550"
+  },
+  "checks": "Actual one-byte RTOS stack ABI/4096-byte capacity and static assertion; cold logger waits with no record/log before submit; private static record and line; independent queue snapshot; same complete114-word serialized output/hash as failed candidate; reason/STOP priority unchanged; panic detector aborts actual saved log before any mode command with mocked serial, complete reset loops vs historical malformed fragments.",
+  "limits": "No hardware/task HWM or physical runtime proof; fake RTOS/IO. No production control/communication regression campaign beyond targeted unchanged trace paths."
+}

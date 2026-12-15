@@ -21,7 +21,13 @@ static bool rx_repair_failed;
 static void rx_fault(uint32_t now)
 {
     if(rx_hard_error || rx_repair_failed)icr_fault(&runtime,ICR_TRANSPORT);
-    else icr_comm_interrupt(&runtime,now);
+    else {
+#if ICR_HAND_INTERACTIVE_V2
+        icr_comm_observe(&runtime,now,ICR_C_UART);
+#else
+        icr_comm_interrupt(&runtime,now);
+#endif
+    }
 }
 static void mark_rx_error(bool hard)
 {if(hard)rx_hard_error=true;rx_error=true;}
@@ -60,6 +66,24 @@ static void inhibit(void)
     HAL_GPIO_WritePin(GPIOD,GPIO_PIN_2,GPIO_PIN_RESET);
 #endif
 }
+#if ICR_HAND_INTERACTIVE_V2
+static void byte_guard(void)
+{
+    uint32_t now=HAL_GetTick();icr_tick(&runtime,now);
+    if(rx_error) {
+#if ICR_LITE
+        rx_fault(now);
+#else
+        icr_fault(&runtime,ICR_TRANSPORT);
+#endif
+    }
+#if STM32_ICR_MOTION
+    icr_motion_hw_check_inhibited(&runtime,now);
+#else
+    inhibit();
+#endif
+}
+#endif
 #if STM32_ICR_MOTION
 bool icr_stm32_motion_guard(uint32_t now)
 {
@@ -178,10 +202,19 @@ static void frame_error(int result)
 }
 void icr_stm32_step(void)
 {
+#if ICR_HAND_INTERACTIVE_V2
+    g_icr_stm32.service_gap=HAL_GetTick()-last_step;
+    if(g_icr_stm32.service_gap>g_icr_stm32.service_gap_max)g_icr_stm32.service_gap_max=g_icr_stm32.service_gap;
+#endif
     inhibit();
     if((uint32_t)(HAL_GetTick()-last_step)>ICR_QUEUE_MS) {
 #if ICR_LITE
+#if ICR_HAND_INTERACTIVE_V2
+        icr_comm_observe(&runtime,HAL_GetTick(),ICR_C_SERVICE);
+#else
         icr_comm_interrupt(&runtime,HAL_GetTick());
+#endif
+        inhibit(); /* Retire output before flushing or any further work. */
         uint32_t mask=lock();tail=head;parser=(icr_parser_t){0};unlock(mask);
 #else
         icr_fault(&runtime,ICR_TRANSPORT);
@@ -190,12 +223,29 @@ void icr_stm32_step(void)
     last_step=HAL_GetTick();icr_tick(&runtime,last_step);
     if(rx_error) repair();
     unsigned count=0;
-    for(;count<ICR_UART_SLICE;++count) {
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t rx_started=HAL_GetTick();
+#endif
+    for(;;++count) {
+        /* Fixed work bound; partial frames retain their original timestamps.
+         * Fast byte guards avoid repeating full Motion/Monitor/PI side effects.
+         * The next ordinary service step continues the frame, never renews it. */
+        if(count>=ICR_UART_SLICE)break;
         rx_entry_t entry;bool have;
         uint32_t mask=lock();have=tail!=head;
+#if ICR_HAND_INTERACTIVE_V2
+        uint32_t pending=(uint32_t)((head-tail)&255u);
+#endif
         if(have) { entry=ring[tail];tail=(uint16_t)((tail+1u)&255u); }unlock(mask);
         if(!have) break;
+#if ICR_HAND_INTERACTIVE_V2
+        if(pending>g_icr_stm32.rx_pending_max)g_icr_stm32.rx_pending_max=pending;
+#endif
+#if ICR_HAND_INTERACTIVE_V2
+        byte_guard();
+#else
         icr_tick(&runtime,HAL_GetTick());inhibit();
+#endif
         if(rx_error) {
 #if ICR_LITE
             rx_fault(HAL_GetTick());
@@ -204,9 +254,22 @@ void icr_stm32_step(void)
 #endif
             inhibit();break;
         }
-        if((uint32_t)(HAL_GetTick()-entry.at)>ICR_QUEUE_MS) {
+        uint32_t byte_age=HAL_GetTick()-entry.at;
+#if ICR_HAND_INTERACTIVE_V2
+        if(byte_age>g_icr_stm32.rx_oldest_age_max)g_icr_stm32.rx_oldest_age_max=byte_age;
+#endif
+        if(byte_age>ICR_QUEUE_MS) {
 #if ICR_LITE
-            icr_comm_interrupt(&runtime,HAL_GetTick());parser=(icr_parser_t){0};
+#if ICR_HAND_INTERACTIVE_V2
+            if(!runtime.comm_incident){
+                g_icr_stm32.rx_incident_depth=pending;
+                g_icr_stm32.rx_incident_byte_at=entry.at;g_icr_stm32.rx_incident_at=HAL_GetTick();
+            }
+            icr_comm_observe(&runtime,HAL_GetTick(),ICR_C_RESIDENCE);
+#else
+            icr_comm_interrupt(&runtime,HAL_GetTick());
+#endif
+            parser=(icr_parser_t){0};
 #else
             icr_fault(&runtime,ICR_TRANSPORT);
 #endif
@@ -216,6 +279,10 @@ void icr_stm32_step(void)
         if(result<0) frame_error(result);
         if(result>0) {
             g_icr_stm32.last_packet=p;
+#if ICR_HAND_INTERACTIVE_V2
+            if(p.type==ICR_COMMAND && p.source==ICR_HAND){g_icr_stm32.last_hand=p;g_icr_stm32.last_hand_ms=HAL_GetTick();}
+            if(p.type==ICR_STOP){g_icr_stm32.stop_source=p.source;g_icr_stm32.stop_at=HAL_GetTick();}
+#endif
 #if ICR_LITE
             if(p.type==ICR_MODE || p.type==ICR_VOICE_REQUEST){
                 bool restrictive=p.type==ICR_MODE || p.flags==ICR_V_STOP || p.flags==ICR_V_CLOSE;
@@ -230,15 +297,35 @@ void icr_stm32_step(void)
             }else
 #endif
             (void)icr_receive(&runtime,&p,HAL_GetTick());
+#if ICR_HAND_INTERACTIVE_V2
+            inhibit(); /* Decoded STOP/state changes precede later bytes/control. */
+#endif
         }
+#if ICR_HAND_INTERACTIVE_V2
+        byte_guard(); /* Also catch time/error transitions during decode. */
+#else
         inhibit(); /* STOP/fault cannot wait for feedback or the rest of the slice. */
+#endif
     }
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t rx_ms=HAL_GetTick()-rx_started;
+    if(rx_ms>g_icr_stm32.rx_slice_ms_max)g_icr_stm32.rx_slice_ms_max=rx_ms;
+    uint32_t rx_mask=lock();uint32_t left=(uint32_t)((head-tail)&255u);unlock(rx_mask);
+    if(left>g_icr_stm32.rx_left_max)g_icr_stm32.rx_left_max=left;
+#endif
     /* Expire against wall clock only when no already-timestamped bytes await.
      * This is a parser timeout check, never a condition for accepting frames. */
     uint32_t mask=lock();bool empty=head==tail;unlock(mask);
     if(empty) { int result=icr_expire(&parser,HAL_GetTick());if(result<0) frame_error(result); }
     #if STM32_ICR_MOTION
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t feedback_started=HAL_GetTick();
+#endif
     icr_motion_hw_step(&runtime,HAL_GetTick());
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t feedback_ms=HAL_GetTick()-feedback_started;
+    if(feedback_ms>g_icr_stm32.feedback_ms_max)g_icr_stm32.feedback_ms_max=feedback_ms;
+#endif
 #endif
     mb_event_t edge=mb_poll(&recovery,HAL_GPIO_ReadPin(GPIOE,GPIO_PIN_4)==GPIO_PIN_SET,HAL_GetTick());
     #if STM32_ICR_MOTION
@@ -287,7 +374,14 @@ void icr_stm32_step(void)
     g_icr_stm32.rx_bytes+=count;if(count>g_icr_stm32.max_slice) g_icr_stm32.max_slice=count;
     __DMB();++g_icr_stm32.publication;
 #if STM32_ICR_MOTION
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t publish_started=HAL_GetTick();
+#endif
     icr_motion_hw_publish((const icr_stm32_status_t *)&g_icr_stm32);
+#if ICR_HAND_INTERACTIVE_V2
+    uint32_t publish_ms=HAL_GetTick()-publish_started;
+    if(publish_ms>g_icr_stm32.publish_ms_max)g_icr_stm32.publish_ms_max=publish_ms;
+#endif
 #endif
 }
 

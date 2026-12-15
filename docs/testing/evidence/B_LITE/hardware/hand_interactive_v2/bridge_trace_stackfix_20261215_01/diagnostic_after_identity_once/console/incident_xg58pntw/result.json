@@ -1,0 +1,35 @@
+{
+  "status": "FIRST INCIDENT TRACE COMPLETE; diagnostic only, powered blocked",
+  "manifest_sha256": "e0cbc357a0552053ca8d6f1f4cd76abc1f1de8c5f3e93058f35b6187a362f87b",
+  "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+  "VM_physically_disconnected_operator_confirmation": true,
+  "elapsed_s": 49.02762871300001,
+  "startup_failure": null,
+  "commands": [
+    {
+      "host_utc": "2026-12-14T21:17:23.349660+00:00",
+      "elapsed_s": 5.016400329001044,
+      "command": "mode hand",
+      "bytes": 11,
+      "hex": "0a6d6f64652068616e640a"
+    },
+    {
+      "host_utc": "2026-12-14T21:18:06.772129+00:00",
+      "elapsed_s": 48.438849866000965,
+      "command": "trace arm",
+      "bytes": 11,
+      "hex": "0a74726163652061726d0a"
+    }
+  ],
+  "files": {
+    "first_incident.json": {
+      "bytes": 2676,
+      "sha256": "66160b383ecbb7b75e94aa181bd3317d9ec4683573f79e8de298277cdcc01e84"
+    },
+    "console.log": {
+      "bytes": 7067,
+      "sha256": "10309815454a8fabe9768a0caea814d1cc4b4e8384bcdd18241764ad50994bad"
+    }
+  },
+  "limits": "No physical timing/acceptance; Bridge clocks vs central beacon labeled separately. No flash/reset/motion command."
+}

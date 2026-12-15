@@ -19,6 +19,9 @@ static struct {
     bool initialized,stby;
 } hw;
 volatile b2_status_t g_b2_status,g_b2_snapshot;
+#if ICR_HAND_INTERACTIVE_V2
+volatile b2_hand_diag_t g_b2_hand_diag;
+#endif
 volatile uint32_t g_b2_snapshot_request;
 static void output_off(void *context)
 {
@@ -84,6 +87,22 @@ void icr_motion_hw_restrict(icr_runtime_t *r,uint32_t now)
     b2_restrict(&hw.control,r,now);
     r->output_inhibited=!B2_ALLOW_VM || !hw.stby || !hw.control.active;
 }
+#if ICR_HAND_INTERACTIVE_V2
+void icr_motion_hw_check_inhibited(icr_runtime_t *r,uint32_t now)
+{
+    /* No raw byte can grant/change authority. The UART owner ticks deadlines
+     * before this check; completed packets always take the full restriction
+     * path. Do not trust a cached "off" bit: inspect physical outputs too. */
+    if(!r->authorized || r->fault || r->state!=ICR_RUNNING) {
+        if(!hw.initialized || hw.control.active || hw.control.input.authorized ||
+           hw.control.startup_assist_a || hw.control.pi[0].result.enabled ||
+           hw.control.pi[1].result.enabled || hw.motor.enabled || hw.motor.running ||
+           hw.stby || (GPIOD->ODR&GPIO_PIN_2) || TIM4->CCR1 || TIM4->CCR2)
+            icr_motion_hw_restrict(r,now);
+        else r->output_inhibited=true;
+    }
+}
+#endif
 void icr_motion_hw_step(icr_runtime_t *r,uint32_t now)
 {
     if(!hw.initialized) { icr_motion_hw_restrict(r,now);return; }
@@ -159,6 +178,25 @@ void icr_motion_hw_publish(const icr_stm32_status_t *s)
         .parse_reason=s->parse_reason,.parse_ms=s->parse_ms};
     g_b2_status=v;
     if(request && request!=hw.last_request) {
+#if ICR_HAND_INTERACTIVE_V2
+        const icr_packet_t *p=&s->last_hand;
+        b2_hand_diag_t d={.version=B2_HAND_DIAG_VERSION,.tick=now,.selected=r->selected,
+            .control=r->hand_control,.neutral=r->hand_neutral,.released=r->released,
+            .flags=p->flags,.command=p->command,.intent=p->intent,.seq=p->seq,.source_age=p->age,
+            .received_at=s->last_hand_ms,.packet_session_lo=(uint32_t)p->session,.packet_session_hi=(uint32_t)(p->session>>32),
+            .packet_bridge_lo=(uint32_t)p->bridge,.packet_bridge_hi=(uint32_t)(p->bridge>>32),
+            .packet_hand_lo=(uint32_t)p->hand,.packet_hand_hi=(uint32_t)(p->hand>>32),
+            .accepted=r->accepted,.rejected=r->rejected,.comm_cause=r->comm_cause,.comm_at=r->comm_at,
+            .comm_rx_age=r->comm_rx_age,.comm_beacon_age=r->comm_beacon_age,
+            .stop_source=s->stop_source,.stop_at=s->stop_at,.service_gap=s->service_gap,.service_gap_max=s->service_gap_max,
+            .rx_pending_max=s->rx_pending_max,.rx_oldest_age_max=s->rx_oldest_age_max,.rx_slice_bytes_max=s->max_slice,
+            .rx_slice_ms_max=s->rx_slice_ms_max,.rx_tail_batches=s->rx_tail_batches,.rx_tail_bytes=s->rx_tail_bytes,
+            .rx_left_max=s->rx_left_max,.rx_incident_depth=s->rx_incident_depth,
+            .rx_incident_byte_at=s->rx_incident_byte_at,.rx_incident_at=s->rx_incident_at,
+            .feedback_ms_max=s->feedback_ms_max,.publish_ms_max=s->publish_ms_max,
+            .accepted_rx_at=r->last_rx,.accepted_beacon=r->beacon,.received_beacon=p->beacon,.accepted_live=r->have_rx};
+        g_b2_hand_diag=d;__DMB();g_b2_hand_diag.ack=request;__DMB();
+#endif
         g_b2_snapshot=v;__DMB();g_b2_snapshot.ack=request;__DMB();hw.last_request=request;
     }
 }

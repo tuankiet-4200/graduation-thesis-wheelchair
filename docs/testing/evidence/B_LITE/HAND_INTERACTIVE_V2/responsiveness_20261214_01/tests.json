@@ -1,0 +1,54 @@
+{
+  "status": "PASS software-only focused gates; hardware pending",
+  "logs_sha256": {
+    "focused.log": "10069e7480eb9ff2a825b0f7f91162291357bd9e36b60b21d1ffa5db8e4cde9c",
+    "retained_and_responsive.log": "13d940647f34b5cd13201ba8583953183fc13f563a5e7785cbdd856be080fca7",
+    "waiting_loss.log": "af85f148a2cc953928b3f21b816a1d706ba82ffa2c0e83fd065f2e4cc88b39a2",
+    "hand_app.log": "e1319cecb3836f0cb1fa207d78d985aeec426e7436f0ea5ec1d9cd9df25b718c",
+    "gesture_retained.log": "6a96cf343033995e7b1f00ff959f5faf5e2d4eb91ae2ad81a231a563067e0793",
+    "capture_test.log": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+    "evidence_review_second.log": "743cccc877e1878eae2a3e2ff526232ba596713de3ed48b203c16160639ad59d"
+  },
+  "core": {
+    "cases": 11,
+    "checks_each": 3571,
+    "normal_sanitizer": true
+  },
+  "actual_UART_output": {
+    "cases": 19,
+    "profiles": [
+      0,
+      1
+    ],
+    "normal_sanitizer": true,
+    "executions": 76
+  },
+  "classifier_coupled": {
+    "cases": 7,
+    "checks_each": 2862,
+    "normal_sanitizer": true,
+    "modeled_only": true,
+    "Neutral_latency_ms": {
+      "30deg_s": {
+        "old": 540,
+        "new": 400
+      },
+      "90deg_s": {
+        "old": 320,
+        "new": 200
+      }
+    }
+  },
+  "retained_gesture_checks_each": 296,
+  "cap_fault": {
+    "cases": 6,
+    "checks_each": 54166,
+    "normal_sanitizer": true
+  },
+  "V1_default_core": "13/5328 normal/sanitizer",
+  "backend": "13/2764 normal/sanitizer",
+  "actual_Hand_app": "3 cases normal/sanitizer",
+  "retained_Voice_native": "8cases x2profiles xnormal/sanitizer=32",
+  "capture_decoder_cues": "2 pure Python cases",
+  "development_failures_preserved": "Early fixture trajectories crossed genuine Neutral, so resume was correctly permitted; fixed paths avoid Neutral. Initial tests expected old global revoke. No firmware deadline relaxed to satisfy tests."
+}

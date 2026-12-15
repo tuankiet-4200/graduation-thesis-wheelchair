@@ -8,7 +8,10 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include "../../firmware/esp32_bridge/main/app_b_lite.c"
+#ifndef BRIDGE_APP_INCLUDE
+#define BRIDGE_APP_INCLUDE "../../firmware/esp32_bridge/main/app_b_lite.c"
+#endif
+#include BRIDGE_APP_INCLUDE
 static jmp_buf done;
 static const char *scenario;
 static unsigned checks,iteration,log_count,diag_count,link_faults,commands,rf_statuses,stops,post_recovery_commands;
@@ -22,6 +25,7 @@ static unsigned queue_size;
 static uint32_t last_rf_seq;
 static uint8_t last_uart_type;
 static unsigned hellos;
+static unsigned bridge_stops;
 static char first_log[700];
 static unsigned flushes,discarded_bytes,revocations,restarts;
 static icr_runtime_t controller;
@@ -31,7 +35,8 @@ volatile rl_status_t g_rf_link_status;
 #define CHECK(x) do { ++checks;if(!(x)) { fprintf(stderr,"FAIL %s:%d %s\n",scenario,__LINE__,#x);assert(x); } } while(0)
 static bool is(const char *s) { return strcmp(scenario,s)==0; }
 static bool suspension_case(void) { return strncmp(scenario,"suspend_",8)==0; }
-static bool integration(void) { return strncmp(scenario,"recovery_",9)==0; }
+static bool rf_contract(void) { return strcmp(scenario,"rf_contract")==0; }
+static bool integration(void) { return strncmp(scenario,"recovery_",9)==0 || rf_contract(); }
 static bool line_case(void) { return strncmp(scenario,"uart_",5)==0 && !is("uart_corrupt") && !is("uart_partial"); }
 static bool hard_case(void)
 {
@@ -46,11 +51,22 @@ void esp_fill_random(void *out,size_t n) { uint64_t id=20;CHECK(n==sizeof id);me
 bool rl_init(uint8_t peer[6]) { memset(peer,2,6);return true; }
 void rl_poll(uint32_t now) { (void)now; }
 bool rl_healthy(void) { return radio_healthy; }
-bool rl_idle(void) { return radio_healthy && !g_rf_link_status.tx_suspended; }
+bool rl_idle(void) {
+#ifdef BRIDGE_RADIO_IDLE
+    return radio_healthy && BRIDGE_RADIO_IDLE();
+#else
+    return radio_healthy && !g_rf_link_status.tx_suspended;
+#endif
+}
 bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
 { icr_packet_t p;CHECK(icr_decode(raw,n,&p) && p.type==ICR_STATUS);CHECK(p.bridge==20);++rf_statuses;
+#ifdef BRIDGE_RADIO_SEND
+  return BRIDGE_RADIO_SEND(raw,n,now,&p);
+#else
   if(integration())icr_hand_status(&publisher,&p,now);
-  return true; }
+  return true;
+#endif
+}
 void rl_log_diagnostics(const char *tag,const rl_status_t *s,bool *once)
 { CHECK(strcmp(tag,"ICR_BRIDGE_FIRST_FAULT")==0 && s && once);++diag_count; }
 static void status_frame(bool partial,bool corrupt)
@@ -65,6 +81,9 @@ static void status_frame(bool partial,bool corrupt)
 }
 bool rl_event(rl_event_t *e,uint32_t now)
 {
+#ifdef BRIDGE_RADIO_EVENT
+    return BRIDGE_RADIO_EVENT(e,now);
+#endif
     if(rf_once || !radio_healthy) return false;
     if(tick%20u!=1u && !(is("rf_schema") && iteration==5)) return false;
     rf_once=true;icr_packet_t p={.type=ICR_COMMAND,.source=ICR_HAND,.session=session,.bridge=20,.hand=30,
@@ -78,6 +97,9 @@ bool rl_event(rl_event_t *e,uint32_t now)
     if(is("unbound")){p.session=0;p.bridge=0;}
     if(is("session") && iteration==90) --p.session;
     if(is("stale_duplicate") && iteration>=80 && iteration<=100) p.seq=1;
+#ifdef BRIDGE_RF_PACKET_HOOK
+    if(!BRIDGE_RF_PACKET_HOOK(&p,now))return false;
+#endif
     *e=(rl_event_t){.length=ICR_RAW_SIZE,.at_ms=now};CHECK(icr_encode(&p,e->raw));
     if(is("rf_schema") && iteration==5) e->raw[20]^=1;
     if(is("stale_duplicate") && iteration==121) e->at_ms=now-21;
@@ -128,6 +150,7 @@ int uart_tx_chars(uart_port_t p,const char *data,uint32_t n)
     if(packet.type==ICR_LINK_FAULT) { ++link_faults;notice_done=busy_until; }
     if(packet.type==ICR_STOP) {
         ++stops;
+        if(packet.source==ICR_BRIDGE)++bridge_stops;
         if(suspension_case() && !is("suspend_no_session") && !is("suspend_missing")) { ++session;status_frame(false,false); }
     }
     if(packet.type==ICR_COMMAND) {
@@ -139,15 +162,22 @@ int uart_tx_chars(uart_port_t p,const char *data,uint32_t n)
             if(iteration>95) ++post_recovery_commands;
         }
     }
+#ifdef BRIDGE_UART_PACKET_HOOK
+    BRIDGE_UART_PACKET_HOOK(&packet);
+#endif
     if(integration()){
         bool was=controller.authorized;unsigned starts=controller.starts;
-        if(!(is("recovery_stop_lost") && packet.type==ICR_STOP))
+        bool deliver=!(is("recovery_stop_lost") && packet.type==ICR_STOP);
+#ifdef BRIDGE_SKIP_UART
+        if(BRIDGE_SKIP_UART(&packet))deliver=false;
+#endif
+        if(deliver)
             (void)icr_receive(&controller,&packet,tick);
-        if(packet.type==ICR_STOP && !is("recovery_stop_lost")){
+        if(packet.type==ICR_STOP && deliver){
             CHECK(!controller.authorized && !controller.command);
             if(was && controller.starts==1)++revocations;
         }
-        if(controller.starts>starts && controller.starts>1){CHECK(tick>=381);++restarts;}
+        if(controller.starts>starts && controller.starts>1){if(!rf_contract())CHECK(tick>=381);++restarts;}
     }
     return (int)n;
 }
@@ -155,9 +185,13 @@ void mock_log(const char *tag,const char *fmt,...)
 { CHECK(strcmp(tag,"b_lite_bridge")==0);(void)fmt;++log_count;log_at=tick;CHECK(bridge.fault);CHECK((link_faults && tick>=notice_done) || (uint32_t)(tick-fault_at)>=ICR_TIMEOUT_MS); }
 void vTaskDelay(unsigned n)
 {
+#ifdef BRIDGE_TRACE_HOOK
+    BRIDGE_TRACE_HOOK();
+#endif
     CHECK(n==1);++iteration;++tick;rf_once=false;
     if(integration()){
         icr_tick(&controller,tick);
+        if(!rf_contract()){
         uint32_t press=is("recovery_stop_lost")?391u:331u;
         uint32_t move=is("recovery_stop_lost")?451u:381u;
         uint32_t release=is("recovery_stop_lost")?521u:451u;
@@ -169,7 +203,11 @@ void vTaskDelay(unsigned n)
            (is("recovery_persistent") && iteration>=152))event_kind=UART_PARITY_ERR;
         if(iteration>160 && iteration<381 && !(is("recovery_stop_lost") && tick<300))CHECK(!controller.authorized);
         if(iteration==300 && is("recovery_stop_lost"))CHECK(!controller.authorized && controller.comm_soft==1 && controller.session!=session);
+        }
     }
+#ifdef BRIDGE_RUNTIME_HOOK
+    BRIDGE_RUNTIME_HOOK();
+#endif
     if(iteration==5 && !injection_done) {
         injection_done=true;
         if(is("event_queue") || is("hard_then_line")) queue_size=32;
@@ -205,11 +243,15 @@ void vTaskDelay(unsigned n)
     }
     if(is("suspend_repeated") && iteration==150) {
         ++g_rf_link_status.suspensions;++g_rf_link_status.timeouts;
-        /* Already consumed late callback: counter must still force STOP. */
+        /* Already consumed late callback: independent source stays usable. */
         ++g_rf_link_status.recovered;
     }
     if(is("session") && iteration==90) { ++session;status_frame(false,false); }
-    if(tick%40u==0 && !is("unbound") && !(is("recovery_silence") && iteration>=151)) status_frame(false,false);
+    if(tick%40u==0 && !is("unbound") && !(is("recovery_silence") && iteration>=151)
+#ifdef BRIDGE_STATUS_ALLOWED
+       && BRIDGE_STATUS_ALLOWED()
+#endif
+       )status_frame(false,false);
     if(iteration>160 && is("recovery_stop_lost") && iteration<381 && controller.authorized)
         CHECK(tick<300); /* Genuine source timeout remains the fallback for a lost STOP. */
     if(iteration>500 && integration() && old_move.session){
@@ -229,9 +271,9 @@ int main(int argc,char **argv)
         CHECK(!bridge.fault && !commands && uart_recovery.active && !uart_recovery.resyncs);
     }else { CHECK(!bridge.fault && commands>=5); }
     if(is("unbound"))CHECK(commands>=10 && rf_statuses==0);
-    else if(is("suspend_missing"))CHECK(stops==1 && rf_statuses>0 && post_recovery_commands>0);
+    else if(is("suspend_missing"))CHECK(stops==0 && rf_statuses>0 && post_recovery_commands>0);
     else if(!hard_case() && !is("uart_persistent"))CHECK(rf_statuses>=2);
-    if(is("suspend_no_session"))CHECK(stops==1 && session==10 && post_recovery_commands>0);
+    if(is("suspend_no_session"))CHECK(stops==0 && session==10 && post_recovery_commands>0);
     if(is("uart_corrupt"))CHECK(stops>=1 && !bridge.fault);
     if(line_case()){
         CHECK(stops>=1 && flushes>=1 && discarded_bytes>=49);

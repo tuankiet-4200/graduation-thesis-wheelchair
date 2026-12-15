@@ -1,3 +1,11 @@
+**15December RF4 HAND local checkpoint exception:** explicit local commit and
+annotated demo-hand-rf4-observed-v2 authorized; no push. Reuse V1 hash-indexed
+archive/restore verification for exact RF4 images and successful/failed HAND raw
+evidence; originals retained. No current PC Voice snapshots/runtime/microphone/
+VAD evidence included. A tag/clone alone requires the separately copied matching
+local RF4 archive; V1 archive and tag remain intact. See
+[RF4 scope/restore](DEMO_HAND_RF4_CHECKPOINT.md). No hardware action authorized.
+
 **14December demo HAND checkpoint exception:** operator authorizes local commit
 and annotated `demo-hand-interactive-v1`, no push. Existing M9.2 software/test/docs
 and current scoped HAND rehearsal metadata are included. Raw captures, readbacks,

@@ -1,0 +1,65 @@
+{
+  "status": "WRITE PASS + PARTIAL HISTORICAL READBACK; CURRENT DEPLOYED HAND IDENTITY UNVERIFIED",
+  "operator_correction": "No second successful V2 deployment evidence; earlier PASS confirmation withdrawn",
+  "verified_prior_write": {
+    "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/deploy_hand/flash_hand_ds3q9lvy",
+    "result_sha256": "16aec88072774c491d605783de4cf617efa9333fa2d12a8e5321e9fd551c7779",
+    "hand_flash_sha256": "5f398621b23a11c6e7590d244fb27a5bb598938cc9549d465c15f29d7ac26e2a",
+    "write_log_sha256": "3ca403139c8f82c76e7cb4a528ce92bea597436279384e7c80de85c0529050ce",
+    "write_record_index": 1,
+    "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "mac": "38:18:2b:2e:e9:d4",
+    "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+  },
+  "verified_chunks": [
+    {
+      "address": 4096,
+      "bytes": 25984,
+      "sha256": "a1bafc95696c7663d32fdf57b35cf7ce92c06e4b1a23f8302a0238791df7f848",
+      "part_address": 4096
+    },
+    {
+      "address": 65536,
+      "bytes": 32768,
+      "sha256": "04252d027e9f60e0af291d2f6663d7626ff647b32f405d4a0b277866be097f4a",
+      "part_address": 65536
+    },
+    {
+      "address": 98304,
+      "bytes": 32768,
+      "sha256": "d04011ff2e54e23bdc571b932f1cf8955de6247e77ca550bc02040e37d179d4c",
+      "part_address": 65536
+    },
+    {
+      "address": 131072,
+      "bytes": 32768,
+      "sha256": "3d7d68798f3a2f00413fe11181566e032acb2569e00faa4654663eda86dffba0",
+      "part_address": 65536
+    },
+    {
+      "address": 163840,
+      "bytes": 32768,
+      "sha256": "34356631a332d47ab9e827d28137f3bbb250c034b58389e3f30aabb4d9be329c",
+      "part_address": 65536
+    },
+    {
+      "address": 196608,
+      "bytes": 32768,
+      "sha256": "5cfef443f1eedaa7f782a34febcb17214606725df22bc41a49512fc44350fe16",
+      "part_address": 65536
+    }
+  ],
+  "verified_cached_bytes": 189824,
+  "verified_application_bytes": 163840,
+  "excluded_failed_reads": [
+    {
+      "address": 229376,
+      "requested_bytes": 32768,
+      "exit_code": 2,
+      "reason": "Failed read; entire payload excluded, never trimmed"
+    }
+  ],
+  "full_live_read_required": "Do not combine old cached bytes with new reads to assert present identity under uncertainty; procedure discards all cache reuse and reads all3 parts live",
+  "failed_read_runtime": "hand_8.txt ends Running stub/read error with no normal Leaving/Hard resetting output; possible application not resumed, not proven physical cause",
+  "no_hardware_access": true
+}

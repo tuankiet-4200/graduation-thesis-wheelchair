@@ -1,0 +1,51 @@
+{
+  "status": "PASS offline review and9 synthetic tests; physical full identity INCOMPLETE",
+  "first_attempt": "read_mac failed,no firmware write",
+  "second_attempt_write": "PASS: exit0,all3 digests,address+size+artifact manifest exact",
+  "verified_chunks": 23,
+  "verified_app_prefix_bytes": 720896,
+  "bootloader_verified_bytes": 25984,
+  "header_transform": "Pinned installed esptool4.13.0 dio/2MB/40m transformation model: all3 regions remain byte-identical to source artifacts",
+  "unverified": [
+    {
+      "address": 32768,
+      "bytes": 3072,
+      "region": 32768
+    },
+    {
+      "address": 786432,
+      "bytes": 87936,
+      "region": 65536
+    }
+  ],
+  "new_reads": 23,
+  "new_bytes": 91008,
+  "failed_chunk_excluded": [
+    {
+      "address": 786432,
+      "requested_bytes": 32768,
+      "log": "bridge_25.txt",
+      "exit_code": 2,
+      "reason": "Entire failed read excluded; no salvaging/trimming partial bytes"
+    }
+  ],
+  "reader_tool": {
+    "path": "tools/bridge_readback_resume.py",
+    "sha256": "4b0e1e20e5dd7872fd9cb17876929c3125b87c0650be4434038074f7e8330f35"
+  },
+  "plan_sha256": "d17cc34671a2dcaa5fa44d2063f9e962a1f5c04fb667237743ecfc77b81b81f5",
+  "input_inventory_sha256": "35d85509af374087a36744de79090df6fd336c608e0c1fdfbc3f06592593ae87",
+  "tests": {
+    "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_readback_review_20261215_01/tests_final_verified.log",
+    "sha256": "a03bf219fb34a5c9141bf48369744e00256a37f58a8e6927715e9c046f1a56c7",
+    "cases": 9,
+    "scope": "Offline and fake loader/serial only. No physical readback executed."
+  },
+  "firmware_sources_unchanged": true,
+  "candidate_manifest_unchanged": true,
+  "raw_originals_unchanged": true,
+  "firmware_builds": 0,
+  "hardware_access": false,
+  "flash_erase_reset_commit_push": false,
+  "limitations": "Single no-reset existing-stub connection at unchanged38400; no retry/reset/upload. If loader not available, stop incomplete. Cached prefix assumes no intervening flash write; not an all-live reread."
+}

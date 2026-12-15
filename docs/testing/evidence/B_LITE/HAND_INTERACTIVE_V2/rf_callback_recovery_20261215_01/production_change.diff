@@ -1,0 +1,37 @@
+--- docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rf_callback_recovery_20261215_01/before/firmware/esp32_bridge/main/app_b_lite.c	2026-12-15 03:05:19.157198183 +0700
++++ firmware/esp32_bridge/main/app_b_lite.c	2026-12-15 04:31:44.590191960 +0700
+@@ -231,7 +231,7 @@
+ #endif
+     ESP_LOGI("b_lite_bridge","B_LITE_BRIDGE wire3 boot=%016llx",(unsigned long long)id);
+     ESP_LOGI("bridge_trace","BT_READY export=%u version=%08lx words=%u",trace_export_ok?1u:0u,(unsigned long)BT_VERSION,(unsigned)BT_WORDS);
+-    uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),suspensions=0,notice_at=ms();
++    uint32_t hello_at=ms()-100u,rf_at=ms()-ICR_STATUS_MS,last_service=ms(),send_errors=0,notice_at=ms();
+     for(;;){
+         uint32_t now=ms();
+         if(uxQueueMessagesWaiting(events)>=32u)fail(1);
+@@ -264,7 +264,15 @@
+         trace_parser_used=(uint32_t)parser.used;trace_parser_last=parser.last_ms;
+         int expired=icr_expire(&parser,ms());if(expired<0)frame_error(expired,BT_UART_EXPIRE);
+         rl_poll(ms());rl_event_t event;
+-        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
++        /* The only outgoing RF transaction here is genuine STM32 STATUS,
++         * not Hand permission. A callback timeout retains its original TX
++         * owner/buffer and blocks further sends in rl_idle(), but does not
++         * invalidate independent Hand RX. Never clear/reassign that ticket.
++         * STM32 still checks the echoed proof at120/160ms and RX at200ms:
++         * absent STATUS progress therefore fails closed without a synthetic
++         * Bridge STOP/session retirement while valid proof is still arriving.
++         * API submission errors and integrity failures keep their STOP path. */
++        if(g_rf_link_status.send_errors!=send_errors){send_errors=g_rf_link_status.send_errors;
+ #ifdef CONFIG_B_LITE_VOICE
+             if(voice.mode!=ICR_VOICE)
+ #endif
+@@ -290,7 +298,7 @@
+                 }else frame_error(result,BT_RF_DECODE);
+             }
+         }
+-        if(g_rf_link_status.suspensions!=suspensions){suspensions=g_rf_link_status.suspensions;
++        if(g_rf_link_status.send_errors!=send_errors){send_errors=g_rf_link_status.send_errors;
+ #ifdef CONFIG_B_LITE_VOICE
+             if(voice.mode!=ICR_VOICE)
+ #endif

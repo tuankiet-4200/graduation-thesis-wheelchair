@@ -18,6 +18,7 @@
 typedef int esp_err_t;
 #define ESP_OK 0
 #define ESP_ERR_INVALID_STATE 1
+#define ESP_ERR_ESPNOW_NO_MEM 7
 #define ESP_MAC_WIFI_STA 0
 #define WIFI_STORAGE_RAM 0
 #define WIFI_MODE_STA 1

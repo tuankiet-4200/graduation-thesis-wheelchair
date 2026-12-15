@@ -1,0 +1,18 @@
+{
+  "ELF": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/bridge_first_incident_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.elf",
+  "individual_frame_bytes": {
+    "vPortTaskWrapper": 32,
+    "vTaskPlaceOnEventList": 32,
+    "prvAddCurrentTaskToDelayedList": 32,
+    "__sbprintf": 288,
+    "snprintf": 192,
+    "_snprintf_r": 192,
+    "_vfprintf_r": 800,
+    "_svfprintf_r": 800,
+    "esp_log_write": 80,
+    "esp_log_writev": 48,
+    "vprintf": 48,
+    "xQueueReceive": 64
+  },
+  "limits": "Individual frame entries only. Indirect libc/VFS callbacks, buffering/lock branches and window/context spills prevent treating a sum as proven stack bound. Not runtime high-water measurement."
+}

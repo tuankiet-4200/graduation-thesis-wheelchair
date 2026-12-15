@@ -1,0 +1,28 @@
+{
+  "status": "READBACK INCOMPLETE; STOP, no retry",
+  "manifest_sha256": "e0cbc357a0552053ca8d6f1f4cd76abc1f1de8c5f3e93058f35b6187a362f87b",
+  "source_directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/bridge_trace_stackfix_20261215_01/deploy_bridge/flash_bridge_853i38fg",
+  "source_metadata_sha256": "35fd0579446ff902776804627670d8a7f8c98bb8171a7dd6d305e78eebf35dbf",
+  "source_result_sha256": "141247d3944a24376f6bb2f67dcf64ae034f1e4b250009d030bc7b0a6adbbba4",
+  "prior_write": "PASS: prior exit0/all3 hashes/address+length verified",
+  "write_performed": false,
+  "erase_performed": false,
+  "reset_performed": false,
+  "VM": "OFF",
+  "live_mac_verified": false,
+  "full_readbacks": {},
+  "error": "SerialException: [Errno 2] could not open port /dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0: [Errno 2] No such file or directory: '/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0'",
+  "worker": {
+    "argv": [
+      "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+      "-B",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/tools/bridge_readback_resume.py",
+      "--worker",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/bridge_trace_stackfix_20261215_01/readback_recovery_once/readback_bridge_4lbw1vj3"
+    ],
+    "exit_code": 1,
+    "timeout_s": 180,
+    "elapsed_s": 0.15860061000057613
+  },
+  "limits": "Existing complete chunks reused after byte comparison. Historical prefix + present missing reads; assumes no intervening flash writes. Not an all-live readback or runtime acceptance."
+}

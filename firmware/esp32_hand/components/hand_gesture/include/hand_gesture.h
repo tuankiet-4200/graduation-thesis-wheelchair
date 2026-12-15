@@ -14,6 +14,7 @@ typedef enum { HG_CAL_GYRO, HG_CAL_ACCEL_VARIATION, HG_CAL_INVALID_ACCEL,
 typedef struct {
     float enter_deg, neutral_deg, filter_tau_ms;
     uint32_t dwell_ms, stale_ms;
+    uint32_t neutral_dwell_ms; /* 0 inherits dwell_ms for retained profiles. */
     unsigned forward_axis; /* 0 = relative pitch, 1 = relative roll; other = left. */
     int forward_sign, left_sign; /* +/-1, must be established on real mounting. */
     bool mapping_verified;

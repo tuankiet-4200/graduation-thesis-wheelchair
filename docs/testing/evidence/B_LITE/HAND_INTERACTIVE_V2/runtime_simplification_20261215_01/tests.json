@@ -1,0 +1,51 @@
+{
+  "status": "PASS focused host software only; hardware NOT RUN",
+  "log": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_simplification_20261215_01/tests_final.log",
+  "sha256": "9590521972fe02f1f7b30e5754027ebba202db9aed9a01c3681b9f338c0bda1f",
+  "executions": 76,
+  "new_RX": {
+    "cases": 18,
+    "normal_plus_sanitizer": 36
+  },
+  "old37980_characterization": 4,
+  "retained_HAND": {
+    "cases": 10,
+    "normal_plus_sanitizer": 20
+  },
+  "UDPv2_actual_V2_flags": {
+    "cases": 8,
+    "normal_plus_sanitizer": 16
+  },
+  "before_after_98_byte_two_steps": {
+    "before": {
+      "UART_owner_full_restrictions": 200,
+      "PI_stops": 410,
+      "max_slice": 98
+    },
+    "after": {
+      "UART_owner_full_restrictions": 6,
+      "PI_stops": 22,
+      "max_slice": 64
+    }
+  },
+  "load_model": {
+    "restriction_us": 65,
+    "PI_stop_us": 10,
+    "parse_us": 10,
+    "feedback_us": 2000,
+    "publish_us": 1000,
+    "start_ms": 9,
+    "before_first_step_ms": 20,
+    "after_first_step_ms": 3,
+    "next_step_delay_ms": 1,
+    "note": "Old next start-to-start>20 raises SERVICE; new tail completes within residence. Synthetic costs, not calibrated CPU times or measured MCU WCET. Real full functions/packet dispatch/feedback/PI/TX/export execute; omitted instruction costs prevent any physical bound claim."
+  },
+  "bounded_load": {
+    "two_frames_per_burst": 200,
+    "five_frames_per_burst": 500,
+    "service_max_modeled_ms": 5,
+    "residence_max_modeled_ms": 17
+  },
+  "adverse": "Residence>20, full service/background>20, overflow, fault, revocation, UART and original proof expiry remain fail-closed; STOP in queued/partial frames and held stale restart covered.",
+  "development_failures": "focused_01/02.log retained: old-cost model at service17 crossed residence, so fixture expectation of full98 decode was invalid; final service9 model isolates whole-loop overrun. No production deadline or fail-closed behavior changed to satisfy tests."
+}

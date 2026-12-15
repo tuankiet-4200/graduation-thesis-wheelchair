@@ -1,0 +1,2237 @@
+{
+  "captures": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/readiness_once/capture_bdzf9seo",
+      "original_status": "FAIL/INTERRUPTED: Host capture deadline expired before snapshot delivery; release Hand/remove VM; no retry",
+      "rows": 167,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T08:56:15.497401+00:00",
+        "2026-12-14T08:56:45.467249+00:00"
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "fault_values": {
+        "icr_fault": [
+          0
+        ],
+        "faults": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ]
+      },
+      "counters": {
+        "starts": [
+          0,
+          0
+        ],
+        "icr_stops": [
+          9,
+          22
+        ],
+        "comm_soft": [
+          16,
+          22
+        ],
+        "comm_resyncs": [
+          16,
+          21
+        ],
+        "comm_hard": [
+          0,
+          0
+        ],
+        "uart_errors": [
+          445,
+          445
+        ],
+        "parse_errors": [
+          0,
+          0
+        ],
+        "overflows": [
+          0,
+          0
+        ]
+      },
+      "motions": [],
+      "same_session_multiple_intents": [],
+      "capture_errors": [],
+      "interpretation": "Capture deadline/CLI interruption is a host-capture result, not proof of firmware fault. No physical button timing in these snapshots."
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/retest_02/capture_2xq663en",
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "rows": 994,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T09:01:23.975771+00:00",
+        "2026-12-14T09:04:23.848115+00:00"
+      ],
+      "states": [
+        0,
+        1,
+        2
+      ],
+      "fault_values": {
+        "icr_fault": [
+          0
+        ],
+        "faults": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ]
+      },
+      "counters": {
+        "starts": [
+          0,
+          15
+        ],
+        "icr_stops": [
+          63,
+          109
+        ],
+        "comm_soft": [
+          85,
+          129
+        ],
+        "comm_resyncs": [
+          85,
+          132
+        ],
+        "comm_hard": [
+          0,
+          0
+        ],
+        "uart_errors": [
+          445,
+          445
+        ],
+        "parse_errors": [
+          0,
+          0
+        ],
+        "overflows": [
+          0,
+          0
+        ]
+      },
+      "motions": [
+        {
+          "generation": 1,
+          "session": [
+            3508268031,
+            1766607271
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 401041,
+          "stop_ms": 403188,
+          "duration_ms": 2147,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            29142,
+            28285
+          ],
+          "max_CCR": [
+            124,
+            119
+          ]
+        },
+        {
+          "generation": 2,
+          "session": [
+            3508268031,
+            1766607273
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 414070,
+          "stop_ms": 414877,
+          "duration_ms": 807,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24000,
+            21428
+          ],
+          "max_CCR": [
+            158,
+            100
+          ]
+        },
+        {
+          "generation": 3,
+          "session": [
+            3508268031,
+            1766607274
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 418958,
+          "stop_ms": 420375,
+          "duration_ms": 1417,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25714,
+            26142
+          ],
+          "max_CCR": [
+            117,
+            111
+          ]
+        },
+        {
+          "generation": 4,
+          "session": [
+            3508268031,
+            1766607275
+          ],
+          "intent": 1,
+          "command": 3,
+          "start_ms": 425328,
+          "stop_ms": 426508,
+          "duration_ms": 1180,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25285,
+            25714
+          ],
+          "max_CCR": [
+            116,
+            110
+          ]
+        },
+        {
+          "generation": 5,
+          "session": [
+            3508268031,
+            1766607276
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 428399,
+          "stop_ms": 429761,
+          "duration_ms": 1362,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            26571
+          ],
+          "max_CCR": [
+            128,
+            112
+          ]
+        },
+        {
+          "generation": 6,
+          "session": [
+            3508268031,
+            1766607280
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 444185,
+          "stop_ms": 444792,
+          "duration_ms": 607,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24857,
+            19714
+          ],
+          "max_CCR": [
+            133,
+            93
+          ]
+        },
+        {
+          "generation": 7,
+          "session": [
+            3508268031,
+            1766607281
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 446849,
+          "stop_ms": 448391,
+          "duration_ms": 1542,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27000,
+            27000
+          ],
+          "max_CCR": [
+            127,
+            111
+          ]
+        },
+        {
+          "generation": 8,
+          "session": [
+            3508268031,
+            1766607287
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 468473,
+          "stop_ms": 470582,
+          "duration_ms": 2109,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            28714,
+            28714
+          ],
+          "max_CCR": [
+            128,
+            116
+          ]
+        },
+        {
+          "generation": 9,
+          "session": [
+            3508268031,
+            1766607291
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 484429,
+          "stop_ms": 486397,
+          "duration_ms": 1968,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            28714,
+            28285
+          ],
+          "max_CCR": [
+            125,
+            118
+          ]
+        },
+        {
+          "generation": 10,
+          "session": [
+            3508268031,
+            1766607297
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 505024,
+          "stop_ms": 506693,
+          "duration_ms": 1669,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            27428
+          ],
+          "max_CCR": [
+            121,
+            114
+          ]
+        },
+        {
+          "generation": 11,
+          "session": [
+            3508268031,
+            1766607299
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 512967,
+          "stop_ms": 513623,
+          "duration_ms": 656,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            20142,
+            20571
+          ],
+          "max_CCR": [
+            100,
+            96
+          ]
+        },
+        {
+          "generation": 12,
+          "session": [
+            3508268031,
+            1766607301
+          ],
+          "intent": 1,
+          "command": 3,
+          "start_ms": 516524,
+          "stop_ms": 517248,
+          "duration_ms": 724,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22714,
+            21428
+          ],
+          "max_CCR": [
+            126,
+            100
+          ]
+        },
+        {
+          "generation": 13,
+          "session": [
+            3508268031,
+            1766607305
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 529100,
+          "stop_ms": 529385,
+          "duration_ms": 285,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            428,
+            15857
+          ],
+          "max_CCR": [
+            127,
+            71
+          ]
+        },
+        {
+          "generation": 14,
+          "session": [
+            3508268031,
+            1766607310
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 540269,
+          "stop_ms": 541738,
+          "duration_ms": 1469,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27857,
+            26571
+          ],
+          "max_CCR": [
+            150,
+            114
+          ]
+        },
+        {
+          "generation": 15,
+          "session": [
+            3508268031,
+            1766607313
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 550951,
+          "stop_ms": null,
+          "duration_ms": null,
+          "stop_reason": null,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            14142,
+            15000
+          ],
+          "max_CCR": [
+            92,
+            88
+          ]
+        }
+      ],
+      "same_session_multiple_intents": [],
+      "capture_errors": [],
+      "interpretation": "Capture deadline/CLI interruption is a host-capture result, not proof of firmware fault. No physical button timing in these snapshots."
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/retest_03/capture_n7s64g39",
+      "original_status": "FAIL/INTERRUPTED: Host capture deadline expired before snapshot delivery; release Hand/remove VM; no retry",
+      "rows": 1663,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T09:37:21.604949+00:00",
+        "2026-12-14T09:42:21.542432+00:00"
+      ],
+      "states": [
+        0,
+        1,
+        2
+      ],
+      "fault_values": {
+        "icr_fault": [
+          0
+        ],
+        "faults": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ]
+      },
+      "counters": {
+        "starts": [
+          66,
+          114
+        ],
+        "icr_stops": [
+          424,
+          516
+        ],
+        "comm_soft": [
+          456,
+          510
+        ],
+        "comm_resyncs": [
+          470,
+          538
+        ],
+        "comm_hard": [
+          0,
+          0
+        ],
+        "uart_errors": [
+          445,
+          445
+        ],
+        "parse_errors": [
+          0,
+          0
+        ],
+        "overflows": [
+          0,
+          0
+        ]
+      },
+      "motions": [
+        {
+          "generation": 67,
+          "session": [
+            3508268031,
+            1766607655
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2564985,
+          "stop_ms": 2566710,
+          "duration_ms": 1725,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27428,
+            27428
+          ],
+          "max_CCR": [
+            131,
+            118
+          ]
+        },
+        {
+          "generation": 68,
+          "session": [
+            3508268031,
+            1766607658
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2575540,
+          "stop_ms": 2577137,
+          "duration_ms": 1597,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27000,
+            27000
+          ],
+          "max_CCR": [
+            123,
+            114
+          ]
+        },
+        {
+          "generation": 69,
+          "session": [
+            3508268031,
+            1766607658
+          ],
+          "intent": 2,
+          "command": 2,
+          "start_ms": 2578333,
+          "stop_ms": 2579804,
+          "duration_ms": 1471,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            27000
+          ],
+          "max_CCR": [
+            119,
+            114
+          ]
+        },
+        {
+          "generation": 70,
+          "session": [
+            3508268031,
+            1766607658
+          ],
+          "intent": 3,
+          "command": 1,
+          "start_ms": 2581453,
+          "stop_ms": 2583000,
+          "duration_ms": 1547,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27857,
+            26732
+          ],
+          "max_CCR": [
+            143,
+            115
+          ]
+        },
+        {
+          "generation": 71,
+          "session": [
+            3508268031,
+            1766607661
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2590638,
+          "stop_ms": 2591957,
+          "duration_ms": 1319,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26142,
+            26142
+          ],
+          "max_CCR": [
+            119,
+            113
+          ]
+        },
+        {
+          "generation": 72,
+          "session": [
+            3508268031,
+            1766607662
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2598137,
+          "stop_ms": 2599505,
+          "duration_ms": 1368,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26142,
+            26142
+          ],
+          "max_CCR": [
+            122,
+            113
+          ]
+        },
+        {
+          "generation": 73,
+          "session": [
+            3508268031,
+            1766607664
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2612328,
+          "stop_ms": 2613298,
+          "duration_ms": 970,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24857,
+            23571
+          ],
+          "max_CCR": [
+            138,
+            108
+          ]
+        },
+        {
+          "generation": 74,
+          "session": [
+            3508268031,
+            1766607667
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 2624552,
+          "stop_ms": 2625600,
+          "duration_ms": 1048,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            23142,
+            24000
+          ],
+          "max_CCR": [
+            111,
+            105
+          ]
+        },
+        {
+          "generation": 75,
+          "session": [
+            3508268031,
+            1766607670
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2634988,
+          "stop_ms": 2636136,
+          "duration_ms": 1148,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25210,
+            25210
+          ],
+          "max_CCR": [
+            133,
+            107
+          ]
+        },
+        {
+          "generation": 76,
+          "session": [
+            3508268031,
+            1766607673
+          ],
+          "intent": 1,
+          "command": 3,
+          "start_ms": 2645046,
+          "stop_ms": 2646357,
+          "duration_ms": 1311,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            26571
+          ],
+          "max_CCR": [
+            121,
+            112
+          ]
+        },
+        {
+          "generation": 77,
+          "session": [
+            3508268031,
+            1766607673
+          ],
+          "intent": 2,
+          "command": 1,
+          "start_ms": 2647937,
+          "stop_ms": 2649370,
+          "duration_ms": 1433,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26142,
+            26571
+          ],
+          "max_CCR": [
+            120,
+            112
+          ]
+        },
+        {
+          "generation": 78,
+          "session": [
+            3508268031,
+            1766607673
+          ],
+          "intent": 3,
+          "command": 2,
+          "start_ms": 2651415,
+          "stop_ms": 2652506,
+          "duration_ms": 1091,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24000,
+            24000
+          ],
+          "max_CCR": [
+            112,
+            107
+          ]
+        },
+        {
+          "generation": 79,
+          "session": [
+            3508268031,
+            1766607673
+          ],
+          "intent": 4,
+          "command": 4,
+          "start_ms": 2654293,
+          "stop_ms": 2655377,
+          "duration_ms": 1084,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25285,
+            24857
+          ],
+          "max_CCR": [
+            117,
+            108
+          ]
+        },
+        {
+          "generation": 80,
+          "session": [
+            3508268031,
+            1766607675
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2663310,
+          "stop_ms": 2664233,
+          "duration_ms": 923,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            22714
+          ],
+          "max_CCR": [
+            109,
+            101
+          ]
+        },
+        {
+          "generation": 81,
+          "session": [
+            3508268031,
+            1766607677
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2669177,
+          "stop_ms": 2670118,
+          "duration_ms": 941,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            22285
+          ],
+          "max_CCR": [
+            108,
+            102
+          ]
+        },
+        {
+          "generation": 82,
+          "session": [
+            3508268031,
+            1766607677
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2670850,
+          "stop_ms": 2671636,
+          "duration_ms": 786,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22285,
+            22714
+          ],
+          "max_CCR": [
+            108,
+            101
+          ]
+        },
+        {
+          "generation": 83,
+          "session": [
+            3508268031,
+            1766607684
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2685828,
+          "stop_ms": 2686875,
+          "duration_ms": 1047,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24428,
+            24857
+          ],
+          "max_CCR": [
+            114,
+            107
+          ]
+        },
+        {
+          "generation": 84,
+          "session": [
+            3508268031,
+            1766607685
+          ],
+          "intent": 1,
+          "command": 3,
+          "start_ms": 2691328,
+          "stop_ms": 2692457,
+          "duration_ms": 1129,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24857,
+            25285
+          ],
+          "max_CCR": [
+            116,
+            109
+          ]
+        },
+        {
+          "generation": 85,
+          "session": [
+            3508268031,
+            1766607685
+          ],
+          "intent": 2,
+          "command": 1,
+          "start_ms": 2693803,
+          "stop_ms": 2694647,
+          "duration_ms": 844,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            22714
+          ],
+          "max_CCR": [
+            108,
+            104
+          ]
+        },
+        {
+          "generation": 86,
+          "session": [
+            3508268031,
+            1766607686
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 2698008,
+          "stop_ms": 2698882,
+          "duration_ms": 874,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            23142,
+            22714
+          ],
+          "max_CCR": [
+            110,
+            104
+          ]
+        },
+        {
+          "generation": 87,
+          "session": [
+            3508268031,
+            1766607687
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2702948,
+          "stop_ms": 2704197,
+          "duration_ms": 1249,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27000,
+            25714
+          ],
+          "max_CCR": [
+            152,
+            112
+          ]
+        },
+        {
+          "generation": 88,
+          "session": [
+            3508268031,
+            1766607687
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2705315,
+          "stop_ms": 2706055,
+          "duration_ms": 740,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            22714
+          ],
+          "max_CCR": [
+            108,
+            100
+          ]
+        },
+        {
+          "generation": 89,
+          "session": [
+            3508268031,
+            1766607689
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2711505,
+          "stop_ms": 2712675,
+          "duration_ms": 1170,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            25285
+          ],
+          "max_CCR": [
+            153,
+            111
+          ]
+        },
+        {
+          "generation": 90,
+          "session": [
+            3508268031,
+            1766607690
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2715177,
+          "stop_ms": 2716054,
+          "duration_ms": 877,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22285,
+            23142
+          ],
+          "max_CCR": [
+            110,
+            105
+          ]
+        },
+        {
+          "generation": 91,
+          "session": [
+            3508268031,
+            1766607691
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2719337,
+          "stop_ms": 2720101,
+          "duration_ms": 764,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21428,
+            22285
+          ],
+          "max_CCR": [
+            108,
+            101
+          ]
+        },
+        {
+          "generation": 92,
+          "session": [
+            3508268031,
+            1766607694
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2728529,
+          "stop_ms": 2729566,
+          "duration_ms": 1037,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            23571,
+            23571
+          ],
+          "max_CCR": [
+            124,
+            105
+          ]
+        },
+        {
+          "generation": 94,
+          "session": [
+            3508268031,
+            1766607697
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2741609,
+          "stop_ms": 2742250,
+          "duration_ms": 641,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            20571
+          ],
+          "max_CCR": [
+            138,
+            97
+          ]
+        },
+        {
+          "generation": 95,
+          "session": [
+            3508268031,
+            1766607699
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2747402,
+          "stop_ms": 2749087,
+          "duration_ms": 1685,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27857,
+            27428
+          ],
+          "max_CCR": [
+            126,
+            116
+          ]
+        },
+        {
+          "generation": 96,
+          "session": [
+            3508268031,
+            1766607700
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2754617,
+          "stop_ms": 2756087,
+          "duration_ms": 1470,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27428,
+            26571
+          ],
+          "max_CCR": [
+            147,
+            114
+          ]
+        },
+        {
+          "generation": 97,
+          "session": [
+            3508268031,
+            1766607700
+          ],
+          "intent": 2,
+          "command": 3,
+          "start_ms": 2757976,
+          "stop_ms": 2759481,
+          "duration_ms": 1505,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26571,
+            27000
+          ],
+          "max_CCR": [
+            123,
+            116
+          ]
+        },
+        {
+          "generation": 98,
+          "session": [
+            3508268031,
+            1766607700
+          ],
+          "intent": 3,
+          "command": 4,
+          "start_ms": 2761207,
+          "stop_ms": 2762538,
+          "duration_ms": 1331,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26308,
+            26308
+          ],
+          "max_CCR": [
+            119,
+            114
+          ]
+        },
+        {
+          "generation": 99,
+          "session": [
+            3508268031,
+            1766607700
+          ],
+          "intent": 4,
+          "command": 2,
+          "start_ms": 2764645,
+          "stop_ms": 2765856,
+          "duration_ms": 1211,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26142,
+            25714
+          ],
+          "max_CCR": [
+            148,
+            112
+          ]
+        },
+        {
+          "generation": 100,
+          "session": [
+            3508268031,
+            1766607701
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2775910,
+          "stop_ms": 2776874,
+          "duration_ms": 964,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            23142,
+            24000
+          ],
+          "max_CCR": [
+            114,
+            107
+          ]
+        },
+        {
+          "generation": 101,
+          "session": [
+            3508268031,
+            1766607702
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2779427,
+          "stop_ms": 2780355,
+          "duration_ms": 928,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22285,
+            22714
+          ],
+          "max_CCR": [
+            109,
+            105
+          ]
+        },
+        {
+          "generation": 102,
+          "session": [
+            3508268031,
+            1766607702
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2781017,
+          "stop_ms": 2782205,
+          "duration_ms": 1188,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27000,
+            26142
+          ],
+          "max_CCR": [
+            124,
+            112
+          ]
+        },
+        {
+          "generation": 103,
+          "session": [
+            3508268031,
+            1766607704
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2787822,
+          "stop_ms": 2788902,
+          "duration_ms": 1080,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24428,
+            24428
+          ],
+          "max_CCR": [
+            116,
+            108
+          ]
+        },
+        {
+          "generation": 104,
+          "session": [
+            3508268031,
+            1766607705
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2792296,
+          "stop_ms": 2793492,
+          "duration_ms": 1196,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            24428,
+            24857
+          ],
+          "max_CCR": [
+            114,
+            109
+          ]
+        },
+        {
+          "generation": 105,
+          "session": [
+            3508268031,
+            1766607706
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2796136,
+          "stop_ms": 2797296,
+          "duration_ms": 1160,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25714,
+            24857
+          ],
+          "max_CCR": [
+            121,
+            109
+          ]
+        },
+        {
+          "generation": 106,
+          "session": [
+            3508268031,
+            1766607706
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2798109,
+          "stop_ms": 2799661,
+          "duration_ms": 1552,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            27000,
+            27000
+          ],
+          "max_CCR": [
+            120,
+            115
+          ]
+        },
+        {
+          "generation": 107,
+          "session": [
+            3508268031,
+            1766607707
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2806241,
+          "stop_ms": 2806841,
+          "duration_ms": 600,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21857,
+            18857
+          ],
+          "max_CCR": [
+            112,
+            95
+          ]
+        },
+        {
+          "generation": 108,
+          "session": [
+            3508268031,
+            1766607710
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2814741,
+          "stop_ms": 2816008,
+          "duration_ms": 1267,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            26142,
+            26142
+          ],
+          "max_CCR": [
+            120,
+            112
+          ]
+        },
+        {
+          "generation": 109,
+          "session": [
+            3508268031,
+            1766607710
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2817568,
+          "stop_ms": 2818455,
+          "duration_ms": 887,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22714,
+            23142
+          ],
+          "max_CCR": [
+            108,
+            108
+          ]
+        },
+        {
+          "generation": 110,
+          "session": [
+            3508268031,
+            1766607714
+          ],
+          "intent": 1,
+          "command": 4,
+          "start_ms": 2829300,
+          "stop_ms": 2830590,
+          "duration_ms": 1290,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            25459,
+            25884
+          ],
+          "max_CCR": [
+            118,
+            112
+          ]
+        },
+        {
+          "generation": 111,
+          "session": [
+            3508268031,
+            1766607714
+          ],
+          "intent": 2,
+          "command": 3,
+          "start_ms": 2832233,
+          "stop_ms": 2833008,
+          "duration_ms": 775,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            20571,
+            21428
+          ],
+          "max_CCR": [
+            105,
+            100
+          ]
+        },
+        {
+          "generation": 112,
+          "session": [
+            3508268031,
+            1766607715
+          ],
+          "intent": 1,
+          "command": 1,
+          "start_ms": 2836703,
+          "stop_ms": 2837263,
+          "duration_ms": 560,
+          "stop_reason": 3,
+          "targets": [
+            [
+              30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            23571,
+            18857
+          ],
+          "max_CCR": [
+            153,
+            101
+          ]
+        },
+        {
+          "generation": 113,
+          "session": [
+            3508268031,
+            1766607717
+          ],
+          "intent": 1,
+          "command": 2,
+          "start_ms": 2840548,
+          "stop_ms": 2841438,
+          "duration_ms": 890,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              -30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            22714,
+            23571
+          ],
+          "max_CCR": [
+            110,
+            104
+          ]
+        },
+        {
+          "generation": 114,
+          "session": [
+            3508268031,
+            1766607717
+          ],
+          "intent": 2,
+          "command": 4,
+          "start_ms": 2842671,
+          "stop_ms": 2843475,
+          "duration_ms": 804,
+          "stop_reason": 3,
+          "targets": [
+            [
+              -30000,
+              30000
+            ]
+          ],
+          "peak_abs_RPM_milli": [
+            21428,
+            21857
+          ],
+          "max_CCR": [
+            108,
+            104
+          ]
+        }
+      ],
+      "same_session_multiple_intents": [
+        {
+          "session": [
+            3508268031,
+            1766607658
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              4,
+              68
+            ],
+            [
+              2,
+              2,
+              69
+            ],
+            [
+              3,
+              1,
+              70
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607673
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              3,
+              76
+            ],
+            [
+              2,
+              1,
+              77
+            ],
+            [
+              3,
+              2,
+              78
+            ],
+            [
+              4,
+              4,
+              79
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607677
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              81
+            ],
+            [
+              2,
+              4,
+              82
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607685
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              3,
+              84
+            ],
+            [
+              2,
+              1,
+              85
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607687
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              87
+            ],
+            [
+              2,
+              4,
+              88
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607700
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              96
+            ],
+            [
+              2,
+              3,
+              97
+            ],
+            [
+              3,
+              4,
+              98
+            ],
+            [
+              4,
+              2,
+              99
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607702
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              101
+            ],
+            [
+              2,
+              4,
+              102
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607706
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              105
+            ],
+            [
+              2,
+              4,
+              106
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607710
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              1,
+              108
+            ],
+            [
+              2,
+              4,
+              109
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607714
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              4,
+              110
+            ],
+            [
+              2,
+              3,
+              111
+            ]
+          ]
+        },
+        {
+          "session": [
+            3508268031,
+            1766607717
+          ],
+          "intents_commands_generations": [
+            [
+              1,
+              2,
+              113
+            ],
+            [
+              2,
+              4,
+              114
+            ]
+          ]
+        }
+      ],
+      "capture_errors": [],
+      "interpretation": "Capture deadline/CLI interruption is a host-capture result, not proof of firmware fault. No physical button timing in these snapshots."
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/retest_03/capture_nssuuahd",
+      "original_status": "FAIL/INTERRUPTED: Programmer CLI failed (exit 1); release Hand and remove VM",
+      "rows": 448,
+      "all_raw_snapshots_equal_JSONL": true,
+      "all_sample_output_gates_valid": true,
+      "host_first_last": [
+        "2026-12-14T09:58:06.007253+00:00",
+        "2026-12-14T09:59:26.170235+00:00"
+      ],
+      "states": [
+        0,
+        1
+      ],
+      "fault_values": {
+        "icr_fault": [
+          0
+        ],
+        "faults": [
+          0
+        ],
+        "first_valid": [
+          0
+        ],
+        "monitor_reason": [
+          0
+        ]
+      },
+      "counters": {
+        "starts": [
+          0,
+          0
+        ],
+        "icr_stops": [
+          55,
+          71
+        ],
+        "comm_soft": [
+          84,
+          101
+        ],
+        "comm_resyncs": [
+          84,
+          101
+        ],
+        "comm_hard": [
+          0,
+          0
+        ],
+        "uart_errors": [
+          700,
+          700
+        ],
+        "parse_errors": [
+          0,
+          0
+        ],
+        "overflows": [
+          0,
+          0
+        ]
+      },
+      "motions": [],
+      "same_session_multiple_intents": [],
+      "capture_errors": [
+        {
+          "exit_code": 1,
+          "log": "cli_0898.txt"
+        }
+      ],
+      "interpretation": "Capture deadline/CLI interruption is a host-capture result, not proof of firmware fault. No physical button timing in these snapshots."
+    }
+  ],
+  "identity": {
+    "status": "HAND MAC/FLASH/FULL READBACK PASS",
+    "mode": "hand-readback-resume",
+    "manifest_sha256": "7cc4e4152c47f3b81d69fe6c4901a12991093e7736bfd098112030284a51b3ac",
+    "VM": "OFF",
+    "write_performed": false,
+    "erase_performed": false,
+    "write_status": "PASS (verified prior write)",
+    "readback_status": "FULL READBACK PASS",
+    "write_evidence": {
+      "directory": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/deploy_hand/flash_hand_ds3q9lvy",
+      "result_sha256": "16aec88072774c491d605783de4cf617efa9333fa2d12a8e5321e9fd551c7779",
+      "hand_flash_sha256": "5f398621b23a11c6e7590d244fb27a5bb598938cc9549d465c15f29d7ac26e2a",
+      "write_log_sha256": "3ca403139c8f82c76e7cb4a528ce92bea597436279384e7c80de85c0529050ce",
+      "write_record_index": 1,
+      "port_at_write": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "mac": "38:18:2b:2e:e9:d4",
+      "status": "WRITE PASS; prior exit0 and all esptool hashes verified"
+    },
+    "full_readbacks": {
+      "0x1000": {
+        "file": "hand_0x1000_readback.bin",
+        "bytes": 25984,
+        "sha256": "a1bafc95696c7663d32fdf57b35cf7ce92c06e4b1a23f8302a0238791df7f848",
+        "status": "FULL READBACK PASS"
+      },
+      "0x8000": {
+        "file": "hand_0x8000_readback.bin",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "status": "FULL READBACK PASS"
+      },
+      "0x10000": {
+        "file": "hand_0x10000_readback.bin",
+        "bytes": 771232,
+        "sha256": "83bc0586e6bab4e8704c50142abbe3184322c05b9b551c5d9d111d0c4bfe1425",
+        "status": "FULL READBACK PASS"
+      }
+    },
+    "live_hand_mac_verified": true,
+    "esp_baud": 38400,
+    "esp_timeout_s": 300,
+    "esp_read_chunk": 32768,
+    "completed_esp": [
+      "hand"
+    ],
+    "error": null,
+    "scope": "No flash/erase/STM32/Bridge operation in this session. Prior write and present full readback are distinct. Esptool connection/read may reset Hand; recalibrate Neutral8s after final read."
+  },
+  "cold_boot_failure_01_exists": false,
+  "original_hardware_files_unchanged": 8293,
+  "limitations": [
+    "Soft incident counters prove revocation/resynchronization, not a unique RF/UART/IMU root cause.",
+    "Stored comm_beacon_ms can belong to an older incident; do not assign every later STOP to that expiry.",
+    "No synchronized publisher/central per-event cause in old88-word captures; new companion supplies first software revoke classification.",
+    "Operator reports physical held four-direction success separately; raw button state/physical Neutral not measured.",
+    "No updated candidate hardware acceptance; no unique cold-boot root cause demonstrated."
+  ]
+}

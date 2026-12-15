@@ -20,6 +20,9 @@ static void revoke(icr_runtime_t *r)
     r->authorized=false;r->command=0;r->released=false;r->have_seq=false;r->have_rx=false;
     r->intent=0;r->floor=0;r->output_inhibited=true;
     r->source_released=false;
+#if ICR_HAND_INTERACTIVE_V2
+    r->hand_control=false;r->hand_neutral=false;
+#endif
     if(!r->session || r->session==UINT64_MAX) {r->session=0;r->fault=ICR_EXHAUSTED;}
     else ++r->session;
     r->state=r->fault?ICR_FAULT:ICR_IDLE;
@@ -38,10 +41,17 @@ void icr_fault(icr_runtime_t *r,uint8_t reason)
         revoke(r);
     }
 }
-void icr_comm_interrupt(icr_runtime_t *r,uint32_t now)
+static void comm_interrupt(icr_runtime_t *r,uint32_t now,uint32_t cause)
 {
     if(r->fault)return; /* No automatic clearing/downgrade of any hard latch. */
     if(!r->comm_incident){
+#if ICR_HAND_INTERACTIVE_V2
+        r->comm_cause=cause;r->comm_at=now;
+        r->comm_rx_age=r->have_rx?now-r->last_rx:(r->comm_saved_rx?now-r->comm_rx:UINT32_MAX);
+        r->comm_beacon_age=r->have_rx?now-r->beacon:(r->comm_saved_rx?now-r->comm_beacon:UINT32_MAX);
+#else
+        (void)cause;
+#endif
         ++r->comm_soft;r->comm_incident=true;
         /* STOP/reboot/K0 may already have retired the authority/session. Do
          * not retire that unused session again just because its old proof expires. */
@@ -53,6 +63,10 @@ void icr_comm_interrupt(icr_runtime_t *r,uint32_t now)
     r->source_released=false;r->output_inhibited=true;
     r->state=r->fault?ICR_FAULT:ICR_IDLE;
 }
+void icr_comm_interrupt(icr_runtime_t *r,uint32_t now){comm_interrupt(r,now,0);}
+#if ICR_HAND_INTERACTIVE_V2
+void icr_comm_observe(icr_runtime_t *r,uint32_t now,uint32_t cause){comm_interrupt(r,now,cause);}
+#endif
 void icr_tick(icr_runtime_t *r,uint32_t now)
 {
     r->output_inhibited=true;
@@ -60,7 +74,7 @@ void icr_tick(icr_runtime_t *r,uint32_t now)
     if(r->comm_hold)expired=expired || (r->comm_saved_rx?
         ((uint32_t)(now-r->comm_rx)>=ICR_TIMEOUT_MS || (uint32_t)(now-r->comm_beacon)>=ICR_DEADLINE_MS):
         (uint32_t)(now-r->comm_since)>=ICR_TIMEOUT_MS);
-    if(expired)icr_comm_interrupt(r,now);
+    if(expired)comm_interrupt(r,now,1); /* Source proof expiry, not a physical diagnosis. */
     if(r->fault || r->state!=ICR_RUNNING || (r->selected!=ICR_HAND && r->selected!=ICR_VOICE)){r->authorized=false;r->command=0;}
 }
 bool icr_parse_recoverable(int result)
@@ -69,7 +83,7 @@ void icr_frame_error(icr_runtime_t *r,int result,uint32_t now)
 {
     icr_tick(r,now);if(r->fault)return;
     if(!icr_parse_recoverable(result)){icr_fault(r,ICR_TRANSPORT);return;}
-    icr_comm_interrupt(r,now);
+    comm_interrupt(r,now,5); /* Validated recoverable parser classification. */
 }
 void icr_stop_local(icr_runtime_t *r)
 {
@@ -83,6 +97,19 @@ void icr_voice_end(icr_runtime_t *r,uint8_t outcome)
     if(r->selected==ICR_VOICE && r->voice_active && r->voice_outcome==ICR_R_CONTINUING)
         r->voice_outcome=outcome;
 }
+#if ICR_HAND_INTERACTIVE_V2
+static void hand_pause(icr_runtime_t *r)
+{
+    if(r->authorized)++r->stops;
+    r->authorized=false;r->command=0;r->output_inhibited=true;r->state=ICR_READY;
+    /* Keep session/sequence/freshness and the consumed intent watermark. */
+}
+bool icr_hand_complete(icr_runtime_t *r)
+{
+    if(r->selected!=ICR_HAND || !r->hand_control || !r->authorized || r->fault)return false;
+    hand_pause(r);r->hand_neutral=false;return true;
+}
+#endif
 icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
 {
     icr_tick(r,now);
@@ -162,6 +189,14 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
     r->source_released=(p->flags&ICR_VALID) && !(p->flags&ICR_PRESS) && !p->command;
     if(r->comm_hold){r->comm_hold=false;++r->comm_resyncs;}
     r->comm_incident=false;r->comm_saved_rx=false;
+#if ICR_HAND_INTERACTIVE_V2
+    /* A fresh publisher transition is restrictive, never a Neutral proof or
+     * permission. A true input failure/release publishes global STOP instead.
+     * Keep an already established Neutral only before its first direction. */
+    if(p->flags==ICR_PRESS && p->intent && r->hand_control && p->intent==r->intent) {
+        hand_pause(r);return true;
+    }
+#endif
     if(!(p->flags&ICR_VALID)){
         if(r->authorized || r->floor || (r->intent && p->intent!=r->intent))revoke(r);
         else if(!r->intent){r->released=false;if(!r->fault)r->state=ICR_IDLE;}
@@ -172,12 +207,32 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
         if(r->source_released){r->released=true;if(!r->fault)r->state=ICR_READY;}return true;
     }
     if(r->fault){r->released=false;return false;}
+#if ICR_HAND_INTERACTIVE_V2
+    if(!r->released || !p->intent)return false;
+    if(p->intent<r->floor){hand_pause(r);r->hand_neutral=false;return false;}
+    if(!p->command) {
+        if(r->hand_control && p->intent==r->intent && r->hand_neutral)return true;
+        /* Every valid Neutral after movement carries a new, single-use intent.
+         * A delayed old Neutral cannot rearm a completed/consumed intent. */
+        if(p->intent<=r->floor){hand_pause(r);return false;}
+        hand_pause(r);r->intent=p->intent;r->floor=p->intent;
+        r->hand_control=true;r->hand_neutral=true;return true;
+    }
+    if(!r->hand_control || p->intent!=r->intent){hand_pause(r);r->hand_neutral=false;return false;}
+    if(r->authorized && p->command!=r->command){hand_pause(r);r->hand_neutral=false;return false;}
+    if(!r->authorized) {
+        if(!r->hand_neutral)return false;
+        ++r->starts;r->hand_neutral=false;
+    }
+    r->command=p->command;r->authorized=true;r->state=ICR_RUNNING;return true;
+#else
     if(!r->released || !p->intent || p->intent<r->floor)return false;
     if(r->intent && p->intent!=r->intent){revoke(r);return false;}
     if(!r->intent){if(p->intent<=r->floor)return false;r->intent=p->intent;}
     if(!p->command){if(r->authorized)revoke(r);return true;}
     if(!r->authorized)++r->starts;
     r->floor=p->intent;r->command=p->command;r->authorized=true;r->state=ICR_RUNNING;return true;
+#endif
 }
 bool icr_recover(icr_runtime_t *r,bool press,bool transport_ok,uint32_t now)
 {
@@ -193,6 +248,9 @@ static void hand_revoke(icr_hand_t *h)
 {
     if(h->active)h->stop_pending=true;
     h->active=false;h->moved=false;h->qualified=false;h->command=0;mb_reset(&h->button);
+#if ICR_HAND_INTERACTIVE_V2
+    h->transitioning=false;h->restrict_pending=false;h->need_neutral=false;
+#endif
 }
 void icr_hand_init(icr_hand_t *h,uint64_t id)
 {*h=(icr_hand_t){.id=id};mb_reset(&h->button);}
@@ -216,7 +274,15 @@ void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t c
     if(!h->connected){hand_revoke(h);h->reason=ICR_H_WAIT_LINK;return;}
     if(edge.released){hand_revoke(h);h->reason=ICR_H_NEED_RELEASE;return;}
     if(!fresh){
+#if ICR_HAND_INTERACTIVE_V2
+        if(waiting && h->active && !high) {
+            if(!h->transitioning)h->restrict_pending=true;
+            if(h->moved)h->need_neutral=true;
+            h->transitioning=true;h->reason=ICR_H_WAIT_DIRECTION;return;
+        }
+#else
         if(waiting && h->active && !h->moved && !high){h->command=0;h->reason=ICR_H_WAIT_DIRECTION;return;}
+#endif
         if(waiting && !h->active && !edge.pressed){h->qualified=false;h->reason=ICR_H_NEED_NEUTRAL;return;}
         hand_revoke(h);h->reason=ICR_H_INPUT_INVALID;return;
     }
@@ -224,8 +290,26 @@ void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t c
     if(edge.pressed){
         if(!h->qualified || command || h->intent==UINT32_MAX){hand_revoke(h);h->reason=ICR_H_NEED_NEUTRAL;return;}
         ++h->intent;h->active=true;h->moved=false;h->qualified=false;
+#if ICR_HAND_INTERACTIVE_V2
+        h->restrict_pending=true; /* Publish the actual press-in-Neutral proof now. */
+#endif
     }
+#if ICR_HAND_INTERACTIVE_V2
+    h->transitioning=false;
+    if(h->active) {
+        if(!command && h->moved) {
+            if(h->intent==UINT32_MAX){hand_revoke(h);h->reason=ICR_H_NEED_RELEASE;return;}
+            ++h->intent;h->moved=false;h->restrict_pending=true;h->need_neutral=false;
+        } else if(command && h->moved && command!=h->command) {
+            if(!h->need_neutral)h->restrict_pending=true;
+            h->need_neutral=true;h->reason=ICR_H_NEED_NEUTRAL;return;
+        }
+        if(command && h->need_neutral){h->reason=ICR_H_NEED_NEUTRAL;return;}
+        h->command=command;if(command)h->moved=true;
+    }
+#else
     if(h->active){if(!command && h->moved){hand_revoke(h);h->reason=ICR_H_NEED_RELEASE;return;}h->command=command;if(command)h->moved=true;}
+#endif
     else h->command=0;
     h->reason=h->active?(h->moved?ICR_H_ACTIVE:ICR_H_WAIT_DIRECTION):
         (h->button.state!=MB_RELEASED?ICR_H_NEED_RELEASE:(command?ICR_H_NEED_NEUTRAL:ICR_H_WAIT_PRESS));
@@ -233,12 +317,23 @@ void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t c
 bool icr_hand_take(icr_hand_t *h,uint32_t now,uint32_t acquired,bool valid,icr_packet_t *out)
 {
     if(!h || !out || !h->id)return false;
-    if(h->sent && (uint32_t)(now-h->last_publish)<ICR_PERIOD_MS && !h->stop_pending)return false;
+    if(h->sent && (uint32_t)(now-h->last_publish)<ICR_PERIOD_MS && !h->stop_pending
+#if ICR_HAND_INTERACTIVE_V2
+       && !h->restrict_pending
+#endif
+    )return false;
+#if ICR_HAND_INTERACTIVE_V2
+    h->restrict_pending=false;
+#endif
     h->last_publish=now;h->sent=true;
     if(h->stop_pending || h->seq==UINT32_MAX){
         *out=(icr_packet_t){.type=ICR_STOP,.source=ICR_HAND};hand_revoke(h);h->stop_pending=false;return true;
     }
     bool fresh=valid && (uint32_t)(now-acquired)<=ICR_SAMPLE_MS;
+#if ICR_HAND_INTERACTIVE_V2
+    /* Restriction is not a fabricated Neutral or a cached directional permit. */
+    if(h->need_neutral)fresh=false;
+#endif
     *out=(icr_packet_t){.type=ICR_COMMAND,.source=ICR_HAND,.hand=h->id,.bridge=h->context.bridge,
         .session=h->context.session,.seq=++h->seq,.intent=h->active?h->intent:0,
         .beacon=h->context.beacon,.age=fresh?(uint16_t)(now-acquired):0,.flags=fresh?ICR_VALID:0};

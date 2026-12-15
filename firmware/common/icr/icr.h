@@ -7,6 +7,12 @@
 #ifndef ICR_LITE
 #define ICR_LITE 0
 #endif
+#ifndef ICR_HAND_INTERACTIVE_V2
+#define ICR_HAND_INTERACTIVE_V2 0
+#endif
+#if ICR_HAND_INTERACTIVE_V2 && !ICR_LITE
+#error HAND_interactive_V2_requires_B_Lite
+#endif
 #if ICR_LITE
 #define ICR_WIRE_VERSION 3u
 #else
@@ -69,6 +75,10 @@ typedef struct {
     uint8_t voice_outcome;
     bool source_released; /* Latest fresh VALID/Neutral/debounced-release report. */
     bool comm_incident; /* Count/revoke once until genuine fresh-source resync. */
+#if ICR_HAND_INTERACTIVE_V2
+    bool hand_control, hand_neutral; /* Control hold is not motor permission. */
+    uint32_t comm_cause, comm_at, comm_rx_age, comm_beacon_age; /* Diagnostic only. */
+#endif
 #endif
 } icr_runtime_t;
 void icr_init(icr_runtime_t *r,uint64_t seed);
@@ -83,6 +93,11 @@ enum { ICR_R_REJECTED, ICR_R_AUTHORIZED, ICR_R_ACCEPTED, ICR_R_CONTINUING,
        ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE };
 icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now);
 void icr_voice_end(icr_runtime_t *r,uint8_t outcome);
+#if ICR_HAND_INTERACTIVE_V2
+bool icr_hand_complete(icr_runtime_t *r); /* Genuine turn completion only. */
+enum { ICR_C_UNKNOWN, ICR_C_PROOF, ICR_C_UART, ICR_C_SERVICE, ICR_C_RESIDENCE, ICR_C_FRAME };
+void icr_comm_observe(icr_runtime_t *r,uint32_t now,uint32_t cause);
+#endif
 #endif
 /* STM32 UART policy only. Bridge keeps its existing hard-error handler. */
 void icr_frame_error(icr_runtime_t *r,int result,uint32_t now);
@@ -103,6 +118,9 @@ typedef struct {
     uint8_t reason; /* Diagnostic only: ICR_H_* below. */
 #if ICR_LITE
     bool raw_high;
+#if ICR_HAND_INTERACTIVE_V2
+    bool transitioning, restrict_pending, need_neutral;
+#endif
 #endif
 } icr_hand_t;
 enum { ICR_H_WAIT_LINK, ICR_H_FAULT, ICR_H_INPUT_INVALID, ICR_H_NEED_RELEASE,
@@ -110,8 +128,8 @@ enum { ICR_H_WAIT_LINK, ICR_H_FAULT, ICR_H_INPUT_INVALID, ICR_H_NEED_RELEASE,
        ICR_H_RF_HOLD };
 void icr_hand_init(icr_hand_t *h,uint64_t id);
 void icr_hand_status(icr_hand_t *h,const icr_packet_t *p,uint32_t now);
-/* transition is a fresh calibrated AMBIGUOUS/dwell sample, never sensor loss.
- * Only a never-moved Neutral press may wait through it; RUNNING revokes. */
+/* transition is fresh calibrated ambiguity/dwell, never sensor loss. V2 stops
+ * ordinary transitions and requires fresh Neutral without restoring a revoke. */
 void icr_hand_input(icr_hand_t *h,bool high,bool valid,bool transition,uint8_t command,uint32_t acquired,uint32_t now);
 bool icr_hand_take(icr_hand_t *h,uint32_t now,uint32_t acquired,bool valid,icr_packet_t *out);
 typedef struct {

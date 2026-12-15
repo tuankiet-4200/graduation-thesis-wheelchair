@@ -1,0 +1,20 @@
+{
+  "scenarios": {
+    "RF_freshness_core_and_actual_Bridge_loop": 20,
+    "actual_Bridge_trace_and_Voice_loop": 38,
+    "Voice_native_production_platform": 16,
+    "actual_RF_adapter_ownership": 32,
+    "retained_Bridge_recovery": 16
+  },
+  "scenario_executions": 122,
+  "sanitizers": "ASan + UBSan + float-cast-overflow where supported by target Makefile",
+  "logs": {
+    "focused_tests.log": "984803a7d41c982996935d08fda925ee673ea1bde02e874bb58ab40e1e0f8a94",
+    "rf_adapter_tests.log": "4c2fbaf766f7c61809a08392047f5b1eb75a572d0b4175211112a9306414e25b",
+    "retained_bridge_tests.log": "550329398b252443d651d6fb037fabe928efb87d08a8c7079c91aef0581b2058"
+  },
+  "host_only": true,
+  "limitations": "Fake peripheral IO/callback schedule; not RF latency/ESP32 WCET/physical STOP or hardware acceptance",
+  "command": "make -j1 -C tests/icr_lite -f Makefile.rf_callback callback_test; retained commands in logs",
+  "actual_radio_adapter_cases": "timeout timely_completion_boundary timely_completion_wrap late_completion_boundary completion_queue_loss duplicate_completion wrong_ticket late_recovery late_recovery_wrap api_failure api_failure_callback mac_failure sustained_mac_loss wrong_owner wrong_peer_callback copy_stop"
+}

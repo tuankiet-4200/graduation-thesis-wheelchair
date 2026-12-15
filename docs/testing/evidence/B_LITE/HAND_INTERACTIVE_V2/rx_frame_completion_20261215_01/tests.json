@@ -1,0 +1,21 @@
+{
+  "status": "PASS focused host gates; hardware unverified",
+  "logs_sha256": {
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_review_20261215_01/baseline_two_frame.log": "89120d8f33215be02e90e32fa89d79709eb3865450680c0631ee6ff9021a09ae",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_review_20261215_01/characterization_final.log": "065f24ef3d90cb3aeaff383c41a957fb5fafdde4a6c982cdc3e72e8f7bfd5cb9",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_review_20261215_01/tail_latest.log": "d30a93dfc9ea6e55051e18dcf700d7a406b65963bcb62f076e5b8a11b280e507",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rx_frame_completion_20261215_01/old_fails_new_regression.log": "12a8078e7e302c96636f3b9539e1dd4a29b2a771c9c31163147f46bc4a14ce32",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rx_frame_completion_20261215_01/hand_regression.log": "62dff53c1208fa79b4c2df4267a54d11536a3408712da337ea64ca0262363de2",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rx_frame_completion_20261215_01/shared_uart_regression.log": "1320a972c91122afb3b627d2ca83b450489c3f3cb441122a04091a51a6ba5356",
+    "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rx_frame_completion_20261215_01/decoder.log": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+  },
+  "before_fails_after_passes": "Same98-byte HELLO+released Hand burst, modeled17ms service schedule; old tail waits>20ms, new completes98 bytes in first service.",
+  "model_limit": "Scheduling assumptions explicit; no actual CPU cost/queue waveform measured by host test.",
+  "core_queue_wrap_console": "3 core/queue cases +4 actual console cases xnormal/sanitizer=14 executions",
+  "tail_safety": "STOP/no next-frame replay, CRC, residence21, time budget20, original proof expiry;5 cases x2profiles xnormal/sanitizer=20",
+  "HAND_regression": "19 cases x2profiles xnormal/sanitizer=76",
+  "shared_VOICE_UART": "8 cases xnormal/sanitizer powered profile1 with actual V2/Hand30 flags=16",
+  "default_UART": "8 cases xnormal/sanitizer profile1, V2 off=16",
+  "decoder": "2 Python tests",
+  "development_failures": "Initial local fixture Makefile/include naming and20ms equality assumption corrected; logs preserved. Residence guard remains strictly>20."
+}

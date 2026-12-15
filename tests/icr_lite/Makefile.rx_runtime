@@ -1,0 +1,28 @@
+include Makefile
+O=../../docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_simplification_20261215_01
+CFG=$(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 -I../.. $(M_INC)
+WRAP=-Wl,--wrap=icr_motion_hw_restrict -Wl,--wrap=pi_speed_stop -Wl,--wrap=icr_parse -Wl,--wrap=icr_motion_hw_step -Wl,--wrap=icr_motion_hw_publish
+SRC=test_rx_runtime.c $(filter-out test_platform.c,$(PLATFORM))
+OLD_SRC=test_rx_runtime.c $(filter-out test_platform.c $(FW)/ICR/Src/icr_stm32.c $(FW)/ICRMotion/Src/icr_motion_hw.c,$(PLATFORM)) $(O)/before/firmware/stm32_controller/ICR/Src/icr_stm32.c $(O)/before/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c
+$(O)/rx: $(SRC) test_hand_v2_platform.c
+	$(CC) $(FLAGS) $(CFG) -DOPTION_C=1 $(SRC) $(WRAP) -lm -o $@
+$(O)/rx_san: $(SRC) test_hand_v2_platform.c
+	$(CC) $(FLAGS) $(SAN) $(CFG) -DOPTION_C=1 $(SRC) $(WRAP) -lm -o $@
+$(O)/before_rx: $(OLD_SRC) test_hand_v2_platform.c
+	$(CC) $(FLAGS) $(CFG) -DOPTION_C=0 $(OLD_SRC) $(WRAP) -lm -o $@
+$(O)/before_rx_san: $(OLD_SRC) test_hand_v2_platform.c
+	$(CC) $(FLAGS) $(SAN) $(CFG) -DOPTION_C=0 $(OLD_SRC) $(WRAP) -lm -o $@
+CASES=work cycle wrap sustained burst residence service background overflow inconsistent recovery stop_queue stop_partial crc fault revoke uart proof
+.PHONY: rx_runtime
+rx_runtime: $(O)/rx $(O)/rx_san $(O)/before_rx $(O)/before_rx_san
+	for b in rx rx_san; do for c in $(CASES); do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+	for b in before_rx before_rx_san; do for c in work cycle; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done
+
+$(O)/voice: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+$(O)/voice_san: $(SESSION_NATIVE) voice_session_fixture.c
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) $(SESSION_NATIVE) -lm -o $@
+.PHONY: rx_compatibility
+rx_compatibility: build/hand_v2_platform_1 build/hand_v2_platform_san_1 $(O)/voice $(O)/voice_san
+	for b in build/hand_v2_platform_1 build/hand_v2_platform_san_1; do for c in natural direct waiting_release loss stop expiry turn monitor settle waiting_fault; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $$b $$c || exit 1; done; done
+	for b in voice voice_san; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 $(O)/$$b $$c || exit 1; done; done

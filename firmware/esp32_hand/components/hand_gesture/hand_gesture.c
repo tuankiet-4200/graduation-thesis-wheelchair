@@ -20,6 +20,7 @@ bool hg_init(hand_gesture_t *g,hg_config_t c)
     if(!isfinite(c.enter_deg) || !isfinite(c.neutral_deg) || !isfinite(c.filter_tau_ms) ||
        c.neutral_deg<=0 || c.enter_deg<=c.neutral_deg || c.enter_deg>45 ||
        c.filter_tau_ms<=0 || c.filter_tau_ms>1000 || c.dwell_ms==0 || c.dwell_ms>2000 ||
+       (c.neutral_dwell_ms && (c.neutral_dwell_ms<40u || c.neutral_dwell_ms>c.dwell_ms)) ||
        c.stale_ms==0 || c.stale_ms>1000 || c.forward_axis>1 ||
        (c.forward_sign!=1 && c.forward_sign!=-1) || (c.left_sign!=1 && c.left_sign!=-1) ||
        c.cal_settle_ms>1000 || c.cal_window_ms<1000 || c.cal_window_ms>1500 ||
@@ -83,7 +84,9 @@ static void dwell(hand_gesture_t *g,hg_state_t candidate,uint32_t at)
     }
     if(g->state==candidate) { g->pending=HG_INVALID; g->reason=HG_OK; return; }
     if(g->pending!=candidate) { g->pending=candidate; g->pending_since_ms=at; }
-    if((uint32_t)(at-g->pending_since_ms)>=g->config.dwell_ms) {
+    uint32_t required=candidate==HG_NEUTRAL && g->config.neutral_dwell_ms?
+        g->config.neutral_dwell_ms:g->config.dwell_ms;
+    if((uint32_t)(at-g->pending_since_ms)>=required) {
         g->state=candidate; g->reason=HG_OK;
         if(candidate==HG_NEUTRAL) g->need_neutral=false;
     } else {

@@ -1,0 +1,425 @@
+{
+  "status": "OFFLINE RAW/DEPLOYMENT HASH VERIFICATION PASS; readiness acceptance NOT CLOSED",
+  "candidate_manifest_sha256": "4890dd0e616ba86b4fbd5778102731599590d5d81a81b7d68b315a949e40594c",
+  "deployment": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/deploy_stm32/flash_drg_bjs1",
+      "status": "FLASH/VERIFY/READBACK PASS"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/deploy_hand/flash_hand_hgy_qh8r",
+      "status": "HAND MAC/FLASH/FULL READBACK PASS"
+    }
+  ],
+  "original_capture_status": "FAIL/INTERRUPTED: Unexpected fault; release Hand, keep VM OFF, preserve evidence",
+  "operator_addendum": "VM disconnected; deadman held Neutral first, directional gestures later. Not inserted into originals.",
+  "raw_snapshots_equal_JSONL": 277,
+  "raw_companion_equal_JSONL": 276,
+  "all_available_ACK_pairs_match": true,
+  "missing_final_companion": "Base capture rejects unexpected fault before invoking companion callback; no final29-word read was attempted. Do not fabricate it.",
+  "commands_all_exit0": 832,
+  "sample_output_checks_pass": true,
+  "host_first_last_UTC": [
+    "2026-12-14T17:34:39.780400+00:00",
+    "2026-12-14T17:36:04.430170+00:00"
+  ],
+  "counters": {
+    "starts": [
+      0,
+      1
+    ],
+    "comm_soft": [
+      32,
+      44
+    ],
+    "comm_resyncs": [
+      33,
+      45
+    ],
+    "comm_hard": [
+      0,
+      0
+    ],
+    "uart_errors": [
+      1336,
+      1336
+    ],
+    "parse_errors": [
+      1,
+      1
+    ],
+    "overflows": [
+      0,
+      0
+    ],
+    "rx_bytes": [
+      526861,
+      776041
+    ]
+  },
+  "diagnostic_accepted_rejected": {
+    "accepted": [
+      8767,
+      12921
+    ],
+    "rejected": [
+      150,
+      207
+    ]
+  },
+  "peers_and_service_max": {
+    "packet_bridge_hi": [
+      2211971753
+    ],
+    "packet_bridge_lo": [
+      3430160994
+    ],
+    "packet_hand_hi": [
+      1918310140
+    ],
+    "packet_hand_lo": [
+      3916390640
+    ],
+    "service_gap_max": [
+      17
+    ]
+  },
+  "incidents": [
+    {
+      "counter": 32,
+      "first_sample_tick": 206508,
+      "before_capture": true,
+      "comm_at": 205921,
+      "comm_cause": 1,
+      "comm_rx_age": 47,
+      "comm_beacon_age": 160,
+      "stop_at": 203789,
+      "stop_source": 2,
+      "last_accepted_rx": 205874,
+      "issued_beacon": 205761,
+      "beacon_age_at_last_acceptance": 113,
+      "retired_proof_after_preceding_STOP": false,
+      "expiry_after_STOP_ms": null,
+      "classification": "Proof expiry without a preceding received wire STOP since last accepted input"
+    },
+    {
+      "counter": 33,
+      "first_sample_tick": 213417,
+      "before_capture": false,
+      "comm_at": 213210,
+      "comm_cause": 4,
+      "comm_rx_age": 22,
+      "comm_beacon_age": 97,
+      "stop_at": 203789,
+      "stop_source": 2
+    },
+    {
+      "counter": 34,
+      "first_sample_tick": 215905,
+      "before_capture": false,
+      "comm_at": 215648,
+      "comm_cause": 4,
+      "comm_rx_age": 23,
+      "comm_beacon_age": 117,
+      "stop_at": 203789,
+      "stop_source": 2
+    },
+    {
+      "counter": 35,
+      "first_sample_tick": 218413,
+      "before_capture": false,
+      "comm_at": 218380,
+      "comm_cause": 4,
+      "comm_rx_age": 22,
+      "comm_beacon_age": 117,
+      "stop_at": 203789,
+      "stop_source": 2
+    },
+    {
+      "counter": 36,
+      "first_sample_tick": 219341,
+      "before_capture": false,
+      "comm_at": 219280,
+      "comm_cause": 1,
+      "comm_rx_age": 43,
+      "comm_beacon_age": 160,
+      "stop_at": 203789,
+      "stop_source": 2,
+      "last_accepted_rx": 219237,
+      "issued_beacon": 219120,
+      "beacon_age_at_last_acceptance": 117,
+      "retired_proof_after_preceding_STOP": false,
+      "expiry_after_STOP_ms": null,
+      "classification": "Proof expiry without a preceding received wire STOP since last accepted input"
+    },
+    {
+      "counter": 37,
+      "first_sample_tick": 223964,
+      "before_capture": false,
+      "comm_at": 223696,
+      "comm_cause": 1,
+      "comm_rx_age": 54,
+      "comm_beacon_age": 160,
+      "stop_at": 223655,
+      "stop_source": 2,
+      "last_accepted_rx": 223642,
+      "issued_beacon": 223536,
+      "beacon_age_at_last_acceptance": 106,
+      "retired_proof_after_preceding_STOP": true,
+      "expiry_after_STOP_ms": 41,
+      "classification": "Saved-proof cleanup after Bridge STOP; not another initiating failure"
+    },
+    {
+      "counter": 38,
+      "first_sample_tick": 227671,
+      "before_capture": false,
+      "comm_at": 227426,
+      "comm_cause": 1,
+      "comm_rx_age": 41,
+      "comm_beacon_age": 160,
+      "stop_at": 227397,
+      "stop_source": 2,
+      "last_accepted_rx": 227385,
+      "issued_beacon": 227266,
+      "beacon_age_at_last_acceptance": 119,
+      "retired_proof_after_preceding_STOP": true,
+      "expiry_after_STOP_ms": 29,
+      "classification": "Saved-proof cleanup after Bridge STOP; not another initiating failure"
+    },
+    {
+      "counter": 39,
+      "first_sample_tick": 228291,
+      "before_capture": false,
+      "comm_at": 228001,
+      "comm_cause": 4,
+      "comm_rx_age": 10,
+      "comm_beacon_age": 120,
+      "stop_at": 227397,
+      "stop_source": 2
+    },
+    {
+      "counter": 40,
+      "first_sample_tick": 229530,
+      "before_capture": false,
+      "comm_at": 229520,
+      "comm_cause": 4,
+      "comm_rx_age": 12,
+      "comm_beacon_age": 89,
+      "stop_at": 227397,
+      "stop_source": 2
+    },
+    {
+      "counter": 41,
+      "first_sample_tick": 235089,
+      "before_capture": false,
+      "comm_at": 235054,
+      "comm_cause": 1,
+      "comm_rx_age": 53,
+      "comm_beacon_age": 160,
+      "stop_at": 235018,
+      "stop_source": 2,
+      "last_accepted_rx": 235001,
+      "issued_beacon": 234894,
+      "beacon_age_at_last_acceptance": 107,
+      "retired_proof_after_preceding_STOP": true,
+      "expiry_after_STOP_ms": 36,
+      "classification": "Saved-proof cleanup after Bridge STOP; not another initiating failure"
+    },
+    {
+      "counter": 42,
+      "first_sample_tick": 245295,
+      "before_capture": false,
+      "comm_at": 244989,
+      "comm_cause": 4,
+      "comm_rx_age": 11,
+      "comm_beacon_age": 77,
+      "stop_at": 235018,
+      "stop_source": 2
+    },
+    {
+      "counter": 43,
+      "first_sample_tick": 266977,
+      "before_capture": false,
+      "comm_at": 266750,
+      "comm_cause": 4,
+      "comm_rx_age": 11,
+      "comm_beacon_age": 74,
+      "stop_at": 251067,
+      "stop_source": 2
+    },
+    {
+      "counter": 44,
+      "first_sample_tick": 277135,
+      "before_capture": false,
+      "comm_at": 276857,
+      "comm_cause": 1,
+      "comm_rx_age": 46,
+      "comm_beacon_age": 160,
+      "stop_at": 251067,
+      "stop_source": 2,
+      "last_accepted_rx": 276811,
+      "issued_beacon": 276697,
+      "beacon_age_at_last_acceptance": 114,
+      "retired_proof_after_preceding_STOP": false,
+      "expiry_after_STOP_ms": null,
+      "classification": "Proof expiry without a preceding received wire STOP since last accepted input"
+    }
+  ],
+  "new_incident_counts": {
+    "4": 7,
+    "1": 5
+  },
+  "new_wire_STOPs": [
+    {
+      "at": 223655,
+      "source": 2,
+      "first_diagnostic_tick": 223964
+    },
+    {
+      "at": 227397,
+      "source": 2,
+      "first_diagnostic_tick": 227671
+    },
+    {
+      "at": 235018,
+      "source": 2,
+      "first_diagnostic_tick": 235089
+    },
+    {
+      "at": 251067,
+      "source": 2,
+      "first_diagnostic_tick": 251153
+    },
+    {
+      "at": 278950,
+      "source": 2,
+      "first_diagnostic_tick": 279017
+    },
+    {
+      "at": 282593,
+      "source": 2,
+      "first_diagnostic_tick": 282757
+    }
+  ],
+  "proof_expiry_classification": {
+    "new_primary": 2,
+    "new_saved_proof_after_Bridge_STOP": 3,
+    "pre_capture_latest": 1,
+    "limitation": "Uses receive STOP time and preserved last-accepted proof; does not identify why Bridge emitted STOP. No additional session retirement is inferred from the cleanup counter."
+  },
+  "first_fault": {
+    "first_valid": 1,
+    "first_tick": 291825,
+    "first_origin": 8,
+    "first_stage": 4,
+    "first_evaluation_ms": 291825,
+    "first_motion_reason": 2,
+    "first_odom_reason": 0,
+    "first_motion_state": 4,
+    "first_motion_last_ms": 291825,
+    "first_sample_ms": 291825,
+    "first_sample_id": 21368,
+    "first_speed_age": 0,
+    "first_computed_age": 0,
+    "first_monitor_state": 3,
+    "first_monitor_reason": 1,
+    "first_monitor_status": 0,
+    "first_monitor_start_ms": 291383,
+    "first_monitor_trip_ms": 291825,
+    "first_pi_right_reason": 0,
+    "first_pi_left_reason": 0
+  },
+  "motion": {
+    "command": 3,
+    "name": "TURN_LEFT",
+    "start_ms": 291383,
+    "Monitor_trip_output_off_decision_ms": 291825,
+    "elapsed_ms": 442,
+    "normal_stop_ms": 0,
+    "active_samples": [
+      {
+        "tick": 291410,
+        "command": 3,
+        "authorized": 1,
+        "drive_permit": 1,
+        "target_right_millirpm": 30000,
+        "target_left_millirpm": -30000,
+        "duty_right": 126,
+        "duty_left": -126,
+        "ccr1": 100,
+        "ccr2": 100,
+        "stby": 1,
+        "pi_enabled_mask": 3,
+        "refreshes": 1
+      },
+      {
+        "tick": 291712,
+        "command": 3,
+        "authorized": 1,
+        "drive_permit": 1,
+        "target_right_millirpm": 30000,
+        "target_left_millirpm": -30000,
+        "duty_right": 198,
+        "duty_left": -198,
+        "ccr1": 158,
+        "ccr2": 158,
+        "stby": 1,
+        "pi_enabled_mask": 3,
+        "refreshes": 16
+      }
+    ],
+    "final_outputs_off": true,
+    "all_sampled_encoder_and_RPM_zero": true,
+    "final_refreshes": 22,
+    "saved_proof_at_fault_retirement": {
+      "rx": 291814,
+      "beacon": 291786,
+      "rx_age_at_trip": 11,
+      "beacon_age_at_trip": 39
+    },
+    "interpretation": "Real latched startup protection consistent with VM disconnected + directional command. Not evidence of powered motor failure/communication-induced final STOP. stop_ms0 is no normal STOP timestamp."
+  },
+  "Hand_serial": {
+    "pose_rows": 40,
+    "initial_garbage_prefix_preserved": true,
+    "values": {
+      "state": {
+        "NEUTRAL": 40
+      },
+      "cal": {
+        "1": 40
+      },
+      "need_neutral": {
+        "0": 40
+      },
+      "mapping": {
+        "VERIFIED": 40
+      },
+      "raw": {
+        "1": 40
+      },
+      "db": {
+        "1": 40
+      },
+      "why_name": {
+        "WAIT_PRESS": 40
+      },
+      "q": {
+        "1": 40
+      },
+      "intent": {
+        "0": 40
+      }
+    },
+    "limitations": "Hand clock differs from central; receipt may include buffering. Do not align ESP uptime directly to STM tick."
+  },
+  "timing": {
+    "host_span_s": 84.64977,
+    "STM_tick_span_s": 85.523,
+    "ratio_observed": 1.0103157988497782,
+    "UART_byte_rate_counted": 2913.6021888848613,
+    "CLI_duration_median_s": 0.03483481450001591,
+    "warning": "CLI wall duration is not MCU stall duration; clock drift/offset and snapshot acquisition lag preclude exact causal alignment to SWD transactions."
+  },
+  "conclusion": "Confirmed STM32 RX residence violations, two initiating proof expiries, six Bridge-origin STOPs; three additional proof-expiry counters are saved-proof cleanup after STOP. Proof-path stage, Bridge STOP trigger and SWD contribution not uniquely localized. No justified firmware correction/deadline change yet."
+}

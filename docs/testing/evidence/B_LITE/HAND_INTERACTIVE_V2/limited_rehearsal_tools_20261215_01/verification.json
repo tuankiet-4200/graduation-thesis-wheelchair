@@ -1,0 +1,40 @@
+{
+  "scope": "Operator-side admission/cues/offline review only; firmware unchanged; hardware not accessed",
+  "host_utc": "2026-12-15T08:49:48.731015+00:00",
+  "unit_tests": {
+    "command": "python3 -B -m unittest discover -s tests/icr_lite -p test_rf4_rehearsal.py -v",
+    "tests": 11,
+    "result": "PASS; mocks/synthetic trace plus original failed baseline replay; no audio/device calls"
+  },
+  "operator_command_syntax": {
+    "bash_blocks": 4,
+    "result": "PASS syntax only; commands NOT executed"
+  },
+  "local_artifact_validation": "PASS b2_hardware --verify-local; no build/device access",
+  "manifest_sha256": "6316f535774e1f1ecbc0b3f8bf7bb224aed077706714f4eba744867434254025",
+  "preserved_artifacts": {
+    "hand": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 772608,
+      "sha256": "f5dfbd47b07f862af4a60e8a2fb478f66fa37883b1618f5fa4b05d79bd468550"
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_faultfix_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 811344,
+      "sha256": "d17b297147e03b3f443e7e9ecb009b12225634109a205a5d295e113c61f4e1a3"
+    },
+    "stm32": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_simplification_20261215_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 38092,
+      "sha256": "1bfef6812cfd4ce18af778609ea82a28e7548d3b69043e16b54783f220e5e647"
+    }
+  },
+  "source_sha256": {
+    "tools/rf4_hand_rehearsal.py": "2cb5b60097556dcf457a743a6374ef8bf9dad8108c288b91f93b02d0af23e2fc",
+    "tests/icr_lite/test_rf4_rehearsal.py": "eadcd98aa08285951f70e46f181f1626f74980c5a2e2eb5f0243b7a9f7fc6cb3",
+    "docs/testing/B_LITE_HAND_RF4_LIMITED_REHEARSAL_RUNBOOK.md": "06bbccd0909879f2ffaf3350143b337760a729fc679a2768f47179186e8b145b"
+  },
+  "baseline120": "FAIL unchanged",
+  "new_hardware_rehearsal": "NOT EXECUTED",
+  "physical_STOP_latency": "NOT MEASURED"
+}

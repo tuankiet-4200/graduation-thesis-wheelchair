@@ -1,0 +1,224 @@
+{
+  "status": "PASS offline raw/comparison arithmetic/unchanged V1 transport-function checks",
+  "captures": [
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/capture_influence/compare_wg_dz1qn/after_quiet/capture_k6qrpm_v",
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "samples": 1,
+      "CLI_all_exit0": 5,
+      "raw88_and29_match_JSONL": true,
+      "events": [
+        {
+          "sample_tick": 122451,
+          "soft": 17,
+          "comm_at": 111547,
+          "comm_cause": 4,
+          "comm_rx_age": 21,
+          "comm_beacon_age": 124,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        }
+      ]
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/capture_influence/compare_wg_dz1qn/before_quiet/capture_thq199oy",
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "samples": 1,
+      "CLI_all_exit0": 5,
+      "raw88_and29_match_JSONL": true,
+      "events": [
+        {
+          "sample_tick": 61367,
+          "soft": 9,
+          "comm_at": 54956,
+          "comm_cause": 4,
+          "comm_rx_age": 23,
+          "comm_beacon_age": 93,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        }
+      ]
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/capture_influence/compare_wg_dz1qn/live/capture_z4mgns1j",
+      "original_status": "CAPTURE COMPLETE; functional acceptance requires operator report",
+      "samples": 190,
+      "CLI_all_exit0": 572,
+      "raw88_and29_match_JSONL": true,
+      "events": [
+        {
+          "sample_tick": 122916,
+          "soft": 17,
+          "comm_at": 111547,
+          "comm_cause": 4,
+          "comm_rx_age": 21,
+          "comm_beacon_age": 124,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        },
+        {
+          "sample_tick": 158708,
+          "soft": 18,
+          "comm_at": 158624,
+          "comm_cause": 4,
+          "comm_rx_age": 51,
+          "comm_beacon_age": 135,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        },
+        {
+          "sample_tick": 165264,
+          "soft": 19,
+          "comm_at": 165090,
+          "comm_cause": 4,
+          "comm_rx_age": 11,
+          "comm_beacon_age": 75,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        },
+        {
+          "sample_tick": 165579,
+          "soft": 20,
+          "comm_at": 165395,
+          "comm_cause": 4,
+          "comm_rx_age": 11,
+          "comm_beacon_age": 91,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        },
+        {
+          "sample_tick": 175548,
+          "soft": 21,
+          "comm_at": 175437,
+          "comm_cause": 1,
+          "comm_rx_age": 53,
+          "comm_beacon_age": 160,
+          "stop_at": 51443,
+          "service_gap_max": 17
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "status": "COMPLETE diagnostic comparison; not hardware acceptance",
+    "quiet": {
+      "STM_elapsed_ms": 61084,
+      "host_first_last": [
+        "2026-12-14T17:58:38.619431+00:00",
+        "2026-12-14T17:59:39.086763+00:00"
+      ],
+      "deltas": {
+        "comm_soft": 8,
+        "comm_resyncs": 8,
+        "icr_stops": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "rx_bytes": 177576,
+        "accepted": 2976,
+        "rejected": 38
+      },
+      "soft_events_per_STM_minute": 7.858031563093445,
+      "source_progressed": true,
+      "last_comm_cause": 4,
+      "last_comm_at": 111547,
+      "last_incident_age_at_end_ms": 10904,
+      "last_wire_STOP_source": 2,
+      "last_wire_STOP_at": 51443,
+      "service_gap_max_first_last": [
+        17,
+        17
+      ]
+    },
+    "live": {
+      "STM_elapsed_ms": 59266,
+      "host_first_last": [
+        "2026-12-14T17:59:39.086763+00:00",
+        "2026-12-14T18:00:37.746911+00:00"
+      ],
+      "deltas": {
+        "comm_soft": 4,
+        "comm_resyncs": 4,
+        "icr_stops": 0,
+        "uart_errors": 0,
+        "parse_errors": 0,
+        "overflows": 0,
+        "rx_bytes": 172333,
+        "accepted": 2905,
+        "rejected": 23
+      },
+      "soft_events_per_STM_minute": 4.049539364897243,
+      "source_progressed": true,
+      "last_comm_cause": 1,
+      "last_comm_at": 175437,
+      "last_incident_age_at_end_ms": 6280,
+      "last_wire_STOP_source": 2,
+      "last_wire_STOP_at": 51443,
+      "service_gap_max_first_last": [
+        17,
+        17
+      ]
+    }
+  },
+  "quiet_last_residence_ms_before_endpoint": 10904,
+  "SWD_conclusion": "Residence event111547 predates the post-quiet endpoint by10904ms; polling is not necessary. One unequal pair does not prove polling improves reliability.",
+  "console": {
+    "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/responsiveness/console/console_k6xdbzzx.log",
+    "host_send_lines": [
+      "2026-12-14T17:58:10.565861+00:00 mode hand",
+      "2026-12-14T17:58:21.218523+00:00 mode hand"
+    ],
+    "central_result_lines": [
+      "I (26449) voice: MODE_RESULT request=1 outcome=10 selected=1 state=0 session=fd106d3d4720628e"
+    ],
+    "mode_sequence_semantics": "Allocated only by successful vbl_mode, persistent across vbl_reset; not a keypress counter.",
+    "observed_input_fate": "Unknown: no Bridge raw-input/line/queue/TX-stage records. Do not assert first was dropped or processed.",
+    "source_findings": "Parser can silently discard an overflowing unterminated line. Missing context warns without allocation. Allocated transaction timeout preserves sequence, next queues2.",
+    "host_characterization_is_not_wire_receipt": true
+  },
+  "V1_transport_functions": [
+    {
+      "path": "firmware/esp32_bridge/main/app_b_lite.c",
+      "function": "console_poll",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/esp32_bridge/main/app_b_lite.c",
+      "function": "status_report",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/esp32_components/espnow_link/espnow_link.c",
+      "function": "rl_poll",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/esp32_components/espnow_link/espnow_link.c",
+      "function": "rl_event",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/common/icr/icr_lite.c",
+      "function": "icr_bridge_status",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/common/icr/icr_lite.c",
+      "function": "icr_bridge_receive",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/common/icr/icr_lite.c",
+      "function": "icr_bridge_take",
+      "same_as_V1": true
+    },
+    {
+      "path": "firmware/common/icr/icr_lite.c",
+      "function": "icr_hand_status",
+      "same_as_V1": true
+    }
+  ],
+  "RCA": "Reproduced nominal64-byte service splitting a legitimate98-byte HELLO+Hand burst: deferred tail can exceed20ms despite17ms service intervals. Fix targets this scheduler limitation; physical attribution of every event/proof delay remains unmeasured.",
+  "preserved_candidate_manifest_sha256": "4890dd0e616ba86b4fbd5778102731599590d5d81a81b7d68b315a949e40594c",
+  "no_hardware_access": true
+}

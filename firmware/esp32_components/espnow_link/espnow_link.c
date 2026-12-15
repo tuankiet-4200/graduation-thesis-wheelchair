@@ -39,6 +39,12 @@ static rl_callback_diag_t callback_diag; /* mux protected, Wi-Fi callback writer
 static uint32_t cb_submit_ms;
 static uint32_t last_poll_ms;
 static bool polled;
+#ifdef CONFIG_ICR_ENABLED
+static bool latest;
+static uint32_t latest_ok,latest_fail;
+bool rl_use_latest(void)
+{if(queue!=NULL)return false;latest=true;return true;}
+#endif
 static uint32_t ms(void) { return (uint32_t)((uint64_t)esp_timer_get_time()/1000u); }
 static void push(const rl_event_t *e)
 {
@@ -73,6 +79,17 @@ static void receive_cb(const esp_now_recv_info_t *info, const uint8_t *raw, int 
 }
 static void sent_cb(const uint8_t *mac, esp_now_send_status_t result)
 {
+#ifdef CONFIG_ICR_ENABLED
+    if(latest){
+        /* No packet/ticket association exists in this policy. Late/duplicate
+         * notifications cannot release a slot, renew proof or change input. */
+        portENTER_CRITICAL(&mux);
+        ++callback_diag.count;callback_diag.at_ms=ms();callback_diag.result=(int32_t)result;
+        if(mac==NULL || memcmp(mac,peer,6)!=0){bad_callback=true;++callback_diag.bad;}
+        else if(result==ESP_NOW_SEND_SUCCESS)++latest_ok;else ++latest_fail;
+        portEXIT_CRITICAL(&mux);return;
+    }
+#endif
     rl_event_t e={.tx=true,.success=result==ESP_NOW_SEND_SUCCESS,.at_ms=ms()};
     portENTER_CRITICAL(&mux);
     if (!waiting || mac==NULL || memcmp(mac,peer,6)!=0) {
@@ -175,7 +192,16 @@ void rl_poll(uint32_t now)
 #endif
     status.diagnostic.callback=callback_diag;
     bool callback_waiting=waiting;
+#ifdef CONFIG_ICR_ENABLED
+    if(latest){status.mac_ok=latest_ok;status.mac_fail=latest_fail;}
+#endif
     portEXIT_CRITICAL(&mux);
+#ifdef CONFIG_ICR_ENABLED
+    if(latest){
+        if(lost)status.fault=true;
+        g_rf_link_status=status;return;
+    }
+#endif
     uint32_t timeouts=tx.timeouts;
 #ifdef CONFIG_ICR_ENABLED
     /* ICR has no per-report Grant deadline. A matching callback received
@@ -233,6 +259,9 @@ bool rl_event(rl_event_t *e, uint32_t now)
 }
 static bool send_packet(const proto_packet_t *p,rl_owner_t owner,uint32_t now)
 {
+#ifdef CONFIG_ICR_ENABLED
+    if(latest)return false;
+#endif
     uint8_t raw[PROTO_RAW_MAX]; size_t n;
     rl_poll(now);
     if (!rl_idle() || proto_raw_encode(p,raw,sizeof raw,&n)!=PROTO_OK || !rl_tx_start(&tx,raw,n,now)) return false;
@@ -252,8 +281,24 @@ static bool send_packet(const proto_packet_t *p,rl_owner_t owner,uint32_t now)
     g_rf_link_status=status; return !status.fault;
 }
 #ifdef CONFIG_ICR_ENABLED
+bool rl_send_latest(const uint8_t *raw,size_t n,uint32_t now)
+{
+    rl_poll(now);
+    if(!latest || !raw || n!=RL_RAW_MAX || !rl_healthy())return false;
+    /* SDK5.4.1 esp_now.h: caller buffer need not survive API return. There is
+     * no application TX queue/retained directional buffer or callback owner.
+     * SDK NO_MEM drops this publication; next fixed slot samples current input.
+     * It never retries this packet or renews application source freshness. */
+    ++status.sends;esp_err_t result=esp_now_send(peer,raw,n);
+    if(result!=ESP_OK){
+        ++status.send_errors;
+        if(result!=ESP_ERR_ESPNOW_NO_MEM){status.fault=true;}
+    }
+    rl_poll(ms());return result==ESP_OK && !status.fault;
+}
 bool rl_send_raw(const uint8_t *raw,size_t n,uint32_t now)
 {
+    if(latest)return false;
     rl_poll(now);
     if(!raw || n!=RL_RAW_MAX || !rl_idle() || !rl_tx_start(&tx,raw,n,now)) return false;
     uint32_t submit=ms();

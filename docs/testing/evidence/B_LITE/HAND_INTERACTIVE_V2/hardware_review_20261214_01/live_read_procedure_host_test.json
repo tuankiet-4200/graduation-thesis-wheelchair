@@ -1,0 +1,21 @@
+{
+  "status": "PASS SYNTHETIC HOST ONLY; NO HARDWARE EVIDENCE",
+  "actual_hardware_access": false,
+  "no_firmware_change": true,
+  "cases": [
+    {
+      "corrupt": false,
+      "result": "All3 parts/800288 bytes forced live; no cached payload",
+      "read_mac": 1,
+      "read_flash": 26
+    },
+    {
+      "corrupt": true,
+      "result": "Mismatch STOP/no retry",
+      "calls": [
+        "read_mac",
+        "read_flash"
+      ]
+    }
+  ]
+}

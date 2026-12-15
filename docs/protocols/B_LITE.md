@@ -1,3 +1,26 @@
+**15December RF4 HAND closeout supersedes earlier pending-deployment advice.**
+Hand772608/Bridge811344/STM32 Option C38092 deployment identity PASS; retain exact
+firmware. Physical functionality observed; instrumented motor acceptance incomplete;
+communication reliability limited. Baseline/rehearsal/passive admission failures
+remain failures; no V1 rollback, HAND optimization or automatic hardware operation.
+[RF4 checkpoint/restore](../testing/DEMO_HAND_RF4_CHECKPOINT.md), [HAND evidence closeout](../testing/B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md).
+Current PC Voice runtime/microphone/VAD changes are outside this HAND checkpoint.
+
+**15December current HAND RF link is RF4; UART remains wire3.**
+[Selected two-stage HAND freshness contract](B_LITE_HAND_RF4.md) supersedes the
+Hand echoed-central-beacon round-trip below. RF4 is paired Hand+Bridge only,
+challenge120ms/post-sample/session/seq/CRC, Bridge RF validation and genuine central
+proof per new report; no cached KEEP or callback authority. STM Option C38092,
+UART guards, motion/gesture/fault gates and Voice UDPv2 unchanged. Corrected
+software/host/target builds PASS, NOT FLASHED or hardware-accepted. All earlier
+wire3 RF artifacts/evidence/V1 retained. New deployment needs separate approval.
+
+**14December approved optional HAND Interactive V2 semantics:**
+[paired state/intent contract](B_LITE_HAND_INTERACTIVE_V2.md). Same wire3/schema;
+Hand+STM32 explicitly opt in, Bridge image/UDPv2 unchanged. Ordinary Neutral is
+restrictive intent retirement with retained qualified control; safety STOP/loss/
+expiry still globally revoke. Candidate software/build PASS, hardware pending.
+
 # B-Lite wire3 — approved simplification,12/12/2026
 
 **Voice14December:** PC UDPv2 ARM/bounded source session and Bridge publisher is

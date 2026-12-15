@@ -64,6 +64,9 @@ static void gesture_setup(void)
     c.enter_deg=(float)CONFIG_HAND_GESTURE_ENTER_DEG;
     c.neutral_deg=(float)CONFIG_HAND_GESTURE_NEUTRAL_DEG;
     c.dwell_ms=CONFIG_HAND_GESTURE_DWELL_MS;
+#ifdef CONFIG_HAND_GESTURE_NEUTRAL_DWELL_MS
+    c.neutral_dwell_ms=CONFIG_HAND_GESTURE_NEUTRAL_DWELL_MS;
+#endif
     c.forward_axis=CONFIG_HAND_GESTURE_FORWARD_AXIS;
     c.cal_settle_ms=CONFIG_HAND_GESTURE_CAL_SETTLE_MS;
     c.cal_window_ms=CONFIG_HAND_GESTURE_CAL_WINDOW_MS;
