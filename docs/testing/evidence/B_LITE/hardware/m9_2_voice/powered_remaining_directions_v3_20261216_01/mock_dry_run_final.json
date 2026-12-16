@@ -1,0 +1,120 @@
+{
+  "status": "ONE COMPLETE REMAINING-DIRECTIONS MOCKED SCRIPT SEQUENCE PASS",
+  "executed_scripts": "C0/B/A/C1/C2/C3 Backward/C4 Left/C5 Right/C6 disconnect/close A+B/C7 Home/C8 observations/offline review; all device boundaries MOCKED",
+  "mock_boundaries": [
+    "serial class (no real port)",
+    "programmer CLI and decoder (no ST-Link)",
+    "Voice Popen (no microphone/UDP client)",
+    "nmcli/iw shims (no Wi-Fi operation)",
+    "/dev/tty scripted MOCK PASS input",
+    "socket.socket denied"
+  ],
+  "missing_pc_parent_recreated": "PASS",
+  "per_kind_exclusive_guards_both": "PASS",
+  "closed_telemetry_blocks_new_client": "PASS",
+  "Home_AP_Home_mock_sequence": "PASS",
+  "USB_missing_or_busy_blocked": "PASS",
+  "mic_idle_unexpected_START_blocked": "PASS",
+  "guard_negative_cases": [
+    "starts",
+    "command",
+    "generation",
+    "uart_errors",
+    "stage1_starts",
+    "stage1_command",
+    "stage1_target_left_millirpm",
+    "stage1_generation",
+    "stage1_comm_hard",
+    "stage1_parse_errors",
+    "stage1_overflows",
+    "unapproved_preflight"
+  ],
+  "active_mock_commands": [
+    2,
+    3,
+    4
+  ],
+  "planned_starts": 3,
+  "one_mock_confirmation_per_stage": true,
+  "cwd_environment_and_output_paths": "PASS",
+  "fake_client_launch_order": [
+    "udp_stop",
+    "backward",
+    "left",
+    "right"
+  ],
+  "source_changes_in_fixture": "session path/interpreter only; audit hashes updated for fixture; device/terminal boundaries mocked",
+  "hardware_acceptance": "NONE; simulated sequence only",
+  "script_results": [
+    {
+      "script": "terminal_c0.sh",
+      "exit": 0,
+      "output": "ONE APPROVED unloaded powered rehearsal; start VM OFF. Bridge connected/free; VM physically disconnected; Hand released/Neutral; firmware unchanged. Enter PREPARED:\nSOURCE/USB PREFLIGHT PASS. Open B once, wait fresh actual VOICE ACK, then A. Keep all commands ready before AP.\n"
+    },
+    {
+      "script": "terminal_c1.sh",
+      "exit": 0,
+      "output": "Fresh existing Voice5s output-off admission PASS at tick 20141256\nMOCK ONLY: Wi-Fi state transition, no network action\nMOCK ONLY STOPPED/IDLE\nEnter PASS only if expected physical wheel directions, stop/completion and no abnormality observed; otherwise FAIL. No long notes here:\nudp_stop: stage review recorded. Follow next separate runbook block; never confirm another command in this app.\n"
+    },
+    {
+      "script": "terminal_c2_powered_idle.sh",
+      "exit": 0,
+      "output": "Confirm no rider/secured fixture/raised wheels, independent cutoff at hand, source/protection/wiring unchanged and reviewed. Turn VM ON manually once. Any twitch/noise/fault: cut VM immediately. Enter VM_ON:\nPOWERED IDLE PASS. Exactly three planned stages: Backward, Left, Right; one START each. Keep cutoff ready.\n"
+    },
+    {
+      "script": "terminal_c3_backward.sh",
+      "exit": 0,
+      "output": "ONE BACKWARD only; one manual confirmation. Quit after expected ending; no second command.\nRetaining7s output-off settling; then one short PASS entry. No next movement in this app.\nEnter PASS only if expected physical wheel directions, stop/completion and no abnormality observed; otherwise FAIL. No long notes here:\nbackward: stage review recorded. Follow next separate runbook block; never confirm another command in this app.\n"
+    },
+    {
+      "script": "terminal_c4_left.sh",
+      "exit": 0,
+      "output": "ONE LEFT only; one manual confirmation. Quit after expected ending; no second command.\nRetaining7s output-off settling; then one short PASS entry. No next movement in this app.\nEnter PASS only if expected physical wheel directions, stop/completion and no abnormality observed; otherwise FAIL. No long notes here:\nleft: stage review recorded. Follow next separate runbook block; never confirm another command in this app.\n"
+    },
+    {
+      "script": "terminal_c5_right.sh",
+      "exit": 0,
+      "output": "ONE RIGHT only; one manual confirmation. Quit after expected ending; no second command.\nRetaining7s output-off settling; then one short PASS entry. No next movement in this app.\nEnter PASS only if expected physical wheel directions, stop/completion and no abnormality observed; otherwise FAIL. No long notes here:\nright: stage review recorded. Follow next separate runbook block; never confirm another command in this app.\n"
+    },
+    {
+      "script": "terminal_c6_disconnect.sh",
+      "exit": 0,
+      "output": "Retain7s output-off tail; VM OFF immediately if any abnormality.\nSettled output-off PASS. Physically disconnect motor VM now. Confirm both wheels stopped. Enter VM_DISCONNECTED:\nTAIL/DISCONNECTION RECORDED. Close A then B, return Home. No new START.\n"
+    },
+    {
+      "script": "terminal_c7_home.sh",
+      "exit": 0,
+      "output": "MOCK ONLY: Wi-Fi state transition, no network action\nPreserve evidence: /tmp/voice-complete-offline-7z_1ug_v/session\n"
+    },
+    {
+      "script": "terminal_c8_observations.sh",
+      "exit": 0,
+      "output": "Describe actual backward RIGHT/A and LEFT/B directions, visible stop and cause (SPOKEN/COMPLETED/keyboard/expiry/cutoff), any abnormality; no invented times:\nDescribe actual left RIGHT/A and LEFT/B directions, visible stop and cause (SPOKEN/COMPLETED/keyboard/expiry/cutoff), any abnormality; no invented times:\nDescribe actual right RIGHT/A and LEFT/B directions, visible stop and cause (SPOKEN/COMPLETED/keyboard/expiry/cutoff), any abnormality; no invented times:\n"
+    },
+    {
+      "script": "offline_review.sh",
+      "exit": 0,
+      "output": "{\n  \"host_utc\": \"2026-12-16T09:40:00.367048+00:00\",\n  \"scope\": \"OFFLINE EVIDENCE CHECK ONLY; no hardware verdict\",\n  \"capture_status\": \"FAIL/INTERRUPTED: KeyboardInterrupt: \",\n  \"sample_count\": 230,\n  \"first_tick\": 20135637,\n  \"last_tick\": 20181607,\n  \"deltas\": {\n    \"starts\": 3,\n    \"icr_starts\": 3,\n    \"icr_stops\": 0,\n    \"comm_soft\": 0,\n    \"comm_resyncs\": 0,\n    \"comm_hard\": 0,\n    \"uart_errors\": 0,\n    \"parse_errors\": 0,\n    \"overflows\": 0\n  },\n  \"sample_violations\": [],\n  \"abort_latched\": false\n}\n"
+    }
+  ],
+  "verified_real_session_file_hashes": {
+    "campaign_policy.json": "d662a1efbe2897035ec67ab5123e8fce0697bc5c48923911399b56d8a26e8c37",
+    "compatibility.json": "c7a61d692f71c092e1f0237227f5f039a79f5d8ee3afc3d3f05d10badaf10f65",
+    "mock_dry_run_source.py.txt": "c5a847fa7b43c0157b46b15da81a309bbad74c40586e90d2550775b8d20ae792",
+    "offline_review.sh": "e405cc07ad46a2eaaf23fbcf6aa663fb23247750948bf23348a30814c4f94796",
+    "preflight_operator.py": "6632d08235a55a56a395ea1bc5ae38b82e7ebe6f06d44dc115cb909cd96bdee3",
+    "run_pc.py": "14483411906e6780a6f415d85cf3b1af9576c921eac392c4d176b25b66a8d2b6",
+    "session_support.py": "4520fbc62db932bf7c4061808d4aff636aa28fad78a2ce88de71c8eeb8951180",
+    "terminal_a.sh": "e1beb5b37e680d43ffa993698ff4fc5e880b21cbd3a54a2252d709a735a872aa",
+    "terminal_b.sh": "4909e3f37b6ace2365a1f6b96588cc0e705dc55afbf8080c1cd8279e82fde205",
+    "terminal_c0.sh": "8c468324598401ff9e2d8ca6f40470aa7cd1122dd81d891f97026737f2b2cac9",
+    "terminal_c1.sh": "5cffbcdadff437a3072b8f2456cd40b380c431d8a94e66164b430afc541bd79e",
+    "terminal_c2_powered_idle.sh": "8b2293bb8b96bac7763b8a7d83f709587405cfd063ef7be582cdb4ae6ad3b2c1",
+    "terminal_c3_backward.sh": "1d60fbc4fe9c8093bb0a8fb0c21e5eadf71ded52e54258ab9aef8e4434d8a399",
+    "terminal_c4_left.sh": "96ab3aa8e2b8b6913e735669f68c14c89c95c27a1e9ee44de4987a41eb52a341",
+    "terminal_c5_right.sh": "500bb15f9bdd173a2bcd8b86ba4929c218cefbdb353b8a6dc2363d6fe278b98f",
+    "terminal_c6_disconnect.sh": "3409b78328b84e1d7619c3c9e168c56616547facc607f55bb8d45e23a4f86682",
+    "terminal_c7_home.sh": "ccad65ed3a85e098b6c81257ad7a6e07fc446a6a52fe641a112ff64ebe500c3a",
+    "terminal_c8_observations.sh": "9204bddaed4cf285991a8c99ffd374b76dc8e451a3e957435e2c942cb2af9f3e"
+  }
+}

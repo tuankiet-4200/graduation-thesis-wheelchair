@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-16T08:56:59.962698+00:00",
+  "source": "Explicit user approval in current conversation",
+  "session": "powered_voice_v3_20261216_01",
+  "approved": true,
+  "scope": "ONE controlled unloaded-wheel powered Voice V3 rehearsal, operator-only",
+  "checkpoint": "854c032c00259d170a1801d14dff66258f049f2e",
+  "firmware": "Retained exact deployed RF4; unchanged",
+  "required_physical_conditions": [
+    "secured fixture",
+    "both wheels raised/unloaded",
+    "no rider",
+    "immediately accessible independent physical motor-power cutoff"
+  ],
+  "sequence": [
+    "source/USB preflight with VM physically disconnected",
+    "fresh actual VOICE ACK/current STM32 output-off admission",
+    "UDP STOP connectivity",
+    "one manual VM ON and powered idle admission",
+    "persistent microphone remains listening ACTIVE",
+    "one manually confirmed spoken Forward",
+    "spoken STOP goal; distinguish keyboard fallback/expiry/communication loss/shutdown",
+    "settled output-off tail and physical VM disconnection",
+    "offline evidence review before further powered proposal"
+  ],
+  "safety": "All existing guards, deadlines, Monitor440ms, Voice4s, confirmation and fail-closed unchanged; no retry/rearm after anomaly",
+  "prohibited": [
+    "firmware modifications",
+    "VAD optimization",
+    "build",
+    "flash",
+    "reset",
+    "redundant readback",
+    "Codex hardware execution",
+    "push"
+  ],
+  "hardware_execution_by": "Manual operator only",
+  "further_powered_tests": "Not authorized; review this evidence first",
+  "hardware_result": "NOT RUN"
+}

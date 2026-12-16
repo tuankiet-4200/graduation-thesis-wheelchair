@@ -1,0 +1,40 @@
+{
+  "classification": "HOST EVIDENCE DIRECTORY PREPARATION DEFECT, before client launch; not firmware/communication failure",
+  "ABORT": {
+    "host_utc": "2026-12-16T06:24:45.415755+00:00",
+    "actor": "C",
+    "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/m9_2_voice/voice_pc_v2_vmoff_20261216_01/pretx_usb_recovery_01/pc/udp_stop'"
+  },
+  "no_PC_directory_or_started_artifacts": true,
+  "execution_order": "out.mkdir before argv/started.json/subprocess.Popen",
+  "fresh_mode_ACK_observed": {
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "session": "b1da07b50a031a27",
+    "host_utc": "2026-12-16T06:22:11.678612+00:00"
+  },
+  "console_closed": {
+    "host_utc": "2026-12-16T06:24:45.433936+00:00",
+    "ACK": true
+  },
+  "operator_reported_admission_tick": 619688,
+  "capture_status_unchanged": "FAIL/INTERRUPTED: StopSession: ABORT latched: {\"host_utc\": \"2026-12-16T06:24:45.415755+00:00\", \"actor\": \"C\", \"reason\": \"FileNotFoundError: [Errno 2] No such file or directory: '/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/hardware/m9_2_voice/voice_pc_v2_vmoff_20261216_01/pretx_usb_recovery_01/pc/udp_stop'\"}\n",
+  "samples": 63,
+  "all_sampled_authority_output_fault_fields_zero": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 0,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "no_UDP_in_this_attempt": "No child launched by run_pc; no request transmitted by that client. Based on source ordering/error/evidence, not packet capture.",
+  "retained_gate_is_historical": true,
+  "fresh_ACK_and_new_live_admission_required": true
+}

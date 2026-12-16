@@ -1,0 +1,1156 @@
+{
+  "scope": "OFFLINE ONLY. Raw campaign ABORT/FAIL retained. Both unloaded-wheel turn functional scopes supported; no ground-angle or reliability acceptance.",
+  "raw_pairs_verified": 519,
+  "CLI_exit0": 1558,
+  "capture_hashes_verified": 1559,
+  "inventory_hashes_verified": 1635,
+  "PC_source_hashes_verified": 62,
+  "raw_capture_status": "FAIL/INTERRUPTED: StopSession: ABORT latched: {\"host_utc\": \"2026-12-16T16:23:14.688722+00:00\", \"actor\": \"C/turns\", \"reason\": \"StopSession: Worker error/timeout; no recovery in this campaign\"}\n",
+  "ABORT": {
+    "host_utc": "2026-12-16T16:23:14.688722+00:00",
+    "actor": "C/turns",
+    "reason": "StopSession: Worker error/timeout; no recovery in this campaign"
+  },
+  "actual_PC_exit": {
+    "host_utc": "2026-12-16T16:23:14.690088+00:00",
+    "actual_exit": -2,
+    "guard_error": "StopSession: Worker error/timeout; no recovery in this campaign",
+    "phase": "COMPLETE"
+  },
+  "turns": [
+    {
+      "name": "Left",
+      "generation": 2,
+      "intent": 3,
+      "command": 3,
+      "targets_millirpm": [
+        30000,
+        -30000
+      ],
+      "start_ms": 4484167,
+      "stop_ms": 4486097,
+      "duration_ms": 1930,
+      "terminal": {
+        "at_utc": "2026-12-16T16:22:02.592050+00:00",
+        "at_monotonic_s": 28769.680826134,
+        "event": "TERMINAL",
+        "state": "COMPLETED",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+          "request": 38,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "309689f161bd1551",
+          "elapsed": 0,
+          "report": 4486110
+        },
+        "instruction": "Fresh speech+confirmation; /resume only after safe review for revoke/fault/uncertainty; no board fault cleared"
+      },
+      "START": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:00.643919+00:00",
+        "send_monotonic_s": 28767.732703895,
+        "receive_monotonic_s": 28767.753527393,
+        "rtt_ms": 20.82349800184602,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 4484166,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "ARM": {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:00.622635+00:00",
+        "send_monotonic_s": 28767.711416419,
+        "receive_monotonic_s": 28767.732614447,
+        "rtt_ms": 21.198028000071645,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 4484145,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "active_samples": 7,
+      "PWM_ranges": {
+        "ccr1": [
+          108,
+          156
+        ],
+        "ccr2": [
+          90,
+          120
+        ]
+      },
+      "encoder_raw_delta": [
+        -952,
+        -1064
+      ],
+      "encoder_normalized_delta": [
+        952,
+        -1064
+      ],
+      "last_saved_proof": 4486012,
+      "post_completion_proof_expiry": 4486172,
+      "stop_before_expiry_ms": 75,
+      "COMP_before_expiry_ms": 62,
+      "off_samples": 171,
+      "off_first_tick": 4486352,
+      "settled_samples": 170,
+      "settled_first_tick": 4486669,
+      "last_off_tick": 4539647,
+      "settled_span_ms": 52978,
+      "KEEP_count": 36,
+      "KEEP_cadence_ms": {
+        "count": 35,
+        "minimum": 51.199,
+        "median": 53.451,
+        "maximum": 54.634
+      },
+      "CONTINUING_count": 48,
+      "central_CONT_report_cadence_ms": {
+        "count": 47,
+        "minimum": 40.0,
+        "median": 40.0,
+        "maximum": 44.0
+      },
+      "host_feedback_gaps_ms": {
+        "count": 49,
+        "minimum": 1.789,
+        "median": 39.329,
+        "maximum": 71.278
+      },
+      "host_advancing_feedback_gaps_ms": {
+        "count": 49,
+        "minimum": 1.789,
+        "median": 39.329,
+        "maximum": 71.278
+      },
+      "PC_trace_first_reply_rtt_ms": {
+        "count": 38,
+        "minimum": 10.440933998324908,
+        "median": 27.23775750018831,
+        "maximum": 68.46901999961119
+      },
+      "rejections": [
+        {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+          "request": 39,
+          "source": "VOICE",
+          "status": "REJECT",
+          "authority": "REJECTED",
+          "reason": "STALE_SESSION",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "0000000000000000",
+          "elapsed": 0,
+          "report": 0
+        }
+      ]
+    },
+    {
+      "name": "Right",
+      "generation": 3,
+      "intent": 45,
+      "command": 4,
+      "targets_millirpm": [
+        -30000,
+        30000
+      ],
+      "start_ms": 4539912,
+      "stop_ms": 4541833,
+      "duration_ms": 1921,
+      "terminal": {
+        "at_utc": "2026-12-16T16:22:57.858897+00:00",
+        "at_monotonic_s": 28824.947678183,
+        "event": "TERMINAL",
+        "state": "COMPLETED",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "9bc63f005bca490ea621daeb78b3f657",
+          "request": 38,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "309689f161bd1552",
+          "elapsed": 0,
+          "report": 4541867
+        },
+        "instruction": "Fresh speech+confirmation; /resume only after safe review for revoke/fault/uncertainty; no board fault cleared"
+      },
+      "START": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:55.891167+00:00",
+        "send_monotonic_s": 28822.979948987,
+        "receive_monotonic_s": 28823.000008679,
+        "rtt_ms": 20.059692000359064,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 4539911,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "ARM": {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:55.865285+00:00",
+        "send_monotonic_s": 28822.954078805,
+        "receive_monotonic_s": 28822.979873411,
+        "rtt_ms": 25.79460600099992,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 4539887,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "active_samples": 7,
+      "PWM_ranges": {
+        "ccr1": [
+          104,
+          151
+        ],
+        "ccr2": [
+          89,
+          120
+        ]
+      },
+      "encoder_raw_delta": [
+        970,
+        1058
+      ],
+      "encoder_normalized_delta": [
+        -970,
+        1058
+      ],
+      "last_saved_proof": 4541766,
+      "post_completion_proof_expiry": 4541926,
+      "stop_before_expiry_ms": 93,
+      "COMP_before_expiry_ms": 59,
+      "off_samples": 54,
+      "off_first_tick": 4542061,
+      "settled_samples": 53,
+      "settled_first_tick": 4542366,
+      "last_off_tick": 4558693,
+      "settled_span_ms": 16327,
+      "KEEP_count": 37,
+      "KEEP_cadence_ms": {
+        "count": 36,
+        "minimum": 51.286,
+        "median": 53.114000000000004,
+        "maximum": 54.268
+      },
+      "CONTINUING_count": 47,
+      "central_CONT_report_cadence_ms": {
+        "count": 46,
+        "minimum": 40.0,
+        "median": 40.0,
+        "maximum": 44.0
+      },
+      "host_feedback_gaps_ms": {
+        "count": 48,
+        "minimum": 1.89,
+        "median": 40.370000000000005,
+        "maximum": 87.039
+      },
+      "host_advancing_feedback_gaps_ms": {
+        "count": 48,
+        "minimum": 1.89,
+        "median": 40.370000000000005,
+        "maximum": 87.039
+      },
+      "PC_trace_first_reply_rtt_ms": {
+        "count": 37,
+        "minimum": 10.450284997205017,
+        "median": 32.31835000042338,
+        "maximum": 75.5427280018921
+      },
+      "rejections": [
+        {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "9bc63f005bca490ea621daeb78b3f657",
+          "request": 39,
+          "source": "VOICE",
+          "status": "REJECT",
+          "authority": "REJECTED",
+          "reason": "STALE_SESSION",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "0000000000000000",
+          "elapsed": 0,
+          "report": 0
+        },
+        {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "9bc63f005bca490ea621daeb78b3f657",
+          "request": 40,
+          "source": "VOICE",
+          "status": "REJECT",
+          "authority": "REJECTED",
+          "reason": "STALE_SESSION",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "0000000000000000",
+          "elapsed": 0,
+          "report": 0
+        }
+      ]
+    }
+  ],
+  "interstage": {
+    "pause": {
+      "at_utc": "2026-12-16T16:22:15.129174+00:00",
+      "at_monotonic_s": 28782.217948939,
+      "event": "PAUSED",
+      "STOP_confirmed": true,
+      "instruction": "Switch mode only after STOPPED/idle/stationary; pause clears no board fault"
+    },
+    "gate": {
+      "host_utc": "2026-12-16T16:22:22.290389+00:00",
+      "monotonic_s": 28789.379156401,
+      "tick": 4505621,
+      "scope": "Left COMPLETED/explicit PAUSED/current off-settled gate PASS; manual resume required"
+    },
+    "resume": {
+      "at_utc": "2026-12-16T16:22:29.776305+00:00",
+      "at_monotonic_s": 28796.86508823,
+      "event": "LISTENING",
+      "instruction": "VOICE mode required; fresh speech+confirmation; no board fault cleared"
+    },
+    "settled": {
+      "host_utc": "2026-12-16T16:22:22.290170+00:00",
+      "tick": 4505621,
+      "starts": 2,
+      "generation": 2
+    }
+  },
+  "idle_timeout": {
+    "at_utc": "2026-12-16T16:21:44.569498+00:00",
+    "at_monotonic_s": 28751.658279903,
+    "event": "ASR_TIMEOUT",
+    "recovery": "idle utterance discarded",
+    "details": {
+      "serial": 1,
+      "stop_serial": 1,
+      "sequence": 4,
+      "started": 28748.610200643998,
+      "ended": 28749.390200644,
+      "failure": {
+        "pid": 78848,
+        "exitcode": -9,
+        "reaped": true,
+        "elapsed_s": 2.0230169570022554,
+        "timeout_s": 2.0,
+        "argv": [
+          "/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/build/bin/whisper-cli",
+          "-m",
+          "/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/models/ggml-tiny.en.bin",
+          "-f",
+          "/tmp/voice-live-d4vq2tk3/utterance.wav",
+          "-l",
+          "en",
+          "-t",
+          "2",
+          "-bs",
+          "5",
+          "-bo",
+          "5",
+          "-ng",
+          "-nt",
+          "-otxt",
+          "-of",
+          "/tmp/voice-asr-_6igfbod/result"
+        ],
+        "diagnostic_tail": "whisper_init_from_file_with_params_no_state: loading model from '/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/models/ggml-tiny.en.bin'\nwhisper_init_with_params_no_state: use gpu    = 0\nwhisper_init_with_params_no_state: flash attn = 1\nwhisper_init_with_params_no_state: gpu_device = 0\nwhisper_init_with_params_no_state: dtw        = 0\nwhisper_init_with_params_no_state: devices    = 1\nwhisper_init_with_params_no_state: backends   = 1\nwhisper_model_load: loading model\nwhisper_model_load: n_vocab       = 51864\nwhisper_model_load: n_audio_ctx   = 1500\nwhisper_model_load: n_audio_state = 384\nwhisper_model_load: n_audio_head  = 6\nwhisper_model_load: n_audio_layer = 4\nwhisper_model_load: n_text_ctx    = 448\nwhisper_model_load: n_text_state  = 384\nwhisper_model_load: n_text_head   = 6\nwhisper_model_load: n_text_layer  = 4\nwhisper_model_load: n_mels        = 80\nwhisper_model_load: ftype         = 1\nwhisper_model_load: qntvr         = 0\nwhisper_model_load: type          = 1 (tiny)\nwhisper_model_load: adding 1607 extra tokens\nwhisper_model_load: n_langs       = 99\nwhisper_model_load:          CPU total size =    77.11 MB\nwhisper_model_load: model size    =   77.11 MB\nwhisper_backend_init_gpu: no GPU found\nwhisper_init_state: kv self size  =    3.15 MB\nwhisper_init_state: kv cross size =    9.44 MB\nwhisper_init_state: kv pad  size  =    2.36 MB\nwhisper_init_state: compute buffer (conv)   =   13.21 MB\nwhisper_init_state: compute buffer (encode) =   17.72 MB\nwhisper_init_state: compute buffer (cross)  =    3.89 MB\nwhisper_init_state: compute buffer (decode) =   95.91 MB\n\nsystem_info: n_threads = 2 / 16 | WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | \n\nmain: processing '/tmp/voice-live-d4vq2tk3/utterance.wav' (12480 samples, 0.8 sec), 2 threads, 1 processors, 5 beams + best of 5, lang = en, task = transcribe, timestamps = 0 ...\n\n"
+      }
+    }
+  },
+  "idle_recovery": {
+    "at_utc": "2026-12-16T16:21:44.569602+00:00",
+    "at_monotonic_s": 28751.658376774,
+    "event": "ASR_RECOVERED",
+    "instruction": "Pending cleared; fresh speech and confirmation required"
+  },
+  "worker_diagnostics": {
+    "at_utc": "2026-12-16T16:23:14.666426+00:00",
+    "at_monotonic_s": 28841.755222656,
+    "event": "WORKER_DIAGNOSTICS",
+    "diagnostics": {
+      "first_exception": null,
+      "unhandled_timeout": null,
+      "startup": {
+        "phase": "READY",
+        "reason": null,
+        "frame_ms": 20,
+        "warmup_frames": 55,
+        "startup_frames": 75,
+        "startup_max_frames": 120,
+        "startup_deadline_monotonic_s": 28735.950200644,
+        "reacquisitions": 0,
+        "discarded_calibration_frames": 0,
+        "last_reacquisition": null,
+        "warm_min_frames": 50,
+        "warm_max_frames": 100,
+        "stable_frames": 10,
+        "dc_limit_pcm": 327.68,
+        "dc_range_limit_pcm": 262.144,
+        "saturation_pcm": 32760,
+        "warmup_ended_monotonic_s": 28734.650200644,
+        "max_abs_dc_pcm": 12956.3875,
+        "max_rms_pcm": 6404.008246061602,
+        "saturated_samples": 0,
+        "warm_first20": [
+          {
+            "ended_monotonic_s": 28733.570200644,
+            "dc_pcm": -5514.375,
+            "rms_pcm": 6404.008246061602,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.590200644,
+            "dc_pcm": -12956.3875,
+            "rms_pcm": 1378.9652143341941,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.610200644,
+            "dc_pcm": -6595.584375,
+            "rms_pcm": 2494.4448265858396,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.630200644002,
+            "dc_pcm": 1842.1875,
+            "rms_pcm": 1980.4510634811834,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.650200644,
+            "dc_pcm": 6946.159375,
+            "rms_pcm": 986.464433076332,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.670200644,
+            "dc_pcm": 9298.834375,
+            "rms_pcm": 436.65396848461063,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.690200644,
+            "dc_pcm": 10109.834375,
+            "rms_pcm": 96.0631013623825,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.710200644,
+            "dc_pcm": 10021.025,
+            "rms_pcm": 159.16704864701111,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.730200644,
+            "dc_pcm": 9459.71875,
+            "rms_pcm": 200.52151293174882,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.750200644,
+            "dc_pcm": 8830.946875,
+            "rms_pcm": 247.7231449677934,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.770200644,
+            "dc_pcm": 8018.23125,
+            "rms_pcm": 298.93077630688595,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.790200644,
+            "dc_pcm": 7160.30625,
+            "rms_pcm": 253.0205400969208,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.810200644,
+            "dc_pcm": 6475.715625,
+            "rms_pcm": 212.97962873443876,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.830200644,
+            "dc_pcm": 5780.41875,
+            "rms_pcm": 234.74737676582777,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.850200644,
+            "dc_pcm": 5157.659375,
+            "rms_pcm": 208.02004013942832,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.870200644,
+            "dc_pcm": 4593.271875,
+            "rms_pcm": 189.3419801813226,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.890200644,
+            "dc_pcm": 4003.51875,
+            "rms_pcm": 160.62008637912476,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.910200644,
+            "dc_pcm": 3553.790625,
+            "rms_pcm": 118.31339436897825,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.930200644,
+            "dc_pcm": 3176.35,
+            "rms_pcm": 153.3076441342701,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28733.950200644,
+            "dc_pcm": 2724.090625,
+            "rms_pcm": 118.05483857982854,
+            "saturated_samples": 0
+          }
+        ],
+        "last_stability_window": [
+          {
+            "ended_monotonic_s": 28734.870200644,
+            "dc_pcm": -79.796875,
+            "rms_pcm": 86.90842516830216,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.890200644,
+            "dc_pcm": -119.45,
+            "rms_pcm": 69.84718140340381,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.910200644,
+            "dc_pcm": -72.66875,
+            "rms_pcm": 65.99343924540909,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.930200644,
+            "dc_pcm": -61.371875,
+            "rms_pcm": 41.80732392756531,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.950200644,
+            "dc_pcm": -73.509375,
+            "rms_pcm": 55.13596749953133,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.970200644,
+            "dc_pcm": -71.3,
+            "rms_pcm": 27.62614251031077,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.990200644,
+            "dc_pcm": -76.934375,
+            "rms_pcm": 32.669156988807885,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.010200644,
+            "dc_pcm": -78.840625,
+            "rms_pcm": 77.92698649767856,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.030200644,
+            "dc_pcm": 10.1875,
+            "rms_pcm": 82.46614362118554,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.050200644,
+            "dc_pcm": -4.928125,
+            "rms_pcm": 70.39995887061565,
+            "saturated_samples": 0
+          }
+        ],
+        "calibration": [
+          {
+            "ended_monotonic_s": 28734.670200644,
+            "dc_pcm": -159.05625,
+            "rms_pcm": 98.9967327033448,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.690200644,
+            "dc_pcm": -182.81875,
+            "rms_pcm": 49.21386642438796,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.710200644,
+            "dc_pcm": -156.659375,
+            "rms_pcm": 95.08844356497468,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.730200644,
+            "dc_pcm": -168.10625,
+            "rms_pcm": 84.06389659620532,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.750200644,
+            "dc_pcm": -131.775,
+            "rms_pcm": 66.30388846063254,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.770200644,
+            "dc_pcm": -115.25625,
+            "rms_pcm": 56.554867924321954,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.790200644,
+            "dc_pcm": -94.39375,
+            "rms_pcm": 47.510274793327596,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.810200644,
+            "dc_pcm": -132.534375,
+            "rms_pcm": 60.05600568102557,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.830200644,
+            "dc_pcm": -84.871875,
+            "rms_pcm": 61.47361595826599,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.850200644,
+            "dc_pcm": -94.790625,
+            "rms_pcm": 57.940351113100576,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.870200644,
+            "dc_pcm": -79.796875,
+            "rms_pcm": 86.90842516830216,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.890200644,
+            "dc_pcm": -119.45,
+            "rms_pcm": 69.84718140340381,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.910200644,
+            "dc_pcm": -72.66875,
+            "rms_pcm": 65.99343924540909,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.930200644,
+            "dc_pcm": -61.371875,
+            "rms_pcm": 41.80732392756531,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.950200644,
+            "dc_pcm": -73.509375,
+            "rms_pcm": 55.13596749953133,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.970200644,
+            "dc_pcm": -71.3,
+            "rms_pcm": 27.62614251031077,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28734.990200644,
+            "dc_pcm": -76.934375,
+            "rms_pcm": 32.669156988807885,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.010200644,
+            "dc_pcm": -78.840625,
+            "rms_pcm": 77.92698649767856,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.030200644,
+            "dc_pcm": 10.1875,
+            "rms_pcm": 82.46614362118554,
+            "saturated_samples": 0
+          },
+          {
+            "ended_monotonic_s": 28735.050200644,
+            "dc_pcm": -4.928125,
+            "rms_pcm": 70.39995887061565,
+            "saturated_samples": 0
+          }
+        ],
+        "noise_floor": 0.002013959937909213,
+        "required_threshold": 0.008,
+        "rejection_threshold": 0.02,
+        "calibration_peak_limit": 0.008,
+        "base_threshold": 0.008,
+        "selected_threshold": 0.008
+      },
+      "health_failure": "worker process not alive",
+      "asr_timeout_serial": 1,
+      "asr_resume_serial": 1,
+      "recording": false,
+      "asr_sequence": 0,
+      "processes": [
+        {
+          "pid": 78493,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 78494,
+          "exitcode": 0,
+          "alive": false
+        }
+      ],
+      "capture_tick": 28841.665407938,
+      "asr_tick": 28841.69214294,
+      "asr_deadline": 0.0,
+      "observed_at": 28841.755192255
+    }
+  },
+  "supervisor_replay": {
+    "event": "WORKER_DIAGNOSTICS",
+    "reason": "Worker error/timeout; no recovery in this campaign",
+    "phase": "COMPLETE"
+  },
+  "counter_deltas": {
+    "starts": 2,
+    "icr_starts": 2,
+    "icr_stops": 7,
+    "comm_soft": 2,
+    "comm_resyncs": 2,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "counter_changes": [
+    {
+      "row": 43,
+      "tick": 4410492,
+      "icr_stops": 6,
+      "comm_soft": 5,
+      "comm_resyncs": 4,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4410492,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 0,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3822,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 218792,
+        "comm_rx_age": 124,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 218695,
+        "service_gap": 0,
+        "service_gap_max": 5,
+        "rx_pending_max": 29,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 218668,
+        "accepted_beacon": 218632,
+        "received_beacon": 4319689,
+        "accepted_live": 0,
+        "ack": 380
+      }
+    },
+    {
+      "row": 280,
+      "tick": 4484238,
+      "icr_stops": 6,
+      "comm_soft": 5,
+      "comm_resyncs": 5,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4484238,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 1,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3826,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 218792,
+        "comm_rx_age": 124,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 218695,
+        "service_gap": 1,
+        "service_gap_max": 5,
+        "rx_pending_max": 30,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 4484230,
+        "accepted_beacon": 4484191,
+        "received_beacon": 4319689,
+        "accepted_live": 1,
+        "ack": 617
+      }
+    },
+    {
+      "row": 287,
+      "tick": 4486352,
+      "icr_stops": 8,
+      "comm_soft": 6,
+      "comm_resyncs": 5,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4486352,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 0,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3862,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 4486172,
+        "comm_rx_age": 114,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 4486123,
+        "service_gap": 1,
+        "service_gap_max": 5,
+        "rx_pending_max": 30,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 4486058,
+        "accepted_beacon": 4486012,
+        "received_beacon": 4319689,
+        "accepted_live": 0,
+        "ack": 624
+      }
+    },
+    {
+      "row": 327,
+      "tick": 4498799,
+      "icr_stops": 9,
+      "comm_soft": 6,
+      "comm_resyncs": 5,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4498799,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 0,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3862,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 4486172,
+        "comm_rx_age": 114,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 4486123,
+        "service_gap": 1,
+        "service_gap_max": 5,
+        "rx_pending_max": 30,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 4486058,
+        "accepted_beacon": 4486012,
+        "received_beacon": 4319689,
+        "accepted_live": 0,
+        "ack": 664
+      }
+    },
+    {
+      "row": 458,
+      "tick": 4539956,
+      "icr_stops": 9,
+      "comm_soft": 6,
+      "comm_resyncs": 6,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4539956,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 1,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3865,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 4486172,
+        "comm_rx_age": 114,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 4486123,
+        "service_gap": 0,
+        "service_gap_max": 5,
+        "rx_pending_max": 30,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 4539924,
+        "accepted_beacon": 4539906,
+        "received_beacon": 4319689,
+        "accepted_live": 1,
+        "ack": 795
+      }
+    },
+    {
+      "row": 465,
+      "tick": 4542061,
+      "icr_stops": 12,
+      "comm_soft": 7,
+      "comm_resyncs": 6,
+      "diagnostics": {
+        "version": 3000107010,
+        "tick": 4542061,
+        "selected": 4,
+        "control": 0,
+        "neutral": 0,
+        "released": 0,
+        "flags": 1,
+        "command": 0,
+        "intent": 0,
+        "seq": 207,
+        "source_age": 4,
+        "received_at": 4319726,
+        "packet_session_lo": 1639781711,
+        "packet_session_hi": 815172081,
+        "packet_bridge_lo": 243326398,
+        "packet_bridge_hi": 1726118258,
+        "packet_hand_lo": 466691366,
+        "packet_hand_hi": 4243790842,
+        "accepted": 3902,
+        "rejected": 206,
+        "comm_cause": 1,
+        "comm_at": 4541926,
+        "comm_rx_age": 124,
+        "comm_beacon_age": 160,
+        "stop_source": 2,
+        "stop_at": 4541880,
+        "service_gap": 0,
+        "service_gap_max": 5,
+        "rx_pending_max": 30,
+        "rx_oldest_age_max": 3,
+        "rx_slice_bytes_max": 55,
+        "rx_slice_ms_max": 3,
+        "rx_tail_batches": 0,
+        "rx_tail_bytes": 0,
+        "rx_left_max": 4,
+        "rx_incident_depth": 0,
+        "rx_incident_byte_at": 0,
+        "rx_incident_at": 0,
+        "feedback_ms_max": 2,
+        "publish_ms_max": 1,
+        "accepted_rx_at": 4541802,
+        "accepted_beacon": 4541766,
+        "received_beacon": 4319689,
+        "accepted_live": 0,
+        "ack": 802
+      }
+    }
+  ],
+  "pcap": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 61003,
+    "complete_record_bytes": 61003,
+    "pending_bytes": 0,
+    "packet_count": 195
+  },
+  "recorder": {
+    "host_utc": "2026-12-16T16:27:02.675915+00:00",
+    "actual_exit": 124,
+    "reason": "Recorder non-normal actual exit=124",
+    "closed": true,
+    "operator_stop_requested": true,
+    "kernel_drops": 0,
+    "bytes": 61003,
+    "sha256": "a796d8c5bae014df5135449cc3a9a7267bce34fc5d3e712a2d3a28a5b89bbbda",
+    "scope": "Raw recorder exit/drop status retained; does not reclassify prior campaign ABORT"
+  },
+  "recorder_wall_seconds_from_spec": 375.463924,
+  "recorder_wall_seconds_to_stop_request": 375.276564,
+  "stop_request_to_end_s": 0.18736,
+  "missing_normal_ending_artifacts": [
+    "pc/right/result.json",
+    "pc/right/settled.json",
+    "pc/turns/result.json",
+    "vm_disconnected.json"
+  ],
+  "previous_incident_carry_forward": {
+    "start_ms": 218505,
+    "stop_ms": 218695,
+    "duration_ms": 190,
+    "Bridge_stop_at": 218695,
+    "proof_expiry": 218792,
+    "provenance": "Later capture retained prior gen1 state, not retrospectively present in prior truncated raw capture; does not resolve original feedback-loss root cause."
+  }
+}

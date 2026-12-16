@@ -1,0 +1,28 @@
+{
+  "status": "APPROVED OPERATOR COMMANDS PACKAGED; NOT EXECUTED",
+  "source_runbook_sha256": "e1a171b155fe7dadbf2f56dbf9621733034d0e8bed7a87867e8fc2c2c30a73d4",
+  "preflight_original_unchanged": true,
+  "PC_source_files_verified": 58,
+  "prior_files_unchanged": 490,
+  "bash_syntax_PASS": 9,
+  "inline_Python_syntax": "PASS",
+  "helper_hashes_unchanged": true,
+  "packaging_changes": [
+    "set -e in each Bash entry point",
+    "C2/C3/C4/C5 repeat cwd/environment for standalone invocation",
+    "C4 safe tail separated from C5 Home return, allowing operator to close A/B first",
+    "C0 acknowledges existing approval and checks physical readiness"
+  ],
+  "files": {
+    "terminal_c0.sh": "74e47db70921d02d0b76149ed4d6edd820389910eec80d37f32a44960b25985e",
+    "terminal_b.sh": "2880580cb75af1977742530476c5a7abe098152099f28d38d1717872d5d7afd0",
+    "terminal_a.sh": "97166297fc7bf018d5e4bfe3e92c9acade4ea6adfaabd1af7e8a45b538e70b83",
+    "terminal_c1.sh": "661668a411d5f369eedbf2b1c2f9fa0d176265751686106753a5a98349c2cf50",
+    "terminal_c2.sh": "ab82e2428750868add04b16f2e1d6f12e2edb8dbabc36cacaf145386046062ee",
+    "terminal_c3.sh": "cf1c58630db9cd284c88c8de5f6d541df81d59a19789f6d049e7407c1020fc23",
+    "terminal_c4_tail.sh": "6a1a114fcf22540c2bdc86bb02e3196abeafb1e23a6a0d57da8dd86d332359d8",
+    "offline_review.sh": "6be0913540428dde87990e93a0d9130df04d20b92d3ed206c0b0b0f0b1e8516c",
+    "terminal_c5_home.sh": "771b15221e9f0b6e2827d6bf4eb0ffe3529a751c8b3ceae2b02967f0cbf3eae2"
+  },
+  "hardware_microphone_network_commands_executed": false
+}

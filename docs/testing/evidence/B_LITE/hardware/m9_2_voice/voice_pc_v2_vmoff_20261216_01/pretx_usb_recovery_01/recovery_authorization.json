@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-16T06:18:11.042438+00:00",
+  "source": "Explicit operator request for one controlled pre-transmission USB setup recovery",
+  "classification": "OPERATOR SETUP FAILURE BEFORE TRANSMISSION; NOT firmware/Voice runtime failure",
+  "evidence": {
+    "error": {
+      "host_utc": "2026-12-16T06:13:54.030511+00:00",
+      "error": "[Errno 2] could not open port /dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0: [Errno 2] No such file or directory: '/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0'"
+    },
+    "ended": {
+      "host_utc": "2026-12-16T06:13:54.030589+00:00",
+      "ACK": false
+    },
+    "absent": [
+      "local_tx.json",
+      "console.log",
+      "console_rx.jsonl",
+      "console_live.json",
+      "mode_results.jsonl",
+      "ack_boundary.json",
+      "capture",
+      "pc",
+      "operator_finished.json"
+    ],
+    "code_order": "serial.open before raw console creation, read loop and sole mode write"
+  },
+  "conclusion": "No VOICE bytes transmitted by failed B; no capture/UDP client start artifacts in this session",
+  "limits": "No independent wire trace of an unopened port; conclusion from error records, code ordering and absent mandatory start artifacts",
+  "operator_verified_USB": {
+    "Bridge_by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+    "Bridge_target": "/dev/ttyUSB1",
+    "Hand_target": "/dev/ttyUSB0",
+    "Bridge_fuser": "no process, operator reported"
+  },
+  "C0_reuse": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/voice_pc_v2_vmoff_20261216_01/home_ready.json",
+    "sha256": "3b9ae855c103b63e2af4dfc50cca4f8720185ac171a80842bb7c1044841d3f99",
+    "current_PC_artifact_dependency_hashes": "PASS"
+  },
+  "guard": "Original once/ABORT preserved in parent. Exactly one B open in this child; no retry/reset/clearing guards.",
+  "hardware_execution_by_Codex": false,
+  "powered_authorized": false
+}

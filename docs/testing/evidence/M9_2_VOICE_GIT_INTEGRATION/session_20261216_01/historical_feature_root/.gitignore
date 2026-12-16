@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# ESP-IDF
+**/build/
+**/sdkconfig.old
+**/managed_components/
+
+# STM32CubeIDE / Eclipse
+**/Debug/
+**/Release/
+**/.metadata/
+*.launch
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Temporary files
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# Logs and generated outputs
+*.elf
+*.bin
+*.hex
+*.map
+# STM32CubeIDE generated outputs
+/firmware/stm32_controller/Debug/
+/firmware/stm32_controller/Release/
+/firmware/stm32_controller/.metadata/
+/firmware/stm32_controller/.osx.project
+
+# macOS metadata
+.DS_Store
+__MACOSX/
+
+# STM32CubeIDE temporary files
+*.launch
+
+# Local Voice PC checkpoint payload, tracked inventory/verification retained.
+/archives/voice_pc_offline_20261216/voice_pc_offline_payload.tar.gz
+/docs/testing/evidence/VOICE_PC_OFFLINE/session_20261216_01/audit_local/

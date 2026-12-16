@@ -1,0 +1,76 @@
+{
+  "Voice_commit": "854c032c00259d170a1801d14dff66258f049f2e",
+  "PC_files_verified": 62,
+  "RF4_manifest_sha256": "6316f535774e1f1ecbc0b3f8bf7bb224aed077706714f4eba744867434254025",
+  "RF4_artifacts_verified": 22,
+  "deployed_artifacts": {
+    "hand": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 772608,
+      "sha256": "f5dfbd47b07f862af4a60e8a2fb478f66fa37883b1618f5fa4b05d79bd468550"
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_faultfix_20261215_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 811344,
+      "sha256": "d17b297147e03b3f443e7e9ecb009b12225634109a205a5d295e113c61f4e1a3"
+    },
+    "stm32": {
+      "path": "docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/runtime_simplification_20261215_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 38092,
+      "sha256": "1bfef6812cfd4ce18af778609ea82a28e7548d3b69043e16b54783f220e5e647"
+    }
+  },
+  "deployment_receipts": {
+    "Hand": {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/deploy_hand/flash_hand_en_2bxux/result.json",
+      "sha256": "b94f5740e6b7429fb84d8434d45cdadf8732e772612b7fa33139ed44f9d60555",
+      "original_status": "HAND MAC/FLASH/FULL READBACK PASS"
+    },
+    "Bridge": {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/two_stage_20261215_01/readback_rf4_rom_once_20261215_01/readback_bridge_pl2mf0zk/result.json",
+      "sha256": "ca0427c07f52a482bd436d9571c88bbe8ef1216a1d464172cac13df0303a3fd5",
+      "original_status": "FULL IDENTITY PASS (verified prior chunks + live missing reads)"
+    },
+    "STM32": {
+      "path": "docs/testing/evidence/B_LITE/hardware/hand_interactive_v2/runtime_simplification_20261215_01/deploy_stm32/flash_lc1kzbt6/manifest.json",
+      "sha256": "36a27f2ab3f95a319da4985607b47cf7d72ac3930dc67e693c227141a99ca299",
+      "original_status": "FLASH/VERIFY/READBACK PASS"
+    }
+  },
+  "RF4_archive": {
+    "path": "archives/demo_hand_rf4_20261215/rf4_hand_payload.tar.gz",
+    "sha256": "d905625a1c4d4bde2cf7c7885740e179cb19daa09ff19dc33c7dcf339b01a13a"
+  },
+  "previous_RF4_archives": [
+    {
+      "path": "archives/demo_hand_interactive_20261214/demo_hand_interactive_payload.tar.gz",
+      "bytes": 36340466,
+      "sha256": "f61b37b6df3821b0974a2e76b20763a0d7fbf4b216556a853fe58fde7c2effd4",
+      "purpose": "V1 checkpoint payload preserved unchanged; not selected for redeployment"
+    }
+  ],
+  "Voice_archives": [
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_indoor_v3_20261216/voice_pc_indoor_v3_source.tar.gz",
+      "sha256": "cd18c6a286c800bb8c50bae0f89bc4bb04db2f45ee4617b420ad61bbdf62f6f4",
+      "bytes": 1020227,
+      "decision": "Preserve in place; no generated/runtime/archive import in source commit"
+    },
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_offline_v2_20261216/voice_pc_offline_v2_source.tar.gz",
+      "sha256": "3f5a5a6eeb1f5891e8c03c8e0d49de25e68ba55ba783bc4f1a5706b77374a1a4",
+      "bytes": 325898,
+      "decision": "Preserve in place; no generated/runtime/archive import in source commit"
+    },
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_offline_20261216/voice_pc_offline_payload.tar.gz",
+      "sha256": "af939bf3134d4e296781b93f6ef8464583a239a8e2801d361773c622c17343d9",
+      "bytes": 85771481,
+      "decision": "Preserve in place; V1 payload includes frozen dependencies; no archive import in source commit"
+    }
+  ],
+  "whisper_revision": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+  "whisper_binary_sha256": "63b308ed0a1811c6f77671a5547648ac8f5825ec5dba42c2cd4ea7630247b35a",
+  "model_sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+  "hardware_access": false
+}

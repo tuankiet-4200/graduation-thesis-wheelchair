@@ -1,0 +1,283 @@
+{
+  "reviewed_at_utc": "2026-12-16T04:40:14.774144+00:00",
+  "UDP_STOP": "SCOPED CENTRAL ACK PASS, IDLE ONLY; not active motion or physical STOP acceptance",
+  "reply": {
+    "v": 2,
+    "kind": "B_LITE_DEVICE",
+    "bridge": "RECEIVED",
+    "session": "d201f4914037450198e04da3cf24e20c",
+    "request": 1,
+    "source": "VOICE",
+    "status": "ACK",
+    "authority": "STOPPED",
+    "reason": "OK",
+    "mode": "VOICE",
+    "state": "IDLE",
+    "active": 0,
+    "token": "",
+    "epoch": "db640a10ca96e757",
+    "elapsed": 0,
+    "report": 1647247
+  },
+  "rtt_ms": 41.441545999987284,
+  "capture_status_preserved": "FAIL/INTERRUPTED: StopSession: ABORT latched: {\"host_utc\": \"2026-12-16T04:34:37.108503+00:00\", \"actor\": \"C/mic_idle\", \"reason\": \"StopSession: PC exit=2; preserve actual exit\"}\n",
+  "samples": 154,
+  "deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "nonzero_sample_counts": {
+    "authorized": 0,
+    "intent": 0,
+    "drive_permit": 0,
+    "stby": 0,
+    "ccr1": 0,
+    "ccr2": 0,
+    "pi_enabled_mask": 0,
+    "faults": 0,
+    "icr_fault": 0,
+    "first_valid": 0
+  },
+  "mic_exit": {
+    "host_utc": "2026-12-16T04:34:37.108556+00:00",
+    "actual_exit": 2,
+    "guard_error": "StopSession: PC exit=2; preserve actual exit"
+  },
+  "events": [
+    "STARTUP",
+    "FAIL_CLOSED",
+    "WORKER_DIAGNOSTICS"
+  ],
+  "first_exception": {
+    "component": "capture",
+    "exception": "AudioError",
+    "message": "VAD startup signal lost stability during calibration; no READY",
+    "at_monotonic_s": 2235.010922309,
+    "capture_tick": 2235.01035729,
+    "asr_tick": 2234.985217937,
+    "asr_deadline": 2235.48522225,
+    "startup": {
+      "phase": "FAILED",
+      "reason": "VAD startup signal lost stability during calibration; no READY",
+      "frame_ms": 20,
+      "warmup_frames": 50,
+      "warm_min_frames": 50,
+      "warm_max_frames": 100,
+      "stable_frames": 10,
+      "dc_limit_pcm": 327.68,
+      "dc_range_limit_pcm": 262.144,
+      "saturation_pcm": 32760,
+      "warmup_ended_monotonic_s": 2234.732794222,
+      "max_abs_dc_pcm": 32768.0,
+      "max_rms_pcm": 4087.4771707970567,
+      "saturated_samples": 905,
+      "warm_first20": [
+        {
+          "ended_monotonic_s": 2233.752794222,
+          "dc_pcm": -32703.103125,
+          "rms_pcm": 1159.0952500723288,
+          "saturated_samples": 319
+        },
+        {
+          "ended_monotonic_s": 2233.772794222,
+          "dc_pcm": -32768.0,
+          "rms_pcm": 0.0,
+          "saturated_samples": 320
+        },
+        {
+          "ended_monotonic_s": 2233.792794222,
+          "dc_pcm": -32636.140625,
+          "rms_pcm": 342.49492091067475,
+          "saturated_samples": 266
+        },
+        {
+          "ended_monotonic_s": 2233.812794222,
+          "dc_pcm": -25409.209375,
+          "rms_pcm": 4087.4771707970567,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.832794222,
+          "dc_pcm": -13031.653125,
+          "rms_pcm": 2711.109868725857,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.852794222,
+          "dc_pcm": -6095.046875,
+          "rms_pcm": 1450.5060197833495,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.872794222,
+          "dc_pcm": -2590.5,
+          "rms_pcm": 649.246014620036,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.892794222,
+          "dc_pcm": -1359.53125,
+          "rms_pcm": 143.93131703502715,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.912794222,
+          "dc_pcm": -1211.690625,
+          "rms_pcm": 48.46836506536377,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.9327942219998,
+          "dc_pcm": -1324.7375,
+          "rms_pcm": 63.00287567841646,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.9527942219997,
+          "dc_pcm": -1486.503125,
+          "rms_pcm": 68.71212586024664,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.9727942219997,
+          "dc_pcm": -1569.890625,
+          "rms_pcm": 43.671900715555935,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2233.992794222,
+          "dc_pcm": -1668.215625,
+          "rms_pcm": 52.0147852140079,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.012794222,
+          "dc_pcm": -1765.675,
+          "rms_pcm": 44.059909498318305,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.032794222,
+          "dc_pcm": -1768.278125,
+          "rms_pcm": 38.004450679945045,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.052794222,
+          "dc_pcm": -1634.40625,
+          "rms_pcm": 57.791629678851415,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.072794222,
+          "dc_pcm": -1590.178125,
+          "rms_pcm": 52.43033612789808,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.092794222,
+          "dc_pcm": -1640.09375,
+          "rms_pcm": 53.80907182750414,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.112794222,
+          "dc_pcm": -1530.971875,
+          "rms_pcm": 57.336963069074166,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.132794222,
+          "dc_pcm": -1395.640625,
+          "rms_pcm": 41.65752002471313,
+          "saturated_samples": 0
+        }
+      ],
+      "last_stability_window": [
+        {
+          "ended_monotonic_s": 2234.572794222,
+          "dc_pcm": -47.96875,
+          "rms_pcm": 45.90995560265224,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.592794222,
+          "dc_pcm": -75.30625,
+          "rms_pcm": 69.56494239872193,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.612794222,
+          "dc_pcm": -12.775,
+          "rms_pcm": 49.91335617848193,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.632794222,
+          "dc_pcm": -2.146875,
+          "rms_pcm": 52.3580251989547,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.652794222,
+          "dc_pcm": 13.215625,
+          "rms_pcm": 69.9806696942761,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.672794222,
+          "dc_pcm": 9.621875,
+          "rms_pcm": 56.209408878624366,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.692794222,
+          "dc_pcm": 13.675,
+          "rms_pcm": 38.49172800745636,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.712794222,
+          "dc_pcm": -86.71875,
+          "rms_pcm": 43.52358152125696,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.732794222,
+          "dc_pcm": -220.346875,
+          "rms_pcm": 32.29137350337355,
+          "saturated_samples": 0
+        },
+        {
+          "ended_monotonic_s": 2234.752794222,
+          "dc_pcm": -267.425,
+          "rms_pcm": 69.18625676389784,
+          "saturated_samples": 0
+        }
+      ],
+      "calibration": [
+        {
+          "ended_monotonic_s": 2234.752794222,
+          "dc_pcm": -267.425,
+          "rms_pcm": 69.18625676389784,
+          "saturated_samples": 0
+        }
+      ],
+      "noise_floor": 0.0,
+      "required_threshold": 0.008,
+      "rejection_threshold": 0.016,
+      "base_threshold": 0.008,
+      "selected_threshold": 0.008
+    },
+    "inference": null
+  },
+  "PCM_scope": "No raw PCM for this failure; recorded frame statistics only",
+  "no_move": "No recognition/pending/confirmed START in this session"
+}

@@ -1,0 +1,76 @@
+{
+  "protected_files": 6918,
+  "protected_changed": [],
+  "protected_missing": [],
+  "changed_from_before": [
+    "/home/kietnt/Projects/graduation-thesis-voice/tools/voice/tests/test_interactive.py",
+    "/home/kietnt/Projects/graduation-thesis-voice/tools/voice/voice_control/interactive.py"
+  ],
+  "missing": [],
+  "microphone": "NOT RUN; operator chose prepare commands only",
+  "hardware": "NOT ACCESSED",
+  "target_firmware_builds": 0,
+  "host_flags": [
+    "ICR_LITE=1",
+    "ICR_HAND_INTERACTIVE_V2=1",
+    "B2_HAND_DEMO_MS=30000",
+    "B2_ALLOW_VM=0 or 1"
+  ],
+  "verification": [
+    {
+      "scope": "PC parser/audio/confirmation/interactive/legacy UDP",
+      "tests": 114,
+      "status": "PASS",
+      "log": "pc_all_loopback.log"
+    },
+    {
+      "scope": "production C platform via virtual network, current HAND flags",
+      "tests": 48,
+      "status": "PASS",
+      "log": "platform_verified.log"
+    },
+    {
+      "scope": "ASan/UBSan production C native",
+      "executions": 16,
+      "status": "PASS",
+      "log": "host_build_sanitize_final.log"
+    },
+    {
+      "scope": "actual app processes/real loopback; fake PCM+ASR",
+      "tests": 2,
+      "status": "PASS",
+      "log": "process_final.log"
+    }
+  ],
+  "keep_metrics": [
+    {
+      "file": "docs/testing/evidence/B_LITE/M9_2_VOICE/laptop_20261214_01/process_final/test_actual_ASR_worker_subprocess_failure_stops_ACTIVE_and_exits_fail_closed_app.jsonl",
+      "reason": "spoken/keyboard STOP priority mailbox",
+      "keep_count": 12,
+      "interval_min_ms": 51.781766989734024,
+      "interval_mean_ms": 53.350826454168946,
+      "interval_max_ms": 54.634387997793965
+    },
+    {
+      "file": "docs/testing/evidence/B_LITE/M9_2_VOICE/laptop_20261214_01/process_final/test_real_workers_and_UDP_owner_continue_during_blocking_ASR_then_STOP_and_exit_app.jsonl",
+      "reason": "spoken/keyboard STOP priority mailbox",
+      "keep_count": 22,
+      "interval_min_ms": 52.13391699362546,
+      "interval_mean_ms": 53.129664999904065,
+      "interval_max_ms": 54.929625999648124
+    }
+  ],
+  "retained_failed_runs": {
+    "reproduced_pending_bug.log": "5 subcases reproduced real pending-confirmation defect before PC fix",
+    "pc_all.log": "sandbox blocked local UDP sockets, not firmware regression",
+    "process.log": "sandbox blocked local UDP sockets",
+    "process_loopback.log": "scripted PCM crossed post-START preroll barrier; correctly discarded stale result, harness timing fixed",
+    "platform_final2.log": "new test expected ARM text; actual correct rejection CENTRAL_REJECTED, assertion corrected"
+  },
+  "limitations": [
+    "Microphone recognition/accuracy/human speech latency NOT RUN",
+    "Simulation substitutes UART/peripherals/encoder/motor; not physical safety acceptance",
+    "HAND candidate unchanged and NOT FLASHED",
+    "Motor A efficacy, physical STOP/turn90, powered loss/reset/cross-source, ground/full B2 remain OPEN"
+  ]
+}

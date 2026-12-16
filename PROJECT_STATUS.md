@@ -1,3 +1,599 @@
+**17December M9.2 Voice controlled local integration READY FOR REVIEW; develop NOT MERGED.**
+User accepts scoped unloaded-wheel Forward/Backward/Left/Right and active spoken
+STOP evidence; all raw ABORT/FAIL, incomplete C4 and recognition/communication/
+ground-angle/full-safety limitations remain. VM stays physically disconnected.
+Isolated integration/m9-2-voice-v3-20261216, based on develop83314ff9. Source33
+paths committed5bd98991; tests/fixtures/support24 committedf3ef65ae; documentation/
+evidence follows as review tip. Final tools/voice tree exactly62 V3854c032c files,
+blobs/modes unchanged. Only additional test adaptation: old process harness now
+passes required V3 --event-log and --console json, retains structured test events.
+260/260 selected Python tests (203 Voice+48C compatibility+2process+7tooling) and
+102/102 retained native normal/sanitized executions PASS. Python imports point
+explicitly to this checkout. Initial sandbox UDP denials and V3 harness-argument
+failures preserved, then only affected groups rerun. No runtime/VAD/deadline/
+firmware changes, no target or host compilation, no hardware/flash/reset/push.
+Cached14December shared C fixtures have two adapter-source provenance differences;
+not a fresh RF4 joint C build. Separate15December RF4 native72 executions/current
+unchanged source+22 artifacts/accepted operator evidence supplement that limit.
+206581 original tracked/untracked/ignored files fully rehashed unchanged, main
+original diff identical/index empty, feature worktree clean. Old heads/tags and
+all archives unchanged. Local Voice payload11709 members/full restore verified;
+RF4 full restore18284 members/22 artifacts;30 retained test inputs restored.
+Git retains code/tests/docs/manifests/verdicts; indexed large raw payload and
+cache inputs stay local. A clone alone needs matching local archives restored.
+Supervisor event-name/late timeout rejection and recorder124 cleanup-classification
+issues remain open, characterized rather than patched. Earlier148ms feedback
+silence root cause remains unresolved; no completed direction test repetition.
+[Integration review](docs/testing/M9_2_VOICE_GIT_INTEGRATION_REVIEW.md),
+[archive/restore](docs/testing/M9_2_VOICE_GIT_ARCHIVE.md),
+[functional scope](docs/testing/M9_2_VOICE_INTEGRATION_SUMMARY.md).
+Original dirty develop checkout is preserved, not cleaned. Review-tip tracked
+state clean; residual restored local payload explicitly inventoried. Later merge
+requires review/approval and a clean develop merge worktree after preserving the
+original dirty checkout on a same-base preservation branch. No such merge or
+branch switch has occurred. M10: integration review; separately scoped host-tool
+fixes; outstanding system fault/safety plan; ground/load/angle/reliability scope
+needs separate procedure/operator approval. Historical notes below superseded
+only where this latest result explicitly applies.
+
+**16December M9.2 Voice four-direction unloaded-wheel functions CLOSED; raw campaigns remain ABORT/FAIL.**
+Latest powered_turns_feedback_once_20261216_01:519 raw88+45 pairs/1558 CLI exit0/
+1559 capture hashes/1635 inventory hashes/62 V3 source hashes verified. Exactly2
+manual-confirmed STARTs: Left gen2/intent3 targets+30/−30RPM4484167→4486097=1930ms,
+COMPLETED4486110; Right gen3/intent45 targets−30/+30RPM4539912→4541833=1921ms,
+COMPLETED4541867. Correct physical directions/stops reported by operator; PWM/
+encoder signs agree. Same mic lifetime, manual pause/independent7s settling+
+current5s admission/RIGHT GATE PASS/manual resume precede Right. No extra START.
+Left170 settled samples52.978s; Right53 settled16.327s; no sample violations.
+soft+2 are POST-completion proof expiries4486172/4541926; resync+2 fresh ARM;
+stops+7 = C1idle1+Leftcompletion/Bridge2+pause1+Rightcompletion/Bridge3, final quit
+outside last snapshot. Exact individual Right UART STOP producer ordering not
+retained; extra restrictive stop consistent with existing Bridge retirement/query
+paths, not extra motion. No new hard/UART/parser/overflow; historical UART559.
+Pcap195 complete packets/61003bytes/0kernel drops, SHA a796d8c5…89bbbda, payloads
+match PC. KEEP median53.451/53.114ms, max advancing feedback gaps71.278/87.039ms;
+central CONT report40–44ms. Prior148ms UNCERTAIN root cause remains UNRESOLVED;
+current success is not a communication-reliability fix. Later retained prior
+start218505/stop218695 confirms190ms logical stop, no prior physical/COMPLETED PASS.
+Campaign ABORT preserved: earlier idle2s ASR timeout killed/reaped then recovered;
+supervisor misses real ASR_TIMEOUT/ASR_RECOVERED names and rejects historical
+asr_timeout_serial1 only at final WORKER_DIAGNOSTICS/phase COMPLETE. first_exception/
+unhandled_timeout null; both workers0, no separate shutdown worker failure shown.
+Actual PC−2 retained, missing right/result/settled and final C4 remain incomplete.
+No fabricated completion/disconnection markers or VM-cutoff timestamp.
+Recorder actual124/non-normal retained: stop_request/end at375.28/375.46s from
+spec, not evidenced600s expiry. Host-only GNU timeout test reproduces manual INT
+return124 before deadline; timing/source support cleanup classification mismatch,
+without retained exact signal-success/monotonic provenance.7 characterization tests
+PASS; no production/script mutation. Future host tools need event-name alignment/
+first-abnormality enforcement and precise recorder signal/deadline classification;
+no blanket124 acceptance, runtime timeout/VAD/firmware correction or extra test run.
+Forward/Backward/active spoken STOP prior independent closeouts retained; all4
+unloaded-wheel directions now supported. Not ground/physical90deg/statistical ASR/
+communication reliability/full fault-safety acceptance. No repeat powered directions
+solely for clean campaign. RF4 and indoor V3854c032c/checkpoints unchanged; VM stays
+physically disconnected. No hardware/build/flash/reset/commit/merge/push performed.
+[Turn closeout](docs/testing/B_LITE_VOICE_POWERED_TURNS_CLOSEOUT.md),
+[consolidated scope](docs/testing/M9_2_VOICE_INTEGRATION_SUMMARY.md),
+[Git proposal](docs/testing/M9_2_VOICE_GIT_INTEGRATION_PROPOSAL.md).
+Shared repo: develop83314ff9 dirty/current index empty, clean feature854c032c;
+33/6 divergence, feature3 ahead cached origin. Read-only file preview conflicts
+.gitignore and PROJECT_STATUS; README text merges but needs semantic review;
+main untracked CODEX_HANDOVER collides with feature tracked addition. Propose
+isolated integration branch, selective exact62 tools/voice files + tests/fixtures +
+reviewed docs/raw successes AND failures; generated executables/models/cache/work
+excluded from new commits and retained locally. Preserve all refs/tags/archives.
+Commit/merge/push await review. Earlier approved-not-run/remaining-turn advice
+below is historical and superseded by this completed functional closeout.
+
+**16December ONE Left/Right powered campaign with passive UDP capture APPROVED, NOT RUN.**
+powered_turns_feedback_once_20261216_01 prepared/approval recorded, exactly2 ordered
+STARTs Left then Right, one mic lifetime/manual confirmation/central COMPLETED each,
+manual pause -> independent settled gate -> RIGHT GATE PASS -> manual resume/new
+Right speech. RF4/V3854c032c/VAD/all runtime deadlines/guards/4s/90deg unchanged.
+New passive recorder only wlo1/device192.168.4.1 UDP8765/full timestamped payloads,
+no promiscuous mode; fixed root600s+3s cleanup grace/20000packets, supervised64MiB
+trip. C0 operator sudo auth/tool/USB preflight; C1 AP/check/start capture BEFORE
+connectivity STOP; matching bidirectional C1 payload/file/interface proof mandatory
+before C2 VM ON/powered idle. Capture liveness gates active sequence, persists
+across ABORT for cleanup evidence. C4 VM disconnect/tail, close A then B; C5 refresh
+sudo/stop-flush/hash/drop stats/return Home; C6 notes/offline pcap+PC+STM correlation.
+[ALL A/B/C commands](docs/testing/B_LITE_VOICE_TURNS_UDP_CAPTURE_RUNBOOK.md).
+25 focused offline tests/full mock including fake sudo/timeout/tcpdump PASS; pins,
+62 clean V3 sources/checkpoint/tag/RF4 artifacts/model/tools verified, original1065
+files unchanged; pc empty, network/execution markers absent. No actual sudo,
+USB/network/capture/mic/board execution by Codex. Secure fixture/raised unloaded
+wheels/no rider/cutoff ready. First abnormality disconnect VM/end/preserve raw,
+no automatic retry/extra movement/resume recovery. If both turns have supported
+functional completion, close those scopes without further diagnostic campaigns;
+preserve any separate recorder/procedural status. No firmware/timeout/VAD edit,
+rebuild/flash/reset/readback/commit/push. Review actual evidence before further
+powered actions; old ABORTs and F/B/spoken STOP closeouts retained unchanged.
+
+**16December persistent Left/Right campaign FAILED: PC feedback silence, no turn acceptance.**
+336 raw88+45 pairs/1009 CLI exit0/1010 capture hashes/1064 inventoried files verified;
+62 V3854c032c sources/clean checkpoint and RF4 artifacts/receipts unchanged.
+One manually confirmed TURN_LEFT/gen1/intent3: ACCEPTED218501, Motion start218505,
+only ACTIVE sample218674 (169ms), targets+30/−30RPM, STBY1/PI3/CCR131,78. Raw A32−1
+normalizes+1count/speed0 (not sustained A rotation); B16raw65495 means−41counts/
+−16.714RPM, supports reverse encoder rotation. Operator did not observe wheels;
+no physical Left PASS/COMPLETED/heading progress/off tail; Right not launched.
+PC last admitted CONTINUING request2/report218512/elapsed31; receive timestamp
+unlogged because START first-reply trace already populated. KEEP3/4/5 sent53ms
+apart, no first trace replies; asynchronous heartbeat protocol needs no per-KEEP
+ACK.148ms health_received guard triggers UNCERTAIN15:11:34.759307Z; exact H/check
+clock/gap not retained (conservative gap148–169.849ms, not an exact170ms claim).
+Later STATUS218632 reached Bridge and was republished/acceptedRX218668/refresh3,
+so whole central STATUS outage not supported; publisher autonomous/cache means
+PC KEEP delivery still unproven. Bridge UDP-send, packet arrival/PC filters versus
+scheduling not localized.8 focused fake-only retained-source tests PASS.
+PC fail-closed STOP/owner STOP/CLOSE attempts precede supervisor ABORT15:11:34.800070Z;
+SIGINT cleanup actual STOPPED218737. Motion stop_ms not retained; conditional
+source-based central bound218674–218737, not exact duration/physical stop time.
+STOPPED55ms before earliest known proof expiry218792 and3768ms before4s cap222505;
+proof expiry/limit not initiating stop. Counters stop+1 is C1 idle only, resync+1ARM;
+no soft/hard/UART/parser/overflow increments within truncated capture only.
+Initial STOP RTT114.730ms <150ms; later ARM/START/cleanup22/19/29ms. No hop timing
+or Wi-Fi-interference diagnosis from one spike. Prior Forward/Backward/spokenSTOP
+functional closeouts and original ABORTs remain; no resets/tuning/rollback justified.
+[Review/timeline](docs/testing/B_LITE_VOICE_TURN_FEEDBACK_SILENCE_REVIEW.md).
+No demonstrated production defect; do not patch or increase deadlines. Propose
+ONE fresh separately approved Left/Right campaign with unchanged single mic and
+manual confirmations/COMPLETED/pause-settled-manual-resume, plus one bounded passive
+host UDP pcap covering idle STOP and turns. tcpdump present, NOT EXECUTED. This
+records the missing arrival/payload boundary, not a blind retry/general diagnostic
+series. [Proposal](docs/testing/B_LITE_VOICE_TURN_FEEDBACK_NEXT_PROPOSAL.md).
+Fresh preparation/approval still required; VM remains disconnected. No Codex
+hardware/network/mic, firmware/Voice/VAD edit, rebuild/flash/reset/commit/push.
+This supersedes approved-not-run notes for the consumed persistent campaign below.
+
+**16December ONE persistent Left/Right powered operator campaign APPROVED, NOT RUN.**
+powered_turns_persistent_v3_20261216_01 explicit approval recorded: exactly Turn
+Left then Turn Right, separate manual confirmation/central COMPLETED per turn,
+one microphone lifetime. Left COMPLETED -> manual /pause -> independent live
+settled gate -> RIGHT GATE PASS -> manual /resume -> NEW Right speech/confirmation.
+No automatic input/ARM/confirmation/resume/restart or additional movement permitted.
+Prepared runbook/scripts/RF4/V3854c032c/VAD/safety guards/deadlines/4s/90deg unchanged.
+19 preparation pins/final full mock receipt/15 fake-only software tests,62 V3
+source hashes/clean checkpoint/tag, RF4 artifacts/receipts/model/binary reverified;
+original965 files unchanged, fresh pc empty, execution markers absent. No new mock
+campaign needed for unchanged scripts. C0 actual USB/live gates remain operator-only.
+[All A/B/C commands](docs/testing/B_LITE_VOICE_PERSISTENT_TURNS_RUNBOOK.md):
+C0/B/A/C1 VM disconnected; C2 manual VM ON/powered idle; C3 same mic Left/PAUSE/
+gate/manual RESUME/Right/QUIT; C4 physical VM disconnect/tail, close A then B,
+C5 Home, C6 observations/offline review. Secure fixture/raised wheels/no rider/
+independent cutoff ready. Any unexpected behavior: cut/disconnect VM/end/preserve
+raw; no retry, recovery/resume after error, extra movement, firmware/runtime/VAD
+changes, rebuild/flash/reset/readback/commit/push. No Codex hardware/mic/network
+execution. Review actual evidence before further powered tests. Frozen proposal
+labels below/in preparation snapshots are superseded only for this exact approval.
+
+**16December powered Backward/active spoken STOP supported independently; remaining-direction campaign ABORT retained.**
+301 raw88+45 pairs/904 CLI exit0/905 capture hashes/964 inventoried files verified;
+V3854c032c sources62 and RF4 retained identities/artifacts unchanged. Exactly one
+BACKWARD starts5→6/generation6/targets−30RPM both, PWM/encoder response; operator
+reports successful Backward/motors stopped. Motion13162234→13164609=2375ms;
+STOPPED13164616/RTT30.201ms,86ms before proof expiry13164695 and1625ms before4s cap.
+ASR Stop sequence5/clipped_tail restrictive STOP supported, distinct /quit6.894s
+later; shared mailbox no raw keystroke audit.87 off samples26.751s/85 settled26.115s;
+7s gate/operator PASS/PC exit0. No repeated Backward needed.
+Left FIRST_EXCEPTION capture/AudioError 'VAD calibration too noisy; lower input
+gain/quieter room; no READY': warmup50/startup70of120/cal20of20/reacq0/saturation0,
+DCrange257.671875<262.144; noise0.008772369034750559, required0.021930922586876397>
+cap0.020. No budget exhaustion/ASR timeout; workers clean exit0, app actual exit2.
+Physical energy/noise/gain cause unisolated; no firmware/VAD defect assumed or
+threshold change. No Left/Right READY/confirmation/START; Right directory absent.
+Original C/left ABORT09:52:15.665274Z remains and subsequent calls blocked.
+stops+4=connectivity1+active Voice/Bridge2+quit1; soft+1 post-stop expiry/resync+1ARM,
+no new hard/UART/parser/overflow/sample violations. No final normal disconnect
+artifact or invented cutoff time. [Closeout](docs/testing/B_LITE_VOICE_POWERED_BACKWARD_CLOSEOUT.md).
+New powered_turns_persistent_v3_20261216_01 proposal ONLY Left/Right, exactly2
+manually confirmed STARTs; one unchanged persistent mic/calibration lifetime.
+Left COMPLETED -> explicit /pause -> independent live off/settled gate -> explicit
+/resume -> fresh Right speech/confirmation -> central COMPLETED -> quit/tail/VM
+physical disconnect. Supervisor observes only, no input injection/auto ARM/restart.
+Focused15 fake-only observer/retained-runtime tests and complete single-mic A/B/C
+mock sequence PASS; executable/configuration pins retained, fresh pc empty and
+no approval/execution markers. Real initial mic admission remains unverified.
+[Complete A/B/C proposal](docs/testing/B_LITE_VOICE_PERSISTENT_TURNS_RUNBOOK.md).
+Initial calibration still must pass; no weakening/optimization or automatic retry.
+Retain RF4/V3/runtime safety deadlines/4s/90deg/Monitor/PWM. New powered approval
+required; VM stays disconnected. No Codex hardware, firmware/runtime/VAD edit,
+build/flash/reset/readback/commit/push. All prior failures/checkpoints preserved.
+This supersedes approved-not-run notes for the consumed3-trial campaign below.
+
+**16December ONE remaining-direction powered Voice operator campaign APPROVED, NOT RUN.**
+powered_remaining_directions_v3_20261216_01 explicit approval recorded: exactly
+three ordered trials Backward/Turn Left/Turn Right, one manually confirmed START
+and individual fresh settled-state gate per stage. Prepared runbook/scripts,
+RF4 artifacts and indoor V3854c032c retained unchanged. Reverified18 preparation
+pins/final full-sequence mock receipt,62 V3 sources/clean checkpoint/tag, RF4
+artifacts/identity receipts, model/binary and original2958 files; pc parent empty,
+execution markers absent. Actual C0 USB/live admissions remain operator-only.
+Follow [unchanged complete A/B/C runbook](docs/testing/B_LITE_VOICE_REMAINING_DIRECTIONS_RUNBOOK.md):
+C0/B/A/C1 with VM disconnected; C2 manual VM ON/powered idle; C3 Backward/spoken
+Stop, C4 Left/central COMPLETED, C5 Right/central COMPLETED; one confirmation each,
+settled gates between. C6 physical VM disconnect/tail, close A then B, C7 Home,
+C8 observations/offline review. Secure fixture/raised wheels/no rider/cutoff ready.
+Any unexpected behavior: cut/disconnect VM/end/preserve raw; no additional movement,
+resume/rearm/automatic retry. Fixed600s host capture/90s app budget, motor4s/turn90/
+Monitor/communication safety limits unchanged. No Codex hardware, firmware/runtime/
+VAD changes, rebuild, flash, reset, readback, commit or push. Review this campaign
+before further powered tests. Historical proposal/NOT APPROVED metadata below and
+in frozen preparation snapshots is superseded only for this exact approval scope.
+
+**16December focused powered Voice: Forward and ACTIVE spoken STOP functional scope supported; session ABORT preserved.**
+969 raw88+45 pairs/2908 CLI exit0/2909 capture hashes and2957 inventoried files verified;
+62 indoor V3854c032c sources/RF4 artifacts/receipts unchanged. Exactly one manually
+confirmed Forward, generation5/intent3/targets+30RPM both, sampled PI/STBY/PWM and
+encoder progression; operator both wheels rotated Forward then stopped on spoken Stop.
+Motion11325026→11327697=2671ms; STOPPED11327703, STOP RTT28.913ms. ASR Stop sequence2
+publishes priority mailbox immediately before PC STOP; later pre-barrier discard
+is owner replay prevention. /quit cleanup ~14.87s later is distinct. Mailbox shares
+speech/keyboard enum; speech origin supported by ASR/code/operator correlation,
+not a raw keystroke audit. STOP101ms before saved proof expiry11327798 and1329ms
+before4s cap. stops+4=C1 idle1+active Voice/Bridge2+quit1; soft+1 post-stop expiry,
+resync+1 singleARM; no new hard/UART/parser/overflow/sample violation.
+722 off samples223.877s/720 settled samples223.260s. Original fixed300s budget
+ABORT/FAIL remains; C4 incomplete, operator reports VM disconnected before C4 but
+no measured cutoff timestamp/disconnection marker. Do not invent it or repeat
+Forward solely for that procedural gap. [Scoped closeout](docs/testing/B_LITE_VOICE_POWERED_SPOKEN_STOP_CLOSEOUT.md).
+No demonstrated blocking runtime/firmware/VAD defect. Remaining Backward/Left/Right
+prepared as ONE ordered3START proposal, one independent confirmation/settled gate
+per direction; fixed600s host capture/90s app operator budget, no extension/retry,
+all motion4s/turn90/Monitor/communications unchanged. Long notes after VM disconnect/
+A+B closure. Fresh source/USB/hash preflight and complete mocked script verification;
+[all A/B/C commands](docs/testing/B_LITE_VOICE_REMAINING_DIRECTIONS_RUNBOOK.md).
+New powered approval NOT granted; keep VM disconnected. No Codex hardware/build/
+flash/reset/readback/source optimization/commit/push. Prior ABORT/checkpoints retained.
+This supersedes historical approved-not-run/active-spoken-STOP-pending notes below.
+
+**16December ONE focused powered spoken STOP operator rehearsal APPROVED, NOT RUN.**
+powered_spoken_stop_v3_20261216_01 approval saved; source62 hashes/clean V3854c032c,
+RF4 receipts/artifacts/empty pc/absent execution markers and exact retained mock
+sequence reverified. All scripts/runbook/one-START guard/deadlines unchanged.
+Operator manual C0/B/A/C1 with VM OFF, C2 powered idle, C3 one spoken Forward/
+one explicit confirm then Stop immediately at ACTIVE, no second movement after
+STOP/LIMIT/revoke; C4 off tail/physical disconnect, close A/B, C5 Home/review.
+Secured raised-wheel/no-rider fixture/cutoff ready required. No Codex hardware/
+firmware/VAD/build/flash/reset/readback/commit/push; no auto retry/rearm. Review this
+evidence before any further powered tests. Prior session ABORT remains unchanged.
+
+**16December first powered Voice review: ABORT retained, physical Forward observed separately.**
+408 pairs/1225 CLI exit0/1226 capture hashes verified, no sample faults/hard/UART/
+parser/overflow increments. Operator confirms both motors correct Forward after
+/confirm1; generation3/30RPM targets/PWM/encoder evidence. First Motion10335051→
+10339051=4000ms exactly, LIMIT/RUN_LIMIT10339059 before proof expiry10339142;
+no spoken Stop. Second fresh Forward/manual /confirm2 -> generation4/start10363005,
+sampled ACTIVE10363054; guard detects2 STARTs and ABORTs. Existing app cleanup
+Ctrl+C/EOF sends STOP, actual central STOPPED10363205. Second exact Motion stop/
+off-tail not sampled; no final physical-disconnect record. C4 missing result.json
+expected because launcher aborts without preliminary PASS. Do not erase ABORT or
+call entire session PASS. stops+4=connectivity1+idle keyboard1+cap terminal1+Bridge
+retireSTOP1 within capture; second cleanup post-capture. soft+1 post-limit proof
+expiry, resync+2 ARM sessions. No active spoken STOP accepted.
+[Focused review](docs/testing/B_LITE_VOICE_FIRST_POWERED_REVIEW.md).
+No demonstrated firmware/runtime/VAD defect; RF4/V3854c032c unchanged. Fresh
+powered_spoken_stop_v3_20261216_01 proposal prepared, same one-START guard/client,
+full USB/source/B/A/C1–C5/review mocked sequence PASS; real approval absent.
+[Complete commands for review](docs/testing/B_LITE_VOICE_FOCUSED_SPOKEN_STOP_RUNBOOK.md).
+Next utterance after ACTIVE must be Stop immediately; no Forward again/confirm2
+after STOP/LIMIT/revoke. Keep VM disconnected pending separate approval. No
+hardware/build/flash/reset/commit/push; all checkpoints/original failure preserved.
+
+**16December ONE powered Voice V3 operator rehearsal APPROVED, NOT EXECUTED.**
+powered_voice_v3_20261216_01 explicit powered approval recorded; reverified source/
+artifact hashes,62 V3 files/clean854c032c, empty pc/absent execution markers,
+Bash/Python syntax and exact retained mocked sequence PASS. RF4/VAD/deadlines
+unchanged. Operator manual USB/B ACK/A/current admission/STOP with VM OFF; then
+manual VM ON/powered idle, one persistent-mic spoken Forward/explicit confirm/
+active spoken STOP goal, classify keyboard/expiry/loss/shutdown/cutoff separately,
+settled off tail/physical VM disconnect/review. No rider/secured unloaded raised
+wheels/physical cutoff required. [All A/B/C commands](docs/testing/B_LITE_VOICE_POWERED_V3_REHEARSAL_RUNBOOK.md).
+No Codex hardware/firmware/build/flash/reset/readback/push; no automatic retry/rearm.
+No further powered proposal/test until this evidence is reviewed.
+
+**16December spoken V3 VM-OFF CLOSED — scoped spoken acquisition/STOP/START PASS.**
+Source854c032c/V3/RF4 retained;1487 capture hashes/1486 CLI exit0/495 raw88+45
+pairs verified. C2 three speech-supported Stop transcripts/ASR timings→actual
+STOPPED, including pending cancellation; no confirm/START in130 samples. Fourth
+STOP at app exit classified shutdown/keyboard, not speech. Shared-mailbox origin
+instrumentation limitation retained, no independent stdin-source proof claimed.
+C3 one spoken PTT Forward/explicit confirmation, generation2/30RPM targets both,
+sampled STBY1/CCR160,144/PI3. Motion8847392→STOP8847596=204ms; STOPPED8847602
+before proof expiry8847693 by97/91ms. stops+7=connectivity1+C2 speech3/shutdown1+
+active Bridge/RPC2; soft+1 later proof expiry/resync+1 fresh ARM. No new hard/UART/
+parser/overflow, no sample violations/ABORT.140 settled/off tail samples43.068s.
+Raw KeyboardInterrupt kept; planned Ctrl+C closure separate. [Closeout](docs/testing/B_LITE_VOICE_SPOKEN_VM_OFF_CLOSEOUT.md).
+No repeat VM-OFF needed; active spoken STOP/physical wheel acceptance remain open.
+Persistent mic listens ACTIVE by default; PTT C3 does not. Six focused fake owner
+tests/default ACTIVE mailbox STOP PASS. No V3/RF4 modification or optimization.
+One powered_voice_v3_20261216_01 proposal prepared, all operator script/USB/parents/
+markers/env mocked sequence PASS; real powered approval and hardware markers absent.
+[Review full powered A/B/C procedure](docs/testing/B_LITE_VOICE_POWERED_V3_REHEARSAL_RUNBOOK.md).
+One unloaded raised-wheel Forward, speech STOP goal, keyboard/cutoff fallback,
+unchanged4s cap/Monitor440ms, off tail/physical VM disconnect. No rider/ground,
+firmware/build/flash/reset/readback/Codex hardware execution/push. Powered requires
+separate operator approval; microphone reliability/physical safety not inferred.
+
+**16December indoor VAD LOCAL V3 checkpoint COMPLETE; spoken integration prepared.**
+Voice854c032c00259d170a1801d14dff66258f049f2e/tag demo-voice-pc-indoor-v3, clean.
+203/203 software tests and retained PCM7 utterances/3 STOP recognized. Actual mic
+READY69warm/89total,1688 startup saturated samples handled, noise.002408622/
+threshold.008/ceiling.020; all4 directional pending intents observed,3 LOCAL
+confirmations. Backward pending4 interrupted by intentional90s supervisor budget:
+elapsed90.094081/actual exit2 preserved, exception/timeouts null, both workers exit0.
+Live spoken STOP checks INCOMPLETE; sole STOP is shutdown Ctrl+C/EOF. No full
+planned mic test/statistical reliability/physical motion acceptance claim.
+Current VAD unchanged; no optimization/broad recognition rerun. V1/V2 checkpoint
+tags/archives retained; new source archive/restore PASS, no push/main checkpoint
+change. [V3 checkpoint/restore](docs/testing/B_LITE_VOICE_INDOOR_V3_CHECKPOINT.md).
+New spoken_indoor_v3_vmoff_20261216_01 pins new commit/source hashes, initializes
+parents/once markers and prepares USB metadata preflight before console open.
+Full mocked C0/B/A/C1–C5/review sequence PASS (including missing/busy USB,
+parent/duplicates/stale telemetry/unexpected mic-idle START), real session NOT RUN.
+[Complete spoken VM-OFF commands](docs/testing/B_LITE_VOICE_SPOKEN_V3_VM_OFF_RUNBOOK.md).
+Fresh ACK/current admission/UDP STOP, live Forward pending→short spoken STOP(no
+confirm), idle spoken device STOP, ONE spoken PTT Forward/explicit confirm/timer
+STOP200ms/settled tail/offline correlation. Do not repeat closed text Forward
+acceptance. No Codex hardware/recording/firmware/build/flash/reset/readback; VM
+disconnected, powered needs separate approval.
+
+**16December text Voice VM-OFF CLOSED — scoped logical START/STOP PASS.**
+text_vmoff_20261216_01 verified866 raw capture file hashes/865 CLI exit0 and288
+decoded88+45 snapshot/companion pairs, ACK167–454/no violations/no ABORT.
+Fresh actual VOICE ACK/output-off admission, idle UDP STOP RTT26.281ms; explicit
+Forward confirmation→ARM AUTHORIZED30.182ms→START ACCEPTED18.838ms/one generation,
+targets30RPM both→3 PC KEEP CONTINUING→timer STOP STOPPED26.408ms/IDLE/active0/token empty.
+Motion START3463174→STOP3463368=194ms; central STOPPED3463374. Saved proof3463317
++160 expires3463477: STOP109ms and ACK103ms before expiry.
+Independent explicit STOP scoped accepted; PC send interval200.399ms is not
+physical stopping latency. stops+3 = idle RPC1 + active Bridge STOP/RPC2;
+soft+1 is later saved-proof expiry, resync+1 is fresh ARM/source clearing prior hold.
+No new comm_hard/UART/parser/overflow.110 settled/off tail samples33.592s; only
+one early active sample/PI3, all sampled STBY/CCR/duty0, no physical motor claim.
+Raw FAIL/INTERRUPTED KeyboardInterrupt preserved; separate intentional operator
+Ctrl+C closure after completed tail, no ABORT. [Closeout](docs/testing/B_LITE_VOICE_TEXT_VM_OFF_CLOSEOUT.md).
+Next one short offline MockSink mic verification prepared/source-pinned/one-run
+guard/mock cleanup tests PASS, NOT RUN. Latest VAD retained without optimization;
+[mic command and subsequent spoken VM-OFF plan](docs/testing/B_LITE_VOICE_INDOOR_MIC_VERIFY_RUNBOOK.md).
+No Codex hardware/recording/firmware/build/reset/flash/readback/commit/push. VM
+physically disconnected; mic/active acoustic STOP/motor/powered acceptance remain open.
+
+**16December ONE text Voice VM-OFF operator session APPROVED, NOT RUN.**
+Retain accepted software-tested indoor VAD/current checkpoints; no further tuning.
+text_vmoff_20261216_01 approval saved; offline preparation reverified:62 Voice
+hashes/8 candidate files unchanged, RF4 artifacts/receipts, pc parent empty,
+all live/once/capture/client markers absent, paths/env,8 scripts/7 inline Python
+syntax PASS. Script hashes unchanged from passing complete mock sequence, no rerun.
+Fresh actual VOICE ACK/current admission/UDP STOP → one explicitly confirmed text
+Forward/central START+ACCEPTED/existing200ms timer STOP → STOPPED/IDLE/settled
+output-off tail → offline correlation. [Exact A/B/C commands](docs/testing/B_LITE_VOICE_TEXT_VM_OFF_RUNBOOK.md).
+No Codex hardware/mic/ST-Link/Wi-Fi/UDP/build/flash/reset/readback execution;
+VM physically disconnected, powered not approved. No mic/physical motor acceptance.
+
+**16December indoor VAD correction INSTALLED/software+retained PCM verified.**
+Actual44s/gain0.19 retained; both old and new startup READY84 frames in this take,
+not reproduction of old noise failure. Background P50.00173058/P99.00447689,
+no rail samples after4s. Offline ASR recognizes four directions/all3 STOPs at.008
+and exploratory.018512; all3 STOPs at ceiling.020 too. Short natural STOP retained;
+first.008 STOP capped/blank tail retained separately, no complete-motion claim.
+Minimal PC-only fix: upper-median*2.5 retained; default bounded ceiling.020 via
+reject, no clamp; peak guard compares to computed threshold, not fixed.008.
+Actual prior calibration stats admit; excessive noise/peak speech still reject.
+DC/saturation/reacquisition/120-frame2.4s/app5s, owner/confirmation/STOP/UDP/all
+control timing unchanged.203/203 PC cases PASS,196 retained+7 PCM/statistics cases.
+Voice fix uncommitted over3cf6a8de; both old checkpoints/tags/archives retained.
+[Closeout](docs/testing/B_LITE_VOICE_INDOOR_CALIBRATION_CLOSEOUT.md).
+Separate text_vmoff_20261216_01 prepared with initialized dirs/current source hashes,
+fresh C0/B/ACK/A/admission, UDP STOP then one text Forward/explicit confirmation/
+200ms timer STOP/settled tail; complete script dry-run via mocks PASS.
+[Text VM-OFF runbook](docs/testing/B_LITE_VOICE_TEXT_VM_OFF_RUNBOOK.md).
+Neither new live microphone nor device session run; no firmware/build/flash/reset/
+commit/push/physical UDP or powered permission. Historical failures stay unchanged.
+
+**16December latest Voice VM-OFF: UDP idle STOP PASS; mic noise-policy rejection.**
+tooling_continuation_01 actual central STOPPED/VOICE/IDLE/active0/token empty,
+RTT28.800842ms. Mic failed closed pre-READY/ASR/START: warm69+cal20=89/120,
+stable DC182.671875<262.144/no reacquisition; noise.0074048*2.5=.018512>.016.
+Seven calibration frames also violate separate any-frame>=.008 criterion.
+No exhausted warmup/startup bound; extending warmup/ceiling alone not justified.
+Six retained WAVs analyzed; old unlabeled speech cannot establish natural short
+STOP recall under current background. No threshold/gain/VAD implementation change.
+356 existing session files preserved/hash-inventoried. One44s operator PCM take
+prepared with per-frame/threshold-sensitivity analysis, exclusive one-take guard;
+mock recorder/PCM/cue/failure tests PASS, no actual microphone/hardware operation.
+[Evidence review, exact PCM command and separate text VM-OFF proposal](docs/testing/B_LITE_VOICE_INDOOR_VAD_REVIEW.md).
+Text Forward/explicit confirmation/existing200ms timer STOP proposed only, separate
+from mic acceptance. Voice checkpoints unchanged; no firmware/build/flash/reset/
+UDP execution or automatic retry. Current task supersedes old mic-defer advice.
+
+**16December Voice V2 C1 host preparation defect fixed; continuation NOT RUN.**
+USB recovery got actual VOICE ACK/admission619688/AP, then missing pc parent caused
+mkdir pc/udp_stop FileNotFoundError before PC client Popen/UDP.63 snapshots zero
+START/authority/output/fault, reviewed counter deltas0. Preserve original ABORT,
+closed B/A and raw FAIL/INTERRUPTED;251 prior files inventoried unchanged.
+New tooling_continuation_01 pre-creates pc and adds idempotent parent mkdir only
+to host launcher; per-kind exclusive guards retained. Same session_support/gates/
+deadlines; C0 reused, fresh B/ACK/A/admission needed. Stay on AP, no repeat switch.
+Focused offline suite runs real B/A/C1–C5/review scripts with mocked device/client/
+terminal boundaries: complete sequence, missing parent, duplicate guards and closed
+telemetry rejection PASS. Harness failures saved separately. No firmware/VAD/PC
+production change, actual mic/UDP/Wi-Fi/hardware execution/build/reset/flash/readback.
+[Full continuation commands](docs/testing/B_LITE_VOICE_V2_TOOLING_CONTINUATION.md).
+
+**16December Voice V2 B failed before TX: missing Bridge USB, operator setup error.**
+Errno2 at serial.open, ACK=false; no local_tx/console RX/ACK/capture/pc artifacts.
+Original once/ABORT/error/ended and completed C0 preserved. Operator confirms USB
+now connected, unchanged by-path→ttyUSB1/fuser empty. Exactly one child recovery
+`voice_pc_v2_vmoff_20261216_01/pretx_usb_recovery_01` prepared, NOT EXECUTED;
+C0 reused byte-identical after current hashes checked, same helpers/gates/deadlines.
+Offline Bash/Python syntax and mocked missing-USB/second-attempt rejection PASS.
+[Recovery B then A/C commands](docs/testing/B_LITE_VOICE_V2_PRETX_USB_RECOVERY.md).
+No firmware/Voice runtime failure, hardware acceptance, reset/flash/readback/build
+or powered permission. Parent failed attempt remains failed; do not erase its guard.
+
+**16December ONE Voice V2 VM-OFF session OPERATOR APPROVED, NOT RUN.**
+Operator confirms Hand/Bridge/STM32 not reprogrammed since verified deployment.
+Session `voice_pc_v2_vmoff_20261216_01` records approval separately; original
+preflight/evidence retained. Nine Bash entry points package reviewed commands,
+same two helpers byte-identical, same gates/deadlines. PC58 source hashes and
+490 previous files rechecked; Bash/inline Python syntax PASS, no hardware/mic/
+UDP/Wi-Fi operation. C4 safe tail precedes operator closing A/B, then C5 Home.
+[Complete A/B/C commands](docs/testing/B_LITE_VOICE_V2_OPERATOR_COMMANDS.md).
+No powered approval or new hardware result; earlier pending approval superseded.
+
+**16December Voice V2 fresh VM-OFF integration PREPARED OFFLINE, NOT RUN.**
+New `voice_pc_v2_vmoff_20261216_01` pins3cf6a8de/demo-voice-pc-offline-v2 and58
+tracked Voice files. Retained196-test receipt/source binding, RF4 artifacts and
+deployment receipts, Whisper binary/model hashes verified offline; no test rerun.
+Two existing session helpers copied byte-identical;490 original continuation files
+preserved/inventoried. Full A/B/C commands syntax checked; operator approval and
+fresh VM-disconnected/no-reprogramming attestation precede one manual session.
+Fresh actual VOICE ACK/current5s admission, one AP visit, pending/cancel/idle spoken
+device STOP then one explicitly confirmed Forward with existing200ms timer STOP,
+settled output-off tail and offline review. No new hardware acceptance, source/
+firmware changes, mic/UDP/device execution, build/reset/flash/commit/push.
+[Prepared V2 procedure](docs/testing/B_LITE_VOICE_V2_VM_OFF_RUNBOOK.md).
+
+**16December current Voice candidate: software-verified/offline microphone functional-observed.**
+Third quieter run home_mic_NqJwBY reached READY (87 source frames, reacquisitions0),
+Forward and Go back→BACKWARD pending; both10s confirmations expired/no automatic
+confirm or START. LOCAL STOP is Ctrl+C/EOF; operator explicitly confirms Ctrl+C,
+App exit2 retained; workers exit0/no first_exception/unhandled_timeout/FAIL_CLOSED.
+Two earlier home_mic_iUe0OZ and home_mic_pE59XL calibration FAILs preserved.
+Operator reports loud conversation during first noisy failure; environmental
+calibration limitations remain, no statistical reliability/acoustic STOP bound or
+hardware motion acceptance. Retain VAD unchanged;196 PC tests verified against
+current source, no redundant rerun. New local source commit3cf6a8de/tag demo-voice-pc-offline-v2
+preserves bounded reacquisition and latest evidence; old Voice V1/HAND RF4 tags
+and archives unchanged. Next priority: fresh-session Voice VM-OFF integration,
+updated v2 source hashes, fresh VOICE ACK/snapshot gates and one AP visit. Do not
+restart microphone optimization or resume old ABORT. No hardware/firmware/build/
+flash/reset/push. [Complete handover](CODEX_HANDOVER.md).
+
+**16December bounded VAD calibration reacquisition IMPLEMENTED;196/196 PC tests PASS.**
+RF4 continuation closed narrowly: fresh actual VOICE ACK/output-off admission/AP
+and idle central UDP STOPPED/VOICE/IDLE/active0/empty token (RTT41.441546ms) PASS.
+154 samples: no START/authority/outputs/hard fault, STOP+1, soft/resync/hard/UART/
+parser/overflow unchanged. Mic startup failed closed before READY/ASR: first
+calibration frame expands DC window281.1>262.144 PCM. Exit2, ABORT and raw capture
+FAIL/INTERRUPTED preserved; no movement or complete Voice integration acceptance.
+Approved PC-only fix discards partial calibration on stability loss, requires10
+new stable frames+20 new quiet calibration frames, within original absolute120
+frames/2.4s source-time budget and unchanged app5s startup watchdog. No restart,
+threshold/deadline/ACTIVE/grammar/confirmation/UDP/heartbeat/4s-cap change.
+28 startup cases and full196 PC regressions PASS, synthetic/fake audio and localhost
+only;8 new cases, previous188 retained with obsolete immediate-failure expectation
+updated to approved reacquisition. Exact new failure uses recorded statistics,
+not raw PCM replay. Real microphone after-fix validation remains pending.
+HAND/Voice tag objects and archives unchanged; PC fix is uncommitted after frozen
+Voice537a0c5b baseline. All490 original continuation files verified unchanged.
+Next: ONE short Home-Wi-Fi offline MockSink microphone check, volume27%, VM
+physically disconnected. Do not reuse aborted session or its old PC source hashes.
+No actual microphone/hardware, firmware/build/flash/reset/commit/push by Codex.
+[Closeout/fix/tests and exact offline command](docs/testing/B_LITE_VOICE_VAD_REACQUISITION.md).
+
+**16December one VM-OFF Voice continuation PREPARED; no new hardware result.**
+Original checkpoint-preflight session startup fragments, actual VOICE ACK and
+console closure preserved byte-for-byte. Its closed ACK is not a live admission.
+New `voice_pc_checkpoint_vmoff_continue_20261216_01` reuses completed PC preflight
+and RF4 deployment identity, with one new console open/fresh actual VOICE ACK,
+separate pre-ACK anomaly record, existing snapshot-only capture/5s Voice gate,
+UDP STOP, mic pending/cancel/idle spoken STOP and one confirmed VM-OFF Forward
+with existing200ms timer STOP. Post-ACK reset/panic, mode loss, fault, telemetry
+failure or output violation aborts; per-session host interlock interrupts the
+unchanged PC CLI. Powersave validation accepts disable/2; device deadlines unchanged.
+Commands prepared for operator only, Home C0→B→A then one AP visit→Home review.
+VM physically disconnected throughout; no powered permission or new acceptance.
+HAND RF4/PC Voice checkpoint refs and production sources unchanged. No firmware,
+build/flash/reset/readback/HAND retest/hardware execution/commit/push.
+[Complete continuation commands](docs/testing/B_LITE_VOICE_CHECKPOINT_VM_OFF_RUNBOOK.md),
+[retained preparation](docs/testing/evidence/B_LITE/M9_2_VOICE/vmoff_continuation_prep_20261216_01/README.md).
+
+**16December VOICE PC CLOSED — functionally validated offline with real microphone.**
+Latest alias88.518s: READY/four intents with easier aliases,6 successful LOCAL
+confirmations,2 LOCAL STOPs. Exit2 follows Ctrl+C/EOF STOP/operator Ctrl+C, no
+fatal worker failure; preserve exit2 unchanged. Prior456s/7m36 run exit0 with17
+pending/14 local confirms/one idle ASR timeout recovery.188 PC/1228 Java checks
+retained and source hashes verified; no more recognition optimization requested.
+Do not infer physical motors/statistical accuracy/bounded acoustic STOP latency.
+Current PC checkpoint537a0c5b/demo-voice-pc-offline-v1 is local on feature/voice-whisper;
+HAND83314ff9/demo-hand-rf4-observed-v2 unchanged. Source/tests/config/Whisper binary/
+libs/source/tiny.en+evidence preserved in85771481-byte local archive SHAaf939bf3…343d9,
+3329 members full restore/help PASS; Git tag alone needs separately copied archive.
+Next prepared manual VM-OFF runbook pins new PC hashes and reuses existing RF4
+Hand772608/Bridge811344/STM Option C38092 deployment identity. Home C prepare,
+B actual VOICE ACK, A snapshot-only capture (no new readback), one AP visit for
+UDP STOP/idle microphone STOP/one bounded confirmed logical command+timer STOP,
+then Home offline review before separate powered approval. No firmware changes,
+HAND retest/build/flash/reset or hardware commands by Codex. Existing safety and
+mode/central authority/freshness/Monitor/STOP gates remain mandatory.
+[PC closure/checkpoint](docs/testing/B_LITE_VOICE_PC_OFFLINE_CLOSEOUT.md),
+[complete exact A/B/C procedure](docs/testing/B_LITE_VOICE_CHECKPOINT_VM_OFF_RUNBOOK.md).
+All historical failures/evidence retained; earlier next-optimization notes superseded.
+
+**16December Voice functional runtime preserved; exact aliases installed, prompt stays OFF.**
+Actual home_mic_m4fytb App exit0/456s/94 transcripts/17 pending/14 successful local
+confirmations, one timeout recovered,4 local STOP events/no FAIL_CLOSED. No physical
+STM32/motor acceptance inferred. Functional PC baseline archived before edits:
+64 members/356776 bytes, SHAabe5a4ef…29007cf, full empty-directory restore PASS.
+Six exact aliases added =>11 whole phrases/five intents; easier forms Forward /
+Go back / Left / Right / Stop. Core parser/session/worker/recovery/VAD/timeouts/
+transport unchanged; no fuzzy/substring matching, incomplete/stale authority or
+auto confirmation. Negation/conflicts still rejected as whole transcripts.
+Installed --prompt supported,14 saved-WAV trials: accepted Forward2/2 baseline
+vs1/2 prompt (comma rejected),0/5 negative candidates each, median1.100/1.194s;
+no accent dataset/clear benefit, prompt disabled.188 PC cases PASS (178 retained+
+10 alias cases), Java shared-parser1228 checks PASS; localhost simulation only,
+no new dependencies/build/actual microphone/physical UDP/firmware operation/
+commit/push. HAND RF4 checkpoint and all evidence unchanged. Next ONE short
+2–3min operator Home-Wi-Fi offline MockSink alias check, volume27%, VM disconnected,
+then existing Voice physical-integration preparation with separate gates.
+[Audit/baseline/results](docs/testing/B_LITE_VOICE_ALIASES_CLOSEOUT.md),
+[exact offline command](docs/testing/B_LITE_VOICE_ALIASES_RUNBOOK.md).
+Earlier notes below are historical where superseded.
+
+**16December final PC Voice runtime installed;178/178 full relevant PC regressions PASS.**
+Actual offline mic home_mic_4nEfZL reached READY/four intents/spoken STOP/five local
+confirmations, then inference2s timeout; original FAIL retained. Slow CLI cause
+unknown. New typed timeout requires bounded kill/reap proof and owner validation:
+exactly one idle/current-PC-no-authority recovery, pending/old audio invalidated,
+new quiet boundary/fresh speech+confirmation; ACTIVE/ARM/START/uncertainty/repeated/
+worker/capture failures still fail-closed. No auto motion/replay/worker restart or
+relaxed deadlines. Actual in-place RECORDING/RECOGNIZING/PENDING-currentID/STOPPED/
+BLOCKED and brief rejection/incomplete feedback preserve typed input/full JSON.
+Pre-roll200ms, endpoint200ms/cap2s/startup and Whisper options unchanged otherwise.
+Nine saved-PCM benchmark runs: greedy~60ms gain on tiny sample, no-fallback no
+clear benefit; retain beam5/best5/English tiny.en.178 cases include all previously
+omitted48 UDP/device cases on localhost simulation/existing host binary only.
+No new actual microphone, physical UDP/device, firmware edit/build/flash/reset,
+commit or push by Codex. HAND checkpoint83314ff9/demo-hand-rf4-observed-v2 and
+all previous evidence preserved. Next one~6-minute operator offline MockSink mic
+acceptance Home Wi-Fi, volume27%, VM physically disconnected, then review.
+[Findings/results](docs/testing/B_LITE_VOICE_FINAL_RUNTIME_CLOSEOUT.md),
+[exact command/procedure](docs/testing/B_LITE_VOICE_FINAL_RUNTIME_RUNBOOK.md).
+Earlier next-step notes below are historical where superseded.
+
+**15December Voice startup failure REPRODUCED; bounded PC-only correction installed.**
+Actual400ms fixture8fffb53c… has full-negative saturation/DC−32768 and recovering
+DC−5411 at400ms; original frame20 median390.937 PCM/required.029826>.016 reproduced.
+Hardware/driver origin and complete settling time remain unknown. New candidate
+warm-up minimum1s, valid trailing200ms DC/saturation/stability, qualification by2s
+or fail; original400ms noise calibration follows. Noise threshold.008/2x/2.5 and
+startup5s/watchdogs/UDP/confirmation/heartbeat/Voice4s unchanged. Calibration
+speech/transient and lost stability still fail closed; warm/calibration audio
+never enters Whisper/pre-roll. Full first-cause/AUDIO_STARTUP stats in JSON,
+quiet human console preserved.105 installed no-network tests PASS (85 retained+
+20 new), including failed PCM, sustained saturation/noise, speech, short voiced
+energy/STOP mailbox, pending/barriers/health/TTY. No actual microphone/UDP/build/
+firmware/hardware/commit/push by Codex.133-case suite retained;48 UDP/device cases
+not rerun here. Next one operator offline MockSink mic run Home Wi-Fi, volume27%,
+VM physically disconnected; no old startup-only diagnostic campaign.
+[Fix/results/exact command](docs/testing/B_LITE_VOICE_VAD_STARTUP_FIX.md).
+All previous FAIL/raw PCM and RF4 HAND checkpoint remain unchanged. Earlier
+no-reproduction findings below describe the prior separate recordings only.
+
 **15December RF4 HAND checkpoint: exact deployed pair + STM32 Option C retained.**
 Hand772608/f5dfbd47…, Bridge811344/d17b2971…, STM3238092/1bfef681…;
 deployment identity PASS; physical functionality observed, instrumented motor
@@ -8,6 +604,53 @@ redeployment; existing V1 checkpoint/archive preserved. Local tag
 acceptance. Ongoing PC Voice/micro/VAD is excluded and remains in the working tree.
 [Checkpoint scope and safe restore](docs/testing/DEMO_HAND_RF4_CHECKPOINT.md).
 Older pending-flash/rollback/deadline notes below retain historical scope.
+
+**15/12/2026 — actual offline Voice startup FAILED; retained PCM does not reproduce calibration rejection.**
+Operator home_mic_svr6X2 failed capture/AudioError before READY; preserve FAIL.
+Copied original5s mono16k PCM16 WAVs unchanged into vad_pcm_calibration_20261215_01
+with SHA256/conditions/full frame DC/RMS. Both pass unchanged production Segmenter:
+first400ms upper-median RMS54.781/45.415 PCM; required.008. Rejection requires
+upper median>209.7152 PCM (required>.016). Silence spike419.863 alone is tolerated;
+all12 complete silence calibration windows pass. Raw5120/640 and odd read splits
+reconstruct identical frames. Actual loud speech window rejects as designed.
+No evidence-backed warm-up/threshold correction yet; original failed stream was
+not saved and its first20 statistics were absent. Calibration/thresholds/worker
+health/UDP/grammar/confirmation/deadlines and all RF4 firmware unchanged.
+9 retained/synthetic PCM tests+85 existing no-network PC tests PASS; original133
+suite untouched/earlier full PASS retained, no UDP cases rerun under this task.
+Short synthetic voiced gating is not actual spoken STOP acceptance; median-only
+calibration cannot universally identify brief speech amid quiet input.
+Next proposed operator action: ONE bounded startup-only capture via unchanged
+capture_worker, saving exact20 decision frames/statistics/first error; Home Wi-Fi,
+volume27%, VM physically disconnected, no UDP/Whisper/boards/motor authority.
+Proposal only; Codex has not executed microphone or any hardware/network commands.
+[PCM findings and exact manual command](docs/testing/B_LITE_VOICE_VAD_PCM_REVIEW.md).
+No production change, build, flash, reset, commit or push. Prior notes below are
+historical where superseded; HAND closeout/RF4 identities remain unchanged.
+
+**15/12/2026 — PC-only Voice runtime/usability correction installed;133 PC tests PASS.**
+Production code is in `/home/kietnt/Projects/graduation-thesis-voice`, not only /tmp.
+Blank/known non-speech no longer cancel pending or advance barriers; conflicting
+speech cancels, repeated identical speech does not renew10s, original2s age and
+STOP/cancel/expiry/START/resume barriers retained. Worker health uses one deadline
+and exports first exception/process/timing; human console owns stdin/redraw,
+full JSON evidence uses an exclusive file and bounded nonblocking writer.
+DC-removed RMS/hysteresis/voiced qualification/bounded quiet calibration added;
+endpoint200ms/clip2s are microphone-validation candidates, clipped tails cannot
+create movement. Explicit offline MockSink rejects UDP and creates no socket;
+local confirmation never claims STM32 ACCEPTED/ACTIVE. Automated tests used
+synthetic PCM/fake ASR, PTY, localhost peers and retained logs; no actual microphone
+run by Codex or new measured audio/physical STOP latency.133=114 retained+19 new.
+UDP transport/device protocol/core/grammar/audio backend and RF4 firmware/artifacts
+remain unchanged; both original microphone attempts/raw failures preserved.
+Next operator step is Home Wi-Fi, VM physically disconnected, no boards/network
+needed: [offline microphone procedure](docs/testing/B_LITE_VOICE_MIC_RUNTIME_RUNBOOK.md).
+Historical RF4 PC-source compatibility receipt no longer pins updated PC modules;
+do not reuse its old source hashes/interactive tee commands for a new hardware visit.
+Fresh hardware integration preparation follows actual offline microphone review.
+[Implementation/results](docs/testing/B_LITE_VOICE_MIC_RUNTIME_CLOSEOUT.md).
+No firmware build/flash/reset/hardware test/commit/push. Earlier status is historical
+where superseded by this PC-only update.
 
 # GRADUATION THESIS — PROJECT STATUS
 
@@ -28,6 +671,30 @@ Retain deployed RF4 Hand772608/Bridge811344/STM Option C38092; V1 rollback cance
 No more HAND optimization/admission wrappers/baselines/retests or diagnostic work.
 [HAND closeout](docs/testing/B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md),
 [raw verification](docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/rf4_workstream_closeout_20261215_01/verification.json).
+
+VOICE current-artifact offline compatibility verified: exact RF4 manifest6316f535…,
+three BIN hashes, Bridge Voice/UDP entry-point sources match deployed build;
+159 STM sources match Option C, common ICR core/header retained; current real PC
+repository grammar/confirmation/UDPv2/KEEP50ms pure checks PASS without sockets.
+Persistent whisper.cpp1.8.2/tiny.en checksum + CPU Release config verified. Existing
+RF4 Voice native host evidence retained, not represented as current hardware PASS.
+Next MANUAL-only staged visit: Home preparation/B actual VOICE ACK/A exact STM
+readback capture, one SoftAP visit for UDP STOP connectivity, actual persistent
+mic five-intent PENDING/cancel + idle spoken STOP, then one confirmed spoken
+Forward using existing --mic --vmoff-check stop timer200ms, all with VM OFF.
+Do not wait for ASR STOP after VM-OFF START: unchanged Monitor440ms can correctly
+trip; timer avoids human wait but cannot guarantee latency under packet loss.
+Actual central START/STOP/timestamps/output-off/no fault must be reviewed offline.
+Return Home once for review and separate powered approval; second visit for one
+persistent-mic powered Forward/spoken STOP. Current HAND zero-incident acceptance
+is NOT a prerequisite; own Voice mode/source/freshness/confirmation/Monitor gates
+remain mandatory. No historical firmware paths, build/flash/reset/K0 or auto replay.
+All exact commands/network return instructions prepared before leaving Home;
+VM remains physically disconnected pending procedure review/approval. No hardware,
+microphone/network operation, firmware edits/build/flash/reset/commit/push by Codex.
+[Updated exact A/B/C plan](docs/testing/B_LITE_VOICE_PHYSICAL_INTEGRATION_RUNBOOK.md),
+[offline compatibility receipt](docs/testing/evidence/B_LITE/M9_2_VOICE/rf4_integration_preparation_20261215_01/verification.json).
+Earlier HAND follow-up/admission work instructions below are historical/superseded.
 
 **15December operator decision — RF4 RETAINED; V1 rollback/redeployment CANCELED.**
 Current Hand772608/f5dfbd47…, Bridge811344/d17b2971…, STM Option C38092 retained.
@@ -413,6 +1080,24 @@ hardware remains deferred. Earlier NOT FLASHED/next-powered statements historica
 [Review](docs/testing/B_LITE_HAND_V2_READINESS_COMM_REVIEW.md),
 [targeted operator diagnostic](docs/testing/B_LITE_HAND_V2_CAPTURE_INFLUENCE_RUNBOOK.md).
 
+
+**14December VOICE laptop-only work: PC/focused simulated integration PASS; real mic NOT RUN.**
+New operator scope allows PC work alongside HAND; HAND hardware stability remains
+the independent powered-admission gate. Reused existing persistent app/UDPv2 and
+pinned offline whisper.cpp1.8.2/tiny.en. Fixed a reproduced PC pending-confirmation
+bug: fresh ambiguous/unsupported speech now cancels the older pending movement;
+stale audio cannot cancel a newer intent. Added rejection/local latency logging.
+114 installed-PC tests,48 current-candidate production-C platform tests,16 native
+sanitizer executions and2 full app/loopback tests PASS (scripted PCM/ASR, no mic).
+VOICE4/turn90/source/confirmation/STOP retained; no shared firmware defect found.
+HAND37524/9d837730…4434d5, Hand771360/f1e94cb9…83b838 and Bridge806384/c8ba16ba…47872ba
+hashes PASS, protected sources/artifacts unchanged. No target build, board access,
+flash/reset/commit/push. Real microphone deferred at operator request; exact laptop
+and solo-operator physical commands prepared. Powered Voice STOP/90deg/startup
+efficacy/loss-reset/full B2 remain OPEN; existing VM-OFF source-loss gate retained.
+[VOICE closeout](docs/testing/B_LITE_VOICE_LAPTOP_CLOSEOUT.md),
+[laptop/microphone](docs/testing/B_LITE_VOICE_LAPTOP_RUNBOOK.md),
+[physical integration](docs/testing/B_LITE_VOICE_PHYSICAL_INTEGRATION_RUNBOOK.md).
 
 **14December HAND V2 responsiveness candidate: software/host/paired builds PASS; NOT FLASHED.**
 No immediate demo deadline; HAND stability first, Voice deferred. Full live Hand V2

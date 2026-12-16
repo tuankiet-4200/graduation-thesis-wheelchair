@@ -1,0 +1,77 @@
+{
+  "scope": "READ ONLY. No stage/commit/merge/worktree creation/fetch/push. All proposed paths require final review and rehash.",
+  "worktrees": "worktree /home/kietnt/Projects/graduation-thesis-wheelchair\nHEAD 83314ff9d1d7a6675589f1b7210e2d74cf1ffd78\nbranch refs/heads/develop\n\nworktree /home/kietnt/Projects/graduation-thesis-voice\nHEAD 854c032c00259d170a1801d14dff66258f049f2e\nbranch refs/heads/feature/voice-whisper\n\n",
+  "common_git_dir": "/home/kietnt/Projects/graduation-thesis-wheelchair/.git",
+  "develop": "83314ff9d1d7a6675589f1b7210e2d74cf1ffd78",
+  "voice": "854c032c00259d170a1801d14dff66258f049f2e",
+  "merge_base": "e6c19f28896c07c3653d1c2761dc8fa119ea87ac",
+  "divergence_develop_voice": "33\t6",
+  "local_voice_ahead_cached_origin": "3",
+  "remote_note": "Cached origin refs only; no fetch/network operation",
+  "committed_overlap": {
+    ".gitignore": {
+      "conflict_hunks": 1,
+      "exit": 1,
+      "scope": "Committed content only, temp files; not a git merge or working-tree resolution"
+    },
+    "README.md": {
+      "conflict_hunks": 0,
+      "exit": 0,
+      "scope": "Committed content only, temp files; not a git merge or working-tree resolution"
+    },
+    "PROJECT_STATUS.md": {
+      "conflict_hunks": 1,
+      "exit": 1,
+      "scope": "Committed content only, temp files; not a git merge or working-tree resolution"
+    }
+  },
+  "working_obstructions": [
+    "Dirty PROJECT_STATUS.md",
+    "Untracked main CODEX_HANDOVER.md collides with feature tracked addition",
+    "Untracked docs/evidence must not be overwritten or blanket-staged"
+  ],
+  "index_empty": true,
+  "source_files": 62,
+  "checkpoint_files": 41,
+  "proposal_evidence_count": 11659,
+  "proposal_evidence_bytes": 49129280,
+  "retained_generated_count": 1,
+  "retained_generated_bytes": 6979,
+  "ignored_evidence_requires_explicit_reviewed_force_add_count": 11056,
+  "archives": [
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_indoor_v3_20261216/voice_pc_indoor_v3_source.tar.gz",
+      "sha256": "cd18c6a286c800bb8c50bae0f89bc4bb04db2f45ee4617b420ad61bbdf62f6f4",
+      "bytes": 1020227,
+      "decision": "Preserve in place; no generated/runtime/archive import in source commit"
+    },
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_offline_v2_20261216/voice_pc_offline_v2_source.tar.gz",
+      "sha256": "3f5a5a6eeb1f5891e8c03c8e0d49de25e68ba55ba783bc4f1a5706b77374a1a4",
+      "bytes": 325898,
+      "decision": "Preserve in place; no generated/runtime/archive import in source commit"
+    },
+    {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_offline_20261216/voice_pc_offline_payload.tar.gz",
+      "sha256": "af939bf3134d4e296781b93f6ef8464583a239a8e2801d361773c622c17343d9",
+      "bytes": 85771481,
+      "decision": "Preserve in place; V1 payload includes frozen dependencies; no archive import in source commit"
+    }
+  ],
+  "refs_sha256": "975bfbe74467c386e013ae1e5a5bec5e77c875ec2d850797968a5d336a81fe33",
+  "refs": "83314ff9d1d7a6675589f1b7210e2d74cf1ffd78 refs/heads/develop\n277d4c2808ea805b6dc410d36273b3fb15e14f79 refs/heads/feature/demo-runtime\n854c032c00259d170a1801d14dff66258f049f2e refs/heads/feature/voice-whisper\n01cb502fb6cff55cfe69da989389e96c1257b49a refs/heads/main\ne6c19f28896c07c3653d1c2761dc8fa119ea87ac refs/tags/checkpoint/m4.1-bidirectional-functional-pass\nb77d3d0dbe405a83a23873998de7b5ff3ec7b922 refs/tags/checkpoint/m4.1-hello-oneway-safety-pass\nc330bff49e7a5aab7132da91374be0d5f5335b04 refs/tags/demo-hand-interactive-v1\n3f94e435aabf0659f3d674838c5003c6681799cb refs/tags/demo-hand-rf4-observed-v2\n26d4f4f8f393a8b276baabdec6bda21527774f77 refs/tags/demo-voice-pc-indoor-v3\n34e1fcfc973c404c49027cb1330bfd10ced3dd7a refs/tags/demo-voice-pc-offline-v1\ne8de55ab49abad22b1b20a048c1c72c6a0b30346 refs/tags/demo-voice-pc-offline-v2\n1036f8ebdd88bec434abbcb2259deec6d3b68dad refs/tags/m9.1-hand-bench-verified\n",
+  "modified_tracked": [
+    {
+      "status": " M",
+      "path": "PROJECT_STATUS.md"
+    },
+    {
+      "status": " M",
+      "path": "tests/icr_lite/test_voice_session.py"
+    },
+    {
+      "status": " M",
+      "path": "tests/icr_lite/voice_session_fixture.c"
+    }
+  ]
+}

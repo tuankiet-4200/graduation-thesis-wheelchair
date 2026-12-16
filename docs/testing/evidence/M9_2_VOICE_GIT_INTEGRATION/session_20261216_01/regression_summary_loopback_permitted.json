@@ -1,0 +1,51 @@
+{
+  "host_utc": "2026-12-16T17:02:33.774537+00:00",
+  "scope": "Imported Python; retained cached native host programs; fake PCM/ASR and loopback UDP; no recording/device endpoint/compiler/build/flash/reset",
+  "environment": {
+    "PYTHONPATH": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01/tools/voice",
+    "M92_VOICE_ROOT": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01",
+    "M92_HOST_SERVER": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01/tests/icr_lite/build/voice_host_server",
+    "M92_SESSION_FIXTURE_DIR": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01/docs/testing/evidence/B_LITE/M9_2_VOICE/laptop_20261214_01/host"
+  },
+  "python_import_identity": "All Python subprocesses point to this integration checkout, never sibling Voice worktree",
+  "results": [
+    {
+      "name": "voice_v3",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/voice/tests",
+        "-v"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01",
+      "actual_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 26.100271781997435,
+      "unittest_count": 203
+    },
+    {
+      "name": "persistent_loopback",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_voice_laptop_process"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01/tests/icr_lite",
+      "actual_exit": 1,
+      "timed_out": false,
+      "elapsed_s": 10.144399456999963,
+      "unittest_count": 2
+    }
+  ],
+  "all_pass": false,
+  "unittest_total": 205,
+  "native_executions": 0,
+  "legacy_C_provenance_limit": "Existing host binaries reused without rebuilding. Legacy14December C shared fixtures are compatibility engines, not claimed rebuilt from current RF4 adapters. Separate current RF4 native cache tests and exact unchanged firmware identity supplement them. Three WAVs were ignored in V3 Git tree and are restored from this hash-pinned local payload; final tracked tools/voice remains exactly62 files."
+}

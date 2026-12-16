@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-16T15:50:44.487584+00:00",
+  "source": "Explicit current user authorization: ONE controlled unloaded-wheel powered Left/Right campaign with passive UDP capture, exactly2 planned START events, operator execution only",
+  "session": "powered_turns_feedback_once_20261216_01",
+  "approved": true,
+  "planned_STARTs": 2,
+  "per_stage_STARTs": 1,
+  "ordered_commands": [
+    "TURN_LEFT",
+    "TURN_RIGHT"
+  ],
+  "scope": "Single persistent microphone, separate manual confirmation per turn, actual central COMPLETED each, Left /pause -> independent settled gate -> RIGHT GATE PASS -> manual /resume -> fresh Right speech/confirmation; no extra movement or automatic retry",
+  "passive_capture": "wlo1, only UDP endpoint192.168.4.1:8765, timestamped complete payloads; start before C1 STOP, real C1 bidirectional packet/file/permission proof before VM; bounded recorder with cleanup after physical VM disconnect/PC+A+B end",
+  "capture_limits": {
+    "root_timeout_s": 600,
+    "termination_grace_s": 3,
+    "packet_count": 20000,
+    "supervised_byte_trip": 67108864
+  },
+  "PC_checkpoint": "854c032c00259d170a1801d14dff66258f049f2e",
+  "retain": "RF4/Voice indoor V3/VAD/safety guards/deadlines/4s/90deg unchanged",
+  "runbook": "docs/testing/B_LITE_VOICE_TURNS_UDP_CAPTURE_RUNBOOK.md",
+  "runbook_sha256": "c9a7cd8d81c3facdd96e11dc4cfb46fdc7323ac87144ef26483251af9ddf6583",
+  "session_file_hashes_sha256": "6b3175b31b31520a38b11ecaa3448604cb013a5c1e88ec9e9fc3170e7d7df30c",
+  "execution": "Operator-only hardware/network/mic actions; Codex performed offline prep/mock only",
+  "physical_conditions": "Secured raised unloaded wheels, no rider, independent cutoff immediately accessible, VM disconnected until C2 powered idle; physically disconnect VM at C4 ending or immediately on abnormality",
+  "unexpected_behavior": "First abnormality cut/disconnect VM/end/preserve original ABORT/raw; no retry, extra movement, resume recovery or automatic restart",
+  "success_closeout": "If both turns have sufficient supported central/physical/settled evidence, close their functional scopes without another diagnostic campaign; preserve separate capture/procedural limitations",
+  "no_firmware_timeout_VAD_changes_rebuild_flash_reset_readback_commit_push": true,
+  "hardware_result": "NOT EXECUTED"
+}

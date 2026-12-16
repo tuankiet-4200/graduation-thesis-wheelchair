@@ -1,0 +1,13 @@
+# Host-only production UDPv2 + current HAND V2 flags. No target firmware build.
+include Makefile
+LAPTOP_BUILD ?= build/voice_laptop
+$(LAPTOP_BUILD):
+	mkdir -p $@
+$(LAPTOP_BUILD)/voice_session_%.so: $(SESSION_PLATFORM) ../icr_motion/test_platform.c $(V_APP)/voice_b_lite.h | $(LAPTOP_BUILD)
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) -fPIC -shared -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_PLATFORM) -lm -o $@
+$(LAPTOP_BUILD)/session_san_%: $(SESSION_NATIVE) voice_session_fixture.c ../icr_motion/test_platform.c $(V_APP)/voice_b_lite.h | $(LAPTOP_BUILD)
+	$(CC) $(FLAGS) $(SAN) $(HAND_V2_FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_NATIVE) -lm -o $@
+.PHONY: laptop_fixtures laptop_sanitize
+laptop_fixtures: $(LAPTOP_BUILD)/voice_session_0.so $(LAPTOP_BUILD)/voice_session_1.so
+laptop_sanitize: $(LAPTOP_BUILD)/session_san_0 $(LAPTOP_BUILD)/session_san_1
+	for p in 0 1; do for c in arm run results wrap loss uart replay future; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./$(LAPTOP_BUILD)/session_san_$$p $$c || exit 1; done; done

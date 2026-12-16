@@ -1,0 +1,35 @@
+{
+  "status": "PASS selected final attempts; all earlier failures retained",
+  "python_tests": 260,
+  "native_executions": 102,
+  "Python_groups": {
+    "voice_v3": 203,
+    "python_C_compatibility": 48,
+    "persistent_loopback": 2,
+    "retained_tool_classification": 7
+  },
+  "native_groups": {
+    "RF4_lease": 2,
+    "RF4_Hand": 24,
+    "RF4_Bridge": 30,
+    "RF4_Voice": 16,
+    "codec_motion_PI_backend": 14,
+    "legacy_native_sanitized": 16
+  },
+  "attempts": [
+    "regression_summary.json",
+    "regression_summary_loopback_permitted.json",
+    "regression_summary_harness_v3.json"
+  ],
+  "earlier_failures": {
+    "sandbox": "UDP sockets denied; no source changes to repair environment",
+    "permitted_process": "Legacy harness omitted required V3 event-log and JSON console arguments; test-only adaptation then2/2 PASS"
+  },
+  "runtime_source_changes": false,
+  "firmware_builds": 0,
+  "host_compilations": 0,
+  "hardware_actions": 0,
+  "source_commit": "5bd98991288c223a68194712198764f2b99bd98c",
+  "tests_commit": "f3ef65aed96e0c969ead5bc47c350ff4edd5fd49",
+  "legacy_C_limit": "Existing host binaries reused without rebuilding. Legacy14December C shared fixtures are compatibility engines, not claimed rebuilt from current RF4 adapters. Separate current RF4 native cache tests and exact unchanged firmware identity supplement them. Three WAVs were ignored in V3 Git tree and are restored from this hash-pinned local payload; final tracked tools/voice remains exactly62 files."
+}
