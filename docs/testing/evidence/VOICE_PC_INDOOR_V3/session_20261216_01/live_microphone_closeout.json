@@ -1,0 +1,173 @@
+{
+  "classification": "SOFTWARE VERIFIED; retained PCM seven utterances including3 STOP; live microphone startup/all4 directional intents functional-observed; full live spoken STOP INCOMPLETE",
+  "termination": {
+    "host_utc": "2026-12-16T07:26:10.287716+00:00",
+    "actual_exit": 2,
+    "supervisor_reason": "Operator90s budget expired; intentional supervisor interruption, not spontaneous worker failure",
+    "operator_budget_expired": true,
+    "elapsed_s": 90.09408148599869,
+    "scope": "OFFLINE MOCK microphone only; not device/motor acceptance",
+    "requires_offline_event_review": true
+  },
+  "interpretation": "Intentional launcher90s budget interruption, not spontaneous worker/runtime failure; preserve actual exit2",
+  "startup": {
+    "phase": "READY",
+    "warmup_frames": 69,
+    "startup_frames": 89,
+    "reacquisitions": 0,
+    "saturated_samples": 1688,
+    "noise_floor": 0.0024086220187139115,
+    "selected_threshold": 0.008,
+    "rejection_threshold": 0.02,
+    "calibration_peak_limit": 0.008
+  },
+  "pending": [
+    {
+      "at_utc": "2026-12-16T07:24:46.409967+00:00",
+      "at_monotonic_s": 12067.884566064,
+      "event": "PENDING_CONFIRMATION",
+      "text": "Forward.",
+      "command": {
+        "intent": "FORWARD",
+        "continuous": true
+      },
+      "prompt": "/confirm 1",
+      "timeout_s": 10
+    },
+    {
+      "at_utc": "2026-12-16T07:25:36.121273+00:00",
+      "at_monotonic_s": 12117.595873728,
+      "event": "PENDING_CONFIRMATION",
+      "text": "Left.",
+      "command": {
+        "intent": "TURN_LEFT",
+        "angle_deg": 90
+      },
+      "prompt": "/confirm 2",
+      "timeout_s": 10
+    },
+    {
+      "at_utc": "2026-12-16T07:26:00.314827+00:00",
+      "at_monotonic_s": 12141.789426368,
+      "event": "PENDING_CONFIRMATION",
+      "text": "Right.",
+      "command": {
+        "intent": "TURN_RIGHT",
+        "angle_deg": 90
+      },
+      "prompt": "/confirm 3",
+      "timeout_s": 10
+    },
+    {
+      "at_utc": "2026-12-16T07:26:07.610160+00:00",
+      "at_monotonic_s": 12149.084761534,
+      "event": "PENDING_CONFIRMATION",
+      "text": "Go back.",
+      "command": {
+        "intent": "BACKWARD",
+        "continuous": true
+      },
+      "prompt": "/confirm 4",
+      "timeout_s": 10
+    }
+  ],
+  "local_confirmations": [
+    {
+      "at_utc": "2026-12-16T07:24:53.240589+00:00",
+      "at_monotonic_s": 12074.715197778,
+      "event": "CONFIRM_RESULT",
+      "offline": true,
+      "state": "MOCK_OUTPUT",
+      "error": "",
+      "response": null
+    },
+    {
+      "at_utc": "2026-12-16T07:25:40.822346+00:00",
+      "at_monotonic_s": 12122.296955049,
+      "event": "CONFIRM_RESULT",
+      "offline": true,
+      "state": "MOCK_OUTPUT",
+      "error": "",
+      "response": null
+    },
+    {
+      "at_utc": "2026-12-16T07:26:04.530892+00:00",
+      "at_monotonic_s": 12146.00549241,
+      "event": "CONFIRM_RESULT",
+      "offline": true,
+      "state": "MOCK_OUTPUT",
+      "error": "",
+      "response": null
+    }
+  ],
+  "STOP_events": [
+    {
+      "at_utc": "2026-12-16T07:26:10.213797+00:00",
+      "at_monotonic_s": 12151.688409109,
+      "event": "STOP",
+      "reason": "Ctrl+C/EOF",
+      "confirmed": false,
+      "local_confirmed": true,
+      "offline": true,
+      "kind": "MOCK_ONLY",
+      "error": "",
+      "instruction": "No new movement without fresh speech/confirmation"
+    }
+  ],
+  "live_spoken_STOP_completed": false,
+  "last_BACKWARD_pending": "pending4 unconfirmed, interrupted by launcher budget; no completed BACKWARD local confirmation",
+  "worker_health": {
+    "first_exception": null,
+    "unhandled_timeout": null,
+    "processes": [
+      {
+        "pid": 37828,
+        "exitcode": 0,
+        "alive": false
+      },
+      {
+        "pid": 37829,
+        "exitcode": 0,
+        "alive": false
+      }
+    ],
+    "post_shutdown_health_text": "worker process not alive",
+    "health_text_scope": "cleanup observation after worker exits, not spontaneous failure evidence"
+  },
+  "event_counts": {
+    "STARTUP": 1,
+    "AUDIO_STARTUP": 1,
+    "READY": 1,
+    "LIVE_STATUS": 72,
+    "TRANSCRIPT": 24,
+    "PENDING_CONFIRMATION": 4,
+    "CONFIRM_RESULT": 3,
+    "REJECTED_TRANSCRIPT": 12,
+    "INCOMPLETE_UTTERANCE": 16,
+    "DISCARDED_STALE_AUDIO": 1,
+    "STOP": 1,
+    "WORKER_DIAGNOSTICS": 1
+  },
+  "recognition_limits": "24 transcripts include16 incomplete utterances/12 rejection events/one stale discard; observing4 valid pending intents is not perfect-attempt accuracy. No statistical reliability.",
+  "gain_before": {
+    "argv": [
+      "wpctl",
+      "get-volume",
+      "@DEFAULT_AUDIO_SOURCE@"
+    ],
+    "exit": 0,
+    "output": "Volume: 0.19\n"
+  },
+  "gain_after": {
+    "argv": [
+      "wpctl",
+      "get-volume",
+      "@DEFAULT_AUDIO_SOURCE@"
+    ],
+    "exit": 0,
+    "output": "Volume: 0.19\n"
+  },
+  "scope": "LOCAL MOCK only. No UDP/controller/physical motion acceptance.",
+  "implementation": "Retain unchanged; no broad recognition rerun or VAD optimization",
+  "previous_software_evidence": "vad_indoor_fix_20261216_01/candidate_regressions_loopback.log:203/203 PASS; retained PCM ASR seven expected utterances incl3 STOP"
+}

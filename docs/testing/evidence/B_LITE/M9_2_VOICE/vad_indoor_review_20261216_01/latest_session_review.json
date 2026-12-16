@@ -1,0 +1,69 @@
+{
+  "classification": "MIC CALIBRATION NOISE POLICY REJECTION before READY/ASR/START; UDP idle STOP connectivity observed separately",
+  "UDP_result": {
+    "state": "DEVICE_OUTPUT",
+    "error": "",
+    "outputs": [
+      {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "538f9be9273d4a4784be2359c96cd025",
+        "request": 1,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "STOPPED",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "IDLE",
+        "active": 0,
+        "token": "",
+        "epoch": "b1da07b50a031a28",
+        "elapsed": 0,
+        "report": 1488018
+      }
+    ],
+    "transport_state": "STOPPED",
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T06:38:59.455136+00:00",
+        "send_monotonic_s": 9320.929744829,
+        "receive_monotonic_s": 9320.958545671,
+        "rtt_ms": 28.80084199932753,
+        "authority": "STOPPED",
+        "central_beacon_ms": 1488018,
+        "reason": "OK",
+        "received_token": ""
+      }
+    ]
+  },
+  "sample_count": 103,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "capture_original_status": "FAIL/INTERRUPTED: StopSession: ABORT latched: {\"host_utc\": \"2026-12-16T06:39:20.754595+00:00\", \"actor\": \"C/mic_idle\", \"reason\": \"StopSession: PC exit=2; preserve actual exit\"}\n",
+  "ASR_sequence": 0,
+  "operator_context": "Operator confirms ordinary quiet room, nobody speaking; not independent acoustic measurement",
+  "calibration_frames": 20,
+  "calibration_frames_at_or_above_base": 7,
+  "calibration_peak": 0.014604789990459955,
+  "upper_median": 0.00740480668070778,
+  "required_threshold": 0.01851201670176945,
+  "DC_range_pcm": 182.671875,
+  "pure_gain_factor_to_clear_median_limit": 0.8643034553048269,
+  "pure_gain_factor_to_put_peak_strictly_below_base": 0.5477654937336112,
+  "gain_scope": "Ideal uniform PCM scaling calculation only; not a recommended mixer setting or demonstrated acoustic SNR improvement",
+  "why_extra_measurement": "Current failure has per-frame stats but no PCM/natural speech. Retained old speech lacks STOP labels and same-session current background. No new ceiling chosen."
+}

@@ -1,0 +1,63 @@
+{
+  "status": "ONE FOCUSED OFFLINE SCRIPT SEQUENCE PASS",
+  "executed_scripts": "C0 approval/USB/source, B, A, C1 STOP VM OFF, C2 powered idle/manual VM ON mocked, C3 persistent mic1 confirmation/spoken STOP mocked, C4 tail/disconnect, C5 Home/review",
+  "mock_boundaries": [
+    "serial class (no real port)",
+    "programmer CLI and decoder (no ST-Link)",
+    "Voice Popen (no microphone/UDP client)",
+    "nmcli/iw shims (no Wi-Fi operation)",
+    "/dev/tty scripted MOCK PASS input",
+    "socket.socket denied"
+  ],
+  "missing_pc_parent_recreated": "PASS",
+  "per_kind_exclusive_guards_both": "PASS",
+  "closed_telemetry_blocks_new_client": "PASS",
+  "Home_AP_Home_mock_sequence": "PASS",
+  "USB_missing_or_busy_blocked": "PASS",
+  "mic_idle_unexpected_START_blocked": "PASS",
+  "persistent_one_mock_confirmation": true,
+  "cwd_environment_and_output_paths": "PASS",
+  "fake_client_launch_order": [
+    "udp_stop",
+    "forward"
+  ],
+  "source_changes_in_fixture": "session path/interpreter only; audit hashes updated for fixture; device/terminal boundaries mocked",
+  "hardware_acceptance": "NONE; simulated sequence only",
+  "script_results": [
+    {
+      "script": "terminal_c0.sh",
+      "exit": 0,
+      "output": "ONE APPROVED unloaded powered rehearsal; start VM OFF. Bridge connected/free; VM physically disconnected; Hand released/Neutral; firmware unchanged. Enter PREPARED:\nSOURCE/USB PREFLIGHT PASS. Open B once, wait fresh actual VOICE ACK, then A. Keep all commands ready before AP.\n"
+    },
+    {
+      "script": "terminal_c1.sh",
+      "exit": 0,
+      "output": "Fresh existing Voice5s output-off admission PASS at tick 17163715\nMOCK ONLY: Wi-Fi state transition, no network action\nMOCK ONLY: ACCEPTED/STOPPED fixture; no device request\n\nReview actual saved result before the next step. Enter PASS only if all runbook criteria passed; otherwise FAIL:\nudp_stop: preliminary review recorded; not hardware acceptance.\n"
+    },
+    {
+      "script": "terminal_c2_powered_idle.sh",
+      "exit": 0,
+      "output": "Confirm no rider/secured fixture/raised wheels, independent cutoff at hand, source/protection/wiring unchanged and reviewed. Turn VM ON manually once. Any twitch/noise/fault: cut VM immediately. Enter VM_ON:\nPOWERED IDLE PASS. One persistent mic Forward trial only. Keep cutoff ready.\n"
+    },
+    {
+      "script": "terminal_c3_persistent_voice.sh",
+      "exit": 0,
+      "output": "\nReview actual saved result before the next step. Enter PASS only if all runbook criteria passed; otherwise FAIL:\nforward: preliminary review recorded; not hardware acceptance.\nRecord actual active STOP cause: SPOKEN / KEYBOARD_FALLBACK / EXPIRY / CUTOFF / OTHER. This is operator evidence, not an automatic verdict:\nDescribe actual RIGHT/A and LEFT/B wheel rotation/direction/stop, any twitch, keyboard commands and cutoff use:\n"
+    },
+    {
+      "script": "terminal_c4_disconnect.sh",
+      "exit": 0,
+      "output": "Retain7s output-off tail; VM OFF immediately if any abnormality.\nSettled output-off PASS. Physically disconnect motor VM now. Confirm both wheels stopped. Enter VM_DISCONNECTED:\nTAIL/DISCONNECTION RECORDED. Close A then B, return Home. No new START.\n"
+    },
+    {
+      "script": "terminal_c5_home.sh",
+      "exit": 0,
+      "output": "MOCK ONLY: Wi-Fi state transition, no network action\nPreserve evidence: /tmp/voice-complete-offline-zezy09ja/session\n"
+    },
+    {
+      "script": "offline_review.sh",
+      "exit": 0,
+      "output": "{\n  \"host_utc\": \"2026-12-16T08:50:02.078360+00:00\",\n  \"scope\": \"OFFLINE EVIDENCE CHECK ONLY; no hardware verdict\",\n  \"capture_status\": \"FAIL/INTERRUPTED: KeyboardInterrupt: \",\n  \"sample_count\": 127,\n  \"first_tick\": 17158096,\n  \"last_tick\": 17183383,\n  \"deltas\": {\n    \"starts\": 0,\n    \"icr_starts\": 0,\n    \"icr_stops\": 0,\n    \"comm_soft\": 0,\n    \"comm_resyncs\": 0,\n    \"comm_hard\": 0,\n    \"uart_errors\": 0,\n    \"parse_errors\": 0,\n    \"overflows\": 0\n  },\n  \"sample_violations\": [],\n  \"abort_latched\": false\n}\n"
+    }
+  ]
+}

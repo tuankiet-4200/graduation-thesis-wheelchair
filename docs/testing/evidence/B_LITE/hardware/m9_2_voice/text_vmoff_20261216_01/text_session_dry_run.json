@@ -1,0 +1,55 @@
+{
+  "status": "ONE FOCUSED OFFLINE SCRIPT SEQUENCE PASS",
+  "executed_scripts": "C0, B, A, C1 STOP, C2 text Forward, C3 tail, C4 Home, offline_review; temporary path rewrites",
+  "mock_boundaries": [
+    "serial class (no real port)",
+    "programmer CLI and decoder (no ST-Link)",
+    "Voice Popen (no microphone/UDP client)",
+    "nmcli/iw shims (no Wi-Fi operation)",
+    "/dev/tty scripted MOCK PASS input",
+    "socket.socket denied"
+  ],
+  "missing_pc_parent_recreated": "PASS",
+  "per_kind_exclusive_guards_both": "PASS",
+  "closed_telemetry_blocks_new_client": "PASS",
+  "C1_already_AP_no_switch": "PASS",
+  "cwd_environment_and_output_paths": "PASS",
+  "fake_client_launch_order": [
+    "udp_stop",
+    "forward"
+  ],
+  "source_changes_in_fixture": "session path/interpreter only; audit hashes updated for fixture; device/terminal boundaries mocked",
+  "hardware_acceptance": "NONE; simulated sequence only",
+  "script_results": [
+    {
+      "script": "terminal_c0.sh",
+      "exit": 0,
+      "output": "TEXT VM-OFF ONLY. VM physically disconnected; firmware unchanged; Hand released/Neutral. Enter PREPARED:\n"
+    },
+    {
+      "script": "terminal_c1.sh",
+      "exit": 0,
+      "output": "Fresh existing Voice5s output-off admission PASS at tick 10621411\nMOCK ONLY: ACCEPTED/STOPPED fixture; no device request\n\nReview actual saved result before the next step. Enter PASS only if all runbook criteria passed; otherwise FAIL:\nudp_stop: preliminary review recorded; not hardware acceptance.\n"
+    },
+    {
+      "script": "terminal_c2_forward.sh",
+      "exit": 0,
+      "output": "MOCK ONLY: ACCEPTED/STOPPED fixture; no device request\n\nReview actual saved result before the next step. Enter PASS only if all runbook criteria passed; otherwise FAIL:\nforward: preliminary review recorded; not hardware acceptance.\n"
+    },
+    {
+      "script": "terminal_c3_tail.sh",
+      "exit": 0,
+      "output": "Keep VM physically disconnected; retain a further5s safe tail.\nFresh settled output-off tail at tick 10626630\n"
+    },
+    {
+      "script": "terminal_c4_home.sh",
+      "exit": 0,
+      "output": "MOCK ONLY: Home return, no network action\nPreserve evidence: /tmp/voice-complete-offline-fudbcqw4/session\n"
+    },
+    {
+      "script": "offline_review.sh",
+      "exit": 0,
+      "output": "{\n  \"host_utc\": \"2026-12-16T07:00:45.526910+00:00\",\n  \"scope\": \"OFFLINE EVIDENCE CHECK ONLY; no hardware verdict\",\n  \"capture_status\": \"FAIL/INTERRUPTED: KeyboardInterrupt: \",\n  \"sample_count\": 56,\n  \"first_tick\": 10615792,\n  \"last_tick\": 10626831,\n  \"deltas\": {\n    \"starts\": 0,\n    \"icr_starts\": 0,\n    \"icr_stops\": 0,\n    \"comm_soft\": 0,\n    \"comm_resyncs\": 0,\n    \"comm_hard\": 0,\n    \"uart_errors\": 0,\n    \"parse_errors\": 0,\n    \"overflows\": 0\n  },\n  \"sample_violations\": [],\n  \"abort_latched\": false\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "model_sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+  "binary_sha256": "63b308ed0a1811c6f77671a5547648ac8f5825ec5dba42c2cd4ea7630247b35a",
+  "prompt": "Voice commands: forward, go forward, go straight, backward, backwards, go back, turn left, left, turn right, right, stop.",
+  "settings": "English tiny.en, CPU2 threads,beam5,best5,2s cap, no forced grammar",
+  "measurement": "Wall subprocess/model load/ASR. No microphone/device/confirmation/sink. Silence bypasses production VAD/WAV silence guard to stress decoder only. One trial/file/config, no statistical accuracy claim. Only two retained Forward clips; no retained non-native Backward/Left/Right audio.",
+  "summary": {
+    "unprompted": {
+      "positive_matches": 2,
+      "positive_cases": 2,
+      "negative_cases": 5,
+      "false_command_candidates": 0,
+      "timeouts_or_errors": 0,
+      "latency_min_median_max_s": [
+        1.0774656709982082,
+        1.0997520960008842,
+        1.20804677799606
+      ]
+    },
+    "initial_prompt": {
+      "positive_matches": 1,
+      "positive_cases": 2,
+      "negative_cases": 5,
+      "false_command_candidates": 0,
+      "timeouts_or_errors": 0,
+      "latency_min_median_max_s": [
+        1.1151074359950144,
+        1.194112313001824,
+        1.2481687700055772
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": "retained_forward_1",
+      "mode": "unprompted",
+      "expected_intent": "FORWARD",
+      "text": "forward.",
+      "parsed": {
+        "intent": "FORWARD",
+        "continuous": true
+      },
+      "error": null,
+      "elapsed_s": 1.1303195850050543,
+      "false_command_candidate": false,
+      "wav_sha256": "bfe7e8d348811e7e32b04707785ba5fff6f339111c69ce9bd3baa78d4d8d3604"
+    },
+    {
+      "case": "retained_forward_1",
+      "mode": "initial_prompt",
+      "expected_intent": "FORWARD",
+      "text": "Forward.",
+      "parsed": {
+        "intent": "FORWARD",
+        "continuous": true
+      },
+      "error": null,
+      "elapsed_s": 1.2324927439985913,
+      "false_command_candidate": false,
+      "wav_sha256": "bfe7e8d348811e7e32b04707785ba5fff6f339111c69ce9bd3baa78d4d8d3604"
+    },
+    {
+      "case": "retained_forward_2",
+      "mode": "unprompted",
+      "expected_intent": "FORWARD",
+      "text": "forward.",
+      "parsed": {
+        "intent": "FORWARD",
+        "continuous": true
+      },
+      "error": null,
+      "elapsed_s": 1.1020384930016007,
+      "false_command_candidate": false,
+      "wav_sha256": "09fb710895d6c9241554db551bebfabf08870fb88c37d24d8cdaeef640e3f4e8"
+    },
+    {
+      "case": "retained_forward_2",
+      "mode": "initial_prompt",
+      "expected_intent": "FORWARD",
+      "text": "forward,",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.1446989340038272,
+      "false_command_candidate": false,
+      "wav_sha256": "09fb710895d6c9241554db551bebfabf08870fb88c37d24d8cdaeef640e3f4e8"
+    },
+    {
+      "case": "retained_quiet",
+      "mode": "unprompted",
+      "expected_intent": null,
+      "text": "[BLANK_AUDIO]",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.0997520960008842,
+      "false_command_candidate": false,
+      "wav_sha256": "a37834aedb6618ce2288db076308c1d6ac6dde431bee5143851db06b0a7de284"
+    },
+    {
+      "case": "retained_quiet",
+      "mode": "initial_prompt",
+      "expected_intent": null,
+      "text": "[BLANK_AUDIO]",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.194112313001824,
+      "false_command_candidate": false,
+      "wav_sha256": "a37834aedb6618ce2288db076308c1d6ac6dde431bee5143851db06b0a7de284"
+    },
+    {
+      "case": "digital_silence",
+      "mode": "unprompted",
+      "expected_intent": null,
+      "text": "you",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.0904820850046235,
+      "false_command_candidate": false,
+      "wav_sha256": "20eaebffe1816e0ffa6f7f854f5ef4ea80d5349faaf0ce1fec1b713e7fde58fa"
+    },
+    {
+      "case": "digital_silence",
+      "mode": "initial_prompt",
+      "expected_intent": null,
+      "text": "you",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.1151074359950144,
+      "false_command_candidate": false,
+      "wav_sha256": "20eaebffe1816e0ffa6f7f854f5ef4ea80d5349faaf0ce1fec1b713e7fde58fa"
+    },
+    {
+      "case": "synthetic_noise",
+      "mode": "unprompted",
+      "expected_intent": null,
+      "text": "(buzzing)",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.0950264420025633,
+      "false_command_candidate": false,
+      "wav_sha256": "955ef52b908eeff9b12053c26dec22e414f791e8bbf372e4ec5e0913254db61b"
+    },
+    {
+      "case": "synthetic_noise",
+      "mode": "initial_prompt",
+      "expected_intent": null,
+      "text": "[static]",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.2481687700055772,
+      "false_command_candidate": false,
+      "wav_sha256": "955ef52b908eeff9b12053c26dec22e414f791e8bbf372e4ec5e0913254db61b"
+    },
+    {
+      "case": "unsupported_jfk_0",
+      "mode": "unprompted",
+      "expected_intent": null,
+      "text": "And so, my fellow American!",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.20804677799606,
+      "false_command_candidate": false,
+      "wav_sha256": "9d65400996dde68916bf8e23e344b63505f50e8ab271a474f6b730c5cd78bd90"
+    },
+    {
+      "case": "unsupported_jfk_0",
+      "mode": "initial_prompt",
+      "expected_intent": null,
+      "text": "And so, my fellow American",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.1947382760045002,
+      "false_command_candidate": false,
+      "wav_sha256": "9d65400996dde68916bf8e23e344b63505f50e8ab271a474f6b730c5cd78bd90"
+    },
+    {
+      "case": "unsupported_jfk_1",
+      "mode": "unprompted",
+      "expected_intent": null,
+      "text": "Ask!",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.0774656709982082,
+      "false_command_candidate": false,
+      "wav_sha256": "b0992936b92331d769b9d9ab04efba1cf47eb6944387a12e36967136283762f5"
+    },
+    {
+      "case": "unsupported_jfk_1",
+      "mode": "initial_prompt",
+      "expected_intent": null,
+      "text": "Back us, ask!",
+      "parsed": null,
+      "error": null,
+      "elapsed_s": 1.1562436389940558,
+      "false_command_candidate": false,
+      "wav_sha256": "b0992936b92331d769b9d9ab04efba1cf47eb6944387a12e36967136283762f5"
+    }
+  ],
+  "production_prompt_decision": "DISABLED: no benefit demonstrated; stricter accepted-command count2/2\u21921/2, no negative improvement, median latency increased. Runtime backend remains byte-identical."
+}

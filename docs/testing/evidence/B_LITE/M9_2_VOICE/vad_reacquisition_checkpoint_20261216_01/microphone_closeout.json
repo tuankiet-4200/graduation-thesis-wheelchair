@@ -1,0 +1,947 @@
+{
+  "scope": "software-verified and offline microphone functional-observed; environmental calibration limitations",
+  "operator_confirmation": "Latest App exit2 explicitly due to Ctrl+C, confirmed by operator; retain exit2",
+  "first_noisy_failure_operator_context": "Operator confirms relatively loud conversation with another person; this is context, not raw acoustic measurement or proof of unique physical cause",
+  "sessions": {
+    "home_mic_NqJwBY": {
+      "first_utc": "2026-12-16T04:49:59.700710+00:00",
+      "last_utc": "2026-12-16T04:50:37.536874+00:00",
+      "duration_s": 37.83616628399977,
+      "app_exit": 2,
+      "event_counts": {
+        "STARTUP": 1,
+        "AUDIO_STARTUP": 1,
+        "READY": 1,
+        "LIVE_STATUS": 20,
+        "TRANSCRIPT": 5,
+        "PENDING_CONFIRMATION": 2,
+        "HELP": 2,
+        "CONFIRMATION_EXPIRED": 2,
+        "DISCARDED_STALE_AUDIO": 1,
+        "INCOMPLETE_UTTERANCE": 2,
+        "REJECTED_TRANSCRIPT": 1,
+        "STOP": 1,
+        "WORKER_DIAGNOSTICS": 1
+      },
+      "first_failure": null,
+      "startup": {
+        "phase": "READY",
+        "warmup_frames": 67,
+        "startup_frames": 87,
+        "reacquisitions": 0,
+        "discarded_calibration_frames": 0,
+        "noise_floor": 0.002215158111758811,
+        "selected_threshold": 0.008
+      },
+      "pending_commands": [
+        {
+          "intent": "FORWARD",
+          "continuous": true
+        },
+        {
+          "intent": "BACKWARD",
+          "continuous": true
+        }
+      ],
+      "confirmation_expiry_delays_s": [
+        10.002577239999937,
+        10.003086216000156
+      ],
+      "stops": [
+        {
+          "at_utc": "2026-12-16T04:50:37.502635+00:00",
+          "at_monotonic_s": 3195.515297158,
+          "event": "STOP",
+          "reason": "Ctrl+C/EOF",
+          "confirmed": false,
+          "local_confirmed": true,
+          "offline": true,
+          "kind": "MOCK_ONLY",
+          "error": "",
+          "instruction": "No new movement without fresh speech/confirmation"
+        }
+      ],
+      "last_first_exception": null,
+      "last_unhandled_timeout": null,
+      "final_worker_processes": [
+        {
+          "pid": 18913,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 18914,
+          "exitcode": 0,
+          "alive": false
+        }
+      ],
+      "termination_classification": "OPERATOR Ctrl+C; exit2 retained; not spontaneous runtime failure",
+      "STOP_scope": "Local Ctrl+C/EOF STOP only; no spoken STOP transcript in this session",
+      "reacquisition_scope": "READY used zero reacquisitions; no claim of successful live reacquisition from this run"
+    },
+    "home_mic_iUe0OZ": {
+      "first_utc": "2026-12-16T04:46:51.691545+00:00",
+      "last_utc": "2026-12-16T04:46:54.186503+00:00",
+      "duration_s": 2.49495288900016,
+      "app_exit": 2,
+      "event_counts": {
+        "STARTUP": 1,
+        "FAIL_CLOSED": 1,
+        "WORKER_DIAGNOSTICS": 1
+      },
+      "first_failure": "VAD calibration too noisy; lower input gain/quieter room; no READY",
+      "startup": null,
+      "pending_commands": [],
+      "confirmation_expiry_delays_s": [],
+      "stops": [],
+      "last_first_exception": {
+        "component": "capture",
+        "exception": "AudioError",
+        "message": "VAD calibration too noisy; lower input gain/quieter room; no READY",
+        "at_monotonic_s": 2972.155081087,
+        "capture_tick": 2972.154299402,
+        "asr_tick": 2972.140481314,
+        "asr_deadline": 2972.640486464,
+        "startup": {
+          "phase": "FAILED",
+          "reason": "VAD calibration too noisy; lower input gain/quieter room; no READY",
+          "frame_ms": 20,
+          "warmup_frames": 85,
+          "startup_frames": 108,
+          "startup_max_frames": 120,
+          "startup_deadline_monotonic_s": 2972.168161809,
+          "reacquisitions": 1,
+          "discarded_calibration_frames": 3,
+          "last_reacquisition": {
+            "at_monotonic_s": 2971.328161809,
+            "frame": 78,
+            "discarded_frames": 3,
+            "stability_window": [
+              {
+                "ended_monotonic_s": 2971.148161809,
+                "dc_pcm": -288.05625,
+                "rms_pcm": 257.2619712198783,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.168161809,
+                "dc_pcm": -135.496875,
+                "rms_pcm": 225.22122455540102,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.188161809,
+                "dc_pcm": -134.81875,
+                "rms_pcm": 220.65733819303972,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.208161809,
+                "dc_pcm": -170.0875,
+                "rms_pcm": 197.90590843567554,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.228161809,
+                "dc_pcm": -141.678125,
+                "rms_pcm": 312.337737107581,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.248161809,
+                "dc_pcm": -83.921875,
+                "rms_pcm": 508.3157822864487,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.268161809,
+                "dc_pcm": -99.809375,
+                "rms_pcm": 376.6713893264385,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.288161809,
+                "dc_pcm": -145.415625,
+                "rms_pcm": 544.8001575172857,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.308161809,
+                "dc_pcm": -118.584375,
+                "rms_pcm": 668.9321801429943,
+                "saturated_samples": 0
+              },
+              {
+                "ended_monotonic_s": 2971.328161809,
+                "dc_pcm": -7.109375,
+                "rms_pcm": 381.75359024128295,
+                "saturated_samples": 0
+              }
+            ]
+          },
+          "warm_min_frames": 50,
+          "warm_max_frames": 100,
+          "stable_frames": 10,
+          "dc_limit_pcm": 327.68,
+          "dc_range_limit_pcm": 262.144,
+          "saturation_pcm": 32760,
+          "warmup_ended_monotonic_s": 2971.5281618090003,
+          "max_abs_dc_pcm": 16071.35,
+          "max_rms_pcm": 7788.497674304493,
+          "saturated_samples": 0,
+          "warm_first20": [
+            {
+              "ended_monotonic_s": 2969.788161809,
+              "dc_pcm": -7502.221875,
+              "rms_pcm": 7788.497674304493,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.808161809,
+              "dc_pcm": -16071.35,
+              "rms_pcm": 2354.5742348671024,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.828161809,
+              "dc_pcm": -7293.378125,
+              "rms_pcm": 2342.289412390468,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.848161809,
+              "dc_pcm": -1151.96875,
+              "rms_pcm": 1172.7957378731548,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.868161809,
+              "dc_pcm": 0.0,
+              "rms_pcm": 0.0,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.888161809,
+              "dc_pcm": 431.278125,
+              "rms_pcm": 462.8051636720191,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.908161809,
+              "dc_pcm": 2285.371875,
+              "rms_pcm": 630.9481623588299,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.928161809,
+              "dc_pcm": 4029.1875,
+              "rms_pcm": 515.6417565459085,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.948161809,
+              "dc_pcm": 5374.85625,
+              "rms_pcm": 338.57504424564064,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.968161809,
+              "dc_pcm": 5582.146875,
+              "rms_pcm": 248.06113218868927,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2969.988161809,
+              "dc_pcm": 5110.03125,
+              "rms_pcm": 273.0184041844753,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.008161809,
+              "dc_pcm": 4703.565625,
+              "rms_pcm": 304.74097926494784,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.0281618090003,
+              "dc_pcm": 4237.084375,
+              "rms_pcm": 203.31583129667837,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.0481618090002,
+              "dc_pcm": 3775.084375,
+              "rms_pcm": 245.32256012413407,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.0681618090002,
+              "dc_pcm": 3324.590625,
+              "rms_pcm": 279.7978476277282,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.088161809,
+              "dc_pcm": 3012.403125,
+              "rms_pcm": 163.25167492321287,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.108161809,
+              "dc_pcm": 2523.8375,
+              "rms_pcm": 303.7158188072363,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.128161809,
+              "dc_pcm": 2194.065625,
+              "rms_pcm": 296.95732869952775,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.148161809,
+              "dc_pcm": 1931.759375,
+              "rms_pcm": 215.47207237739505,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2970.168161809,
+              "dc_pcm": 1767.525,
+              "rms_pcm": 264.02428747181574,
+              "saturated_samples": 0
+            }
+          ],
+          "last_stability_window": [
+            {
+              "ended_monotonic_s": 2971.748161809,
+              "dc_pcm": -43.971875,
+              "rms_pcm": 243.81261213067788,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.768161809,
+              "dc_pcm": 26.246875,
+              "rms_pcm": 333.2135646664679,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.788161809,
+              "dc_pcm": 42.090625,
+              "rms_pcm": 263.0673533757265,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.808161809,
+              "dc_pcm": 20.253125,
+              "rms_pcm": 232.4083858270488,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.828161809,
+              "dc_pcm": -43.215625,
+              "rms_pcm": 255.72657591822437,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.848161809,
+              "dc_pcm": 75.875,
+              "rms_pcm": 268.3384814464746,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.868161809,
+              "dc_pcm": -5.578125,
+              "rms_pcm": 209.07422461050615,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.888161809,
+              "dc_pcm": -37.615625,
+              "rms_pcm": 128.70513443860494,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.908161809,
+              "dc_pcm": 31.8875,
+              "rms_pcm": 222.61063225675002,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.928161809,
+              "dc_pcm": 53.209375,
+              "rms_pcm": 356.1121179307289,
+              "saturated_samples": 0
+            }
+          ],
+          "calibration": [
+            {
+              "ended_monotonic_s": 2971.5481618090002,
+              "dc_pcm": 38.675,
+              "rms_pcm": 124.70407721883035,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.5681618090002,
+              "dc_pcm": -22.96875,
+              "rms_pcm": 167.67442119607122,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.588161809,
+              "dc_pcm": -9.903125,
+              "rms_pcm": 209.0800683715078,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.608161809,
+              "dc_pcm": -13.75,
+              "rms_pcm": 321.6730094366016,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.628161809,
+              "dc_pcm": 40.603125,
+              "rms_pcm": 507.27594991802476,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.648161809,
+              "dc_pcm": -74.359375,
+              "rms_pcm": 334.3108848431492,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.668161809,
+              "dc_pcm": 3.525,
+              "rms_pcm": 381.2467614616549,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.688161809,
+              "dc_pcm": 19.0625,
+              "rms_pcm": 298.67686735626177,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.708161809,
+              "dc_pcm": 26.996875,
+              "rms_pcm": 221.65938817301281,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.728161809,
+              "dc_pcm": -16.49375,
+              "rms_pcm": 300.03343557166676,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.748161809,
+              "dc_pcm": -43.971875,
+              "rms_pcm": 243.81261213067788,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.768161809,
+              "dc_pcm": 26.246875,
+              "rms_pcm": 333.2135646664679,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.788161809,
+              "dc_pcm": 42.090625,
+              "rms_pcm": 263.0673533757265,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.808161809,
+              "dc_pcm": 20.253125,
+              "rms_pcm": 232.4083858270488,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.828161809,
+              "dc_pcm": -43.215625,
+              "rms_pcm": 255.72657591822437,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.848161809,
+              "dc_pcm": 75.875,
+              "rms_pcm": 268.3384814464746,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.868161809,
+              "dc_pcm": -5.578125,
+              "rms_pcm": 209.07422461050615,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.888161809,
+              "dc_pcm": -37.615625,
+              "rms_pcm": 128.70513443860494,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.908161809,
+              "dc_pcm": 31.8875,
+              "rms_pcm": 222.61063225675002,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2971.928161809,
+              "dc_pcm": 53.209375,
+              "rms_pcm": 356.1121179307289,
+              "saturated_samples": 0
+            }
+          ],
+          "noise_floor": 0.008028178508780716,
+          "required_threshold": 0.02007044627195179,
+          "rejection_threshold": 0.016,
+          "base_threshold": 0.008,
+          "selected_threshold": 0.008
+        },
+        "inference": null
+      },
+      "last_unhandled_timeout": null,
+      "final_worker_processes": [
+        {
+          "pid": 18560,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 18561,
+          "exitcode": 0,
+          "alive": false
+        }
+      ]
+    },
+    "home_mic_pE59XL": {
+      "first_utc": "2026-12-16T04:46:57.938694+00:00",
+      "last_utc": "2026-12-16T04:46:59.558204+00:00",
+      "duration_s": 1.6195104359999277,
+      "app_exit": 2,
+      "event_counts": {
+        "STARTUP": 1,
+        "FAIL_CLOSED": 1,
+        "WORKER_DIAGNOSTICS": 1
+      },
+      "first_failure": "VAD calibration not quiet (speech/transient); keep quiet; no READY",
+      "startup": null,
+      "pending_commands": [],
+      "confirmation_expiry_delays_s": [],
+      "stops": [],
+      "last_first_exception": {
+        "component": "capture",
+        "exception": "AudioError",
+        "message": "VAD calibration not quiet (speech/transient); keep quiet; no READY",
+        "at_monotonic_s": 2977.530904319,
+        "capture_tick": 2977.5302852,
+        "asr_tick": 2977.509437249,
+        "asr_deadline": 2978.009442529,
+        "startup": {
+          "phase": "FAILED",
+          "reason": "VAD calibration not quiet (speech/transient); keep quiet; no READY",
+          "frame_ms": 20,
+          "warmup_frames": 50,
+          "startup_frames": 70,
+          "startup_max_frames": 120,
+          "startup_deadline_monotonic_s": 2978.4059926560003,
+          "reacquisitions": 0,
+          "discarded_calibration_frames": 0,
+          "last_reacquisition": null,
+          "warm_min_frames": 50,
+          "warm_max_frames": 100,
+          "stable_frames": 10,
+          "dc_limit_pcm": 327.68,
+          "dc_range_limit_pcm": 262.144,
+          "saturation_pcm": 32760,
+          "warmup_ended_monotonic_s": 2977.005992656,
+          "max_abs_dc_pcm": 84.73125,
+          "max_rms_pcm": 413.18554354967154,
+          "saturated_samples": 0,
+          "warm_first20": [
+            {
+              "ended_monotonic_s": 2976.025992656,
+              "dc_pcm": -26.51875,
+              "rms_pcm": 413.18554354967154,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.045992656,
+              "dc_pcm": -7.021875,
+              "rms_pcm": 162.63018676274208,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.065992656,
+              "dc_pcm": 31.69375,
+              "rms_pcm": 212.1168751206219,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.085992656,
+              "dc_pcm": 34.371875,
+              "rms_pcm": 320.56221484133835,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.105992656,
+              "dc_pcm": -43.81875,
+              "rms_pcm": 179.3601952731918,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.125992656,
+              "dc_pcm": -63.61875,
+              "rms_pcm": 260.35813968155,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.145992656,
+              "dc_pcm": 29.46875,
+              "rms_pcm": 242.61587236501552,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.165992656,
+              "dc_pcm": 55.165625,
+              "rms_pcm": 121.5799148435274,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.185992656,
+              "dc_pcm": 11.315625,
+              "rms_pcm": 307.04038375409084,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.205992656,
+              "dc_pcm": -76.334375,
+              "rms_pcm": 194.9537382774677,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.225992656,
+              "dc_pcm": 16.53125,
+              "rms_pcm": 184.90764322611844,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.245992656,
+              "dc_pcm": 28.65625,
+              "rms_pcm": 358.2480468696759,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.2659926560004,
+              "dc_pcm": -4.7875,
+              "rms_pcm": 148.40034061197434,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.2859926560004,
+              "dc_pcm": 31.78125,
+              "rms_pcm": 164.8978536805058,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.3059926560004,
+              "dc_pcm": -39.16875,
+              "rms_pcm": 346.9422001910945,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.3259926560004,
+              "dc_pcm": 8.803125,
+              "rms_pcm": 111.0695530522851,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.3459926560004,
+              "dc_pcm": -70.684375,
+              "rms_pcm": 295.2150017459468,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.3659926560003,
+              "dc_pcm": 8.228125,
+              "rms_pcm": 265.4028915328248,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.3859926560003,
+              "dc_pcm": 2.46875,
+              "rms_pcm": 131.4530772688015,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2976.4059926560003,
+              "dc_pcm": 28.153125,
+              "rms_pcm": 311.26200527487185,
+              "saturated_samples": 0
+            }
+          ],
+          "last_stability_window": [
+            {
+              "ended_monotonic_s": 2977.225992656,
+              "dc_pcm": 12.4,
+              "rms_pcm": 115.08563116219158,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.245992656,
+              "dc_pcm": 12.58125,
+              "rms_pcm": 118.31306309295479,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.2659926560004,
+              "dc_pcm": 7.915625,
+              "rms_pcm": 125.60832876787819,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.2859926560004,
+              "dc_pcm": -5.50625,
+              "rms_pcm": 104.04022640756554,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3059926560004,
+              "dc_pcm": 19.228125,
+              "rms_pcm": 130.69428003544905,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3259926560004,
+              "dc_pcm": 13.06875,
+              "rms_pcm": 127.68369717171217,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3459926560004,
+              "dc_pcm": -22.31875,
+              "rms_pcm": 150.5216708598383,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3659926560003,
+              "dc_pcm": -15.471875,
+              "rms_pcm": 133.94049223063342,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3859926560003,
+              "dc_pcm": -8.24375,
+              "rms_pcm": 127.55999798501684,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.4059926560003,
+              "dc_pcm": -4.040625,
+              "rms_pcm": 171.89023088764927,
+              "saturated_samples": 0
+            }
+          ],
+          "calibration": [
+            {
+              "ended_monotonic_s": 2977.025992656,
+              "dc_pcm": 23.221875,
+              "rms_pcm": 176.31953634377666,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.045992656,
+              "dc_pcm": -36.21875,
+              "rms_pcm": 279.2110127635325,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.065992656,
+              "dc_pcm": 22.74375,
+              "rms_pcm": 79.49781812060945,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.085992656,
+              "dc_pcm": 37.99375,
+              "rms_pcm": 206.76138109167655,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.105992656,
+              "dc_pcm": -40.803125,
+              "rms_pcm": 134.17472979378186,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.125992656,
+              "dc_pcm": -30.9875,
+              "rms_pcm": 78.91355931492382,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.145992656,
+              "dc_pcm": 6.090625,
+              "rms_pcm": 183.50952267419086,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.165992656,
+              "dc_pcm": 34.140625,
+              "rms_pcm": 98.04486651329265,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.185992656,
+              "dc_pcm": -1.075,
+              "rms_pcm": 89.49528968051895,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.205992656,
+              "dc_pcm": 14.203125,
+              "rms_pcm": 141.29530022344827,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.225992656,
+              "dc_pcm": 12.4,
+              "rms_pcm": 115.08563116219158,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.245992656,
+              "dc_pcm": 12.58125,
+              "rms_pcm": 118.31306309295479,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.2659926560004,
+              "dc_pcm": 7.915625,
+              "rms_pcm": 125.60832876787819,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.2859926560004,
+              "dc_pcm": -5.50625,
+              "rms_pcm": 104.04022640756554,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3059926560004,
+              "dc_pcm": 19.228125,
+              "rms_pcm": 130.69428003544905,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3259926560004,
+              "dc_pcm": 13.06875,
+              "rms_pcm": 127.68369717171217,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3459926560004,
+              "dc_pcm": -22.31875,
+              "rms_pcm": 150.5216708598383,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3659926560003,
+              "dc_pcm": -15.471875,
+              "rms_pcm": 133.94049223063342,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.3859926560003,
+              "dc_pcm": -8.24375,
+              "rms_pcm": 127.55999798501684,
+              "saturated_samples": 0
+            },
+            {
+              "ended_monotonic_s": 2977.4059926560003,
+              "dc_pcm": -4.040625,
+              "rms_pcm": 171.89023088764927,
+              "saturated_samples": 0
+            }
+          ],
+          "noise_floor": 0.003988472901472444,
+          "required_threshold": 0.009971182253681111,
+          "rejection_threshold": 0.016,
+          "base_threshold": 0.008,
+          "selected_threshold": 0.008
+        },
+        "inference": null
+      },
+      "last_unhandled_timeout": null,
+      "final_worker_processes": [
+        {
+          "pid": 18611,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 18612,
+          "exitcode": 0,
+          "alive": false
+        }
+      ]
+    }
+  },
+  "evidence_hashes": {
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_NqJwBY/app_exit.txt": {
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_NqJwBY/events.jsonl": {
+      "bytes": 22660,
+      "sha256": "28cec2528bf8d918ad264be93762ce02aa7fa194de1c8b77e30d5fcc3f7ae85c"
+    },
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_iUe0OZ/app_exit.txt": {
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_iUe0OZ/events.jsonl": {
+      "bytes": 33150,
+      "sha256": "97d9c80c231a26f0fa7b4476f3d3537cd2cfb2af12a076f499f4f8275e5e1e08"
+    },
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_pE59XL/app_exit.txt": {
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_reacquisition_20261216_01/home_mic_pE59XL/events.jsonl": {
+      "bytes": 28382,
+      "sha256": "171747f594347da54f7fbf258ab172a35efe820407870338e4872291a5fab22c"
+    }
+  },
+  "protected": {
+    "hand": {
+      "HEAD": "83314ff9d1d7a6675589f1b7210e2d74cf1ffd78",
+      "tag": "3f94e435aabf0659f3d674838c5003c6681799cb"
+    },
+    "voice": {
+      "HEAD": "537a0c5bf3e8c35fd71f75a58cd206f3804d1c60",
+      "tag": "34e1fcfc973c404c49027cb1330bfd10ced3dd7a"
+    },
+    "hand_archive": {
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/archives/demo_hand_rf4_20261215/rf4_hand_payload.tar.gz",
+      "bytes": 72875659,
+      "sha256": "d905625a1c4d4bde2cf7c7885740e179cb19daa09ff19dc33c7dcf339b01a13a"
+    },
+    "voice_archive": {
+      "path": "/home/kietnt/Projects/graduation-thesis-voice/archives/voice_pc_offline_20261216/voice_pc_offline_payload.tar.gz",
+      "bytes": 85771481,
+      "sha256": "af939bf3134d4e296781b93f6ef8464583a239a8e2801d361773c622c17343d9"
+    }
+  },
+  "retained_tests": {
+    "PC": 196,
+    "startup": 28,
+    "new": 8,
+    "regression_log_sha256": "e5f5ef3d9ef5c6d052cc2958f0833d75fd44e3a37de0cba2471d9b8bf06a44a7",
+    "implementation_matches_tested_receipt": true,
+    "no_repeated_tests": "Source unchanged; existing retained verification reused"
+  }
+}

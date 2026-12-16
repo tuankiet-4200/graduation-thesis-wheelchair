@@ -30,6 +30,18 @@ trong10s; STOP ngay không xác nhận. Không thay đổi module/protocol Voice
 
 ## Current Status
 
+16December2026: verified PC Voice indoor V3 is integrated on the local review
+branch; develop merge remains pending. Forward, Backward, Left, Right and active
+spoken STOP have accepted functional evidence on a secured unloaded-wheel fixture.
+Raw campaign ABORT/FAIL, recognition/startup and communication limitations remain.
+Ground motion, physical90-degree accuracy and full system safety are not accepted.
+See [Voice scope](docs/testing/M9_2_VOICE_INTEGRATION_SUMMARY.md),
+[integration review](docs/testing/M9_2_VOICE_GIT_INTEGRATION_REVIEW.md) and
+[archive policy](docs/testing/M9_2_VOICE_GIT_ARCHIVE.md). Earlier milestone entries
+below retain their historical scope. The frozen tools/voice README also contains
+historical mock-only instructions; current device scope is the linked summary.
+
+
 M6.4B hoàn thành với **CONDITIONAL HARDWARE PASS — VM-OFF Dual Motor Commands +
 Independent Simulated Quadrature Encoders**, commit
 `fc871e9711a0fcc9b247953cded885fa5541fed0`.

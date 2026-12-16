@@ -1,0 +1,270 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 6f263fca..69bfbe33 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,3 +1,17 @@
++**16December startup-calibration correction —196/196 PC regressions PASS; uncommitted.**
++RF4 continuation: actual idle central UDP STOPPED/VOICE/IDLE/active0/empty token,
++RTT41.441546ms;154 snapshots with no START/authority/output/hard fault. Mic startup
++failed closed before READY/ASR (DC range281.1>262.144 PCM), exit2/ABORT retained.
++Before READY, discard failed partial calibration, reacquire10 fresh stable frames
++then20 valid quiet frames. Preserve original absolute120-frame/2.4s sample-time
++budget and5s application watchdog; no restart/renewal/threshold change. No audio
++from discarded startup reaches ASR. Device/UDP/heartbeat/grammar/confirmation/
++ACTIVE/4s limits unchanged. Recorded-statistics regression is not raw PCM replay.
++Original demo-voice-pc-offline-v1/tag/archive and HAND RF4 checkpoint preserved;
++this correction is newer than that frozen checkpoint, no new human validation yet.
++No actual microphone/UDP/hardware, firmware/build/flash/reset/commit/push by Codex.
++[Bounded startup behavior](tools/voice/docs/MIC_RUNTIME.md).
++
+ **16December VOICE PC CLOSED — functionally validated offline with real microphone.**
+ Latest alias session88.518s: READY, Forward/Go back/Left/Right/Backward,6 successful
+ local confirmations and2 local STOP events; App exit2 follows explicit Ctrl+C/EOF
+diff --git a/tools/voice/docs/MIC_RUNTIME.md b/tools/voice/docs/MIC_RUNTIME.md
+index c708c9df..3cc81fb3 100644
+--- a/tools/voice/docs/MIC_RUNTIME.md
++++ b/tools/voice/docs/MIC_RUNTIME.md
+@@ -1,3 +1,16 @@
++**16December calibration stability reacquisition:** before READY only, losing
++DC/saturation stability discards the entire partial calibration and its stability
++window. Require10 wholly new stable frames, then20 valid quiet calibration frames.
++No process restart or audio reuse. The original absolute maximum120 frames/2.4s
++sample time (including all attempts) and5s application startup watchdog remain;
++initial stability is still required by frame100. Neither flush nor reacquisition
++renews those limits. Persistent invalid input/noise remains fail-closed. This
++corrects a reproduced startup-only edge case, not ACTIVE behavior or thresholds.
++The original offline checkpoint/tag/archive remains recoverable and unchanged;
++current working-tree correction requires a new operator offline verification.
++196/196 PC regressions PASS (28 startup cases); no actual microphone or physical
++UDP execution. The new failure fixture contains statistics only, not raw PCM.
++
+ **16December current runtime:** one safely idle per-utterance timeout may be
+ discarded after owner verification, fresh quiet boundary and pending invalidation;
+ ACTIVE/uncertain/repeated/capture/genuine worker failures remain fail-closed.
+@@ -12,7 +25,8 @@ is now excluded before calibration. Keep quiet for1–2s candidate stabilization
+ plus400ms calibration; READY only after valid input and worker health. Earliest
+ calibration READY1.4s/sample clock, latest2.4s if stability qualifies by2s; app
+ startup timeout5s/watchdogs unchanged. DCabs<=327.68 PCM, last200ms DC range<=262.144,
+-no samples at|PCM|>=32760; instability during calibration rejects. Original.008
++no samples at|PCM|>=32760; calibration instability reacquires only within the
++original absolute2.4s budget; incomplete calibration is discarded. Original.008
+ base and2x/2.5 noise rule unchanged; brief voiced/transient calibration frames
+ also reject. Warm/calibration audio never reaches Whisper or pre-roll. These are
+ bounded candidate settings, not measured device settling or physical STOP latency.
+diff --git a/tools/voice/tests/test_vad_startup.py b/tools/voice/tests/test_vad_startup.py
+index 41ca09c8..e0317bf8 100644
+--- a/tools/voice/tests/test_vad_startup.py
++++ b/tools/voice/tests/test_vad_startup.py
+@@ -99,10 +99,12 @@ class StartupTests(unittest.TestCase):
+     def test_actual_voiced_window_during_calibration_rejected(self):
+         s=Segmenter();feed(s,[SILENCE]*50)
+         with self.assertRaisesRegex(AudioError,'too noisy'):feed(s,frames('speech.wav')[80:100],50)
+-    def test_stability_lost_during_calibration_rejects_immediately(self):
++    def test_stability_lost_during_calibration_reacquires_before_READY_only(self):
+         s=Segmenter();feed(s,[SILENCE]*50)
+-        with self.assertRaisesRegex(AudioError,'lost stability'):feed(s,[SATURATED],50)
+-        self.assertFalse(s.calibrated)
++        self.assertFalse(feed(s,[SATURATED],50));self.assertFalse(s.calibrated)
++        self.assertEqual(s.startup_phase,'REACQUIRE');self.assertEqual(s.reacquisitions,1)
++        self.assertFalse(s.calibration);self.assertFalse(s.calibration_stats)
++        self.assertFalse(s.warm_window);self.assertFalse(s.pre);self.assertFalse(s.frames)
+     def test_retained_silence_has_no_clips_and_speech_has_two_complete_clips(self):
+         for name,count in [('silence.wav',0),('speech.wav',2)]:
+             s=Segmenter();clips=feed(s,frames(name));self.assertTrue(s.calibrated)
+@@ -123,6 +125,73 @@ class StartupTests(unittest.TestCase):
+         self.assertLessEqual(len(d['last_stability_window']),10);self.assertEqual(len(d['calibration']),20)
+         self.assertLess(len(json.dumps(d)),16000)
+ 
++class ReacquisitionTests(unittest.TestCase):
++    def test_recorded_statistics_transition_not_raw_PCM_replay(self):
++        fixture=json.loads((FIX/'calibration_transition_stats.json').read_text())
++        window=fixture['last_stability_window'];dc=[r['dc_pcm'] for r in window]
++        self.assertAlmostEqual(max(dc)-min(dc),281.1)
++        self.assertGreater(max(dc)-min(dc),Segmenter.DC_RANGE_PCM)
++        self.assertTrue(all(abs(x)<=Segmenter.DC_LIMIT_PCM for x in dc))
++        s=Segmenter();bad_at=window[-1]['ended_monotonic_s']
++        # Missing earlier frames are synthetic quiet STATISTICS, not recorded PCM.
++        for i in range(1,42):
++            s._startup_frame(dict(ended_monotonic_s=bad_at-(51-i)*.02,dc_pcm=0.,rms_pcm=0.,saturated_samples=0))
++        for row in window[:-1]:s._startup_frame(row)
++        self.assertEqual(s.startup_phase,'CALIBRATION');deadline=s.startup_deadline
++        s._startup_frame(window[-1]);self.assertEqual(s.startup_phase,'REACQUIRE')
++        self.assertEqual(s.discarded_calibration_frames,1);self.assertEqual(s.noise_floor,0)
++        self.assertFalse(s.calibration);self.assertFalse(s.calibration_stats)
++        for i in range(1,31):
++            self.assertIsNone(s._startup_frame(dict(ended_monotonic_s=bad_at+i*.02,dc_pcm=0.,rms_pcm=0.,saturated_samples=0)))
++            if i<30:self.assertFalse(s.calibrated)
++        self.assertTrue(s.calibrated);self.assertEqual(s.startup_frames,81)
++        self.assertEqual(s.startup_deadline,deadline);self.assertEqual(len(s.calibration),20)
++        self.assertFalse(s.pre);self.assertFalse(s.frames);self.assertEqual(s.sequence,0)
++    def test_discard_partial_calibration_then_fresh10_and_full20(self):
++        s=Segmenter();feed(s,[SILENCE]*57+[SATURATED])
++        deadline=s.startup_deadline;self.assertEqual(s.discarded_calibration_frames,8)
++        self.assertEqual(s.calibration,[]);self.assertEqual(s.calibration_stats,[])
++        feed(s,[SILENCE]*9,58);self.assertEqual(s.startup_phase,'REACQUIRE')
++        feed(s,[SILENCE],67);self.assertEqual(s.startup_phase,'CALIBRATION');self.assertEqual(s.calibration,[])
++        feed(s,[SILENCE]*19,68);self.assertFalse(s.calibrated)
++        feed(s,[SILENCE],87);self.assertTrue(s.calibrated)
++        self.assertEqual(s.startup_deadline,deadline);self.assertEqual(s.noise_floor,0)
++    def test_repeated_instability_cannot_renew_absolute_budget_even_with_flush(self):
++        s=Segmenter();feed(s,[SILENCE]*50);deadline=s.startup_deadline
++        with self.assertRaisesRegex(AudioError,'absolute startup budget'):
++            for i in range(51,121):
++                s.flush();s.feed(SATURATED if (i-51)%12==0 else SILENCE,i*.02)
++        self.assertEqual(s.startup_frames,120);self.assertEqual(s.startup_deadline,deadline)
++        self.assertGreaterEqual(s.reacquisitions,2);self.assertFalse(s.calibrated)
++        with self.assertRaises(AudioError):s.feed(SILENCE,2.42)
++    def test_sustained_instability_after_calibration_loss_fails_at_absolute_limit(self):
++        s=Segmenter();feed(s,[SILENCE]*50+[SATURATED])
++        a=array('h',[150]*320).tobytes();b=array('h',[-150]*320).tobytes()
++        with self.assertRaisesRegex(AudioError,'absolute startup budget'):feed(s,([a,b]*35)[:69],51)
++        self.assertEqual(s.startup_frames,120);self.assertFalse(s.calibrated)
++    def test_sustained_saturation_after_calibration_loss_stays_failed_closed(self):
++        s=Segmenter();feed(s,[SILENCE]*50)
++        with self.assertRaisesRegex(AudioError,'absolute startup budget'):feed(s,[SATURATED]*70,50)
++        self.assertEqual(s.sequence,0);self.assertFalse(s.pre);self.assertFalse(s.calibrated)
++    def test_stable_window_at_deadline_is_not_premature_READY(self):
++        s=Segmenter();feed(s,[SATURATED]*90+[SILENCE]*19+[SATURATED])
++        with self.assertRaisesRegex(AudioError,'absolute startup budget'):feed(s,[SILENCE]*10,110)
++        self.assertEqual(s.startup_frames,120);self.assertFalse(s.calibrated);self.assertEqual(s.calibration,[])
++    def test_source_time_gap_cannot_extend_startup_budget(self):
++        s=Segmenter();feed(s,[SILENCE]*50+[SATURATED]);deadline=s.startup_deadline
++        with self.assertRaisesRegex(AudioError,'absolute startup budget'):s.feed(SILENCE,deadline+.001)
++        self.assertEqual(s.startup_deadline,deadline);self.assertFalse(s.calibrated)
++    def test_noise_rejection_and_short_STOP_after_reacquisition_unchanged(self):
++        s=Segmenter();feed(s,[SILENCE]*50+[SATURATED]+[SILENCE]*10)
++        with self.assertRaisesRegex(AudioError,'calibration too noisy'):feed(s,[VOICED]*20,61)
++        self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.016)
++        s=Segmenter();feed(s,[SILENCE]*50+[SATURATED]+[SILENCE]*30)
++        self.assertTrue(s.calibrated);count=s.startup_frames
++        clips=feed(s,[VOICED]*4+[SILENCE]*10,81)
++        self.assertEqual(len(clips),1);self.assertTrue(clips[0]['complete'])
++        self.assertEqual(clips[0]['voiced_frames'],4);self.assertEqual(s.startup_frames,count)
++        self.assertEqual(s.startup_phase,'READY')
++
+ class CaptureProcessTests(unittest.TestCase):
+     def run_capture(self,failed_prefix=False,saturated=False):
+         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
+diff --git a/tools/voice/voice_control/interactive_audio.py b/tools/voice/voice_control/interactive_audio.py
+index a3142211..f3e9c313 100644
+--- a/tools/voice/voice_control/interactive_audio.py
++++ b/tools/voice/voice_control/interactive_audio.py
+@@ -83,9 +83,10 @@ class Signals:
+ class Segmenter:
+     FRAME_BYTES = 640  # 20ms,16kHz,mono PCM16
+     WARM_MIN_FRAMES = 50       # Candidate minimum1s discarded, not measured settling time.
+-    WARM_MAX_FRAMES = 100      # No stable input by2s => fail, no retry loop.
++    WARM_MAX_FRAMES = 100      # Initial stability still required by2s.
+     STABLE_FRAMES = 10         # Last200ms must all be usable before calibration.
+     CALIBRATION_FRAMES = 20    # Original400ms/noise limits unchanged.
++    STARTUP_MAX_FRAMES = WARM_MAX_FRAMES + CALIBRATION_FRAMES  # Absolute2.4s; never renewed.
+     DC_LIMIT_PCM = .01 * 32768
+     DC_RANGE_PCM = .008 * 32768
+     SATURATION_PCM = 32760
+@@ -106,6 +107,8 @@ class Segmenter:
+         self.calibration_stats=[];self.startup_failure=None
+         self.max_dc_pcm=self.max_rms_pcm=0.;self.saturated_samples=0
+         self.warmup_ended=None
++        self.startup_frames=0;self.startup_deadline=None
++        self.reacquisitions=0;self.discarded_calibration_frames=0;self.last_reacquisition=None
+         self.wait_quiet=False;self.quiet_frames=self.quiet_wait_frames=0
+ 
+     def flush(self, wait_for_silence=False):
+@@ -119,6 +122,10 @@ class Segmenter:
+         required=max(self.base,self.noise_floor*2.5)
+         return dict(phase=self.startup_phase,reason=self.startup_failure,
+             frame_ms=20,warmup_frames=self.warmup_frames,
++            startup_frames=self.startup_frames,startup_max_frames=self.STARTUP_MAX_FRAMES,
++            startup_deadline_monotonic_s=self.startup_deadline,
++            reacquisitions=self.reacquisitions,discarded_calibration_frames=self.discarded_calibration_frames,
++            last_reacquisition=self.last_reacquisition,
+             warm_min_frames=self.WARM_MIN_FRAMES,warm_max_frames=self.WARM_MAX_FRAMES,
+             stable_frames=self.STABLE_FRAMES,dc_limit_pcm=self.DC_LIMIT_PCM,
+             dc_range_limit_pcm=self.DC_RANGE_PCM,saturation_pcm=self.SATURATION_PCM,
+@@ -141,6 +148,52 @@ class Segmenter:
+             max(x['dc_pcm'] for x in self.warm_window)-
+             min(x['dc_pcm'] for x in self.warm_window)<=self.DC_RANGE_PCM)
+ 
++    def _startup_frame(self, row):
++        """Consume measured frame statistics; discard all pre-READY audio."""
++        if self.startup_phase=='FAILED':raise AudioError(self.startup_failure)
++        ended=row['ended_monotonic_s'];rms=row['rms_pcm']/32768.
++        self.startup_frames+=1
++        if self.startup_deadline is None:
++            self.startup_deadline=ended-.02+self.STARTUP_MAX_FRAMES*.02
++        # Source clock plus frame count: neither reacquisition nor flush renews it.
++        if self.startup_frames>self.STARTUP_MAX_FRAMES or ended>self.startup_deadline+1e-9:
++            self.reject_startup('VAD absolute startup budget2.4s exhausted; no READY')
++        self.max_dc_pcm=max(self.max_dc_pcm,abs(row['dc_pcm']))
++        self.max_rms_pcm=max(self.max_rms_pcm,row['rms_pcm'])
++        self.saturated_samples+=row['saturated_samples']
++        self.warm_window.append(row)
++        if self.startup_phase in ('WARMUP','REACQUIRE'):
++            self.warmup_frames+=1
++            if len(self.warm_first)<20:self.warm_first.append(row)
++            if self.warmup_frames>=self.WARM_MIN_FRAMES and self.stable_signal():
++                self.startup_phase='CALIBRATION';self.warmup_ended=ended
++            elif self.startup_phase=='WARMUP' and self.warmup_frames>=self.WARM_MAX_FRAMES:
++                self.reject_startup('VAD startup signal unstable/saturated after2s; no READY')
++        else:
++            self.calibration_stats.append(row)
++            if not self.stable_signal():
++                self.reacquisitions+=1
++                self.discarded_calibration_frames+=len(self.calibration_stats)
++                self.last_reacquisition=dict(at_monotonic_s=ended,frame=self.startup_frames,
++                    discarded_frames=len(self.calibration_stats),
++                    stability_window=list(self.warm_window))
++                self.calibration.clear();self.calibration_stats.clear();self.noise_floor=0.
++                self.warm_window.clear()  # A wholly NEW stable window is mandatory.
++                self.startup_phase='REACQUIRE'
++            else:
++                self.calibration.append(rms)
++                self.noise_floor=sorted(self.calibration)[len(self.calibration)//2]
++                if len(self.calibration)==self.CALIBRATION_FRAMES:
++                    required=max(self.base,self.noise_floor*2.5)
++                    if required>self.base*2:
++                        self.reject_startup('VAD calibration too noisy; lower input gain/quieter room; no READY')
++                    if any(value>=self.base for value in self.calibration):
++                        self.reject_startup('VAD calibration not quiet (speech/transient); keep quiet; no READY')
++                    self.threshold=required;self.calibrated=True;self.startup_phase='READY'
++        if not self.calibrated and self.startup_frames>=self.STARTUP_MAX_FRAMES:
++            self.reject_startup('VAD absolute startup budget2.4s exhausted; no READY')
++        return None
++
+     def feed(self, pcm, ended):
+         if self.startup_phase=='FAILED':raise AudioError(self.startup_failure)
+         if len(pcm) != self.FRAME_BYTES:raise AudioError('invalid PCM frame')
+@@ -152,32 +205,7 @@ class Segmenter:
+             saturated=sum(v<=-self.SATURATION_PCM or v>=self.SATURATION_PCM for v in values)
+             row=dict(ended_monotonic_s=ended,dc_pcm=mean,rms_pcm=rms*32768,
+                      saturated_samples=saturated)
+-            self.max_dc_pcm=max(self.max_dc_pcm,abs(mean))
+-            self.max_rms_pcm=max(self.max_rms_pcm,rms*32768)
+-            self.saturated_samples+=saturated
+-            self.warm_window.append(row)
+-            if self.startup_phase=='WARMUP':
+-                self.warmup_frames+=1
+-                if len(self.warm_first)<20:self.warm_first.append(row)
+-                if self.warmup_frames>=self.WARM_MIN_FRAMES and self.stable_signal():
+-                    self.startup_phase='CALIBRATION';self.warmup_ended=ended
+-                elif self.warmup_frames>=self.WARM_MAX_FRAMES:
+-                    self.reject_startup('VAD startup signal unstable/saturated after2s; no READY')
+-                return None  # Discard ALL warm-up PCM, including transition frame.
+-            self.calibration_stats.append(row)
+-            if not self.stable_signal():
+-                self.reject_startup('VAD startup signal lost stability during calibration; no READY')
+-            self.calibration.append(rms)
+-            self.noise_floor=sorted(self.calibration)[len(self.calibration)//2]
+-            if len(self.calibration)==self.CALIBRATION_FRAMES:
+-                required=max(self.base,self.noise_floor*2.5)
+-                if required>self.base*2:
+-                    self.reject_startup('VAD calibration too noisy; lower input gain/quieter room; no READY')
+-                # A brief voiced/transient burst must not be hidden by the median.
+-                if any(value>=self.base for value in self.calibration):
+-                    self.reject_startup('VAD calibration not quiet (speech/transient); keep quiet; no READY')
+-                self.threshold=required;self.calibrated=True;self.startup_phase='READY'
+-            return None  # Calibration PCM also never reaches ASR/pre-roll.
++            return self._startup_frame(row)  # Startup PCM never enters ASR/pre-roll.
+         if self.wait_quiet:
+             self.quiet_wait_frames+=1
+             self.quiet_frames=self.quiet_frames+1 if rms<self.threshold*.6 else 0

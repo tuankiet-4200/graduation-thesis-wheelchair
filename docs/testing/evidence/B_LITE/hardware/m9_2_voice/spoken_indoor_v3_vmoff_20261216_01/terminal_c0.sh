@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+cd /home/kietnt/Projects/graduation-thesis-wheelchair
+python3 -B docs/testing/evidence/B_LITE/hardware/m9_2_voice/spoken_indoor_v3_vmoff_20261216_01/preflight_operator.py

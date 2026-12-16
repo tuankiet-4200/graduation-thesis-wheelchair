@@ -1,0 +1,3874 @@
+{
+  "scope": "OFFLINE correlation only; host packet visibility is not application recv/radio delivery or hardware acceptance",
+  "status": "DECODED",
+  "errors": [
+    "Recorder non-normal status/drop count; retain limitation"
+  ],
+  "recorder_end": {
+    "host_utc": "2026-12-16T16:27:02.675915+00:00",
+    "actual_exit": 124,
+    "reason": "Recorder non-normal actual exit=124",
+    "closed": true,
+    "operator_stop_requested": true,
+    "kernel_drops": 0,
+    "bytes": 61003,
+    "sha256": "a796d8c5bae014df5135449cc3a9a7267bce34fc5d3e712a2d3a28a5b89bbbda",
+    "scope": "Raw recorder exit/drop status retained; does not reclassify prior campaign ABORT"
+  },
+  "pcap": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 61003,
+    "complete_record_bytes": 61003,
+    "pending_bytes": 0,
+    "packet_count": 195
+  },
+  "pcap_sha256": "a796d8c5bae014df5135449cc3a9a7267bce34fc5d3e712a2d3a28a5b89bbbda",
+  "PC_trace_correlations": [
+    {
+      "session": "a793fa307f5943e093c094cfa7748ad2",
+      "request": 1,
+      "type": "STOP",
+      "PC_trace": {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:20:47.416566+00:00",
+        "send_monotonic_s": 28694.505350137,
+        "receive_monotonic_s": 28694.543982252,
+        "rtt_ms": 38.63211499992758,
+        "authority": "STOPPED",
+        "central_beacon_ms": 4410244,
+        "reason": "OK",
+        "received_token": ""
+      },
+      "pcap_outgoing_indices": [
+        0
+      ],
+      "all_matching_inbound_indices": [
+        1
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.097,
+      "first_sync_reply_index": 1,
+      "host_visible_sync_RTT_ms": 38.264
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 1,
+      "type": "ARM",
+      "PC_trace": {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:00.622635+00:00",
+        "send_monotonic_s": 28767.711416419,
+        "receive_monotonic_s": 28767.732614447,
+        "rtt_ms": 21.198028000071645,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 4484145,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        4
+      ],
+      "all_matching_inbound_indices": [
+        5
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.125,
+      "first_sync_reply_index": 5,
+      "host_visible_sync_RTT_ms": 20.762
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 2,
+      "type": "START",
+      "PC_trace": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:00.643919+00:00",
+        "send_monotonic_s": 28767.732703895,
+        "receive_monotonic_s": 28767.753527393,
+        "rtt_ms": 20.82349800184602,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 4484166,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        6
+      ],
+      "all_matching_inbound_indices": [
+        7,
+        8
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.086,
+      "first_sync_reply_index": 7,
+      "host_visible_sync_RTT_ms": 20.572
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 3,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 3,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.697253+00:00",
+        "send_monotonic_s": 28767.786031715,
+        "receive_monotonic_s": 28767.827888942,
+        "rtt_ms": 41.857226999127306,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484235,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        9
+      ],
+      "all_matching_inbound_indices": [
+        10
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.086,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 4,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 4,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.749644+00:00",
+        "send_monotonic_s": 28767.838426276,
+        "receive_monotonic_s": 28767.870144775,
+        "rtt_ms": 31.718498998088762,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484276,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        11
+      ],
+      "all_matching_inbound_indices": [
+        12
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.086,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 5,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 5,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.802311+00:00",
+        "send_monotonic_s": 28767.891091092,
+        "receive_monotonic_s": 28767.912771144,
+        "rtt_ms": 21.680052002921002,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484316,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        13
+      ],
+      "all_matching_inbound_indices": [
+        14,
+        16
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.072,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 6,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 6,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.856156+00:00",
+        "send_monotonic_s": 28767.94493905,
+        "receive_monotonic_s": 28767.982610137,
+        "rtt_ms": 37.67108700048993,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484396,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        15
+      ],
+      "all_matching_inbound_indices": [
+        17
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.079,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 7,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 7,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.910015+00:00",
+        "send_monotonic_s": 28767.998797363,
+        "receive_monotonic_s": 28768.025726432,
+        "rtt_ms": 26.929068997560535,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484437,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        18
+      ],
+      "all_matching_inbound_indices": [
+        19,
+        21
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.074,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 8,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 8,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:00.963664+00:00",
+        "send_monotonic_s": 28768.052445948,
+        "receive_monotonic_s": 28768.120914968,
+        "rtt_ms": 68.46901999961119,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484518,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        20
+      ],
+      "all_matching_inbound_indices": [
+        23
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 9,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 9,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.016425+00:00",
+        "send_monotonic_s": 28768.105203943,
+        "receive_monotonic_s": 28768.152181425,
+        "rtt_ms": 46.97748200123897,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484558,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        22
+      ],
+      "all_matching_inbound_indices": [
+        24
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.065,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 10,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 10,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.068549+00:00",
+        "send_monotonic_s": 28768.157325848,
+        "receive_monotonic_s": 28768.188316912,
+        "rtt_ms": 30.991064002591884,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484598,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        25
+      ],
+      "all_matching_inbound_indices": [
+        26
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.05,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 11,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 11,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.120631+00:00",
+        "send_monotonic_s": 28768.209412473,
+        "receive_monotonic_s": 28768.225504439,
+        "rtt_ms": 16.091966001113178,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484640,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        27
+      ],
+      "all_matching_inbound_indices": [
+        28,
+        30
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.067,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 12,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 12,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.173695+00:00",
+        "send_monotonic_s": 28768.262477819,
+        "receive_monotonic_s": 28768.305648504,
+        "rtt_ms": 43.17068499949528,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484720,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        29
+      ],
+      "all_matching_inbound_indices": [
+        31
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.076,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 13,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 13,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.227579+00:00",
+        "send_monotonic_s": 28768.316361404,
+        "receive_monotonic_s": 28768.343506143,
+        "rtt_ms": 27.14473900050507,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484760,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        32
+      ],
+      "all_matching_inbound_indices": [
+        33
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.076,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 14,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 14,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.281533+00:00",
+        "send_monotonic_s": 28768.370315102,
+        "receive_monotonic_s": 28768.386263003,
+        "rtt_ms": 15.947900999890408,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484800,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        34
+      ],
+      "all_matching_inbound_indices": [
+        35,
+        37
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.072,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 15,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 15,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.334252+00:00",
+        "send_monotonic_s": 28768.423038945,
+        "receive_monotonic_s": 28768.476071094,
+        "rtt_ms": 53.032149000500795,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484884,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        36
+      ],
+      "all_matching_inbound_indices": [
+        38
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.109,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 16,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 16,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.387318+00:00",
+        "send_monotonic_s": 28768.476098753,
+        "receive_monotonic_s": 28768.507731449,
+        "rtt_ms": 31.63269600190688,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484924,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        39
+      ],
+      "all_matching_inbound_indices": [
+        40
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.063,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 17,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 17,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.440736+00:00",
+        "send_monotonic_s": 28768.529522009,
+        "receive_monotonic_s": 28768.54608512,
+        "rtt_ms": 16.563110999413766,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4484964,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        41
+      ],
+      "all_matching_inbound_indices": [
+        42,
+        44
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.096,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 18,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 18,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.494914+00:00",
+        "send_monotonic_s": 28768.583699017,
+        "receive_monotonic_s": 28768.627021339,
+        "rtt_ms": 43.32232200249564,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485044,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        43
+      ],
+      "all_matching_inbound_indices": [
+        45
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.088,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 19,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 19,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.549163+00:00",
+        "send_monotonic_s": 28768.637950334,
+        "receive_monotonic_s": 28768.66528111,
+        "rtt_ms": 27.33077599987155,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485084,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        46
+      ],
+      "all_matching_inbound_indices": [
+        47
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.106,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 20,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 20,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.603378+00:00",
+        "send_monotonic_s": 28768.692156722,
+        "receive_monotonic_s": 28768.702900007,
+        "rtt_ms": 10.743284998170566,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485124,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        48
+      ],
+      "all_matching_inbound_indices": [
+        49,
+        51
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 21,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 21,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.656613+00:00",
+        "send_monotonic_s": 28768.745392461,
+        "receive_monotonic_s": 28768.782454068,
+        "rtt_ms": 37.061606999486685,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485204,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        50
+      ],
+      "all_matching_inbound_indices": [
+        52
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.077,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 22,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 22,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.709651+00:00",
+        "send_monotonic_s": 28768.798435233,
+        "receive_monotonic_s": 28768.836345276,
+        "rtt_ms": 37.91004300001077,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485244,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        53
+      ],
+      "all_matching_inbound_indices": [
+        54
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.085,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 23,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 23,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.763877+00:00",
+        "send_monotonic_s": 28768.852661667,
+        "receive_monotonic_s": 28768.874510032,
+        "rtt_ms": 21.848365002369974,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485284,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        55
+      ],
+      "all_matching_inbound_indices": [
+        56,
+        58
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.086,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 24,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 24,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.818479+00:00",
+        "send_monotonic_s": 28768.90726739,
+        "receive_monotonic_s": 28768.945542227,
+        "rtt_ms": 38.27483699933509,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485364,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        57
+      ],
+      "all_matching_inbound_indices": [
+        59
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.118,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 25,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 25,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.872953+00:00",
+        "send_monotonic_s": 28768.961734782,
+        "receive_monotonic_s": 28768.983071945,
+        "rtt_ms": 21.337163001589943,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485406,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        60
+      ],
+      "all_matching_inbound_indices": [
+        61
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 26,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 26,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.925757+00:00",
+        "send_monotonic_s": 28769.01453483,
+        "receive_monotonic_s": 28769.030331195,
+        "rtt_ms": 15.796365001733648,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485448,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        62
+      ],
+      "all_matching_inbound_indices": [
+        63,
+        64
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.061,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 27,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 27,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:01.978276+00:00",
+        "send_monotonic_s": 28769.067053038,
+        "receive_monotonic_s": 28769.109087549,
+        "rtt_ms": 42.03451099965605,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485528,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        65
+      ],
+      "all_matching_inbound_indices": [
+        66
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.055,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 28,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 28,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.030992+00:00",
+        "send_monotonic_s": 28769.119774108,
+        "receive_monotonic_s": 28769.146779878,
+        "rtt_ms": 27.00576999995974,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485568,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        67
+      ],
+      "all_matching_inbound_indices": [
+        68
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 29,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 29,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.085040+00:00",
+        "send_monotonic_s": 28769.173823386,
+        "receive_monotonic_s": 28769.195378789,
+        "rtt_ms": 21.555403000093065,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485609,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        69
+      ],
+      "all_matching_inbound_indices": [
+        70,
+        71
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.077,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 30,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 30,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.138808+00:00",
+        "send_monotonic_s": 28769.227590028,
+        "receive_monotonic_s": 28769.265438073,
+        "rtt_ms": 37.848044998099795,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485689,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        72
+      ],
+      "all_matching_inbound_indices": [
+        73
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 31,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 31,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.192548+00:00",
+        "send_monotonic_s": 28769.281332037,
+        "receive_monotonic_s": 28769.301822632,
+        "rtt_ms": 20.49059499768191,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485729,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        74
+      ],
+      "all_matching_inbound_indices": [
+        75
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.076,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 32,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 32,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.243739+00:00",
+        "send_monotonic_s": 28769.332522305,
+        "receive_monotonic_s": 28769.342963239,
+        "rtt_ms": 10.440933998324908,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485769,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        76
+      ],
+      "all_matching_inbound_indices": [
+        77,
+        78
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.084,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 33,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 33,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.295411+00:00",
+        "send_monotonic_s": 28769.384187338,
+        "receive_monotonic_s": 28769.427012551,
+        "rtt_ms": 42.825213000469375,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485851,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        79
+      ],
+      "all_matching_inbound_indices": [
+        80
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.05,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 34,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 34,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.349063+00:00",
+        "send_monotonic_s": 28769.437845115,
+        "receive_monotonic_s": 28769.486347455,
+        "rtt_ms": 48.50233999968623,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485891,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        81
+      ],
+      "all_matching_inbound_indices": [
+        82
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 35,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 35,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.402992+00:00",
+        "send_monotonic_s": 28769.491774391,
+        "receive_monotonic_s": 28769.502602696,
+        "rtt_ms": 10.828304999449756,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4485931,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        83
+      ],
+      "all_matching_inbound_indices": [
+        84,
+        85
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.072,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 36,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 36,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.456888+00:00",
+        "send_monotonic_s": 28769.54566923,
+        "receive_monotonic_s": 28769.588115911,
+        "rtt_ms": 42.44668100000126,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4486012,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        86
+      ],
+      "all_matching_inbound_indices": [
+        87
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.054,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 37,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 37,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.509538+00:00",
+        "send_monotonic_s": 28769.598317219,
+        "receive_monotonic_s": 28769.624076586,
+        "rtt_ms": 25.759366999409394,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4486053,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        88
+      ],
+      "all_matching_inbound_indices": [
+        89
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.054,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "request": 38,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 38,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddbf",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:02.560997+00:00",
+        "send_monotonic_s": 28769.64977762,
+        "receive_monotonic_s": 28769.665229786,
+        "rtt_ms": 15.452165996975964,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4486093,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddbf"
+      },
+      "pcap_outgoing_indices": [
+        90
+      ],
+      "all_matching_inbound_indices": [
+        91,
+        92
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.067,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "3cfc131fe1464fbe9571c341f1d8378c",
+      "request": 1,
+      "type": "STOP",
+      "PC_trace": {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:15.093759+00:00",
+        "send_monotonic_s": 28782.182538732,
+        "receive_monotonic_s": 28782.217821083,
+        "rtt_ms": 35.28235100020538,
+        "authority": "STOPPED",
+        "central_beacon_ms": 4498753,
+        "reason": "OK",
+        "received_token": ""
+      },
+      "pcap_outgoing_indices": [
+        95
+      ],
+      "all_matching_inbound_indices": [
+        96
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.059,
+      "first_sync_reply_index": 96,
+      "host_visible_sync_RTT_ms": 35.09
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 1,
+      "type": "ARM",
+      "PC_trace": {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:55.865285+00:00",
+        "send_monotonic_s": 28822.954078805,
+        "receive_monotonic_s": 28822.979873411,
+        "rtt_ms": 25.79460600099992,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 4539887,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        99
+      ],
+      "all_matching_inbound_indices": [
+        100
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.117,
+      "first_sync_reply_index": 100,
+      "host_visible_sync_RTT_ms": 25.552
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 2,
+      "type": "START",
+      "PC_trace": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 0,
+        "send_utc": "2026-12-16T16:22:55.891167+00:00",
+        "send_monotonic_s": 28822.979948987,
+        "receive_monotonic_s": 28823.000008679,
+        "rtt_ms": 20.059692000359064,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 4539911,
+        "reason": "OK",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        101
+      ],
+      "all_matching_inbound_indices": [
+        102,
+        104
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.086,
+      "first_sync_reply_index": 102,
+      "host_visible_sync_RTT_ms": 19.82
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 3,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 3,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:55.943417+00:00",
+        "send_monotonic_s": 28823.03219784,
+        "receive_monotonic_s": 28823.07345355,
+        "rtt_ms": 41.255710002587875,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4539986,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        103
+      ],
+      "all_matching_inbound_indices": [
+        105
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 4,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 4,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:55.995009+00:00",
+        "send_monotonic_s": 28823.083788509,
+        "receive_monotonic_s": 28823.119776279,
+        "rtt_ms": 35.987769999337615,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540030,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        106
+      ],
+      "all_matching_inbound_indices": [
+        107
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.064,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 5,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 5,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.046740+00:00",
+        "send_monotonic_s": 28823.135516904,
+        "receive_monotonic_s": 28823.161627001,
+        "rtt_ms": 26.110097001946997,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540071,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        108
+      ],
+      "all_matching_inbound_indices": [
+        109
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.048,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 6,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 6,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.099732+00:00",
+        "send_monotonic_s": 28823.188513841,
+        "receive_monotonic_s": 28823.210033586,
+        "rtt_ms": 21.51974500156939,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540111,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        110
+      ],
+      "all_matching_inbound_indices": [
+        111,
+        112
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 7,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 7,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.153290+00:00",
+        "send_monotonic_s": 28823.242073147,
+        "receive_monotonic_s": 28823.279851624,
+        "rtt_ms": 37.77847699893755,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540191,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        113
+      ],
+      "all_matching_inbound_indices": [
+        114
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.077,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 8,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 8,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.207282+00:00",
+        "send_monotonic_s": 28823.29606341,
+        "receive_monotonic_s": 28823.322381658,
+        "rtt_ms": 26.318247997551225,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540233,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        115
+      ],
+      "all_matching_inbound_indices": [
+        116,
+        118
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.067,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 9,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 9,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.259255+00:00",
+        "send_monotonic_s": 28823.348061166,
+        "receive_monotonic_s": 28823.404702835,
+        "rtt_ms": 56.64166899805423,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540314,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        117
+      ],
+      "all_matching_inbound_indices": [
+        120
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.108,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 10,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 10,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.310612+00:00",
+        "send_monotonic_s": 28823.399391773,
+        "receive_monotonic_s": 28823.441952329,
+        "rtt_ms": 42.56055600126274,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540354,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        119
+      ],
+      "all_matching_inbound_indices": [
+        121
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.066,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 11,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 11,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.363855+00:00",
+        "send_monotonic_s": 28823.452636577,
+        "receive_monotonic_s": 28823.528179305,
+        "rtt_ms": 75.5427280018921,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540394,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        122
+      ],
+      "all_matching_inbound_indices": [
+        124,
+        125
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.07,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 12,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 12,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.417827+00:00",
+        "send_monotonic_s": 28823.506608507,
+        "receive_monotonic_s": 28823.566009813,
+        "rtt_ms": 59.40130599992699,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540476,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        123
+      ],
+      "all_matching_inbound_indices": [
+        127
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 13,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 13,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.471766+00:00",
+        "send_monotonic_s": 28823.560548783,
+        "receive_monotonic_s": 28823.608566002,
+        "rtt_ms": 48.01721900003031,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540516,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        126
+      ],
+      "all_matching_inbound_indices": [
+        128
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.078,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 14,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 14,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.524935+00:00",
+        "send_monotonic_s": 28823.613712706,
+        "receive_monotonic_s": 28823.644553902,
+        "rtt_ms": 30.84119599952828,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540556,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        129
+      ],
+      "all_matching_inbound_indices": [
+        130
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.057,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 15,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 15,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.576349+00:00",
+        "send_monotonic_s": 28823.665128349,
+        "receive_monotonic_s": 28823.680674477,
+        "rtt_ms": 15.546128001005854,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540596,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        131
+      ],
+      "all_matching_inbound_indices": [
+        132,
+        134
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.065,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 16,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 16,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.627647+00:00",
+        "send_monotonic_s": 28823.716423539,
+        "receive_monotonic_s": 28823.770392681,
+        "rtt_ms": 53.96914199809544,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540678,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        133
+      ],
+      "all_matching_inbound_indices": [
+        135
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.053,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 17,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 17,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.681641+00:00",
+        "send_monotonic_s": 28823.770421872,
+        "receive_monotonic_s": 28823.802893591,
+        "rtt_ms": 32.47171900147805,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540718,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        136
+      ],
+      "all_matching_inbound_indices": [
+        137
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.057,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 18,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 18,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.735561+00:00",
+        "send_monotonic_s": 28823.82434284,
+        "receive_monotonic_s": 28823.840571039,
+        "rtt_ms": 16.228199001488974,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540758,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        138
+      ],
+      "all_matching_inbound_indices": [
+        139,
+        140
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 19,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 19,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.789543+00:00",
+        "send_monotonic_s": 28823.878323389,
+        "receive_monotonic_s": 28823.920584714,
+        "rtt_ms": 42.26132500116364,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540838,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        141
+      ],
+      "all_matching_inbound_indices": [
+        142
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.053,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 20,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 20,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.842099+00:00",
+        "send_monotonic_s": 28823.930876683,
+        "receive_monotonic_s": 28823.961775284,
+        "rtt_ms": 30.898600998625625,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540879,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        143
+      ],
+      "all_matching_inbound_indices": [
+        144
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.058,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 21,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 21,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.893616+00:00",
+        "send_monotonic_s": 28823.982399925,
+        "receive_monotonic_s": 28824.008331358,
+        "rtt_ms": 25.9314329996414,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4540920,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        145
+      ],
+      "all_matching_inbound_indices": [
+        146,
+        148
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.067,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 22,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 22,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:56.946104+00:00",
+        "send_monotonic_s": 28824.034885984,
+        "receive_monotonic_s": 28824.083647482,
+        "rtt_ms": 48.76149799747509,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541000,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        147
+      ],
+      "all_matching_inbound_indices": [
+        149
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 23,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 23,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.000289+00:00",
+        "send_monotonic_s": 28824.089071785,
+        "receive_monotonic_s": 28824.121509491,
+        "rtt_ms": 32.437705998745514,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541040,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        150
+      ],
+      "all_matching_inbound_indices": [
+        151
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.073,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 24,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 24,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.054351+00:00",
+        "send_monotonic_s": 28824.143134111,
+        "receive_monotonic_s": 28824.164791168,
+        "rtt_ms": 21.657057000993518,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541081,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        152
+      ],
+      "all_matching_inbound_indices": [
+        153,
+        154
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.073,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 25,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 25,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.108638+00:00",
+        "send_monotonic_s": 28824.19741694,
+        "receive_monotonic_s": 28824.244053397,
+        "rtt_ms": 46.636457002023235,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541161,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        155
+      ],
+      "all_matching_inbound_indices": [
+        156
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.054,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 26,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 26,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.160396+00:00",
+        "send_monotonic_s": 28824.249174433,
+        "receive_monotonic_s": 28824.280096564,
+        "rtt_ms": 30.92213100171648,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541201,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        157
+      ],
+      "all_matching_inbound_indices": [
+        158
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.055,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 27,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 27,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.211947+00:00",
+        "send_monotonic_s": 28824.300724148,
+        "receive_monotonic_s": 28824.316715233,
+        "rtt_ms": 15.991084997949656,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541241,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        159
+      ],
+      "all_matching_inbound_indices": [
+        160,
+        162
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.069,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 28,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 28,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.265245+00:00",
+        "send_monotonic_s": 28824.354026663,
+        "receive_monotonic_s": 28824.397367954,
+        "rtt_ms": 43.34129099879647,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541321,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        161
+      ],
+      "all_matching_inbound_indices": [
+        163
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.081,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 29,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 29,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.319398+00:00",
+        "send_monotonic_s": 28824.408180411,
+        "receive_monotonic_s": 28824.440633864,
+        "rtt_ms": 32.45345300092595,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541361,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        164
+      ],
+      "all_matching_inbound_indices": [
+        165
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.071,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 30,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 30,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.373186+00:00",
+        "send_monotonic_s": 28824.461967674,
+        "receive_monotonic_s": 28824.4835416,
+        "rtt_ms": 21.573925998382038,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541401,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        166
+      ],
+      "all_matching_inbound_indices": [
+        167,
+        169
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.081,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 31,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 31,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.426145+00:00",
+        "send_monotonic_s": 28824.514922635,
+        "receive_monotonic_s": 28824.561378681,
+        "rtt_ms": 46.45604599863873,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541482,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        168
+      ],
+      "all_matching_inbound_indices": [
+        170
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.06,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 32,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 32,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.477735+00:00",
+        "send_monotonic_s": 28824.566513546,
+        "receive_monotonic_s": 28824.597832412,
+        "rtt_ms": 31.318866000219714,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541522,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        171
+      ],
+      "all_matching_inbound_indices": [
+        172
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.053,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 33,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 33,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.530412+00:00",
+        "send_monotonic_s": 28824.619195257,
+        "receive_monotonic_s": 28824.640271238,
+        "rtt_ms": 21.07598099973984,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541562,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        173
+      ],
+      "all_matching_inbound_indices": [
+        174,
+        176
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.084,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 34,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 34,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.583687+00:00",
+        "send_monotonic_s": 28824.672468773,
+        "receive_monotonic_s": 28824.726646728,
+        "rtt_ms": 54.17795500034117,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541645,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        175
+      ],
+      "all_matching_inbound_indices": [
+        177
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.072,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 35,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 35,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.637894+00:00",
+        "send_monotonic_s": 28824.726675709,
+        "receive_monotonic_s": 28824.758994059,
+        "rtt_ms": 32.31835000042338,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541686,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        178
+      ],
+      "all_matching_inbound_indices": [
+        179
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.056,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 36,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 36,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.691677+00:00",
+        "send_monotonic_s": 28824.780463841,
+        "receive_monotonic_s": 28824.806624326,
+        "rtt_ms": 26.160484998399625,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541726,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        180
+      ],
+      "all_matching_inbound_indices": [
+        181
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.085,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 37,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 37,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.743391+00:00",
+        "send_monotonic_s": 28824.832170294,
+        "receive_monotonic_s": 28824.842620579,
+        "rtt_ms": 10.450284997205017,
+        "authority": "CONTINUING",
+        "central_beacon_ms": 4541766,
+        "reason": "CENTRAL_STATUS",
+        "received_token": "66e279720e80ddbe66e279720e80ddc0"
+      },
+      "pcap_outgoing_indices": [
+        182
+      ],
+      "all_matching_inbound_indices": [
+        183,
+        184
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.065,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 38,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 38,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.795079+00:00",
+        "send_monotonic_s": 28824.883857708,
+        "receive_monotonic_s": null,
+        "rtt_ms": null,
+        "authority": null,
+        "central_beacon_ms": null
+      },
+      "pcap_outgoing_indices": [
+        185
+      ],
+      "all_matching_inbound_indices": [
+        187
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.056,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "request": 39,
+      "type": "KEEP",
+      "PC_trace": {
+        "request": 39,
+        "type": "KEEP",
+        "sent_token": "66e279720e80ddbe66e279720e80ddc0",
+        "active": 2,
+        "send_utc": "2026-12-16T16:22:57.848130+00:00",
+        "send_monotonic_s": 28824.936915355,
+        "receive_monotonic_s": null,
+        "rtt_ms": null,
+        "authority": null,
+        "central_beacon_ms": null
+      },
+      "pcap_outgoing_indices": [
+        186
+      ],
+      "all_matching_inbound_indices": [
+        188
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.085,
+      "reply_semantics": "Asynchronous observations; no per-KEEP ACK requirement or inferred packet-loss ratio"
+    },
+    {
+      "session": "f38b20e0da5a4aceb8ac864269da7694",
+      "request": 1,
+      "type": "STOP",
+      "PC_trace": {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-16T16:23:14.585436+00:00",
+        "send_monotonic_s": 28841.674216388,
+        "receive_monotonic_s": 28841.695537731,
+        "rtt_ms": 21.321342999726767,
+        "authority": "STOPPED",
+        "central_beacon_ms": 4558769,
+        "reason": "OK",
+        "received_token": ""
+      },
+      "pcap_outgoing_indices": [
+        191
+      ],
+      "all_matching_inbound_indices": [
+        192
+      ],
+      "host_capture_out_minus_PC_send_utc_ms": 0.072,
+      "first_sync_reply_index": 192,
+      "host_visible_sync_RTT_ms": 21.116
+    }
+  ],
+  "host_visible_advancing_feedback_gaps": [
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 7,
+      "index": 8,
+      "central_report": 4484191,
+      "host_visible_advancing_gap_ms": 24.858,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 8,
+      "index": 10,
+      "central_report": 4484235,
+      "host_visible_advancing_gap_ms": 47.646,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 10,
+      "index": 12,
+      "central_report": 4484276,
+      "host_visible_advancing_gap_ms": 39.23,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 12,
+      "index": 14,
+      "central_report": 4484316,
+      "host_visible_advancing_gap_ms": 46.807,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 14,
+      "index": 16,
+      "central_report": 4484356,
+      "host_visible_advancing_gap_ms": 34.993,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 16,
+      "index": 17,
+      "central_report": 4484396,
+      "host_visible_advancing_gap_ms": 32.372,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 17,
+      "index": 19,
+      "central_report": 4484437,
+      "host_visible_advancing_gap_ms": 44.38,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 19,
+      "index": 21,
+      "central_report": 4484478,
+      "host_visible_advancing_gap_ms": 37.552,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 21,
+      "index": 23,
+      "central_report": 4484518,
+      "host_visible_advancing_gap_ms": 55.626,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 23,
+      "index": 24,
+      "central_report": 4484558,
+      "host_visible_advancing_gap_ms": 32.844,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 24,
+      "index": 26,
+      "central_report": 4484598,
+      "host_visible_advancing_gap_ms": 35.894,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 26,
+      "index": 28,
+      "central_report": 4484640,
+      "host_visible_advancing_gap_ms": 39.675,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 28,
+      "index": 30,
+      "central_report": 4484680,
+      "host_visible_advancing_gap_ms": 46.966,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 30,
+      "index": 31,
+      "central_report": 4484720,
+      "host_visible_advancing_gap_ms": 28.912,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 31,
+      "index": 33,
+      "central_report": 4484760,
+      "host_visible_advancing_gap_ms": 40.563,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 33,
+      "index": 35,
+      "central_report": 4484800,
+      "host_visible_advancing_gap_ms": 39.893,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 35,
+      "index": 37,
+      "central_report": 4484844,
+      "host_visible_advancing_gap_ms": 51.831,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 37,
+      "index": 38,
+      "central_report": 4484884,
+      "host_visible_advancing_gap_ms": 39.691,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 38,
+      "index": 40,
+      "central_report": 4484924,
+      "host_visible_advancing_gap_ms": 30.758,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 40,
+      "index": 42,
+      "central_report": 4484964,
+      "host_visible_advancing_gap_ms": 41.257,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 42,
+      "index": 44,
+      "central_report": 4485004,
+      "host_visible_advancing_gap_ms": 38.971,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 44,
+      "index": 45,
+      "central_report": 4485044,
+      "host_visible_advancing_gap_ms": 40.182,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 45,
+      "index": 47,
+      "central_report": 4485084,
+      "host_visible_advancing_gap_ms": 37.163,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 47,
+      "index": 49,
+      "central_report": 4485124,
+      "host_visible_advancing_gap_ms": 39.329,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 49,
+      "index": 51,
+      "central_report": 4485164,
+      "host_visible_advancing_gap_ms": 49.131,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 51,
+      "index": 52,
+      "central_report": 4485204,
+      "host_visible_advancing_gap_ms": 32.033,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 52,
+      "index": 54,
+      "central_report": 4485244,
+      "host_visible_advancing_gap_ms": 54.332,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 54,
+      "index": 56,
+      "central_report": 4485284,
+      "host_visible_advancing_gap_ms": 34.954,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 56,
+      "index": 58,
+      "central_report": 4485324,
+      "host_visible_advancing_gap_ms": 71.278,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 58,
+      "index": 59,
+      "central_report": 4485364,
+      "host_visible_advancing_gap_ms": 1.789,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 59,
+      "index": 61,
+      "central_report": 4485406,
+      "host_visible_advancing_gap_ms": 36.942,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 61,
+      "index": 63,
+      "central_report": 4485448,
+      "host_visible_advancing_gap_ms": 44.59,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 63,
+      "index": 64,
+      "central_report": 4485488,
+      "host_visible_advancing_gap_ms": 35.01,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 64,
+      "index": 66,
+      "central_report": 4485528,
+      "host_visible_advancing_gap_ms": 44.799,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 66,
+      "index": 68,
+      "central_report": 4485568,
+      "host_visible_advancing_gap_ms": 37.347,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 68,
+      "index": 70,
+      "central_report": 4485609,
+      "host_visible_advancing_gap_ms": 49.084,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 70,
+      "index": 71,
+      "central_report": 4485649,
+      "host_visible_advancing_gap_ms": 28.678,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 71,
+      "index": 73,
+      "central_report": 4485689,
+      "host_visible_advancing_gap_ms": 44.174,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 73,
+      "index": 75,
+      "central_report": 4485729,
+      "host_visible_advancing_gap_ms": 36.159,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 75,
+      "index": 77,
+      "central_report": 4485769,
+      "host_visible_advancing_gap_ms": 38.975,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 77,
+      "index": 78,
+      "central_report": 4485811,
+      "host_visible_advancing_gap_ms": 42.046,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 78,
+      "index": 80,
+      "central_report": 4485851,
+      "host_visible_advancing_gap_ms": 43.904,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 80,
+      "index": 82,
+      "central_report": 4485891,
+      "host_visible_advancing_gap_ms": 55.539,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 82,
+      "index": 84,
+      "central_report": 4485931,
+      "host_visible_advancing_gap_ms": 20.445,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 84,
+      "index": 85,
+      "central_report": 4485971,
+      "host_visible_advancing_gap_ms": 38.798,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 85,
+      "index": 87,
+      "central_report": 4486012,
+      "host_visible_advancing_gap_ms": 44.882,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 87,
+      "index": 89,
+      "central_report": 4486053,
+      "host_visible_advancing_gap_ms": 35.291,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+      "previous_index": 89,
+      "index": 91,
+      "central_report": 4486093,
+      "host_visible_advancing_gap_ms": 41.071,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 102,
+      "index": 104,
+      "central_report": 4539946,
+      "host_visible_advancing_gap_ms": 49.68,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 104,
+      "index": 105,
+      "central_report": 4539986,
+      "host_visible_advancing_gap_ms": 23.242,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 105,
+      "index": 107,
+      "central_report": 4540030,
+      "host_visible_advancing_gap_ms": 44.177,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 107,
+      "index": 109,
+      "central_report": 4540071,
+      "host_visible_advancing_gap_ms": 42.268,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 109,
+      "index": 111,
+      "central_report": 4540111,
+      "host_visible_advancing_gap_ms": 45.777,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 111,
+      "index": 112,
+      "central_report": 4540151,
+      "host_visible_advancing_gap_ms": 30.406,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 112,
+      "index": 114,
+      "central_report": 4540191,
+      "host_visible_advancing_gap_ms": 43.29,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 114,
+      "index": 116,
+      "central_report": 4540233,
+      "host_visible_advancing_gap_ms": 41.65,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 116,
+      "index": 118,
+      "central_report": 4540274,
+      "host_visible_advancing_gap_ms": 38.102,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 118,
+      "index": 120,
+      "central_report": 4540314,
+      "host_visible_advancing_gap_ms": 41.281,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 120,
+      "index": 121,
+      "central_report": 4540354,
+      "host_visible_advancing_gap_ms": 39.726,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 121,
+      "index": 124,
+      "central_report": 4540394,
+      "host_visible_advancing_gap_ms": 87.039,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 124,
+      "index": 125,
+      "central_report": 4540435,
+      "host_visible_advancing_gap_ms": 1.89,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 125,
+      "index": 127,
+      "central_report": 4540476,
+      "host_visible_advancing_gap_ms": 32.778,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 127,
+      "index": 128,
+      "central_report": 4540516,
+      "host_visible_advancing_gap_ms": 45.841,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 128,
+      "index": 130,
+      "central_report": 4540556,
+      "host_visible_advancing_gap_ms": 36.793,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 130,
+      "index": 132,
+      "central_report": 4540596,
+      "host_visible_advancing_gap_ms": 33.744,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 132,
+      "index": 134,
+      "central_report": 4540638,
+      "host_visible_advancing_gap_ms": 39.982,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 134,
+      "index": 135,
+      "central_report": 4540678,
+      "host_visible_advancing_gap_ms": 48.673,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 135,
+      "index": 137,
+      "central_report": 4540718,
+      "host_visible_advancing_gap_ms": 34.612,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 137,
+      "index": 139,
+      "central_report": 4540758,
+      "host_visible_advancing_gap_ms": 36.022,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 139,
+      "index": 140,
+      "central_report": 4540798,
+      "host_visible_advancing_gap_ms": 41.255,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 140,
+      "index": 142,
+      "central_report": 4540838,
+      "host_visible_advancing_gap_ms": 42.232,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 142,
+      "index": 144,
+      "central_report": 4540879,
+      "host_visible_advancing_gap_ms": 37.706,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 144,
+      "index": 146,
+      "central_report": 4540920,
+      "host_visible_advancing_gap_ms": 45.85,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 146,
+      "index": 148,
+      "central_report": 4540960,
+      "host_visible_advancing_gap_ms": 34.397,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 148,
+      "index": 149,
+      "central_report": 4541000,
+      "host_visible_advancing_gap_ms": 42.455,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 149,
+      "index": 151,
+      "central_report": 4541040,
+      "host_visible_advancing_gap_ms": 37.362,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 151,
+      "index": 153,
+      "central_report": 4541081,
+      "host_visible_advancing_gap_ms": 46.451,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 153,
+      "index": 154,
+      "central_report": 4541121,
+      "host_visible_advancing_gap_ms": 31.945,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 154,
+      "index": 156,
+      "central_report": 4541161,
+      "host_visible_advancing_gap_ms": 44.56,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 156,
+      "index": 158,
+      "central_report": 4541201,
+      "host_visible_advancing_gap_ms": 35.909,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 158,
+      "index": 160,
+      "central_report": 4541241,
+      "host_visible_advancing_gap_ms": 39.599,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 160,
+      "index": 162,
+      "central_report": 4541281,
+      "host_visible_advancing_gap_ms": 43.542,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 162,
+      "index": 163,
+      "central_report": 4541321,
+      "host_visible_advancing_gap_ms": 36.596,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 163,
+      "index": 165,
+      "central_report": 4541361,
+      "host_visible_advancing_gap_ms": 41.773,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 165,
+      "index": 167,
+      "central_report": 4541401,
+      "host_visible_advancing_gap_ms": 44.669,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 167,
+      "index": 169,
+      "central_report": 4541442,
+      "host_visible_advancing_gap_ms": 36.045,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 169,
+      "index": 170,
+      "central_report": 4541482,
+      "host_visible_advancing_gap_ms": 37.575,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 170,
+      "index": 172,
+      "central_report": 4541522,
+      "host_visible_advancing_gap_ms": 37.982,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 172,
+      "index": 174,
+      "central_report": 4541562,
+      "host_visible_advancing_gap_ms": 42.554,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 174,
+      "index": 176,
+      "central_report": 4541604,
+      "host_visible_advancing_gap_ms": 40.758,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 176,
+      "index": 177,
+      "central_report": 4541645,
+      "host_visible_advancing_gap_ms": 46.986,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 177,
+      "index": 179,
+      "central_report": 4541686,
+      "host_visible_advancing_gap_ms": 32.38,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 179,
+      "index": 181,
+      "central_report": 4541726,
+      "host_visible_advancing_gap_ms": 44.448,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 181,
+      "index": 183,
+      "central_report": 4541766,
+      "host_visible_advancing_gap_ms": 38.824,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    },
+    {
+      "session": "9bc63f005bca490ea621daeb78b3f657",
+      "previous_index": 183,
+      "index": 184,
+      "central_report": 4541808,
+      "host_visible_advancing_gap_ms": 38.932,
+      "scope": "NIC-visible progression only; never exact application health_received/deadline"
+    }
+  ],
+  "central_report_snapshot_links": [
+    {
+      "packet_index": 1,
+      "report": 4410244,
+      "authority": "STOPPED",
+      "nearest_snapshot_tick": 4410192,
+      "snapshot_minus_report_ms": -52
+    },
+    {
+      "packet_index": 3,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    },
+    {
+      "packet_index": 5,
+      "report": 4484145,
+      "authority": "AUTHORIZED",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": 93
+    },
+    {
+      "packet_index": 7,
+      "report": 4484166,
+      "authority": "ACCEPTED",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": 72
+    },
+    {
+      "packet_index": 8,
+      "report": 4484191,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": 47
+    },
+    {
+      "packet_index": 10,
+      "report": 4484235,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": 3
+    },
+    {
+      "packet_index": 12,
+      "report": 4484276,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": -38
+    },
+    {
+      "packet_index": 14,
+      "report": 4484316,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": -78
+    },
+    {
+      "packet_index": 16,
+      "report": 4484356,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484238,
+      "snapshot_minus_report_ms": -118
+    },
+    {
+      "packet_index": 17,
+      "report": 4484396,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": 142
+    },
+    {
+      "packet_index": 19,
+      "report": 4484437,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": 101
+    },
+    {
+      "packet_index": 21,
+      "report": 4484478,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": 60
+    },
+    {
+      "packet_index": 23,
+      "report": 4484518,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": 20
+    },
+    {
+      "packet_index": 24,
+      "report": 4484558,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": -20
+    },
+    {
+      "packet_index": 26,
+      "report": 4484598,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": -60
+    },
+    {
+      "packet_index": 28,
+      "report": 4484640,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": -102
+    },
+    {
+      "packet_index": 30,
+      "report": 4484680,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484538,
+      "snapshot_minus_report_ms": -142
+    },
+    {
+      "packet_index": 31,
+      "report": 4484720,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": 121
+    },
+    {
+      "packet_index": 33,
+      "report": 4484760,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": 81
+    },
+    {
+      "packet_index": 35,
+      "report": 4484800,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": 41
+    },
+    {
+      "packet_index": 37,
+      "report": 4484844,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": -3
+    },
+    {
+      "packet_index": 38,
+      "report": 4484884,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": -43
+    },
+    {
+      "packet_index": 40,
+      "report": 4484924,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": -83
+    },
+    {
+      "packet_index": 42,
+      "report": 4484964,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4484841,
+      "snapshot_minus_report_ms": -123
+    },
+    {
+      "packet_index": 44,
+      "report": 4485004,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": 135
+    },
+    {
+      "packet_index": 45,
+      "report": 4485044,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": 95
+    },
+    {
+      "packet_index": 47,
+      "report": 4485084,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": 55
+    },
+    {
+      "packet_index": 49,
+      "report": 4485124,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": 15
+    },
+    {
+      "packet_index": 51,
+      "report": 4485164,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": -25
+    },
+    {
+      "packet_index": 52,
+      "report": 4485204,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": -65
+    },
+    {
+      "packet_index": 54,
+      "report": 4485244,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": -105
+    },
+    {
+      "packet_index": 56,
+      "report": 4485284,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485139,
+      "snapshot_minus_report_ms": -145
+    },
+    {
+      "packet_index": 58,
+      "report": 4485324,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": 115
+    },
+    {
+      "packet_index": 59,
+      "report": 4485364,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": 75
+    },
+    {
+      "packet_index": 61,
+      "report": 4485406,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": 33
+    },
+    {
+      "packet_index": 63,
+      "report": 4485448,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": -9
+    },
+    {
+      "packet_index": 64,
+      "report": 4485488,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": -49
+    },
+    {
+      "packet_index": 66,
+      "report": 4485528,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": -89
+    },
+    {
+      "packet_index": 68,
+      "report": 4485568,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485439,
+      "snapshot_minus_report_ms": -129
+    },
+    {
+      "packet_index": 70,
+      "report": 4485609,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": 129
+    },
+    {
+      "packet_index": 71,
+      "report": 4485649,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": 89
+    },
+    {
+      "packet_index": 73,
+      "report": 4485689,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": 49
+    },
+    {
+      "packet_index": 75,
+      "report": 4485729,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": 9
+    },
+    {
+      "packet_index": 77,
+      "report": 4485769,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": -31
+    },
+    {
+      "packet_index": 78,
+      "report": 4485811,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": -73
+    },
+    {
+      "packet_index": 80,
+      "report": 4485851,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4485738,
+      "snapshot_minus_report_ms": -113
+    },
+    {
+      "packet_index": 82,
+      "report": 4485891,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": 151
+    },
+    {
+      "packet_index": 84,
+      "report": 4485931,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": 111
+    },
+    {
+      "packet_index": 85,
+      "report": 4485971,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": 71
+    },
+    {
+      "packet_index": 87,
+      "report": 4486012,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": 30
+    },
+    {
+      "packet_index": 89,
+      "report": 4486053,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": -11
+    },
+    {
+      "packet_index": 91,
+      "report": 4486093,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": -51
+    },
+    {
+      "packet_index": 92,
+      "report": 4486110,
+      "authority": "COMPLETED",
+      "nearest_snapshot_tick": 4486042,
+      "snapshot_minus_report_ms": -68
+    },
+    {
+      "packet_index": 94,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    },
+    {
+      "packet_index": 96,
+      "report": 4498753,
+      "authority": "STOPPED",
+      "nearest_snapshot_tick": 4498799,
+      "snapshot_minus_report_ms": 46
+    },
+    {
+      "packet_index": 98,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    },
+    {
+      "packet_index": 100,
+      "report": 4539887,
+      "authority": "AUTHORIZED",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": 69
+    },
+    {
+      "packet_index": 102,
+      "report": 4539911,
+      "authority": "ACCEPTED",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": 45
+    },
+    {
+      "packet_index": 104,
+      "report": 4539946,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": 10
+    },
+    {
+      "packet_index": 105,
+      "report": 4539986,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": -30
+    },
+    {
+      "packet_index": 107,
+      "report": 4540030,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": -74
+    },
+    {
+      "packet_index": 109,
+      "report": 4540071,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4539956,
+      "snapshot_minus_report_ms": -115
+    },
+    {
+      "packet_index": 111,
+      "report": 4540111,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": 147
+    },
+    {
+      "packet_index": 112,
+      "report": 4540151,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": 107
+    },
+    {
+      "packet_index": 114,
+      "report": 4540191,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": 67
+    },
+    {
+      "packet_index": 116,
+      "report": 4540233,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": 25
+    },
+    {
+      "packet_index": 118,
+      "report": 4540274,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": -16
+    },
+    {
+      "packet_index": 120,
+      "report": 4540314,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": -56
+    },
+    {
+      "packet_index": 121,
+      "report": 4540354,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": -96
+    },
+    {
+      "packet_index": 124,
+      "report": 4540394,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540258,
+      "snapshot_minus_report_ms": -136
+    },
+    {
+      "packet_index": 125,
+      "report": 4540435,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": 120
+    },
+    {
+      "packet_index": 127,
+      "report": 4540476,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": 79
+    },
+    {
+      "packet_index": 128,
+      "report": 4540516,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": 39
+    },
+    {
+      "packet_index": 130,
+      "report": 4540556,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": -1
+    },
+    {
+      "packet_index": 132,
+      "report": 4540596,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": -41
+    },
+    {
+      "packet_index": 134,
+      "report": 4540638,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": -83
+    },
+    {
+      "packet_index": 135,
+      "report": 4540678,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540555,
+      "snapshot_minus_report_ms": -123
+    },
+    {
+      "packet_index": 137,
+      "report": 4540718,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": 138
+    },
+    {
+      "packet_index": 139,
+      "report": 4540758,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": 98
+    },
+    {
+      "packet_index": 140,
+      "report": 4540798,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": 58
+    },
+    {
+      "packet_index": 142,
+      "report": 4540838,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": 18
+    },
+    {
+      "packet_index": 144,
+      "report": 4540879,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": -23
+    },
+    {
+      "packet_index": 146,
+      "report": 4540920,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": -64
+    },
+    {
+      "packet_index": 148,
+      "report": 4540960,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": -104
+    },
+    {
+      "packet_index": 149,
+      "report": 4541000,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4540856,
+      "snapshot_minus_report_ms": -144
+    },
+    {
+      "packet_index": 151,
+      "report": 4541040,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": 117
+    },
+    {
+      "packet_index": 153,
+      "report": 4541081,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": 76
+    },
+    {
+      "packet_index": 154,
+      "report": 4541121,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": 36
+    },
+    {
+      "packet_index": 156,
+      "report": 4541161,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": -4
+    },
+    {
+      "packet_index": 158,
+      "report": 4541201,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": -44
+    },
+    {
+      "packet_index": 160,
+      "report": 4541241,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": -84
+    },
+    {
+      "packet_index": 162,
+      "report": 4541281,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541157,
+      "snapshot_minus_report_ms": -124
+    },
+    {
+      "packet_index": 163,
+      "report": 4541321,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": 133
+    },
+    {
+      "packet_index": 165,
+      "report": 4541361,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": 93
+    },
+    {
+      "packet_index": 167,
+      "report": 4541401,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": 53
+    },
+    {
+      "packet_index": 169,
+      "report": 4541442,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": 12
+    },
+    {
+      "packet_index": 170,
+      "report": 4541482,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": -28
+    },
+    {
+      "packet_index": 172,
+      "report": 4541522,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": -68
+    },
+    {
+      "packet_index": 174,
+      "report": 4541562,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": -108
+    },
+    {
+      "packet_index": 176,
+      "report": 4541604,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541454,
+      "snapshot_minus_report_ms": -150
+    },
+    {
+      "packet_index": 177,
+      "report": 4541645,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": 109
+    },
+    {
+      "packet_index": 179,
+      "report": 4541686,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": 68
+    },
+    {
+      "packet_index": 181,
+      "report": 4541726,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": 28
+    },
+    {
+      "packet_index": 183,
+      "report": 4541766,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": -12
+    },
+    {
+      "packet_index": 184,
+      "report": 4541808,
+      "authority": "CONTINUING",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": -54
+    },
+    {
+      "packet_index": 187,
+      "report": 4541867,
+      "authority": "COMPLETED",
+      "nearest_snapshot_tick": 4541754,
+      "snapshot_minus_report_ms": -113
+    },
+    {
+      "packet_index": 188,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    },
+    {
+      "packet_index": 190,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    },
+    {
+      "packet_index": 192,
+      "report": 4558769,
+      "authority": "STOPPED",
+      "nearest_snapshot_tick": 4558693,
+      "snapshot_minus_report_ms": -76
+    },
+    {
+      "packet_index": 194,
+      "report": 0,
+      "authority": "REJECTED",
+      "nearest_snapshot_tick": 4397219,
+      "snapshot_minus_report_ms": 4397219
+    }
+  ],
+  "event_inventory": {
+    "STARTUP": 1,
+    "READY": 1,
+    "confirmations": [
+      {
+        "at_utc": "2026-12-16T16:22:00.664819+00:00",
+        "at_monotonic_s": 28767.75360357,
+        "event": "CONFIRM_RESULT",
+        "offline": false,
+        "state": "DEVICE_OUTPUT",
+        "error": "",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "66e279720e80ddbe66e279720e80ddbf",
+          "epoch": "309689f161bd1550",
+          "elapsed": 22,
+          "report": 4484166
+        }
+      },
+      {
+        "at_utc": "2026-12-16T16:22:55.911299+00:00",
+        "at_monotonic_s": 28823.000084239,
+        "event": "CONFIRM_RESULT",
+        "offline": false,
+        "state": "DEVICE_OUTPUT",
+        "error": "",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "9bc63f005bca490ea621daeb78b3f657",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "66e279720e80ddbe66e279720e80ddc0",
+          "epoch": "309689f161bd1551",
+          "elapsed": 24,
+          "report": 4539911
+        }
+      }
+    ],
+    "terminals": [
+      {
+        "at_utc": "2026-12-16T16:22:02.592050+00:00",
+        "at_monotonic_s": 28769.680826134,
+        "event": "TERMINAL",
+        "state": "COMPLETED",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3ff2a87923e84e5e883ea7c20e03a01d",
+          "request": 38,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "309689f161bd1551",
+          "elapsed": 0,
+          "report": 4486110
+        },
+        "instruction": "Fresh speech+confirmation; /resume only after safe review for revoke/fault/uncertainty; no board fault cleared"
+      },
+      {
+        "at_utc": "2026-12-16T16:22:57.858897+00:00",
+        "at_monotonic_s": 28824.947678183,
+        "event": "TERMINAL",
+        "state": "COMPLETED",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "9bc63f005bca490ea621daeb78b3f657",
+          "request": 38,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "309689f161bd1552",
+          "elapsed": 0,
+          "report": 4541867
+        },
+        "instruction": "Fresh speech+confirmation; /resume only after safe review for revoke/fault/uncertainty; no board fault cleared"
+      }
+    ],
+    "right_gate": {
+      "host_utc": "2026-12-16T16:22:22.290389+00:00",
+      "monotonic_s": 28789.379156401,
+      "tick": 4505621,
+      "scope": "Left COMPLETED/explicit PAUSED/current off-settled gate PASS; manual resume required"
+    }
+  },
+  "acceptance": "Review raw hashes, actual central COMPLETED twice, exact2 generations/targets/encoder signs and physical observations/tail. Successful scoped Left/Right evidence needs no further general diagnostic campaign. Original ABORT, if any, remains ABORT."
+}

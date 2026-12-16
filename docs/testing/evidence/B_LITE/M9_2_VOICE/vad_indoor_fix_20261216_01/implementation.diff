@@ -1,0 +1,549 @@
+--- a/tools/voice/voice_control/interactive_audio.py
++++ b/tools/voice/voice_control/interactive_audio.py
+@@ -90,6 +90,7 @@
+     DC_LIMIT_PCM = .01 * 32768
+     DC_RANGE_PCM = .008 * 32768
+     SATURATION_PCM = 32760
++    CALIBRATION_LIMIT_RATIO = 2.5  # Default ceiling.020; reject, never clamp.
+ 
+     def __init__(self, threshold=.008, endpoint=.20, clip_cap=2., minimum_voiced=3):
+         if not math.isfinite(threshold) or not .001 <= threshold <= .1:
+@@ -134,7 +135,8 @@
+             saturated_samples=self.saturated_samples,warm_first20=self.warm_first,
+             last_stability_window=list(self.warm_window),
+             calibration=self.calibration_stats,noise_floor=self.noise_floor,
+-            required_threshold=required,rejection_threshold=self.base*2,
++            required_threshold=required,rejection_threshold=self.base*self.CALIBRATION_LIMIT_RATIO,
++            calibration_peak_limit=required,
+             base_threshold=self.base,selected_threshold=self.threshold)
+ 
+     def reject_startup(self,reason):
+@@ -185,9 +187,9 @@
+                 self.noise_floor=sorted(self.calibration)[len(self.calibration)//2]
+                 if len(self.calibration)==self.CALIBRATION_FRAMES:
+                     required=max(self.base,self.noise_floor*2.5)
+-                    if required>self.base*2:
++                    if required>self.base*self.CALIBRATION_LIMIT_RATIO:
+                         self.reject_startup('VAD calibration too noisy; lower input gain/quieter room; no READY')
+-                    if any(value>=self.base for value in self.calibration):
++                    if any(value>=required for value in self.calibration):
+                         self.reject_startup('VAD calibration not quiet (speech/transient); keep quiet; no READY')
+                     self.threshold=required;self.calibrated=True;self.startup_phase='READY'
+         if not self.calibrated and self.startup_frames>=self.STARTUP_MAX_FRAMES:
+--- a/tools/voice/tests/test_vad_startup.py
++++ b/tools/voice/tests/test_vad_startup.py
+@@ -91,7 +91,7 @@
+         s=Segmenter();feed(s,[SILENCE]*50)
+         with self.assertRaisesRegex(AudioError,'calibration too noisy'):feed(s,[VOICED]*20,50)
+         self.assertFalse(s.calibrated);self.assertGreater(s.startup_diagnostics()['required_threshold'],.016)
+-        self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.016)
++        self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.020)
+     def test_brief_speech_during_calibration_cannot_hide_in_quiet_median(self):
+         s=Segmenter();feed(s,[SILENCE]*50)
+         with self.assertRaisesRegex(AudioError,'not quiet'):feed(s,[SILENCE]*16+[VOICED]*4,50)
+@@ -184,7 +184,7 @@
+     def test_noise_rejection_and_short_STOP_after_reacquisition_unchanged(self):
+         s=Segmenter();feed(s,[SILENCE]*50+[SATURATED]+[SILENCE]*10)
+         with self.assertRaisesRegex(AudioError,'calibration too noisy'):feed(s,[VOICED]*20,61)
+-        self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.016)
++        self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.020)
+         s=Segmenter();feed(s,[SILENCE]*50+[SATURATED]+[SILENCE]*30)
+         self.assertTrue(s.calibrated);count=s.startup_frames
+         clips=feed(s,[VOICED]*4+[SILENCE]*10,81)
+--- a/tools/voice/tests/test_vad_indoor.py
++++ b/tools/voice/tests/test_vad_indoor.py
+@@ -0,0 +1,82 @@
++"""Actual indoor PCM/statistics regressions; no mic, ASR process, UDP or boards."""
++from pathlib import Path
++import hashlib,json,unittest,wave
++from voice_control.interactive_audio import Segmenter
++from voice_control.audio import AudioError
++
++FIX=Path(__file__).parent/'fixtures/vad_startup'
++def pcm_frames():
++    with wave.open(str(FIX/'indoor44s.wav'),'rb') as w:
++        assert (w.getnchannels(),w.getsampwidth(),w.getframerate())==(1,2,16000)
++        b=w.readframes(w.getnframes())
++    return [b[i:i+640] for i in range(0,len(b),640)]
++def row(i,rms):return dict(ended_monotonic_s=i*.02,dc_pcm=0.,rms_pcm=rms*32768,saturated_samples=0)
++def warm(s):
++    for i in range(1,51):s._startup_frame(row(i,0.))
++def previous_calibration(s):
++    # Only actual calibration statistics retained. This warm prefix is synthetic.
++    warm(s)
++    stats=json.loads((FIX/'indoor_previous_stats.json').read_text())
++    for i,r in enumerate(stats['calibration'],51):s._startup_frame({**r,'ended_monotonic_s':i*.02})
++def replay(threshold=None):
++    s=Segmenter();clips=[];ready=None
++    for i,b in enumerate(pcm_frames(),1):
++        c=s.feed(b,i*.02)
++        if s.calibrated and ready is None:
++            ready=s.startup_frames
++            if threshold is not None:s.threshold=threshold # sensitivity only, not startup-policy replay
++        if c:clips.append(c)
++    return s,clips,ready
++
++class IndoorTests(unittest.TestCase):
++    def test_original_PCM_identity_gain_and_startup_are_not_failure_reproduction(self):
++        self.assertEqual(hashlib.sha256((FIX/'indoor44s.wav').read_bytes()).hexdigest(),'c7225a92de0a1928b2fbb9fd9805f69554277f33d7a7fea9e2ec0e7106fbbb6a')
++        s,clips,ready=replay();self.assertEqual(ready,84);self.assertEqual(s.threshold,.008)
++        self.assertGreater(s.saturated_samples,0);self.assertEqual(s.reacquisitions,0)
++        self.assertEqual(len(clips),8)
++    def test_all_four_direction_and_three_STOP_slots_segmented_at_default(self):
++        s,clips,ready=replay()
++        for start in (12,16,20,24,28,32,36):
++            self.assertTrue(any(c['ended']>start and c['started']<start+4 for c in clips),start)
++        for start in (12,16,20,24):
++            self.assertEqual(sum(c['complete'] and start<c['started']<start+4 for c in clips),1)
++        short=[c for c in clips if 32<c['started']<36]
++        self.assertEqual(len(short),1);self.assertTrue(short[0]['complete']);self.assertEqual(short[0]['voiced_frames'],13)
++        self.assertFalse(any(c['started']<12 and c['ended']>4 for c in clips))
++        self.assertFalse(any(c['ended']>40 for c in clips))
++        # Retain the actual pre-STOP cap and tail; never label all clips complete.
++        self.assertEqual(sum(not c['complete'] for c in clips),2)
++    def test_previous_room_statistics_admitted_without_startup_audio_leak_or_deadline_extension(self):
++        s=Segmenter();previous_calibration(s)
++        self.assertTrue(s.calibrated);self.assertEqual(s.startup_frames,70)
++        self.assertAlmostEqual(s.threshold,.01851201670176945)
++        self.assertEqual(s.startup_deadline,2.4);self.assertEqual(s.sequence,0)
++        self.assertFalse(s.frames);self.assertFalse(s.pre)
++    def test_short_natural_STOP_and_all_slots_survive_previous_noise_threshold_and_ceiling(self):
++        for threshold in (.01851201670176945,.020):
++            s,clips,ready=replay(threshold);self.assertEqual(len(clips),7)
++            for start in (12,16,20,24,28,32,36):
++                matches=[c for c in clips if start<c['started']<start+4]
++                self.assertEqual(len(matches),1,(threshold,start))
++                self.assertTrue(matches[0]['complete']);self.assertGreaterEqual(matches[0]['voiced_frames'],3)
++            short=next(c for c in clips if 32<c['started']<36)
++            self.assertAlmostEqual(short['started'],34.44);self.assertAlmostEqual(short['ended'],34.92)
++    def test_noise_ceiling_has_no_clamping_and_failure_stays_latched(self):
++        s=Segmenter();warm(s)
++        with self.assertRaisesRegex(AudioError,'too noisy'):
++            for i in range(51,71):s._startup_frame(row(i,.0081))
++        self.assertFalse(s.calibrated);self.assertEqual(s.startup_diagnostics()['rejection_threshold'],.020)
++        with self.assertRaises(AudioError):s.feed(bytes(640),1.42)
++    def test_peak_at_selected_onset_still_rejects_speech_or_transient(self):
++        s=Segmenter();warm(s)
++        with self.assertRaisesRegex(AudioError,'not quiet'):
++            for i in range(51,71):s._startup_frame(row(i,.010 if i==70 else .004))
++        self.assertFalse(s.calibrated);self.assertEqual(s.sequence,0)
++    def test_ceiling_boundary_admitted_but_above_it_rejected(self):
++        for floor,accepted in ((.008,True),(.00800001,False)):
++            s=Segmenter();warm(s)
++            try:
++                for i in range(51,71):s._startup_frame(row(i,floor))
++            except AudioError:self.assertFalse(accepted)
++            self.assertEqual(s.calibrated,accepted)
++if __name__=='__main__':unittest.main(verbosity=2)
+--- a/tools/voice/tests/fixtures/vad_startup/indoor44s.json
++++ b/tools/voice/tests/fixtures/vad_startup/indoor44s.json
+@@ -0,0 +1,18 @@
++{
++  "source": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_review_20261216_01/measurement_once/measurement.wav",
++  "sha256": "c7225a92de0a1928b2fbb9fd9805f69554277f33d7a7fea9e2ec0e7106fbbb6a",
++  "scope": "One actual44s PCM; gain0.19 before/after; cue windows not exact word boundaries",
++  "speech_cues_s": [
++    12,
++    16,
++    20,
++    24
++  ],
++  "STOP_cues_s": [
++    28,
++    32,
++    36
++  ],
++  "short_STOP_cue_s": 32,
++  "previous_stats_scope": "Prior failed calibration statistics only; test prefix is synthetic, NOT PCM replay"
++}
+--- a/tools/voice/tests/fixtures/vad_startup/indoor_previous_stats.json
++++ b/tools/voice/tests/fixtures/vad_startup/indoor_previous_stats.json
+@@ -0,0 +1,333 @@
++{
++  "phase": "FAILED",
++  "reason": "VAD calibration too noisy; lower input gain/quieter room; no READY",
++  "frame_ms": 20,
++  "warmup_frames": 69,
++  "startup_frames": 89,
++  "startup_max_frames": 120,
++  "startup_deadline_monotonic_s": 9342.516692576999,
++  "reacquisitions": 0,
++  "discarded_calibration_frames": 0,
++  "last_reacquisition": null,
++  "warm_min_frames": 50,
++  "warm_max_frames": 100,
++  "stable_frames": 10,
++  "dc_limit_pcm": 327.68,
++  "dc_range_limit_pcm": 262.144,
++  "saturation_pcm": 32760,
++  "warmup_ended_monotonic_s": 9341.496692576999,
++  "max_abs_dc_pcm": 32195.66875,
++  "max_rms_pcm": 16122.610681338847,
++  "saturated_samples": 386,
++  "warm_first20": [
++    {
++      "ended_monotonic_s": 9340.136692577,
++      "dc_pcm": -17162.878125,
++      "rms_pcm": 16122.610681338847,
++      "saturated_samples": 141
++    },
++    {
++      "ended_monotonic_s": 9340.156692577,
++      "dc_pcm": -32195.66875,
++      "rms_pcm": 1229.712665736772,
++      "saturated_samples": 245
++    },
++    {
++      "ended_monotonic_s": 9340.176692576999,
++      "dc_pcm": -17686.325,
++      "rms_pcm": 6152.440996313984,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.196692577,
++      "dc_pcm": 1586.628125,
++      "rms_pcm": 4239.684852950038,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.216692577,
++      "dc_pcm": 11281.828125,
++      "rms_pcm": 1514.1285649124993,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.236692577,
++      "dc_pcm": 13691.196875,
++      "rms_pcm": 383.87102569122663,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.256692576999,
++      "dc_pcm": 14487.0,
++      "rms_pcm": 120.88871432023751,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.276692577,
++      "dc_pcm": 14356.015625,
++      "rms_pcm": 125.39613383537538,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.296692577,
++      "dc_pcm": 13642.0375,
++      "rms_pcm": 468.0848065188081,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.316692577,
++      "dc_pcm": 11936.340625,
++      "rms_pcm": 508.64914194325485,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.336692576999,
++      "dc_pcm": 10224.815625,
++      "rms_pcm": 466.9393768262208,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.356692577,
++      "dc_pcm": 8756.5125,
++      "rms_pcm": 385.17205550734076,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.376692577,
++      "dc_pcm": 7522.953125,
++      "rms_pcm": 325.251836547827,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.396692577,
++      "dc_pcm": 6371.40625,
++      "rms_pcm": 312.6590854444142,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.416692576999,
++      "dc_pcm": 5480.178125,
++      "rms_pcm": 298.54859762940504,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.436692577,
++      "dc_pcm": 4731.515625,
++      "rms_pcm": 220.508304278681,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.456692577,
++      "dc_pcm": 3992.521875,
++      "rms_pcm": 271.2859299180191,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.476692577,
++      "dc_pcm": 3439.48125,
++      "rms_pcm": 255.0471763192792,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.496692576999,
++      "dc_pcm": 3012.8375,
++      "rms_pcm": 195.42522187207567,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9340.516692576999,
++      "dc_pcm": 2503.178125,
++      "rms_pcm": 232.1251605201047,
++      "saturated_samples": 0
++    }
++  ],
++  "last_stability_window": [
++    {
++      "ended_monotonic_s": 9341.716692577,
++      "dc_pcm": -82.05,
++      "rms_pcm": 206.54021400201947,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.736692577,
++      "dc_pcm": -38.925,
++      "rms_pcm": 151.73919030692105,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.756692576999,
++      "dc_pcm": 8.909375,
++      "rms_pcm": 478.5697584073918,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.776692577,
++      "dc_pcm": -11.834375,
++      "rms_pcm": 383.2401263481675,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.796692577,
++      "dc_pcm": -89.403125,
++      "rms_pcm": 262.878506852946,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.816692577,
++      "dc_pcm": -43.7625,
++      "rms_pcm": 337.77400890795315,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.836692576999,
++      "dc_pcm": -8.959375,
++      "rms_pcm": 246.0674353192827,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.856692577,
++      "dc_pcm": -48.784375,
++      "rms_pcm": 239.30649882704685,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.876692577,
++      "dc_pcm": -122.74375,
++      "rms_pcm": 369.30622873969713,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.896692577,
++      "dc_pcm": -9.29375,
++      "rms_pcm": 253.57150364529824,
++      "saturated_samples": 0
++    }
++  ],
++  "calibration": [
++    {
++      "ended_monotonic_s": 9341.516692576999,
++      "dc_pcm": -127.7625,
++      "rms_pcm": 161.8715342293079,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.536692577,
++      "dc_pcm": -81.340625,
++      "rms_pcm": 226.1184968099898,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.556692577,
++      "dc_pcm": -173.7625,
++      "rms_pcm": 154.88816479560342,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.576692576999,
++      "dc_pcm": -131.975,
++      "rms_pcm": 242.64070531343253,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.596692576999,
++      "dc_pcm": -38.015625,
++      "rms_pcm": 162.61433402643007,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.616692577,
++      "dc_pcm": -150.50625,
++      "rms_pcm": 126.84306232875923,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.636692577,
++      "dc_pcm": -99.075,
++      "rms_pcm": 281.78776477164513,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.656692577,
++      "dc_pcm": -28.034375,
++      "rms_pcm": 156.1281787293997,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.676692576999,
++      "dc_pcm": -111.215625,
++      "rms_pcm": 210.8187767511693,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.696692577,
++      "dc_pcm": -3.55625,
++      "rms_pcm": 281.55447401158006,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.716692577,
++      "dc_pcm": -82.05,
++      "rms_pcm": 206.54021400201947,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.736692577,
++      "dc_pcm": -38.925,
++      "rms_pcm": 151.73919030692105,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.756692576999,
++      "dc_pcm": 8.909375,
++      "rms_pcm": 478.5697584073918,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.776692577,
++      "dc_pcm": -11.834375,
++      "rms_pcm": 383.2401263481675,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.796692577,
++      "dc_pcm": -89.403125,
++      "rms_pcm": 262.878506852946,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.816692577,
++      "dc_pcm": -43.7625,
++      "rms_pcm": 337.77400890795315,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.836692576999,
++      "dc_pcm": -8.959375,
++      "rms_pcm": 246.0674353192827,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.856692577,
++      "dc_pcm": -48.784375,
++      "rms_pcm": 239.30649882704685,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.876692577,
++      "dc_pcm": -122.74375,
++      "rms_pcm": 369.30622873969713,
++      "saturated_samples": 0
++    },
++    {
++      "ended_monotonic_s": 9341.896692577,
++      "dc_pcm": -9.29375,
++      "rms_pcm": 253.57150364529824,
++      "saturated_samples": 0
++    }
++  ],
++  "noise_floor": 0.00740480668070778,
++  "required_threshold": 0.01851201670176945,
++  "rejection_threshold": 0.016,
++  "base_threshold": 0.008,
++  "selected_threshold": 0.008
++}
+--- a/tools/voice/docs/MIC_RUNTIME.md
++++ b/tools/voice/docs/MIC_RUNTIME.md
+@@ -1,3 +1,20 @@
++**16December indoor calibration correction — software/retained-PCM verified, not live hardware accepted.**
++Actual44s PCM at measured gain0.19 reaches READY84 frames under old and new policy.
++Current fix separately admits prior failed ordinary-background calibration statistics:
++retain required=max(base,2.5*upper_median), reject required>2.5*base (default.020),
++and reject any calibration frame>=required. Never clamp or force READY. Default
++base.008, median estimator, DC/saturation,120-frame/2.4s/app5s budgets, full fresh
++calibration/reacquisition, onset/endpoint/pre-roll/ASR/confirmation/STOP/UDP unchanged.
++203 full PC regressions PASS (196 retained+7 new); only old ceiling assertions
++updated, no cases removed. New actual PCM+prior stats fixtures distinguish raw replay
++from a synthetic warm prefix for statistics-only calibration testing. Offline saved
++PCM ASR recognizes all four directional utterances and three STOP utterances at
++base and prior-noise threshold. First base-threshold STOP includes a capped clip;
++STOP priority is retained, incomplete motion remains barred. No general accuracy,
++physical STOP latency or live integration acceptance inferred. Baseline V1/V2
++commits/tags/archives untouched; this is an uncommitted working-tree correction.
++Earlier no-more-tuning and 2x calibration-limit advice below is historical.
++
+ **16December operator update:** current code is retained without further tuning.
+ Quieter third session reached READY and correctly parsed Forward/Go back; two
+ confirmations expired without START. LOCAL STOP/App exit2 followed operator Ctrl+C,
+@@ -73,7 +90,7 @@
+ Energy gating is not a speech classifier or emergency STOP detector. DC-removed
+ RMS, onset40ms, hysteresis60%, minimum voiced60ms, pre-roll100ms and startup stabilization before400ms
+ quiet calibration suppress silent inference. Calibration may raise the base RMS
+-threshold by at most2x; excessive startup noise fails closed before READY. No
++threshold by at most2.5x; excessive startup noise fails closed before READY. No
+ adaptive noise learning during motion. Endpoint200ms and clip cap2s are candidates,
+ not microphone-validated values. Actual short spoken STOP sensitivity and audio
+ latency remain to be checked by the operator. Tiny.en/English/five intents retained.
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,3 +1,20 @@
++**16December indoor calibration correction — software/retained-PCM verified, not live hardware accepted.**
++Actual44s PCM at measured gain0.19 reaches READY84 frames under old and new policy.
++Current fix separately admits prior failed ordinary-background calibration statistics:
++retain required=max(base,2.5*upper_median), reject required>2.5*base (default.020),
++and reject any calibration frame>=required. Never clamp or force READY. Default
++base.008, median estimator, DC/saturation,120-frame/2.4s/app5s budgets, full fresh
++calibration/reacquisition, onset/endpoint/pre-roll/ASR/confirmation/STOP/UDP unchanged.
++203 full PC regressions PASS (196 retained+7 new); only old ceiling assertions
++updated, no cases removed. New actual PCM+prior stats fixtures distinguish raw replay
++from a synthetic warm prefix for statistics-only calibration testing. Offline saved
++PCM ASR recognizes all four directional utterances and three STOP utterances at
++base and prior-noise threshold. First base-threshold STOP includes a capped clip;
++STOP priority is retained, incomplete motion remains barred. No general accuracy,
++physical STOP latency or live integration acceptance inferred. Baseline V1/V2
++commits/tags/archives untouched; this is an uncommitted working-tree correction.
++Earlier no-more-tuning and 2x calibration-limit advice below is historical.
++
+ **16December current Voice candidate: software-verified/offline microphone functional-observed.**
+ Third quieter run home_mic_NqJwBY reached READY (87 source frames, reacquisitions0),
+ Forward and Go back→BACKWARD pending; both10s confirmations expired/no automatic

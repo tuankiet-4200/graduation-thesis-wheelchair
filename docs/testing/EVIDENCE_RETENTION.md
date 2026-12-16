@@ -1,3 +1,13 @@
+**17December M9.2 Voice controlled integration approved, local review branch only.**
+Selective exact V3 source/tests/docs and indexed acceptance/failure metadata enter
+local commits. Full raw success/failure payload is preserved in a newly hash-indexed,
+restore-verified local archive; originals and prior checkpoints stay unchanged.
+No develop merge or push until reviewed. Clone alone requires matching local
+payload and retained test fixtures; no firmware/hardware action follows.
+[Current Voice archive policy](M9_2_VOICE_GIT_ARCHIVE.md),
+[branch/regression review](M9_2_VOICE_GIT_INTEGRATION_REVIEW.md).
+Older no-commit/no-archive restrictions below retain their historical scopes.
+
 **15December RF4 HAND local checkpoint exception:** explicit local commit and
 annotated demo-hand-rf4-observed-v2 authorized; no push. Reuse V1 hash-indexed
 archive/restore verification for exact RF4 images and successful/failed HAND raw

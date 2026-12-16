@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED ONLY; NOT EXECUTED; complete mocked sequence pending",
+  "PC_checkpoint": "854c032c00259d170a1801d14dff66258f049f2e",
+  "PC_tag": "demo-voice-pc-indoor-v3",
+  "PC_source_files": 62,
+  "directories": "pc created empty; all per-kind/capture/preflight/console_once/ABORT markers must be absent before operator execution",
+  "USB_plan": "C0 stat/resolve expected Bridge by-path only, require character device and no fuser owner; log optional Hand path without opening. No serial remap/open/reset. CLI path/SN configured, no live ST-Link probe.",
+  "scope": [
+    "fresh actual VOICE ACK/current5s output-off telemetry",
+    "new-session restrictive UDP STOP connectivity",
+    "live Forward pending\u2192short spoken STOP cancel WITHOUT confirm",
+    "idle spoken device STOP confirmed, /quit",
+    "one PTT spoken Forward\u2192explicit confirmation\u2192existing200ms timer STOP",
+    "settled output-off tail/offline correlation"
+  ],
+  "retained_scope": "No repeat of completed text-only Forward acceptance",
+  "same_deadlines": true,
+  "no_auto_retry": true,
+  "powered_authorized": false
+}

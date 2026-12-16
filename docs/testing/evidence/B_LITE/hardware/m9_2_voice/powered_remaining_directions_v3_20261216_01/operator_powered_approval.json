@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-16T09:47:38.339679+00:00",
+  "source": "Explicit operator approval in current conversation",
+  "session": "powered_remaining_directions_v3_20261216_01",
+  "approved": true,
+  "scope": "ONE controlled unloaded-wheel powered campaign: exactly three planned movement trials Backward, Turn Left, Turn Right, in that order; one manually confirmed START per stage and individual settled-state gates",
+  "planned_STARTs": 3,
+  "per_stage_STARTs": 1,
+  "ordered_commands": [
+    "BACKWARD",
+    "TURN_LEFT",
+    "TURN_RIGHT"
+  ],
+  "PC_checkpoint": "854c032c00259d170a1801d14dff66258f049f2e",
+  "retain": "Prepared runbook/scripts, deployed RF4, Voice indoor V3 checkpoint, settled-state gates, guards/deadlines/motion limits unchanged",
+  "runbook": "docs/testing/B_LITE_VOICE_REMAINING_DIRECTIONS_RUNBOOK.md",
+  "runbook_sha256": "562bd0f6e5484bde5074894bb826f501611558ea2d5e749840aff4384ea7aac2",
+  "session_file_hashes_sha256": "441890887d1ad37872138c465f2a5569b5c086de2f6dc4a284987ac9d501fd21",
+  "execution": "Manual operator only; no hardware execution by Codex",
+  "physical_conditions": "Secured fixture, raised unloaded wheels, no rider, independent physical motor-power cutoff immediately accessible; start VM disconnected, powered idle before movement, end physically disconnected",
+  "unexpected_behavior": "Cut/disconnect VM immediately, end campaign, preserve raw evidence; no automatic retry/rearm/resume or additional movement",
+  "next_scope": "This exact campaign only; review evidence before further powered tests",
+  "hardware_result": "NOT EXECUTED",
+  "no_rebuild_flash_reset_additional_movement_or_automatic_retry": true,
+  "no_firmware_VAD_runtime_readback_commit_push": true,
+  "historical_metadata": "Frozen prepared runbook/compatibility/policy proposal labels describe pre-approval preparation; this explicit session approval record supersedes those authorization labels without changing pinned files"
+}

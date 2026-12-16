@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-12-16T14:32:37.394019+00:00",
+  "source": "Explicit operator approval in current conversation",
+  "session": "powered_turns_persistent_v3_20261216_01",
+  "approved": true,
+  "scope": "ONE controlled unloaded-wheel powered campaign: exactly Turn Left followed by Turn Right; one single persistent microphone lifetime, separate manual confirmations, actual central COMPLETED per turn, independent settled-state gate between movements",
+  "planned_STARTs": 2,
+  "per_stage_STARTs": 1,
+  "ordered_commands": [
+    "TURN_LEFT",
+    "TURN_RIGHT"
+  ],
+  "microphone_lifetimes": 1,
+  "interstage": "Left central COMPLETED -> manual /pause -> independent off/settled gate -> RIGHT GATE PASS -> manual /resume -> NEW Right speech and manual confirmation",
+  "PC_checkpoint": "854c032c00259d170a1801d14dff66258f049f2e",
+  "retain": "Prepared runbook/scripts, RF4, Voice indoor V3, VAD, safety guards/deadlines/motion limits unchanged",
+  "runbook": "docs/testing/B_LITE_VOICE_PERSISTENT_TURNS_RUNBOOK.md",
+  "runbook_sha256": "f69e0dd97758949013660d2ad5552289d50d19b8281c82fe1d2faa03c1756164",
+  "session_file_hashes_sha256": "d5ad0f74451bc27649ab32a71f6c93c1b39f01562fa7e23bca3ec77c855e991a",
+  "execution": "Operator-only hardware execution; no hardware/USB/microphone/network actions by Codex",
+  "physical_conditions": "Secured stable fixture, raised unloaded wheels, no rider, independent physical cutoff immediately accessible; VM disconnected until C2 manual power-on/powered idle; C4 final physical VM disconnection/tail",
+  "unexpected_behavior": "Immediately cut/disconnect VM, end campaign, preserve raw evidence; no automatic retry/rearm/resume recovery or additional movement",
+  "next_scope": "This exact campaign only; offline evidence review before further powered tests",
+  "hardware_result": "NOT EXECUTED",
+  "no_additional_movements_automatic_retry_firmware_VAD_runtime_change_rebuild_flash_reset_readback_commit_push": true,
+  "historical_labels": "Prepared runbook/compatibility/policy/receipts retain pre-approval proposal labels as immutable preparation snapshots; this explicit session approval supersedes authorization labels only"
+}

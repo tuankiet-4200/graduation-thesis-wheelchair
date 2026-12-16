@@ -1,0 +1,14 @@
+{
+  "path": "tests/icr_lite/test_voice_laptop_process.py",
+  "original_sha256": "cf3f37ec649d625200ffa2f4016d5474f6990ccb7b0006ebf1c2b4899894c938",
+  "integrated_sha256": "9d8186401a9a62013c3cc22c69c045ff3943b923678249f0e6ee84170418c1ed",
+  "changes": [
+    "Add required --event-log new exclusive temp file",
+    "Select --console json for existing JSON reader",
+    "Retain structured event log beside test stdout on cleanup"
+  ],
+  "reason": "14December harness lacks V3 CLI contract; first permitted attempt exited at argparse before READY",
+  "runtime_changes": false,
+  "original_worktree_unchanged": true,
+  "verification": "2/2 process regressions PASS after this test-only adaptation"
+}

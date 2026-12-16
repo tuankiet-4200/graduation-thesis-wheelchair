@@ -1,0 +1,191 @@
+{
+  "classification": "VOICE PC FUNCTIONALLY VALIDATED OFFLINE WITH REAL MICROPHONE",
+  "review": {
+    "aliases": {
+      "root": "docs/testing/evidence/B_LITE/M9_2_VOICE/recognition_usability_20261216_01/home_mic_F4YdWM",
+      "files": {
+        "events.jsonl": {
+          "bytes": 45890,
+          "sha256": "647abcfa08d7437893222145bc3ee735f389393e5458a0e067a907f1027d3896"
+        },
+        "app_exit.txt": {
+          "bytes": 2,
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+        }
+      },
+      "app_exit": 2,
+      "duration_s": 88.51842634700006,
+      "events": {
+        "STARTUP": 1,
+        "AUDIO_STARTUP": 1,
+        "READY": 1,
+        "LIVE_STATUS": 70,
+        "TRANSCRIPT": 22,
+        "PENDING_CONFIRMATION": 6,
+        "REJECTED_TRANSCRIPT": 12,
+        "CONFIRM_RESULT": 6,
+        "DISCARDED_STALE_AUDIO": 4,
+        "STOP": 2,
+        "WORKER_DIAGNOSTICS": 1
+      },
+      "pending_intents": {
+        "FORWARD": 1,
+        "BACKWARD": 3,
+        "TURN_LEFT": 1,
+        "TURN_RIGHT": 1
+      },
+      "pending_phrases": [
+        "forward.",
+        "Go back.",
+        "Left.",
+        "Right.",
+        "Go back.",
+        "backward."
+      ],
+      "confirmation_timing_verified_within_original10s": true,
+      "confirmation_scope": "all local MOCK_OUTPUT, response null, no central ACCEPTED",
+      "stops": [
+        {
+          "at_utc": "2026-12-15T18:56:10.634144+00:00",
+          "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+          "local_confirmed": true,
+          "confirmed": false
+        },
+        {
+          "at_utc": "2026-12-15T18:56:12.409273+00:00",
+          "reason": "Ctrl+C/EOF",
+          "local_confirmed": true,
+          "confirmed": false
+        }
+      ],
+      "startup": {
+        "phase": "READY",
+        "warmup_frames": 68,
+        "noise_floor": 0.0011583914091049345,
+        "selected_threshold": 0.008
+      },
+      "final_workers": [
+        {
+          "pid": 162401,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 162402,
+          "exitcode": 0,
+          "alive": false
+        }
+      ],
+      "first_exception": null,
+      "limits": "offline functional evidence only; no statistical recognition accuracy, bounded acoustic STOP latency or vehicle acceptance",
+      "termination_classification": "OPERATOR Ctrl+C per operator report, supported by explicit Ctrl+C/EOF STOP; not spontaneous worker failure",
+      "spoken_STOP_note": "Stop transcript seq22 correlates with preceding priority mailbox STOP; its later stale-result log follows the STOP barrier, not failure to process STOP"
+    },
+    "runtime": {
+      "root": "docs/testing/evidence/B_LITE/M9_2_VOICE/final_pc_runtime_20261215_01/home_mic_m4fytb",
+      "files": {
+        "events.jsonl": {
+          "bytes": 152864,
+          "sha256": "e3e56495efd74db430c61d0535974ade099e3ccfc5419b89032ac3886e23b24d"
+        },
+        "app_exit.txt": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "app_exit": 0,
+      "duration_s": 456.02710354900046,
+      "events": {
+        "STARTUP": 1,
+        "AUDIO_STARTUP": 1,
+        "READY": 1,
+        "LIVE_STATUS": 302,
+        "TRANSCRIPT": 94,
+        "PENDING_CONFIRMATION": 17,
+        "REJECTED_TRANSCRIPT": 73,
+        "CONFIRM_RESULT": 14,
+        "ASR_TIMEOUT": 1,
+        "ASR_RECOVERED": 1,
+        "PENDING_CANCELLED": 3,
+        "STOP": 4,
+        "DISCARDED_STALE_AUDIO": 4,
+        "HELP": 1,
+        "WORKER_DIAGNOSTICS": 1
+      },
+      "pending_intents": {
+        "FORWARD": 2,
+        "BACKWARD": 6,
+        "TURN_RIGHT": 3,
+        "TURN_LEFT": 6
+      },
+      "pending_phrases": [
+        "forward.",
+        "Backward.",
+        "backward.",
+        "turn right.",
+        "Turn left.",
+        "turn left.",
+        "turn left.",
+        "Turn left.",
+        "backward.",
+        "backward.",
+        "Turn right.",
+        "forward.",
+        "backward.",
+        "backward.",
+        "Turn left.",
+        "Turn left.",
+        "turn right."
+      ],
+      "confirmation_timing_verified_within_original10s": true,
+      "confirmation_scope": "all local MOCK_OUTPUT, response null, no central ACCEPTED",
+      "stops": [
+        {
+          "at_utc": "2026-12-15T18:30:14.020079+00:00",
+          "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+          "local_confirmed": true,
+          "confirmed": false
+        },
+        {
+          "at_utc": "2026-12-15T18:30:18.963218+00:00",
+          "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+          "local_confirmed": true,
+          "confirmed": false
+        },
+        {
+          "at_utc": "2026-12-15T18:33:42.737414+00:00",
+          "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+          "local_confirmed": true,
+          "confirmed": false
+        },
+        {
+          "at_utc": "2026-12-15T18:35:08.881596+00:00",
+          "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+          "local_confirmed": true,
+          "confirmed": false
+        }
+      ],
+      "startup": {
+        "phase": "READY",
+        "warmup_frames": 50,
+        "noise_floor": 0.001110288589160612,
+        "selected_threshold": 0.008
+      },
+      "final_workers": [
+        {
+          "pid": 158103,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 158104,
+          "exitcode": 0,
+          "alive": false
+        }
+      ],
+      "first_exception": null,
+      "limits": "offline functional evidence only; no statistical recognition accuracy, bounded acoustic STOP latency or vehicle acceptance"
+    }
+  },
+  "operator_improved_usability": "reported, no quantified accuracy claim"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "FULL PERSISTENT LEFT-RIGHT OPERATOR SEQUENCE MOCK PASS",
+  "scripts": "C0/B/A/C1/C2/C3 same mic LEFT/PAUSE/live gate/manual RESUME/RIGHT/QUIT, C4 disconnect/close A+B, C5 Home, C6 observations/offline review",
+  "planned_STARTs": 2,
+  "observed_mock_STARTs": 2,
+  "Voice_Popen_count": 1,
+  "microphone_STARTUP_READY_count": 1,
+  "manual_confirmation_count": 2,
+  "central_COMPLETED_count": 2,
+  "active_mock_commands": [
+    3,
+    4
+  ],
+  "left_paused_settled_gate_before_right": "PASS",
+  "per_launcher_exclusive_guards": "PASS",
+  "closed_telemetry_blocks_new_client": "PASS",
+  "missing_pc_parent_recreated": "PASS",
+  "USB_missing_busy": "PASS",
+  "Home_AP_Home": "PASS",
+  "syntax": "Checked separately before execution",
+  "mock_boundaries": [
+    "serial mocked",
+    "ST-Link CLI and decoder mocked",
+    "Voice Popen mocked, no microphone/ASR/UDP",
+    "nmcli/iw shims, no Wi-Fi change",
+    "operator tty/power actions simulated",
+    "socket.socket forbidden"
+  ],
+  "hardware_acceptance": "NONE",
+  "script_results": [
+    {
+      "script": "terminal_c0.sh",
+      "exit": 0,
+      "output": "ONE APPROVED unloaded powered rehearsal; start VM OFF. Bridge connected/free; VM physically disconnected; Hand released/Neutral; firmware unchanged. Enter PREPARED:\nSOURCE/USB PREFLIGHT PASS. Open B once, wait fresh actual VOICE ACK, then A. Keep all commands ready before AP.\n"
+    },
+    {
+      "script": "terminal_c1.sh",
+      "exit": 0,
+      "output": "Fresh existing Voice5s output-off admission PASS at tick 21667055\nMOCK ONLY: Wi-Fi state transition, no network action\nMOCK ONLY STOPPED/VOICE/IDLE/active0/empty token\nEnter PASS only if expected physical wheel directions, stop/completion and no abnormality observed; otherwise FAIL. No long notes here:\nudp_stop: stage review recorded. Follow next separate runbook block; never confirm another command in this app.\n"
+    },
+    {
+      "script": "terminal_c2_powered_idle.sh",
+      "exit": 0,
+      "output": "Confirm no rider/secured fixture/raised wheels, independent cutoff at hand, source/protection/wiring unchanged and reviewed. Turn VM ON manually once. Any twitch/noise/fault: cut VM immediately. Enter VM_ON:\nPOWERED IDLE PASS. Exactly TWO turns, Left then Right; one persistent microphone process and one START each. Keep cutoff ready.\n"
+    },
+    {
+      "script": "terminal_c3_turns.sh",
+      "exit": 0,
+      "output": "TWO TURNS ONLY: Left -> COMPLETED -> /pause -> wait RIGHT GATE PASS -> /resume -> Right -> COMPLETED -> /quit. One confirmation per turn; no automatic restart.\n\nLEFT central COMPLETED. Type /pause now, keep quiet; wait RIGHT GATE PASS before /resume.\n\nRIGHT GATE PASS. Same microphone remains calibrated. Type /resume manually; wait LISTENING, then say Turn right once and confirm displayed ID once.\n\nRIGHT central COMPLETED. Type /quit now. No further movement.\nEnter PASS only for correct Left and Right physical wheel directions/stops, actual COMPLETED twice, no abnormality. Short entry only; long observations AFTER VM disconnect:\nTWO TURN SESSION FINISHED. Run C4 DISCONNECT immediately; no long notes.\n"
+    },
+    {
+      "script": "terminal_c4_disconnect.sh",
+      "exit": 0,
+      "output": "Retain7s output-off tail; VM OFF immediately if any abnormality.\nSettled output-off PASS. Physically disconnect motor VM now. Confirm both wheels stopped. Enter VM_DISCONNECTED:\nTAIL/DISCONNECTION RECORDED. Close A then B, return Home. No new START.\n"
+    },
+    {
+      "script": "terminal_c5_home.sh",
+      "exit": 0,
+      "output": "MOCK ONLY: Wi-Fi state transition, no network action\nPreserve evidence: /tmp/voice-persistent-turns-mock-lxd46rdx/session\n"
+    },
+    {
+      "script": "terminal_c6_observations.sh",
+      "exit": 0,
+      "output": "Describe actual left RIGHT/A and LEFT/B directions, visible stop and cause (SPOKEN/COMPLETED/keyboard/expiry/cutoff), any abnormality; no invented times:\nDescribe actual right RIGHT/A and LEFT/B directions, visible stop and cause (SPOKEN/COMPLETED/keyboard/expiry/cutoff), any abnormality; no invented times:\n"
+    },
+    {
+      "script": "offline_review.sh",
+      "exit": 0,
+      "output": "{\n  \"host_utc\": \"2026-12-16T10:05:16.132788+00:00\",\n  \"scope\": \"OFFLINE EVIDENCE CHECK ONLY; no hardware verdict\",\n  \"capture_status\": \"FAIL/INTERRUPTED: KeyboardInterrupt: \",\n  \"sample_count\": 180,\n  \"first_tick\": 21661435,\n  \"last_tick\": 21697365,\n  \"deltas\": {\n    \"starts\": 2,\n    \"icr_starts\": 2,\n    \"icr_stops\": 0,\n    \"comm_soft\": 0,\n    \"comm_resyncs\": 0,\n    \"comm_hard\": 0,\n    \"uart_errors\": 0,\n    \"parse_errors\": 0,\n    \"overflows\": 0\n  },\n  \"sample_violations\": [],\n  \"abort_latched\": false\n}\n"
+    }
+  ],
+  "verified_real_session_file_hashes": {
+    "campaign_policy.json": "416c4491dabcebcc87df271340c55fc3c7c6250c782d8a196b37c499a233d59d",
+    "compatibility.json": "250e1777cd33e2f57bde9a8f02160d13736f79e1f02ce88fa955c32bf2ddf32a",
+    "mock_dry_run_source.py.txt": "36504bc57ab52338993ce0c760cae703ab82948e9651d2cc78080ffa4cd3361a",
+    "offline_review.sh": "17f8360ff003c9c10c2ee37a2770679b3f3538edb02a23dd500409bd25cb65c5",
+    "preflight_operator.py": "6632d08235a55a56a395ea1bc5ae38b82e7ebe6f06d44dc115cb909cd96bdee3",
+    "run_pc.py": "3bd2fcc0f9f4ec77bdeb174f992a631cb48c40823f576d70668421e1e318a83a",
+    "run_turns.py": "ecaec4e83555c49c4f7eaf9ef49fc440547f31d3c1b568130acc9d1c9ef80e2b",
+    "session_support.py": "46d952ffb3aaa2ffe37a221218fa5a7735e4a381239c3817b8b577a7daf8c27a",
+    "terminal_a.sh": "09bcdd4cc4d799f6a29ad47aeaa0c140140706d8e3f4349ec9e99f3a700439b3",
+    "terminal_b.sh": "d97b583bc1e7b4022520f58fc041078e25908828852c5802d38132865c07b616",
+    "terminal_c0.sh": "7812da47c2e9c7184e41a18a67d74a9c308562d2fc7e74239d076803214a5de9",
+    "terminal_c1.sh": "6dfad5279b2d17d7d63dfb88c7cb7e87a12ee8897c2e29c5656b57d969b7c2a1",
+    "terminal_c2_powered_idle.sh": "d2973544efb9b160e67e59e40491c4733c97f94a967d8925975b970b9439da84",
+    "terminal_c3_turns.sh": "e3bef2154b0f199b1c1d426a1aeb850f2d016ed490bdd703ef2d684fc65b11f1",
+    "terminal_c4_disconnect.sh": "e49bbabee0c40489ccbca4cf09d62181c938a641287fc0e45b71246275110d0f",
+    "terminal_c5_home.sh": "a3c4105f1d4b15b78b5c3458da2a4b6ba20f3962f99eca809c63aa0ac2d00fe8",
+    "terminal_c6_observations.sh": "cf09a1d2bff5e09b8067c3adb719c4177217c4a8449ab9c9b4d26140ff682d69",
+    "test_offline_sequence.py": "4f6898ace6f7be9989b1c0f6f961686c0544c70629b7b4e04468ec8c79686bdd",
+    "turn_sequence.py": "89a690e867a66d7b3cf2d18f09fc183f5b0e5c70ca1975df4e0eb1224240c0cb"
+  }
+}

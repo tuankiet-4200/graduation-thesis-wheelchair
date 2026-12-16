@@ -1,0 +1,17 @@
+{
+  "scope": "SOURCE REVIEW +6 existing focused fake owner tests +default ACTIVE mic/mailbox check; no microphone/UDP/hardware",
+  "checks": [
+    "test_slow_inference_does_not_own_or_block_KEEP",
+    "test_worker_failure_ceases_renewal_and_no_auto_restart",
+    "test_pending_STOP_has_no_confirmation",
+    "test_keyboard_priority_bypasses_queue_and_EOF",
+    "test_normal_LIMIT_no_automatic_session_renewal",
+    "test_keyboard_only_stop_fallback_reenables_listening_after_terminal"
+  ],
+  "default_ACTIVE_signals_enabled": true,
+  "priority_STOP_retires_ACTIVE_transport": true,
+  "persistent_args": "--interactive-mic without --keyboard-stop-only, --vmoff-check or --offline-mic",
+  "PTT_scope": "C3 --mic path does NOT listen while active; never proof of active speech STOP",
+  "STOP_origin_limitation": "shared mailbox reason speech/keyboard; compare transcript/ASR completion/send time and operator input/cutoff observation",
+  "result": "PASS; physical powered spoken STOP remains unverified"
+}

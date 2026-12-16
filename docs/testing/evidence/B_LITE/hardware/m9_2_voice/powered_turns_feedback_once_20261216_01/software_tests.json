@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-16T15:48:32.406363+00:00",
+  "status": "25/25 focused offline tests PASS",
+  "cases": {
+    "retained_persistent_owner_observer_segmenter": 15,
+    "passive_pcap_permissions_endpoint_nonce_liveness_cleanup": 10
+  },
+  "commands": [
+    "python3 -B docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_turns_feedback_once_20261216_01/test_offline_sequence.py",
+    "python3 -B docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_turns_feedback_once_20261216_01/test_capture_offline.py"
+  ],
+  "actual_exits": [
+    0,
+    0
+  ],
+  "scope": "Fakes/synthetic pcap only; no real capture/mic/ASR/UDP/sudo/boards; retained V3 sources unchanged",
+  "test_hashes": {
+    "test_offline_sequence.py": "4f6898ace6f7be9989b1c0f6f961686c0544c70629b7b4e04468ec8c79686bdd",
+    "test_capture_offline.py": "e6da60cd6979f95604abfcdf8ac0d852a8c2ae4a908fca51eb5e08add365272c",
+    "capture_fixtures.py": "d31f3310572d22ec06ac1e3b25c29444bbfa2c6f9fdc38726f5f3bb1af715b93"
+  }
+}

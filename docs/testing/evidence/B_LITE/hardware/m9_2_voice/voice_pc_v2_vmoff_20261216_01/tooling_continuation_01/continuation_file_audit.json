@@ -1,0 +1,40 @@
+{
+  "status": "OFFLINE SCRIPT SEQUENCE PASS; HARDWARE NOT RUN",
+  "directories": {
+    "session": "exists",
+    "pc": "created empty",
+    "capture": "MUST be absent, created once by A",
+    "pc/udp_stop": "MUST be absent, created exclusive C1",
+    "pc/mic_idle": "MUST be absent, created exclusive C2",
+    "pc/forward": "MUST be absent, created exclusive C3"
+  },
+  "environment": "Each C script cd Voice; source demo.env; set PYTHONDONTWRITEBYTECODE/PYTHONPATH/VOICE_VM_SESSION. C1 reads saved Home/interface. C5 reads saved Home.",
+  "once_markers": [
+    "B console_once open x",
+    "A capture mkdir exclusive",
+    "C1/C2/C3 per-kind mkdir exclusive",
+    "offline_inventory open x"
+  ],
+  "files": {
+    "compatibility.json": "e89ad6988be40f196afd0f544179458b80eba48716a899bd24cde6a658f813de",
+    "continuation_authorization.json": "7fcd2044b67c1a962785b159a74091fa2a9980f74130a715423a979af77842e5",
+    "failed_attempt_preservation.json": "7dd3062f8aa648c7749def4b1b95f1fcb2ce21d7078e4bf381f35784054dd0be",
+    "home_ready.json": "3b9ae855c103b63e2af4dfc50cca4f8720185ac171a80842bb7c1044841d3f99",
+    "offline_review.sh": "10adbfc572f5ff47d81884ab90923c3847c8dd0498306e0ffad87b1380aae334",
+    "operator_authorization.json": "f0199783dfb775ffcf6a4a044c96918649327753912976bcc7c6125982835c99",
+    "parent_preservation.json": "eed41c6afcac80f83b163c9870c9ef94db59d55e31b6dffab9266611991f7e19",
+    "preparation.json": "7f0b13f34a97e051c3dcfd28a863a0090720620b426d76b8f79ac138dd29dc45",
+    "run_pc.py": "24e1c3671e90076ed6fa0acbd8039225756228e2f17ee587e915c52677423e36",
+    "session_support.py": "1611e96a46b26ca7b60d9bde10ad55f9462ac3e779d23a3db0772ceb52147b45",
+    "setup.json": "79cc21366d633f397d0946ad4d30f96ba5d429f0e886f30e62abe832686eb1bc",
+    "terminal_a.sh": "0c16d5f28828cbab6921d593c19c688c4898de0adf65f47d899d4bf96ceb3200",
+    "terminal_b.sh": "1444a861452e63d4cf52874fd0fd0e27ccca130fb16724c2feeba1e555f66eb9",
+    "terminal_c1.sh": "405bbaf13e59aa1adc11d587a6b0a0ec3081eb197c34b8bdf6caa0a708802a49",
+    "terminal_c2.sh": "c10f13c8274bcf2cd1717a7ba41be73a7edff48a1d74ba008cd08773e3d03c5e",
+    "terminal_c3.sh": "3f02ebdbe950487532513b074c674208239dd8ca0f46ece12326dbe49402d1de",
+    "terminal_c4_tail.sh": "b51b3d5f5adb1f2e7fcef5e69057a20fc1e3b6aba4998a14faf47e608f931c1c",
+    "terminal_c5_home.sh": "1a7555412905332f106f540cbf722aa90814f4ad15ea15e3ac882ad9dee5f7e8",
+    "tooling_failure_preservation.json": "323fc0fcaa0c6b0f7f325f9272e293d5215293d5c611879e591a93c30e02c44a",
+    "tooling_failure_review.json": "a4bfa61f52f75dc74d5a03493da0c60e3ae4fb522de2182f48ac983f307ef5d1"
+  }
+}

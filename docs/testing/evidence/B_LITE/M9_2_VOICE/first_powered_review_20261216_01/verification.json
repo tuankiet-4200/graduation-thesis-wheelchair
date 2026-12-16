@@ -1,0 +1,120 @@
+{
+  "session_verdict": "ABORT/FAIL preserved \u2014 second manually confirmed START exceeded one-START rehearsal scope",
+  "raw_pairs_verified": 408,
+  "CLI_exit0_verified": 1225,
+  "capture_hash_files_verified": 1226,
+  "PC_source_and_RF4_artifact_receipts": "PASS unchanged",
+  "first_run": {
+    "classification": "Operator-observed physical Forward correct both motors; sampled output/encoder feedback supports; expected central4s LIMIT, not spoken STOP",
+    "operator_observation": "User explicitly reports both physical motors rotated correct Forward after /confirm1; forgot to speak Stop",
+    "Motion_start_ms": 10335051,
+    "Motion_stop_ms": 10339051,
+    "logical_duration_ms": 4000,
+    "LIMIT_result_ms": 10339059,
+    "stop_reason": 5,
+    "last_pre_limit_accepted_RX": 10339008,
+    "last_pre_limit_proof": 10338982,
+    "proof_expiry_ms": 10339142,
+    "normal_limit_before_proof_expiry_ms": 91,
+    "later_Bridge_STOP_at": 10339073,
+    "sampled_active_rows": 14,
+    "generation": 3,
+    "targets_millirpm": [
+      30000,
+      30000
+    ],
+    "encoder_counts_at_settled": {
+      "A_raw": 4294964998,
+      "A_signed": -2298,
+      "B_raw": 2482
+    },
+    "intermediate_settled_tail_samples": 75,
+    "intermediate_tail_span_ms": 23127,
+    "no_PC_STOP_request_before_limit": true
+  },
+  "second_run": {
+    "origin": "Fresh spoken Forward pending2 followed by manual /confirm2; not automatic restart/replay",
+    "central_ACCEPTED_result_ms": 10363004,
+    "Motion_start_ms": 10363005,
+    "last_snapshot_tick": 10363054,
+    "last_snapshot": "ACTIVE generation4/targets30000 both/STBY1/CCR160,104, sampled49ms after start",
+    "guard_ABORT": {
+      "host_utc": "2026-12-16T09:05:32.758225+00:00",
+      "actor": "A",
+      "reason": "FAIL/INTERRUPTED: AssertionError: Unexpected/repeated START"
+    },
+    "PC_STOP_request": {
+      "request": 5,
+      "type": "STOP",
+      "sent_token": "",
+      "active": 0,
+      "send_utc": "2026-12-16T09:05:32.779709+00:00",
+      "send_monotonic_s": 18114.254319548,
+      "receive_monotonic_s": 18114.323686903,
+      "rtt_ms": 69.36735500130453,
+      "authority": "STOPPED",
+      "central_beacon_ms": 10363205,
+      "reason": "OK",
+      "received_token": ""
+    },
+    "actual_STOPPED_result": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "d850a2d0594541b4ab98823eae823791",
+      "request": 5,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "STOPPED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "b1da07b50a031a2f",
+      "elapsed": 0,
+      "report": 10363205
+    },
+    "termination_supported": "A repeated-START ABORT -> launcher SIGINT -> existing app Ctrl+C/EOF restrictive STOP -> actual central STOPPED/IDLE",
+    "Motion_stop_ms": "NOT CAPTURED after A exited",
+    "duration_limit": "200ms between Motion start and STOPPED result stamp, NOT exact Motion duration/physical stop time",
+    "freshness_margin": "Not established for second run; accepted proof after last snapshot unrecorded",
+    "final_off_settled_tail": "NOT CAPTURED; cannot assert final physical stop/disconnection from telemetry"
+  },
+  "counter_deltas_within_capture": {
+    "starts": 2,
+    "icr_starts": 2,
+    "icr_stops": 4,
+    "comm_soft": 1,
+    "comm_resyncs": 2,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0,
+    "pi_enables": 4,
+    "refreshes": 80
+  },
+  "counter_attribution": {
+    "icr_stops+4": "C1 idle connectivity1 + C3 idle keyboard-supported STOP1 + first normal duration terminal icr_stop_local1 + subsequent Bridge retire ICR_STOP1. Second-run cleanup STOP occurred after capture and is not in this delta.",
+    "comm_soft+1": "first saved proof expires10339142, after normal limit stop10339051 and Bridge STOP10339073",
+    "comm_resyncs+2": "fresh ARM/source for each manually confirmed run",
+    "starts+2": "two distinct manually confirmed Forward intents; guard rejects second at capture row407"
+  },
+  "C4_failure": "Missing pc/forward/result.json: launcher aborted/nonzero exit2, so never wrote preliminary PASS result. C4 correctly refuses normal completion; no directory creation/marker workaround is valid.",
+  "STOP_origins": "No Stop transcript during either movement; first LIMIT automatic, second guard-triggered interruption/STOP; idle keyboard event before motion not active spoken STOP.",
+  "preservation": "Original ABORT/capture status/exit2 remain immutable; record first physical Forward separately, never relabel session PASS.",
+  "blocking_defect": "No demonstrated firmware/runtime/VAD defect requiring change. Persistent runtime permits new explicit intent after LIMIT by design; operator exceeded one-START scope. Guard is observational and aborts after detection; not central prevention of all future confirmations.",
+  "next_scope": "One fresh short powered Forward\u2192immediate spoken Stop ONLY, separate approval required, same one-START guard/deadlines; no second movement after any STOP/LIMIT/revoke.",
+  "remaining_limits": [
+    "Active spoken STOP unverified",
+    "No second-run exact Motion stop or off/settled tail evidence",
+    "No statistical recognition/physical latency/loaded/ground/full safety acceptance",
+    "Motor source must be physically disconnected by operator now; no live device check by Codex"
+  ],
+  "PC_exit": {
+    "host_utc": "2026-12-16T09:05:32.943594+00:00",
+    "actual_exit": 2,
+    "guard_error": "StopSession: ABORT latched: {\"host_utc\": \"2026-12-16T09:05:32.758225+00:00\", \"actor\": \"A\", \"reason\": \"FAIL/INTERRUPTED: AssertionError: Unexpected/repeated START\"}\n"
+  },
+  "raw_capture_status": "FAIL/INTERRUPTED: AssertionError: Unexpected/repeated START"
+}

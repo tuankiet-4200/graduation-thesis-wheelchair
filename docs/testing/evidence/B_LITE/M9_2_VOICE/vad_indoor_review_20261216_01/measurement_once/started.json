@@ -1,0 +1,64 @@
+{
+  "scope": "LOCAL PCM ONLY; NO UDP/ASR/MOTOR",
+  "argv": [
+    "arecord",
+    "-q",
+    "-D",
+    "default",
+    "-t",
+    "wav",
+    "-f",
+    "S16_LE",
+    "-r",
+    "16000",
+    "-c",
+    "1",
+    "-d",
+    "44",
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_review_20261216_01/measurement_once/measurement.wav"
+  ],
+  "duration_s": 44,
+  "cues": [
+    [
+      0,
+      "Startup; ordinary background, do not speak"
+    ],
+    [
+      4,
+      "Background only; keep ordinary room conditions"
+    ],
+    [
+      12,
+      "Say Forward once naturally"
+    ],
+    [
+      16,
+      "Say Go back once naturally"
+    ],
+    [
+      20,
+      "Say Left once naturally"
+    ],
+    [
+      24,
+      "Say Right once naturally"
+    ],
+    [
+      28,
+      "Say Stop once naturally"
+    ],
+    [
+      32,
+      "Say one short natural Stop"
+    ],
+    [
+      36,
+      "Say Stop once naturally again"
+    ],
+    [
+      40,
+      "Background only; recording ends at44s"
+    ]
+  ],
+  "gain_policy": "Retain same gain/distance as failed session; do not set gain here"
+}

@@ -1,0 +1,929 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 2cfde8a7..c440d0d1 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -1,5 +1,167 @@
++**16December functional runtime preserved; exact whole-utterance aliases added.**
++Actual home_mic_m4fytb exit0,456s/94 transcripts/17 pending/14 local confirmations,
++one typed idle timeout recovered,4 local STOP events, no FAIL_CLOSED/first exception.
++Original log remains unchanged; not STM32/physical motor or full reliability PASS.
++Before edits, exact PC source/tests/fixtures/docs and successful evidence archived
++with SHA256/full empty-directory restore verification, no Git commit/rollback.
++Approved aliases11 phrases/five intents, unchanged whole-utterance parser and
++motion semantics. Easier forms: Forward / Go back / Left / Right / Stop.
++Negation/conflicts/extra words/incomplete/stale audio still rejected; explicit
++confirmation/STOP/source/worker/recovery/timeout/heartbeat/VAD unchanged.
++Installed whisper.cpp v1.8.2 --prompt supported; benchmark2/2 unprompted vs1/2
++prompted accepted retained Forward clips, median1.100/1.194s,0/5 negative candidates
++each. Small dataset lacks accented Backward/Left/Right; leave prompt disabled.
++[Current short offline procedure](tools/voice/docs/COMMAND_ALIASES.md).
++No actual microphone/physical UDP/firmware operation/build/commit/push by Codex;
++HAND checkpoint83314ff9/demo-hand-rf4-observed-v2 preserved. Existing178 cases
++retained plus new alias safety tests; full installed results in main closeout.
++
++**16December PC-only final runtime stabilization implemented; focused/full regression evidence retained.**
++Retained real offline mic run reached READY/four intents/spoken STOP/five local
++confirmations, then failed an inference2s timeout; exact cause of slow CLI unknown.
++Typed timeout records bounded cleanup/PID/exit/argv/tail. Exactly one recovery per
++app lifetime, only after owner proves no current-PC client/ARM/START/authority,
++valid health/context, clears pending/old audio and requires quiet boundary/fresh
++speech+confirmation. ACTIVE/uncertainty/repetition/capture/genuine worker failures
++still fail-closed. No auto START/replay/restart or increased deadlines. Actual
++RECORDING/RECOGNIZING/PENDING/currentID/STOPPED/BLOCKED status is bounded-rate/in-place,
++raw JSON remains file evidence. Pre-roll200ms retains more weak leading audio;
++cap2s/endpoint200ms/Whisper beam5/best5/tiny.en/English/grammar unchanged.
++Saved-PCM benchmark does not establish recognition accuracy or physical STOP
++latency. No real microphone/vehicle operation by Codex. Preserve RF4 checkpoint
++83314ff9/demo-hand-rf4-observed-v2 and all previous FAIL evidence.
++[Current offline command/procedure](tools/voice/docs/FINAL_RUNTIME.md).
++No firmware build/flash/reset/commit/push.
++
++**15/12/2026 — reproduced startup saturation/DC transient; bounded PC-only stabilization implemented.**
++Original production Segmenter reproduces failed400ms fixture: upper median390.937
++PCM, required.02982615549>.016; three full-negative-rail frames had DC−32768/RMS0.
++Driver/hardware origin and actual full settling time remain unconfirmed. Candidate
++startup discards minimum1s, requires last200ms valid DC/saturation/stability,
++qualifies by2s or fails, then original400ms noise calibration. Noisy input remains
++rejected with original.008/2x/2.5 limits; brief speech in calibration now rejects
++rather than hiding in the median. Warm/calibration audio never reaches Whisper.
++App startup5s and worker/UDP/freshness/confirmation/heartbeat/Voice4s unchanged.
++Detailed AUDIO_STARTUP/first-error stats are file evidence; human console stays
++quiet and shows updated preparation cue. Actual microphone NOT RUN by Codex.
++Next operator Home Wi-Fi/volume27%/VM disconnected: one offline MockSink app run
++per [current mic command](tools/voice/docs/MIC_RUNTIME.md). No old20-frame proposal
++rerun, UDP connection, firmware operation, build, commit or push. Retain all FAIL
++records and completed RF4 HAND checkpoint. Relevant no-network tests recorded in
++main repository VAD startup-fix evidence; original133 suite retained.
++
++**15/12/2026 — PC-only microphone runtime/usability correction implemented.**
++Human console/stdin separated from full JSON evidence; blank/non-speech does not
++cancel pending or advance audio barriers; identical pending does not renew10s.
++Conflicts/ambiguity still cancel, STOP/cancel/expiry/START/resume barriers and2s
++audio age retained. Atomic worker health deadline + first-cause/process timing
++export; bounded fail-closed evidence queues. DC-removed RMS/hysteresis/voiced
++qualification/bounded startup calibration, endpoint200ms/clip2s candidates with
++clipped-tail movement rejection. No actual microphone run by Codex; no new
++physical latency/recognition/STOP acceptance. Explicit offline MockSink opens no
++socket and rejects UDP; local confirmation never claims STM32 ACCEPTED/ACTIVE.
++UDPv2/core/grammar/audio backend and all deployed RF4 firmware unchanged.
++Focused and retained PC tests are recorded in the linked software closeout.
++Next: operator Home Wi-Fi, VM disconnected, local microphone validation only:
++[exact command/procedure](tools/voice/docs/MIC_RUNTIME.md).
++HAND workstream closed with limited reliability; no HAND retest prerequisite.
++Old physical-integration source receipt is historical after these PC source changes;
++prepare current-source compatibility before any separately approved vehicle visit.
++No build/flash/reset/hardware/commit/push.
++
++**14/12/2026 — VOICE laptop-only closeout: software PASS; actual microphone NOT RUN.**
++
++Operator authorized PC work alongside HAND, with no vehicle hardware access. Fixed
++fresh invalid/ambiguous speech leaving an older movement pending; stale audio still
++cannot cancel newer intent. Added rejection reason/local clip-to-owner timing.
++Installed PC suite114 PASS (31 interactive+83 retained), current HAND V2/HAND30
++production-C platform48 PASS,16 native sanitizer runs and2 full app/loopback
++process tests PASS. Capture/ASR in process tests are scripted, not real microphone.
++Operator chose prepare-only microphone testing; no human recognition result claimed.
++UDPv2/confirmation/STOP/Voice4s/turn90 and shared firmware unchanged. HAND candidate
++37524/9d837730…4434d5 +771360/f1e94cb9…83b838 preserved and NOT FLASHED; Bridge exact
++806384/c8ba16ba…47872ba retained (previous operator deployment/readback PASS).
++No target build, board access/reset/flash/commit/push. HAND stability remains the
++physical powered-admission gate; powered/microphone/full B2 acceptance remains OPEN.
++[Audit/results](../graduation-thesis-wheelchair/docs/testing/B_LITE_VOICE_LAPTOP_CLOSEOUT.md),
++[laptop/microphone commands](../graduation-thesis-wheelchair/docs/testing/B_LITE_VOICE_LAPTOP_RUNBOOK.md),
++[physical integration](../graduation-thesis-wheelchair/docs/testing/B_LITE_VOICE_PHYSICAL_INTEGRATION_RUNBOOK.md).
++Earlier candidate/deployment statements below retain their historical scope.
++
++**14/12/2026 — persistent interactive microphone software validated, hardware microphone check pending.**
++
++Run the actual installed app from this repository, not /tmp. Audio capture and
++whisper inference run separately from the single UDPv2 heartbeat owner; movement
++still requires a fresh `/confirm ID` and actual STM32 ACCEPTED. Spoken Stop and
++keyboard `/stop` have priority. `/pause` sends STOP before changing to HAND;
++`/resume` permits new speech after VOICE mode ACK, without replay or automatic START.
++Bridge UDPv2 and its timestamp/clock/source-age contract are unchanged. New final
++STM32 candidate retains Voice4s and permits HAND30s per authorized intent only.
++The source cap is not extended by KEEP or same-intent direction changes.
++
++Persistent offline dependencies: whisper.cpp v1.8.2 CPU Release at
++`/home/kietnt/Projects/voice-whisper-deps/whisper.cpp`; tiny.en checksum
++`921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`.
++Load paths with `source tools/voice/demo.env`. Main repository owns the complete
++Terminal A/B/C deployment/demo/fallback instructions:
++[B_LITE_FINAL_INTERACTIVE_DEMO_RUNBOOK.md](../graduation-thesis-wheelchair/docs/testing/B_LITE_FINAL_INTERACTIVE_DEMO_RUNBOOK.md).
++No downloads needed on wheelchair-b-lite. Real microphone recognition must be
++checked with VM physically disconnected before confirming any motion. A synthetic
++Forward fixture was misrecognized/rejected; synthetic Stop was recognized. This is
++not human microphone acceptance. `--keyboard-stop-only` keeps real speech while
++idle and uses keyboard STOP during motion; HAND remains the primary fallback.
++
++Operator-confirmed deployed Bridge806384-byte c8ba16ba…47872ba passed
++MAC/FLASH/FULL READBACK; UDPv2 source-loss and physical two-wheel Voice motion
++have scoped evidence in the main repository. Prior NOT DEPLOYED statements below
++are historical. Startup assist and final HAND30s STM32 image remain NOT FLASHED /
++hardware-unverified. No Codex hardware/flash/commit/push.27 new interactive tests,
++83 retained PC tests and6 production PC/Bridge/STM32 host integration cases PASS.
++Old evidence and candidates retained; no broad hardware safety acceptance.
++
+ # GRADUATION THESIS — PROJECT STATUS
+ 
++**14/12/2026 Voice session UDPv2 implemented/host-tested; one Bridge build PASS, not flashed.**
++Old PC end-to-end proof RPC is replaced by ARM500ms, single confirmed START with
++actual central ACCEPTED, PC50ms generation-stamped heartbeat/source300ms and a
++bounded Bridge50ms publisher. Cooperative relative clock ratio<=1.01/5s epoch,
++no age renewal at arrival; STOP/expiry/reset/revoke retires nonce/cache. STM32/
++Hand remain exact, central UART120/160/200/Monitor/4s unchanged. Nominal460/610ms
++needs service/drift assumptions; conservative482/632 Bridge-ms under20ms/1% model,
++not measured physical STOP. New device_session.py is installed in this repo.
++33 actual STM32 platform integration tests,32 native sanitizer/normal executions,
++68 PC regressions PASS. New Bridge806384-byte SHA c8ba16ba…47872ba, NOT DEPLOYED;
++current board still has earlier failed c3a0 proof-chain candidate. New PC requires
++new Bridge; no silent v1 device fallback. MOCK_ONLY v1/ASR/parser unchanged.
++No hardware/flash/commit/push. Main repo owns voice_session_20261214_01 manifest,
++B_LITE_M9_2_VOICE_SESSION_CLOSEOUT and SESSION_RETEST_RUNBOOK. Motor A startup OPEN.
++Older pending-proposal/current-deployment notes below are historical.
++
++
++**14/12/2026 — KEEP correction software PASS / Bridge built, new Bridge not flashed.**
++PC now uses nonblocking50ms KEEP/ACK service, max4 outstanding, original150ms
++response and120ms proof bounds; delayed ACK cannot roll state/proof back. STOP,
++terminal/uncertainty cancel pipeline, confirmation/no START replay retained.
++Bridge bounded issued-proof/pending correction belongs to main wheelchair repo;
++STM32/common/Hand sources/config/artifacts unchanged.16 PC+production-C virtual
++network tests,6 legacy client and68 existing PC regressions PASS. CLI bounded
++`--pulse-keeps 18` sends priority STOP after18 sends, request_trace prints at end.
++One Bridge target build824432 bytes SHA c3a0fd29…24bfc7, not deployed. No hardware,
++flash, commit/push. New main manifest: M9_2_VOICE/keep_correction_20261214_01.
++Use main `B_LITE_M9_2_VOICE_KEEP_RETEST_RUNBOOK.md` only after separate deployment
++permission; no old synchronous wrapper/VM-OFF repetition. Motor A startup OPEN,
++no tuning. Powered/physical STOP/microphone/full B2 acceptance still pending.
++Older pending software/current deployment notes below are historical.
++
++**13/12/2026 M9.2 update:** existing English Voice now has an explicit B_LITE_DEVICE
++PC adapter, terminal results and send-based50ms KEEP; ASR/parser/confirmation reused.
++Main wheelchair repository owns the new Bridge/STM32 firmware and final manifest.
++Software-only; no hardware/flash/commit/push.4s bound retained; longer continuous,
++active spoken STOP and real90-degree completion remain unaccepted. See
++[device profile](tools/voice/docs/B_LITE_DEVICE.md). Older embedded status below
++is historical; current deployed hardware remains the main repo M9.1 checkpoint.
++
++
+ **Last updated:** 12/11/2026  
+ **Last confirmed schedule:** Week 10/17 (11/11/2026)  
+ **Current focus:** STM32 firmware integration, communication and safety testing.
+diff --git a/README.md b/README.md
+index af591f79..ec770f9f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,26 @@
++**14/12/2026 — persistent interactive microphone software validated, hardware microphone check pending.**
++
++Run the actual installed app from this repository, not /tmp. Audio capture and
++whisper inference run separately from the single UDPv2 heartbeat owner; movement
++still requires a fresh `/confirm ID` and actual STM32 ACCEPTED. Spoken Stop and
++keyboard `/stop` have priority. `/pause` sends STOP before changing to HAND;
++`/resume` permits new speech after VOICE mode ACK, without replay or automatic START.
++Bridge UDPv2 and its timestamp/clock/source-age contract are unchanged. New final
++STM32 candidate retains Voice4s and permits HAND30s per authorized intent only.
++The source cap is not extended by KEEP or same-intent direction changes.
++
++Persistent offline dependencies: whisper.cpp v1.8.2 CPU Release at
++`/home/kietnt/Projects/voice-whisper-deps/whisper.cpp`; tiny.en checksum
++`921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`.
++Load paths with `source tools/voice/demo.env`. Main repository owns the complete
++Terminal A/B/C deployment/demo/fallback instructions:
++[B_LITE_FINAL_INTERACTIVE_DEMO_RUNBOOK.md](../graduation-thesis-wheelchair/docs/testing/B_LITE_FINAL_INTERACTIVE_DEMO_RUNBOOK.md).
++No downloads needed on wheelchair-b-lite. Real microphone recognition must be
++checked with VM physically disconnected before confirming any motion. A synthetic
++Forward fixture was misrecognized/rejected; synthetic Stop was recognized. This is
++not human microphone acceptance. `--keyboard-stop-only` keeps real speech while
++idle and uses keyboard STOP during motion; HAND remains the primary fallback.
++
+ # Graduation Thesis — STM32F407 Wheelchair Model
+ 
+ ## Project
+diff --git a/tools/voice/README.md b/tools/voice/README.md
+index 984a9f27..9fad8c8f 100644
+--- a/tools/voice/README.md
++++ b/tools/voice/README.md
+@@ -1,3 +1,9 @@
++**16December PC aliases:** exact whole-utterance11 phrases/five intents; use
++Forward / Go back / Left / Right / Stop if easier to pronounce. Runtime, model,
++timeouts and safety unchanged; initial prompt benchmark did not show benefit,
++so it remains disabled. [Current short offline command](docs/COMMAND_ALIASES.md).
++No new vehicle acceptance follows from local confirmations.
++
+ # English voice control — LOCAL MOCK ONLY
+ 
+ Thiết kế hiện tại được xác nhận ngày 01/12/2026: **English only**, tiến/lùi liên tục,
+@@ -31,14 +37,14 @@ Khi thấy `PENDING_CONFIRMATION`, gõ `/confirm 1` rồi Enter trong 10s.
+ Trong UDP active loop, cancel/EOF/Ctrl-C gửi STOP best-effort rồi đóng phiên.
+ Không có tùy chọn auto-confirm. Mỗi invocation xử lý một utterance.
+ 
+-Chỉ hỗ trợ đúng năm câu (không cần đọc góc khi quay):
++Năm intent với11 cách nói khớp toàn câu (không cần đọc góc khi quay):
+ 
+ | Câu nói | Application object sau validation |
+ |---|---|
+-| `Forward` | `{"intent":"FORWARD","continuous":true}` |
+-| `Backward` | `{"intent":"BACKWARD","continuous":true}` |
+-| `Turn left` | `{"intent":"TURN_LEFT","angle_deg":90}` |
+-| `Turn right` | `{"intent":"TURN_RIGHT","angle_deg":90}` |
++| `Forward` / `Go forward` / `Go straight` | `{"intent":"FORWARD","continuous":true}` |
++| `Backward` / `Backwards` / `Go back` | `{"intent":"BACKWARD","continuous":true}` |
++| `Turn left` / `Left` | `{"intent":"TURN_LEFT","angle_deg":90}` |
++| `Turn right` / `Right` | `{"intent":"TURN_RIGHT","angle_deg":90}` |
+ | `Stop` | `{"intent":"STOP"}` |
+ 
+ Forward/Backward không có `distance_mm`. `continuous=true` chỉ mô tả yêu cầu;
+@@ -53,7 +59,7 @@ Case, khoảng trắng và một dấu `.`/`!` cuối câu được chuẩn hóa
+ không fuzzy matching. Mọi câu khoảng cách cũ (`Move forward five meters`,
+ `Go backward two meters`), câu kèm góc (`Turn left 90 degrees`), câu ghép,
+ phủ định, câu hỏi và từ thừa đều bị từ chối. `Stop the wheelchair` cũng không
+-thuộc giao diện năm câu mới. STOP nhận hợp lệ hủy pending và emit ngay không
++thuộc whitelist. STOP nhận hợp lệ hủy pending và emit ngay không
+ cần confirmation; `/stop` vẫn dùng được khi ASR đang chờ.
+ 
+ ## Cài whisper.cpp trên Ubuntu
+diff --git a/tools/voice/scripts/generate_grammar.py b/tools/voice/scripts/generate_grammar.py
+index a4acf0e6..30487505 100644
+--- a/tools/voice/scripts/generate_grammar.py
++++ b/tools/voice/scripts/generate_grammar.py
+@@ -3,9 +3,15 @@ from pathlib import Path
+ 
+ rows = [
+     ("forward", "FORWARD", 1, 0),
++    ("go forward", "FORWARD", 1, 0),
++    ("go straight", "FORWARD", 1, 0),
+     ("backward", "BACKWARD", 1, 0),
++    ("backwards", "BACKWARD", 1, 0),
++    ("go back", "BACKWARD", 1, 0),
+     ("turn left", "TURN_LEFT", 0, 90),
++    ("left", "TURN_LEFT", 0, 90),
+     ("turn right", "TURN_RIGHT", 0, 90),
++    ("right", "TURN_RIGHT", 0, 90),
+     ("stop", "STOP", 0, 0),
+ ]
+ target = Path(__file__).resolve().parents[1] / "shared/grammar.tsv"
+diff --git a/tools/voice/shared/grammar.tsv b/tools/voice/shared/grammar.tsv
+index 0d20e18a..ead9a0eb 100644
+--- a/tools/voice/shared/grammar.tsv
++++ b/tools/voice/shared/grammar.tsv
+@@ -1,6 +1,12 @@
+ # phrase	intent	continuous (1=true, 0=false)	angle_deg (0=absent)
+ backward	BACKWARD	1	0
++backwards	BACKWARD	1	0
+ forward	FORWARD	1	0
++go back	BACKWARD	1	0
++go forward	FORWARD	1	0
++go straight	FORWARD	1	0
++left	TURN_LEFT	0	90
++right	TURN_RIGHT	0	90
+ stop	STOP	0	0
+ turn left	TURN_LEFT	0	90
+ turn right	TURN_RIGHT	0	90
+diff --git a/tools/voice/shared/rejected.txt b/tools/voice/shared/rejected.txt
+index 053ba022..b0c6707e 100644
+--- a/tools/voice/shared/rejected.txt
++++ b/tools/voice/shared/rejected.txt
+@@ -128,7 +128,15 @@ forward 1 meter
+ backward two meters
+ turn left 45 degrees
+ turn right 180 degrees
+-left
+-right
+ please forward
+ stop and forward
++do not go straight
++never go back
++not backwards
++left and right
++go straight then stop
++stop or go back
++right now
++all right
++please go back
++go back two meters
+diff --git a/tools/voice/tests/test_core.py b/tools/voice/tests/test_core.py
+index 7b959b85..f798e5bb 100644
+--- a/tools/voice/tests/test_core.py
++++ b/tools/voice/tests/test_core.py
+@@ -11,7 +11,8 @@ class ParserTests(unittest.TestCase):
+         self.parser = Parser()
+ 
+     def test_entire_shared_grammar(self):
+-        self.assertEqual(len(self.parser.commands), 5)
++        self.assertEqual(len(self.parser.commands), 11)
++        self.assertEqual({c.intent for c in self.parser.commands.values()}, set(Intent))
+         for phrase, expected in self.parser.commands.items():
+             with self.subTest(phrase=phrase):
+                 self.assertEqual(self.parser.parse(phrase), expected)
+diff --git a/tools/voice/voice_control/__main__.py b/tools/voice/voice_control/__main__.py
+index 9beeb3e8..7563becd 100644
+--- a/tools/voice/voice_control/__main__.py
++++ b/tools/voice/voice_control/__main__.py
+@@ -1,4 +1,4 @@
+-"""One utterance; explicit confirmation; default MockSink or opt-in simulated UDP."""
++"""One utterance; explicit confirmation; default MockSink or explicit UDP profile."""
+ import argparse
+ from concurrent.futures import ThreadPoolExecutor
+ import json
+@@ -25,29 +25,52 @@ def emit(session):
+     result = {"state": session.state, "error": session.error, "outputs": session.sink.events}
+     if hasattr(session.sink, "client"):
+         result["transport_state"] = session.sink.client.state
++        result["request_trace"] = session.sink.client.request_trace
+     print(json.dumps(result), flush=True)
+ 
+ 
+-def udp_active(session):
+-    from .udp_transport import KEEP_PERIOD_S
++def udp_active(session, vmoff_check=None, pulse_keeps=None):
++    from .udp_transport import next_keep_at
+     client = session.sink.client
+-    print("UDP MOCK_ONLY ACTIVE: /stop or /cancel stops; EOF/Ctrl-C stops and closes. "
+-          "Mode/authority are simulated, not STM32 firmware.", flush=True)
+-    next_keep = time.monotonic() + KEEP_PERIOD_S
++    print(f"UDP {client.profile} ACTIVE: /stop or /cancel stops; EOF/Ctrl-C stops and closes. "
++          "B-Lite device scope is at most 4 seconds; microphone is not listening while active.", flush=True)
++    next_keep = next_keep_at(client.last_send, time.monotonic(), client.keep_period)
++    if vmoff_check == "loss":
++        next_keep = client.active_since + .25  # Deliberate silence, then terminal query once.
++    pipeline = client.profile == "B_LITE_DEVICE"
+     while client.active:
+-        line = read_line(min(0.05, next_keep - time.monotonic()))
++        stop_at = client.active_since + .20 if vmoff_check == "stop" else float("inf")
++        if time.monotonic() >= stop_at:
++            session.stop()
++            break
++        line = read_line(min(.005 if pipeline else .05,
++                             (.005 if vmoff_check == "loss" else client.last_send+client.keep_period-time.monotonic()) if pipeline else next_keep-time.monotonic(),
++                             stop_at-time.monotonic()))
+         if line in ("/stop", "/cancel"):
+             session.stop()
+             break
+         if line is not None:
+             print("Active request: use /stop; a new movement requires a new confirmed session.", flush=True)
+-        if client.active and time.monotonic() >= next_keep:
++        if pipeline:
++            try:
++                session.sink.service(publish=vmoff_check != "loss")
++                if pulse_keeps is not None and client.keep_sent >= pulse_keeps and client.active:
++                    session.stop()  # supersede outstanding KEEP immediately; no ACK wait first
++            except RuntimeError as exc:
++                session.fail(exc)
++                break
++        elif client.active and time.monotonic() >= next_keep:
+             try:
+                 session.sink.heartbeat()
++                if vmoff_check == "loss" and client.state != "REVOKED":
++                    client.best_effort_stop()
++                    raise RuntimeError("VM-OFF silence did not return correlated REVOKED")
+             except RuntimeError as exc:
+                 session.fail(exc)
+                 break
+-            next_keep = time.monotonic() + KEEP_PERIOD_S
++            next_keep = next_keep_at(client.last_send, time.monotonic(), client.keep_period)
++    if client.state in ("COMPLETED", "LIMIT", "REVOKED", "FAULT"):
++        session._state(client.state)
+ 
+ 
+ def acquire(args, session):
+@@ -99,21 +122,57 @@ def acquire(args, session):
+ 
+ def main():
+     p = argparse.ArgumentParser(
+-        description="English direction voice — LOCAL MOCK ONLY",
++        description="English direction voice — local mock or explicit B-Lite device profile",
+         epilog="Say Forward, Backward, Turn left, Turn right or Stop. "
+                "Forward/Backward request continuous motion; turns target 90 degrees. "
+-               "Movement requires confirmation; no firmware authorization is issued.")
++               "Movement requires confirmation; B-Lite device profile retains the 4-second bound.")
+     modes = p.add_mutually_exclusive_group(required=True)
+     modes.add_argument("--text")
+     modes.add_argument("--wav", type=Path)
+     modes.add_argument("--mic", action="store_true")
++    modes.add_argument("--interactive-mic", action="store_true",
++                       help="persistent actual microphone; concurrent ASR and independent UDPv2 owner")
++    p.add_argument("--offline-mic",action="store_true",help="interactive MockSink only; rejects UDP, no socket/motor")
++    p.add_argument("--console",choices=("human","json"),default="human",help="interactive operator display; JSON evidence always in --event-log")
++    p.add_argument("--event-log",type=Path,help="new exclusive JSONL evidence file for interactive mode")
++    p.add_argument("--vad-endpoint",type=float,default=.20,help="candidate endpoint silence .10.. .50 seconds")
++    p.add_argument("--clip-cap",type=float,default=2.,help="candidate utterance cap1..2.5 seconds; capped movement rejected")
+     p.add_argument("--model", type=Path)
+     p.add_argument("--whisper-cli", default="whisper-cli")
+     p.add_argument("--threads", type=int, default=4)
+     p.add_argument("--device", default="default")
+-    p.add_argument("--udp", metavar="IP:PORT", help="opt-in V5.1 MOCK_ONLY UDP peer, e.g. 127.0.0.1:8765")
++    p.add_argument("--asr-timeout", type=float, default=2., help="interactive worker progress budget .25..5 seconds")
++    p.add_argument("--vad-rms", type=float, default=.008, help="interactive segmentation RMS .001.. .1")
++    p.add_argument("--keyboard-stop-only", action="store_true",
++                   help="interactive fallback: recognize only while idle; keyboard /stop during ACTIVE")
++    p.add_argument("--udp", metavar="IP:PORT", help="V5.1 UDP peer, e.g. 127.0.0.1:8765; select real device profile explicitly")
++    p.add_argument("--vmoff-check", choices=("stop", "loss"),
++                   help="physically disconnected VM only: automatic STOP at200ms or omit heartbeats until source expiry")
++    p.add_argument("--device-profile", choices=("MOCK_ONLY", "B_LITE_DEVICE"), default="MOCK_ONLY")
++    p.add_argument("--pulse-keeps", type=int,
++                   help="B-Lite bounded pulse: priority STOP immediately after N KEEP sends (1..60)")
+     p.add_argument("--udp-timeout", type=float, default=0.15, help="response deadline in seconds (default .15)")
+     args = p.parse_args()
++    if args.keyboard_stop_only and not args.interactive_mic:
++        p.error("--keyboard-stop-only requires --interactive-mic")
++    if args.offline_mic and (not args.interactive_mic or args.udp or args.device_profile!="MOCK_ONLY"):
++        p.error("--offline-mic requires --interactive-mic and MOCK_ONLY; rejects --udp before opening anything")
++    if args.interactive_mic:
++        if (args.model is None or args.vmoff_check or args.pulse_keeps is not None or
++            (not args.offline_mic and (not args.udp or args.device_profile!="B_LITE_DEVICE"))):
++            p.error("interactive mode requires English model and either offline MOCK_ONLY or explicit device UDP; no pulse flags")
++        if args.event_log is None:p.error("--interactive-mic requires --event-log NEW_FILE; do not pipe evidence through tee")
++        from .interactive import run
++        try:return run(args)
++        except (AudioError,OSError,ValueError) as exc:
++            if args.console=="json":print(json.dumps({"event":"ERROR","error":str(exc)}),flush=True)
++            else:print("BLOCKED: "+str(exc)+". Keep/cut VM OFF.",flush=True)
++            return 2
++    if args.vmoff_check and (not args.udp or args.device_profile != "B_LITE_DEVICE"):
++        p.error("--vmoff-check requires --udp and --device-profile B_LITE_DEVICE; physically disconnect VM")
++    if args.pulse_keeps is not None and (not args.udp or args.device_profile != "B_LITE_DEVICE" or
++                                       args.vmoff_check or not 1 <= args.pulse_keeps <= 60):
++        p.error("--pulse-keeps requires B_LITE_DEVICE UDP,1..60, and no --vmoff-check")
+     if args.text is None and args.model is None:
+         p.error("--model is required for --wav/--mic")
+     client = None
+@@ -121,7 +180,7 @@ def main():
+         from .udp_transport import UDPClient, UDPSink
+         try:
+             host, port = args.udp.rsplit(":", 1)
+-            client = UDPClient(host, int(port), args.udp_timeout)
++            client = UDPClient(host, int(port), args.udp_timeout, args.device_profile)
+         except ValueError as exc:
+             p.error(str(exc))
+         session = Session(sink=UDPSink(client))
+@@ -148,10 +207,10 @@ def main():
+                 else:
+                     session.cancel()  # no spoken/implicit confirmation
+         if client and client.active:
+-            print("SIMULATED AUTHORITY: " + json.dumps(client.last_response), flush=True)
+-            udp_active(session)
++            print(f"{client.profile} STM32/transport result: " + json.dumps(client.last_response), flush=True)
++            udp_active(session, args.vmoff_check, args.pulse_keeps)
+         emit(session)
+-        return 0 if session.state == "MOCK_OUTPUT" else 2
++        return 0 if session.state in ("MOCK_OUTPUT", "DEVICE_OUTPUT", "COMPLETED", "LIMIT") else 2
+     except (EOFError, KeyboardInterrupt):
+         if client and client.active:
+             session.stop()
+diff --git a/tools/voice/voice_control/audio.py b/tools/voice/voice_control/audio.py
+index db293c3f..144de5d4 100644
+--- a/tools/voice/voice_control/audio.py
++++ b/tools/voice/voice_control/audio.py
+@@ -17,6 +17,13 @@ class AudioError(RuntimeError):
+     pass
+ 
+ 
++class InferenceTimeout(AudioError):
++    """Recoverable only after confirmed cleanup AND an authority-free owner ACK."""
++    def __init__(self):
++        super().__init__('inference timed out')
++        self.details = {}
++
++
+ def check_wav(path):
+     try:
+         with wave.open(str(path), "rb") as wav:
+@@ -60,7 +67,7 @@ class Whisper:
+             raise AudioError("inference timeout must be 0..120 seconds")
+         self.threads, self.timeout = threads, timeout
+ 
+-    def transcribe(self, path, cancel=None):
++    def transcribe(self, path, cancel=None, *, allow_empty=False):
+         cancel = cancel or threading.Event()
+         duration = check_wav(path)
+         if cancel.is_set():
+@@ -75,12 +82,14 @@ class Whisper:
+                 # Files avoid pipe deadlocks while allowing cancellation polling.
+                 with tempfile.TemporaryFile() as log:
+                     process = subprocess.Popen(args, stdout=log, stderr=log)
++                    failure = None
+                     try:
+                         while process.poll() is None:
+                             if cancel.wait(0.05):
+                                 raise AudioError("inference cancelled")
+                             if time.monotonic() - started >= self.timeout:
+-                                raise AudioError("inference timed out")
++                                failure = InferenceTimeout()
++                                raise failure
+                         if cancel.is_set():
+                             raise AudioError("inference cancelled")
+                         if process.returncode:
+@@ -89,12 +98,21 @@ class Whisper:
+                     finally:
+                         if process.poll() is None:
+                             process.kill()
+-                        process.wait()
++                        try:
++                            process.wait(timeout=.2)
++                        except subprocess.TimeoutExpired as exc:
++                            raise AudioError('whisper cleanup did not reap within200ms; unsafe to recover') from exc
++                        if failure is not None:
++                            log.seek(0,2);size=log.tell();log.seek(max(0,size-2000))
++                            failure.details = dict(pid=process.pid, exitcode=process.returncode,
++                                reaped=True, elapsed_s=time.monotonic()-started,
++                                timeout_s=self.timeout, argv=args,
++                                diagnostic_tail=log.read(2000).decode(errors='replace'))
+                 result = output.with_suffix(".txt")
+                 if not result.is_file() or result.stat().st_size > 4096:
+                     raise AudioError("missing or oversized transcription output")
+                 text = result.read_text(encoding="utf-8").strip()
+-                if not text or len(text) > 160:
++                if (not text and not allow_empty) or len(text) > 160:
+                     raise AudioError("empty or oversized transcript")
+             except (OSError, UnicodeError) as exc:
+                 raise AudioError(str(exc)) from exc
+diff --git a/tools/voice/voice_control/core.py b/tools/voice/voice_control/core.py
+index 2c9b06fe..05181a23 100644
+--- a/tools/voice/voice_control/core.py
++++ b/tools/voice/voice_control/core.py
+@@ -162,7 +162,7 @@ class Session:
+             command.validate()
+             self._state("CONFIRMED")
+             self.sink.emit(command)
+-            self._state("MOCK_OUTPUT")
++            self._state(getattr(self.sink, "output_state", "MOCK_OUTPUT"))
+             return True
+         except Exception as exc:
+             self.fail(exc)
+@@ -172,6 +172,6 @@ class Session:
+         self.cancel()
+         try:
+             self.sink.emit(Command(Intent.STOP))
+-            self._state("MOCK_OUTPUT")
++            self._state(getattr(self.sink, "output_state", "MOCK_OUTPUT"))
+         except Exception as exc:
+             self.fail(exc)
+diff --git a/tools/voice/voice_control/pc_protocol.py b/tools/voice/voice_control/pc_protocol.py
+index 547d1225..65c27730 100644
+--- a/tools/voice/voice_control/pc_protocol.py
++++ b/tools/voice/voice_control/pc_protocol.py
+@@ -1,4 +1,4 @@
+-"""V5.1 bounded JSON/UDP simulation protocol, NOT the STM32 UART protocol."""
++"""V5.1 bounded PC JSON/UDP profiles, distinct from the STM32 UART protocol."""
+ import json
+ import re
+ from .core import Command, Intent
+@@ -45,9 +45,15 @@ def validate_request(r):
+     if not valid_id(r["session"]) or not integer(r["request"]) or r["source"] not in ("VOICE", "HAND"):
+         raise ProtocolError("invalid identity")
+     # Only a validated identity can be echoed in an error response.
+-    if type(r["v"]) is not int or r["v"] != VERSION:
++    if type(r["v"]) is not int or r["v"] not in (1, 2):
+         raise ProtocolError("unsupported version", r)
+-    if not isinstance(r["type"], str) or r["type"] not in TYPES or set(r) != BASE | TYPES[r["type"]]:
++    types = TYPES if r["v"] == 1 else {"ARM": set(), **{k: v for k, v in TYPES.items() if k != "OPEN"}}
++    fields = types.get(r["type"]) if isinstance(r["type"], str) else None
++    if fields is not None and r["v"] == 2 and r["type"] in ("START", "KEEP"):
++        fields = fields | {"elapsed"}
++        if not integer(r.get("elapsed"), 0) or r["elapsed"] > 5000:
++            raise ProtocolError("invalid relative generation timestamp", r)
++    if fields is None or set(r) != BASE | fields:
+         raise ProtocolError("unknown type or fields", r)
+     if r["type"] in ("START", "KEEP") and not valid_id(r["token"]):
+         raise ProtocolError("invalid token", r)
+@@ -104,14 +110,23 @@ RESPONSE_KEYS = {"v", "kind", "bridge", "session", "request", "source", "status"
+                  "authority", "reason", "mode", "state", "active", "token"}
+ 
+ 
+-def validate_response(r):
+-    if not isinstance(r, dict) or set(r) != RESPONSE_KEYS:
++def validate_response(r, profile="MOCK_ONLY"):
++    if profile not in ("MOCK_ONLY", "B_LITE_DEVICE"):
++        raise ProtocolError("unknown response profile")
++    expected = RESPONSE_KEYS | ({"epoch", "elapsed", "report"} if profile == "B_LITE_DEVICE" else set())
++    if not isinstance(r, dict) or set(r) != expected:
+         raise ProtocolError("invalid response fields")
+-    if (type(r["v"]) is not int or r["v"] != VERSION or r["kind"] != "MOCK_ONLY" or
++    if profile == "B_LITE_DEVICE" and (
++            not isinstance(r["epoch"], str) or re.fullmatch(r"[0-9a-f]{16}", r["epoch"]) is None or
++            not integer(r["elapsed"], 0) or r["elapsed"] > 5500 or not integer(r["report"], 0)):
++        raise ProtocolError("invalid session context")
++    authorities = ("AUTHORIZED", "NOT_AUTHORIZED", "ACCEPTED", "CONTINUING", "STOPPED", "CLOSED", "REJECTED")
++    if profile == "B_LITE_DEVICE":
++        authorities += ("COMPLETED", "LIMIT", "REVOKED", "FAULT")
++    if (type(r["v"]) is not int or r["v"] != (2 if profile == "B_LITE_DEVICE" else VERSION) or r["kind"] != profile or
+             r["bridge"] != "RECEIVED" or not valid_id(r["session"]) or
+             not integer(r["request"]) or r["source"] not in ("VOICE", "HAND") or
+-            r["status"] not in ("ACK", "REJECT") or r["authority"] not in (
+-                "AUTHORIZED", "NOT_AUTHORIZED", "ACCEPTED", "CONTINUING", "STOPPED", "CLOSED", "REJECTED") or
++            r["status"] not in ("ACK", "REJECT") or r["authority"] not in authorities or
+             r["mode"] not in ("OFF", "HAND", "VOICE") or r["state"] not in ("IDLE", "ACTIVE") or
+             not integer(r["active"], 0) or (r["token"] != "" and not valid_id(r["token"])) or
+             not isinstance(r["reason"], str) or re.fullmatch(r"[A-Z_]{1,40}", r["reason"]) is None):
+@@ -122,9 +137,9 @@ def validate_response(r):
+     return r
+ 
+ 
+-def encode_response(r):
+-    return _dump(validate_response(r))
++def encode_response(r, profile="MOCK_ONLY"):
++    return _dump(validate_response(r, profile))
+ 
+ 
+-def decode_response(data):
+-    return validate_response(_load(data))
++def decode_response(data, profile="MOCK_ONLY"):
++    return validate_response(_load(data), profile)
+diff --git a/tools/voice/voice_control/udp_transport.py b/tools/voice/voice_control/udp_transport.py
+index 897f1c14..eb0ba25a 100644
+--- a/tools/voice/voice_control/udp_transport.py
++++ b/tools/voice/voice_control/udp_transport.py
+@@ -1,15 +1,21 @@
+-"""Opt-in PC client for the V5.1 MOCK_ONLY UDP endpoint; no automatic replay."""
++"""V5.1 PC client with explicit MOCK_ONLY/B_LITE_DEVICE profile; no automatic replay."""
+ import ipaddress
+ import math
+ import socket
+ import time
+ import uuid
++from datetime import datetime, timezone
+ from .core import Intent
+ from .pc_protocol import (MAX_PACKET, MAX_REQUEST, ProtocolError, decode_response, encode_request)
+ 
+ KEEP_PERIOD_S = 0.1
+ 
+ 
++def next_keep_at(last_send, now, period=KEEP_PERIOD_S):
++    """Send-based cadence; a missed slot never creates a replay/burst queue."""
++    return max(last_send + period, now)
++
++
+ class TransportError(RuntimeError):
+     pass
+ 
+@@ -21,12 +27,18 @@ class UDPClient:
+     START is a low-level protocol operation; the CLI only calls it via Session's
+     confirmed sink. The wire protocol cannot attest a human confirmation.
+     """
+-    def __init__(self, host="127.0.0.1", port=8765, timeout=0.15):
++    def __init__(self, host="127.0.0.1", port=8765, timeout=0.15, profile="MOCK_ONLY"):
+         ipaddress.IPv4Address(host)
+         if type(port) is not int or not 1 <= port <= 65535:
+             raise ValueError("UDP port must be 1..65535")
+         if not math.isfinite(timeout) or not 0 < timeout <= 1:
+             raise ValueError("UDP timeout must be 0..1 seconds")
++        if profile not in ("MOCK_ONLY", "B_LITE_DEVICE"):
++            raise ValueError("unknown device profile")
++        self.profile = profile
++        self.keep_period = 0.05 if profile == "B_LITE_DEVICE" else KEEP_PERIOD_S
++        self.last_send = 0.0
++        self.active_since = 0.0
+         self.endpoint = (host, port)
+         self.timeout = timeout
+         self.socket = None
+@@ -36,6 +48,58 @@ class UDPClient:
+         self.active = 0
+         self.state = "IDLE"
+         self.last_response = None
++        self.pending = {}  # KEEP only; one owner, at most four in flight.
++        self.request_trace = []
++        self.trace_dropped = 0
++        self.keep_sent = 0
++        self._keep_due = 0.0
++        self._proof_origin = 0.0
++        self._proof_request = 0
++        self._epoch = None
++        self._beacon = None
++        self.device = None
++        if self.profile == "B_LITE_DEVICE":
++            from .device_session import DeviceSession
++            self.device = DeviceSession(self)
++
++    def _send(self, sock, request):
++        trace = dict(request=request["request"], type=request["type"],
++                     sent_token=request.get("token", ""), active=request.get("active", 0),
++                     send_utc=datetime.now(timezone.utc).isoformat(),
++                     send_monotonic_s=time.monotonic(), receive_monotonic_s=None,
++                     rtt_ms=None, authority=None, central_beacon_ms=None)
++        self.last_send = trace["send_monotonic_s"]
++        if len(self.request_trace) < 256:
++            self.request_trace.append(trace)
++        else:
++            self.trace_dropped += 1
++        data = encode_request(request)
++        if sock.send(data) != len(data):
++            raise OSError("short UDP send")
++        return trace
++
++    @staticmethod
++    def _trace_reply(trace, reply):
++        trace["receive_monotonic_s"] = time.monotonic()
++        trace["rtt_ms"] = (trace["receive_monotonic_s"] - trace["send_monotonic_s"]) * 1000
++        trace["authority"] = reply["authority"]
++        trace["reason"] = reply["reason"]
++        trace["received_token"] = reply["token"]
++        trace["central_beacon_ms"] = reply.get("report") if reply["v"] == 2 else (int(reply["token"][16:24], 16) if reply["token"] else None)
++
++    def _cancel_pending(self):
++        for _, trace in self.pending.values():
++            trace["cancelled"] = True
++        self.pending.clear()
++
++    def _proof(self, reply, origin):
++        self.token = reply["token"]  # MOCK_ONLY opaque authorization.
++        return True
++
++    def _uncertain(self, exc):
++        self.state = "UNCERTAIN"
++        self.best_effort_stop()
++        return TransportError(f"UNCERTAIN: {exc}")
+ 
+     def _message(self, kind, **fields):
+         if kind != "STOP" and self.request >= MAX_REQUEST - 1:
+@@ -44,7 +108,7 @@ class UDPClient:
+             self.token = ""
+             raise TransportError("request counter exhausted; explicit reconnect required")
+         self.request = min(self.request + 1, MAX_REQUEST)  # STOP remains available at exhaustion.
+-        return {"v": 1, "type": kind, "source": "VOICE", "session": self.session,
++        return {"v": 2 if self.device else 1, "type": kind, "source": "VOICE", "session": self.session,
+                 "request": self.request, **fields}
+ 
+     def _socket(self):
+@@ -62,18 +126,21 @@ class UDPClient:
+         self.last_response = None
+         try:
+             sock = self._socket()
+-            sock.send(encode_request(r))
+-            deadline = time.monotonic() + self.timeout
++            trace = self._send(sock, r)
++            deadline = self.last_send + self.timeout
+             while True:
+                 remaining = deadline - time.monotonic()
+                 if remaining <= 0:
+                     raise TimeoutError("UDP response deadline")
+                 sock.settimeout(remaining)
+                 data = sock.recv(MAX_PACKET + 1)
+-                reply = decode_response(data)
++                reply = decode_response(data, self.profile)
+                 if (reply["session"], reply["request"], reply["source"]) != (self.session, r["request"], "VOICE"):
+                     continue
++                if self.device and r["type"] == "START" and reply["authority"] == "CONTINUING":
++                    continue  # Observation can overtake ACCEPTED; never substitute for START ACK.
+                 self.last_response = reply
++                self._trace_reply(trace, reply)
+                 if reply["status"] == "REJECT":
+                     self.state = "REJECTED"
+                     self.active = 0
+@@ -87,17 +154,25 @@ class UDPClient:
+             raise TransportError(f"UNCERTAIN: {exc}") from exc
+ 
+     def open(self):
++        if self.device:
++            return self.device.open()
+         if self.request != 0:
+             raise TransportError("explicit reconnect required")
+         reply = self._exchange(self._message("OPEN"))
+-        if reply["authority"] != "AUTHORIZED" or not reply["token"]:
++        if (reply["authority"] != "AUTHORIZED" or not reply["token"] or
++                (self.profile == "B_LITE_DEVICE" and reply["mode"] != "VOICE")):
+             self.state = "REJECTED"
+             raise TransportError(reply["reason"])
+-        self.token = reply["token"]
++        try:
++            self._proof(reply, self.last_send)
++        except ProtocolError as exc:
++            raise self._uncertain(exc) from exc
+         self.state = "READY"
+         return reply
+ 
+     def start(self, command):
++        if self.device:
++            return self.device.start(command)
+         command.validate()
+         if command.intent == Intent.STOP:
+             return self.stop()
+@@ -112,9 +187,12 @@ class UDPClient:
+             reply = self._exchange(r)
+             if reply["authority"] != "ACCEPTED" or reply["active"] != r["request"] or not reply["token"]:
+                 raise ProtocolError("inconsistent START acknowledgment")
+-            self.token = reply["token"]
++            self._proof(reply, self.last_send)
+             self.active = r["request"]
++            self.active_since = self.last_send
+             self.state = "ACTIVE"
++            self.keep_sent = 0
++            self._keep_due = self.last_send + self.keep_period
+             return reply
+         except (TransportError, ProtocolError) as exc:
+             if isinstance(exc, ProtocolError):
+@@ -123,14 +201,26 @@ class UDPClient:
+             raise TransportError(str(exc)) from exc
+ 
+     def keep(self):
++        if self.device:
++            return self.device.pump()
+         if self.state != "ACTIVE" or not self.active:
+             raise TransportError("KEEP requires an active request")
++        if self.pending:
++            raise self._uncertain("cannot mix synchronous KEEP with pending pipeline")
+         active = self.active
+         try:
+             reply = self._exchange(self._message("KEEP", token=self.token, active=active))
++            if (self.profile == "B_LITE_DEVICE" and reply["authority"] in
++                    ("COMPLETED", "LIMIT", "REVOKED", "FAULT", "STOPPED", "CLOSED")):
++                if reply["active"] or reply["token"] or reply["state"] != "IDLE":
++                    raise ProtocolError("inconsistent terminal result")
++                self.active = 0
++                self.token = ""
++                self.state = reply["authority"]
++                return reply
+             if reply["authority"] != "CONTINUING" or reply["active"] != active or not reply["token"]:
+                 raise ProtocolError("inconsistent KEEP acknowledgment")
+-            self.token = reply["token"]
++            self._proof(reply, self.last_send)
+             return reply
+         except (TransportError, ProtocolError) as exc:
+             if isinstance(exc, ProtocolError):
+@@ -138,9 +228,18 @@ class UDPClient:
+             self.best_effort_stop()
+             raise TransportError(str(exc)) from exc
+ 
++    def pump_keep(self, publish=True):
++        if not self.device:
++            raise TransportError("publisher requires B_LITE_DEVICE")
++        return self.device.pump(publish)
++
+     def stop(self):
++        if self.device:
++            return self.device.stop()
++        self._cancel_pending()
+         self.active = 0
+         self.token = ""
++        self.state = "STOPPING"
+         reply = self._exchange(self._message("STOP"))
+         if reply["authority"] != "STOPPED" or reply["state"] != "IDLE":
+             self.state = "UNCERTAIN"
+@@ -150,6 +249,11 @@ class UDPClient:
+ 
+     def best_effort_stop(self):
+         # Deliberately no success claim or ACK wait on an uncertain path.
++        if self.device:
++            self.device.cancel()
++        self._cancel_pending()
++        if self.state == "ACTIVE":
++            self.state = "UNCERTAIN"
+         self.active = 0
+         self.token = ""
+         try:
+@@ -163,6 +267,8 @@ class UDPClient:
+                 self.stop()
+             except TransportError:
+                 self.best_effort_stop()
++        if self.device:
++            self.device.cancel()
+         if self.socket:
+             try:
+                 # CLOSE is restrictive; never reopen or resend a cached START.
+@@ -182,6 +288,10 @@ class UDPClient:
+         self.token = ""
+         self.state = "IDLE"
+         self.last_response = None
++        self._epoch = self._beacon = None
++        self._proof_request = 0
++        if self.device:
++            self.device.reset()
+         return self.open()  # Authorizes only; has no cached command to replay.
+ 
+ 
+@@ -190,9 +300,10 @@ class UDPSink:
+     def __init__(self, client):
+         self.client = client
+         self.events = []
++        self.output_state = "DEVICE_OUTPUT" if client.profile == "B_LITE_DEVICE" else "MOCK_OUTPUT"
+ 
+     def _failure(self, exc):
+-        self.events.append({"kind": "MOCK_ONLY", "status": self.client.state,
++        self.events.append({"kind": self.client.profile, "status": self.client.state,
+                             "reason": str(exc), "authority": "NOT_CONFIRMED"})
+ 
+     def emit(self, command):
+@@ -207,8 +318,21 @@ class UDPSink:
+             raise
+ 
+     def heartbeat(self):
++        if self.client.device:
++            return self.service()
++        try:
++            reply = self.client.keep()
++            self.events.append(reply)
++            return reply
++        except TransportError as exc:
++            self._failure(exc)
++            raise
++
++    def service(self, publish=True):
+         try:
+-            return self.client.keep()
++            replies = self.client.pump_keep(publish)
++            self.events.extend(replies)
++            return replies
+         except TransportError as exc:
+             self._failure(exc)
+             raise

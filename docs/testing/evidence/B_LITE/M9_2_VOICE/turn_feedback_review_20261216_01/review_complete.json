@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-16T15:26:44.911028+00:00",
+  "status": "OFFLINE REVIEW COMPLETE; original ABORT retained, no new hardware approval/execution",
+  "raw_pairs": 336,
+  "CLI_exit0": 1009,
+  "original_files_unchanged": 1065,
+  "source": "Unchanged RF4/Voice indoor V3; clean PC worktree",
+  "focused_software_test_command": "python3 -B /home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/turn_feedback_review_20261216_01/test_feedback.py",
+  "actual_test_exit": 0,
+  "test_result": "8 tests in0.003s; OK; fake sockets/clock only; synthetic receipt time explicitly not recovered evidence",
+  "key_conclusion": "PC admitted-feedback continuity failure with healthy newer central STATUS at Bridge, downstream delivery/read/filter location not established. No demonstrated production defect.",
+  "missing_exact_values": [
+    "last health_received monotonic timestamp",
+    "silence-check T/exact elapsed gap",
+    "first restrictive STOP packet/tick",
+    "Motion stop_ms and final output-off tail",
+    "central odometry progress/COMPLETED",
+    "operator-observed physical rotation"
+  ],
+  "prior_functional_closeouts_unchanged": [
+    "docs/testing/B_LITE_VOICE_POWERED_BACKWARD_CLOSEOUT.md",
+    "docs/testing/B_LITE_VOICE_POWERED_SPOKEN_STOP_CLOSEOUT.md"
+  ],
+  "VAD_worker_exception_timeout": null,
+  "worker_clean_exit_codes": [
+    0,
+    0
+  ],
+  "no_hardware_mic_packet_capture_network_or_firmware_Runtime_changes_build_flash_reset_commit_push": true,
+  "next_action": "Proposed only: one fresh separately approved Left/Right campaign, same guards/persistent mic, bounded passive PC UDP pcap. No trial/helper session created or hardware approval recorded. VM physically disconnected.",
+  "hashes": {
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/turn_feedback_review_20261216_01/verification.json": "f9d128052601518511507f6f992bbc3347700af6b790046b1412a5c6e033edad",
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/turn_feedback_review_20261216_01/original_artifact_hashes.json": "8012e97046d79681cbe1878c268c76221f5b180ea3bf9bfbceeef92b527d52d0",
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/turn_feedback_review_20261216_01/review.py": "b401bf783f5e328db18a542dbe434459436fc5b088a10c97beda5abd0969fbb7",
+    "docs/testing/evidence/B_LITE/M9_2_VOICE/turn_feedback_review_20261216_01/test_feedback.py": "23359b6a1aa81ff5f2456349090a98ecebf1df83f2fed6557160a4498871d3f6",
+    "PROJECT_STATUS.md": "a5204aad2a708b1239507783854c6383375fd1ba53c5e0e5d1982db8beb6ed26",
+    "CODEX_HANDOVER.md": "6bdbf73bc4b585b21f6793c42eb273a67bfa8a569e3948d1753c90ae96e8596d",
+    "docs/testing/B_LITE_VOICE_TURN_FEEDBACK_SILENCE_REVIEW.md": "98ef9b544fa02d9b0bc310bbc211fe61fef17aa15555a2477ee6b89df5dbe9b8",
+    "docs/testing/B_LITE_VOICE_TURN_FEEDBACK_NEXT_PROPOSAL.md": "5f6a030e86ce041246132ec75cc449090133b7cf1fb2dd707818e11a6398eec0"
+  }
+}

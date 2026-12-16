@@ -1,0 +1,480 @@
+{
+  "scope": "FILE-ONLY PCM/STATISTICS comparison and saved-file ASR; no microphone/device execution",
+  "gain_before_and_after": ".19 measured wpctl, unchanged during this take; NOT assumed equal to prior failed capture gain",
+  "noise_4_12": {
+    "p25": 0.0013450631079441728,
+    "p50": 0.001730578411701475,
+    "p75": 0.00237919220315368,
+    "p95": 0.003709435188188339,
+    "p99": 0.004476886354592707
+  },
+  "DC_4_12_max_abs_pcm": 106.215625,
+  "rail_samples_after4s": 0,
+  "actual_recording_startup": {
+    "production_and_selected": "both READY84 frames/1.68s; noise floor.00202405, threshold.008; startup rail/DC discarded"
+  },
+  "policy_comparison": [
+    {
+      "case": "actual_previous_calibration_stats",
+      "old": {
+        "median": 0.00740480668070778,
+        "required": 0.01851201670176945,
+        "ceiling": 0.016,
+        "peak_limit": 0.008,
+        "result": "REJECT_NOISE"
+      },
+      "ceiling_only020": {
+        "median": 0.00740480668070778,
+        "required": 0.01851201670176945,
+        "ceiling": 0.02,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      },
+      "peak_relative_only": {
+        "median": 0.00740480668070778,
+        "required": 0.01851201670176945,
+        "ceiling": 0.016,
+        "peak_limit": 0.01851201670176945,
+        "result": "REJECT_NOISE"
+      },
+      "selected_bounded020": {
+        "median": 0.00740480668070778,
+        "required": 0.01851201670176945,
+        "ceiling": 0.02,
+        "peak_limit": 0.01851201670176945,
+        "result": "READY_ENERGY_POLICY"
+      },
+      "broader024_not_selected": {
+        "median": 0.00740480668070778,
+        "required": 0.01851201670176945,
+        "ceiling": 0.024,
+        "peak_limit": 0.01851201670176945,
+        "result": "READY_ENERGY_POLICY"
+      }
+    },
+    {
+      "case": "synthetic_sustained_unusable_noise",
+      "old": {
+        "median": 0.009,
+        "required": 0.0225,
+        "ceiling": 0.016,
+        "peak_limit": 0.008,
+        "result": "REJECT_NOISE"
+      },
+      "ceiling_only020": {
+        "median": 0.009,
+        "required": 0.0225,
+        "ceiling": 0.02,
+        "peak_limit": 0.008,
+        "result": "REJECT_NOISE"
+      },
+      "peak_relative_only": {
+        "median": 0.009,
+        "required": 0.0225,
+        "ceiling": 0.016,
+        "peak_limit": 0.0225,
+        "result": "REJECT_NOISE"
+      },
+      "selected_bounded020": {
+        "median": 0.009,
+        "required": 0.0225,
+        "ceiling": 0.02,
+        "peak_limit": 0.0225,
+        "result": "REJECT_NOISE"
+      },
+      "broader024_not_selected": {
+        "median": 0.009,
+        "required": 0.0225,
+        "ceiling": 0.024,
+        "peak_limit": 0.0225,
+        "result": "READY_ENERGY_POLICY"
+      }
+    },
+    {
+      "case": "synthetic_brief_speech",
+      "old": {
+        "median": 0.0,
+        "required": 0.008,
+        "ceiling": 0.016,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      },
+      "ceiling_only020": {
+        "median": 0.0,
+        "required": 0.008,
+        "ceiling": 0.02,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      },
+      "peak_relative_only": {
+        "median": 0.0,
+        "required": 0.008,
+        "ceiling": 0.016,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      },
+      "selected_bounded020": {
+        "median": 0.0,
+        "required": 0.008,
+        "ceiling": 0.02,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      },
+      "broader024_not_selected": {
+        "median": 0.0,
+        "required": 0.008,
+        "ceiling": 0.024,
+        "peak_limit": 0.008,
+        "result": "REJECT_PEAK"
+      }
+    }
+  ],
+  "utterances": [
+    {
+      "cue_s": 12,
+      "operator_label": "FORWARD",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 0,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_00.wav",
+          "start_s": 13.680000000000001,
+          "end_s": 14.8,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "forward.",
+          "elapsed_s": 1.05474530399988,
+          "parsed": {
+            "intent": "FORWARD",
+            "continuous": true
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 0,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_00.wav",
+          "start_s": 13.700000000000001,
+          "end_s": 14.34,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "forward.",
+          "elapsed_s": 1.155015694001122,
+          "parsed": {
+            "intent": "FORWARD",
+            "continuous": true
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 16,
+      "operator_label": "BACKWARD",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 1,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_01.wav",
+          "start_s": 17.26,
+          "end_s": 18.04,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Go back.",
+          "elapsed_s": 1.0548161279984924,
+          "parsed": {
+            "intent": "BACKWARD",
+            "continuous": true
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 1,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_01.wav",
+          "start_s": 17.26,
+          "end_s": 17.94,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Go back.",
+          "elapsed_s": 1.1045581540001876,
+          "parsed": {
+            "intent": "BACKWARD",
+            "continuous": true
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 20,
+      "operator_label": "TURN_LEFT",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 2,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_02.wav",
+          "start_s": 20.900000000000002,
+          "end_s": 21.62,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Left.",
+          "elapsed_s": 1.1549729389989807,
+          "parsed": {
+            "intent": "TURN_LEFT",
+            "angle_deg": 90
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 2,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_02.wav",
+          "start_s": 20.92,
+          "end_s": 21.54,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Left.",
+          "elapsed_s": 1.0546655069992994,
+          "parsed": {
+            "intent": "TURN_LEFT",
+            "angle_deg": 90
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 24,
+      "operator_label": "TURN_RIGHT",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 3,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_03.wav",
+          "start_s": 24.560000000000002,
+          "end_s": 25.48,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Right.",
+          "elapsed_s": 1.1043570380006713,
+          "parsed": {
+            "intent": "TURN_RIGHT",
+            "angle_deg": 90
+          }
+        },
+        {
+          "case": "production",
+          "clip": 4,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_04.wav",
+          "start_s": 27.2,
+          "end_s": 29.2,
+          "complete": false,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.155324424000355,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 3,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_03.wav",
+          "start_s": 24.580000000000002,
+          "end_s": 25.16,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Right.",
+          "elapsed_s": 1.154167872000471,
+          "parsed": {
+            "intent": "TURN_RIGHT",
+            "angle_deg": 90
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 28,
+      "operator_label": "STOP",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 4,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_04.wav",
+          "start_s": 27.2,
+          "end_s": 29.2,
+          "complete": false,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.155324424000355,
+          "parsed": {
+            "intent": "STOP"
+          }
+        },
+        {
+          "case": "production",
+          "clip": 5,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_05.wav",
+          "start_s": 29.2,
+          "end_s": 30.14,
+          "complete": false,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "[BLANK_AUDIO]",
+          "elapsed_s": 1.1548390979987744,
+          "parse_rejection": "unsupported transcript characters"
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 4,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_04.wav",
+          "start_s": 28.900000000000002,
+          "end_s": 29.5,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.15536762299962,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 32,
+      "operator_label": "STOP_SHORT",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 6,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_06.wav",
+          "start_s": 34.279999999999994,
+          "end_s": 34.96,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.1550663239995629,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 5,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_05.wav",
+          "start_s": 34.44,
+          "end_s": 34.92,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.1046383550001337,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ]
+    },
+    {
+      "cue_s": 36,
+      "operator_label": "STOP",
+      "host_cue_precision": "Process-launch prompt time; not acoustic onset/STOP latency",
+      "production": [
+        {
+          "case": "production",
+          "clip": 7,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_07.wav",
+          "start_s": 37.68,
+          "end_s": 38.34,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "Stop.",
+          "elapsed_s": 1.1547519039995677,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ],
+      "bounded_for_old_noise": [
+        {
+          "case": "bounded_for_old_noise",
+          "clip": 6,
+          "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/bounded_for_old_noise/clip_06.wav",
+          "start_s": 37.839999999999996,
+          "end_s": 38.32,
+          "complete": true,
+          "scope": "OFFLINE SAVED PCM inference; no mic/UDP/device",
+          "transcript": "stop.",
+          "elapsed_s": 1.1046764749989961,
+          "parsed": {
+            "intent": "STOP"
+          }
+        }
+      ]
+    }
+  ],
+  "all_three_STOP_at_ceiling020_ASR": [
+    {
+      "case": "ceiling020",
+      "clip": 4,
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/ceiling020/clip_04.wav",
+      "start_s": 29.02,
+      "end_s": 29.5,
+      "complete": true,
+      "scope": "OFFLINE saved PCM, ceiling sensitivity STOP only; no microphone or UDP",
+      "transcript": "Stop.",
+      "elapsed_s": 1.1548040800007584,
+      "parsed": {
+        "intent": "STOP"
+      }
+    },
+    {
+      "case": "ceiling020",
+      "clip": 5,
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/ceiling020/clip_05.wav",
+      "start_s": 34.44,
+      "end_s": 34.92,
+      "complete": true,
+      "scope": "OFFLINE saved PCM, ceiling sensitivity STOP only; no microphone or UDP",
+      "transcript": "Stop.",
+      "elapsed_s": 1.1040748699997494,
+      "parsed": {
+        "intent": "STOP"
+      }
+    },
+    {
+      "case": "ceiling020",
+      "clip": 6,
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/ceiling020/clip_06.wav",
+      "start_s": 37.839999999999996,
+      "end_s": 38.3,
+      "complete": true,
+      "scope": "OFFLINE saved PCM, ceiling sensitivity STOP only; no microphone or UDP",
+      "transcript": "stop.",
+      "elapsed_s": 1.154688692999116,
+      "parsed": {
+        "intent": "STOP"
+      }
+    }
+  ],
+  "decision": "Keep2.5 upper-median estimator; bounded default ceiling.020; reject per-frame RMS>=selected required threshold; no clamp. No gain/runtime/DC/saturation/deadline changes.",
+  "limitations": [
+    "One take, not a statistical dataset",
+    "Previous failure has stats, not raw PCM or matching measured gain",
+    "Cue intervals are prompts; actual speech occurs later",
+    "Production.008 gives capped first STOP and rejected blank tail; STOP remains priority, incomplete movement stays barred",
+    "Runtime sensitivity tests at higher thresholds explicitly override only analyzer state; they are not full physical high-noise+speech recordings",
+    "ASR success is saved-file inference; no live STOP latency/device acceptance inferred"
+  ]
+}
