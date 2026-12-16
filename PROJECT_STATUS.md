@@ -1,3 +1,39 @@
+**17December M9.2 Voice merged into local develop — M10 preparation next.**
+Reviewed no-ff merge5757e4af644f5f14102efea3b86b8dbd51677005, parents
+83314ff9d1d7a6675589f1b7210e2d74cf1ffd78 +0188691477fc012f37ae15492c3de85a290fd09c;
+merge tree exactly reviewed integration72e5dafbf77e6c3fe4c59dbfeb029a9292e8a3f2.
+Branch develop primary checkout:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01
+Original checkout preserved on preservation/pre-m9-2-voice-20261217 at SAME83314ff9,
+original dirty diff/staged index bytes unchanged. Do not develop/clean there.
+Reviewed integration branch01886914 and clean feature854c032c unchanged; no old
+branch/tag/archive deletion/movement, no main merge or push.247298 inventoried
+original/feature/integration files rehashed unchanged; original206581 baseline
+also rechecked.75 restored historical payload files retained/hash-indexed.
+Post-merge260/260 Python tests (203 Voice,48C compatibility,2process,7tooling) and
+102/102 CACHED native executions PASS; zero host/target compilation or hardware.
+Explicit Python imports from merged develop. Legacy14December shared fixtures'
+two adapter-source provenance differences remain documented, not a newly built
+RF4 joint-platform claim. Exact62-file V3 tree894a3414220f5585ee30f1dc3450298f8e872c4b;
+RF4 firmware source/deployed identities/22 artifacts unchanged, full18284-member
+restore PASS. Voice raw11709-member and30 retained test-input restores PASS.
+All raw campaign ABORT/FAIL/exit−2/recorder124/incomplete C4 and timestamp unknowns
+remain. Accepted unloaded-wheel F/B/L/R and active spoken STOP functions do not
+establish ground/load/physical90deg/statistical ASR/communication/full safety PASS.
+Supervisor event-name/late timeout rejection and recorder124 cleanup classification
+remain OPEN, characterized rather than fixed. No runtime/VAD/deadline/firmware
+change, powered repetition, flash/reset or device execution. VM remains disconnected.
+Necessary documentation commit follows the actual merge; no new checkpoint tag.
+[Merge closeout](docs/testing/M9_2_VOICE_DEVELOP_MERGE_CLOSEOUT.md),
+[M10 priorities](docs/testing/M10_COMPLETION_PLAN.md).
+M10 mandatory: separately reviewed host-tool corrections; HAND/VOICE arbitration
+and no restart; bounded communication/fault matrix; actual M8 front/rear sensing/
+owner integration and supervisor disposition of official scope differences; power/
+mechanical gates before separately approved ground measurements; final evidence/
+release review. Optional VAD/model/PI/transport/UI tuning is outside that path.
+Earlier review-pending/merge-proposal statements below are historical and
+superseded by this recorded local merge, not by extra hardware acceptance.
+
 **17December M9.2 Voice controlled local integration READY FOR REVIEW; develop NOT MERGED.**
 User accepts scoped unloaded-wheel Forward/Backward/Left/Right and active spoken
 STOP evidence; all raw ABORT/FAIL, incomplete C4 and recognition/communication/

@@ -1,3 +1,10 @@
+**17December current state:** reviewed integration merged locally into develop
+at5757e4af644f5f14102efea3b86b8dbd51677005, no push/main merge.
+[Merge/preservation/test closeout](M9_2_VOICE_DEVELOP_MERGE_CLOSEOUT.md),
+[mandatory M10 work versus optional optimization](M10_COMPLETION_PLAN.md).
+Pending-merge instructions below retain their historical review scope; raw
+functional verdicts and limitations remain unchanged.
+
 **17December operator acceptance recorded:** unloaded-wheel Forward, Backward,
 Left, Right and active spoken STOP functional scopes accepted as documented.
 Raw campaigns remain ABORT/FAIL where recorded; no repetition for clean verdict.

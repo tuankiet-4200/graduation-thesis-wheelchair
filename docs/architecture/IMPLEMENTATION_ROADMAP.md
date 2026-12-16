@@ -1,3 +1,10 @@
+**17December latest integration:** reviewed M9.2 Voice is merged into local develop
+at5757e4af644f5f14102efea3b86b8dbd51677005. Accepted unloaded-wheel Voice four-direction/
+active spoken STOP evidence does not close full-system/ground/safety requirements.
+[Current merge closeout](../testing/M9_2_VOICE_DEVELOP_MERGE_CLOSEOUT.md) and
+[prioritized M10 plan](../testing/M10_COMPLETION_PLAN.md) supersede older Voice-
+deferred/merge-pending next steps below. RF4/V3 unchanged; no new hardware action.
+
 **15December RF4 HAND closeout supersedes earlier pending-deployment advice.**
 Hand772608/Bridge811344/STM32 Option C38092 deployment identity PASS; retain exact
 firmware. Physical functionality observed; instrumented motor acceptance incomplete;

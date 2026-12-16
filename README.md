@@ -30,13 +30,14 @@ trong10s; STOP ngay không xác nhận. Không thay đổi module/protocol Voice
 
 ## Current Status
 
-16December2026: verified PC Voice indoor V3 is integrated on the local review
-branch; develop merge remains pending. Forward, Backward, Left, Right and active
+17December2026: verified PC Voice indoor V3 is merged into local develop at
+`5757e4af644f5f14102efea3b86b8dbd51677005`; no push or main merge. Forward, Backward, Left, Right and active
 spoken STOP have accepted functional evidence on a secured unloaded-wheel fixture.
 Raw campaign ABORT/FAIL, recognition/startup and communication limitations remain.
 Ground motion, physical90-degree accuracy and full system safety are not accepted.
 See [Voice scope](docs/testing/M9_2_VOICE_INTEGRATION_SUMMARY.md),
-[integration review](docs/testing/M9_2_VOICE_GIT_INTEGRATION_REVIEW.md) and
+[merge closeout](docs/testing/M9_2_VOICE_DEVELOP_MERGE_CLOSEOUT.md),
+[M10 plan](docs/testing/M10_COMPLETION_PLAN.md) and
 [archive policy](docs/testing/M9_2_VOICE_GIT_ARCHIVE.md). Earlier milestone entries
 below retain their historical scope. The frozen tools/voice README also contains
 historical mock-only instructions; current device scope is the linked summary.
