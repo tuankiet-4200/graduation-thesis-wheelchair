@@ -8,7 +8,7 @@
 #include "voice_b_lite.h"
 #include <string.h>
 static vbl_t gateway;
-static bool bridge_online,uart_online,drop_results,drop_stops,hold_uart;
+static bool bridge_online,uart_online,drop_results,drop_stops,hold_uart,encoder_hold;
 static bool tx_pending,bridge_tx_pending;
 static uint32_t tx_at,bridge_tx_at,encoder_at;
 static uint32_t stm_at,stm_period=1;
@@ -37,7 +37,7 @@ static void deliver_tx(void)
 void vs_tick(uint32_t at)
 {
     now=at;deliver_tx();
-    if(g_icr_stm32.runtime.authorized && g_b2_status.drive_permit && (uint32_t)(now-encoder_at)>=10u){
+    if(!encoder_hold && g_icr_stm32.runtime.authorized && g_b2_status.drive_permit && (uint32_t)(now-encoder_at)>=10u){
         uint8_t c=g_icr_stm32.runtime.command;int sign[4][2]={{1,1},{-1,-1},{1,-1},{-1,1}};
         if(c>=1 && c<=4){TIM2->CNT+=(uint32_t)(-sign[c-1][0]*7);TIM3->CNT=(TIM3->CNT+(uint32_t)(sign[c-1][1]*7))&UINT16_MAX;}
         encoder_at=now;
@@ -78,6 +78,7 @@ void vs_uart(unsigned value){uart_online=value!=0;}
 void vs_bridge_reset(void){vbl_init(&gateway,34);bridge_tx_pending=false;}
 void vs_bridge_online(unsigned value){bridge_online=value!=0;}
 void vs_hold_tx(unsigned value){hold_uart=value!=0;}
+void vs_encoder_hold(unsigned value){encoder_hold=value!=0;}
 void vs_service_period(unsigned value){CHECK(value>=1 && value<=20);stm_period=value;stm_at=now;}
 void vs_hand_stop(void){frame((icr_packet_t){.type=ICR_STOP,.source=ICR_HAND});}
 void vs_mode(unsigned mode){CHECK(vbl_mode(&gateway,(uint8_t)mode,now));}

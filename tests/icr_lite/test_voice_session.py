@@ -23,7 +23,8 @@ class Network:
     def __init__(self, profile=1, tick=2000000, pc_rate=1):
         self.directory=tempfile.TemporaryDirectory(prefix="voice-session-host-")
         path=Path(self.directory.name)/"fixture.so"
-        shutil.copyfile(ROOT/f"tests/icr_lite/build/voice_session_{profile}.so",path)
+        fixtures=Path(os.environ.get('M92_SESSION_FIXTURE_DIR',str(ROOT/'tests/icr_lite/build')))
+        shutil.copyfile(fixtures/f"voice_session_{profile}.so",path)
         self.lib=ctypes.CDLL(str(path))
         self.lib.vs_receive.argtypes=(ctypes.c_char_p,ctypes.c_size_t,ctypes.c_char_p,ctypes.c_size_t)
         self.lib.vs_receive.restype=ctypes.c_size_t
