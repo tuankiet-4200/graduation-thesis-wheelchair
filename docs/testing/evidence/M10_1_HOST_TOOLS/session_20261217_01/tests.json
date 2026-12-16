@@ -1,0 +1,130 @@
+{
+  "host_utc": "2026-12-16T17:43:25.855198+00:00",
+  "all_pass": true,
+  "new_tooling_tests": 30,
+  "existing_arbitration_host_tests": 8,
+  "cached_RF4_native_executions": 8,
+  "newly_built_executables": 0,
+  "source_files": {
+    "tools/voice_campaign/__init__.py": "74d524966e6ff07c654e2ea8fb32d547b416abc217519e589575eb8a9f999f5d",
+    "tools/voice_campaign/events.py": "102335cf637f441fe138d30188cc44c79b016dba51623a7aa59ec62ac75cf49b",
+    "tools/voice_campaign/recorder.py": "cb51446359f844e6fb5e85e41c5b78dafc017d5707b7e91d9b426d345e8ef328",
+    "tools/voice_campaign/turn_sequence.py": "fa5871883a9e97eaacc3f3ba3a57950b219d44f5f24f2208fdfd369dc5bd107c",
+    "tests/voice_campaign/test_tools.py": "7f2489984a3e2fa980c3c6591ea83a704b937c47ce83ff6c050b7d2d748617b8"
+  },
+  "results": [
+    {
+      "name": "m10_1_tools",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tests/voice_campaign/test_tools.py"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "m10_2_existing_host_cases",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_voice_session.VoiceSessionTests.test_OFF_and_HAND_exclude_Voice_ARM",
+        "test_voice_session.VoiceSessionTests.test_mode_change_invalidates_active_nonce_and_publisher",
+        "test_voice_session.VoiceSessionTests.test_Hand_STOP_retires_cache_and_late_results_cannot_resume",
+        "test_voice_session.VoiceSessionTests.test_close_invalidates_unused_ARM_nonce",
+        "test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_ARM_never_transmits_START",
+        "test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_START_ACK_wait_no_KEEP_replay",
+        "test_voice_laptop.LaptopIntegrationTests.test_mode_change_then_VOICE_return_requires_fresh_speech_and_confirmation",
+        "test_voice_laptop.LaptopIntegrationTests.test_new_ARM_before_stationary_is_refused_then_requires_fresh_confirmation"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tests/icr_lite",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_mode_voice",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app",
+        "mode_voice"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_mode_voice_held",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app",
+        "mode_voice_held"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_stop",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app",
+        "stop"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_fault_recover",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app",
+        "fault_recover"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_san_mode_voice",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app_san",
+        "mode_voice"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_san_mode_voice_held",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app_san",
+        "mode_voice_held"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_san_stop",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app_san",
+        "stop"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    },
+    {
+      "name": "bridge_app_san_fault_recover",
+      "argv": [
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/HAND_INTERACTIVE_V2/two_stage_20261215_01/bridge_app_san",
+        "fault_recover"
+      ],
+      "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01",
+      "actual_exit": 0,
+      "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+    }
+  ],
+  "legacy_C_limit": "Existing host binaries reused without rebuilding. Legacy14December C shared fixtures are compatibility engines, not claimed rebuilt from current RF4 adapters. Separate current RF4 native cache tests and exact unchanged firmware identity supplement them. Three WAVs were ignored in V3 Git tree and are restored from this hash-pinned local payload; final tracked tools/voice remains exactly62 files."
+}

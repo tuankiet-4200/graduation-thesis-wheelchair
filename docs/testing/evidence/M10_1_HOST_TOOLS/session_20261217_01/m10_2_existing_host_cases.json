@@ -1,0 +1,23 @@
+{
+  "name": "m10_2_existing_host_cases",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_voice_session.VoiceSessionTests.test_OFF_and_HAND_exclude_Voice_ARM",
+    "test_voice_session.VoiceSessionTests.test_mode_change_invalidates_active_nonce_and_publisher",
+    "test_voice_session.VoiceSessionTests.test_Hand_STOP_retires_cache_and_late_results_cannot_resume",
+    "test_voice_session.VoiceSessionTests.test_close_invalidates_unused_ARM_nonce",
+    "test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_ARM_never_transmits_START",
+    "test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_START_ACK_wait_no_KEEP_replay",
+    "test_voice_laptop.LaptopIntegrationTests.test_mode_change_then_VOICE_return_requires_fresh_speech_and_confirmation",
+    "test_voice_laptop.LaptopIntegrationTests.test_new_ARM_before_stationary_is_refused_then_requires_fresh_confirmation"
+  ],
+  "cwd": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tests/icr_lite",
+  "actual_exit": 0,
+  "stdout": "",
+  "stderr": "test_OFF_and_HAND_exclude_Voice_ARM (test_voice_session.VoiceSessionTests.test_OFF_and_HAND_exclude_Voice_ARM) ... ok\ntest_mode_change_invalidates_active_nonce_and_publisher (test_voice_session.VoiceSessionTests.test_mode_change_invalidates_active_nonce_and_publisher) ... ok\ntest_Hand_STOP_retires_cache_and_late_results_cannot_resume (test_voice_session.VoiceSessionTests.test_Hand_STOP_retires_cache_and_late_results_cannot_resume) ... ok\ntest_close_invalidates_unused_ARM_nonce (test_voice_session.VoiceSessionTests.test_close_invalidates_unused_ARM_nonce) ... ok\ntest_STOP_during_actual_ARM_never_transmits_START (test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_ARM_never_transmits_START) ... ok\ntest_STOP_during_actual_START_ACK_wait_no_KEEP_replay (test_interactive_voice.InteractivePlatformTests.test_STOP_during_actual_START_ACK_wait_no_KEEP_replay) ... ok\ntest_mode_change_then_VOICE_return_requires_fresh_speech_and_confirmation (test_voice_laptop.LaptopIntegrationTests.test_mode_change_then_VOICE_return_requires_fresh_speech_and_confirmation) ... ok\ntest_new_ARM_before_stationary_is_refused_then_requires_fresh_confirmation (test_voice_laptop.LaptopIntegrationTests.test_new_ARM_before_stationary_is_refused_then_requires_fresh_confirmation) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.029s\n\nOK\n",
+  "scope": "Targeted host/fake-only; retained cached C engine where used; no device/network/recording/compilation"
+}
