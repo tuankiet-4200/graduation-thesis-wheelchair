@@ -20,5 +20,9 @@ typedef struct {
 extern volatile icr_stm32_status_t g_icr_stm32;
 void icr_stm32_init(UART_HandleTypeDef *uart);
 void icr_stm32_step(void);
+#if STM32_OBSTACLE
+/* Explicit application maintenance API; never called on ordinary sensor loss. */
+bool icr_stm32_obstacle_reinitialize(void);
+#endif
 void icr_stm32_fatal(void);
 #endif

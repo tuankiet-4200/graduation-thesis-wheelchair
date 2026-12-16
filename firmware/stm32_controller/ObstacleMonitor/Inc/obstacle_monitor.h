@@ -43,10 +43,12 @@ typedef struct {
     uint32_t block_distance_mm, clear_distance_mm, stale_timeout_ms;
     uint32_t clear_confirmation_count;
 } om_sensor_config_t;
+typedef enum { OM_POLICY_FAIL_CLOSED = 0, OM_POLICY_DEMO_DEGRADED = 1 } om_policy_t;
 typedef struct {
     om_sensor_config_t sensor[2];
     uint32_t max_service_gap_ms;
-    bool pivot_coverage_verified;
+    bool pivot_coverage_verified; /* Historical field; not a permit in directional policy. */
+    om_policy_t availability_policy; /* Explicit at init, never selected on failure. */
 } om_config_t;
 typedef enum {
     OM_EVENT_NONE, OM_EVENT_MEASUREMENT, OM_EVENT_READ_ERROR,
@@ -109,7 +111,7 @@ typedef struct {
     bool configured, clock_valid, off_evaluation;
 } om_t;
 
-/* Revision 2.2. Serialized owner, no authority/output/transport/synchronization.
+/* Revision 3 directional policy. Serialized owner, no authority/output/transport/synchronization.
  * No operating defaults. Owner supplies a unique nonzero generation from a
  * ledger OUTSIDE om_t, also across failed/repeated init. Init/reinit requires
  * output/PI off, authority revoked, stationary and old proof channels retired.

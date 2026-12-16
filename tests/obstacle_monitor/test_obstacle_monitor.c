@@ -105,10 +105,10 @@ static void directional(void)
     GROUP("front/rear directional policy");
     start(1); pair(0, 1, 300, 300); CHECK(out.inhibit_mask == 0);
     CHECK(feed(0, 1, 2, 100, 2) == OM_OK);
-    CHECK(out.policy_inhibit_mask == (OM_INHIBIT_FORWARD | OM_INHIBIT_PIVOT));
-    CHECK(feed(1, 1, 2, 100, 2) == OM_OK); CHECK(out.inhibit_mask == OM_INHIBIT_ALL);
+    CHECK(out.policy_inhibit_mask == OM_INHIBIT_FORWARD);
+    CHECK(feed(1, 1, 2, 100, 2) == OM_OK); CHECK(out.inhibit_mask == (OM_INHIBIT_FORWARD | OM_INHIBIT_BACKWARD));
     CHECK(feed(0, 2, 3, 200, 3) == OM_OK);
-    CHECK(out.inhibit_mask == (OM_INHIBIT_BACKWARD | OM_INHIBIT_PIVOT));
+    CHECK(out.inhibit_mask == OM_INHIBIT_BACKWARD);
     CHECK(feed(1, 2, 3, 200, 3) == OM_OK); CHECK(out.inhibit_mask == 0);
     moving(MOTION_INTENT_BACKWARD); CHECK(feed(0, 3, 4, 0, 4) == OM_OK);
     CHECK(!out.stop_required); /* Healthy rear allows a NEW backwards run. */
@@ -123,7 +123,7 @@ static void hysteresis(void)
     pair(4, 5, 200, 200); pair(5, 6, 200, 200); CHECK(out.inhibit_mask == 0);
     pair(6, 7, 101, 199); CHECK(out.sensor[0].state == OM_CLEAR && out.sensor[0].clear_count == 0);
     pair(7, 8, UINT32_MAX, UINT32_MAX); CHECK(out.inhibit_mask == 0);
-    pair(8, 9, 0, 0); CHECK(out.inhibit_mask == OM_INHIBIT_ALL);
+    pair(8, 9, 0, 0); CHECK(out.inhibit_mask == (OM_INHIBIT_FORWARD | OM_INHIBIT_BACKWARD));
 }
 static void confirmation(void)
 {
@@ -274,15 +274,14 @@ static void barrier_expiry(void)
 }
 static void pivots(void)
 {
-    GROUP("pivot coverage and both-source restriction");
+    GROUP("directional pivots allowed; no swept-area protection inferred");
     for (unsigned intent = MOTION_INTENT_TURN_LEFT; intent <= MOTION_INTENT_TURN_RIGHT; ++intent) {
         om_config_t c = config(1); c.pivot_coverage_verified = false;
         init_config(c, 0, 1); pair(0, 1, 300, 300);
-        CHECK(out.policy_inhibit_mask == OM_INHIBIT_PIVOT);
-        moving((motion_intent_t)intent); CHECK(tick(2) == OM_OK);
-        CHECK(out.stop_required && (out.stop_reasons & OM_R_COVERAGE));
-        start(1); pair(0, 1, 300, 300); moving((motion_intent_t)intent); CHECK(tick(2) == OM_OK);
-        CHECK(!out.stop_required); CHECK(feed(1, 1, 3, 100, 3) == OM_OK); CHECK(out.stop_required);
+        CHECK(out.policy_inhibit_mask == 0);
+        moving((motion_intent_t)intent); CHECK(tick(2) == OM_OK); CHECK(!out.stop_required);
+        CHECK(feed(0, 1, 3, 100, 3) == OM_OK); CHECK(!out.stop_required);
+        CHECK(feed(1, 1, 3, 100, 3) == OM_OK); CHECK(!out.stop_required);
     }
 }
 static void stop_conditions(void)
@@ -335,7 +334,7 @@ static void acknowledgement(void)
     CHECK(!om_ack_stopped(&m, &p, 4, &out)); CHECK(out.sensor[0].measurement.good_age_ms == 1);
     CHECK(!om_ack_stopped(&m, &p, 3, NULL));
     CHECK(om_ack_stopped(&m, &p, 3, &out)); CHECK(out.evaluation_id == p.evaluation_id);
-    CHECK(out.inhibit_mask == (OM_INHIBIT_FORWARD | OM_INHIBIT_PIVOT));
+    CHECK(out.inhibit_mask == OM_INHIBIT_FORWARD);
     CHECK(!om_ack_stopped(&m, &p, 3, &out));
     CHECK(feed(0, 2, 4, 300, 4) == OM_OK); CHECK(out.inhibit_mask == 0 && !out.stop_required);
 }

@@ -1,0 +1,77 @@
+test_hal_memory_it_no_busy_wait (__main__.Preparation.test_hal_memory_it_no_busy_wait) ... ok
+test_invalid_policy_and_values_before_creation (__main__.Preparation.test_invalid_policy_and_values_before_creation) ... ok
+test_isolated_vmoff_configuration (__main__.Preparation.test_isolated_vmoff_configuration) ... FAIL
+test_sdk_syntax_only (__main__.Preparation.test_sdk_syntax_only) ... FAIL
+
+======================================================================
+FAIL: test_isolated_vmoff_configuration (__main__.Preparation.test_isolated_vmoff_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m10_3_host_nyvkfypg/tests/obstacle_integration/test_preparation.py", line 27, in test_isolated_vmoff_configuration
+    self.assertEqual(names,['M10_Obstacle_VMOff'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['M10_Obstacle_VMOff', None, None, None, None, None, None] != ['M10_Obstacle_VMOff']
+
+First list contains 6 additional elements.
+First extra element 1:
+None
+
+- ['M10_Obstacle_VMOff', None, None, None, None, None, None]
++ ['M10_Obstacle_VMOff']
+
+======================================================================
+FAIL: test_sdk_syntax_only (__main__.Preparation.test_sdk_syntax_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m10_3_host_nyvkfypg/tests/obstacle_integration/test_preparation.py", line 65, in test_sdk_syntax_only
+    self.assertEqual(result.returncode,0,result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/main.h:30,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Src/main.c:20:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/main.h:30,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ICR/Inc/icr_stm32.h:3,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ICR/Src/icr_stm32.c:1:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/main.h:30,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ICR/Inc/icr_stm32.h:3,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h:3,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c:4:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/main.h:30,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/ObstacleIntegration/Src/obstacle_hw.c:3:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c:301:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.c:42:
+/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/firmware/stm32_controller/Core/Inc/stm32f4xx_hal_conf.h:409:11: fatal error: stm32f4xx_hal_tim.h: No such file or directory
+  409 |  #include "stm32f4xx_hal_tim.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.271s
+
+FAILED (failures=2)

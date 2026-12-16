@@ -2,13 +2,14 @@
 #include <limits.h>
 #include <stddef.h>
 
-#define OM_GUARD UINT32_C(0x4f4d3232)
+#define OM_GUARD UINT32_C(0x4f4d3233)
 #define OM_HALF UINT32_C(0x80000000)
 
 static bool config_ok(const om_config_t *c)
 {
     if (c == NULL || c->max_service_gap_ms == 0 || c->max_service_gap_ms >= OM_HALF ||
-        c->sensor[0].sensor_id == c->sensor[1].sensor_id) return false;
+        c->sensor[0].sensor_id == c->sensor[1].sensor_id ||
+        (c->availability_policy != OM_POLICY_FAIL_CLOSED && c->availability_policy != OM_POLICY_DEMO_DEGRADED)) return false;
     for (unsigned i = 0; i < 2; ++i) {
         const om_sensor_config_t *s = &c->sensor[i];
         if (s->clear_distance_mm <= s->block_distance_mm || s->stale_timeout_ms == 0 ||
@@ -20,18 +21,20 @@ static uint32_t policy(const om_t *m)
 {
     if (!m->configured || m->output.incident_reasons != 0) return OM_INHIBIT_ALL;
     om_state_t f = m->source[0].output.state, r = m->source[1].output.state;
-    if ((f != OM_CLEAR && f != OM_BLOCKED) || (r != OM_CLEAR && r != OM_BLOCKED))
+    if (m->config.availability_policy == OM_POLICY_FAIL_CLOSED &&
+        ((f != OM_CLEAR && f != OM_BLOCKED) || (r != OM_CLEAR && r != OM_BLOCKED)))
         return OM_INHIBIT_ALL;
-    uint32_t mask = m->config.pivot_coverage_verified ? 0 : OM_INHIBIT_PIVOT;
-    if (f == OM_BLOCKED) mask |= OM_INHIBIT_FORWARD | OM_INHIBIT_PIVOT;
-    if (r == OM_BLOCKED) mask |= OM_INHIBIT_BACKWARD | OM_INHIBIT_PIVOT;
+    /* DEMO_DEGRADED ignores unavailable sensor restrictions, never global
+     * context/time/service faults. No synthetic CLEAR is published. */
+    uint32_t mask = 0;
+    if (f == OM_BLOCKED) mask |= OM_INHIBIT_FORWARD;
+    if (r == OM_BLOCKED) mask |= OM_INHIBIT_BACKWARD;
     return mask;
 }
 static uint32_t reasons(const om_t *m)
 {
     uint32_t r = m->output.incident_reasons;
     for (unsigned i = 0; i < 2; ++i) r |= m->source[i].output.reasons;
-    if (!m->config.pivot_coverage_verified) r |= OM_R_COVERAGE;
     return r;
 }
 static void publish(om_t *m)

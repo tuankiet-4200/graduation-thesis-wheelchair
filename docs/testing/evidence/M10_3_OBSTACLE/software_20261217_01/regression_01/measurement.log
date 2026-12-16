@@ -1,0 +1,9 @@
+make: Entering directory '/tmp/m10_3_host_nyvkfypg/tests/sensor_measurement'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/test
+./build/test
+PASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)
+gcc -I../../firmware/stm32_controller/SensorMeasurement/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all test_measurement.c mock_sensor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+PASS sensor_measurement: 14 groups / 539 checks (synthetic host data only)
+make: Leaving directory '/tmp/m10_3_host_nyvkfypg/tests/sensor_measurement'

@@ -1,0 +1,228 @@
+# M10 obstacle integration — prepared scope and hardware prerequisites
+
+17December2026 · **offline review/plan, not implemented or hardware accepted**.
+M10.1 closed by local58669631916e8823651fe96f563121804d02f39d; no push.
+Retain deployed Hand772608/Bridge811344/STM32 OptionC38092 and Voice indoor V3.
+This preparation changes no firmware and performs no build, sensor/board access,
+flashing, reset or powered test. Motor VM remains physically disconnected.
+
+## 1. Implemented, reusable and missing
+
+| Component | Actual current state | Reuse / remaining work |
+|---|---|---|
+| `SensorMeasurement/{Inc,Src}` | Pure C validator: IDs/timestamps/freshness, valid/invalid/read error, duplicate/reorder rejection and historical last-good | Reuse unchanged; it neither reads I2C nor certifies VL53 quality |
+| `ObstacleMonitor/{Inc,Src}` | Pure C Revision2.2 policy: front/rear classification, hysteresis/clear count, inhibit masks, STOP latch/proof, recovery/continuity/service-gap guards | Reuse unchanged; no authority/output/HAL ownership |
+| `tests/sensor_measurement/mock_sensor.*` | One-shot/latest pending synthetic host event | Test fixture only, not a physical provider |
+| `tests/obstacle_monitor/mock_provider.*` | Four-slot sequential synthetic FIFO and sticky continuity flag | Tests contract ordering/loss only; no production synchronization/driver |
+| Sensor and obstacle tests | Historical normal/sanitized host PASS; current reusable source hashes still match |14 sensor groups/539 checks and22 obstacle groups/639 checks per mode retained; no new compilation or sensor inference |
+| I2C / VL53L0X acquisition | HAL_I2C_MODULE_ENABLED commented out; no HAL I2C source or VL53 driver in this target tree | Add a narrowly scoped, pinned driver/platform layer and bounded two-sensor state machine in a future candidate |
+| Current RF4 motor owner | ICR authority + B2 Motion/Monitor/PI/output guards; no calls to `om_*` in deployed ICR path | Add restrictive obstacle admission/output/STOP integration; do not wire only to legacy mock Safety and claim real motor protection |
+| Distances, thresholds, service timing, pivot coverage | Synthetic fixtures in existing tests, not measured operating configuration | Supply explicit measured/reviewed configuration; no production defaults exist |
+
+[Historical M8 closeout](M8_SOFTWARE_FIRST_CLOSEOUT.md),
+[measurement contract](../../tests/sensor_measurement/README.md),
+[obstacle contract](../../tests/obstacle_monitor/README.md),
+[source/hash audit](evidence/M10_OBSTACLE_PREPARATION/session_20261217_01/obstacle_source_review.json).
+Two monitor cores are not evidence that the deployed wheelchair detects obstacles.
+
+## 2. Exact proposed wiring and configuration
+
+Latest retained hardware record: two Stem A-Z GY-530 boards, marking reported
+approximately CJVL53LxX V2, headers labelled VCC/GND/SCL/SDA/GPIO1/XSHUT. The
+10December record has no soldered-header/power/I2C acceptance. No newer assembly
+measurements were supplied in this task. The unidentified10-pin IC must not be
+called a regulator/level shifter from its package alone. Do not buy replacement
+sensors before confirming the two already owned.
+
+| Connection | Front module | Rear module | Status / prerequisite |
+|---|---|---|---|
+| VCC | Proposed regulated logic3.3V | Same verified logic rail | Candidate only: module input/regulator/dropout/current headroom must be established; never motor VM |
+| GND | Common logic GND | Same GND | Maintain existing ground topology; VM positive remains physically disconnected |
+| SCL | PB8, I2C1_SCL AF4 | Shared PB8 | Verify empty nRF socket/shared IRQ net and no conflicting load/pull-up |
+| SDA | PB9, I2C1_SDA AF4 | Shared PB9 | Measure combined bus pull-ups/levels/edges before accepting |
+| XSHUT | PC4, output open-drain | PC5, output open-drain | LOW or release only; no internal pull, no push-pull HIGH; verify each module's pull-up rail and PC5/TFT PEN loading |
+| GPIO1 interrupt | Unconnected | Unconnected | Initially scheduled data-ready polling; do not add extra interrupt wires |
+| Runtime address, canonical7-bit |0x30 |0x31 | Default0x29; unique enumeration below |
+
+Keep USART2 PA2/3, SWD PA13/14, diagnostic PA5, encoder TIM2 PA0/1 and TIM3
+PA6/7, PWM TIM4 PD12/13, motor PD0..4 and manual K0 PE4 unchanged. GPIO names
+are not header-position numbers. Existing record maps PB8/PB9 to J3 and PC4/PC5
+to J2; use board silkscreen/verified continuity because reference header numbering
+is inconsistent. No remapping has been approved or performed.
+
+Future I2C setup: enable I2C1/GPIOB/GPIOC clocks, PB8/PB9 AF4 open-drain with
+external audited pull-ups/no internal pulls, initial100kHz,7-bit addressing,
+single-master use, dual addressing/general call disabled; preserve normal clock
+stretching support. Bind real I2C event/error completion handlers if using IT
+transactions; current weak startup handlers are not an implementation. Do not
+change system clocks or existing UART/encoder/PWM IRQ timing to accommodate it.
+Canonical addresses stay7-bit; HAL receives0x52/0x60/0x62 for0x29/0x30/0x31,
+shifted once. Check the pinned vendor API's address convention at its boundary
+and test against double-shifting; do not manually add the read bit to HAL addresses.
+[STM32 alternate-function table](https://www.st.com/resource/en/datasheet/stm32f407ve.pdf),
+[HAL address contract](https://github.com/STMicroelectronics/stm32f4xx-hal-driver/blob/v1.8.5/Src/stm32f4xx_hal_i2c.c).
+
+Electrical limits apply to the **chip**, not an unidentified breakout input:
+AVDD2.6–3.5V; in2V8 mode the signal HIGH level must match AVDD; XSHUT HIGH only
+with AVDD powered. Do not infer5V tolerance or safe3.3V pull-ups from absolute
+maximum ratings. Verify input rail, internal rail, host/sensor-side translation,
+pull-ups, LOW/HIGH margins and supply headroom for both boards. Open-drain does
+not correct a wrong pull-up rail. [ST DS11555 §§2.4,5](https://www.st.com/resource/en/datasheet/vl53l0x.pdf).
+
+The F4VE reference schematic shares PB8 with nRF IRQ and PC5 with TFT PEN through
+R17; that resistor is not a pull-up. Actual board revision/population and wiring
+must be checked. [Reference schematic](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F407VET6-STM32_F4VE_V2.0.pdf).
+The detailed existing [M8.1 electrical audit](../hardware/CURRENT_HARDWARE_BOM.md#m81--hai-module-vl53l0x-confirmed-hardware-proposed-interface)
+remains the proposed gate, not a completed measurement. Required tools are safe
+soldering/inspection, DMM, appropriately limited logic supply and bus waveform
+observation where levels/edges remain uncertain. No energized measurement now.
+
+Enumeration proposal: with outputs inhibited and both XSHUT LOW, release only
+Front, confirm boot/identity and set0x30; release Rear, confirm/set0x31. Verify
+both identities/results and absence of a default-address device. Repeat explicit
+enumeration after an approved sensor restart; address write is not persistent
+configuration across power loss. No broad scan/retry loop. [ST AN4846](https://www.st.com/resource/en/application_note/an4846-using-multiple-vl53l0x-in-a-single-design-stmicroelectronics.pdf).
+
+## 3. Placement and motion policy
+
+Mount Front facing the actual forward travel region and Rear facing rearward,
+with lenses unobstructed by chassis, wheel, cable or bracket. Record their heights,
+angles, offsets from the leading/trailing body edge and usable target zone. Test
+the intended floor, small/dark/angled targets and ambient conditions later; do
+not choose a generic mounting height/clearance from the current inventory. Avoid
+an uncalibrated cover window; any final window/mount needs its own range check.
+
+| Command / condition | Existing reusable policy to retain |
+|---|---|
+| FORWARD | Front BLOCKED inhibits Forward and both turns. Rear BLOCKED alone can permit a NEW Forward only after pending STOP is safely acknowledged |
+| BACKWARD | Rear BLOCKED inhibits Backward and both turns. Front BLOCKED alone can permit a NEW Backward after the same STOP/recovery gates |
+| TURN_LEFT / TURN_RIGHT | Either BLOCKED inhibits pivot. Even with both CLEAR, pivots require `pivot_coverage_verified=true` |
+| STOP | Always accepted; never waits for I2C, a clear measurement, mode change or sensor recovery |
+| Any UNKNOWN / SENSOR_FAULT, global incident or stale/invalid context | All movements inhibited; affected ongoing/possible motion trips a level STOP |
+| STOP pending | All new movements inhibited even after measurements become CLEAR; explicit fresh off/stationary proof and new source authorization required |
+
+Two fixed front/rear range beams do **not** establish coverage of the chassis's
+swept sides/corners during a pivot. Keep `pivot_coverage_verified=false` until
+mounting/geometry and actual coverage evidence satisfy a reviewed operating scope.
+Then the obstacle-enabled candidate will intentionally block turns until that gate
+is closed. Do not set true merely to retain a successful demonstration. If the
+fixed arrangement cannot cover the required swept region, review the smallest
+coverage/mounting or explicitly limited operating-scope solution before claiming
+full protected turns; no extra sensor or redesign is selected here. Historical
+unloaded Left/Right acceptance remains valid in its recorded scope.
+
+Do not use the host fixture's distances/timeouts/counts. Derive Front and Rear
+block thresholds from maximum validated travel speed × worst acquisition/decision
+delay + measured stopping distance + sensor-to-body-edge offset and uncertainty
+margin. Clear thresholds exceed block thresholds; clear counts require distinct
+fresh acquisitions. Stale/service limits must accommodate measured ranging/bus
+cadence while maintaining the safety stopping envelope. No numeric operating
+threshold or physical STOP/angle guarantee is justified yet.
+
+## 4. Smallest implementation boundary
+
+Only a future STM32 obstacle candidate is needed; retain Hand/Bridge/Voice
+interfaces and transport wire format. Preserve the currently deployed RF4 image
+and original profiles; no in-place overwrite/build/deployment in this preparation.
+
+1. **Pinned VL53 platform driver + bounded sampler.** Use a documented vendor
+   release with license/source pin, per-device contexts and address conversion.
+   Split start→data-ready check→read result→clear completion into scheduled states;
+   no blocking single-ranging convenience call in the control owner. ST exposes
+   start-only and separate readiness operations; waiting convenience APIs can
+   block. [ST UM2039 §§4–5](https://www.st.com/resource/en/user_manual/um2039-world-smallest-timeofflight-ranging-and-gesture-detection-sensor-application-programming-interface-stmicroelectronics.pdf).
+   Alternate the two acquisitions initially to bound work/interference. Use bounded
+   I2C transactions/completion/error handling and explicit boot/init/ranging
+   deadlines. Audit initialization/calibration calls too: output-off is not
+   permission to starve UART/service/watchdog guards. Never wait a whole ranging
+   budget in the existing loop. This is missing code, not a config-only change.
+2. **Real provider and serialized monitor owner.** Prefer direct ordered handoff
+   from the single sampler rather than a new multi-owner framework. Only one
+   genuine completed acquisition increments the source sample ID. Retain raw
+   status/error, mm and conservative acquisition time (e.g. known start time for
+   a triggered sample); never stamp an old/cache result with dequeue time.
+   Map documented quality to VALID/INVALID; read failure emits READ_ERROR without
+   fabricated acquisition/ID. Zero distance is data and can be BLOCKED. An invalid
+   or out-of-range sentinel must not be treated as CLEAR. Preserve measurement/
+   READ_ERROR/RESET order; if a bounded handoff overflows, sticky continuity loss
+   precedes further data and control events are not silently overwritten.
+3. **Restriction-only adapter at actual ICR/B2 owners.** Evaluate/age both sensors
+   periodically with NONE even without new data. Enforce the mask before granting
+   a movement (`icr_voice_receive` START / Hand direction admission), before B2
+   start, and at the final `icr_stm32_motion_guard`/PWM apply boundary. No transient
+   ACCEPTED/authority or queued old intent may become motion after later CLEAR.
+   On STOP required/API-invalid context, perform existing STBY/PWM/PI safe-off and
+   authority/intent/epoch retirement before optional logging. Consume each monitor
+   STOP identity once; a level restriction is not an endless STOP counter loop.
+   Preserve the current120/160/200ms UART/source guards,20ms service guard,
+   feedback/PI schedule, Motion Monitor limits, confirmation and motion caps.
+   Do not inflate the corrected per-byte RX path with full monitor/I2C work: use
+   bounded decision updates and a lightweight fail-closed final gate.
+4. **Recovery/proof and concise diagnostics.** Keep last active direction while
+   STOPPING until the real owner proves output/PI off, authority revoked, no active/
+   queued movement and qualified stationary. A fresh SAME-decision-time NONE
+   evaluation, matching context/stop/evaluation/time and all proof flags are needed
+   by `om_ack_stopped`. This clears only STOP pending, never a real ICR/Motion fault
+   or sensor policy mask. Fresh manual Voice speech+confirmation or Hand release/
+   Neutral/press is still required. Add a small separate native obstacle report
+   for sensor state/age/status/reasons and proof identities; retain the existing
+   motor snapshot/communication ABI rather than redesigning protocols.
+
+Use the current ICR/ICRMotion source of authority; the older `safety_fsm` module
+and its mock motor are useful historical tests, not the deployed control owner.
+Near obstacles should take the existing normal restrictive stop/revoke path, not
+fabricate a Motion Monitor hardware fault. Real transport/Monitor faults retain
+their first-cause latch and manual recovery. Sensor recovery never clears them.
+
+## 5. Faults and controlled recovery
+
+- Boot/no sample: UNKNOWN/all inhibited, no fabricated “clear by default”.
+- Invalid quality/stale result: discard clearance and inhibit all. Last-good is
+  diagnostic history, even when its numeric distance appears safe.
+- Ordinary READ_ERROR: reception-time barrier and SENSOR_FAULT; only a valid fresh
+  acquisition strictly after the barrier may requalify. This does not require a
+  stream reset by itself, and does not acknowledge an outstanding STOP.
+  SM_OK/OM_OK can mean that a failed-read event was recorded successfully; it is
+  not sensor clearance. The owner must honor the published states/masks.
+- Device reset/counter restart, known-source continuity/contract fault: explicit
+  owner-approved STREAM_RESET, new barrier/qualification. Bus/global continuity,
+  service-gap, time/config/context fault: safe-off/revoke/stationary and controlled
+  monitor reinit with a new ledger-owned lifecycle token. Do not reset the token
+  inside om_t and reuse stale proofs.
+- Address collision/bus stuck or actual sensor restart: remain inhibited and
+  invalidate affected data. Re-enumerate only through a bounded approved recovery
+  state/explicit recovery request, not an unlimited auto-retry. Initial live XSHUT/
+  power/reset operations require separate operator approval. Fresh CLEAR never
+  automatically resumes the old motor command.
+
+## 6. Short implementation/test path and gates
+
+| Stage | Minimal work | Exit evidence |
+|---|---|---|
+| A — offline candidate | Reuse exact cores; implement sampler/platform seams + restrictive owner adapter and explicit config; keep old RF4/V3 artifacts untouched | Targeted host tests: both sensors/ordering/quality/addresses, stale/timeout/failure/overflow, ALL four movement masks, STOP priority, admission/PWM boundary, proof replay, same-tick STOP vs command, recovery/no auto-resume, unchanged UART/Hand/Voice regression |
+| B — operator electrical gate, VM disconnected | Review actual assembly/rails/pull-ups/shared pin loads and front/rear mount; no current approval to energize or probe | Exact verified wiring/voltage/levels and approved init procedure; existing unknown module/board details resolved |
+| C — one bounded sensor-only bring-up after separate build/deployment/hardware approval | Single module identity/range then dual enumeration/result/status, known target reference, stale/error handling and output-off telemetry | Actual acquisition cadence/quality and fail-closed behavior, no movement command, no generic diagnostic campaign |
+| D — bounded integration after review | Validate remaining obstacle STOP/recovery and coverage gaps with existing authority guards and physical cutoff | Approved stopping/coverage parameters, no old-intent restart; do not repeat powered direction acceptance for clean campaign labels |
+| E — separately approved no-rider floor verification | External motion/angle/stop references with sensor operating envelope and power/mechanical gates | Ground results and limitations; unloaded COMPLETED is not90° ground truth |
+
+Motor power stays disconnected throughout current preparation and stages B/C.
+Only targeted host tests are needed while developing the new candidate; do not
+rerun old target builds, general VAD/PI/communication optimization or completed
+physical direction trials. No target build/flash/reset/hardware step is performed
+or implied by this plan. If a future blocker needs a change, review that exact
+change, retaining prior checkpoints and raw success/failure evidence.
+
+## 7. Thesis scope retained
+
+User reaffirmed on17December: English voice; continuous Forward/Backward under
+existing limits;90° odometry Left/Right; two drive encoders, no independent
+measuring wheel. Proceed under those project decisions; do not restore Vietnamese,
+distance missions or AS5600 to match an old table. The retained original assignment
+mapping differs in language, distance-command scope and independent sensing;
+document that difference without claiming equivalence or original-requirement
+acceptance. Front/rear obstacle/fault handling, external physical measurements and
+final source/evidence/report deliverables remain required in the current scope.
+See [requirements traceability](REVIEW_CHANGELOG.md#requirements-traceability),
+[current comparison](REVIEW_CHANGELOG.md#current-design-traceability) and
+[M10 completion plan](M10_COMPLETION_PLAN.md). No external original sheet was
+reopened or formal adviser acceptance invented.

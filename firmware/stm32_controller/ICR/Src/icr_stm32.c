@@ -1,5 +1,8 @@
 #include "icr_stm32.h"
 #include "momentary_button.h"
+#if STM32_OBSTACLE
+#include "obstacle_hw.h"
+#endif
 #if STM32_ICR_MOTION
 #include "icr_motion_hw.h"
 #endif
@@ -95,6 +98,9 @@ bool icr_stm32_motion_guard(uint32_t now)
         icr_fault(&runtime,ICR_TRANSPORT);
 #endif
     }
+#if STM32_OBSTACLE
+    if(!obstacle_hw_guard(&runtime,now))return false;
+#endif
     return runtime.authorized && !runtime.fault && runtime.state==ICR_RUNNING;
 }
 #endif
@@ -200,6 +206,10 @@ static void frame_error(int result)
     g_icr_stm32.parse_reason=0u-(uint32_t)result;g_icr_stm32.parse_ms=now;
     icr_frame_error(&runtime,result,now);inhibit();
 }
+#if STM32_OBSTACLE
+bool icr_stm32_obstacle_reinitialize(void)
+{return icr_motion_hw_obstacle_reinitialize(&runtime,HAL_GetTick());}
+#endif
 void icr_stm32_step(void)
 {
 #if ICR_HAND_INTERACTIVE_V2
@@ -291,12 +301,20 @@ void icr_stm32_step(void)
 #if STM32_ICR_MOTION
                     stationary=icr_motion_hw_stationary();
 #endif
+#if STM32_OBSTACLE
+                    result_packet=obstacle_hw_voice(&runtime,&p,stationary,HAL_GetTick());
+#else
                     result_packet=icr_voice_receive(&runtime,&p,stationary,HAL_GetTick());
+#endif
                     result_pending=result_packet.type==ICR_RESULT;
                 }
             }else
 #endif
+#if STM32_OBSTACLE
+            (void)obstacle_hw_receive(&runtime,&p,HAL_GetTick());
+#else
             (void)icr_receive(&runtime,&p,HAL_GetTick());
+#endif
 #if ICR_HAND_INTERACTIVE_V2
             inhibit(); /* Decoded STOP/state changes precede later bytes/control. */
 #endif

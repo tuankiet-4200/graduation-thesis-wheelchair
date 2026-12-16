@@ -24,6 +24,9 @@
 #include "uart_profile.h"
 #if STM32_ICR_RUNTIME
 #include "icr_stm32.h"
+#if STM32_OBSTACLE
+#include "obstacle_hw.h"
+#endif
 #else
 #include "stm32_app.h"
 #include "stm32_uart2.h"
@@ -160,7 +163,13 @@ int main(void)
     const uint32_t now_ms = HAL_GetTick();
 #if STM32_ICR_RUNTIME
     icr_stm32_step();
-    if ((uint32_t)(now_ms-led_transition_ms)>=500U) {
+    if ((uint32_t)(now_ms-led_transition_ms)>=
+#if STM32_OBSTACLE
+        (g_obstacle_status.warning_mask?125U:500U)
+#else
+        500U
+#endif
+    ) {
       led_transition_ms=now_ms; led_high=!led_high;
       GPIOA->BSRR=led_high ? (1U<<5) : (1U<<21);
     }

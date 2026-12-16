@@ -1,3 +1,133 @@
+**17December M10.3 local software checkpoint approved; physical sensor work DEFERRED.**
+Review confirms exact candidate source and retained regression receipt identities;
+classification SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION. Both
+VL53L0X modules currently unavailable. Preserve directional and explicit
+DEMO_DEGRADED implementation; no new obstacle code or build/deployment. Wiring,
+electrical, real ranging and physical obstacle STOP are outstanding. No deployed
+obstacle protection claimed. Continue mandatory M10 source-transition, communication
+and fault verification using exact deployed RF4/Voice V3, not this unbuilt candidate.
+Local checkpoint approval only; no hardware/flash/reset/push. VM stays disconnected.
+Historical software-candidate notes and all raw PASS/FAIL/ABORT remain retained.
+
+**17December M10.3 obstacle candidate IMPLEMENTED / host-tested, NOT target-built or deployed.**
+Base develop58669631916e8823651fe96f563121804d02f39d; M10.1 remains committed.
+New ObstacleAcquisition + ObstacleIntegration implement bounded physical VL53
+register initialization/calibration/ranging, front0x30/rear0x31 XSHUT enumeration,
+independent timestamps/quality/error handling, actual ICR HAND/VOICE admission,
+B2 restrictive STOP and final output guard. Revision3 monitor policy supersedes
+prior conservative preparation: front blocks ONLY Forward, rear ONLY Backward;
+near obstacles do not block pivots. Explicit DEMO_DEGRADED ignores unavailable
+sensor restrictions with warning, preserves healthy-peer protection, never fakes
+CLEAR; default FAIL_CLOSED and global/context/time/communication/motor guards
+remain restrictive. Pending STOP still requires genuine safe-off/stationary proof
+and fresh manual authority; clearance/recovery never restarts movement.
+New health report + PA5 warning pattern, guarded explicit off-state re-enumeration
+API, and source-only isolated VM-OFF preparer are implemented. Existing .cproject
+profiles disabled for obstacles; no automatic degraded entry, XSHUT retry, mode
+change, movement or timeout relaxation. No new UART maintenance command/K0 behavior.
+Fresh normal/sanitized host results: acquisition18172 checks, owner5/3976,8 actual
+UART/HAL-adapter/PWM model executions, monitor22/631, SM14/539; existing B-Lite/B2/
+HAND V2 cap/fault/arbitration/platform and parser/CRC regressions PASS.4 SDK/source-
+preparation tests PASS (syntax-only, no target object/link); first harness failure
+receipt retained. Host profiles/mocked ranges are not physical measurements/WCET.
+RF4/Voice V3 checkpoint artifacts and all historical raw verdicts retained; candidate
+STM32 source changes are uncommitted for review. Hand/Bridge/common/Voice/VAD/PI
+parameters/deadlines unchanged. No firmware build, flash, reset, hardware or push.
+Motor VM remains physically disconnected. Wiring PB8/PB9/PC4/PC5 and conditional
+logic3.3V remain electrically unverified; photos/rails/pull-ups/shared loads and
+mounting/coverage inspection required. Actual range quality/cadence, live thresholds,
+target build/link, obstacle STOP and ground measurements remain pending. Turns
+allowed by policy do not imply complete swept-area protection or ground90° accuracy.
+[Candidate closeout](docs/testing/M10_3_OBSTACLE_SOFTWARE_CLOSEOUT.md),
+[current hardware/integration plan](docs/testing/M10_OBSTACLE_INTEGRATION_PLAN.md),
+[M10 roadmap](docs/testing/M10_COMPLETION_PLAN.md).
+Earlier preparation-only and conservative obstacle-policy notes below are historical.
+
+**17December M10.1 CLOSED by local58669631916e8823651fe96f563121804d02f39d; obstacle preparation next.**
+Dedicated commit contains only reviewed host tooling/tests/closeout/retention, parent
+62840410; no push.30 tooling tests rerun PASS, prior8 arbitration host+8 CACHED RF4
+native PASS retained, no new compilation. Frozen tools/voice V3 and deployed RF4
+sources/artifacts unchanged. Original PASS/FAIL/ABORT/raw exit124 remain immutable.
+M10.2 review remains separate: no arbitration redesign justified; active transition/
+cross-source STOP and physical reliability coverage gaps remain.
+Obstacle audit: SensorMeasurement and ObstacleMonitor Rev2.2 pure cores reusable,
+source hashes still match7/11 relevant historical source/test entries. Synthetic
+sensor/mock_provider only; no real provider, VL53 driver, I2C HAL source/enabling,
+or current ICR/B2 obstacle admission/PWM gate. Core tests' distances/coverage flags
+are not operating parameters or hardware acceptance.
+Retain existing PROPOSED I2C1 PB8/PB9 AF4/100kHz, Front XSHUT PC4/Rear PC5 open-drain,
+GPIO1 unused, default0x29->Front0x30/Rear0x31 (HAL0x52/0x60/0x62 shifted once).
+Actual breakout regulator/IO/pull-up rails and PB8 nRF_IRQ/PC5 TFT PEN loads still
+unverified;3.3V module input is conditional, not completed safe wiring. No new
+assembly/rail/I2C measurements supplied since recorded10December readiness.
+Both UNKNOWN/fault/stale inhibit all; Front BLOCKED inhibits Forward/pivots, Rear
+BLOCKED Backward/pivots; STOP always allowed. Pending STOP persists until genuine
+safe-off/revoked/PI-off/stationary/current-proof ACK then fresh manual authorization.
+Two fixed front/rear beams do not prove pivot swept coverage: retain false coverage
+flag until reviewed physical proof; integrated turns otherwise inhibited. Do not
+set synthetic true to make demo work. No numeric live thresholds/cadence selected.
+Shortest candidate: pinned VL53 platform + bounded sampler; real ordered event
+handoff; reuse exact cores; restrictive admission/start/final-PWM guard at ACTUAL
+ICR/ICRMotion owner (not legacy mock safety_fsm); preserve deadlines/first faults/
+limits/protocol and no auto-resume. Then targeted host tests, separately approved
+VM-OFF electrical/sensor bring-up and reviewed missing integration/ground tests.
+User reaffirmed English/continuous F-B/existing limits/90deg odometry turns/two drive
+encoders without independent measuring wheel. Document assignment differences;
+no removed features reintroduced or equivalent verification claimed.
+[Obstacle implementation/hardware/test plan](docs/testing/M10_OBSTACLE_INTEGRATION_PLAN.md),
+[M10.1 closeout](docs/testing/M10_1_HOST_TOOLING_CORRECTION.md),
+[current M10 plan](docs/testing/M10_COMPLETION_PLAN.md).
+Current work is preparation only: no firmware edit/build, flash, reset, sensor/
+board access, powered trial or push. VM remains physically disconnected. Planning
+and current status updates remain uncommitted, separate from dedicated M10.1.
+Earlier uncommitted-candidate or unresolved-project-scope notes below are historical;
+raw failures, missing system measurements and source/fixture limitations remain.
+
+**17December M10.1 host-tool correction candidate and M10.2 gap review — UNCOMMITTED.**
+Starting/current HEAD62840410febbb45ca69d70dcf818a3d0b0f2a915; new primary worktree
+only. New tools/voice_campaign package, outside frozen tools/voice, supplies future
+strict TurnSequence and recorder lifecycle classification. ASR_TIMEOUT/ASR_RECOVERED
+now fail immediately under abort-on-first-abnormality; first anomaly latches and
+cannot release gates/recover. Historical timeout counters remain a policy failure,
+not a fabricated new shutdown crash. Existing sequence/START/confirmation/gates
+retained. Recorder preserves actual124, requires owned/live process + successful
+explicit operator INT + ordered monotonic request/signal/end before deadline +
+complete pcap/zero drops/no prior failure to classify an intentional capture ending.
+Elapsed host budget is TIMEOUT/failure; early unrequested error unexpected; missing
+provenance/failed signal/deadline race UNKNOWN/failure. Original independent600s/
+INT/+3s KILL/packet/byte/admission bounds remain caller requirements, no retry.
+30 new targeted host tests PASS;8 existing arbitration Python/C cases and8 CACHED
+RF4 Bridge normal/sanitized cases PASS, no compilation or device/network/mic run.
+Two tiny GNU timeout/Python fake children reproduce external INT124 and real timer124;
+sudo signal command is mocked. Existing shared C fixture adapter provenance limit
+retained. All consumed scripts/raw ABORT/FAIL/old exit124 unchanged. Any future
+campaign must import/hash-pin helpers and mock its caller; no new runbook/execution
+approval or automatic reinterpretation of old endings.
+M10.2 source/evidence review finds no demonstrated arbitration defect requiring
+redesign: selected-source/epoch/nonce/seq guards and restrictive mode/STOP present.
+Old VM-OFF actual mode cycle/refusal/idle off-source STOP is historical hardware
+scope; current fresh VOICE ACK/individual functions not full transition acceptance.
+Missing current system evidence: active source switches, late/held source across
+return, actual active cross-source STOP and stationary/MODE_RESULT boundary.
+PC pending before device session cannot observe external console mode roundtrip;
+retain coordinated /pause->STOPPED/off/settle->actual mode ACK->/resume->fresh
+speech/manual confirmation. Automatic pending mode notifications are a separate
+unimplemented feature, not silently added here.
+Largest mandatory code gap remains M8 real front/rear acquisition/provider and
+restrictive Safety/Motion-owner integration; software-first cores alone insufficient.
+Official R01..R11 mapping retained; adviser disposition still needed for original
+Vietnamese/small/UI/six-distance/independent-wheel differences from agreed current
+design, no claim original sheet reopened. Required physical power/mechanical/
+fault/ground/external-angle and recognition evaluation remain separate from tuning.
+[Correction/tests](docs/testing/M10_1_HOST_TOOLING_CORRECTION.md),
+[arbitration/scope/short path](docs/testing/M10_2_ARBITRATION_AND_SCOPE_REVIEW.md),
+[updated M10 plan](docs/testing/M10_COMPLETION_PLAN.md).
+No firmware/Voice/VAD/deadline/PI/transport changes, hardware execution, build/flash/
+reset, commit, push or main merge. VM remains physically disconnected. Original
+preservation checkout, refs/tags and historical payloads stay untouched. Earlier
+M10 defects-OPEN notes below describe consumed tools and are superseded only for
+this software-tested future-tool candidate, not any historical campaign verdict.
+
 **17December M9.2 Voice merged into local develop — M10 preparation next.**
 Reviewed no-ff merge5757e4af644f5f14102efea3b86b8dbd51677005, parents
 83314ff9d1d7a6675589f1b7210e2d74cf1ffd78 +0188691477fc012f37ae15492c3de85a290fd09c;

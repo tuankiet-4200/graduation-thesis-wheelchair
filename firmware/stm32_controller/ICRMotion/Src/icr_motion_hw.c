@@ -3,6 +3,9 @@ typedef int b2_hw_excluded_from_other_profiles_t;
 #else
 #include "icr_motion_hw.h"
 #include "icr_motion.h"
+#if STM32_OBSTACLE
+#include "obstacle_hw.h"
+#endif
 #include "dual_hw.h"
 #include "encoder_count.h"
 #include "wheel_speed.h"
@@ -80,10 +83,16 @@ void icr_motion_hw_init(icr_runtime_t *r)
     hw.initialized=ok;hw.last_sample=HAL_GetTick()-10u;
     if(!ok) b2_trip(&hw.control,r,B2_DRIVER);
     output_off(NULL);
+#if STM32_OBSTACLE
+    obstacle_hw_init(HAL_GetTick());
+#endif
 }
 void icr_motion_hw_restrict(icr_runtime_t *r,uint32_t now)
 {
     if(!hw.initialized) { dual_hw_force_safe();r->output_inhibited=true;return; }
+#if STM32_OBSTACLE
+    obstacle_hw_restrict(&hw.control,r,now);
+#endif
     b2_restrict(&hw.control,r,now);
     r->output_inhibited=!B2_ALLOW_VM || !hw.stby || !hw.control.active;
 }
@@ -107,6 +116,9 @@ void icr_motion_hw_step(icr_runtime_t *r,uint32_t now)
 {
     if(!hw.initialized) { icr_motion_hw_restrict(r,now);return; }
     icr_motion_hw_restrict(r,now);
+#if STM32_OBSTACLE
+    obstacle_hw_service(&hw.control,r,now);
+#endif
     if((uint32_t)(now-hw.last_sample)<10u) return;
     hw.last_sample=now;++hw.sample;
     encoder_speed_sample_t raw[2];
@@ -123,8 +135,21 @@ void icr_motion_hw_step(icr_runtime_t *r,uint32_t now)
     wheel_speed_result_t speed;wheel_speed_get(&hw.speeds,now,&speed);
     hw.feedback.right_speed=speed.right_a;hw.feedback.left_speed=speed.left_b;
     b2_step(&hw.control,r,&hw.feedback,now);
+#if STM32_OBSTACLE
+    bool physical_off=!hw.stby&&!hw.motor.enabled&&!hw.motor.running &&
+        !(GPIOD->ODR&GPIO_PIN_2)&&!TIM4->CCR1&&!TIM4->CCR2;
+    obstacle_hw_ack(&hw.control,r,physical_off,HAL_GetTick());
+#endif
     icr_motion_hw_restrict(r,HAL_GetTick());
 }
+#if STM32_OBSTACLE
+bool icr_motion_hw_obstacle_reinitialize(icr_runtime_t *r,uint32_t now)
+{
+    bool physical_off=hw.initialized&&!hw.stby&&!hw.motor.enabled&&!hw.motor.running &&
+        !(GPIOD->ODR&GPIO_PIN_2)&&!TIM4->CCR1&&!TIM4->CCR2;
+    return obstacle_hw_reinitialize(&hw.control,r,physical_off,now);
+}
+#endif
 bool icr_motion_hw_stationary(void)
 {
     const b2_motion_t *b=&hw.control;

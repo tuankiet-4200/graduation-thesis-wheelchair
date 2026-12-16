@@ -1,0 +1,33 @@
+[
+  {
+    "name": "obstacle",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/obstacle_integration",
+      "test",
+      "sanitize",
+      "platform",
+      "platform_sanitize"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T18:35:08.422378+00:00",
+    "log": "obstacle.log",
+    "sha256": "bc01bd04fc3ed76e5969ddc61b9b6e74d013a4ba7c02271a21cac85e595ea846",
+    "provenance": "fresh native host compilation/execution; SDK check syntax-only, not target executable"
+  },
+  {
+    "name": "sdk_preparation",
+    "argv": [
+      "python3",
+      "-B",
+      "tests/obstacle_integration/test_preparation.py"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T18:35:27.660467+00:00",
+    "log": "sdk_preparation.log",
+    "sha256": "067f211750752853c1c4df118067518507c883fdaacdecad9de56d8f09473644",
+    "provenance": "fresh native host compilation/execution; SDK check syntax-only, not target executable"
+  }
+]

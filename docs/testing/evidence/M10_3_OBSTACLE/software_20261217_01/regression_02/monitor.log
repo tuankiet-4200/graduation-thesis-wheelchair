@@ -1,0 +1,53 @@
+make: Entering directory '/tmp/m10_3_host_9i60m5s8/tests/obstacle_monitor'
+mkdir -p build
+gcc -I../../firmware/stm32_controller/ObstacleMonitor/Inc -I../../firmware/stm32_controller/SensorMeasurement/Inc -I../../firmware/stm32_controller/MotionControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror test_obstacle_monitor.c mock_provider.c ../../firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/test
+./build/test
+initialization/configuration
+front/rear directional policy
+threshold boundaries/hysteresis
+confirmation counts only new acquisitions
+duplicate/reorder cannot overwrite or refresh
+invalid measurements/read errors
+periodic NONE expiry boundary and asymmetric timeouts
+expiry cannot be hidden by an arriving sample
+recovery barrier/backlog
+sensor continuity latch and explicit reset
+global continuity cannot be cleared by source resets
+service-gap latch/reinit
+sequence/time wrap and half-range
+barrier lifetime cannot wrap into freshness
+directional pivots allowed; no swept-area protection inferred
+STOP for every affected restriction during motion
+STOP proof identity/freshness/off-state
+STOP persistence/no automatic resume/lifecycle replay
+malformed input latches until explicit recovery
+null/inconsistent output and counter boundaries
+delayed stale delivery and no deferred ACK
+mock FIFO/sticky continuity notification race
+PASS obstacle_monitor: 22 groups / 631 checks (synthetic host fixtures only)
+gcc -I../../firmware/stm32_controller/ObstacleMonitor/Inc -I../../firmware/stm32_controller/SensorMeasurement/Inc -I../../firmware/stm32_controller/MotionControl/Inc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie test_obstacle_monitor.c mock_provider.c ../../firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c ../../firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c -o build/sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+initialization/configuration
+front/rear directional policy
+threshold boundaries/hysteresis
+confirmation counts only new acquisitions
+duplicate/reorder cannot overwrite or refresh
+invalid measurements/read errors
+periodic NONE expiry boundary and asymmetric timeouts
+expiry cannot be hidden by an arriving sample
+recovery barrier/backlog
+sensor continuity latch and explicit reset
+global continuity cannot be cleared by source resets
+service-gap latch/reinit
+sequence/time wrap and half-range
+barrier lifetime cannot wrap into freshness
+directional pivots allowed; no swept-area protection inferred
+STOP for every affected restriction during motion
+STOP proof identity/freshness/off-state
+STOP persistence/no automatic resume/lifecycle replay
+malformed input latches until explicit recovery
+null/inconsistent output and counter boundaries
+delayed stale delivery and no deferred ACK
+mock FIFO/sticky continuity notification race
+PASS obstacle_monitor: 22 groups / 631 checks (synthetic host fixtures only)
+make: Leaving directory '/tmp/m10_3_host_9i60m5s8/tests/obstacle_monitor'

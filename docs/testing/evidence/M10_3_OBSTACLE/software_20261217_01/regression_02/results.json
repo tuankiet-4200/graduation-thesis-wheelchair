@@ -1,0 +1,49 @@
+[
+  {
+    "name": "obstacle",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/obstacle_integration",
+      "test",
+      "sanitize",
+      "platform",
+      "platform_sanitize"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T18:33:25.070069+00:00",
+    "log": "obstacle.log",
+    "sha256": "5d45132138164d87f32952597da0ba128a561f506fba987ba4841153249f3f6f",
+    "provenance": "fresh native host compilation/execution; SDK check syntax-only, not target executable"
+  },
+  {
+    "name": "monitor",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/obstacle_monitor",
+      "test",
+      "sanitize"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T18:33:42.085911+00:00",
+    "log": "monitor.log",
+    "sha256": "d1fe3eb88b57a07bd0d083d49c3fda87e68b0524a6122a79c1ff578af39868b6",
+    "provenance": "fresh native host compilation/execution; SDK check syntax-only, not target executable"
+  },
+  {
+    "name": "sdk_preparation",
+    "argv": [
+      "python3",
+      "-B",
+      "tests/obstacle_integration/test_preparation.py"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T18:33:43.683529+00:00",
+    "log": "sdk_preparation.log",
+    "sha256": "97bfd6780170b5f739d446e307037b6fe0fb78bfcfd69d5fcd6d38920dde4eaf",
+    "provenance": "fresh native host compilation/execution; SDK check syntax-only, not target executable"
+  }
+]

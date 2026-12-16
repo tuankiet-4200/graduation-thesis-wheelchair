@@ -1,0 +1,25 @@
+{
+  "reference": "pololu/vl53l0x-arduino",
+  "tag": "1.3.1",
+  "source": "https://github.com/pololu/vl53l0x-arduino/tree/1.3.1",
+  "files": {
+    "VL53L0X.cpp": "6c5c1ba443dcc106e5a4ece734f96168cd8abdaae00dcfa5b86b4dc7b4bb1c2a",
+    "VL53L0X.h": "9f3b71a36b4d3e3103a00b0ac25ea72fa13c48f0aa972ad8c8ae151a8eb08f16",
+    "LICENSE.txt": "0f0ba24cfad58bffe8e3082e8058546adff47eb2d7495611afb07a5c2437d058"
+  },
+  "adaptation": "C scheduled register microprogram; no Arduino or blocking waits; retains default tuning and SPAD/VHV/phase init. No cover-glass calibration or full ST sigma/DMax estimator.",
+  "HAL": {
+    "release": "v1.8.5",
+    "source": "https://github.com/STMicroelectronics/stm32f4xx-hal-driver/tree/v1.8.5",
+    "license": "../Drivers/STM32F4xx_HAL_Driver/LICENSE.md",
+    "adaptations": [
+      "Only HAL_I2C_Mem_Read_IT and HAL_I2C_Mem_Write_IT BUSY spins replaced with immediate HAL_BUSY",
+      "Adapter defers final RXNE while STOP pending to avoid HAL final-byte wait; transaction deadline unchanged"
+    ],
+    "upstream_sha256": {
+      "stm32f4xx_hal_i2c.c": "57e891f0c45ffb027b85094cb938741686ca3d49efbb4a539c9b967627e74d51",
+      "stm32f4xx_hal_i2c.h": "4f14fcdc4967efd8ed64d95ef0269ff6acdc0db0864df1bde3e95c427d8f9fbf"
+    },
+    "adapted_sha256": "5db1659200bf0d6ea5517a8084d7b335a268a97e28c41a19f5060cf0420799fb"
+  }
+}
