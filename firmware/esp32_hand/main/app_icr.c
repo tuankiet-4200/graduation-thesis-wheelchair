@@ -29,6 +29,18 @@ static void mode_ui_tick(hm_hand_t *h,uint32_t now)
         ESP_LOGW("hand_mode","UNKNOWN gesture=%lu; next manual Triple Click queries only",
             (unsigned long)h->serial);
 }
+/* Diagnostic bits only; never an alternate eligibility/authorization gate.
+ * bits0..9: radio, RF have, RF fresh, mailbox available, ready, have_sample,
+ * sample age valid, state in range, not transitioning, zero command. */
+static unsigned mode_eligibility_bits(bool radio,const hr_hand_t *rf,bool available,
+                                     const hc_snapshot_t *s,uint8_t command,uint32_t now)
+{
+    return (radio?1u:0u)|(rf->have?2u:0u)|(hr_hand_fresh(rf,now)?4u:0u)|
+        (available?8u:0u)|(s->ready?16u:0u)|(s->have_sample?32u:0u)|
+        ((uint32_t)(now-s->acquired_ms)<=ICR_SAMPLE_MS?64u:0u)|
+        (s->state>=HG_NEUTRAL && s->state<=HG_RIGHT?128u:0u)|
+        (!s->transitioning?256u:0u)|(!command?512u:0u);
+}
 #endif
 static StaticQueue_t diag_control;
 static uint8_t diag_storage[sizeof(hc_icr_diag_t)];
@@ -104,13 +116,16 @@ void app_main(void)
         bool valid=s.ready && sensor && s.state>=HG_NEUTRAL && s.state<=HG_RIGHT;
         uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
         bool high=gpio_get_level(GPIO_NUM_27)!=0;
-        bool link=rl_healthy() && hr_hand_fresh(&rf,now);
+        bool radio_healthy=rl_healthy();
+        bool link=radio_healthy && hr_hand_fresh(&rf,now);
 #if HAND_MODE_TRIPLE_CLICK
         mode_ui_tick(&mode_control,now);
         bool control_busy=mode_control.assembling || mode_control.waiting;
         /* UNKNOWN must never authorize movement, but cannot suppress genuine
          * released-Neutral proof needed by the separate F-01/K0 path. */
         bool control_hold=control_busy || (mode_control.uncertain && (!high || !valid || command));
+        uint8_t hand_db_before=(uint8_t)hand.button.state;bool active_before=hand.active;
+        (void)hand_db_before;(void)active_before; /* Host SDK shims may discard log arguments. */
 #else
         bool control_busy=false,control_hold=false;
 #endif
@@ -118,6 +133,9 @@ void app_main(void)
         else icr_hand_input(&hand,high,valid,sensor && s.transitioning,command,s.acquired_ms,now);
 #if HAND_MODE_TRIPLE_CLICK
         /* The ordinary dead-man above sees first HIGH before this observer. */
+        uint8_t hand_db_after=(uint8_t)hand.button.state;bool active_after=hand.active;
+        uint8_t click_db_before=(uint8_t)clicks.button.state;
+        (void)hand_db_after;(void)active_after;(void)click_db_before;
         bool neutral=link && valid && !s.transitioning && !command;
         bool mode_gesture=tc_step(&clicks,high,neutral,now);
         if(mode_gesture){
@@ -165,12 +183,23 @@ void app_main(void)
         /* Edge-only diagnostics AFTER the ordinary priority STOP/report path.
          * No per-poll/held/idle logging, new task, queue or movement wait. */
         tc_diag_t click_diag;
-        if(tc_diag_take(&clicks,&click_diag))
-            ESP_LOGI("hand_mode","CLICK %s t=%lu p=%lu g=%lu total=%lu n=%u why=%s",
-                tc_edge_name(click_diag.edge),(unsigned long)click_diag.at_ms,
-                (unsigned long)click_diag.press_ms,(unsigned long)click_diag.gap_ms,
-                (unsigned long)click_diag.total_ms,(unsigned)click_diag.clicks,
-                tc_reason_name(click_diag.reason));
+        if(tc_diag_take(&clicks,&click_diag)){
+            if(click_diag.reason==TC_ELIGIBILITY_LOST){
+                unsigned eligibility=mode_eligibility_bits(radio_healthy,&rf,available,&s,command,now);(void)eligibility;
+                ESP_LOGI("hand_mode","CLICK REJECT t=%lu p=%lu g=%lu total=%lu n=%u why=ELIGIBILITY_LOST e=%03x ra=%lu sa=%lu st=%u db=%u/%u/%u a=%u/%u hold=%u",
+                    (unsigned long)click_diag.at_ms,(unsigned long)click_diag.press_ms,
+                    (unsigned long)click_diag.gap_ms,(unsigned long)click_diag.total_ms,
+                    (unsigned)click_diag.clicks,eligibility,
+                    (unsigned long)(now-rf.received_at),(unsigned long)(now-s.acquired_ms),
+                    (unsigned)s.state,(unsigned)click_db_before,(unsigned)hand_db_before,(unsigned)hand_db_after,
+                    active_before?1u:0u,active_after?1u:0u,control_hold?1u:0u);
+            }else
+                ESP_LOGI("hand_mode","CLICK %s t=%lu p=%lu g=%lu total=%lu n=%u why=%s",
+                    tc_edge_name(click_diag.edge),(unsigned long)click_diag.at_ms,
+                    (unsigned long)click_diag.press_ms,(unsigned long)click_diag.gap_ms,
+                    (unsigned long)click_diag.total_ms,(unsigned)click_diag.clicks,
+                    tc_reason_name(click_diag.reason));
+        }
         if(mode_gesture)
             ESP_LOGI("hand_mode","REQUEST gesture=%lu attempt=%lu query=%u",
                 (unsigned long)mode_control.serial,(unsigned long)mode_control.attempt,mode_control.query?1u:0u);

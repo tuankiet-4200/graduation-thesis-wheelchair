@@ -1,0 +1,30 @@
+{
+  "scope": "Final offline eligibility investigation review",
+  "source_HEAD": "6293c410d3f7c0208b3c1bdd29bd5ef328fa6f90",
+  "preserved_hardware_files": 129,
+  "original_ABORT": {
+    "utc": "2026-12-17T20:27:05.686101+00:00",
+    "actor": "isolated",
+    "reason": "CampaignAbort: Triple rejected: I (15237) hand_mode: CLICK REJECT t=14767 p=9 g=0 total=358 n=1 why=ELIGIBILITY_LOST\r"
+  },
+  "hardware_root_constituent_predicate": "UNRESOLVED: aggregate loss proven; individual predicate not retained",
+  "actual_main_loop_fault_injection_signature": "first186ms release,count1; secondLOW9ms/total358; RF freshness or sample predicates can reproduce it in HAND andVOICE",
+  "firmware_change": [
+    "Hand app reject-only diagnostic capture"
+  ],
+  "eligibility_deadman_STOP_and_publication_decisions_unchanged": true,
+  "triple_click_thresholds_state_machine_unchanged": true,
+  "Bridge_STM32_RF_common_protocol_unchanged": true,
+  "Voice_V3_files_unchanged": 62,
+  "target_build": false,
+  "deployed": false,
+  "new_hardware_session_prepared": false,
+  "commit_push": false,
+  "native_results": {
+    "executions": 54,
+    "all_PASS": true,
+    "scope": "Actual Hand app main-loop, fake peripherals; both initial modes and per-predicate fault injections. Not a unique hardware root-cause reproduction.",
+    "hardware_execution": false,
+    "target_firmware_build": false
+  }
+}

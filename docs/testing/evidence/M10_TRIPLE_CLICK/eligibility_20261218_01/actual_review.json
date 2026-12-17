@@ -1,0 +1,107 @@
+{
+  "scope": "OFFLINE review; whole RF-only attempt ABORT retained, no mode-switch PASS",
+  "preserved_files": 129,
+  "snapshots": 29,
+  "CLI_receipts": 88,
+  "source_raw_hashes_decode_companion_ACK_PASS": true,
+  "HAND_ACK": {
+    "utc": "2026-12-17T20:26:55.974073+00:00",
+    "monotonic_s": 69841.88580967,
+    "request": 1,
+    "outcome": 10,
+    "selected": 1,
+    "state": 0,
+    "epoch": "9ada91a572687174"
+  },
+  "admission": {
+    "utc": "2026-12-17T20:27:03.584571+00:00",
+    "scope": "Fresh HAND ACK +7s current output-off/stationary paired telemetry; no UDP dependency",
+    "tick": 17765727,
+    "planned_STARTs": 0
+  },
+  "gesture_records": [
+    {
+      "utc": "2026-12-17T20:27:05.309437+00:00",
+      "monotonic_s": 69851.221012807,
+      "role": "hand",
+      "line": "I (14899) hand_mode: CLICK PRESS t=14429 p=20 g=0 total=20 n=0 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:27:05.496825+00:00",
+      "monotonic_s": 69851.408076872,
+      "role": "hand",
+      "line": "I (15085) hand_mode: CLICK RELEASE t=14615 p=186 g=0 total=206 n=1 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:27:05.663821+00:00",
+      "monotonic_s": 69851.57544313,
+      "role": "hand",
+      "line": "I (15237) hand_mode: CLICK REJECT t=14767 p=9 g=0 total=358 n=1 why=ELIGIBILITY_LOST\r"
+    }
+  ],
+  "derived_observer_timing": {
+    "first_raw_LOW": 14409,
+    "first_raw_HIGH": 14595,
+    "first_qualified_release": 14615,
+    "second_candidate_LOW": 14758,
+    "rejection": 14767,
+    "second_candidate_elapsed_ms": 9,
+    "candidate_release_gap_ms": 163
+  },
+  "interpretation": "p=9 is elapsed second LOW candidate before20ms debounce. Not a completed9ms operator press. g=0 on REJECT is an unused diagnostic field, not a measured0ms gap.",
+  "last_periodic_Neutral_record": {
+    "role": "hand",
+    "utc": "2026-12-17T20:27:05.621925+00:00",
+    "line": "I (15176) gesture: CONTROL_INPUT pitch_rel=-0.7 roll_rel=-0.3 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.8 refR=0.4 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=2.08 rms=0.48 meanG=1.33 excursion=1.33 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+  },
+  "missing_predicates": [
+    "radio status.ready/fault",
+    "RF have/received_at/fresh at rejection",
+    "mailbox read availability",
+    "snapshot ready/have_sample/acquired_ms/state/transitioning at rejection"
+  ],
+  "all_samples_zero_START_output_off": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "ABORT": {
+    "utc": "2026-12-17T20:27:05.686101+00:00",
+    "actor": "isolated",
+    "reason": "CampaignAbort: Triple rejected: I (15237) hand_mode: CLICK REJECT t=14767 p=9 g=0 total=358 n=1 why=ELIGIBILITY_LOST\r"
+  },
+  "capture_status": "FAIL/INTERRUPTED",
+  "launcher_exit": {
+    "utc": "2026-12-17T20:27:05.781656+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "preflight",
+        "actual_exit": 0
+      },
+      {
+        "action": "console",
+        "actual_exit": -2
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": -2
+      }
+    ]
+  },
+  "limitations": [
+    "Last complete STM32 pair precedes rejection; it cannot identify the exact local Hand predicate.",
+    "Periodic classifier Neutral and button-diagnostic age are not per-loop IMU sample-age or Hand RF challenge-age receipts.",
+    "No HAND-to-VOICE request/ACK occurred. Previously accepted VOICE-to-HAND remains separate."
+  ],
+  "supported_cause": "The aggregate neutral eligibility passed to tc_step became false before second press debounce. The exact constituent predicate is not retained; an ordinary-deadman/mode-specific implementation defect is not demonstrated by current evidence.",
+  "clock_note": "Observer t durations derived within Hand only; SDK log tags, host receipt times and STM32 ticks are not assumed synchronized."
+}

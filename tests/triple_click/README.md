@@ -1,5 +1,19 @@
 # Triple Click native verification
 
+18December eligibility investigation: actual Hand main-loop, both initial modes,
+raw first-click/second-candidate timing and individual predicate injections:
+
+```sh
+python3 -B tests/triple_click/run_eligibility.py --out /tmp/triple_eligibility_fresh
+```
+
+54 native normal/sanitizer executions; forced causes reproduce the observed
+p9/total358/count1 loss but do not identify its hardware culprit. All-valid HAND
+and VOICE baselines complete. Reject-only pass-mask/age/deadman-state diagnostics
+are an unbuilt Hand candidate; no eligibility or timing behavior is changed.
+See docs/testing/M10_TRIPLE_ELIGIBILITY_REVIEW.md. No new hardware campaign.
+
+
 18December timing candidate:20ms debounce, presses60–400ms, gaps60–600ms,
 complete sequence≤2000ms through third qualified release; no1s minimum.
 For the focused timing/Hand-only change use:
