@@ -119,10 +119,9 @@ void app_main(void)
 #if HAND_MODE_TRIPLE_CLICK
         /* The ordinary dead-man above sees first HIGH before this observer. */
         bool neutral=link && valid && !s.transitioning && !command;
-        if(tc_step(&clicks,high,neutral,now)){
+        bool mode_gesture=tc_step(&clicks,high,neutral,now);
+        if(mode_gesture){
             hm_hand_gesture(&mode_control,rf.challenge.bridge,now);
-            ESP_LOGI("hand_mode","REQUEST gesture=%lu attempt=%lu query=%u",
-                (unsigned long)mode_control.serial,(unsigned long)mode_control.attempt,mode_control.query?1u:0u);
         }
         if(mode_control.assembling && (!neutral || !high)){
             mode_control.assembling=false;mode_control.uncertain=true;mode_control.outcome=HM_UNKNOWN;
@@ -161,6 +160,20 @@ void app_main(void)
         }
 #else
         (void)sent_stop;
+#endif
+#if HAND_MODE_TRIPLE_CLICK
+        /* Edge-only diagnostics AFTER the ordinary priority STOP/report path.
+         * No per-poll/held/idle logging, new task, queue or movement wait. */
+        tc_diag_t click_diag;
+        if(tc_diag_take(&clicks,&click_diag))
+            ESP_LOGI("hand_mode","CLICK %s t=%lu p=%lu g=%lu total=%lu n=%u why=%s",
+                tc_edge_name(click_diag.edge),(unsigned long)click_diag.at_ms,
+                (unsigned long)click_diag.press_ms,(unsigned long)click_diag.gap_ms,
+                (unsigned long)click_diag.total_ms,(unsigned)click_diag.clicks,
+                tc_reason_name(click_diag.reason));
+        if(mode_gesture)
+            ESP_LOGI("hand_mode","REQUEST gesture=%lu attempt=%lu query=%u",
+                (unsigned long)mode_control.serial,(unsigned long)mode_control.attempt,mode_control.query?1u:0u);
 #endif
         publish_diag(high,ms(),!link);g_icr_hand=hand;vTaskDelay(1);
     }

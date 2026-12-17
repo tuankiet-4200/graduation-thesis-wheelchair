@@ -9,26 +9,52 @@ static unsigned checks,groups;
 static tc_t t;
 static uint32_t clock_ms;
 static unsigned gestures;
+static tc_diag_t diagnostics[64];static unsigned diagnostic_count;
 static void sample(bool high,bool neutral,unsigned duration)
-{for(unsigned i=0;i<duration;++i){if(tc_step(&t,high,neutral,clock_ms))++gestures;++clock_ms;}}
+{for(unsigned i=0;i<duration;++i){
+    if(tc_step(&t,high,neutral,clock_ms))++gestures;
+    tc_diag_t d;if(tc_diag_take(&t,&d)){C(diagnostic_count<64);diagnostics[diagnostic_count++]=d;C(!tc_diag_take(&t,&d));}
+    ++clock_ms;
+}}
 static void init(uint32_t at)
-{tc_config_t c;tc_defaults(&c);C(tc_init(&t,&c));clock_ms=at;gestures=0;sample(true,true,30);}
+{tc_config_t c;tc_defaults(&c);C(tc_init(&t,&c));clock_ms=at;gestures=0;diagnostic_count=0;sample(true,true,30);}
 static void click(unsigned low,unsigned gap){sample(false,true,low);sample(true,true,gap);}
+static bool reason_seen(tc_reason_t reason)
+{for(unsigned i=0;i<diagnostic_count;++i)if(diagnostics[i].reason==reason)return true;return false;}
 static void gesture_tests(void)
 {
-    init(0);click(60,80);C(!gestures);click(60,80);C(!gestures);sample(false,true,60);sample(true,true,20);C(!gestures);sample(true,true,1);C(gestures==1);++groups;
-    init(0);click(250,350);click(250,350);click(250,21);C(gestures==1);++groups;
+    tc_config_t defaults;tc_defaults(&defaults);C(MB_DEBOUNCE_MS==20 && defaults.press_min_ms==60 && defaults.press_max_ms==400 && defaults.gap_min_ms==60 && defaults.gap_max_ms==600 && defaults.total_ms==2000);
+    init(0);click(60,60);C(!gestures);click(60,60);C(!gestures);sample(false,true,60);sample(true,true,20);C(!gestures);sample(true,true,1);C(gestures==1);++groups;
+    C(diagnostic_count==6 && diagnostics[0].edge==TC_PRESS && diagnostics[0].press_ms==20);
+    C(diagnostics[1].edge==TC_RELEASE && diagnostics[1].clicks==1 && diagnostics[1].press_ms==60);
+    C(diagnostics[2].edge==TC_PRESS && diagnostics[2].gap_ms==60);
+    C(diagnostics[5].reason==TC_COMPLETE && diagnostics[5].clicks==3 && diagnostics[5].total_ms==320); /* No1s minimum. */
+    sample(true,true,10000);C(diagnostic_count==6); /* No held/idle/poll flood. */
+    init(0);click(400,390);click(400,390);click(400,21);C(gestures==1 && reason_seen(TC_COMPLETE));C(diagnostics[5].total_ms==2000);++groups;
+    init(0);click(400,391);click(400,390);click(400,21);C(!gestures && reason_seen(TC_TOTAL_EXPIRED));++groups;
+    init(0);click(60,600);click(60,600);click(60,21);C(gestures==1);++groups;
     init(UINT32_MAX-250);click(100,100);click(100,100);click(100,30);C(gestures==1);++groups;
-    const unsigned invalid[]={19,59,251,500};
-    for(unsigned i=0;i<4;++i){init(0);click(invalid[i],100);click(100,100);click(100,400);C(!gestures);++groups;}
-    init(0);click(100,79);click(100,100);click(100,400);C(!gestures);++groups;
-    init(0);click(100,351);click(100,100);click(100,400);C(!gestures);++groups;
-    init(0);click(100,100);sample(false,false,50);sample(false,true,50);sample(true,true,100);click(100,400);C(!gestures);++groups;
-    init(0);click(100,100);sample(false,true,100);sample(true,true,1);sample(false,true,1);sample(true,true,100);click(100,400);C(!gestures);++groups;
-    init(0);for(int i=0;i<6;++i)click(100,100);C(gestures==1);sample(true,true,400);for(int i=0;i<3;++i)click(100,100);C(gestures==2);++groups;
-    init(1000);click(100,100);clock_ms=1;for(int i=0;i<2;++i)click(100,100);C(!gestures);++groups;
+    const unsigned presses[]={19,59,60,61,399,400,401,500};
+    for(unsigned i=0;i<8;++i){init(0);click(presses[i],100);click(100,100);click(100,700);C(gestures==(unsigned)(presses[i]>=60 && presses[i]<=400));++groups;}
+    const unsigned gaps[]={59,60,61,599,600,601};
+    for(unsigned i=0;i<6;++i){init(0);click(100,gaps[i]);click(100,100);click(100,700);C(gestures==(unsigned)(gaps[i]>=60 && gaps[i]<=600));++groups;}
+    init(0);click(59,100);C(reason_seen(TC_PRESS_SHORT));++groups;
+    init(0);click(401,100);C(reason_seen(TC_PRESS_LONG));++groups;
+    init(0);click(100,59);click(100,100);C(reason_seen(TC_GAP_SHORT));++groups;
+    init(0);click(100,602);C(reason_seen(TC_GAP_EXPIRED));++groups;
+    init(0);click(100,601);click(100,100);C(reason_seen(TC_GAP_LONG));++groups;
+    init(0);click(100,100);sample(false,false,50);sample(false,true,50);sample(true,true,100);click(100,700);C(!gestures && reason_seen(TC_ELIGIBILITY_LOST));++groups;
+    init(0);click(100,100);sample(false,true,100);sample(true,true,1);sample(false,true,1);sample(true,true,100);click(100,700);C(!gestures && reason_seen(TC_RELEASE_BOUNCE));++groups;
+    init(0);for(int i=0;i<6;++i)click(100,100);C(gestures==1);sample(true,true,700);for(int i=0;i<3;++i)click(100,100);C(gestures==2);++groups;
+    init(1000);click(100,100);clock_ms=1;for(int i=0;i<2;++i)click(100,100);C(!gestures && reason_seen(TC_CLOCK_REVERSED));++groups;
     tc_config_t c={60,250,80,350,500};C(tc_init(&t,&c));clock_ms=0;gestures=0;sample(true,true,30);for(int i=0;i<3;++i)click(100,100);C(!gestures);++groups;
     init(0);for(int i=0;i<3;++i){sample(false,true,10);sample(true,true,30);}C(!gestures);++groups;
+    init(0);click(100,700);C(!gestures && reason_seen(TC_GAP_EXPIRED));++groups; /* Single. */
+    init(0);click(100,100);click(100,700);C(!gestures && reason_seen(TC_GAP_EXPIRED));++groups; /* Double. */
+    init(0);click(2000,700);C(!gestures && reason_seen(TC_PRESS_LONG));++groups; /* Long hold. */
+    init(0);sample(false,true,10);sample(false,false,1);C(reason_seen(TC_ELIGIBILITY_LOST));sample(true,true,700);C(!gestures);++groups;
+    init(0);click(100,100);click(100,100);sample(false,true,100);sample(true,true,19);sample(true,false,1);sample(true,true,700);C(!gestures && reason_seen(TC_ELIGIBILITY_LOST));++groups;
+    C(!tc_diag_take(NULL,NULL));C(!strcmp(tc_edge_name(TC_RELEASE),"RELEASE") && !strcmp(tc_reason_name(TC_PRESS_LONG),"PRESS_LONG"));
 }
 static icr_runtime_t central;
 static hr_bridge_t rf;

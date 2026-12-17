@@ -1,6 +1,6 @@
 #include "triple_click.h"
 #include <stddef.h>
-void tc_defaults(tc_config_t *c){if(c)*c=(tc_config_t){60,250,80,350,1500};}
+void tc_defaults(tc_config_t *c){if(c)*c=(tc_config_t){60,400,60,600,2000};}
 bool tc_init(tc_t *t,const tc_config_t *c)
 {
     if(!t||!c)return false;
@@ -12,37 +12,87 @@ bool tc_init(tc_t *t,const tc_config_t *c)
 }
 static void cancel(tc_t *t)
 {t->clicks=0;t->pending_release=false;mb_reset(&t->button);}
+static void diag(tc_t *t,tc_edge_t edge,tc_reason_t reason,uint32_t now,
+                 uint32_t press,uint32_t gap,uint32_t total,uint8_t clicks)
+{
+    t->diagnostic=(tc_diag_t){now,press,gap,total,clicks,edge,reason};
+    t->diagnostic_ready=true;
+}
+bool tc_diag_take(tc_t *t,tc_diag_t *out)
+{
+    if(!t||!out||!t->diagnostic_ready)return false;
+    *out=t->diagnostic;t->diagnostic_ready=false;return true;
+}
+const char *tc_edge_name(tc_edge_t e)
+{
+    switch(e){case TC_PRESS:return "PRESS";case TC_RELEASE:return "RELEASE";
+        case TC_REJECT:return "REJECT";}return "INVALID";
+}
+const char *tc_reason_name(tc_reason_t r)
+{
+    switch(r){
+    case TC_OK:return "OK";case TC_COMPLETE:return "COMPLETE";
+    case TC_ELIGIBILITY_LOST:return "ELIGIBILITY_LOST";
+    case TC_CLOCK_REVERSED:return "CLOCK_REVERSED";
+    case TC_TOTAL_EXPIRED:return "TOTAL_EXPIRED";case TC_GAP_EXPIRED:return "GAP_EXPIRED";
+    case TC_GAP_SHORT:return "GAP_SHORT";case TC_GAP_LONG:return "GAP_LONG";
+    case TC_PRESS_SHORT:return "PRESS_SHORT";case TC_PRESS_LONG:return "PRESS_LONG";
+    case TC_RELEASE_BOUNCE:return "RELEASE_BOUNCE";
+    }return "INVALID";
+}
 bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
 {
     if(!t||!t->configured)return false;
+    t->diagnostic_ready=false;
     if(t->clock_set&&(uint32_t)(now-t->last_now)>=UINT32_C(0x80000000)){
+        diag(t,TC_REJECT,TC_CLOCK_REVERSED,now,0,0,0,t->clicks);
         cancel(t);t->clock_set=false;return false;
     }
     t->clock_set=true;t->last_now=now;
-    if(!neutral){cancel(t);return false;}
+    if(!neutral){
+        if(t->clicks||t->pending_release||t->button.state==MB_HELD||
+           (t->button.state==MB_RELEASED&&t->button.timing)){
+            uint32_t press=now-(t->button.state==MB_RELEASED?t->button.since_ms:t->press_low);
+            diag(t,TC_REJECT,TC_ELIGIBILITY_LOST,now,press,0,t->clicks?now-t->first_low:press,t->clicks);
+        }
+        cancel(t);return false;
+    }
     if(t->cooldown){
         if(!high)t->last_high=now;
         if(!high||(uint32_t)(now-t->last_high)<=t->config.gap_max_ms)return false;
         t->cooldown=false;cancel(t);
     }
-    if(t->clicks&&((uint32_t)(now-t->first_low)>t->config.total_ms||
-       (high&&t->button.state!=MB_HELD&&!t->pending_release&&(uint32_t)(now-t->last_high)>t->config.gap_max_ms)))cancel(t);
+    if(t->clicks&&(uint32_t)(now-t->first_low)>t->config.total_ms){
+        diag(t,TC_REJECT,TC_TOTAL_EXPIRED,now,0,now-t->last_high,now-t->first_low,t->clicks);
+        cancel(t);
+    }else if(t->clicks&&high&&t->button.state!=MB_HELD&&!t->pending_release&&
+             (uint32_t)(now-t->last_high)>t->config.gap_max_ms){
+        diag(t,TC_REJECT,TC_GAP_EXPIRED,now,0,now-t->last_high,now-t->first_low,t->clicks);
+        cancel(t);
+    }
     mb_event_t e=mb_poll(&t->button,high,now);
     if(e.pressed){
         t->press_low=t->button.since_ms;
-        if(t->clicks){uint32_t gap=t->press_low-t->last_high;
-            if(gap<t->config.gap_min_ms||gap>t->config.gap_max_ms)t->clicks=0;}
+        uint32_t gap=t->clicks?t->press_low-t->last_high:0;tc_reason_t reason=TC_OK;
+        if(t->clicks){
+            if(gap<t->config.gap_min_ms){reason=TC_GAP_SHORT;t->clicks=0;}
+            else if(gap>t->config.gap_max_ms){reason=TC_GAP_LONG;t->clicks=0;}}
         if(!t->clicks)t->first_low=t->press_low;
+        diag(t,TC_PRESS,reason,now,now-t->press_low,gap,now-t->first_low,t->clicks);
     }
     if(e.released){
         uint32_t press=now-t->press_low;t->last_high=now;
-        if(press<t->config.press_min_ms||press>t->config.press_max_ms){cancel(t);return false;}
+        if(press<t->config.press_min_ms||press>t->config.press_max_ms){
+            diag(t,TC_REJECT,press<t->config.press_min_ms?TC_PRESS_SHORT:TC_PRESS_LONG,
+                 now,press,0,now-t->first_low,t->clicks);cancel(t);return false;}
         t->pending_release=true;
     }
     if(t->pending_release){
-        if(!high){cancel(t);return false;}
+        if(!high){diag(t,TC_REJECT,TC_RELEASE_BOUNCE,now,0,0,now-t->first_low,t->clicks);cancel(t);return false;}
         if((uint32_t)(now-t->last_high)>=MB_DEBOUNCE_MS){
             t->pending_release=false;++t->clicks;
+            diag(t,TC_RELEASE,t->clicks==3?TC_COMPLETE:TC_OK,now,
+                 t->last_high-t->press_low,0,now-t->first_low,t->clicks);
             if(t->clicks==3){
                 bool good=(uint32_t)(now-t->first_low)<=t->config.total_ms;
                 t->clicks=0;t->cooldown=true;t->last_high=now;return good;

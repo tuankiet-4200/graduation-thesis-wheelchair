@@ -1,5 +1,22 @@
 # Triple Click native verification
 
+18December timing candidate:20ms debounce, presses60–400ms, gaps60–600ms,
+complete sequence≤2000ms through third qualified release; no1s minimum.
+For the focused timing/Hand-only change use:
+
+```sh
+python3 -B tests/triple_click/run_timing.py --out /tmp/triple_timing_fresh
+```
+
+This compiles six fresh native executables (normal/sanitized observer+mode core,
+ordinary Hand, actual Hand gesture loop) and runs34 focused cases. It does not
+invoke the broader regression/target build campaign below. `natural` uses300ms
+presses/250ms gaps (1420ms total including final debounce); boundary tests include
+320ms, exact2000ms and rejected2001ms. Edge diagnostics verify counts/no idle flood
+and STOP submission before release logging. Native peripheral/printf stubs do
+not establish ESP UART blocking time, stack headroom or physical button reliability.
+Evidence: `docs/testing/evidence/M10_TRIPLE_CLICK/timing_20261218_01/`.
+
 Run from the primary worktree, with a fresh output path each time:
 
 ```sh

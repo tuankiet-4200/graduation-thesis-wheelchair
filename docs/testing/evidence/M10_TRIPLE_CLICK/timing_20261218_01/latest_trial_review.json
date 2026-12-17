@@ -1,0 +1,114 @@
+{
+  "scope": "OFFLINE reconstruction; original ABORT retained",
+  "preserved_files": 885,
+  "snapshots": 276,
+  "CLI_receipts": 829,
+  "raw_hashes_decode_companion_ACK_PASS": true,
+  "console_initialization": {
+    "utc": "2026-12-17T19:10:01.988249+00:00",
+    "status": "CLEAN_WINDOW_AND_ACTUAL_VOICE_ACK_PASS",
+    "opened_once": true,
+    "clean_seconds": 5,
+    "initial_transient_seconds": 5,
+    "maximum_initialization_seconds": 30,
+    "disruptions": [
+      {
+        "monotonic_s": 65222.323713535,
+        "role": "hand",
+        "kind": "corrupt_bytes"
+      },
+      {
+        "monotonic_s": 65222.345223169,
+        "role": "bridge",
+        "kind": "boot_record"
+      },
+      {
+        "monotonic_s": 65222.345223169,
+        "role": "hand",
+        "kind": "boot_record"
+      },
+      {
+        "monotonic_s": 65222.366262474,
+        "role": "bridge",
+        "kind": "boot_record"
+      },
+      {
+        "monotonic_s": 65222.366262474,
+        "role": "hand",
+        "kind": "boot_record"
+      },
+      {
+        "monotonic_s": 65222.845877887,
+        "role": "bridge",
+        "kind": "boot_record"
+      },
+      {
+        "monotonic_s": 65222.845877887,
+        "role": "hand",
+        "kind": "boot_record"
+      }
+    ]
+  },
+  "actual_mode_records": [
+    {
+      "utc": "2026-12-17T19:10:01.988157+00:00",
+      "monotonic_s": 65227.899831932,
+      "request": 1,
+      "outcome": 10,
+      "selected": 4,
+      "state": 0,
+      "epoch": "9ada91a57268704f"
+    }
+  ],
+  "pause_utc": "2026-12-17T19:10:52.616966+00:00",
+  "button_changes": [
+    {
+      "role": "hand",
+      "utc": "2026-12-17T19:09:57.432983+00:00",
+      "line": "I (973) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=CAL_SETTLING cal=0 need_neutral=1 map=VERIFIED refP=0.0 refR=0.0 collecting=1 cal_n=0 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=0.00 rms=0.00 meanG=0.00 excursion=0.00 btn[ok/raw/db/why/q/intent/age]=1/1/0/2/0/0/1\r"
+    },
+    {
+      "role": "hand",
+      "utc": "2026-12-17T19:09:58.616363+00:00",
+      "line": "I (2173) gesture: CONTROL_INPUT pitch_rel=-0.1 roll_rel=0.1 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.5 refR=-0.7 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=2.57 rms=0.57 meanG=1.36 excursion=1.36 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+    },
+    {
+      "role": "hand",
+      "utc": "2026-12-17T19:11:00.129899+00:00",
+      "line": "I (63673) gesture: CONTROL_INPUT pitch_rel=-1.8 roll_rel=-1.8 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.5 refR=-0.7 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=2.57 rms=0.57 meanG=1.36 excursion=1.36 btn[ok/raw/db/why/q/intent/age]=1/0/2/6/0/1/1\r"
+    },
+    {
+      "role": "hand",
+      "utc": "2026-12-17T19:11:01.126335+00:00",
+      "line": "I (64673) gesture: CONTROL_INPUT pitch_rel=-1.3 roll_rel=-1.5 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.5 refR=-0.7 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=2.57 rms=0.57 meanG=1.36 excursion=1.36 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+    }
+  ],
+  "Hand_mode_records": 0,
+  "all_after_pause_Hand_logs_Neutral_calibrated": true,
+  "ABORT": {
+    "utc": "2026-12-17T19:11:33.272003+00:00",
+    "actor": "C/idle",
+    "reason": "Need exactly one actual Hand CONFIRMED result"
+  },
+  "PC_exit": {
+    "utc": "2026-12-17T19:11:33.386566+00:00",
+    "actual_exit": 2,
+    "error": "Need exactly one actual Hand CONFIRMED result",
+    "stage": "WAIT_HAND",
+    "remaining_only": true
+  },
+  "deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 5,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "operator_report": "Operator physically pressed three times; retained as observation, not reconstructed edge timing.",
+  "conclusion": "No recognized local Triple/REQUEST or HAND ACK. IMU invalidation is not demonstrated in this latest attempt.500ms CONTROL_INPUT logging cannot reconstruct individual presses/gaps or uniquely prove timing rejection. New edge diagnostics address that evidence gap.",
+  "clock_note": "Host receipt times and Hand log milliseconds are separate clocks; no synchronized-clock assumption."
+}
