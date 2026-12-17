@@ -1,6 +1,10 @@
 # Triple Click HAND/VOICE request — design for separate review
 
-17December2026 · **PROPOSAL ONLY / NOT IMPLEMENTED.** Independent of F-01.
+17December2026 · **HISTORICAL APPROVED DESIGN.** The subsequent explicit approval
+has now been implemented as the [uncommitted software candidate](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md).
+The proposal text below records the design at F-01 checkpoint eee3941d, when the
+feature was not implemented. It is not the current implementation/build verdict.
+Independent of F-01.
 Retain deployed RF4, frozen Voice V3, unbuilt M10.3 and unbuilt F-01 identities.
 No button, RF protocol, Hand/Bridge/PC source or hardware change in this proposal.
 

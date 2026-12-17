@@ -1,3 +1,11 @@
+Current checkpoint update17December: dedicated local commit
+**eee3941dc2a6054b10a1feced100c3376dcbcc0c** retains exactly this F-01 patch/tests/
+documents. SOFTWARE-VERIFIED / PENDING HARDWARE; UNBUILT/UNDEPLOYED. Subsequent
+[Triple Click implementation](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md) is separate
+and remains uncommitted. Older next-step/design-only statements below describe
+this closeout at the F-01 checkpoint; combined future configuration is in the
+[VM-OFF plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md). No historical outcomes rewritten.
+
 # F-01 recovery correction — software-verified candidate
 
 17December2026 · **SOFTWARE-VERIFIED / PENDING HARDWARE VERIFICATION.**

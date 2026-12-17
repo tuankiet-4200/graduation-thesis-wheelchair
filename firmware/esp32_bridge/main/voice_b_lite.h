@@ -21,6 +21,9 @@ typedef struct {
     uint8_t command,mode;
     vbl_phase_t phase;
     char token[33];
+#if HAND_MODE_TRIPLE_CLICK
+    bool control_lock,internal_stop;
+#endif
     bool have_status,queued,awaiting,ready_reply,stop_pending,feedback_ready,source_valid;
 } vbl_t;
 void vbl_init(vbl_t *,uint64_t);
@@ -32,4 +35,7 @@ size_t vbl_receive(void *,const void *,size_t,vudp_peer_t,uint32_t,char *,size_t
 size_t vbl_reply(void *,vudp_peer_t *,char *,size_t);
 bool vbl_take(vbl_t *,uint32_t,icr_packet_t *);
 void vbl_tick(vbl_t *,uint32_t);
+#if HAND_MODE_TRIPLE_CLICK
+bool vbl_control_stop(vbl_t *,uint32_t);
+#endif
 #endif

@@ -1,3 +1,53 @@
+**17December checkpoint/build authorization:** Triple Click source and retained
+regressions reviewed for a dedicated local checkpoint, SOFTWARE-VERIFIED / PENDING
+HARDWARE VERIFICATION. F-01 eee3941d stays separate. Synchronized RF5 Hand/Bridge
+and F-01 STM32 compilation is approved with STM32_OBSTACLE=0; deployment, reset,
+readback and hardware execution remain unapproved. Updates below retain prior stages.
+
+**17December — F-01 CHECKPOINTED; TRIPLE CLICK SOFTWARE CANDIDATE HOST-VERIFIED.**
+Primary develop worktree remains `.integration-worktrees/develop_20261217_01`.
+HEAD **eee3941dc2a6054b10a1feced100c3376dcbcc0c** is the dedicated approved F-01
+local checkpoint (parent M10.3 bdb5903b); software-verified, UNBUILT/UNDEPLOYED,
+hardware recovery pending. No completed F-01 regression suite was needlessly repeated.
+
+Approved Triple Click is now implemented **uncommitted** in paired Hand/Bridge +
+shared RF5/button helpers.20ms debounce,60–250ms press,80–350ms gaps,≤1500ms series,
+Neutral throughout, third qualified release, immediate existing dead-man STOP.
+Ordinary movement gets no extra click-wait. Actual central STOP/context→one absolute
+MODE/result; dedup/replay ledger and explicit same-ID query after UNKNOWN, no retry,
+optimistic selection, F-01 bypass or automatic movement. Default feature OFF retains
+RF4 schema; RF5 is a paired candidate, NOT the deployed firmware.
+
+New native results:44 unit groups/242 checks each normal+ASan/UBSan;62 actual Hand/
+Bridge fake-IO loop executions PASS;32 Voice transport/STM32 host regressions,
+RF4 lease normal/sanitized,5 frozen-PC coordination tests,30 M10.1 helper tests and
+3 plan-only mocked policy/cleanup tests PASS. All new binaries are native host,
+not target builds. Retained F-0136 transitions/2×114 proof/76 platform results remain
+separately classified. Intermediate candidate/harness failures retained with fixes.
+
+Voice V3 remains exact62 files unchanged: automatic idle-mode/pending/audio sync
+would need a separate protocol/runtime feature. Coordinated **/pause → actual ACK
+→ /resume → fresh speech + confirmation** remains mandatory. No claim of automatic
+pending cancellation if the operator skips pause. Existing actual directional/
+spoken-STOP functional closeouts and raw campaign ABORT/FAIL remain unchanged.
+
+[Implementation/results](docs/testing/M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md),
+[future candidate/VM-OFF plan](docs/testing/M10_TRIPLE_CLICK_VM_OFF_PLAN.md).
+Future combined build must explicitly exclude obstacles (STM32_OBSTACLE=0), retain
+HAND V2/30s and Voice4s/Monitor/communication limits, and opt both ESPs into RF5.
+Existing builder does not select that pair; reviewed isolated recipe, separate
+build/deployment approvals and actual artifact pins must precede executable A/B/C
+preparation/full-script mocks. No target configuration/build or hardware operation.
+
+M10.3 stays checkpointed SOFTWARE-VERIFIED/PENDING PHYSICAL SENSOR VERIFICATION;
+sensors unavailable, obstacle module source/policy unchanged and not deployed.
+IWDG/CPU-hang disposition remains mandatory for whole-system fault acceptance;
+cooperative freshness guards are not independent CPU-hang protection. Seven missing
+active system stimuli remain a separate powered approval scope, not direction retests.
+No push, reset/flash/readback, microphone/device/network operation or powered action.
+VM remains physically disconnected. Older dated notes below are historical where
+this update supersedes their implementation/commit/next-step status.
+
 **17December F-01 SOFTWARE CORRECTION IMPLEMENTED / HOST VERIFIED — UNCOMMITTED.**
 Recovered HEAD bdb5903bc855f8f55eade0d1c29a154e88c2d406 unchanged. M10.3 remains
 SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION; both sensors unavailable,

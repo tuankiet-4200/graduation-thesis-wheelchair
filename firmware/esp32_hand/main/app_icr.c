@@ -13,12 +13,23 @@
 #include "freertos/queue.h"
 #ifdef HAND_RF_TWO_STAGE
 #include "hand_rf.h"
+#include "hand_mode.h"
+#include "triple_click.h"
 #endif
 #if !CONFIG_ICR_ENABLED || !CONFIG_HAND_MPU6050_ENABLED || !CONFIG_HAND_GESTURE_ENABLED || !CONFIG_HAND_GESTURE_MAPPING_VERIFIED
 #error ICR_requires_verified_physical_input
 #endif
 static icr_hand_t hand;
 volatile icr_hand_t g_icr_hand;
+#if HAND_MODE_TRIPLE_CLICK
+static void mode_ui_tick(hm_hand_t *h,uint32_t now)
+{
+    bool pending=h->assembling || h->waiting;hm_hand_tick(h,now);
+    if(pending && !h->assembling && !h->waiting && h->uncertain)
+        ESP_LOGW("hand_mode","UNKNOWN gesture=%lu; next manual Triple Click queries only",
+            (unsigned long)h->serial);
+}
+#endif
 static StaticQueue_t diag_control;
 static uint8_t diag_storage[sizeof(hc_icr_diag_t)];
 static QueueHandle_t diag_queue;
@@ -50,13 +61,40 @@ void app_main(void)
     mpu6050_bringup_start();
 #ifdef HAND_RF_TWO_STAGE
     hr_hand_t rf={0};uint32_t publish_at=ms()-ICR_PERIOD_MS;
-    ESP_LOGI("icr_hand","HAND RF4 two-stage boot=%016llx",(unsigned long long)id);
+    ESP_LOGI("icr_hand","HAND RF%u two-stage boot=%016llx",HR_VERSION,(unsigned long long)id);
+#if HAND_MODE_TRIPLE_CLICK
+    tc_t clicks;tc_config_t click_config;tc_defaults(&click_config);
+    if(!tc_init(&clicks,&click_config))return;
+    hm_hand_t mode_control={0};
+#endif
     for(;;){
         rl_poll(ms());rl_event_t event;
         for(unsigned i=0;i<RL_EVENTS && rl_event(&event,ms());++i){
             hr_packet_t p;
-            if(!event.tx && (uint32_t)(ms()-event.at_ms)<=ICR_QUEUE_MS && hr_decode(event.raw,event.length,&p)>0)
-                (void)hr_hand_challenge(&rf,&hand,&p,event.at_ms);
+            if(!event.tx && (uint32_t)(ms()-event.at_ms)<=ICR_QUEUE_MS && hr_decode(event.raw,event.length,&p)>0){
+#if HAND_MODE_TRIPLE_CLICK
+                mode_ui_tick(&mode_control,ms());
+                if(p.type==HR_MODE_RESULT){
+                    if(hm_hand_result(&mode_control,&p,id)){
+                        icr_hand_init(&hand,id); /* ACK is never movement credit. */
+                        ESP_LOGI("hand_mode","RESULT gesture=%lu attempt=%lu outcome=%u known=%u actual=%u epoch=%016llx",
+                            (unsigned long)p.seq,(unsigned long)p.intent,p.flags,mode_control.known?1u:0u,
+                            p.command,(unsigned long long)p.session);
+                    }
+                    continue;
+                }
+                uint64_t old_bridge=rf.have?rf.challenge.bridge:0;
+#endif
+                bool accepted=hr_hand_challenge(&rf,&hand,&p,event.at_ms);(void)accepted;
+#if HAND_MODE_TRIPLE_CLICK
+                if(accepted && old_bridge && old_bridge!=p.bridge){
+                    (void)tc_init(&clicks,&click_config);
+                    mode_control.assembling=mode_control.waiting=mode_control.known=false;
+                    mode_control.uncertain=mode_control.serial!=0; /* Reconcile only prior mode work; ordinary boot recovery is unchanged. */
+                    mode_control.bridge=p.bridge;
+                }
+#endif
+            }
         }
         hc_snapshot_t s={0};bool available=mpu6050_control_read(&s);uint32_t now=ms();
         /* Calibrated transitional samples are fresh source data, but never a
@@ -67,16 +105,35 @@ void app_main(void)
         uint8_t command=valid?(uint8_t)(s.state-HG_NEUTRAL):0;
         bool high=gpio_get_level(GPIO_NUM_27)!=0;
         bool link=rl_healthy() && hr_hand_fresh(&rf,now);
-        if(!link)icr_hand_input(&hand,high,false,false,0,now,now);
+#if HAND_MODE_TRIPLE_CLICK
+        mode_ui_tick(&mode_control,now);
+        bool control_hold=mode_control.assembling || mode_control.waiting || mode_control.uncertain;
+#else
+        bool control_hold=false;
+#endif
+        if(!link || control_hold)icr_hand_input(&hand,high,false,false,0,now,now);
         else icr_hand_input(&hand,high,valid,sensor && s.transitioning,command,s.acquired_ms,now);
+#if HAND_MODE_TRIPLE_CLICK
+        /* The ordinary dead-man above sees first HIGH before this observer. */
+        bool neutral=link && valid && !s.transitioning && !command;
+        if(tc_step(&clicks,high,neutral,now)){
+            hm_hand_gesture(&mode_control,rf.challenge.bridge,now);
+            ESP_LOGI("hand_mode","REQUEST gesture=%lu attempt=%lu query=%u",
+                (unsigned long)mode_control.serial,(unsigned long)mode_control.attempt,mode_control.query?1u:0u);
+        }
+        if(mode_control.assembling && (!neutral || !high)){
+            mode_control.assembling=false;mode_control.uncertain=true;mode_control.outcome=HM_UNKNOWN;
+        }
+#endif
         /* STOP may preempt a fixed slot once; all repeated/current reports use
          *20ms slots. Do not consume a press-in-Neutral publication before a
          * genuinely post-challenge sample is available. */
+        bool sent_stop=hand.stop_pending;
         if(rl_healthy() && rf.have && (hand.stop_pending ||
 #if ICR_HAND_INTERACTIVE_V2
             hand.restrict_pending ||
 #endif
-            (uint32_t)(now-publish_at)>=ICR_PERIOD_MS)){
+            (!control_hold && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
             if(hand.stop_pending || (sensor && hr_hand_sample(&rf,s.acquired_ms,now))){
                 icr_packet_t p;hr_packet_t report;uint8_t raw[HR_BYTES];publish_at=now;
                 if(icr_hand_take(&hand,now,s.acquired_ms,valid,&p)){
@@ -86,6 +143,22 @@ void app_main(void)
                 }
             }
         }
+#if HAND_MODE_TRIPLE_CLICK
+        /* Share the unchanged latest-send API and20ms slots. STOP always wins
+         * this loop; no new callback owner or publication retry is introduced. */
+        if(!sent_stop && !hand.stop_pending && rl_idle() &&
+           (uint32_t)(now-publish_at)>=ICR_PERIOD_MS){
+            hr_packet_t request;uint8_t raw[HR_BYTES];
+            if(hm_hand_packet(&mode_control,&rf,id,s.acquired_ms,now,neutral && high,&request) && hr_encode(&request,raw)){
+                bool submitted=rl_send_latest(raw,sizeof raw,now);publish_at=now;
+                mode_control.assembling=false;mode_control.waiting=submitted;
+                mode_control.sent_at=now;
+                if(!submitted){mode_control.uncertain=true;mode_control.outcome=HM_UNKNOWN;}
+            }
+        }
+#else
+        (void)sent_stop;
+#endif
         publish_diag(high,ms(),!link);g_icr_hand=hand;vTaskDelay(1);
     }
 #else

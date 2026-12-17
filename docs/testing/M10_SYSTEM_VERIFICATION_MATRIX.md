@@ -1,3 +1,11 @@
+Current17December update: F-01 is independently checkpointed as eee3941d,
+software-verified/unbuilt/undeployed. Approved [Triple Click](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md)
+adds an uncommitted paired RF5 candidate, not new hardware evidence. Existing
+matrix outcomes below remain unchanged. Its [future consolidated plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md)
+preserves the distinction between coordinated idle/button verification and the
+seven separately approved active system stimuli. Voice V3/RF4 deployed identities
+remain the original pins; obstacle physical work and IWDG disposition remain open.
+
 # M10 system verification —17December2026
 
 **Offline verification complete for the cases below; system hardware acceptance

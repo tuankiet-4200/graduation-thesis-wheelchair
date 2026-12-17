@@ -1,3 +1,11 @@
+Current17December preparation update: F-01 commit eee3941d is software-verified,
+not deployed. Approved Triple Click is now an uncommitted paired RF5 candidate.
+Use the [combined candidate/VM-OFF plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) to consolidate
+its button/idle cases and F-01 recovery after separately reviewed build/deployment.
+The original RF4-pinned plan below is retained for historical/source evidence and
+its missing active case definitions; do not execute it against an unpinned RF5
+candidate or treat old38092 as corrected. No hardware execution approved here.
+
 # M10 remaining system verification — consolidated operator plan
 
 17December2026 · **FOR REVIEW / NOT EXECUTION APPROVAL.** No hardware commands

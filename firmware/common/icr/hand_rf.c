@@ -8,6 +8,12 @@ static bool schema(const hr_packet_t *p)
 {
     if(!p || !p->session || !p->bridge || !p->challenge)return false;
     if(p->type==HR_CHALLENGE)return !p->hand && !p->seq && !p->flags && p->command<=ICR_FAULT && !p->after && !p->age;
+#if HAND_MODE_TRIPLE_CLICK
+    if(p->type==HR_MODE_REQUEST)return p->hand && p->seq && p->seq!=UINT32_MAX &&
+        p->flags==(HR_SAMPLE|ICR_VALID) && p->command<=1u && p->intent && p->after && p->age<=ICR_SAMPLE_MS;
+    if(p->type==HR_MODE_RESULT)return p->hand && p->seq && p->flags>=1u && p->flags<=5u &&
+        (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE) && !p->after && !p->age;
+#endif
     if(p->type==HR_STOP)return p->hand && !p->flags && !p->command && !p->after && !p->age;
     return p->type==HR_REPORT && p->hand && p->seq && p->command<=4 && !(p->flags&~15u) &&
         (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent)) &&

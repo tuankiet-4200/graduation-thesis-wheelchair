@@ -2,13 +2,20 @@
 #define HAND_RF_H
 #include "icr.h"
 #include "protocol.h"
+#ifndef HAND_MODE_TRIPLE_CLICK
+#define HAND_MODE_TRIPLE_CLICK 0
+#endif
+#if HAND_MODE_TRIPLE_CLICK
+#define HR_VERSION 5u
+#else
 #define HR_VERSION 4u
+#endif
 #define HR_BYTES 46u
 #define HR_TTL_MS 120u
 #define HR_PERIOD_MS 40u
 #define HR_HISTORY 4u
 #define HR_SAMPLE 8u
-enum { HR_CHALLENGE=1,HR_REPORT,HR_STOP };
+enum { HR_CHALLENGE=1,HR_REPORT,HR_STOP,HR_MODE_REQUEST,HR_MODE_RESULT };
 typedef struct {
     uint64_t session,bridge,hand;
     uint32_t challenge,seq,intent;

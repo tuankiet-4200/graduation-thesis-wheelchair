@@ -7,10 +7,10 @@ work/build/deployment is DEFERRED without blocking independent M10 progress.
 
 Retained deployed-source host tests reproduce **F-01 Voice hard-fault recovery
 deadlock**; the subsequently approved seven-file correction is now implemented
-and host-verified, uncommitted/unbuilt/undeployed. See [system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md),
+and host-verified, checkpointed as eee3941dc2a6054b10a1feced100c3376dcbcc0c, unbuilt/undeployed. See [system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md),
 [correction proposal](M10_VOICE_FAULT_RECOVERY_PROPOSAL.md) and
-[operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md). New system tests/docs
-remain uncommitted for review; no firmware/runtime change, target build, hardware,
+[operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md). F-01 source/tests/docs are independently committed; approved Triple Click changes
+remain uncommitted for review. No Voice runtime change, target build, hardware,
 flash/reset or push. VM stays physically disconnected.
 
 M9.2 secured unloaded Forward, Backward, Left, Right and active spoken STOP scopes
@@ -22,7 +22,7 @@ cleaner historical results. Every physical step still needs separate approval.
 
 | Priority | Current state | Smallest remaining work / gate |
 |---|---|---|
-| P0 — Voice fault recovery F-01 | Retained deployed-source reproductions remain. Approved seven-file software correction now passes36 transition/recovery executions,2 proof groups, existing core/platform regressions and SDK syntax; no target build/deployment. | Review [implemented correction](M10_F01_SOFTWARE_CLOSEOUT.md) before commit; separately approve STM32-only build/deployment with obstacles disabled, then one consolidated VM-OFF idle-mode/pending +single-START Monitor recovery/K0/no-restart verification. Fault remains through recovery HAND selection; no relaxed K0 or movement guard. Gate powered system-fault progression on actual deployed correction evidence. |
+| P0 — Voice fault recovery F-01 | Retained deployed-source reproductions remain. Approved seven-file software correction now passes36 transition/recovery executions,2 proof groups, existing core/platform regressions and SDK syntax; no target build/deployment. | Retain dedicated F-01 commit eee3941d. Review [Triple Click candidate](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md), then separately approve combined F-01 STM32 +paired RF5 Hand/Bridge build/deployment with obstacles explicitly disabled. [Consolidated VM-OFF plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) has zero-START idle/button/pending phase plus separately declared single-START Monitor recovery/K0/no-restart phase. Fault remains through recovery HAND selection; no relaxed K0 or movement guard. Gate powered system-fault progression on actual deployed correction evidence. |
 | P0 — fault model / trustworthy tooling | M10.1 committed58669631; strict event and recorder provenance rules retained. IWDG/WWDG not configured; loop/freshness watchdogs do not cover a stopped CPU. | Use/hash-pin corrected helpers in new phase-aware campaign preparation and mock complete A/B/C before execution. Resolve mandatory CPU-hang/reset/brownout/watchdog scope from retained R-09; no invented autonomous-watchdog acceptance or unapproved freeze/reset test. |
 | P1 — HAND/VOICE arbitration |24 new native acceptance executions +5 PC cases PASS; no arbitration redesign beyond the separate recovery proposal justified. | [Current matrix](M10_SYSTEM_VERIFICATION_MATRIX.md): coordinated nonmoving VM-OFF mode ACK/pending/no-replay first, zero START; then only missing active transitions/held old source/cross-source STOP under separate approval. Active MODE refusal still revokes and needs a new settled request. /pause remains necessary for idle pending mode coordination. |
 | P1 — communication and controlled faults | RF4 conditional source-loss contract and existing host regressions retained; feedback-silence root cause/radio reliability unresolved.8 new tests characterize F-01, not recovery acceptance. | Review only missing current active RF/UDP/UART loss, restored-source no-auto-resume and current owner recovery. [Consolidated operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md) has7 proposed active START stimuli, not approved now. Keep all runtime limits and distinguish first cause from timer/Monitor/proof expiry/cleanup. Do not repeat generic baselines or direction acceptance. |
@@ -31,10 +31,10 @@ cleaner historical results. Every physical step still needs separate approval.
 | P4 — evaluation/report/release | Historical PASS/FAIL/ABORT and raw status preserved; source/deployment identities pinned. English/continuous F-B/90° odometry/two drive encoders retained. | Declare acceptance criteria and denominators before held-out recognition/latency/accuracy/reliability collection; no tuning on evaluation set. Complete requirement-by-requirement matrix, scope differences, schematics/BOM/operator/evidence archive restore and final scoped release checkpoint. No main merge/push or release acceptance yet. |
 
 Current substantive offline work includes the M10.3 checkpoint, completed retained
-transition matrix and new independently reviewable F-01 software correction/tests.
-[Triple Click](M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md) is a separate unimplemented
-optional mode-selection usability proposal, not a dependency of mandatory M10. New system tests
-and these status changes remain uncommitted for review. Hardware remains gated;
+transition matrix and independently checkpointed F-01 software correction/tests.
+[Triple Click](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md) is now an approved implemented
+optional mode-selection candidate, host-verified and uncommitted; target and physical
+verification remain separate. It is not a dependency of mandatory fault-model closure. Hardware remains gated;
 VM stays disconnected. No sensor availability wait is imposed on source/fault,
 power/mechanical preparation or documentation progress. Old roadmap notes retain
 their dates and are superseded by this table.
@@ -73,7 +73,7 @@ external original assignment sheet.
 
 ## Optional optimization — outside the mandatory path
 
-Triple Click implementation (pending separate design approval), VAD/model/gain
+Further Triple Click/automatic-PC-sync usability changes, VAD/model/gain
 tuning, broad ASR benchmarks, new recognition engine, more responsive
 UI, PI/speed matching, faster transport, architecture redesign, repeated positive
 direction demos and cosmetic evidence cleanup are optional. None is justified
@@ -105,14 +105,19 @@ or pivot-side protection. New driver native tests do not close P1 system arbitra
 communication/fault reliability, P3 power/mechanics/ground or P4 final evidence.
 Retain English, continuous bounded F/B,90° odometry and two drive-wheel encoders.
 
-## Triple Click proposal — separate optional feature review
+## Approved Triple Click candidate — pending source review/build/deployment
 
-[Design](M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md) is not implemented. It preserves
-20ms debounce and immediate release STOP, requires Neutral throughout a bounded
-three-click series, adds paired Hand/Bridge RF control request/result and dedup,
-and uses actual central STOP/result then absolute MODE. Initial timing is a
-verification candidate, not hardware acceptance. Frozen V3 still requires
-coordinated /pause/actual ACK//resume; an automatic mode/pending-notification
-replacement would require separate PC scope. Resolve RF version/visible actual
-mode/UNKNOWN indication and manual lost-result reconciliation before coding.
-Do not make mandatory F-01/system completion wait for this optional interaction.
+[Closeout](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md) records44 unit groups/242 checks
+normal/sanitized,62 actual fake-IO app-loop executions,32 transport/platform native
+executions, RF4 lease,5 PC,30 tooling and3 plan-only mock tests PASS. Implementation
+is uncommitted; F-01 eee3941d remains independently recoverable. No target build.
+Actual hardware click usability/RF5 pairing/mode/F-01 recovery must follow reviewed
+candidate configuration and separate approvals; never label RF4 as RF5 deployed.
+The [consolidated plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) keeps obstacles explicitly
+out, uses corrected M10.1 helpers and retains all safety/deadline constraints.
+Concrete executable A/B/C/directory/USB mocks await real built/deployed hash pins.
+Voice V3 is unchanged; /pause/actual ACK//resume remains required. Automatic idle
+PC notification/audio invalidation is a separate optional feature, not a reason
+to retune VAD or transport. R-09 CPU-hang/IWDG scope disposition is mandatory for
+whole-system fault acceptance, distinct from optional tuning. No hardware access,
+commit of Triple Click, push or powered campaign authorized by this completion.

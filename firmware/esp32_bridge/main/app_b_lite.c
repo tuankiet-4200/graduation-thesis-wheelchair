@@ -17,6 +17,10 @@ static hr_bridge_t hand_rf;
 #ifdef CONFIG_B_LITE_VOICE
 static bool trace_arm(uint32_t now);
 #include "voice_b_lite.h"
+#include "hand_mode_bridge.h"
+#if HAND_MODE_TRIPLE_CLICK
+static hmb_t hand_mode_control;
+#endif
 #include "voice_udp_listener.h"
 #include <stdio.h>
 #include <string.h>
@@ -42,6 +46,9 @@ static void console_poll(uint32_t now)
                 int mode=strcmp(console_line,"mode hand")==0?ICR_HAND:
                     strcmp(console_line,"mode voice")==0?ICR_VOICE:
                     strcmp(console_line,"mode off")==0?0:-1;
+#if HAND_MODE_TRIPLE_CLICK
+                if(mode>=0)hmb_cancel(&hand_mode_control,&voice);
+#endif
                 if(mode<0 || !vbl_mode(&voice,(uint8_t)mode,now))
                     ESP_LOGW("voice","MODE request not queued; need fresh context/exact command");
 #ifdef HAND_RF_TWO_STAGE
@@ -54,6 +61,9 @@ static void console_poll(uint32_t now)
         else console_overflow=true;
     }
 }
+#endif
+#if HAND_MODE_TRIPLE_CLICK && (!defined(CONFIG_B_LITE_VOICE) || !defined(HAND_RF_TWO_STAGE))
+#error Triple_Click_requires_existing_Voice_and_RF_owner
 #endif
 #if !ICR_LITE || !CONFIG_ICR_ENABLED || !CONFIG_BRIDGE_BOARD_CONFIRMED || CONFIG_BRIDGE_UART_PORT != 2 || CONFIG_BRIDGE_UART_TX_GPIO != 17 || CONFIG_BRIDGE_UART_RX_GPIO != 16 || CONFIG_FREERTOS_HZ != 1000
 #error B_Lite_requires_confirmed_existing_hardware
@@ -145,6 +155,9 @@ static void safe_stop(uint32_t reason,int detail)
 #endif
     trace_capture(reason,detail); /* First event only: fixed RAM copy, no I/O. */
 #ifdef CONFIG_B_LITE_VOICE
+#if HAND_MODE_TRIPLE_CLICK
+    hmb_cancel(&hand_mode_control,&voice);
+#endif
     vbl_reset(&voice);
 #endif
     bridge.have_pending=false;
@@ -154,6 +167,9 @@ static void fail(unsigned reason)
 {
 #ifdef HAND_RF_TWO_STAGE
     hr_bridge_invalidate(&hand_rf);
+#endif
+#if HAND_MODE_TRIPLE_CLICK
+    hmb_cancel(&hand_mode_control,&voice);
 #endif
     if(!bridge.fault){trace_capture(BT_HARD_FAULT,(int)reason);fault_reason=reason;fault_at=ms();icr_bridge_fault(&bridge);}
 }
@@ -182,6 +198,9 @@ static void status_report(const icr_packet_t *p,uint32_t now)
     if(p->type==ICR_RESULT){
         vbl_tick(&voice,now); /* Late RESULT cannot beat source/session expiry. */
         bool console=p->hand==0 && voice.awaiting && p->seq==voice.pending.seq;
+#if HAND_MODE_TRIPLE_CLICK
+        hmb_result(&hand_mode_control,&voice,p,now);
+#endif
         vbl_result(&voice,p);
         if(console)ESP_LOGI("voice","MODE_RESULT request=%lu outcome=%u selected=%u state=%u session=%016llx",
             (unsigned long)p->seq,p->flags,p->command,p->state,(unsigned long long)p->session);
@@ -317,6 +336,21 @@ void app_main(void)
                 if(result>0){
                     /* Never accept a delayed FIFO report at its arrival time. */
                     if(report.type!=HR_STOP && (uint32_t)(ms()-event.at_ms)>ICR_QUEUE_MS){++bridge.rejected;continue;}
+#if HAND_MODE_TRIPLE_CLICK
+                    if(report.type==HR_MODE_REQUEST){
+                        if(!bridge.fault && !uart_recovery.active){
+                            bridge.have_pending=false;
+                        }
+                        /* Control freshness is checked before any invalidation. */
+                        if(!bridge.fault && !uart_recovery.active){
+                            hmb_receive(&hand_mode_control,&hand_rf,&voice,&report,ms());
+                            if(hmb_busy(&hand_mode_control))hr_bridge_invalidate(&hand_rf);
+                        }
+                        else ++bridge.rejected;
+                        continue;
+                    }
+                    if(hmb_busy(&hand_mode_control) && report.type!=HR_STOP){++bridge.rejected;continue;}
+#endif
 #ifdef CONFIG_B_LITE_VOICE
                     if(report.type!=HR_STOP && (voice.mode!=ICR_HAND || voice.queued || voice.awaiting)){++bridge.rejected;continue;}
 #endif
@@ -361,7 +395,11 @@ void app_main(void)
 #endif
         if(!rl_healthy())fail(5); /* Integrity remains sticky; availability RX/TX is separate. */
 #ifdef CONFIG_B_LITE_VOICE
-        vbl_tick(&voice,ms());console_poll(ms());
+        vbl_tick(&voice,ms());
+#if HAND_MODE_TRIPLE_CLICK
+        hmb_tick(&hand_mode_control,&voice,ms());
+#endif
+        console_poll(ms());
         vudp_listener_poll(&listener,!bridge.fault && (!uart_recovery.active || uart_recovery.proof),
             1,ms(),8765);
 #endif
@@ -426,6 +464,18 @@ void app_main(void)
              * UART STATUS/proof/fault and final central authority stay intact. */
             icr_packet_t binding=bridge.status;
             binding.state=ICR_IDLE;binding.intent=0;
+#if HAND_MODE_TRIPLE_CLICK
+            if(hand_mode_control.ready){
+                hand_mode_control.ready=false; /* One submission, no ACK retry loop. */
+                if(!hr_encode(&hand_mode_control.reply,raw))fail(7);
+                else{
+                    bool submitted=rl_send_latest(raw,sizeof raw,ms());(void)submitted;
+                    ESP_LOGI("hand_mode","RESULT gesture=%lu attempt=%lu outcome=%u actual=%u submitted=%u",
+                        (unsigned long)hand_mode_control.reply.seq,(unsigned long)hand_mode_control.reply.intent,
+                        hand_mode_control.reply.flags,hand_mode_control.reply.command,submitted?1u:0u);
+                }
+            }else
+#endif
             if(hr_bridge_challenge(&hand_rf,&binding,rf_at,&challenge) && hr_encode(&challenge,raw))
                 (void)rl_send_latest(raw,sizeof raw,ms());
             if(hand_rf.exhausted)fail(7);

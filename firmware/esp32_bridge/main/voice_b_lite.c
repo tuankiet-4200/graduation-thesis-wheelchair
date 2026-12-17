@@ -21,6 +21,9 @@ void vbl_reset(void *context)
     vbl_t *v=context;
     if(v->protocol.bound || v->queued || v->awaiting || v->phase!=VBL_IDLE)v->stop_pending=true;
     vudp_reset(&v->protocol);v->queued=v->awaiting=v->ready_reply=v->feedback_ready=v->source_valid=false;
+#if HAND_MODE_TRIPLE_CLICK
+    v->internal_stop=false;
+#endif
     v->active=v->wire_active=0;v->epoch=0;v->token[0]='\0';v->phase=VBL_IDLE;
 }
 static uint32_t next_wire(vbl_t *v)
@@ -37,6 +40,16 @@ static void exclusive(vbl_t *v,const vudp_request_t *r,vudp_peer_t peer,uint8_t 
     }
     v->queued=true;v->queued_at=v->now;
 }
+#if HAND_MODE_TRIPLE_CLICK
+bool vbl_control_stop(vbl_t *v,uint32_t now)
+{
+    vbl_tick(v,now);
+    if(v->queued||v->awaiting||v->protocol.bound||v->phase!=VBL_IDLE||v->wire_seq==UINT32_MAX)return false;
+    v->pending=(icr_packet_t){.type=ICR_VOICE_REQUEST,.source=ICR_VOICE,.bridge=v->bridge,
+        .hand=v->connection,.seq=next_wire(v),.flags=ICR_V_STOP};
+    v->queued=true;v->queued_at=now;v->internal_stop=true;return true;
+}
+#endif
 static void retire(vbl_t *v)
 {
     /* One restrictive terminal query, never a renewal from expired source. */
@@ -105,6 +118,9 @@ size_t vbl_receive(void *context,const void *raw,size_t n,vudp_peer_t peer,uint3
     if(r.type==VUDP_STOP){
         vbl_reset(v);exclusive(v,&r,peer,ICR_V_STOP);return 0;
     }
+#if HAND_MODE_TRIPLE_CLICK
+    if(v->control_lock){error="MODE_PENDING";goto reject;}
+#endif
     if(r.version!=2){error="VERSION";goto reject;}
     if(r.type==VUDP_OPEN){
         if(v->protocol.bound || v->queued || v->awaiting || v->ready_reply){error="BUSY";goto reject;}
@@ -168,6 +184,9 @@ void vbl_result(vbl_t *v,const icr_packet_t *p)
     if(v->awaiting && p->seq==v->pending.seq && p->hand==v->pending.hand &&
        (v->pending.type==ICR_MODE || p->intent==v->pending.intent)){
         vudp_request_t request=v->request;vudp_peer_t peer=v->peer;v->awaiting=false;v->mode=p->command;
+#if HAND_MODE_TRIPLE_CLICK
+        if(v->internal_stop){v->internal_stop=false;return;}
+#endif
         if(v->pending.type==ICR_MODE)return;
         if(v->phase==VBL_ARMING && p->flags==ICR_R_AUTHORIZED && p->command==ICR_VOICE && p->state==ICR_READY && p->session==v->pending.session){
             v->phase=VBL_ARMED;v->epoch=p->session;v->arm_at=v->now;v->last_elapsed=0;v->publisher_at=v->now;
