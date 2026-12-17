@@ -1,0 +1,221 @@
+{
+  "scope": "OFFLINE correlation; campaign ABORT preserved, independent mode-switch functional verdict",
+  "preserved_files": 291,
+  "snapshots": 77,
+  "CLI_receipts": 232,
+  "all_source_raw_hashes_decode_and_companion_ACKs_PASS": true,
+  "Hand_deployment_status": "HAND_FLASH_FULL_IDENTITY_PASS",
+  "Hand_app_SHA256": "06c4e9c390f7a43a979cf3afaae9760d28046f6c4c45482343e8f2d8e18dea37",
+  "press_ms": [
+    192,
+    187,
+    167
+  ],
+  "gaps_ms": [
+    148,
+    229
+  ],
+  "total_ms": 943,
+  "edge_records": [
+    {
+      "utc": "2026-12-17T19:51:50.423042+00:00",
+      "monotonic_s": 67736.33472821,
+      "role": "hand",
+      "line": "I (22732) hand_mode: CLICK PRESS t=22262 p=20 g=0 total=20 n=0 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:50.631405+00:00",
+      "monotonic_s": 67736.54302564,
+      "role": "hand",
+      "line": "I (22924) hand_mode: CLICK RELEASE t=22454 p=192 g=0 total=212 n=1 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:50.777923+00:00",
+      "monotonic_s": 67736.689145455,
+      "role": "hand",
+      "line": "I (23072) hand_mode: CLICK PRESS t=22602 p=20 g=148 total=360 n=1 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:50.965385+00:00",
+      "monotonic_s": 67736.877040609,
+      "role": "hand",
+      "line": "I (23259) hand_mode: CLICK RELEASE t=22789 p=187 g=0 total=547 n=2 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:51.193779+00:00",
+      "monotonic_s": 67737.104825613,
+      "role": "hand",
+      "line": "I (23488) hand_mode: CLICK PRESS t=23018 p=20 g=229 total=776 n=2 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:51.360384+00:00",
+      "monotonic_s": 67737.27171191,
+      "role": "hand",
+      "line": "I (23655) hand_mode: CLICK RELEASE t=23185 p=167 g=0 total=943 n=3 why=COMPLETE\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:51.360436+00:00",
+      "monotonic_s": 67737.27171191,
+      "role": "hand",
+      "line": "I (23656) hand_mode: REQUEST gesture=1 attempt=1 query=0\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:51.464596+00:00",
+      "monotonic_s": 67737.376222793,
+      "role": "bridge",
+      "line": "I (23768) hand_mode: RESULT gesture=1 attempt=1 outcome=1 actual=1 submitted=1\r"
+    },
+    {
+      "utc": "2026-12-17T19:51:51.464710+00:00",
+      "monotonic_s": 67737.376222793,
+      "role": "hand",
+      "line": "I (23769) hand_mode: RESULT gesture=1 attempt=1 outcome=1 known=1 actual=1 epoch=9ada91a572687051\r"
+    }
+  ],
+  "central_ACK": {
+    "utc": "2026-12-17T19:51:51.443677+00:00",
+    "monotonic_s": 67737.355154353,
+    "request": 2,
+    "outcome": 10,
+    "selected": 1,
+    "state": 0,
+    "epoch": "9ada91a572687051"
+  },
+  "initial_ACK": {
+    "utc": "2026-12-17T19:51:33.262689+00:00",
+    "monotonic_s": 67719.174296999,
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "9ada91a572687050"
+  },
+  "post_ACK_samples": 22,
+  "post_ACK_central_span_ms": 6788,
+  "first_post_ACK_request_offset_s": 0.019790273989201523,
+  "last_post_ACK_request_offset_s": 6.742454073988483,
+  "last_post_ACK_receipt_offset_s": 6.8581742249953095,
+  "host_ACK_to_ABORT_s": 7.029479,
+  "last_sample_receipt_to_ABORT_approx_s": 0.17130477500469077,
+  "maximum_post_ACK_central_gap_ms": 336,
+  "all_samples_zero_START_output_off": true,
+  "deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 5,
+    "comm_soft": 0,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "counter_changes": [
+    {
+      "utc": "2026-12-17T19:51:46.485336+00:00",
+      "tick": 15628408,
+      "selected": 4,
+      "before": {
+        "icr_stops": 263,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      },
+      "after": {
+        "icr_stops": 264,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      }
+    },
+    {
+      "utc": "2026-12-17T19:51:50.937192+00:00",
+      "tick": 15632897,
+      "selected": 4,
+      "before": {
+        "icr_stops": 264,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      },
+      "after": {
+        "icr_stops": 265,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      }
+    },
+    {
+      "utc": "2026-12-17T19:51:51.262338+00:00",
+      "tick": 15633227,
+      "selected": 4,
+      "before": {
+        "icr_stops": 265,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      },
+      "after": {
+        "icr_stops": 266,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      }
+    },
+    {
+      "utc": "2026-12-17T19:51:51.574118+00:00",
+      "tick": 15633549,
+      "selected": 1,
+      "before": {
+        "icr_stops": 266,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      },
+      "after": {
+        "icr_stops": 268,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      }
+    },
+    {
+      "utc": "2026-12-17T19:51:51.896283+00:00",
+      "tick": 15633866,
+      "selected": 1,
+      "before": {
+        "icr_stops": 268,
+        "comm_resyncs": 100,
+        "comm_soft": 57
+      },
+      "after": {
+        "icr_stops": 268,
+        "comm_resyncs": 101,
+        "comm_soft": 57
+      }
+    }
+  ],
+  "ABORT": {
+    "utc": "2026-12-17T19:51:58.473156+00:00",
+    "actor": "isolated",
+    "reason": "CampaignAbort: ACK matched; wait for7s post-ACK telemetry"
+  },
+  "raw_capture_ending": "FAIL/INTERRUPTED",
+  "launcher_exit": {
+    "utc": "2026-12-17T19:51:58.505041+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "preflight",
+        "actual_exit": 0
+      },
+      {
+        "action": "console",
+        "actual_exit": -2
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": -2
+      },
+      {
+        "action": "connect-stop",
+        "actual_exit": 0
+      }
+    ]
+  },
+  "root_cause": "Host ACK age>=7s triggered a one-shot assertion although sampled post-ACK central span was only6788ms. Proof was accumulating with fresh telemetry, not a firmware or ACK fault. No complete7s tail can be claimed from this aborted capture.",
+  "clock_note": "Host monotonic request/receipt and ACK times compare on PC only; central tick differences compare on STM32 only. No clocks assumed synchronized."
+}

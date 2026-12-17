@@ -1,3 +1,5 @@
+**Diagnostic-only source now approved/checkpointed and built. Use [new Hand-only deployment and RF-only diagnostic commands](M10_HAND_ELIGIBILITY_DIAGNOSTIC_RUNBOOK.md); earlier root-cause uncertainty and failed evidence below remain unchanged.**
+
 # HAND-to-VOICE eligibility cancellation — offline investigation
 
 18December2026. **Root constituent predicate UNRESOLVED. Diagnostic-only software

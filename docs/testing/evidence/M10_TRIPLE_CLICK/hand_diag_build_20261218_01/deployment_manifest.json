@@ -1,0 +1,147 @@
+{
+  "status": "BUILT / NOT DEPLOYED / HARDWARE PENDING",
+  "hardware_execution": false,
+  "affected_boards": [
+    "hand"
+  ],
+  "source_checkpoint": "5b6f6d88536625b90e866f728d4ce334c7960685",
+  "candidate_manifest": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/candidate_manifest.json",
+  "candidate_manifest_sha256": "8bb99bec78a6de161100936600bb870b407e6c5f418e57798627e87b0d6909dd",
+  "images": [
+    {
+      "offset": "0x1000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4"
+    },
+    {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 776816,
+      "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56"
+    },
+    {
+      "offset": "0x8000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "2MB",
+    "flash_freq": "40m"
+  },
+  "expected_MAC": "38:18:2b:2e:e9:d4",
+  "expected_USB": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+  "protocol": {
+    "RF": 5,
+    "RF_bytes": 46,
+    "UART": 3,
+    "UART_bytes": 46,
+    "UART_frame_bytes": 49,
+    "UDP": 2,
+    "PC": "Voice indoor V3 unchanged",
+    "mixed_RF4_RF5_allowed": false
+  },
+  "retained_images": {
+    "bridge": [
+      {
+        "offset": "0x1000",
+        "path": "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/bootloader__bootloader.bin",
+        "bytes": 25984,
+        "sha256": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678"
+      },
+      {
+        "offset": "0x10000",
+        "path": "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+        "bytes": 813728,
+        "sha256": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c"
+      },
+      {
+        "offset": "0x8000",
+        "path": "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/partition_table__partition-table.bin",
+        "bytes": 3072,
+        "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+      }
+    ],
+    "stm32": [
+      {
+        "offset": "0x08000000",
+        "path": "docs/testing/evidence/M10_RF5/build_20261217_02/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+        "bytes": 38628,
+        "sha256": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a"
+      }
+    ]
+  },
+  "rollback_hand_images": [
+    {
+      "offset": "0x1000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "d6c3152587d730ab8df50456bccf77f233cc2cabf1043e56cfbafbe4ec319a23"
+    },
+    {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 776240,
+      "sha256": "06c4e9c390f7a43a979cf3afaae9760d28046f6c4c45482343e8f2d8e18dea37"
+    },
+    {
+      "offset": "0x8000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "usage": {
+    "size_totals": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 665866\t 122756\t  23577\t 812199\t  c64a7\t/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.elf\n",
+    "sections": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.elf  :\nsection                   size         addr\n.rtc.text                    0   1074528256\n.rtc.dummy                   0   1073217536\n.rtc.force_fast             28   1073217536\n.rtc_noinit                  0   1342177280\n.rtc.force_slow              0   1342177280\n.rtc_fast_reserved           0   1073225728\n.rtc_slow_reserved          24   1342185448\n.iram0.vectors            1027   1074266112\n.iram0.text              96223   1074267140\n.dram0.data              16112   1073414144\n.ext_ram_noinit              0   1065353216\n.noinit                      0   1073430256\n.ext_ram.bss                 0   1065353216\n.dram0.bss               23552   1073430256\n.flash.appdesc             256   1061158944\n.flash.rodata           106616   1061159200\n.flash.rodata_noload     11926   1061265816\n.flash.text             556434   1074593824\n.iram0.text_end              1   1074363363\n.iram0.data                  0   1074363364\n.iram0.bss                   0   1074363364\n.dram0.heap_start            0   1073453808\n.debug_aranges           53400            0\n.debug_info            2819729            0\n.debug_abbrev           331896            0\n.debug_line            2088640            0\n.debug_frame            136976            0\n.debug_str              393967            0\n.debug_loc              952562            0\n.debug_ranges            63240            0\n.debug_line_str           7589            0\n.debug_loclists          51986            0\n.debug_rnglists           1314            0\n.comment                   285            0\n.xtensa.info                56            0\n.xt.prop                  2676            0\n.xt.lit                     40            0\nTotal                  7716555\n\n\n",
+    "selected_static_frames": [
+      {
+        "function": "tc_diag_take",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "tc_edge_name",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "tc_reason_name",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "tc_step",
+        "bytes": 64,
+        "kind": "static"
+      },
+      {
+        "function": "hm_hand_packet",
+        "bytes": 48,
+        "kind": "static"
+      },
+      {
+        "function": "app_main",
+        "bytes": 656,
+        "kind": "static"
+      }
+    ],
+    "main_task_stack": 3584,
+    "measured_high_water": null,
+    "WCET_claimed": false,
+    "app_partition_bytes": 1048576
+  },
+  "warnings": [
+    "warning: config BTDM_CTRL_CONTROLLER_DEBUG_MODE_1 (defined at /home/kietnt/esp/esp-idf/components/bt/controller/esp32/Kconfig.in:537) has a \"visible if\" option, which is not supported for configs"
+  ],
+  "source_files": {
+    "firmware/common/input/triple_click.c": "4e87cc705e83dd11f8b81b4324e83f60f4f649e9561771963fa7f63074953f2c",
+    "firmware/common/input/triple_click.h": "748e03ff43419ad61f2cab28d5c695cd0778177c3337548363fd9f7b9fcbfa98",
+    "firmware/esp32_hand/main/app_icr.c": "75cd22eeda15daf22594ec8cca53f76fdca2b3ca0f13038ed11c604ab4d40937"
+  },
+  "toolchain": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+  "diagnostic_only": true
+}

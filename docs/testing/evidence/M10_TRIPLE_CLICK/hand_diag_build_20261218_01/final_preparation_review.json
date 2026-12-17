@@ -1,0 +1,78 @@
+{
+  "scope": "Final OFFLINE Hand diagnostic build/operator preparation; actual hardware not executed",
+  "checkpoint": "5b6f6d88536625b90e866f728d4ce334c7960685",
+  "Hand_build": "PASS / NOT DEPLOYED / HARDWARE PENDING",
+  "images": [
+    {
+      "offset": "0x1000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4"
+    },
+    {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 776816,
+      "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56"
+    },
+    {
+      "offset": "0x8000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "SDK_config_identical": true,
+  "functional_behavior_review": {
+    "scope": "Source/config functional-equivalence review; logging necessarily consumes execution time",
+    "checkpoint": "5b6f6d88536625b90e866f728d4ce334c7960685",
+    "firmware_changed": [
+      "Hand app rejection diagnostics only"
+    ],
+    "ordinary_deadman_and_STOP_decisions_identical": true,
+    "eligibility_expression_and_state_machine_identical": true,
+    "RF_publication_and_mode_coordinator_decisions_identical": true,
+    "RF_protocol_and_safety_deadlines_unchanged": true,
+    "SDK_config_identical": true,
+    "source_native_acceptance_reused": "54/54 retained normal/sanitizer actual-Hand-loop cases; hashes verified",
+    "new_decoder_tests": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "hardware_execution": false
+    },
+    "new_operator_mock": {
+      "scope": "Real shell/Python operator sequence with pinned file-only hardware double; new Hand bytes verified, no actual board/socket access",
+      "cases": 3,
+      "all_PASS": true,
+      "zero_START": true,
+      "network_Voice_calls_forbidden": true,
+      "hardware_execution": false
+    },
+    "main_stack_config_bytes": 3584,
+    "static_app_frame_before": 592,
+    "static_app_frame_after": 656,
+    "tc_step_static_frame_bytes": 64,
+    "target_high_water_measured": false,
+    "WCET_or_identical_physical_latency_claimed": false,
+    "target_build_only": [
+      "Hand"
+    ],
+    "hardware_execution": false
+  },
+  "deployment_write_readback_worker_unchanged": true,
+  "operator_shells_syntax_PASS": 14,
+  "new_actual_session_unconsumed": true,
+  "initial_mode": "HAND",
+  "planned_physical_Triple": "HAND-to-VOICE only",
+  "movement_STARTs_allowed": 0,
+  "UDP_microphone_WiFi_dependency": false,
+  "prior_evidence_and_deployments_preserved": true,
+  "Bridge_STM32_not_built_or_reflashed": true,
+  "Voice_V3_files_unchanged": 62,
+  "previous_cause_not_inferred": true,
+  "archives_restore_verified": true,
+  "git_index_empty": true,
+  "hardware_execution": false,
+  "push": false
+}

@@ -1,0 +1,283 @@
+{
+  "classification": "SCOPED FUNCTIONAL HARDWARE PASS: stationary Triple Click both directions; HAND-to-VOICE full settled gate PASS. Whole campaigns remain ABORT.",
+  "source_checkpoint": "5b6f6d88536625b90e866f728d4ce334c7960685",
+  "new_preserved_files": 305,
+  "prior_preserved_files": 291,
+  "readback_files_verified": 7,
+  "readback_refs": [
+    {
+      "name": "bridge/wheelchair_bridge_m4_1.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x10000_readback.bin",
+      "sha256": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "bridge/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x1000_readback.bin",
+      "sha256": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "bridge/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "stm32/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/stm32_0x08000000_readback.bin",
+      "sha256": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "hand/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x1000_readback.bin",
+      "sha256": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4"
+    },
+    {
+      "name": "hand/wheelchair_hand_m4_2a.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x10000_readback.bin",
+      "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56"
+    },
+    {
+      "name": "hand/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "snapshots": 82,
+  "CLI_receipts": 247,
+  "hashes_raw_decode_companion_ACKs_PASS": true,
+  "Hand_app": {
+    "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x10000_readback.bin",
+    "bytes": 776816,
+    "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56"
+  },
+  "press_ms": [
+    156,
+    129,
+    105
+  ],
+  "gaps_ms": [
+    146,
+    80
+  ],
+  "total_ms": 636,
+  "edge_and_ACK_records": [
+    {
+      "utc": "2026-12-17T20:56:04.383251+00:00",
+      "monotonic_s": 71590.29492372,
+      "role": "hand",
+      "line": "I (24407) hand_mode: CLICK PRESS t=23937 p=20 g=0 total=20 n=0 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:04.530014+00:00",
+      "monotonic_s": 71590.441613116,
+      "role": "hand",
+      "line": "I (24562) hand_mode: CLICK RELEASE t=24093 p=156 g=0 total=176 n=1 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:04.696876+00:00",
+      "monotonic_s": 71590.608572644,
+      "role": "hand",
+      "line": "I (24709) hand_mode: CLICK PRESS t=24239 p=20 g=146 total=322 n=1 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:04.822483+00:00",
+      "monotonic_s": 71590.733754912,
+      "role": "hand",
+      "line": "I (24838) hand_mode: CLICK RELEASE t=24368 p=129 g=0 total=451 n=2 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:04.905937+00:00",
+      "monotonic_s": 71590.817312763,
+      "role": "hand",
+      "line": "I (24918) hand_mode: CLICK PRESS t=24448 p=20 g=80 total=531 n=2 why=OK\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:05.010130+00:00",
+      "monotonic_s": 71590.921775289,
+      "role": "hand",
+      "line": "I (25023) hand_mode: CLICK RELEASE t=24553 p=105 g=0 total=636 n=3 why=COMPLETE\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:05.010174+00:00",
+      "monotonic_s": 71590.921775289,
+      "role": "hand",
+      "line": "I (25023) hand_mode: REQUEST gesture=1 attempt=1 query=0\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:05.093634+00:00",
+      "monotonic_s": 71591.005146108,
+      "role": "bridge",
+      "line": "I (25124) hand_mode: RESULT gesture=1 attempt=1 outcome=1 actual=4 submitted=1\r"
+    },
+    {
+      "utc": "2026-12-17T20:56:05.093852+00:00",
+      "monotonic_s": 71591.005146108,
+      "role": "hand",
+      "line": "I (25124) hand_mode: RESULT gesture=1 attempt=1 outcome=1 known=1 actual=4 epoch=9ada91a5726871ba\r"
+    }
+  ],
+  "initial_central_ACK": {
+    "utc": "2026-12-17T20:55:45.532699+00:00",
+    "monotonic_s": 71571.444400219,
+    "request": 1,
+    "outcome": 10,
+    "selected": 1,
+    "state": 0,
+    "epoch": "9ada91a5726871b5"
+  },
+  "actual_central_VOICE_ACK": {
+    "utc": "2026-12-17T20:56:05.093531+00:00",
+    "monotonic_s": 71591.005146108,
+    "request": 2,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "9ada91a5726871ba"
+  },
+  "settled": {
+    "verdict": "PASS",
+    "samples": 23,
+    "first_tick": 19523801,
+    "last_tick": 19530961,
+    "central_span_ms": 7160,
+    "max_gap_ms": 338,
+    "host_ACK_to_gate_s": 7.279786,
+    "gate": {
+      "utc": "2026-12-17T20:56:12.373317+00:00",
+      "selected": 4,
+      "tick": 19530961,
+      "scope": "Actual ACKs and settled zero-START gate"
+    }
+  },
+  "all_samples_zero_START_output_off_stationary": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 5,
+    "comm_soft": 2,
+    "comm_resyncs": 3,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "counter_changes": [
+    {
+      "utc": "2026-12-17T20:55:57.119101+00:00",
+      "tick": 19515612,
+      "selected": 1,
+      "delta": {
+        "icr_stops": 1,
+        "comm_soft": 1,
+        "comm_resyncs": 1
+      },
+      "comm_cause": 1,
+      "comm_at": 19515562,
+      "stop_source": 2,
+      "stop_at": 19515451
+    },
+    {
+      "utc": "2026-12-17T20:56:02.284335+00:00",
+      "tick": 19520820,
+      "selected": 1,
+      "delta": {
+        "icr_stops": 1,
+        "comm_soft": 0,
+        "comm_resyncs": 1
+      },
+      "comm_cause": 1,
+      "comm_at": 19515562,
+      "stop_source": 2,
+      "stop_at": 19520709
+    },
+    {
+      "utc": "2026-12-17T20:56:04.902969+00:00",
+      "tick": 19523463,
+      "selected": 1,
+      "delta": {
+        "icr_stops": 2,
+        "comm_soft": 0,
+        "comm_resyncs": 1
+      },
+      "comm_cause": 1,
+      "comm_at": 19515562,
+      "stop_source": 1,
+      "stop_at": 19523436
+    },
+    {
+      "utc": "2026-12-17T20:56:05.236534+00:00",
+      "tick": 19523801,
+      "selected": 4,
+      "delta": {
+        "icr_stops": 1,
+        "comm_soft": 1,
+        "comm_resyncs": 0
+      },
+      "comm_cause": 1,
+      "comm_at": 19523536,
+      "stop_source": 1,
+      "stop_at": 19523436
+    }
+  ],
+  "prior_VOICE_to_HAND": {
+    "classification": "SCOPED HARDWARE FUNCTIONAL PASS: natural VOICE-to-HAND mode switch only",
+    "campaign_status": "ABORT retained;7s settled proof incomplete",
+    "session": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple",
+    "review_sha256": "04af71365f2a75c99c0e789e985bb426defacc8011c2b727a76de25e0317dacd",
+    "press_ms": [
+      192,
+      187,
+      167
+    ],
+    "gaps_ms": [
+      148,
+      229
+    ],
+    "total_ms": 943,
+    "actual_central_HAND_ACK": true,
+    "matching_Hand_Bridge_confirmation": true,
+    "zero_START": true,
+    "remaining": "HAND-to-VOICE Triple, independent settled output-off closure; held-source/F-01 separate",
+    "physical_motion_claimed": false
+  },
+  "ABORT": {
+    "utc": "2026-12-17T20:56:29.894361+00:00",
+    "actor": "isolated",
+    "reason": "CampaignAbort: Final VM attestation missing"
+  },
+  "capture_status": "INTENTIONAL_OPERATOR_CLOSURE",
+  "console_ending": {
+    "utc": "2026-12-17T20:56:29.895826+00:00",
+    "planned": false
+  },
+  "launcher_exit": {
+    "utc": "2026-12-17T20:56:29.926625+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "preflight",
+        "actual_exit": 0
+      },
+      {
+        "action": "console",
+        "actual_exit": -2
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": 0
+      }
+    ]
+  },
+  "limits": [
+    "Previous VOICE-to-HAND used timing-only app06c4e9c3; latest HAND-to-VOICE used diagnostic-only appf463b1d8. Not a new paired bidirectional trial on one image. Diagnostic changes reviewed as logging-only.",
+    "No cause established for previous intermittent ELIGIBILITY_LOST; success did not reproduce it.",
+    "HAND UDP STOP timeout M10-XSTOP-ACK-01 remains open; no UDP used in this test.",
+    "No held-source, active transition, F-01 recovery, communication reliability, physical motor or whole-system safety acceptance.",
+    "Final closing attestation failed; later user VM-OFF statement is a separate addendum, not a replacement receipt or inferred physical timestamp."
+  ],
+  "clock_note": "Host ACK/request/receipt times compare only on PC; central span on STM32; gesture duration on Hand. No clocks assumed synchronized."
+}

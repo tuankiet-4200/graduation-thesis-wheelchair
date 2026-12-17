@@ -1,3 +1,5 @@
+**Build/operator deployment now approved and Hand-only candidate built at6293c410. Use [exact deployment and isolated test commands](M10_HAND_TIMING_DEPLOY_RUNBOOK.md). Original pre-build review below remains historical.**
+
 # Isolated natural Triple Click VM-OFF check — pending build/deployment approval
 
 **REVIEW PROCEDURE ONLY. DO NOT RUN consumed sessions or old pinned scripts against

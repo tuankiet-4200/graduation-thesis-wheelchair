@@ -1,0 +1,157 @@
+{
+  "scope": "OFFLINE only; original C1 UDP timeout/ABORT preserved",
+  "preserved_files": 165,
+  "paired_snapshots": 39,
+  "CLI_receipts": 120,
+  "hashes_raw_decode_companion_ACK_PASS": true,
+  "initial_HAND_ACK": {
+    "utc": "2026-12-17T20:16:54.847906+00:00",
+    "monotonic_s": 69240.75961499,
+    "request": 1,
+    "outcome": 10,
+    "selected": 1,
+    "state": 0,
+    "epoch": "9ada91a572687110"
+  },
+  "UDP_raw_result": {
+    "state": "ERROR",
+    "error": "UNCERTAIN: timed out",
+    "outputs": [
+      {
+        "kind": "B_LITE_DEVICE",
+        "status": "UNCERTAIN",
+        "reason": "UNCERTAIN: timed out",
+        "authority": "NOT_CONFIRMED"
+      }
+    ],
+    "transport_state": "UNCERTAIN",
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-17T20:17:07.741210+00:00",
+        "send_monotonic_s": 69253.653121668,
+        "receive_monotonic_s": null,
+        "rtt_ms": null,
+        "authority": null,
+        "central_beacon_ms": null
+      }
+    ]
+  },
+  "UDP_actual_exit": 2,
+  "no_ARM_OPEN_in_request_trace": true,
+  "no_Triple_REQUEST_or_completed_gate": true,
+  "last_paired_sample_before_STOP_send_s": 0.04237688600551337,
+  "paired_counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 4,
+    "comm_soft": 2,
+    "comm_resyncs": 4,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "trailing_unpaired_snapshot": {
+    "CLI": "cli_00119.txt",
+    "receipt_UTC": "2026-12-17T20:17:07.979647+00:00",
+    "tick": 17164337,
+    "ack": 750,
+    "changes_from_last_pair": {
+      "tick": {
+        "before": 17163999,
+        "after": 17164337
+      },
+      "session_lo": {
+        "before": 1919447316,
+        "after": 1919447317
+      },
+      "sequence": {
+        "before": 295,
+        "after": 2
+      },
+      "icr_stops": {
+        "before": 461,
+        "after": 462
+      },
+      "rx_bytes": {
+        "before": 19139088,
+        "after": 19139823
+      },
+      "stationary_ms": {
+        "before": 59997,
+        "after": 60329
+      },
+      "sample_id": {
+        "before": 1713267,
+        "after": 1713300
+      },
+      "sample_ms": {
+        "before": 17163996,
+        "after": 17164328
+      },
+      "comm_rx_ms": {
+        "before": 17157733,
+        "after": 17164177
+      },
+      "comm_beacon_ms": {
+        "before": 17157710,
+        "after": 17164156
+      },
+      "comm_soft": {
+        "before": 153,
+        "after": 154
+      },
+      "comm_resyncs": {
+        "before": 294,
+        "after": 295
+      },
+      "ack": {
+        "before": 749,
+        "after": 750
+      }
+    },
+    "limitation": "No companion; not an admitted paired sample. STOP/soft/resync changed but no unique packet identity/cause is recorded."
+  },
+  "capture_status": "FAIL/INTERRUPTED",
+  "capture_exception": "KeyboardInterrupt: ",
+  "ABORT": {
+    "utc": "2026-12-17T20:17:07.905560+00:00",
+    "actor": "udp-stop",
+    "reason": "CampaignAbort: Connectivity STOP not confirmed"
+  },
+  "launcher_exit": {
+    "utc": "2026-12-17T20:17:08.102822+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "preflight",
+        "actual_exit": 0
+      },
+      {
+        "action": "console",
+        "actual_exit": 1
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": -2
+      },
+      {
+        "action": "connect-stop",
+        "actual_exit": 1
+      }
+    ]
+  },
+  "source_findings": [
+    "DeviceSession.stop sends STOP directly without ARM/OPEN; it accepts a valid STOPPED/IDLE/active0/empty-token reply in HAND or VOICE.",
+    "vbl_receive handles STOP before the OPEN/ARM WRONG_MODE check; central STOP bypasses mode ownership.",
+    "Protocol send trace is not a packet capture. No matching response was received; exact RF/Wi-Fi/UDP/UART/Bridge/PC loss/delay/filtering location is unresolved.",
+    "Last complete paired sample precedes UDP send; earlier soft/resync/STOP increments cannot be caused by this later request. Trailing unpaired read cannot uniquely prove/deny that request reached central."
+  ],
+  "classification": "Unconfirmed UDP STOP/ACK transaction; firmware cross-source STOP defect not established. Requiring this network check for an RF-only zero-START button test is an unnecessary host preparation dependency.",
+  "dedicated_system_gap": "M10-XSTOP-ACK-01: hardware PC-UDP STOP confirmation while HAND selected remains OPEN. Review in communication/arbitration fault scope; no firmware patch or extra diagnostic campaign justified now."
+}

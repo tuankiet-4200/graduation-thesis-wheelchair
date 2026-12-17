@@ -1,3 +1,14 @@
+**18December current disposition:** RF5 Bridge/STM32F-01 are deployed/full-readback
+verified; Hand diagnostic5b6f6d88/f463b1d8…475ee56 is the current verified image.
+Stationary Triple Click both directions is functionally closed; latest HAND→VOICE
+full7s settled gate PASS, original campaigns ABORT retained. Session06 pending
+pause/single/double/hold scopes remain independently accepted. F-01 hardware
+recovery, held-source/active arbitration and communication/STOP gaps remain open.
+Use [current closeout](M10_STATIONARY_TRIPLE_CLICK_CLOSEOUT.md) and
+[independent remaining test scopes](M10_REMAINING_INDEPENDENT_VM_OFF_PLAN.md).
+Older RF4/unbuilt/not-deployed identity and execution notes below are historical;
+do not execute those old sessions against the current Hand image.
+
 Current17December preparation update: F-01 commit eee3941d is software-verified,
 not deployed. Approved Triple Click is now an uncommitted paired RF5 candidate.
 Use the [combined candidate/VM-OFF plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) to consolidate
