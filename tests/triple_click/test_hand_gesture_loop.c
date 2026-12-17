@@ -77,6 +77,7 @@ bool rl_event(rl_event_t *e,uint32_t now)
     if(emitted || (tick!=1 && tick%40u))return false;
     emitted=true;if(is("challenge_loss") && tick>=180 && tick<800)return false;
     icr_packet_t s=icr_status(&central,now);hr_packet_t c;
+    if(is("fault_query_recovery")){s.state=ICR_IDLE;s.intent=0;}
     C(hr_bridge_challenge(&gateway,&s,now,&c));
     if(is("duplicate") && tick>=180 && tick<800)c=last_challenge;
     else if(is("reorder") && tick%80u==0 && tick>40){c=last_challenge;}
@@ -112,7 +113,14 @@ void vTaskDelay(unsigned n)
     }
     icr_packet_t status=icr_status(&central,tick);vbl_status(&vm,&status,tick);hmb_tick(&coordinator,&vm,tick);
     icr_tick(&central,tick);C(!central.starts && !central.authorized);
-    if(tick==1100)C(central.selected==ICR_VOICE && mode_requests==1);
+    if(is("fault_query_recovery") && tick==800){
+        icr_packet_t mode={.type=ICR_MODE,.source=ICR_BRIDGE,.bridge=20,.session=central.session,.beacon=tick,.seq=1,.command=ICR_HAND};
+        icr_packet_t result=icr_recovery_mode_hand(&central,&mode,true,tick);C(result.flags==ICR_R_MODE && central.fault==ICR_MOTION);
+    }
+    if(is("fault_query_recovery") && tick==1000){
+        C(central.source_released);C(icr_recover(&central,true,true,tick));C(!central.authorized);
+    }
+    if(tick==1100 && !is("fault_query_recovery"))C(central.selected==ICR_VOICE && mode_requests==1);
     if(tick==1990)C(central.selected==(is("lost_ack")?ICR_VOICE:ICR_HAND));
     ++tick;emitted=false;if(tick>=2000)longjmp(done,1);
 }
@@ -120,8 +128,9 @@ void mock_log(const char *tag,const char *fmt,...){(void)tag;(void)fmt;C(false);
 int main(int argc,char **argv)
 {
     assert(argc==2);which=argv[1];hr_bridge_init(&gateway,20);icr_init(&central,10);vbl_init(&vm,20);
+    if(is("fault_query_recovery")){icr_mode(&central,ICR_VOICE);icr_fault(&central,ICR_MOTION);}
     if(setjmp(done)==0)app_main();
     C(!central.authorized && !central.starts && !central.fault && control_requests==2);
-    C(mode_requests==(is("lost_ack")?1u:2u));C(stops>=3);
+    C(mode_requests==(is("fault_query_recovery")?0u:is("lost_ack")?1u:2u));C(stops>=3);
     printf("PASS actual Hand Triple Click %s checks=%u requests=%u modes=%u STOP=%u START=0\n",which,checks,control_requests,mode_requests,stops);return 0;
 }

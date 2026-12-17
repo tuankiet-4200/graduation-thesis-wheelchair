@@ -20,7 +20,7 @@ env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0:halt_on_error=1','UBSAN_OPTIONS
 for name in names:
     cases=['normal']
     if name.startswith('mode'):cases=['']
-    elif name.startswith('hand_gesture'):cases=['normal','lost_ack']
+    elif name.startswith('hand_gesture'):cases=['normal','lost_ack','fault_query_recovery']
     elif name.startswith('bridge_gesture'):cases=['normal','ack_submission_fail']
     elif name.startswith('hand'):cases='normal callbacks pressure loss lost_stop challenge_loss duplicate reorder sample_before reset transition long'.split()
     elif name.startswith('bridge'):cases='normal callbacks rf_pressure loss lost_stop uart_loss uart_queue queued_rf stale_session replay release stop mode_voice mode_voice_held fault_recover'.split()

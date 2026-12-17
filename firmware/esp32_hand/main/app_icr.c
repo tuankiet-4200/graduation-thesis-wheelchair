@@ -107,9 +107,12 @@ void app_main(void)
         bool link=rl_healthy() && hr_hand_fresh(&rf,now);
 #if HAND_MODE_TRIPLE_CLICK
         mode_ui_tick(&mode_control,now);
-        bool control_hold=mode_control.assembling || mode_control.waiting || mode_control.uncertain;
+        bool control_busy=mode_control.assembling || mode_control.waiting;
+        /* UNKNOWN must never authorize movement, but cannot suppress genuine
+         * released-Neutral proof needed by the separate F-01/K0 path. */
+        bool control_hold=control_busy || (mode_control.uncertain && (!high || !valid || command));
 #else
-        bool control_hold=false;
+        bool control_busy=false,control_hold=false;
 #endif
         if(!link || control_hold)icr_hand_input(&hand,high,false,false,0,now,now);
         else icr_hand_input(&hand,high,valid,sensor && s.transitioning,command,s.acquired_ms,now);
@@ -133,7 +136,7 @@ void app_main(void)
 #if ICR_HAND_INTERACTIVE_V2
             hand.restrict_pending ||
 #endif
-            (!control_hold && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
+            (!control_busy && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
             if(hand.stop_pending || (sensor && hr_hand_sample(&rf,s.acquired_ms,now))){
                 icr_packet_t p;hr_packet_t report;uint8_t raw[HR_BYTES];publish_at=now;
                 if(icr_hand_take(&hand,now,s.acquired_ms,valid,&p)){

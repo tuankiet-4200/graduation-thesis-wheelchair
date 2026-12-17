@@ -1,3 +1,11 @@
+Build review correction17December: targeted actual-Hand-loop test reproduced
+UNKNOWN-after-fault suppressing released source proof, blocking F-01/K0. Minimal
+Hand-only correction keeps motion blocked but permits genuine fresh released-Neutral
+REPORT while UNKNOWN. Six normal/sanitized flow checks pass, including fault→manual
+HAND selection→released proof→K0→explicit same-ID QUERY, zero START. Original
+6a2ac153 checkpoint and failed reproduction are preserved; no fault gate/deadline
+change. Original first Hand build is not deployment-eligible.
+
 Checkpoint review17December: retained final source/log hashes PASS; no completed
 suite repeated. Dedicated local software checkpoint and synchronized build approved.
 SOFTWARE-VERIFIED / PENDING HARDWARE VERIFICATION. Original source-stage closeout
