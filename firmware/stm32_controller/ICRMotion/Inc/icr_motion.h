@@ -59,4 +59,7 @@ void b2_restrict(b2_motion_t *b,icr_runtime_t *r,uint32_t now);
 void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uint32_t now);
 bool b2_recover(b2_motion_t *b,icr_runtime_t *r,bool pressed,bool transport_ok,uint32_t now);
 void b2_trip(b2_motion_t *b,icr_runtime_t *r,uint32_t fault);
+/* Read-only motor-side recovery stationary qualification; no authority/fault
+ * clear, IO or movement permit. Hardware off proof remains the caller's job. */
+bool b2_recovery_stationary(const b2_motion_t *b,uint32_t now);
 #endif

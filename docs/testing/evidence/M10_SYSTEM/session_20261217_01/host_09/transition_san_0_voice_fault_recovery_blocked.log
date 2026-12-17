@@ -1,0 +1,6 @@
+MODE modeled_ms=350 request=1 target=4 selected=4 outcome=10 state=0 epoch=4d2000004d2->4d2000004d3 STARTS=0
+OFF modeled_ms=380 snapshot=380 auth=0 PI=0 drive=0 STBY=0 CCR=0/0
+MODE modeled_ms=880 request=2 target=1 selected=4 outcome=0 state=3 epoch=4d2000004d4->4d2000004d5 STARTS=1
+FAULT modeled_ms=1110 selected=4 fault=2 released=0 source_released=0 K0_recoveries_delta=0 STARTS=1
+REPRODUCED F-01: safe-off preserved; VOICE fault cannot reach required HAND recovery proof; K0 unchanged
+PASS M10 deployed-source transition VM=0 voice_fault_recovery_blocked 17368 checks; peripherals/radio modeled

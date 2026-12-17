@@ -1,0 +1,196 @@
+make: Entering directory '/tmp/m10_system_deployed_f_4xe4qh/tests/icr_lite'
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol test_lite.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/test
+./build/test
+CASE periodic publisher without any status/authority
+CASE all six startup orders without HELLO/identity-echo dependency
+CASE four directions, release and Neutral STOP; fresh action only
+CASE INVALID while running revokes, not fault; no automatic resume
+CASE source timeout inhibits at original deadline, automatic link recovery never restores held intent
+CASE held at boot cannot qualify release or START
+CASE Hand, Bridge, STM32 resets and old cached session rejection
+CASE CRC rejection, safe isolated recovery and unchanged original expiry
+CASE isolated idle frame classifications, resync without K0; capacity/internal remain hard
+CASE expired proof after K0 is recoverable without another K0 or token churn
+CASE hard faults cannot downgrade, source mode excludes Hand
+CASE old wire version, stale, duplicate and delayed packets rejected
+CASE gateway keeps communication independent from peer binding
+PASS B-Lite core: 13 cases/5328 checks; host fixtures only
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol test_lite.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/sanitize
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/sanitize
+CASE periodic publisher without any status/authority
+CASE all six startup orders without HELLO/identity-echo dependency
+CASE four directions, release and Neutral STOP; fresh action only
+CASE INVALID while running revokes, not fault; no automatic resume
+CASE source timeout inhibits at original deadline, automatic link recovery never restores held intent
+CASE held at boot cannot qualify release or START
+CASE Hand, Bridge, STM32 resets and old cached session rejection
+CASE CRC rejection, safe isolated recovery and unchanged original expiry
+CASE isolated idle frame classifications, resync without K0; capacity/internal remain hard
+CASE expired proof after K0 is recoverable without another K0 or token churn
+CASE hard faults cannot downgrade, source mode excludes Hand
+CASE old wire version, stale, duplicate and delayed packets rejected
+CASE gateway keeps communication independent from peer binding
+PASS B-Lite core: 13 cases/5328 checks; host fixtures only
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc ../icr_motion/test_motion.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/backend
+./build/backend
+CASE safe boot and deterministic four direction signs
+CASE refresh preserves startup PI monitor odometry and request generation
+CASE direction change synchronously off then stationary dwell new request
+CASE explicit repeated STOP never extends settling or restarts
+CASE deadman disable and INVALID revoke synchronously
+CASE genuine silence source beacon expiry and duplicate stale rejection
+CASE held reconnect cannot produce intent or START
+CASE motion feedback fault propagates to ICR and explicit recovery cannot resume
+CASE zero encoder startup fault remains exactly440ms despite refresh
+CASE deadline crossing during PI computation prevents apply
+CASE commit guard transport revoke retains cause not driver failure
+CASE driver failure reset-only and exhaustion fail closed
+CASE bounded run completion never rolls into a new run on periodic refresh
+PASS B2: 13 cases/2764 checks; no hardware
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc ../icr_motion/test_motion.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/backend_san
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/backend_san
+CASE safe boot and deterministic four direction signs
+CASE refresh preserves startup PI monitor odometry and request generation
+CASE direction change synchronously off then stationary dwell new request
+CASE explicit repeated STOP never extends settling or restarts
+CASE deadman disable and INVALID revoke synchronously
+CASE genuine silence source beacon expiry and duplicate stale rejection
+CASE held reconnect cannot produce intent or START
+CASE motion feedback fault propagates to ICR and explicit recovery cannot resume
+CASE zero encoder startup fault remains exactly440ms despite refresh
+CASE deadline crossing during PI computation prevents apply
+CASE commit guard transport revoke retains cause not driver failure
+CASE driver failure reset-only and exhaustion fail closed
+CASE bounded run completion never rolls into a new run on periodic refresh
+PASS B2: 13 cases/2764 checks; no hardware
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol test_hand_v2.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/hand_v2
+./build/hand_v2
+CASE qualified press Neutral is published urgently at every20ms slot phase
+CASE initial released Neutral/debounce then continuous held four directions
+CASE Neutral is urgent, no manual500ms dwell; failed recognition does not resume old motion
+CASE first HIGH revokes control even while transitioning
+CASE direct unqualified change inhibits, fresh Neutral recovers same hold
+CASE true invalid sensor input revokes rather than preserving control
+CASE communication loss and reconnect while held cannot reauthorize
+CASE explicit STOP/mode/timeout terminal session rotation requires fresh press
+CASE old/duplicate/reordered Neutral and directional proof cannot restore intent
+CASE intent exhaustion cannot wrap into reusable authority
+CASE communication diagnostic records first cause without changing retirement or deadlines
+PASS HAND V2 actual core: 11 cases/3571 checks, wire unchanged, no500ms Neutral wait
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol test_hand_v2.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c -o build/hand_v2_san
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_san
+CASE qualified press Neutral is published urgently at every20ms slot phase
+CASE initial released Neutral/debounce then continuous held four directions
+CASE Neutral is urgent, no manual500ms dwell; failed recognition does not resume old motion
+CASE first HIGH revokes control even while transitioning
+CASE direct unqualified change inhibits, fresh Neutral recovers same hold
+CASE true invalid sensor input revokes rather than preserving control
+CASE communication loss and reconnect while held cannot reauthorize
+CASE explicit STOP/mode/timeout terminal session rotation requires fresh press
+CASE old/duplicate/reordered Neutral and directional proof cannot restore intent
+CASE intent exhaustion cannot wrap into reusable authority
+CASE communication diagnostic records first cause without changing retirement or deadlines
+PASS HAND V2 actual core: 11 cases/3571 checks, wire unchanged, no500ms Neutral wait
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_faults.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/hand_v2_faults
+./build/hand_v2_faults
+CASE normal30s expiry retires control; held Neutral cannot reauthorize
+CASE running Monitor fault exactly at cap retains first cause
+CASE feedback fault at cap is not normal expiry
+CASE settle fault after normal expiry remains latched
+CASE communication loss near cap revokes and cannot be relabeled normal completion
+CASE hard fault before cap remains hard
+PASS HAND V2 actual cap/fault priority: 6 cases/54166 checks
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_faults.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c -lm -o build/hand_v2_faults_san
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_faults_san
+CASE normal30s expiry retires control; held Neutral cannot reauthorize
+CASE running Monitor fault exactly at cap retains first cause
+CASE feedback fault at cap is not normal expiry
+CASE settle fault after normal expiry remains latched
+CASE communication loss near cap revokes and cannot be relabeled normal completion
+CASE hard fault before cap remains hard
+PASS HAND V2 actual cap/fault priority: 6 cases/54166 checks
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=0 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_platform.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c ../../firmware/stm32_controller/ICR/Src/icr_stm32.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/hand_v2_platform_0
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_platform.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c ../../firmware/stm32_controller/ICR/Src/icr_stm32.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/hand_v2_platform_1
+for p in 0 1; do for c in natural waiting_neutral waiting_release waiting_change waiting_loss ambiguous direct loss mode stop reset expiry expiry_neutral turn monitor encoder settle waiting_fault service_gap; do ./build/hand_v2_platform_$p $c || exit 1; done; done
+PASS HAND V2 actual UART/output VM=0 natural: 26813 checks
+PASS HAND V2 actual UART/output VM=0 waiting_neutral: 17597 checks
+PASS HAND V2 actual UART/output VM=0 waiting_release: 13064 checks
+PASS HAND V2 actual UART/output VM=0 waiting_change: 15015 checks
+PASS HAND V2 actual UART/output VM=0 waiting_loss: 16403 checks
+PASS HAND V2 actual UART/output VM=0 ambiguous: 14176 checks
+PASS HAND V2 actual UART/output VM=0 direct: 15176 checks
+PASS HAND V2 actual UART/output VM=0 loss: 22960 checks
+PASS HAND V2 actual UART/output VM=0 mode: 17947 checks
+PASS HAND V2 actual UART/output VM=0 stop: 17946 checks
+PASS HAND V2 actual UART/output VM=0 reset: 17772 checks
+PASS HAND V2 actual UART/output VM=0 expiry: 354994 checks
+PASS HAND V2 actual UART/output VM=0 expiry_neutral: 355086 checks
+PASS HAND V2 actual UART/output VM=0 turn: 44863 checks
+PASS HAND V2 actual UART/output VM=0 monitor: 25529 checks
+PASS HAND V2 actual UART/output VM=0 encoder: 9016 checks
+PASS HAND V2 actual UART/output VM=0 settle: 24073 checks
+PASS HAND V2 actual UART/output VM=0 waiting_fault: 13765 checks
+PASS HAND V2 actual UART/output VM=0 service_gap: 13314 checks
+PASS HAND V2 actual UART/output VM=1 natural: 24570 checks
+PASS HAND V2 actual UART/output VM=1 waiting_neutral: 16332 checks
+PASS HAND V2 actual UART/output VM=1 waiting_release: 12099 checks
+PASS HAND V2 actual UART/output VM=1 waiting_change: 13918 checks
+PASS HAND V2 actual UART/output VM=1 waiting_loss: 15088 checks
+PASS HAND V2 actual UART/output VM=1 ambiguous: 13139 checks
+PASS HAND V2 actual UART/output VM=1 direct: 14069 checks
+PASS HAND V2 actual UART/output VM=1 loss: 21223 checks
+PASS HAND V2 actual UART/output VM=1 mode: 16664 checks
+PASS HAND V2 actual UART/output VM=1 stop: 16663 checks
+PASS HAND V2 actual UART/output VM=1 reset: 16489 checks
+PASS HAND V2 actual UART/output VM=1 expiry: 326634 checks
+PASS HAND V2 actual UART/output VM=1 expiry_neutral: 326727 checks
+PASS HAND V2 actual UART/output VM=1 turn: 41427 checks
+PASS HAND V2 actual UART/output VM=1 monitor: 23583 checks
+PASS HAND V2 actual UART/output VM=1 encoder: 8313 checks
+PASS HAND V2 actual UART/output VM=1 settle: 22379 checks
+PASS HAND V2 actual UART/output VM=1 waiting_fault: 12751 checks
+PASS HAND V2 actual UART/output VM=1 service_gap: 12331 checks
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=0 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_platform.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c ../../firmware/stm32_controller/ICR/Src/icr_stm32.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/hand_v2_platform_san_0
+cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer -fno-pie -no-pie -DICR_HAND_INTERACTIVE_V2=1 -DB2_HAND_DEMO_MS=30000 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 -I../../firmware/common/icr -I../../firmware/common/input -I../../firmware/common/protocol -I../../firmware/stm32_controller/ICRMotion/Inc -I../../firmware/stm32_controller/ICR/Inc -I../../firmware/stm32_controller/MotionControl/Inc -I../../firmware/stm32_controller/EncoderSpeed/Inc -I../../firmware/stm32_controller/SpeedControl/Inc -I../../firmware/stm32_controller/MotionMonitor/Inc -I../icr_motion/shim -I../dual_motor_encoder/fake_hal -I../../firmware/stm32_controller/M6DualBench/Inc -I../../firmware/stm32_controller/M6EncoderBench/Inc -I../../firmware/stm32_controller/M6Bench/Inc test_hand_v2_platform.c ../../firmware/common/icr/icr.c ../../firmware/common/icr/icr_lite.c ../../firmware/common/protocol/protocol.c ../../firmware/common/protocol/cobs.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion.c ../../firmware/stm32_controller/MotionControl/Src/differential_drive.c ../../firmware/stm32_controller/MotionControl/Src/motion_controller.c ../../firmware/stm32_controller/MotionControl/Src/wheel_feedback.c ../../firmware/stm32_controller/MotionControl/Src/wheel_odometry.c ../../firmware/stm32_controller/EncoderSpeed/Src/encoder_speed.c ../../firmware/stm32_controller/SpeedControl/Src/pi_speed.c ../../firmware/stm32_controller/MotionMonitor/Src/motion_monitor.c ../../firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c ../../firmware/stm32_controller/ICR/Src/icr_stm32.c ../../firmware/stm32_controller/M6DualBench/Src/dual_hw.c ../../firmware/stm32_controller/M6EncoderBench/Src/stm32_encoder.c ../../firmware/stm32_controller/M6EncoderBench/Src/encoder_count.c ../../firmware/stm32_controller/EncoderSpeed/Src/wheel_speed.c -lm -o build/hand_v2_platform_san_1
+for p in 0 1; do for c in natural waiting_neutral waiting_release waiting_change waiting_loss ambiguous direct loss mode stop reset expiry expiry_neutral turn monitor encoder settle waiting_fault service_gap; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_v2_platform_san_$p $c || exit 1; done; done
+PASS HAND V2 actual UART/output VM=0 natural: 26813 checks
+PASS HAND V2 actual UART/output VM=0 waiting_neutral: 17597 checks
+PASS HAND V2 actual UART/output VM=0 waiting_release: 13064 checks
+PASS HAND V2 actual UART/output VM=0 waiting_change: 15015 checks
+PASS HAND V2 actual UART/output VM=0 waiting_loss: 16403 checks
+PASS HAND V2 actual UART/output VM=0 ambiguous: 14176 checks
+PASS HAND V2 actual UART/output VM=0 direct: 15176 checks
+PASS HAND V2 actual UART/output VM=0 loss: 22960 checks
+PASS HAND V2 actual UART/output VM=0 mode: 17947 checks
+PASS HAND V2 actual UART/output VM=0 stop: 17946 checks
+PASS HAND V2 actual UART/output VM=0 reset: 17772 checks
+PASS HAND V2 actual UART/output VM=0 expiry: 354994 checks
+PASS HAND V2 actual UART/output VM=0 expiry_neutral: 355086 checks
+PASS HAND V2 actual UART/output VM=0 turn: 44863 checks
+PASS HAND V2 actual UART/output VM=0 monitor: 25529 checks
+PASS HAND V2 actual UART/output VM=0 encoder: 9016 checks
+PASS HAND V2 actual UART/output VM=0 settle: 24073 checks
+PASS HAND V2 actual UART/output VM=0 waiting_fault: 13765 checks
+PASS HAND V2 actual UART/output VM=0 service_gap: 13314 checks
+PASS HAND V2 actual UART/output VM=1 natural: 24570 checks
+PASS HAND V2 actual UART/output VM=1 waiting_neutral: 16332 checks
+PASS HAND V2 actual UART/output VM=1 waiting_release: 12099 checks
+PASS HAND V2 actual UART/output VM=1 waiting_change: 13918 checks
+PASS HAND V2 actual UART/output VM=1 waiting_loss: 15088 checks
+PASS HAND V2 actual UART/output VM=1 ambiguous: 13139 checks
+PASS HAND V2 actual UART/output VM=1 direct: 14069 checks
+PASS HAND V2 actual UART/output VM=1 loss: 21223 checks
+PASS HAND V2 actual UART/output VM=1 mode: 16664 checks
+PASS HAND V2 actual UART/output VM=1 stop: 16663 checks
+PASS HAND V2 actual UART/output VM=1 reset: 16489 checks
+PASS HAND V2 actual UART/output VM=1 expiry: 326634 checks
+PASS HAND V2 actual UART/output VM=1 expiry_neutral: 326727 checks
+PASS HAND V2 actual UART/output VM=1 turn: 41427 checks
+PASS HAND V2 actual UART/output VM=1 monitor: 23583 checks
+PASS HAND V2 actual UART/output VM=1 encoder: 8313 checks
+PASS HAND V2 actual UART/output VM=1 settle: 22379 checks
+PASS HAND V2 actual UART/output VM=1 waiting_fault: 12751 checks
+PASS HAND V2 actual UART/output VM=1 service_gap: 12331 checks
+make: Leaving directory '/tmp/m10_system_deployed_f_4xe4qh/tests/icr_lite'

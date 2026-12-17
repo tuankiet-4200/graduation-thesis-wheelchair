@@ -1,3 +1,71 @@
+**17December F-01 SOFTWARE CORRECTION IMPLEMENTED / HOST VERIFIED — UNCOMMITTED.**
+Recovered HEAD bdb5903bc855f8f55eade0d1c29a154e88c2d406 unchanged. M10.3 remains
+SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION; both sensors unavailable,
+physical obstacle work/build/deployment DEFERRED. All interrupted work preserved.
+F-01 seven-file STM32-side candidate adds recovery-only HAND mode selection after
+physical STBY/CCR/driver/PI off + fresh paired zero-speed/stationary proof. Existing
+Motion qualification runs on a COPY; actual fault/Monitor/first cause remain
+latched. Normal mode/Voice ARM gates unchanged. Fresh released-Neutral HAND and
+explicit K0 still required; held/stale input fails. New mode ACK/authorization
+required afterward; no automatic movement, reset or queued retry.
+New candidate results:36 normal/sanitized transition/recovery executions PASS;
+114 proof checks each normal/sanitized PASS; existing B-Lite/B2/HAND V2 core and
+76 platform executions PASS;5 frozen-PC fake-client tests PASS; one real-SDK
+syntax-only check PASS. Retained deployed baseline24 acceptance +8 defect
+reproductions +5 PC results are separate. Candidate7-file overlays are explicitly
+UNDEPLOYED and obstacles disabled, not claims about the retained38092 binary.
+No Hand/Bridge application, Voice V3, VAD, PI parameter, transport deadline or
+obstacle-module implementation change. Deployed RF4 bins,62 V3 files and archives
+retained. F-01 target build/stack/WCET/deployment/physical recovery remain pending.
+Triple Click is DESIGN ONLY: preserve20ms button debounce and immediate release
+STOP; candidate60–250ms presses/80–350ms gaps/1500ms total, Neutral throughout.
+Needs paired Hand/Bridge/shared-RF control request/result extension; obtain actual
+central mode through existing STOP/result then one absolute MODE, per-ID dedup.
+Never infer mode from RF4 IDLE marker or Bridge boot default. PC pause/resume
+remains mandatory; automatic pending cancellation is not available in frozen V3.
+No Triple Click code/protocol implementation. Separate feature review required.
+[Correction closeout](docs/testing/M10_F01_SOFTWARE_CLOSEOUT.md),
+[system matrix](docs/testing/M10_SYSTEM_VERIFICATION_MATRIX.md),
+[Triple Click design](docs/testing/M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md),
+[operator plan](docs/testing/M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md).
+No new commit, target build, flash, reset/readback, hardware execution or push.
+VM remains physically disconnected. Earlier proposal-only notes are historical;
+deployed firmware still has F-01 until a separately approved correction deployment.
+
+**17December M10 system verification — M10.3 CHECKPOINTED / SENSOR WORK DEFERRED.**
+Local M10.3 commit bdb5903bc855f8f55eade0d1c29a154e88c2d406 (parent58669631),
+SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION. Both VL53 modules
+unavailable; preserve the candidate/policy and defer wiring/electrical/acquisition/
+physical obstacle STOP/build/deployment. No deployed obstacle protection claim.
+New source-transition tests compile exact deployed Option C source from58669631,
+176 C/H receipt matches; all62 V3 files pinned. No M10.3 source enters those native
+executables.6 acceptance cases x2 host profiles xnormal/sanitized =24 PASS;
+2 recovery-defect characterizations xsame =8 reproductions;5 fake-only PC tests PASS.
+Active MODE revokes immediately but can refuse selection until a NEW request after
+settling. Stale/held source and old pending/audio cannot auto-start under coordinated
+pause/resume; cross-source STOP and HAND hard-UART/K0 recovery modeled PASS.
+**F-01 REPRODUCED:** selected VOICE hard UART/Monitor fault safely inhibits, but
+cannot select HAND or form released-Neutral proof needed by K0. Fault and no-start
+remain intact; recovery is blocked. Small STM32-only recovery-mode/proof correction
+PROPOSED, not implemented. Keep fault until existing K0; no source/deadline redesign.
+Before further powered fault verification, review this real recovery blocker.
+Independent IWDG/CPU-hang response remains unimplemented/unverified; cooperative
+freshness/service guards are not autonomous CPU-hang protection. Resolve required
+fault scope rather than pretending a watchdog test passed.
+Next eligible hardware scope: separately approved nonmoving VM-OFF mode/pending/
+no-replay session, zero START. Actual powered profile2 would hit Monitor440ms with
+zero encoders, so do not schedule slow manual active VM-OFF fault tests or weaken
+Monitor/use timer STOP as another cause. A later consolidated7-START active system
+plan is review-only and gated by F-01 disposition, power/cutoff and approval; these
+are missing fault/source scopes, not repeated direction acceptance. M10.1 helpers
+are pinned for future new campaign preparation; old scripts/raw failures unchanged.
+No firmware/runtime changes, target build, flash, reset, hardware execution or push.
+VM remains physically disconnected. New system tests/docs are uncommitted for review.
+[System evidence matrix](docs/testing/M10_SYSTEM_VERIFICATION_MATRIX.md),
+[F-01 correction proposal](docs/testing/M10_VOICE_FAULT_RECOVERY_PROPOSAL.md),
+[remaining operator plan](docs/testing/M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md).
+Earlier no-defect/preparation-only notes are historical where superseded.
+
 **17December M10.3 local software checkpoint approved; physical sensor work DEFERRED.**
 Review confirms exact candidate source and retained regression receipt identities;
 classification SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION. Both

@@ -93,6 +93,9 @@ enum { ICR_R_REJECTED, ICR_R_AUTHORIZED, ICR_R_ACCEPTED, ICR_R_CONTINUING,
        ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE };
 icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now);
 void icr_voice_end(icr_runtime_t *r,uint8_t outcome);
+/* STM32 recovery-only MODE HAND. Trusted owner supplies fresh physical off +
+ * stationary proof. Fault remains latched; never a movement/ARM admission API. */
+icr_packet_t icr_recovery_mode_hand(icr_runtime_t *r,const icr_packet_t *p,bool off_stationary,uint32_t now);
 #if ICR_HAND_INTERACTIVE_V2
 bool icr_hand_complete(icr_runtime_t *r); /* Genuine turn completion only. */
 enum { ICR_C_UNKNOWN, ICR_C_PROOF, ICR_C_UART, ICR_C_SERVICE, ICR_C_RESIDENCE, ICR_C_FRAME };

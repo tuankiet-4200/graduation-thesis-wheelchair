@@ -68,6 +68,7 @@ _Static_assert(sizeof(b2_hand_diag_t)==45u*sizeof(uint32_t),"B2_Hand_diagnostic_
 extern volatile b2_hand_diag_t g_b2_hand_diag;
 #endif
 bool icr_motion_hw_stationary(void);
+bool icr_motion_hw_recovery_stationary(uint32_t now);
 #if STM32_OBSTACLE
 bool icr_motion_hw_obstacle_reinitialize(icr_runtime_t *,uint32_t);
 #endif

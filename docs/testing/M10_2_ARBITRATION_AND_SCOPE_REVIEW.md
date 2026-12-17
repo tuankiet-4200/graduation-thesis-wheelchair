@@ -1,3 +1,18 @@
+**Latest follow-up:** F-01 now has an implemented, host-verified software candidate
+([closeout](M10_F01_SOFTWARE_CLOSEOUT.md)); not committed/built/deployed. The
+retained deployed-source reproducer below remains valid for the unchanged image.
+[Triple Click](M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md) is separately proposed only.
+
+**17December system follow-up supersedes the former no-demonstrated-defect
+assessment for recovery:** M10.3 is checkpointed and sensor hardware deferred. New
+exact-deployed-source tests close transition assertions at host level and reproduce
+F-01: hard-fault recovery while selected VOICE cannot obtain its HAND release proof.
+Safe-off remains effective; no production correction or hardware execution occurred.
+See [current system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md),
+[recovery proposal](M10_VOICE_FAULT_RECOVERY_PROPOSAL.md) and
+[remaining operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md).
+The original dated assessment below is retained as history.
+
 **17December scope reaffirmation:** user retained English Voice, continuous
 Forward/Backward with existing limits,90-degree odometry turns and two drive
 encoders without an independent measuring wheel. Proceed under those decisions;

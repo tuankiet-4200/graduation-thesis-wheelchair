@@ -1,3 +1,9 @@
+**Local checkpoint:** `bdb5903bc855f8f55eade0d1c29a154e88c2d406`,
+SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION. Physical work remains
+DEFERRED because modules are unavailable. No obstacle implementation changes after
+checkpoint. Subsequent system work uses exact RF4 deployed-source inputs and is
+tracked separately in [the system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md).
+
 # M10.3 software candidate closeout —17December2026
 
 **SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR VERIFICATION.**

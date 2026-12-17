@@ -330,4 +330,25 @@ bool b2_recover(b2_motion_t *b,icr_runtime_t *r,bool pressed,bool transport_ok,u
     }
     *r=next;b->active=false;b->input.authorized=false;return true;
 }
+bool b2_recovery_stationary(const b2_motion_t *b,uint32_t now)
+{
+    if(!b || !b->configured || b->active || b->input.authorized ||
+       (b->faults&(B2_CONFIG|B2_DRIVER|B2_SEQUENCE)) ||
+       b->pi[0].result.enabled || b->pi[1].result.enabled || b->duty[0] || b->duty[1] ||
+       b->motion.output.drive_permit ||
+       (b->motion.output.state!=MOTION_DISABLED && b->motion.output.state!=MOTION_FAULT))return false;
+    float limit=b->motion.config.stationary_rpm_max;
+    if(!(b->input.right_speed.rpm>=-limit && b->input.right_speed.rpm<=limit &&
+         b->input.left_speed.rpm>=-limit && b->input.left_speed.rpm<=limit))return false;
+    motion_t probe=b->motion;motion_inputs_t in=b->input;
+    retime_feedback(&in,now,b->motion.config.feedback_age_ms);
+    in.authorized=false;in.stop=false;in.external_fault=0;
+    /* Reuse Motion's existing paired-feedback/stationary/reset qualification on
+     * a COPY. Never clear the live Motion/Monitor/ICR/first-cause record. */
+    if(probe.output.state==MOTION_FAULT)return motion_reset_fault(&probe,&in);
+    motion_step(&probe,&in,NULL);
+    return probe.output.state==MOTION_DISABLED &&
+        probe.output.stationary_ms>=probe.config.stationary_ms;
+}
+
 #endif

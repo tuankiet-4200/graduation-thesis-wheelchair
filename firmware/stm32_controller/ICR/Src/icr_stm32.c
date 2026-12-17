@@ -301,6 +301,12 @@ void icr_stm32_step(void)
 #if STM32_ICR_MOTION
                     stationary=icr_motion_hw_stationary();
 #endif
+#if STM32_ICR_MOTION
+                    if(runtime.fault && p.type==ICR_MODE && p.command==ICR_HAND){
+                        bool qualified=!rx_error && icr_motion_hw_recovery_stationary(HAL_GetTick());
+                        result_packet=icr_recovery_mode_hand(&runtime,&p,qualified,HAL_GetTick());
+                    }else
+#endif
 #if STM32_OBSTACLE
                     result_packet=obstacle_hw_voice(&runtime,&p,stationary,HAL_GetTick());
 #else

@@ -1,61 +1,43 @@
 # M10 completion plan —17December2026
 
-**Current priority:** M10.3 SOFTWARE-VERIFIED / PENDING PHYSICAL SENSOR
-VERIFICATION checkpoint approved. Both modules unavailable: physical sensor work,
-electrical/wiring/acquisition/obstacle STOP and build/deployment DEFERRED. Preserve
-the candidate and continue independent P1 arbitration/communication/fault evidence.
-No deployed obstacle protection or thesis obstacle acceptance is claimed.
+M10.1 tooling commit58669631916e8823651fe96f563121804d02f39d is retained. M10.3
+checkpoint **bdb5903bc855f8f55eade0d1c29a154e88c2d406** is SOFTWARE-VERIFIED /
+PENDING PHYSICAL SENSOR VERIFICATION. Both modules unavailable; physical obstacle
+work/build/deployment is DEFERRED without blocking independent M10 progress.
 
-**M10.3 current:** software candidate implemented and focused host-tested; no target
-build/deployment/hardware execution or commit. Revised directional policy and explicit
-DEMO_DEGRADED are approved for the supervised riderless model. See the
-[software closeout](M10_3_OBSTACLE_SOFTWARE_CLOSEOUT.md) and
-[current integration/inspection plan](M10_OBSTACLE_INTEGRATION_PLAN.md).
-Prior conservative/pivot-inhibit preparation below is superseded.
+Retained deployed-source host tests reproduce **F-01 Voice hard-fault recovery
+deadlock**; the subsequently approved seven-file correction is now implemented
+and host-verified, uncommitted/unbuilt/undeployed. See [system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md),
+[correction proposal](M10_VOICE_FAULT_RECOVERY_PROPOSAL.md) and
+[operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md). New system tests/docs
+remain uncommitted for review; no firmware/runtime change, target build, hardware,
+flash/reset or push. VM stays physically disconnected.
 
-**Latest:** M10.1 software closeout committed locally as
-`58669631916e8823651fe96f563121804d02f39d`;30 focused tests reverified, no push.
-[Prepared obstacle integration/hardware plan](M10_OBSTACLE_INTEGRATION_PLAN.md)
-is the next bounded implementation scope for review, not a completed sensor
-integration or hardware approval. Old candidate notes below retain their history.
-
-
-**M10.1 review candidate now implemented, uncommitted:**30 targeted tool tests
-pass;8 existing arbitration host tests and8 cached RF4 scenarios pass. Frozen
-Voice V3/RF4 and all historical scripts/outcomes remain unchanged. New future
-campaigns must import/hash-pin the corrected helpers and mock their assembled
-caller; no new hardware session is prepared.
-[Tool correction](M10_1_HOST_TOOLING_CORRECTION.md),
-[arbitration and official-scope review](M10_2_ARBITRATION_AND_SCOPE_REVIEW.md).
-
-
-M9.2 has accepted **secured unloaded-wheel** Forward, Backward, Left, Right and
-active spoken STOP functions. Keep the exact RF4 firmware and Voice indoor V3.
-Raw ABORT/FAIL, incomplete campaign endings, recognition/startup and communication
-limitations remain. No direction trial is repeated merely for a clean campaign.
-
-M10.3 software implementation and focused host compilation/tests are approved
-and completed as a review candidate. This roadmap is **not approval for a target
-firmware build, deployment, reset, sensor/motor powering or ground tests**. VM stays
-physically disconnected. Every later physical step needs its own reviewed procedure and
-operator approval. No rider is part of this model's validation.
+M9.2 secured unloaded Forward, Backward, Left, Right and active spoken STOP scopes
+remain accepted as documented. Raw ABORT/FAIL, incomplete endings and reliability/
+recognition/startup limitations remain. No direction acceptance is repeated for
+cleaner historical results. Every physical step still needs separate approval.
 
 ## Mandatory completion work, in order
 
-| Priority | Work and current gap | Concrete completion evidence / gate |
+| Priority | Current state | Smallest remaining work / gate |
 |---|---|---|
-| P0 — trustworthy tooling | M10.1 committed locally58669631; corrected reusable host tools handle V3 timeout events promptly and retain cleanup/deadline provenance; consumed campaign defects/outcomes remain historical. | Adopt/hash-pin the committed helpers in any NEW preparation and mock the complete caller; retained session scripts are not patched or retried.30 focused tests replay the demonstrated defects and verify strict first-abnormality latch and no post-error confirmation/re-arm. Track monotonic launch/deadline, stop request, signal attempt/result and actual process status; classify requested early cleanup separately without accepting every124. Characterize real expiry, failed signaling and truncated/nonzero-drop captures. Keep consumed scripts/raw verdicts immutable and all existing bounds/fail-closed behavior. |
-| P1 — HAND/VOICE arbitration and transitions | Individual source functionality exists; the full source-transition/STOP/recovery matrix is not closed. | Map existing host/VM-OFF evidence first. Close only missing cases: HAND→VOICE and VOICE→HAND through output-off/stationary admission; actual mode ACK/current source proof; former-source pending/token/epoch invalidation; held Hand direction and pending Voice confirmation cannot start after switch; off-source movement refused; restrictive STOP preserved; fresh manual action required to resume. Host first, then separately approved operator procedure for genuine missing system evidence. |
-| P1 — system communication/faults | Prior148ms PC feedback-silence boundary unresolved; RF4 HAND soft incidents/reliability limitations remain. Latest turn soft+2 were post-completion expiry, not active loss. | Bounded validation matrix for PC/Bridge/RF/UART feedback loss, stale/duplicate/replayed input, queue/integrity errors, process failure and recovery. Reuse existing tests/failed raw captures; add instrumentation only where needed to locate a specific missing boundary. Record reason, outputs, authorization/generation, independent STOP time and no automatic restart. Approve denominators/observation duration before collecting latency/loss statistics; correlate host pcap and MCU clocks without assuming synchronization. No timeout increases or generic retry campaign. Reset/brownout/watchdog tests remain planned until separately approved with a safe fixture. |
-| P2 — obstacle integration and official scope — PHYSICAL WORK DEFERRED | Both physical VL53L0X modules currently unavailable. M10.3 scheduled physical-driver and actual ICR/B2 adapter candidate implemented; focused native normal/sanitized tests PASS. Not target-built/deployed/physical. Explicit DEMO_DEGRADED leaves unavailable restrictions unenforced with warnings; healthy Front blocks Forward only, Rear blocks Backward only; pivots allowed without full swept-area protection claim. | Resolve actual module/pin/rail/pull-up/XSHUT/mounting checklist; select reviewed live configuration. Separately approve one STM32 VM-OFF target build/deployment and bounded sensor/central integration session. Verify actual near/invalid/stale/disconnect/healthy-peer/recovery behavior, warnings, source admission, immediate restrictive STOP and no old-intent restart. Then only missing obstacle-stop/ground-envelope evidence under separate approval. Retain R-01..R-11 differences; no synthetic CLEAR, autonomous avoidance, timeout relaxation or repeated direction campaign. |
-| P3 — power/mechanics, then controlled ground verification | Motor rotation on raised wheels does not establish source protection, reliable braking/stop distance, loaded chassis behavior or physical90° accuracy. | Confirm actual fuse/type/DC rating/wiring/source/current-limit/rail-sag/thermal/cutoff arrangement, logic-power/USB dependencies, wheel fastening/caster/frame geometry/cable strain relief and secured fixture. Existing nominal3A fuse report is not measured current limiting or certification. After source/fault/obstacle gates are reviewed, approve one bounded low-energy ground procedure: no rider, clear exclusion area, independent physical cutoff, external distance/angle/time references. Measure directional/stop/turn behavior on the floor; retain signed encoder data but never use it as ground truth. Approve accuracy/timing thresholds before acceptance. |
-| P4 — final evidence and release | Functional observations are not a release safety/reliability verdict. | Requirement-by-requirement matrix with PASS/FAIL/BLOCKED/DEFERRED and measured conditions; held-out intended/unrecognized speech data and confirmation/STOP outcomes; mode/fault/obstacle/power/ground evidence; exact source/artifact/model/config pins; schematics/BOM/operator instructions; explicit limitations; archive hash/member inventory and fresh restore. Review thesis report/demo against the same matrix, then separately authorize a local release checkpoint/tag. No push/release declaration is implied by this merge. |
+| P0 — Voice fault recovery F-01 | Retained deployed-source reproductions remain. Approved seven-file software correction now passes36 transition/recovery executions,2 proof groups, existing core/platform regressions and SDK syntax; no target build/deployment. | Review [implemented correction](M10_F01_SOFTWARE_CLOSEOUT.md) before commit; separately approve STM32-only build/deployment with obstacles disabled, then one consolidated VM-OFF idle-mode/pending +single-START Monitor recovery/K0/no-restart verification. Fault remains through recovery HAND selection; no relaxed K0 or movement guard. Gate powered system-fault progression on actual deployed correction evidence. |
+| P0 — fault model / trustworthy tooling | M10.1 committed58669631; strict event and recorder provenance rules retained. IWDG/WWDG not configured; loop/freshness watchdogs do not cover a stopped CPU. | Use/hash-pin corrected helpers in new phase-aware campaign preparation and mock complete A/B/C before execution. Resolve mandatory CPU-hang/reset/brownout/watchdog scope from retained R-09; no invented autonomous-watchdog acceptance or unapproved freeze/reset test. |
+| P1 — HAND/VOICE arbitration |24 new native acceptance executions +5 PC cases PASS; no arbitration redesign beyond the separate recovery proposal justified. | [Current matrix](M10_SYSTEM_VERIFICATION_MATRIX.md): coordinated nonmoving VM-OFF mode ACK/pending/no-replay first, zero START; then only missing active transitions/held old source/cross-source STOP under separate approval. Active MODE refusal still revokes and needs a new settled request. /pause remains necessary for idle pending mode coordination. |
+| P1 — communication and controlled faults | RF4 conditional source-loss contract and existing host regressions retained; feedback-silence root cause/radio reliability unresolved.8 new tests characterize F-01, not recovery acceptance. | Review only missing current active RF/UDP/UART loss, restored-source no-auto-resume and current owner recovery. [Consolidated operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md) has7 proposed active START stimuli, not approved now. Keep all runtime limits and distinguish first cause from timer/Monitor/proof expiry/cleanup. Do not repeat generic baselines or direction acceptance. |
+| P2 — obstacle physical verification — DEFERRED | SOFTWARE-VERIFIED checkpoint bdb5903bc855f8f55eade0d1c29a154e88c2d406. Both physical modules unavailable. Directional and explicitly selected DEMO_DEGRADED implementation preserved. | Resume actual wiring/rails/pull-ups/XSHUT/mounting, live acquisition/quality/cadence, configuration and physical obstacle STOP when components return, with separate build/deployment/hardware approval. No deployed obstacle protection or R-07 hardware acceptance. This dependency does not block independent M10 work. |
+| P3 — power/mechanics and physical measurements | Bench F/B/L/R/spoken STOP accepted within unloaded scope; no ground90° or full stopping/reliability guarantee. | Complete fuse/DC wiring/rails/current/sag/cutoff, wheels/caster/frame/strain relief and standalone-power readiness. Prepare external reference measurements of ground distance/angle/speed/stop/latency/wireless range under separately approved no-rider conditions. A controlled clear-course measurement can be reviewed independently of unavailable obstacle components; never imply obstacle protection. |
+| P4 — evaluation/report/release | Historical PASS/FAIL/ABORT and raw status preserved; source/deployment identities pinned. English/continuous F-B/90° odometry/two drive encoders retained. | Declare acceptance criteria and denominators before held-out recognition/latency/accuracy/reliability collection; no tuning on evaluation set. Complete requirement-by-requirement matrix, scope differences, schematics/BOM/operator/evidence archive restore and final scoped release checkpoint. No main merge/push or release acceptance yet. |
 
-P0 and the evidence/requirements audit can be done offline. P1 host checks can
-reuse frozen engines; any newly required compilation or production correction
-must be separately scoped. Physical P1/P2/P3 execution is gated; do not proceed
-from a checklist entry alone. If a genuine defect is found, stop, retain evidence
-and review the smallest correction rather than weakening a guard.
+Current substantive offline work includes the M10.3 checkpoint, completed retained
+transition matrix and new independently reviewable F-01 software correction/tests.
+[Triple Click](M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md) is a separate unimplemented
+optional mode-selection usability proposal, not a dependency of mandatory M10. New system tests
+and these status changes remain uncommitted for review. Hardware remains gated;
+VM stays disconnected. No sensor availability wait is imposed on source/fault,
+power/mechanical preparation or documentation progress. Old roadmap notes retain
+their dates and are superseded by this table.
 
 ## Thesis scope decisions that must stay explicit
 
@@ -91,7 +73,8 @@ external original assignment sheet.
 
 ## Optional optimization — outside the mandatory path
 
-VAD/model/gain tuning, broad ASR benchmarks, new recognition engine, more responsive
+Triple Click implementation (pending separate design approval), VAD/model/gain
+tuning, broad ASR benchmarks, new recognition engine, more responsive
 UI, PI/speed matching, faster transport, architecture redesign, repeated positive
 direction demos and cosmetic evidence cleanup are optional. None is justified
 solely to improve historical campaign verdicts. Optimize only after a documented
@@ -107,9 +90,11 @@ References: [accepted Voice scope](M9_2_VOICE_INTEGRATION_SUMMARY.md),
 [current validation plan](INTEGRATION_TEST_PLAN.md#current-validation-plan).
 
 
-## M10.3 next completion gates
+## Deferred M10.3 completion gates — when components return
 
-The former preparation is now an uncommitted host-tested software candidate.
+The host-tested software candidate is checkpointed locally as bdb5903b. Both
+physical modules are unavailable; the following sensor-dependent sequence is
+DEFERRED and is not a prerequisite to independent system/power/mechanical work.
 Proceed in one sequence: actual module/board inspection → reviewed physical config
 and source → separately approved target build/deployment → one bounded VM-OFF
 sensor/central session → evidence review → separately approved missing obstacle
@@ -119,3 +104,15 @@ No acquisition or mock test establishes electrical compatibility, physical stopp
 or pivot-side protection. New driver native tests do not close P1 system arbitration,
 communication/fault reliability, P3 power/mechanics/ground or P4 final evidence.
 Retain English, continuous bounded F/B,90° odometry and two drive-wheel encoders.
+
+## Triple Click proposal — separate optional feature review
+
+[Design](M10_TRIPLE_CLICK_MODE_SWITCH_DESIGN.md) is not implemented. It preserves
+20ms debounce and immediate release STOP, requires Neutral throughout a bounded
+three-click series, adds paired Hand/Bridge RF control request/result and dedup,
+and uses actual central STOP/result then absolute MODE. Initial timing is a
+verification candidate, not hardware acceptance. Frozen V3 still requires
+coordinated /pause/actual ACK//resume; an automatic mode/pending-notification
+replacement would require separate PC scope. Resolve RF version/visible actual
+mode/UNKNOWN indication and manual lost-result reconciliation before coding.
+Do not make mandatory F-01/system completion wait for this optional interaction.

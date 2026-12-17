@@ -110,7 +110,7 @@ bool icr_hand_complete(icr_runtime_t *r)
     hand_pause(r);r->hand_neutral=false;return true;
 }
 #endif
-icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
+static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,bool recovery_hand,uint32_t now)
 {
     icr_tick(r,now);
     uint8_t outcome=ICR_R_REJECTED,raw[ICR_RAW_SIZE];
@@ -121,7 +121,10 @@ icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stati
             r->mode_bridge=p->bridge;r->mode_seq=p->seq;r->bridge=p->bridge;
             /* Restrictive even when physical settling prevents selection. */
             revoke(r);
-            if(stationary && !r->fault){r->selected=p->command;outcome=ICR_R_MODE;}
+            if((stationary && !r->fault) ||
+               (recovery_hand && r->fault && p->command==ICR_HAND)){
+                r->selected=p->command;outcome=ICR_R_MODE;
+            }
         }
     }else if(p->type==ICR_VOICE_REQUEST){
         if(p->flags==ICR_V_STOP || p->flags==ICR_V_CLOSE){
@@ -166,6 +169,15 @@ icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stati
         .session=r->session,.bridge=p->bridge,.hand=p->hand,.seq=p->seq,
         .intent=(p->flags==ICR_V_START)?p->seq:p->intent,.beacon=now,
         .command=r->selected,.state=r->state};
+}
+icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
+{return voice_receive(r,p,stationary,false,now);}
+icr_packet_t icr_recovery_mode_hand(icr_runtime_t *r,const icr_packet_t *p,bool off_stationary,uint32_t now)
+{
+    /* No effect on normal mode/ARM gates; recovery proof only selects HAND in
+     * an existing fault. All session/beacon/sequence/schema checks stay shared. */
+    bool recovery=off_stationary && r->fault && p && p->type==ICR_MODE && p->command==ICR_HAND;
+    return voice_receive(r,p,false,recovery,now);
 }
 bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
 {

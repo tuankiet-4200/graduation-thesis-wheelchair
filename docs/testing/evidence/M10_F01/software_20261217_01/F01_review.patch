@@ -1,0 +1,143 @@
+diff --git a/firmware/common/icr/icr.h b/firmware/common/icr/icr.h
+index 336998d9..f08c68e4 100644
+--- a/firmware/common/icr/icr.h
++++ b/firmware/common/icr/icr.h
+@@ -93,6 +93,9 @@ enum { ICR_R_REJECTED, ICR_R_AUTHORIZED, ICR_R_ACCEPTED, ICR_R_CONTINUING,
+        ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE };
+ icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now);
+ void icr_voice_end(icr_runtime_t *r,uint8_t outcome);
++/* STM32 recovery-only MODE HAND. Trusted owner supplies fresh physical off +
++ * stationary proof. Fault remains latched; never a movement/ARM admission API. */
++icr_packet_t icr_recovery_mode_hand(icr_runtime_t *r,const icr_packet_t *p,bool off_stationary,uint32_t now);
+ #if ICR_HAND_INTERACTIVE_V2
+ bool icr_hand_complete(icr_runtime_t *r); /* Genuine turn completion only. */
+ enum { ICR_C_UNKNOWN, ICR_C_PROOF, ICR_C_UART, ICR_C_SERVICE, ICR_C_RESIDENCE, ICR_C_FRAME };
+diff --git a/firmware/common/icr/icr_lite.c b/firmware/common/icr/icr_lite.c
+index a8082df2..796fc015 100644
+--- a/firmware/common/icr/icr_lite.c
++++ b/firmware/common/icr/icr_lite.c
+@@ -110,7 +110,7 @@ bool icr_hand_complete(icr_runtime_t *r)
+     hand_pause(r);r->hand_neutral=false;return true;
+ }
+ #endif
+-icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
++static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,bool recovery_hand,uint32_t now)
+ {
+     icr_tick(r,now);
+     uint8_t outcome=ICR_R_REJECTED,raw[ICR_RAW_SIZE];
+@@ -121,7 +121,10 @@ icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stati
+             r->mode_bridge=p->bridge;r->mode_seq=p->seq;r->bridge=p->bridge;
+             /* Restrictive even when physical settling prevents selection. */
+             revoke(r);
+-            if(stationary && !r->fault){r->selected=p->command;outcome=ICR_R_MODE;}
++            if((stationary && !r->fault) ||
++               (recovery_hand && r->fault && p->command==ICR_HAND)){
++                r->selected=p->command;outcome=ICR_R_MODE;
++            }
+         }
+     }else if(p->type==ICR_VOICE_REQUEST){
+         if(p->flags==ICR_V_STOP || p->flags==ICR_V_CLOSE){
+@@ -167,6 +170,15 @@ icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stati
+         .intent=(p->flags==ICR_V_START)?p->seq:p->intent,.beacon=now,
+         .command=r->selected,.state=r->state};
+ }
++icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now)
++{return voice_receive(r,p,stationary,false,now);}
++icr_packet_t icr_recovery_mode_hand(icr_runtime_t *r,const icr_packet_t *p,bool off_stationary,uint32_t now)
++{
++    /* No effect on normal mode/ARM gates; recovery proof only selects HAND in
++     * an existing fault. All session/beacon/sequence/schema checks stay shared. */
++    bool recovery=off_stationary && r->fault && p && p->type==ICR_MODE && p->command==ICR_HAND;
++    return voice_receive(r,p,false,recovery,now);
++}
+ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
+ {
+     icr_tick(r,now);
+diff --git a/firmware/stm32_controller/ICR/Src/icr_stm32.c b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+index f7c06436..b8aecf72 100644
+--- a/firmware/stm32_controller/ICR/Src/icr_stm32.c
++++ b/firmware/stm32_controller/ICR/Src/icr_stm32.c
+@@ -301,6 +301,12 @@ void icr_stm32_step(void)
+ #if STM32_ICR_MOTION
+                     stationary=icr_motion_hw_stationary();
+ #endif
++#if STM32_ICR_MOTION
++                    if(runtime.fault && p.type==ICR_MODE && p.command==ICR_HAND){
++                        bool qualified=!rx_error && icr_motion_hw_recovery_stationary(HAL_GetTick());
++                        result_packet=icr_recovery_mode_hand(&runtime,&p,qualified,HAL_GetTick());
++                    }else
++#endif
+ #if STM32_OBSTACLE
+                     result_packet=obstacle_hw_voice(&runtime,&p,stationary,HAL_GetTick());
+ #else
+diff --git a/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h b/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h
+index 22beb894..e02e95ee 100644
+--- a/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h
++++ b/firmware/stm32_controller/ICRMotion/Inc/icr_motion.h
+@@ -59,4 +59,7 @@ void b2_restrict(b2_motion_t *b,icr_runtime_t *r,uint32_t now);
+ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uint32_t now);
+ bool b2_recover(b2_motion_t *b,icr_runtime_t *r,bool pressed,bool transport_ok,uint32_t now);
+ void b2_trip(b2_motion_t *b,icr_runtime_t *r,uint32_t fault);
++/* Read-only motor-side recovery stationary qualification; no authority/fault
++ * clear, IO or movement permit. Hardware off proof remains the caller's job. */
++bool b2_recovery_stationary(const b2_motion_t *b,uint32_t now);
+ #endif
+diff --git a/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h b/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h
+index 2b32fb6a..90a47fbf 100644
+--- a/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h
++++ b/firmware/stm32_controller/ICRMotion/Inc/icr_motion_hw.h
+@@ -68,6 +68,7 @@ _Static_assert(sizeof(b2_hand_diag_t)==45u*sizeof(uint32_t),"B2_Hand_diagnostic_
+ extern volatile b2_hand_diag_t g_b2_hand_diag;
+ #endif
+ bool icr_motion_hw_stationary(void);
++bool icr_motion_hw_recovery_stationary(uint32_t now);
+ #if STM32_OBSTACLE
+ bool icr_motion_hw_obstacle_reinitialize(icr_runtime_t *,uint32_t);
+ #endif
+diff --git a/firmware/stm32_controller/ICRMotion/Src/icr_motion.c b/firmware/stm32_controller/ICRMotion/Src/icr_motion.c
+index 41fba200..58cca928 100644
+--- a/firmware/stm32_controller/ICRMotion/Src/icr_motion.c
++++ b/firmware/stm32_controller/ICRMotion/Src/icr_motion.c
+@@ -330,4 +330,25 @@ bool b2_recover(b2_motion_t *b,icr_runtime_t *r,bool pressed,bool transport_ok,u
+     }
+     *r=next;b->active=false;b->input.authorized=false;return true;
+ }
++bool b2_recovery_stationary(const b2_motion_t *b,uint32_t now)
++{
++    if(!b || !b->configured || b->active || b->input.authorized ||
++       (b->faults&(B2_CONFIG|B2_DRIVER|B2_SEQUENCE)) ||
++       b->pi[0].result.enabled || b->pi[1].result.enabled || b->duty[0] || b->duty[1] ||
++       b->motion.output.drive_permit ||
++       (b->motion.output.state!=MOTION_DISABLED && b->motion.output.state!=MOTION_FAULT))return false;
++    float limit=b->motion.config.stationary_rpm_max;
++    if(!(b->input.right_speed.rpm>=-limit && b->input.right_speed.rpm<=limit &&
++         b->input.left_speed.rpm>=-limit && b->input.left_speed.rpm<=limit))return false;
++    motion_t probe=b->motion;motion_inputs_t in=b->input;
++    retime_feedback(&in,now,b->motion.config.feedback_age_ms);
++    in.authorized=false;in.stop=false;in.external_fault=0;
++    /* Reuse Motion's existing paired-feedback/stationary/reset qualification on
++     * a COPY. Never clear the live Motion/Monitor/ICR/first-cause record. */
++    if(probe.output.state==MOTION_FAULT)return motion_reset_fault(&probe,&in);
++    motion_step(&probe,&in,NULL);
++    return probe.output.state==MOTION_DISABLED &&
++        probe.output.stationary_ms>=probe.config.stationary_ms;
++}
++
+ #endif
+diff --git a/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c b/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c
+index 291b1460..b49c880a 100644
+--- a/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c
++++ b/firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c
+@@ -150,6 +150,12 @@ bool icr_motion_hw_obstacle_reinitialize(icr_runtime_t *r,uint32_t now)
+     return obstacle_hw_reinitialize(&hw.control,r,physical_off,now);
+ }
+ #endif
++bool icr_motion_hw_recovery_stationary(uint32_t now)
++{
++    return hw.initialized && !hw.stby && !hw.motor.enabled && !hw.motor.running &&
++        !(GPIOD->ODR&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2 &&
++        b2_recovery_stationary(&hw.control,now);
++}
+ bool icr_motion_hw_stationary(void)
+ {
+     const b2_motion_t *b=&hw.control;

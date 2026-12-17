@@ -150,6 +150,12 @@ bool icr_motion_hw_obstacle_reinitialize(icr_runtime_t *r,uint32_t now)
     return obstacle_hw_reinitialize(&hw.control,r,physical_off,now);
 }
 #endif
+bool icr_motion_hw_recovery_stationary(uint32_t now)
+{
+    return hw.initialized && !hw.stby && !hw.motor.enabled && !hw.motor.running &&
+        !(GPIOD->ODR&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2 &&
+        b2_recovery_stationary(&hw.control,now);
+}
 bool icr_motion_hw_stationary(void)
 {
     const b2_motion_t *b=&hw.control;

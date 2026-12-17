@@ -1,0 +1,41 @@
+[
+  {
+    "name": "compile_transition_0",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/m10_system",
+      "build/transition_0"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T19:12:03.632564+00:00",
+    "sha256": "65170754c6e7b4d79004d38b5429bebb384967d3245bbd2ef0f714422273adfb",
+    "log": "compile_transition_0.log",
+    "fresh_native_host": true
+  },
+  {
+    "name": "transition_0_hand_to_voice",
+    "argv": [
+      "tests/m10_system/build/transition_0",
+      "hand_to_voice"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T19:12:05.089751+00:00",
+    "sha256": "3907f03cd34554e572bcedbbf981745cc04f475d2e222fd739504edc46f3827d",
+    "log": "transition_0_hand_to_voice.log",
+    "fresh_native_host": true
+  },
+  {
+    "name": "transition_0_voice_to_hand",
+    "argv": [
+      "tests/m10_system/build/transition_0",
+      "voice_to_hand"
+    ],
+    "exit": 1,
+    "utc": "2026-12-16T19:12:05.093183+00:00",
+    "sha256": "813c2ee3af7ed7749ac1af7dce3ef748cec317858867257c7971cac56c0ea148",
+    "log": "transition_0_voice_to_hand.log",
+    "fresh_native_host": true
+  }
+]

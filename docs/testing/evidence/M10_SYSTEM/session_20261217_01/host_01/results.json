@@ -1,0 +1,29 @@
+[
+  {
+    "name": "compile_transition_0",
+    "argv": [
+      "make",
+      "-j1",
+      "-C",
+      "tests/m10_system",
+      "build/transition_0"
+    ],
+    "exit": 0,
+    "utc": "2026-12-16T19:11:11.870376+00:00",
+    "sha256": "364d1713c5fc72af621d8bd9e8f7405b8cf6c372c887aff081dbb1eecaea6d04",
+    "log": "compile_transition_0.log",
+    "fresh_native_host": true
+  },
+  {
+    "name": "transition_0_hand_to_voice",
+    "argv": [
+      "tests/m10_system/build/transition_0",
+      "hand_to_voice"
+    ],
+    "exit": 1,
+    "utc": "2026-12-16T19:11:13.346497+00:00",
+    "sha256": "aa810b3a4fea31696ded7935e9073331f5ed48322d6e993934874fc8e287ab4f",
+    "log": "transition_0_hand_to_voice.log",
+    "fresh_native_host": true
+  }
+]
