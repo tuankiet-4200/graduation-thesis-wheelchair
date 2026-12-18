@@ -1,0 +1,86 @@
+{
+  "scope": "OFFLINE serial evidence only; original ABORT unchanged",
+  "original_ABORT": {
+    "utc": "2026-12-17T15:39:38.919531+00:00",
+    "actor": "B",
+    "reason": ""
+  },
+  "B_ending": {
+    "utc": "2026-12-17T15:39:38.920561+00:00",
+    "planned": false
+  },
+  "usb_preflight": {
+    "utc": "2026-12-17T15:39:10.904371+00:00",
+    "ports": {
+      "bridge": "/dev/ttyUSB1",
+      "hand": "/dev/ttyUSB0"
+    }
+  },
+  "roles": {
+    "hand": {
+      "bytes": 13518,
+      "sha256": "a3b76c07dd29894dd5fb45b182e672874f9f3df1f4272d457d0f8ec77df85fb6",
+      "unique_bytes": [
+        "0x0",
+        "0xc",
+        "0x70",
+        "0x7c",
+        "0x80",
+        "0x8c",
+        "0xf0",
+        "0xfc"
+      ],
+      "newlines": 0,
+      "non_ascii": 5150,
+      "first_utc": "2026-12-17T15:39:36.028693+00:00",
+      "last_utc": "2026-12-17T15:39:38.915269+00:00",
+      "raw_reconstruction_PASS": true
+    },
+    "bridge": {
+      "bytes": 14642,
+      "sha256": "b3d6a861e34a7f24bf4b29204381ba1c07831f986cf671bf7b482c3165e06c5d",
+      "unique_bytes": [
+        "0x0",
+        "0xc",
+        "0x70",
+        "0x7c",
+        "0x80",
+        "0x8c",
+        "0xf0",
+        "0xfc"
+      ],
+      "newlines": 0,
+      "non_ascii": 5547,
+      "first_utc": "2026-12-17T15:39:36.028320+00:00",
+      "last_utc": "2026-12-17T15:39:36.819359+00:00",
+      "raw_reconstruction_PASS": true
+    }
+  },
+  "SDK": {
+    "hand": {
+      "path": "docs/testing/evidence/M10_RF5/build_20261217_02/hand/artifacts/sdkconfig",
+      "sha256": "4984759f116ecb468fae131874af2fefe795179fd368f794a77beb0fffc79aaf",
+      "console": [
+        "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+        "CONFIG_ESP_CONSOLE_UART_NUM=0",
+        "CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200"
+      ]
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/sdkconfig",
+      "sha256": "ae8b76edbf1f3d8ca5958c0633cc514f40a9131c7d074c4b6f780ce6140628b1",
+      "console": [
+        "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+        "CONFIG_ESP_CONSOLE_UART_NUM=0",
+        "CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200"
+      ]
+    }
+  },
+  "TX_file_present": false,
+  "mode_records_present": false,
+  "B_budget_before_mode_s": 5,
+  "root_cause": "OPEN: intended config matches115200; actual kernel/USB line settings not retained. Both ports corrupt; no isolated firmware cause.",
+  "operator_report": "Ctrl+C interrupted B; empty original reason consistent with str(KeyboardInterrupt), not rewritten",
+  "original_files": 30,
+  "B_elapsed_to_ending_host_UTC_s": 3.01404
+}

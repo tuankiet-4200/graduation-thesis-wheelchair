@@ -1,0 +1,65 @@
+{
+  "scope": "Original ABORT retained; admission and local physical held/FORWARD observations only; mode-transition scope INCOMPLETE",
+  "snapshots": 133,
+  "CLI_receipts": 400,
+  "raw_hash_decode_companion_ACKs_PASS": true,
+  "admission": {
+    "utc": "2026-12-18T08:07:19.424135+00:00",
+    "samples": 23,
+    "first_tick": 1485182,
+    "last_tick": 1492330,
+    "selected": 4,
+    "fault": false,
+    "seconds": 7,
+    "completed_monotonic_s": 2240.438317716,
+    "scope": "held",
+    "deadman_press_permitted": true
+  },
+  "ABORT": {
+    "utc": "2026-12-18T08:07:54.441355+00:00",
+    "actor": "independent/held",
+    "reason": "CampaignAbort: Operator gate35s expired; no retry"
+  },
+  "all_sampled_output_off": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "Forward_records": 40,
+  "last_Forward": "I (48071) gesture: CONTROL_INPUT pitch_rel=1.2 roll_rel=-17.4 state=FORWARD reason=OK cal=1 need_neutral=0 map=VERIFIED refP=6.0 refR=-0.3 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=2.68 rms=0.61 meanG=1.42 excursion=1.43 btn[ok/raw/db/why/q/intent/age]=1/0/2/7/0/1/1",
+  "Hand_click_records": [
+    {
+      "utc": "2026-12-18T08:07:33.062504+00:00",
+      "monotonic_s": 2254.075894948,
+      "role": "hand",
+      "line": "I (27101) hand_mode: CLICK PRESS t=26631 p=20 g=0 total=20 n=0 why=OK\r"
+    },
+    {
+      "utc": "2026-12-18T08:07:34.307206+00:00",
+      "monotonic_s": 2255.321131254,
+      "role": "hand",
+      "line": "I (28332) hand_mode: CLICK REJECT t=27862 p=1251 g=0 total=1251 n=0 why=ELIGIBILITY_LOST e=26f ra=33 sa=2 st=1 db=2/2/2 a=1/1 hold=0\r"
+    }
+  ],
+  "actual_central_ACKs": [
+    {
+      "utc": "2026-12-18T08:07:11.519368+00:00",
+      "monotonic_s": 2232.533321194,
+      "request": 1,
+      "outcome": 10,
+      "selected": 4,
+      "state": 0,
+      "epoch": "08a5b35c6e02c397"
+    }
+  ],
+  "operator_line_completed": false,
+  "mode_change_requested": false,
+  "interpretation": "Launcher remained in the35s typed HELD gate. Valid physical held Forward was present but the app did not inspect it until after that manual string returned. No complete line is retained; partial typing cannot be reconstructed from canonical stdin. ELIGIBILITY_LOST during intentional departure from Neutral is expected cancellation of a click candidate, not evidence of Triple firmware failure."
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "OFFLINE fake physical IO only",
+  "tests": 8,
+  "all_PASS": true,
+  "results": [
+    {
+      "case": "normal",
+      "expected_result_PASS": true,
+      "actual_exit": 0
+    },
+    {
+      "case": "wrong_mac",
+      "expected_result_PASS": true,
+      "actual_exit": 1
+    },
+    {
+      "case": "write_failure",
+      "expected_result_PASS": true,
+      "actual_exit": 1
+    },
+    {
+      "case": "short_read",
+      "expected_result_PASS": true,
+      "actual_exit": 1
+    },
+    {
+      "case": "corrupt_read",
+      "expected_result_PASS": true,
+      "actual_exit": 1
+    },
+    {
+      "case": "busy_usb",
+      "expected_result_PASS": true,
+      "actual_exit": 1
+    },
+    {
+      "case": "rejected",
+      "expected_result_PASS": true
+    },
+    {
+      "case": "missing_ack",
+      "expected_result_PASS": true
+    }
+  ],
+  "normal_launcher_and_deploy": "mock_normal_04",
+  "isolated_rejection_units": "mock_gates_03",
+  "historical_mock_failures_retained": [
+    "mock_01 stdin closure",
+    "mock_02 final gate unit data isolation"
+  ],
+  "firmware_unchanged_by_mock_fixes": true,
+  "executions_in_receipts": 10,
+  "failure_paths": "mock_02"
+}

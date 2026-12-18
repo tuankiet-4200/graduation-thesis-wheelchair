@@ -1,0 +1,245 @@
+{
+  "review_utc": "2026-12-18T07:38:54.337627+00:00",
+  "classification": "SOFTWARE/MOCK PASS; OPERATOR EXECUTION READY; HARDWARE PENDING",
+  "HEAD": "9d6f1aaa0d4e6cc38f077d24e322578b62d1fda3",
+  "source_sha256": {
+    "tools/m10_independent_operator.py": "d4c453f47aa0dce60d19307d9ac488b01dedd3b9a219edffd70c34352023e3d3",
+    "tests/m10_rf5/independent_mock.py": "c466c0d82e4286bb3b1bc10e660f6718258965d434f3e3d703d402ca572b4465",
+    "tests/m10_rf5/test_independent.py": "dd395fef8e671c41378ea6144b257e0473fe17d225de29c944c2e23840636ef1",
+    "tests/m10_rf5/run_independent_mock.py": "75cc372c480a72fb9295b7d4f5b3cf978b269d8fc815d15da6c3408fd5423812"
+  },
+  "focused_host_tests": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "hardware_execution": false
+  },
+  "retained_previous_final_mock_branches": [
+    {
+      "scope": "held",
+      "case": "normal",
+      "actual_exit": 0,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "missing_usb",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "mode_no_ack",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "held_start",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "bad_held_proof",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "stale_telemetry",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "held",
+      "case": "missing_vm",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "stop_timeout",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "normal",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "wrong_fault",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "held_k0_recovers",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "recovery_missing",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "arm_fails",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "unexpected_pc_exit",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "released_proof_stale",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    }
+  ],
+  "new_current_source_assembled_mock_runs": [
+    {
+      "scope": "held",
+      "case": "normal",
+      "actual_exit": 0,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "normal",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "released_proof_stale",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    }
+  ],
+  "old_branches_not_rerun": true,
+  "receipt_gate": {
+    "source_age_max_ms": 40,
+    "hand_receipt_max_ms": 40,
+    "accepted_RX_max_ms": 40,
+    "accepted_beacon_max_ms": 120,
+    "unsigned_wrap": true,
+    "missing_invalid_data_rejected": true,
+    "accepted_live_alone_insufficient": true
+  },
+  "source_semantics": {
+    "firmware/common/icr/icr.h": "6ebf5007fdd5911b9eaf0f2cb8d23fb60a53359636d39512ad716a5a123774db",
+    "firmware/common/icr/icr.c": "cb15cd02f5fa821fd00024536ee4bf03243d96787f9739f08f0be111500fda43",
+    "firmware/common/icr/icr_lite.c": "cecec7315d640949f0d43c393a2c82f2dab3842c208be7a4a53c412db245f2c9",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "0a87ee02f4ae02246667b84241d2702f131200baab529ac5d7345d3fb916000e",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "c911841fddff751df9754f02f08b75425d00b4fefd81141271baadcad8fdeaaa"
+  },
+  "deployed_readbacks": [
+    {
+      "name": "bridge/wheelchair_bridge_m4_1.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x10000_readback.bin",
+      "sha256": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c",
+      "scope": "Operator-supplied prior deployment readback; no new device read",
+      "bytes": 813728
+    },
+    {
+      "name": "bridge/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x1000_readback.bin",
+      "sha256": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678",
+      "scope": "Operator-supplied prior deployment readback; no new device read",
+      "bytes": 25984
+    },
+    {
+      "name": "bridge/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "scope": "Operator-supplied prior deployment readback; no new device read",
+      "bytes": 3072
+    },
+    {
+      "name": "stm32/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/stm32_0x08000000_readback.bin",
+      "sha256": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+      "scope": "Operator-supplied prior deployment readback; no new device read",
+      "bytes": 38628
+    },
+    {
+      "name": "hand/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x1000_readback.bin",
+      "sha256": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4",
+      "bytes": 25984
+    },
+    {
+      "name": "hand/wheelchair_hand_m4_2a.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x10000_readback.bin",
+      "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56",
+      "bytes": 776816
+    },
+    {
+      "name": "hand/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "bytes": 3072
+    }
+  ],
+  "STM32_obstacle": 0,
+  "actual_compile_commands_checked": 47,
+  "PC_V3_tree": "894a3414220f5585ee30f1dc3450298f8e872c4b",
+  "old_hardware_files_rehashed_unchanged": 4035,
+  "official_sessions": {
+    "held": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_01",
+    "f01": "docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261218_01"
+  },
+  "official_scripts_normalized_match_final_mocks": true,
+  "official_execution_markers_absent": true,
+  "stale_proof_aborts_before_valid_K0_and_ARM": true,
+  "hardware_execution": false,
+  "firmware_build": false,
+  "commit_or_push": false,
+  "raw_ABORTs_preserved": true
+}

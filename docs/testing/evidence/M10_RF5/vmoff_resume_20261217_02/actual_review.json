@@ -1,0 +1,94 @@
+{
+  "scope": "OFFLINE ONLY, raw aborted verdict preserved",
+  "utc": "2026-12-17T09:51:49.597067+00:00",
+  "original_ABORT": {
+    "utc": "2026-12-17T09:39:26.412701+00:00",
+    "actor": "operator",
+    "reason": "Explicit operator abort; VM remains physically disconnected"
+  },
+  "cause": "Not uniquely attributable: explicit abort action and original C1 ERR trap both write identical operator/reason; C1 network logs/step receipts absent. No firmware defect demonstrated.",
+  "sample_count": 84,
+  "CLI_receipts": 253,
+  "CLI_hashes_exits_decode_and_companion_pairs_PASS": true,
+  "raw_console_reconstruction_PASS": true,
+  "capture_ending_hashes_PASS": true,
+  "first_sample_utc": "2026-12-17T09:38:59.578846+00:00",
+  "last_sample_utc": "2026-12-17T09:39:26.562849+00:00",
+  "first_tick": 446496,
+  "last_tick": 473590,
+  "capture_elapsed_at_last_sample_s": 27.10796375800419,
+  "capture_budget_s": 300,
+  "budget_expiry": false,
+  "first_RX_utc": "2026-12-17T09:38:38.464443+00:00",
+  "mode_ack": {
+    "utc": "2026-12-17T09:38:43.519727+00:00",
+    "monotonic_s": 51184.141210598,
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "bb9675738bbfb7d2"
+  },
+  "mode_tx": {
+    "utc": "2026-12-17T09:38:43.478109+00:00",
+    "hex": "0a6d6f646520766f6963650a",
+    "mode": 4
+  },
+  "A_ending": {
+    "utc": "2026-12-17T09:39:26.764215+00:00",
+    "status": "FAIL/INTERRUPTED",
+    "exception": "CampaignAbort: ABORT latched; no retry"
+  },
+  "B_ending": {
+    "utc": "2026-12-17T09:39:26.432785+00:00",
+    "planned": false
+  },
+  "deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 0,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0,
+    "recoveries": 0
+  },
+  "nonzero_initial_counters": {
+    "uart_errors": 39,
+    "comm_soft": 17,
+    "comm_resyncs": 27,
+    "icr_stops": 26
+  },
+  "sample_violations": [],
+  "output_off_all_samples": true,
+  "PC_or_UDP_started": false,
+  "missing_markers": [
+    "udp_stop.once",
+    "pc_idle.once",
+    "fault.once",
+    "capture_fault.once",
+    "finish.once"
+  ],
+  "identities": {
+    "hand": {
+      "status": "FLASH_VERIFY_FULL_READBACK_IDENTITY_PASS",
+      "actual_exit": 0,
+      "record": "docs/testing/evidence/B_LITE/hardware/m10_rf5/deploy_20261217_01/hand/result.json"
+    },
+    "bridge": {
+      "status": "ALL_LIVE_BRIDGE_IDENTITY_PASS_APP_START_REQUESTED",
+      "actual_exit": 0,
+      "record": "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/result.json"
+    },
+    "stm32": {
+      "status": "FLASH_VERIFY_FULL_READBACK_IDENTITY_PASS",
+      "actual_exit": 0,
+      "record": "docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/result.json"
+    }
+  },
+  "original_files": 285,
+  "clock_note": "Host UTC/monotonic receipt ordering; central ticks compared only within telemetry. Last in-flight pair finished after ABORT; A checks ABORT on its next loop. No inferred synchronized device clocks or Wi-Fi timestamps."
+}

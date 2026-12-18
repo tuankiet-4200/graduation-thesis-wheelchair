@@ -1,0 +1,660 @@
+[
+  {
+    "session": "deploy_20261217_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/deploy_20261217_01/ABORT.json",
+        "sha256": "2a2ca49489e13cd7a0f1a5b1a1de2890edb8452e0e6f55b12085fdfb36fba6d0",
+        "verdict": {
+          "actor": "bridge"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/deploy_20261217_01/bridge/result.json",
+        "sha256": "671e7023414f0aeceb954deafabe17c1d6484220ba6001994e9aba8d6bf7af91",
+        "verdict": {
+          "status": "FAIL/INCOMPLETE"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/deploy_20261217_01/hand/result.json",
+        "sha256": "7ca2d3bd0119fcd23859b70603a3dbcb1f4aa7f14ec4f7f849a2e8c16d884723",
+        "verdict": {
+          "status": "FLASH_VERIFY_FULL_READBACK_IDENTITY_PASS"
+        }
+      }
+    ]
+  },
+  {
+    "session": "hand_eligibility_diag_20261218_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/result.json",
+        "sha256": "a5f9c09ea920d41cac841b3bbbc1c3717cc6919adb4e01390e42b2b32752c748",
+        "verdict": {
+          "status": "HAND_FLASH_FULL_IDENTITY_PASS"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/triple/ABORT.json",
+        "sha256": "0c6fcdd57218275c64494b071882b9f48f92ba84442d34852b7df6ff1eb19c51",
+        "verdict": {
+          "reason": "CampaignAbort: Final VM attestation missing",
+          "actor": "isolated"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/triple/capture/idle/ending.json",
+        "sha256": "cf4382850f8a41d020aa0f94627838bade0002d9ab774ba17c7fa73c477961df",
+        "verdict": {
+          "status": "INTENTIONAL_OPERATOR_CLOSURE"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/triple/console/ending.json",
+        "sha256": "34f1d74cb4e7aad2cbc4b83c96516b2e904e06b78c58573e04b64d3f9d363504",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/triple/launcher_exit.json",
+        "sha256": "81177919d3859e688738b825c6d6193b04c2d028609ef1a4017e283bce2e67ba",
+        "verdict": {
+          "ABORT": true
+        }
+      }
+    ]
+  },
+  {
+    "session": "hand_timing_20261218_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/deploy/hand/result.json",
+        "sha256": "91b946a834b7d1ee148c6d5ceb4656de5f0048e156b7b528aa063ceec2da98c2",
+        "verdict": {
+          "status": "HAND_FLASH_FULL_IDENTITY_PASS"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple/ABORT.json",
+        "sha256": "36a5528662567330c96250e9e1a1649ec79e3ccd1e3433ca21ef4a52a883d14e",
+        "verdict": {
+          "reason": "CampaignAbort: ACK matched; wait for7s post-ACK telemetry",
+          "actor": "isolated"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple/capture/idle/ending.json",
+        "sha256": "c6f34adfa5130466c8146230f3567fb63d8a3e7449e02ea34491198caa1b619c",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple/console/ending.json",
+        "sha256": "72b1ca11ef5b0520b479a8513cd2b1e111ff7b6e090455494cb382f480d8a87b",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple/launcher_exit.json",
+        "sha256": "d0c2b58a5bb203788cb4a4022155ee423231c96789eec5df20512755cc76e5cf",
+        "verdict": {
+          "ABORT": true
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_timing_20261218_01/triple/pc/udp_stop/exit.json",
+        "sha256": "83e97ec707b7135f8c142e59594ca1213e5761c3b6cd2e0e5480bd0c87383bb4",
+        "verdict": {
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "hand_to_voice_20261218_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_20261218_01/triple/ABORT.json",
+        "sha256": "de872f001ce5d20b982a11d90653cf7cf543bf1151ca6fe642a889ffff61cd48",
+        "verdict": {
+          "reason": "CampaignAbort: Connectivity STOP not confirmed",
+          "actor": "udp-stop"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_20261218_01/triple/capture/idle/ending.json",
+        "sha256": "7d2352bda52915c7f39c8942acfd2611285346d8ad784f2278cedcbb3fe1eb81",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_20261218_01/triple/console/ending.json",
+        "sha256": "d00a8f091fd9ee5711d01ccc8b8f63478e54cde0782172d8e72b2cfd46fe2515",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_20261218_01/triple/launcher_exit.json",
+        "sha256": "8d4b5b8f0e049a67a17301134d2c30dd2958c6fd4ce1b07e355f4b09c23d0d5b",
+        "verdict": {
+          "ABORT": true
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_20261218_01/triple/pc/udp_stop/exit.json",
+        "sha256": "dba6c91763169aafb1a79a3c94e8c2f3e9e812e1d626733aaeae2e6ec3cce7b4",
+        "verdict": {
+          "actual_exit": 2
+        }
+      }
+    ]
+  },
+  {
+    "session": "hand_to_voice_rf_only_20261218_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_rf_only_20261218_01/triple/ABORT.json",
+        "sha256": "a36992c68bda80fe5411053851618d2a16c020aec4b8ecff07c758d01296f86b",
+        "verdict": {
+          "reason": "CampaignAbort: Triple rejected: I (15237) hand_mode: CLICK REJECT t=14767 p=9 g=0 total=358 n=1 why=ELIGIBILITY_LOST\r",
+          "actor": "isolated"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_rf_only_20261218_01/triple/capture/idle/ending.json",
+        "sha256": "26b160fd70d7a8a4e56947941531e06c70bb8c01bb566cf356d4771d0dc3abe7",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_rf_only_20261218_01/triple/console/ending.json",
+        "sha256": "0bcda5a667bbf3bea452d0b7999de7b151cfef2a2ae039f155ae639b8df61e24",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_to_voice_rf_only_20261218_01/triple/launcher_exit.json",
+        "sha256": "224c37c19e2647a9133e2eb3e5a3d59c24a4faea5036d1685d18946fdd413eff",
+        "verdict": {
+          "ABORT": true
+        }
+      }
+    ]
+  },
+  {
+    "session": "held_source_vmoff_20261218_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_01/ABORT.json",
+        "sha256": "5fbd6fa92437b77407997804ddd2f080bb5f22f81ffa042eb2fa4f10f94e3bbe",
+        "verdict": {
+          "reason": "RuntimeError: Console corruption/reset after initial5s open transient window: hand/corrupt_bytes",
+          "actor": "B"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_01/console/ending.json",
+        "sha256": "db8079ab5f7aa5954f2851a9a23bb48342b2d547de8867e3dcabac399e5800b6",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_01/launcher_exit.json",
+        "sha256": "60c1066448ec705368fb847f5491c28a5c4d290bbdc9503134a93b4f2bbea7e4",
+        "verdict": {
+          "ABORT": true
+        }
+      }
+    ]
+  },
+  {
+    "session": "held_source_vmoff_20261218_02",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_02/ABORT.json",
+        "sha256": "4daa86f595d7085f0bba975e501c90f4bc37319821f71bff9e6fc1f687e7c057",
+        "verdict": {
+          "reason": "CampaignAbort: Need actual released/calibrated Neutral telemetry",
+          "actor": "independent/held"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_02/capture/idle/ending.json",
+        "sha256": "e43d9aa1c6ab4eaaf47ae81a6eedb02a9bcab479a9cc522590f5e0363f015549",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_02/console/ending.json",
+        "sha256": "34db360d2c32a256cd5fb1f1e6d8c75bf2f51390aa0a6d9bcd9bb4aa93ca254f",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_02/launcher_exit.json",
+        "sha256": "c99ff4009aa476f38256173e7c5b782fb22d3885d3ff0404f1d21260ab74082b",
+        "verdict": {
+          "ABORT": true
+        }
+      }
+    ]
+  },
+  {
+    "session": "held_source_vmoff_20261218_03",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_03/ABORT.json",
+        "sha256": "459dd18a06a05210d4160ffda18443ea2dd50e8577289d6a996b356537da127e",
+        "verdict": {
+          "reason": "CampaignAbort: Operator gate35s expired; no retry",
+          "actor": "independent/held"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_03/capture/idle/ending.json",
+        "sha256": "d90bd963b9af3420f2af2198cea1de646034a370ffd74ec9553372b070cdc8ff",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_03/console/ending.json",
+        "sha256": "c90c74228d88528dab5f6d88003c296fa40c7a6a021fec9821a9a729b3a962cd",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_03/launcher_exit.json",
+        "sha256": "e45977397ced5c28de47972148530011596ba88ffcf7cc92dd9cedd5915663b3",
+        "verdict": {
+          "ABORT": true
+        }
+      }
+    ]
+  },
+  {
+    "session": "held_source_vmoff_20261218_04",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_04/capture/idle/ending.json",
+        "sha256": "7c3005cfc0fd87f6623bf676181feb5d5dfa53ae481c526d6f72a0a5a31bb244",
+        "verdict": {
+          "status": "INTENTIONAL_OPERATOR_CLOSURE"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_04/console/ending.json",
+        "sha256": "1d00ca782988e7612bff3a62e6db18f5ff7621b26fe36201f4228172510b90d0",
+        "verdict": {
+          "planned": true
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_04/launcher_exit.json",
+        "sha256": "98f2f900d5303a9ede0f7ed44ec1fa12edf1d529824f4b59257525acc5cac3a6",
+        "verdict": {
+          "ABORT": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/held_source_vmoff_20261218_04/operator_finished.json",
+        "sha256": "b314d7bde0400ce6dfb9715e4a9013108b954dfe6f7cfe51f007f380f5e1e7f2",
+        "verdict": {
+          "VM": "NEVER CONNECTED"
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_remaining_20261218",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/ABORT.json",
+        "sha256": "a663addd77ab6fb1572c89637fb9d1fddf24881d2bc4f7b333ca1bf7c1193c3e",
+        "verdict": {
+          "reason": "Need exactly one actual Hand CONFIRMED result",
+          "actor": "C/idle"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/capture/idle/ending.json",
+        "sha256": "0e9ae56ca909f19fcadb230dbb36334db47ed9a9b0a378ec293abb25b6fdae5f",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/console/ending.json",
+        "sha256": "2caa619643c6acfad4b3e54fa2654226df84496ee89ca827aa0caa106e23e9a7",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/launcher_exit.json",
+        "sha256": "630c3e7cfd167d2efe97eaa8bd4a7d02d72ee1c591af3ca36da6cd43ddb70f31",
+        "verdict": {
+          "ABORT": true
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/pc/idle/exit.json",
+        "sha256": "efa65be09267622b5c534bb57be176cc837aa7ecddca52226b254bd1cf9367b3",
+        "verdict": {
+          "actual_exit": 2
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_remaining_20261218/triple/pc/udp_stop/exit.json",
+        "sha256": "e07779e9a4ed35ae15d93d47ca2f2259c176a943760d3b82c115909ead4940b2",
+        "verdict": {
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_01/ABORT.json",
+        "sha256": "0a1d289e1199ce44a8341353b76ff180bf6a5e41b4b972f1cc3647e9c6a4d5ed",
+        "verdict": {
+          "reason": "Explicit operator abort; VM remains physically disconnected",
+          "actor": "operator"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_01/capture/idle/ending.json",
+        "sha256": "2cf73c5c1895baea78db83ad5d1cf31c0aad11660a20872b3bb7152802456d9b",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_01/console/ending.json",
+        "sha256": "16ae057d78ca9e806f5b962f6dbdd0318c27d90353a8cdba4e770651978de7f2",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_02",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_02/ABORT.json",
+        "sha256": "28d34eef4a8e7121d99e810739aaec8c4c6191379237a7da7b12711ecd29641c",
+        "verdict": {
+          "reason": "CampaignAbort: UDP STOP required",
+          "actor": "pc-idle"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_02/capture/idle/ending.json",
+        "sha256": "cc9be26c2a64aebd12e27a199dd78b9bf9b275e47df046ebda79697311545b66",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_02/console/ending.json",
+        "sha256": "b4d4a612f676123ac0b938da6270169ee8c759d2099ef30bd6bd4752304e9f02",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_03",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_03/ABORT.json",
+        "sha256": "68a7a9c92eae998bdcfa28715b7224176ae4856cf475bbd3d40086b2a9e58e8e",
+        "verdict": {
+          "reason": "",
+          "actor": "B"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_03/console/ending.json",
+        "sha256": "c86ed189b4f3f6b3b930b294807cf9e508dbbacadf7fe54f0e5eda44246e5cfb",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_04",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_04/ABORT.json",
+        "sha256": "41ef3a20c92326dc5ed8b34bea3fb46029694a3d72503ccc3f041becf0493cc8",
+        "verdict": {
+          "reason": "KeyboardInterrupt: ",
+          "actor": "B"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_04/console/ending.json",
+        "sha256": "f22f98e32f21a2503b33d5fe12a4646b17d8aa82ebee329f4dc808ed2a47c444",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_05",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_05/ABORT.json",
+        "sha256": "e078261c77d1481e577d07f6826bf4965a632eef0539206804a6b8c5a38673f8",
+        "verdict": {
+          "reason": "C1 step=profile_powersave exit=1; see network/c1_console.log",
+          "actor": "C1/network"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_05/capture/idle/ending.json",
+        "sha256": "c719fe081f2cd8f58d77de1127cc7ded3b020b728812aca90a9c8ade5637f6ca",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_05/console/ending.json",
+        "sha256": "d0b543e398a98383402c0918ff53e2875078d405579e391a89d89a9227c53808",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261217_06",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06/ABORT.json",
+        "sha256": "282ff6791f71069a4c67dbba1b8a76c70f79c5e17ec884462977f1ecf2a3965c",
+        "verdict": {
+          "reason": "Need exactly one actual Hand CONFIRMED result",
+          "actor": "C/idle"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06/capture/idle/ending.json",
+        "sha256": "5bf03d5dd6d32c7e3bd0884c12033ff005075d60809f393f9e83df697de721f1",
+        "verdict": {
+          "status": "FAIL/INTERRUPTED"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06/console/ending.json",
+        "sha256": "154d66a3f8556755cf188f7739c1c09d07f6b0083ae64ef5f682dd8e346451f3",
+        "verdict": {
+          "planned": false
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06/pc/idle/exit.json",
+        "sha256": "03366d0209825fea25f852f1fb8e60766f3f1a12020737957502c4cafe2b7c8d",
+        "verdict": {
+          "actual_exit": 2
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06/pc/udp_stop/exit.json",
+        "sha256": "38ee6db3a4c7d004aa1f4c666a9dce0b24c9f1c8c7457bb9f213556a0ffeccf3",
+        "verdict": {
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "m10_rf5_vmoff_20261218_07",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261218_07/ABORT.json",
+        "sha256": "df8a0ec13f321d3ba0fc5fa312ca5c85a6461ecc4ccac9dd840fa9fc308b27c3",
+        "verdict": {
+          "reason": "CampaignAbort: Corrupted console RX before VOICE; no official retry",
+          "actor": "B"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261218_07/console/ending.json",
+        "sha256": "fcd5d131f635fd1a0c0c76cdca66fb341b6d83b680ec686393170ea745a4c084",
+        "verdict": {
+          "planned": false
+        }
+      }
+    ]
+  },
+  {
+    "session": "readback_bridge_fresh_rom_20261217_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/ABORT.json",
+        "sha256": "91c0ac13704a1515fcea1c5229225665af93ba0117018be5c1ecac240c30f8cd",
+        "verdict": {
+          "actor": "stm32"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/result.json",
+        "sha256": "d60fe8660a7318b8bd78b8d76f052be92bebeec5e83855e1da8452cee4c4aa9c",
+        "verdict": {
+          "status": "ALL_LIVE_BRIDGE_IDENTITY_PASS_APP_START_REQUESTED"
+        }
+      }
+    ]
+  },
+  {
+    "session": "readback_bridge_resume_20261217_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_resume_20261217_01/ABORT.json",
+        "sha256": "2628eda9a1ffd6dd2fdc8521c3c9dcb8330ed8b6a9ffd353b21bbf7dda8cfcb9",
+        "verdict": {
+          "actor": "readback"
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_resume_20261217_01/bridge/result.json",
+        "sha256": "ebeb70fbb4ab2dc439b6f275e92fb072724da21fa8242c51623174032a3b60dd",
+        "verdict": {
+          "status": "FAIL/INCOMPLETE"
+        }
+      }
+    ]
+  },
+  {
+    "session": "serial_rx_20261217_04",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/serial_rx_20261217_04/attempt_1/result.json",
+        "sha256": "f1bac065163e486653b1a486d26016b6799dd5bce566f58dcc232484a2e8bc6a",
+        "verdict": {
+          "status": "INCOMPLETE",
+          "actual_exit": 2
+        }
+      },
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/serial_rx_20261217_04/attempt_2/result.json",
+        "sha256": "efa6101507f1ab2448afac84d5bcb51f266ba36f18a5aabc9d71e98ed49f2bea",
+        "verdict": {
+          "status": "PASS",
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "serial_rx_20261217_05",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/serial_rx_20261217_05/attempt_1/result.json",
+        "sha256": "380079848e659b345649924d9e8d6601d56081d14bff211c6aa8913b52e902ee",
+        "verdict": {
+          "status": "PASS",
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "serial_rx_20261217_06",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/serial_rx_20261217_06/attempt_1/result.json",
+        "sha256": "52bebaa8cac920a06dd0e63802ef7ff64ebd52710a6b1d50fe3fc62c3eb92ecb",
+        "verdict": {
+          "status": "PASS",
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "serial_rx_20261218_07",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/serial_rx_20261218_07/attempt_1/result.json",
+        "sha256": "5a729ee24651f08216a94c6e99f84822f2aa6488c20db3163c04581edc1c28f6",
+        "verdict": {
+          "status": "PASS",
+          "actual_exit": 0
+        }
+      }
+    ]
+  },
+  {
+    "session": "stm32_serial_resume_20261217_01",
+    "records": [
+      {
+        "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/result.json",
+        "sha256": "de6d070477d71a5d0785bc3610783ffabbb01c5ea678c8b737c10cd08f2e468f",
+        "verdict": {
+          "status": "FLASH_VERIFY_FULL_READBACK_IDENTITY_PASS"
+        }
+      }
+    ]
+  }
+]

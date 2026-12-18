@@ -1,0 +1,48 @@
+{
+  "scope": "OFFLINE ONLY",
+  "actual_failure": {
+    "utc": "2026-12-17T16:34:47.105151+00:00",
+    "stage": "profile_powersave",
+    "actual_exit": 1,
+    "shell_line": 36
+  },
+  "original_ABORT": {
+    "utc": "2026-12-17T16:34:47.105478+00:00",
+    "actor": "C1/network",
+    "reason": "C1 step=profile_powersave exit=1; see network/c1_console.log"
+  },
+  "line36": "test \"$M10_C1_ACTUAL\" = 2",
+  "observed_profile": "disable",
+  "classification": "Confirmed host formatting mismatch: symbolic disable is the disabled enum2, but literal numeric test rejects it",
+  "actual_runtime_iw_check_executed": false,
+  "PC_UDP_or_microphone_started": false,
+  "session01_comparison": "Same literal numeric condition and ambiguous ERR->operator ABORT; no retained profile value/network receipt, so shared cause possible but not proved",
+  "installed_man_sha256": "70f99b9bc655bfe18480c4ac4b2fe0a39152da5ebabd21e3301d31bd7115e6b5",
+  "official_reference": "https://networkmanager.dev/docs/api/latest/settings-802-11-wireless.html",
+  "freshness_guard_s": 180,
+  "literal_condition_exits": {
+    "2": 0,
+    "disable": 1,
+    "2 (disable)": 1
+  },
+  "legacy_full_extract_and_test_exits": {
+    "2": 0,
+    "disable": 1,
+    "2 (disable)": 0
+  },
+  "sample_count": 40,
+  "raw_CLI_receipts": 121,
+  "all_raw_receipt_hashes_and_pair_decodes_PASS": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 0,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  }
+}

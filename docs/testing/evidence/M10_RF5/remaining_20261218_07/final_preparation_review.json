@@ -1,0 +1,80 @@
+{
+  "scope": "OFFLINE preparation audit only; no hardware execution",
+  "HEAD": "15e72f781694528d7d95ac03d8ff646de6bb00b1",
+  "historical_sessions_01_through_06_and_diagnostic06_hashes": "PASS",
+  "session06_files": 1002,
+  "diagnostic06_files": 10,
+  "actual_session_unconsumed": true,
+  "remaining_only": true,
+  "Voice_V3_pinned_files": 62,
+  "shell_syntax_PASS": 17,
+  "source_scripts_manifest_whisper_and_seven_retained_readbacks": "PASS",
+  "focused_tests": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "hardware_execution": false
+  },
+  "assembled_mock": [
+    {
+      "case": "normal",
+      "script": "terminal_p0_offline_plan.sh",
+      "exit": 0,
+      "log": "normal_terminal_p0_offline_plan.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c0_retained_preflight.sh",
+      "exit": 0,
+      "log": "normal_terminal_c0_retained_preflight.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c1_connect_stop.sh",
+      "exit": 0,
+      "log": "normal_terminal_c1_connect_stop.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c2_pc_idle.sh",
+      "exit": 0,
+      "log": "normal_terminal_c2_pc_idle.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c3_f01.sh",
+      "exit": 0,
+      "log": "normal_terminal_c3_f01.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c4_finish.sh",
+      "exit": 0,
+      "log": "normal_terminal_c4_finish.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "terminal_c5_home_review.sh",
+      "exit": 0,
+      "log": "normal_terminal_c5_home_review.sh.log"
+    },
+    {
+      "case": "normal",
+      "script": "offline_review.sh",
+      "exit": 0,
+      "log": "normal_offline_review.sh.log"
+    }
+  ],
+  "remaining_mock_gates": [
+    "triple_hand",
+    "setup_held",
+    "held_ready",
+    "held_checked",
+    "triple_voice",
+    "resumed"
+  ],
+  "firmware_and_V3_unchanged": true,
+  "original_failed_mock_preserved": true,
+  "index_empty": true,
+  "commit_push_build_hardware_execution": false
+}

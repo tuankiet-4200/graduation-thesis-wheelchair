@@ -1,0 +1,294 @@
+{
+  "classification": "ORIGINAL ABORT retained; held-source NOT EXERCISED",
+  "ABORT": {
+    "utc": "2026-12-18T07:44:31.434514+00:00",
+    "actor": "B",
+    "reason": "RuntimeError: Console corruption/reset after initial5s open transient window: hand/corrupt_bytes"
+  },
+  "raw_chunk_reconstruction_PASS": true,
+  "roles": {
+    "hand": {
+      "bytes": 16208,
+      "bad_bytes": 10395,
+      "distinct_byte_values": [
+        0,
+        12,
+        112,
+        124,
+        128,
+        140,
+        240,
+        252
+      ],
+      "bad_chunk_times_s": [
+        0.0,
+        0.021565,
+        0.042744,
+        0.063426,
+        0.084329,
+        0.105115,
+        0.146371,
+        0.167132,
+        0.353511,
+        0.416133,
+        0.437182,
+        0.458008,
+        0.478833,
+        0.499927,
+        0.520863,
+        0.541747,
+        0.583627,
+        0.604581,
+        0.625337,
+        0.646073,
+        0.667064,
+        0.750359,
+        0.771288,
+        0.875151,
+        0.999641,
+        1.021014,
+        1.375263,
+        1.500471,
+        1.87499,
+        2.000093,
+        2.187257,
+        2.20798,
+        2.374924,
+        2.688629,
+        2.709621,
+        2.876441,
+        3.188796,
+        3.20949,
+        3.375299,
+        3.687574,
+        3.708318,
+        3.875305,
+        4.205333,
+        4.370965,
+        4.704825,
+        4.871841,
+        5.187951
+      ],
+      "common_bytes": [
+        [
+          112,
+          4129
+        ],
+        [
+          12,
+          3584
+        ],
+        [
+          140,
+          2503
+        ],
+        [
+          124,
+          1684
+        ],
+        [
+          240,
+          1275
+        ],
+        [
+          0,
+          1150
+        ],
+        [
+          252,
+          1139
+        ],
+        [
+          128,
+          744
+        ]
+      ],
+      "identical_full_chunks": 2
+    },
+    "bridge": {
+      "bytes": 15951,
+      "bad_bytes": 9266,
+      "distinct_byte_values": [
+        0,
+        12,
+        112,
+        124,
+        128,
+        140,
+        240,
+        252
+      ],
+      "bad_chunk_times_s": [
+        0.0,
+        0.021565,
+        0.042744,
+        0.063426,
+        0.084329,
+        0.105115,
+        0.146371,
+        0.167132,
+        0.353511,
+        0.416133,
+        0.437182,
+        0.458008,
+        0.478833,
+        0.499927,
+        0.520863,
+        0.541747,
+        0.562529,
+        0.583627,
+        0.604581,
+        0.625337,
+        0.708646,
+        0.729336,
+        0.750359,
+        0.771288,
+        0.792098
+      ],
+      "common_bytes": [
+        [
+          112,
+          5101
+        ],
+        [
+          140,
+          2260
+        ],
+        [
+          12,
+          2153
+        ],
+        [
+          124,
+          1584
+        ],
+        [
+          240,
+          1508
+        ],
+        [
+          0,
+          1167
+        ],
+        [
+          128,
+          1105
+        ],
+        [
+          252,
+          1073
+        ]
+      ],
+      "identical_full_chunks": 0
+    }
+  },
+  "settings": {
+    "bridge": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268572850,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    },
+    "hand": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268572850,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    }
+  },
+  "usb": {
+    "utc": "2026-12-18T07:44:25.681363+00:00",
+    "ports": {
+      "bridge": "/dev/ttyUSB1",
+      "hand": "/dev/ttyUSB0"
+    }
+  },
+  "launcher_exit": {
+    "utc": "2026-12-18T07:44:31.472750+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "console",
+        "actual_exit": 1
+      }
+    ]
+  },
+  "VOICE_TX": false,
+  "actual_mode_ACK": false,
+  "STM32_capture_started": false,
+  "gesture_phase_started": false,
+  "original_review_label": "triple",
+  "correct_scope": "held-source",
+  "supported": "Both receive streams are non-text, not merely terminal rendering. Finite queued repeats and continuing bad acquisition cannot be distinguished uniquely. No readable boot/reset/calibration records in the failed raw streams.",
+  "not_established": [
+    "actual electrical baud or driver register state",
+    "physical reset cause/count",
+    "unique firmware, cable or USB-UART fault",
+    "whether every byte was acquired live versus queued at open"
+  ],
+  "comparison": "Same open_console source/policy as successful diagnostic session. Success includes readable boot/calibration/ACK. Initial repeated boot fragments are not proof of multiple new physical resets."
+}

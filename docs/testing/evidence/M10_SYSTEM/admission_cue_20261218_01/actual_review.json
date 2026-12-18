@@ -1,0 +1,166 @@
+{
+  "scope": "Held-source02 ABORT before completed admission; no held-source test PASS",
+  "ACK": {
+    "utc": "2026-12-18T07:56:19.760046+00:00",
+    "monotonic_s": 1580.773846139,
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "08a5b35c6e02c396"
+  },
+  "CLICK_PRESS": {
+    "utc": "2026-12-18T07:56:25.217130+00:00",
+    "monotonic_s": 1586.230895433,
+    "role": "hand",
+    "line": "I (11028) hand_mode: CLICK PRESS t=10558 p=20 g=0 total=20 n=0 why=OK\r"
+  },
+  "ACK_to_CLICK_s": 5.457049293999944,
+  "samples": 16,
+  "central_span_ms": 4882,
+  "final_hand_records": [
+    {
+      "utc": "2026-12-18T07:56:24.383372+00:00",
+      "monotonic_s": 1585.397399387,
+      "line": "I (10176) gesture: CONTROL_INPUT pitch_rel=-0.2 roll_rel=0.1 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=5.0 refR=-1.8 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.71 rms=0.37 meanG=1.52 excursion=1.52 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+    },
+    {
+      "utc": "2026-12-18T07:56:24.883884+00:00",
+      "monotonic_s": 1585.897881265,
+      "line": "I (10676) gesture: CONTROL_INPUT pitch_rel=-0.3 roll_rel=0.2 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=5.0 refR=-1.8 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.71 rms=0.37 meanG=1.52 excursion=1.52 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+    },
+    {
+      "utc": "2026-12-18T07:56:25.383099+00:00",
+      "monotonic_s": 1586.397101756,
+      "line": "I (11176) gesture: CONTROL_INPUT pitch_rel=-1.9 roll_rel=-0.6 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=5.0 refR=-1.8 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.71 rms=0.37 meanG=1.52 excursion=1.52 btn[ok/raw/db/why/q/intent/age]=1/0/2/6/0/1/1\r"
+    }
+  ],
+  "ABORT": {
+    "utc": "2026-12-18T07:56:25.399716+00:00",
+    "actor": "independent/held",
+    "reason": "CampaignAbort: Need actual released/calibrated Neutral telemetry"
+  },
+  "operator_prompt_gate_entered": false,
+  "initial_admission_receipt": false,
+  "held_before_receipt": false,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "console_connection": {
+    "bridge": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268572850,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true,
+      "connection_setup": {
+        "policy": "single_open_explicit_baud_edge_v1",
+        "role": "bridge",
+        "opened_monotonic_s": 1575.187707936,
+        "baud_transition_monotonic_s": 1575.189454592,
+        "target_ready_monotonic_s": 1575.189719187,
+        "baud_sequence": [
+          57600,
+          115200
+        ],
+        "serial_opens": 1,
+        "flush_calls": 0,
+        "UART_TX_bytes": 0,
+        "DTR_requested": false,
+        "RTS_requested": false
+      }
+    },
+    "hand": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268572850,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true,
+      "connection_setup": {
+        "policy": "single_open_explicit_baud_edge_v1",
+        "role": "hand",
+        "opened_monotonic_s": 1575.189773881,
+        "baud_transition_monotonic_s": 1575.191143161,
+        "target_ready_monotonic_s": 1575.191684227,
+        "baud_sequence": [
+          57600,
+          115200
+        ],
+        "serial_opens": 1,
+        "flush_calls": 0,
+        "UART_TX_bytes": 0,
+        "DTR_requested": false,
+        "RTS_requested": false
+      }
+    }
+  },
+  "interpretation": "Actual press was logged after initial VOICE ACK but before the required7s settled released/Neutral gate could complete. No operator held-test prompt was reached. Existing guard correctly rejected the held pin. Ambiguous READY wording can explain early operation, but the operator mental interpretation is not proven by telemetry."
+}

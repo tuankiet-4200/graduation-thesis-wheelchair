@@ -1,0 +1,27 @@
+{
+  "classification": "SCOPED HARDWARE FUNCTIONAL PASS; WHOLE CAMPAIGN REMAINS ABORT",
+  "session": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/m10_rf5_vmoff_20261217_06",
+  "inventory_sha256": "38868d1c6e544ffb694da911aac3ee866142cb3e20cbbc8ac1d8966ece3b525d",
+  "review_sha256": "b5835edaa925ef712c656e4640b7b6838c97648b886fa64b02cd24cc98f124d7",
+  "accepted_cases": {
+    "connectivity_stop": "SCOPED_PASS",
+    "microphone_ready": "SCOPED_PASS",
+    "forward_pending_pause": "SCOPED_PASS",
+    "single_no_mode": "SCOPED_PASS",
+    "double_no_mode": "SCOPED_PASS",
+    "hold_no_mode": "SCOPED_PASS"
+  },
+  "limitations": [
+    "One earlier Forward transcript was safely discarded stale before the fresh pending; no general recognition reliability inference.",
+    "Long-hold negative mode gate passed. FAST_MOTION also occurred in that interval; STOP increment is not independent release-only causality proof.",
+    "Cleanup STOP reason Ctrl+C/EOF occurred after the supervisor latch, distinct from successful pending pause STOP.",
+    "No held-source, VOICE-return/resume or F-01 phase completion; no C4 ending fabricated."
+  ],
+  "remaining": [
+    "Triple Click HAND",
+    "held-deadman source transition",
+    "Triple Click VOICE and persistent-runtime resume/no restart",
+    "F-01 restricted/valid K0 recovery and fresh authorization"
+  ],
+  "no_source_changes_or_motor_acceptance": true
+}

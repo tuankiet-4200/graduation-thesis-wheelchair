@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-17T08:59:53.275522+00:00",
+  "scope": "OFFLINE RECOVERY PREPARATION ONLY",
+  "HEAD": "15e72f781694528d7d95ac03d8ff646de6bb00b1",
+  "original_file_inventory_count": 343,
+  "original_attempt_unchanged": true,
+  "original_Bridge_status": "FAIL/INCOMPLETE",
+  "original_Bridge_actual_exit": 1,
+  "original_ABORT_sha256": "2a2ca49489e13cd7a0f1a5b1a1de2890edb8452e0e6f55b12085fdfb36fba6d0",
+  "Hand": "RETAINED ACTUAL PASS; no new access",
+  "STM32": "NOT EXECUTED",
+  "retained_verified_chunks": 110,
+  "retained_verified_bytes": 446848,
+  "missing_requests": 387,
+  "missing_bytes": 395936,
+  "readback_only": {
+    "reset": false,
+    "stub_upload": false,
+    "write": false,
+    "erase": false,
+    "no_automatic_retry": true
+  },
+  "separate_after_identity": [
+    "explicit Bridge app-start",
+    "one remaining STM32 deployment",
+    "C0 provenance handoff",
+    "unchanged VM-OFF A/B/C"
+  ],
+  "tests": {
+    "scope": "OFFLINE ONLY: actual retained evidence audit +exact shell recovery/start/STM32/C0 mocked, no hardware",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "helper_sha256": "473ffdc6fd012e055776f6358582452a788acabd7b21c6ca0fe417e8abc392f5",
+    "original_evidence_modified": false,
+    "hardware_execution": false
+  },
+  "actual_recovery_unexecuted": true,
+  "VMoff_session_unexecuted": true,
+  "firmware_and_V3_unchanged": true,
+  "RF4_retained": true,
+  "no_build_or_push": true,
+  "script_hashes": {
+    "terminal_r1_readback.sh": "5693dfd859df4a72856abe0f94f3d1e8ea868e95c7c3a8fe99ed1e4ac9ea9019",
+    "terminal_r2_start_bridge.sh": "2659a48a01258b0b57e5efe2dd9b5da999bed8c3762b7302ffa4c5d2e50c5f39",
+    "terminal_r3_stm32.sh": "0a471423d8d4835ec896b1c939ef101941e36ada5f4eeb51b68efc9340d546b9",
+    "terminal_c0_recovered_identity.sh": "92132f5815a3e3fd7d87a43146b872f42649fd2168bb6b47083f2669b05008c8",
+    "terminal_r0_plan.sh": "0d940c88aa60c2cac6f915c2ba243fb9f8dd0b304a748cd3324485ce5ca86f83"
+  }
+}

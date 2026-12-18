@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-17T09:06:28.156803+00:00",
+  "first_failure": {
+    "utc": "2026-12-17T08:47:41.102631+00:00",
+    "actor": "bridge",
+    "error": "FatalError: Packet content transfer stopped (received 3969 bytes)"
+  },
+  "first_actual_exit": 1,
+  "second_failure": {
+    "utc": "2026-12-17T09:04:07.993178+00:00",
+    "actor": "readback",
+    "error": "FatalError: Failed to connect to ESP32: Invalid head of packet (0x77): Possible serial noise or corruption.\nFor troubleshooting steps visit: https://docs.espressif.com/projects/esptool/en/latest/troubleshooting.html"
+  },
+  "second_actual_exit": 1,
+  "second_new_flash_reads": 0,
+  "second_live_MAC_verified": false,
+  "both_failed_attempts_preserved": true,
+  "Hand": "Retained full identity PASS",
+  "STM32": "NOT EXECUTED",
+  "proposed": "Fresh ROM connection +new RAM stub +three whole-image read_flash operations +byte/SHA checks; app reset only after full identity PASS",
+  "root_cause": "Stale existing-stub connection no longer usable; physical serial origin not established",
+  "source_files": 470
+}

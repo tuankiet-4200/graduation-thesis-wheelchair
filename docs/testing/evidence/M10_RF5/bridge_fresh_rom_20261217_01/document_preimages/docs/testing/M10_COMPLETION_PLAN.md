@@ -1,0 +1,163 @@
+**Current17December RF5 deployment gate:** Hand actual identity PASS; Bridge
+programming/MD5 complete but full readback INCOMPLETE with original ABORT; STM32
+not deployed. [One read-only recovery](M10_RF5_BRIDGE_READBACK_RECOVERY.md) is
+prepared/mocked, not executed. Resolve full Bridge identity first; then gated
+remaining STM32 deployment and the already approved VM-OFF session. No reflash,
+new build, Hand/direction repeat, sensor activation or watchdog implementation
+is justified by this transport-read failure. Older preparation states below are
+historical where superseded.
+
+# M10 completion plan —17December2026
+
+Current build/checkpoint update: [RF5 build closeout](M10_RF5_BUILD_CLOSEOUT.md)
+and [prepared operator runbook](M10_RF5_VM_OFF_OPERATOR_RUNBOOK.md) supersede older
+unbuilt/uncommitted/recipe-pending statements below. Current runtime HEAD15e72f78
+contains dedicated Triple Click6a2ac153 + minimal Hand proof fix; F-01 eee3941d
+remains separate. All3 apps built, no deployment/hardware execution.
+
+
+M10.1 tooling commit58669631916e8823651fe96f563121804d02f39d is retained. M10.3
+checkpoint **bdb5903bc855f8f55eade0d1c29a154e88c2d406** is SOFTWARE-VERIFIED /
+PENDING PHYSICAL SENSOR VERIFICATION. Both modules unavailable; physical obstacle
+work/build/deployment is DEFERRED without blocking independent M10 progress.
+
+Retained deployed-source host tests reproduce **F-01 Voice hard-fault recovery
+deadlock**; the subsequently approved seven-file correction is now implemented
+and host-verified, checkpointed as eee3941dc2a6054b10a1feced100c3376dcbcc0c, unbuilt/undeployed. See [system matrix](M10_SYSTEM_VERIFICATION_MATRIX.md),
+[correction proposal](M10_VOICE_FAULT_RECOVERY_PROPOSAL.md) and
+[operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md). F-01 source/tests/docs are independently committed; approved Triple Click changes
+remain uncommitted for review. No Voice runtime change, target build, hardware,
+flash/reset or push. VM stays physically disconnected.
+
+M9.2 secured unloaded Forward, Backward, Left, Right and active spoken STOP scopes
+remain accepted as documented. Raw ABORT/FAIL, incomplete endings and reliability/
+recognition/startup limitations remain. No direction acceptance is repeated for
+cleaner historical results. Every physical step still needs separate approval.
+
+## Mandatory completion work, in order
+
+| Priority | Current state | Smallest remaining work / gate |
+|---|---|---|
+| P0 — Voice fault recovery F-01 | Retained deployed-source reproductions remain. Approved seven-file software correction now passes36 transition/recovery executions,2 proof groups, existing core/platform regressions and SDK syntax; no target build/deployment. | Retain F-01 eee3941d, Triple Click6a2ac153 and Hand proof fix15e72f78. Three apps are now built; review actual artifacts/configuration before separate synchronized deployment/execution approval, explicitly obstacle-disabled. [Consolidated VM-OFF plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) has zero-START idle/button/pending phase plus separately declared single-START Monitor recovery/K0/no-restart phase. Fault remains through recovery HAND selection; no relaxed K0 or movement guard. Gate powered system-fault progression on actual deployed correction evidence. |
+| P0 — fault model / trustworthy tooling | M10.1 committed58669631; strict event and recorder provenance rules retained. IWDG/WWDG not configured; loop/freshness watchdogs do not cover a stopped CPU. | Use/hash-pin corrected helpers in new phase-aware campaign preparation and mock complete A/B/C before execution. Follow [watchdog disposition](M10_WATCHDOG_DISPOSITION.md): independent CPU-hang implementation is absent; minimally implement/validate watchdog +safe reset under separate scope or formally narrow the thesis fault model; no invented autonomous-watchdog acceptance or unapproved freeze/reset test. |
+| P1 — HAND/VOICE arbitration |24 new native acceptance executions +5 PC cases PASS; no arbitration redesign beyond the separate recovery proposal justified. | [Current matrix](M10_SYSTEM_VERIFICATION_MATRIX.md): coordinated nonmoving VM-OFF mode ACK/pending/no-replay first, zero START; then only missing active transitions/held old source/cross-source STOP under separate approval. Active MODE refusal still revokes and needs a new settled request. /pause remains necessary for idle pending mode coordination. |
+| P1 — communication and controlled faults | RF4 conditional source-loss contract and existing host regressions retained; feedback-silence root cause/radio reliability unresolved.8 new tests characterize F-01, not recovery acceptance. | Review only missing current active RF/UDP/UART loss, restored-source no-auto-resume and current owner recovery. [Consolidated operator plan](M10_SYSTEM_REMAINING_HARDWARE_RUNBOOK.md) has7 proposed active START stimuli, not approved now. Keep all runtime limits and distinguish first cause from timer/Monitor/proof expiry/cleanup. Do not repeat generic baselines or direction acceptance. |
+| P2 — obstacle physical verification — DEFERRED | SOFTWARE-VERIFIED checkpoint bdb5903bc855f8f55eade0d1c29a154e88c2d406. Both physical modules unavailable. Directional and explicitly selected DEMO_DEGRADED implementation preserved. | Resume actual wiring/rails/pull-ups/XSHUT/mounting, live acquisition/quality/cadence, configuration and physical obstacle STOP when components return, with separate build/deployment/hardware approval. No deployed obstacle protection or R-07 hardware acceptance. This dependency does not block independent M10 work. |
+| P3 — power/mechanics and physical measurements | Bench F/B/L/R/spoken STOP accepted within unloaded scope; no ground90° or full stopping/reliability guarantee. | Complete fuse/DC wiring/rails/current/sag/cutoff, wheels/caster/frame/strain relief and standalone-power readiness. Prepare external reference measurements of ground distance/angle/speed/stop/latency/wireless range under separately approved no-rider conditions. A controlled clear-course measurement can be reviewed independently of unavailable obstacle components; never imply obstacle protection. |
+| P4 — evaluation/report/release | Historical PASS/FAIL/ABORT and raw status preserved; source/deployment identities pinned. English/continuous F-B/90° odometry/two drive encoders retained. | Declare acceptance criteria and denominators before held-out recognition/latency/accuracy/reliability collection; no tuning on evaluation set. Complete requirement-by-requirement matrix, scope differences, schematics/BOM/operator/evidence archive restore and final scoped release checkpoint. No main merge/push or release acceptance yet. |
+
+Current substantive offline work includes the M10.3 checkpoint, completed retained
+transition matrix and independently checkpointed F-01 software correction/tests.
+[Triple Click](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md) is now an approved implemented
+optional mode-selection candidate, host-verified and uncommitted; target and physical
+verification remain separate. It is not a dependency of mandatory fault-model closure. Hardware remains gated;
+VM stays disconnected. No sensor availability wait is imposed on source/fault,
+power/mechanical preparation or documentation progress. Old roadmap notes retain
+their dates and are superseded by this table.
+
+## Thesis scope decisions that must stay explicit
+
+The repository retains the original requirements mapping in
+[REVIEW_CHANGELOG R-01..R-11](REVIEW_CHANGELOG.md#requirements-traceability)
+and [current design comparison](REVIEW_CHANGELOG.md#current-design-traceability).
+This plan uses that retained mapping; it does not claim to have reopened the
+external original assignment sheet.
+
+- R-02: model/no rider and specified wireless range require measured system
+  evidence, not a desk-distance or functional motor observation.
+- R-03/R-04: original Vietnamese/small-model/UI and six distance commands differ
+  from current English/tiny.en/continuous Forward-Backward/default90° design.
+  User reaffirmed the current project scope on17December: retain English,
+  continuous Forward/Backward under existing limits and90-degree odometry turns.
+  Document the original-assignment differences and any formal adviser disposition;
+  do not label the old requirements met or add removed language/mission features.
+  Confirm the required progress display/logging and held-out/out-of-grammar
+  evaluation deliverables for that agreed scope.
+- R-05/R-06: wheel encoder/PI/odometry evidence is scoped; independent measuring
+  wheel/AS5600 and independent slip-discrepancy detection were superseded by the
+  current design. Do not reintroduce them or claim equivalent independent sensing
+  without an explicit scope decision. User reaffirmed two drive-wheel encoders
+  without an independent measuring wheel; keep that decision. Ground measurement
+  uses an outside reference.
+- R-07..R-10: front/rear obstacles, source arbitration, STOP/fault recovery,
+  externally measured latency/accuracy and controlled validation remain mandatory
+  where retained in the agreed thesis scope. No quantitative reliability or
+  stopping guarantee follows from a single successful trial.
+- R-11: preserve all failed and successful evidence and deliver reproducible
+  source/configuration/operator documentation. A Git clone needs the matching
+  local payload archives; it is not an independent backup by itself.
+
+## Optional optimization — outside the mandatory path
+
+Further Triple Click/automatic-PC-sync usability changes, VAD/model/gain
+tuning, broad ASR benchmarks, new recognition engine, more responsive
+UI, PI/speed matching, faster transport, architecture redesign, repeated positive
+direction demos and cosmetic evidence cleanup are optional. None is justified
+solely to improve historical campaign verdicts. Optimize only after a documented
+requirement or measured defect makes it necessary and a separate scope is approved.
+Required recognition evaluation is measurement, not permission to tune on the
+held-out set. Keep raw failures and the frozen V1/V2/V3/RF4 checkpoints.
+
+References: [accepted Voice scope](M9_2_VOICE_INTEGRATION_SUMMARY.md),
+[HAND RF4 limitations](B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md),
+[M8 software-first closeout](M8_SOFTWARE_FIRST_CLOSEOUT.md),
+[current power record](../hardware/POWER_PROTECTION_STATUS.md),
+[M10 roadmap](../architecture/IMPLEMENTATION_ROADMAP.md#m10--system-validation),
+[current validation plan](INTEGRATION_TEST_PLAN.md#current-validation-plan).
+
+
+## Deferred M10.3 completion gates — when components return
+
+The host-tested software candidate is checkpointed locally as bdb5903b. Both
+physical modules are unavailable; the following sensor-dependent sequence is
+DEFERRED and is not a prerequisite to independent system/power/mechanical work.
+Proceed in one sequence: actual module/board inspection → reviewed physical config
+and source → separately approved target build/deployment → one bounded VM-OFF
+sensor/central session → evidence review → separately approved missing obstacle
+stopping/ground measurements. Default strict mode remains fail-closed; explicitly
+selected DEMO_DEGRADED has the approved per-sensor warning/restriction behavior.
+No acquisition or mock test establishes electrical compatibility, physical stopping
+or pivot-side protection. New driver native tests do not close P1 system arbitration,
+communication/fault reliability, P3 power/mechanics/ground or P4 final evidence.
+Retain English, continuous bounded F/B,90° odometry and two drive-wheel encoders.
+
+## Approved Triple Click candidate — pending source review/build/deployment
+
+[Closeout](M10_TRIPLE_CLICK_SOFTWARE_CLOSEOUT.md) records44 unit groups/242 checks
+normal/sanitized,62 actual fake-IO app-loop executions,32 transport/platform native
+executions, RF4 lease,5 PC,30 tooling and3 plan-only mock tests PASS. Implementation
+is checkpointed6a2ac153 plus Hand fix15e72f78; F-01 eee3941d remains independently recoverable. Hand/Bridge/STM32 builds PASS; no deployment.
+Actual hardware click usability/RF5 pairing/mode/F-01 recovery must follow reviewed
+candidate configuration and separate approvals; never label RF4 as RF5 deployed.
+The [consolidated plan](M10_TRIPLE_CLICK_VM_OFF_PLAN.md) keeps obstacles explicitly
+out, uses corrected M10.1 helpers and retains all safety/deadline constraints.
+Actual artifact-pinned A/B/C scripts and complete hardware-mocked shell sequence are now prepared in the RF5 runbook; their real session is unexecuted. Deployment identity readbacks/execution approval remain gates.
+Voice V3 is unchanged; /pause/actual ACK//resume remains required. Automatic idle
+PC notification/audio invalidation is a separate optional feature, not a reason
+to retune VAD or transport. R-09 CPU-hang/IWDG scope disposition is mandatory for
+whole-system fault acceptance, distinct from optional tuning. No hardware access,
+commit of Triple Click, push or powered campaign authorized by this completion.
+
+## Current shortest mandatory path after the RF5 build
+
+1. Review [exact candidate/rollback identities](M10_RF5_BUILD_CLOSEOUT.md). Separately
+   approve synchronized deployment, then the prepared two-phase VM-OFF session.
+   Keep VM disconnected; no duplicate direction acceptance or redundant identity
+   read. Corrected Hand proof fix is part of the eligible candidate.
+2. Resolve P0 independent CPU-hang/reset-safe-off gap using the narrowly scoped
+   [disposition](M10_WATCHDOG_DISPOSITION.md), not transport/VAD tuning. No full
+   R-09/watchdog acceptance while this remains an implementation gap.
+3. After reviewed VM-OFF evidence and physical readiness, separately approve only
+   missing active HAND/VOICE arbitration/cross-source STOP/communication-loss and
+   restoration cases (the retained7 planned START stimuli), preserving all existing
+   protections and first-cause attribution.
+4. Continue power/mechanics/standalone readiness, then no-rider controlled ground
+   reference distance/angle/speed/STOP/latency/range measurements. Unloaded wheel
+   directions do not establish ground90° accuracy or system reliability.
+5. Physical obstacle modules/wiring/acquisition/obstacle STOP are DEFERRED, not
+   closed or implicitly degraded. Resume only when components and separate approval
+   exist. Their absence does not block the independent work above.
+6. Finish held-out recognition/out-of-grammar/latency evaluation, requirements/scope
+   differences, schematic/BOM, evidence restore/report and scoped release checkpoint.
+   Keep English, bounded continuous F/B,90° odometry and two drive encoders. No
+   optional VAD/PI/transport/UI optimization or cleaner historical-campaign rerun.

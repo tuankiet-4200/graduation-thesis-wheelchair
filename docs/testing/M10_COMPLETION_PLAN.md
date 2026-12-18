@@ -1,3 +1,82 @@
+**Current18December — Held-source04 SCOPED HARDWARE PASS; no repeat.**
+167 raw snapshot/companion pairs/502 CLI receipts verified. Explicit ENTER precedes
+actual HAND ACK/new epoch; held gate7159ms and release tail7171ms,0START/output.
+Capture INTENTIONAL_OPERATOR_CLOSURE, both exits0, final VM OFF receipt, ABORT null.
+resync+1 on released Hand proof clears prior comm_hold; no new soft/hard/UART/parser/
+overflow. Earlier ABORTs retained. [Closeout](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md).
+Tooling3fa9673c retains automatic physical proofs +explicit mode/START/K0 authorization,
+readable prompts/full raw and concise file-backed outcomes.24 host tests PASS; exact
+simplified F-01 mock PASS. F-01 remains HARDWARE PENDING, with same diagnostic Hand /
+RF5 Bridge /STM32F-01 OBSTACLE0/V3. No firmware/build/flash/reset/readback/hardware IO.
+Repository checkpoint uses existing retention policy:16962-file archive full restore/
+SHA/mode PASS,75 historical payloads intact, selective Git/source visibility changes
+only. [Retention/audit](M10_HELD_CHECKPOINT_RETENTION.md). No push/main merge.
+Active arbitration/cross-sourceSTOP/loss-recovery, IWDG, sensors and ground scopes remain.
+
+**Current18December — held-source03 ABORT retained; physical gates now automatic.**
+133 raw snapshot/companion pairs/400 CLI verified:0START/generation/output; transport
+counters flat. Full7s admission and40 valid local FORWARD observations are evidenced,
+but no HAND request/ACK: intended mode-transition scope remains incomplete.35s typed
+HELD gate expired despite valid physical input; partial keystrokes are not retained.
+Intentional tilt cancels Neutral click eligibility; no Triple firmware defect claimed.
+HELD/RELEASED typing removed: existing actual button/gesture predicates use the prior
+35s action budget. Each mode request requires explicit fresh ENTER authorization;
+K0 remains physical/manual with explicit ENTER confirmation; START/ARM/VM attestations
+remain manual. Routine display quiet during prompts; full raw/logging/health unchanged.
+Fresh held_source_vmoff_20261218_04 and f01_recovery_vmoff_20261218_04; old03 ABORT/
+unused pins intact.9 focused UI/admission tests and both assembled flows +missing
+physical proof abort PASS. [Review](M10_AUTOMATIC_PHYSICAL_GATE_REVIEW.md),
+[commands](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md). Same firmware,
+serial initialization, safety deadlines and V3; VM disconnected. No firmware/build/
+flash/reset/readback/hardware execution/commit/push or repeated Triple/directions.
+
+**Current18December — held-source02 early-press ABORT preserved; admission cues corrected.**
+Readable startup/calibration and VOICE ACK passed. CLICK PRESS arrived5.457s afterACK,
+while16 samples spanned4882ms: no full7s admission, no HELD prompt or START. Guard
+correctly rejected raw0/debounced2; operator interpretation of READY remains inferred.
+Mode ACK now explicitly says ADMISSION NOT COMPLETE/KEEP RELEASED+NEUTRAL; only the
+completed7s gate prints ADMISSION PASS — NOW PRESS AND HOLD DEADMAN, TILT FORWARD.
+F-01 keeps released/Neutral through text-fault admission and gives a later recovery
+press cue. Serial57600→115200 procedure, guards, deadlines, firmware/V3 unchanged.
+Fresh independent held_source_vmoff_20261218_03 and f01_recovery_vmoff_20261218_03;
+old ABORT/unused session02 pins retained. [Review](M10_HELD_ADMISSION_CUE_REVIEW.md),
+[commands](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md). Hardware scopes
+remain pending; no Triple/direction repeat, build, flash, reset, readback, hardware IO,
+commit or push. VM stays physically disconnected.
+
+**Current18December — held-source01 startup ABORT retained; shared connection candidate prepared.**
+Raw H16208/B15951 bytes are non-text; valid115200/8N1/exclusive settings do not prove
+wire baud. No readable reset/calibration, VOICE TX/ACK, STM32 capture or held gesture.
+Unique physical/driver cause remains unresolved; not a demonstrated firmware fault.
+Shared open_console now requests one57600→115200 baud edge on the same descriptor,
+records configuration steps, no flush/reopen; initial5s/clean5s/max30s and all later
+corruption/reset/calibration/ACK/freshness/output guards unchanged. Software mock
+PASS is not a claim of physical repair. Corrected new review labels held/f01;
+original erroneous triple label and all ABORT/unused old pins remain untouched.
+Fresh held_source_vmoff_20261218_02 and f01_recovery_vmoff_20261218_02 use the same
+connection correction/current seven readbacks.5 focused connection tests +15
+freshness/settling tests and both assembled normal flows +exact bad-byte abort PASS.
+[Cause/candidate review](M10_SHARED_CONSOLE_CONNECTION_REVIEW.md),
+[session02 commands](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md).
+RF5/F-01/V3/Triple/direction acceptances unchanged; VM stays disconnected. No build,
+firmware edit, reset, flash, new readback, hardware execution, commit or push.
+
+**Current18December — held-source and F-01 independent operator preparation READY; hardware pending.**
+Continue local develop9d6f1aaa; no new commit/push or firmware/runtime/build/hardware action.
+Two fresh one-terminal scopes: held_source_vmoff_20261218_01 (0START, no UDP/mic/Triple)
+and f01_recovery_vmoff_20261218_01 (exactly1 manual logical START, Monitor fault,
+restricted HAND/K0, fresh release proof, ARM-only/STOP). Current diagnostic Hand
+f463b1d8…475ee56 and seven actual deployment readbacks pinned; Bridge/STM32/V3 unchanged,
+STM32_OBSTACLE0. Receipt gate now matches deployed40ms RX/sample and120ms beacon limits,
+with uint32 wrap, session/flags and missing/invalid data checks; have_rx alone cannot pass.
+8 focused host tests +both final assembled normal flows +stale-proof abort PASS;
+prior15 mock branches reused, not broadly repeated. Raw ABORTs/history retained.
+[Operator commands](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md),
+[preparation/gap review](M10_INDEPENDENT_PREPARATION_REVIEW.md).
+Stationary Triple scope remains closed; no F/B/L/R reacceptance. XSTOP ACK/feedback silence/
+intermittent eligibility causes remain open; active system/CPU-hang/sensors/ground scopes
+remain separate. Both new sessions have no execution markers or fabricated hardware PASS.
+
 **Current18December — stationary Triple Click functional scope CLOSED; raw campaigns remain ABORT.**
 Diagnostic Hand5b6f6d88/app776816 SHA f463b1d8…475ee56 deployed/full3-image byte+SHA
 identity PASS; unchanged BridgeRF5 a66b6413…488c / STM32F-01 d839cf56…627a / VoiceV3.

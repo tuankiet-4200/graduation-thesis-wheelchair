@@ -1,3 +1,24 @@
+**Held-source scope CLOSED:** session04 has scoped hardware PASS; do not rerun A.
+Use [closeout](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md). Next is the independently
+prepared simplified F-01 using the same deployed firmware, explicit manual START/
+K0 and automatic physical proof. Other active/system scopes below remain pending.
+
+**Latest continuation:** held-source01 aborted during shared console initialization,
+not a held-source result. Use ONLY session02 in the
+[operator runbook](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md), after reading the
+[shared connection review](M10_SHARED_CONSOLE_CONNECTION_REVIEW.md). Physical cause/
+effectiveness remains unproved; unchanged guards stop any persistent corruption.
+Old session01 pins/reports remain historical; no firmware/redeploy/readback is needed.
+
+**18December executable preparation completed:** use the [independent one-terminal
+operator runbook](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md) and
+[final preparation review](M10_INDEPENDENT_PREPARATION_REVIEW.md). Both new sessions
+pin current diagnostic Hand and retain all guards. Minimal F-01 uses console
+recovery HAND and omits optional fault-Triple/UNKNOWN/QUERY checks below; no
+stationary Triple retest. The old executable-preparation gate below is historical;
+its identity adaptation/mock requirement is now completed for these two scopes.
+Hardware execution/evidence review remains outstanding.
+
 # M10 — shortest remaining independent VM-OFF tests
 
 18 December2026. **Preparation for review, not hardware execution.** VM stays

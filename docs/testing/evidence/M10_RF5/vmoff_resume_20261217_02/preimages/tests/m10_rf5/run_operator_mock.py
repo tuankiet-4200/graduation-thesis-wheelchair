@@ -1,0 +1,77 @@
+"""Execute the actual assembled A/B/C shell scripts with pinned fake physical IO.
+Only subprocesses are Bash/Python and two explicit fake network executables.
+"""
+from pathlib import Path
+import argparse,hashlib,json,os,shutil,subprocess,sys,tempfile,time
+R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
+from prepare_m10_rf5_vmoff import prepare
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();O=a.out.resolve();O.mkdir(parents=True,exist_ok=False)
+manifest=R/'docs/testing/evidence/M10_RF5/build_20261217_02/candidate_manifest.json';results=[]
+def run(case):
+ session=O/case;prepare(session,manifest,mock_only=True);binary=O/'mock_bin';binary.mkdir(exist_ok=True)
+ for name,text in [('nmcli','''#!/usr/bin/env python3
+import sys
+s=' '.join(sys.argv[1:])
+if 'DEVICE,TYPE' in s:print('mockwifi:wifi')
+elif 'GENERAL.CONNECTION' in s:print('wheelchair-b-lite')
+elif 'powersave' in s:print('2 (disable)')
+else:print('MOCK connection activated')
+'''),('iw',"#!/usr/bin/env python3\nprint('Power save: off')\n")]:
+  f=binary/name;f.write_text(text);f.chmod(0o755)
+ env={**os.environ,'PATH':str(binary)+os.pathsep+os.environ['PATH'],'M10_RF5_MOCK_BACKEND':str(R/'tests/m10_rf5/mock_io.py'),'M10_MOCK_CASE':case,'PYTHONDONTWRITEBYTECODE':'1'}
+ children=[];logs=[]
+ def launch(name,background=False,expect=0):
+  script=session/name;subprocess.run(['bash','-n',script],check=True);log=O/(case+'_'+name+'.log');f=log.open('w');logs.append(f)
+  child=subprocess.Popen(['bash',str(script)],cwd=R,env=env,stdout=f,stderr=subprocess.STDOUT)
+  if background:children.append(child);return child
+  code=child.wait(timeout=30);results.append(dict(case=case,script=name,exit=code,log=log.name));(O/'results.json').write_text(json.dumps(results,indent=2)+'\n');assert code==expect,(case,name,code,log);return child
+ def waitfile(path,predicate=lambda x:True,budget=12):
+  start=time.monotonic()
+  while time.monotonic()-start<budget:
+   if path.exists() and predicate(json.loads(path.read_text())):return
+   if (session/'ABORT.json').exists():raise AssertionError((session/'ABORT.json').read_text())
+   time.sleep(.01)
+  raise AssertionError('Mock deadline waiting '+str(path))
+ try:
+  if case in ('missing_usb','busy_usb'):
+   launch('terminal_c0_preflight.sh',expect=1);assert (session/'ABORT.json').exists() and not (session/'console.once').exists();return
+  launch('terminal_c0_preflight.sh');b=launch('terminal_b_console.sh',True)
+  if case=='no_ack':
+   assert b.wait(14)==1 and (session/'ABORT.json').exists();return
+  waitfile(session/'console/live.json',lambda x:x['initial_ack'])
+  capture=launch('terminal_a_idle.sh',True)
+  if case=='repeated_start':
+   assert capture.wait(5)==1 and (session/'ABORT.json').exists();return
+  waitfile(session/'capture/idle/live.json');time.sleep(.08)
+  launch('terminal_c1_connect_stop.sh')
+  if case=='asr_timeout':
+   launch('terminal_c2_pc_idle.sh',expect=1);assert (session/'ABORT.json').exists();launch('terminal_c3_f01.sh',expect=1)
+   assert not (session/'fault.once').exists();return
+  launch('terminal_c2_pc_idle.sh');assert capture.wait(5)==0
+  capture=launch('terminal_a_fault.sh',True);waitfile(session/'capture/fault/live.json');time.sleep(.08)
+  launch('terminal_c3_f01.sh');assert capture.wait(5)==0
+  launch('terminal_c4_finish.sh');assert b.wait(5)==0
+  launch('terminal_c5_home_review.sh');launch('offline_review.sh')
+  assert not (session/'ABORT.json').exists()
+  assert json.loads((session/'pc/fault/exit.json').read_text())['actual_exit']==2
+  assert json.loads((session/'capture/idle/ending.json').read_text())['status']=='INTENTIONAL_OPERATOR_CLOSURE'
+  assert json.loads((session/'capture/fault/ending.json').read_text())['status']=='INTENTIONAL_OPERATOR_CLOSURE'
+  all_traces=[json.loads(x) for p in session.glob('mock_*.jsonl') for x in p.read_text().splitlines()]
+  assert sum(x.get('action')=='manual_pc_line' and x.get('line')=='/confirm 1' for x in all_traces)==1
+  assert sum(x.get('action')=='serial_open' for x in all_traces)==2
+  # Actual markers prevent another capture/console/PC attempt; no state reset.
+  retry=O/'retry_guard';retry.mkdir()
+  for name in ('pins.json','state.json','fault.once','phase_idle_complete.json'):shutil.copyfile(session/name,retry/name)
+  log=O/'retry_guard.log'
+  with log.open('w') as f:code=subprocess.run(['/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python','-B',str(R/'tools/m10_rf5_operator.py'),'--session',str(retry),'fault'],env=env,stdout=f,stderr=subprocess.STDOUT).returncode
+  assert code==1 and (retry/'ABORT.json').exists() and not (session/'ABORT.json').exists()
+ finally:
+  for child in children:
+   if child.poll() is None:child.send_signal(2)
+  for child in children:
+   try:child.wait(6)
+   except subprocess.TimeoutExpired:child.kill();child.wait()
+  for f in logs:f.close()
+for case in ['normal','missing_usb','busy_usb','no_ack','repeated_start','asr_timeout']:
+ run(case);print('PASS assembled scripts mocked',case,flush=True)
+(O/'scope.json').write_text(json.dumps(dict(scope='EXACT assembled shell/Python scripts with explicitly pinned mock-only backend; NO physical IO',manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),backend_sha256=hashlib.sha256((R/'tests/m10_rf5/mock_io.py').read_bytes()).hexdigest(),hardware_execution=False,completed=['normal two-phase flow','missing USB','busy USB','strict first ASR timeout','retry blocked','raw expected exit2 preserved','A/B/PC cleanup'],not_hardware_acceptance=True),indent=2)+'\n')

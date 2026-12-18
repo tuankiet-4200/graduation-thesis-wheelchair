@@ -1,0 +1,173 @@
+{
+  "started_utc": "2026-12-17T16:07:15.029193+00:00",
+  "status": "INCOMPLETE",
+  "closed": true,
+  "tx_bytes": 0,
+  "seconds": 30,
+  "boot_id": "c335bd0d-3ddd-4eca-acc4-c5cf2ac19a66",
+  "USB": {
+    "hand": {
+      "expected_by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+      "resolved": "/dev/ttyUSB0",
+      "STLink_SN": null,
+      "fuser_exit": 1,
+      "tty_sysfs": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/ttyUSB0",
+      "USB_metadata": [
+        {
+          "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4",
+          "idVendor": "10c4",
+          "idProduct": "ea60",
+          "manufacturer": "Silicon Labs",
+          "product": "CP2102 USB to UART Bridge Controller",
+          "serial_raw_hex": "303030310a"
+        },
+        {
+          "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1",
+          "idVendor": "1d6b",
+          "idProduct": "0002",
+          "manufacturer": "Linux 7.0.0-48-generic xhci-hcd",
+          "product": "xHCI Host Controller",
+          "serial_raw_hex": "303030303a30303a31342e300a"
+        }
+      ],
+      "driver": "/sys/bus/usb-serial/drivers/cp210x"
+    },
+    "bridge": {
+      "expected_by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+      "resolved": "/dev/ttyUSB1",
+      "STLink_SN": null,
+      "fuser_exit": 1,
+      "tty_sysfs": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0/ttyUSB1",
+      "USB_metadata": [
+        {
+          "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-2",
+          "idVendor": "10c4",
+          "idProduct": "ea60",
+          "manufacturer": "Silicon Labs",
+          "product": "CP2102 USB to UART Bridge Controller",
+          "serial_raw_hex": "303030310a"
+        },
+        {
+          "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1",
+          "idVendor": "1d6b",
+          "idProduct": "0002",
+          "manufacturer": "Linux 7.0.0-48-generic xhci-hcd",
+          "product": "xHCI Host Controller",
+          "serial_raw_hex": "303030303a30303a31342e300a"
+        }
+      ],
+      "driver": "/sys/bus/usb-serial/drivers/cp210x"
+    }
+  },
+  "settings": {
+    "hand": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268573874,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    },
+    "bridge": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268573874,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    }
+  },
+  "assessment": {
+    "PASS": false,
+    "fatal": false,
+    "roles": {
+      "hand": {
+        "bytes": 43326,
+        "recent_bad_bytes": 0,
+        "valid_lines": 0,
+        "fresh_valid_lines": 0,
+        "last_valid_monotonic": null,
+        "ready": false,
+        "fatal_pattern": false
+      },
+      "bridge": {
+        "bytes": 5117,
+        "recent_bad_bytes": 0,
+        "valid_lines": 24,
+        "fresh_valid_lines": 0,
+        "last_valid_monotonic": 55267.184491545,
+        "ready": true,
+        "fatal_pattern": false
+      }
+    }
+  },
+  "actual_exit": 2,
+  "ended_utc": "2026-12-17T16:07:45.162309+00:00",
+  "ended_monotonic_s": 55277.771070971,
+  "elapsed_s": 30.13313791499968,
+  "files": {
+    "bridge.bin": "ec42888d9fdd5583bfe838055b17c5e54600be2ccf8170d2fa076df640099ca0",
+    "rx.jsonl": "e385e57d20aa01fbf6e7f9f1e4f5378f8fa949e869c52f8f581c08f49458ee21",
+    "hand.bin": "dc79ee01a81d261f95070e351c04c79e10cf630488e9a72a00147557d13bbf59"
+  }
+}

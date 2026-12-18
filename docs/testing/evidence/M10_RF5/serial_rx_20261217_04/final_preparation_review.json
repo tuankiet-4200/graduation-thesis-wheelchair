@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-17T15:55:56.846532+00:00",
+  "scope": "OFFLINE only; no hardware/serial/USB/Wi-Fi/microphone execution by Codex",
+  "HEAD": "15e72f781694528d7d95ac03d8ff646de6bb00b1",
+  "session03_original_files": 30,
+  "historical_sessions01_02_03_unchanged": true,
+  "roles_corrupt": [
+    "hand",
+    "bridge"
+  ],
+  "root_cause": "OPEN; intended config115200 matches firmware; actual old line/USB parameters absent",
+  "diagnostic": {
+    "prepared_not_executed": true,
+    "max_manual_windows": 2,
+    "seconds_each": 30,
+    "outer_deadline_s": 35,
+    "serial_payload_TX": 0,
+    "settings": "115200/8N1/no flow; kernel flags verified",
+    "readiness_age_max_s": 180
+  },
+  "official_session04_unexecuted": true,
+  "official_pinned_files": 107,
+  "Voice_V3_pinned_files": 62,
+  "official_fresh_Hand_and_actual_VOICE_ACK_required": true,
+  "retained_safety_telemetry_transport_functions_AST_identical": true,
+  "RX_tests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "hardware_execution": false,
+    "receiver_sha256": "c119bc6c4b7828b4d9d2ecb12fbb284d974474c69b1c5f7a25b63edfdaf91ef4"
+  },
+  "full_campaign_mock": {
+    "scope": "EXACT assembled shell/Python scripts with explicitly pinned mock-only backend; NO physical IO",
+    "manifest_sha256": "27817110193f072d8b172b79f2aea4475eaade8e6df5e035f2f8617b9616803c",
+    "backend_sha256": "f59e09cfdea44a6e3b531444b6cd691dd495a50fc88e4274847415b06a9ec4ef",
+    "hardware_execution": false,
+    "retained_identity_C0": true,
+    "sequence_checks": false,
+    "serial_readiness": true,
+    "cases": [
+      "normal",
+      "corrupt_console"
+    ],
+    "not_hardware_acceptance": true
+  },
+  "corrupt_official_console_blocked_before_TX": true,
+  "missing_readiness_C0_exit3": true,
+  "no_firmware_build_flash_readback_reset_commit_push": true,
+  "script_hashes": {
+    "diagnostic": {
+      "terminal_d1_rx.sh": "4766ee1b55f2b9bd5dbaa1786b4536e9868a0dc2a07adcab24c46b5581319e79",
+      "terminal_d0_plan.sh": "2a2da32758aa48d491a94b0438919816f5d394072244dcf5cfd02a5e32b4af7b",
+      "terminal_d2_reopen.sh": "7809612e305a92b7e08a304baf8f995f0cfeff60a92e4072e902116a5c37f1e2"
+    },
+    "official": {
+      "offline_review.sh": "3227e47dc2718973a0b97e4a5b5e4ee7389dcdd52bd7cfd04667fba82a6575e3",
+      "terminal_c0_retained_preflight.sh": "84485c2c3d393eb473516c65a3cb5104cab2f59b5d2b1a5eefe1fc55c2b891af",
+      "terminal_c5_home_review.sh": "022d5f3cf682ed3de3cb870229094f092aee1f17e3e28b497c3378510ab59ac0",
+      "terminal_a_idle.sh": "2425ccfb0e5d316f89a36e79abcf2338726b71881f50d792d8716fd1c3440f74",
+      "terminal_p0_offline_plan.sh": "c52ced9ea8e6090cb53a0cc0ee9d2e5069dd6597305a0a8e1d67ded1f05e106a",
+      "terminal_c0_preflight.sh": "c5e4f7cba7da30a1acd883a5dc3eb61285c718bb901bc2e2e488f0a02ecee153",
+      "terminal_c4_finish.sh": "b56909f67448156309ae5950fb2d6e82a96360fdcecd509d975fff8fdf2cdb12",
+      "terminal_b_console.sh": "8efebcdca2538682f4722dbac49368b1cd2f460fa1d1d39109c6c12d9c9da3d1",
+      "abort.sh": "48664349b9a15f6f5d14aa559247671de0c0c2b65626d22c428e2f9785ca9f2a",
+      "terminal_c3_f01.sh": "3ec575e8fd4a88478d2d4464e4beb95809b01123d6322891ab412c01933267e3",
+      "terminal_c1_connect_stop.sh": "7436b0a65c22f3fa2cde90a4568383cc649ec7f6d77e1665ddce6c9ba66b7cbc",
+      "terminal_a_fault.sh": "b6b656b2985f8d31851eec127d8c87d8024cbf45987a21e43c1397e7a76eb316",
+      "terminal_c2_pc_idle.sh": "7be478760cfb19721488f481a46d188e5a72c56cf60ac934880566ecfb834716"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "scope": "OFFLINE final preparation verification only",
+  "source_checkpoint": "6293c410d3f7c0208b3c1bdd29bd5ef328fa6f90",
+  "Hand_build": "PASS / NOT DEPLOYED / HARDWARE PENDING",
+  "target_build_commands": [
+    "Hand configure",
+    "Hand build"
+  ],
+  "images": [
+    {
+      "offset": "0x1000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/bootloader__bootloader.bin",
+      "bytes": 25984,
+      "sha256": "d6c3152587d730ab8df50456bccf77f233cc2cabf1043e56cfbafbe4ec319a23"
+    },
+    {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 776240,
+      "sha256": "06c4e9c390f7a43a979cf3afaae9760d28046f6c4c45482343e8f2d8e18dea37"
+    },
+    {
+      "offset": "0x8000",
+      "path": "docs/testing/evidence/M10_TRIPLE_CLICK/hand_build_20261218_01/hand/artifacts/partition_table__partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "firmware_worktree_clean": true,
+  "compiled_firmware_inputs_match_checkpoint": 21,
+  "retained_Voice_V3_files": 62,
+  "prior_readbacks_and_campaign_evidence": "unchanged",
+  "operator_script_syntax_PASS": 14,
+  "actual_session_unconsumed": true,
+  "operator_mock_results": {
+    "scope": "OFFLINE fake physical IO only",
+    "tests": 8,
+    "all_PASS": true,
+    "results": [
+      {
+        "case": "normal",
+        "expected_result_PASS": true,
+        "actual_exit": 0
+      },
+      {
+        "case": "wrong_mac",
+        "expected_result_PASS": true,
+        "actual_exit": 1
+      },
+      {
+        "case": "write_failure",
+        "expected_result_PASS": true,
+        "actual_exit": 1
+      },
+      {
+        "case": "short_read",
+        "expected_result_PASS": true,
+        "actual_exit": 1
+      },
+      {
+        "case": "corrupt_read",
+        "expected_result_PASS": true,
+        "actual_exit": 1
+      },
+      {
+        "case": "busy_usb",
+        "expected_result_PASS": true,
+        "actual_exit": 1
+      },
+      {
+        "case": "rejected",
+        "expected_result_PASS": true
+      },
+      {
+        "case": "missing_ack",
+        "expected_result_PASS": true
+      }
+    ],
+    "normal_launcher_and_deploy": "mock_normal_04",
+    "isolated_rejection_units": "mock_gates_03",
+    "historical_mock_failures_retained": [
+      "mock_01 stdin closure",
+      "mock_02 final gate unit data isolation"
+    ],
+    "firmware_unchanged_by_mock_fixes": true,
+    "executions_in_receipts": 10,
+    "failure_paths": "mock_02"
+  },
+  "archives_restore_verified": true,
+  "git_index_empty": true,
+  "hardware_execution": false,
+  "push": false,
+  "primary_worktree": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01"
+}

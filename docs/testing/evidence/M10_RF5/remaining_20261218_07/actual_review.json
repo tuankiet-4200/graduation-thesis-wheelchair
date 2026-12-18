@@ -1,0 +1,194 @@
+{
+  "scope": "OFFLINE correlation; full campaign ABORT preserved, scoped functional acceptance only",
+  "original_ABORT": {
+    "utc": "2026-12-17T18:16:49.653426+00:00",
+    "actor": "C/idle",
+    "reason": "Need exactly one actual Hand CONFIRMED result"
+  },
+  "PC_exit": {
+    "utc": "2026-12-17T18:16:49.767624+00:00",
+    "actual_exit": 2,
+    "error": "Need exactly one actual Hand CONFIRMED result",
+    "stage": "HOLD"
+  },
+  "raw_files": 1002,
+  "CLI_receipts": 952,
+  "paired_snapshots": 317,
+  "all_hashes_source_pins_raw_decode_and_ACK_pairs_PASS": true,
+  "actual_VOICE_ACK": {
+    "utc": "2026-12-17T18:13:12.733526+00:00",
+    "monotonic_s": 61818.645231642,
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "9ada91a57268704e"
+  },
+  "connectivity_STOP": {
+    "trace": [
+      {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-17T18:15:16.612659+00:00",
+        "send_monotonic_s": 61942.524568943,
+        "receive_monotonic_s": 61942.543657528,
+        "rtt_ms": 19.088584995188285,
+        "authority": "STOPPED",
+        "central_beacon_ms": 9784185,
+        "reason": "OK",
+        "received_token": ""
+      }
+    ],
+    "response": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "e6e6f25a729b4f2f89c97eaa2bc439c9",
+      "request": 1,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "STOPPED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "9ada91a57268704e",
+      "elapsed": 0,
+      "report": 9784185
+    }
+  },
+  "microphone_READY_utc": "2026-12-17T18:15:20.758521+00:00",
+  "forward_pending": {
+    "at_utc": "2026-12-17T18:15:31.895561+00:00",
+    "at_monotonic_s": 61957.807455735,
+    "event": "PENDING_CONFIRMATION",
+    "text": "forward.",
+    "command": {
+      "intent": "FORWARD",
+      "continuous": true
+    },
+    "prompt": "/confirm 1",
+    "timeout_s": 10
+  },
+  "pause_STOP": {
+    "at_utc": "2026-12-17T18:15:41.642860+00:00",
+    "at_monotonic_s": 61967.554755951,
+    "event": "TRANSPORT_END",
+    "reason": "operator pause before mode change",
+    "state": "STOPPED",
+    "last_response": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "3afcf746eb484179a94c10a83d744209",
+      "request": 1,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "STOPPED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "9ada91a57268704e",
+      "elapsed": 0,
+      "report": 9809426
+    },
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-17T18:15:41.614924+00:00",
+        "send_monotonic_s": 61967.526836233,
+        "receive_monotonic_s": 61967.554695685,
+        "rtt_ms": 27.859451998665463,
+        "authority": "STOPPED",
+        "central_beacon_ms": 9809426,
+        "reason": "OK",
+        "received_token": ""
+      }
+    ],
+    "trace_dropped": 0
+  },
+  "pause_confirmed_utc": "2026-12-17T18:15:41.642970+00:00",
+  "pending_to_pause_STOP_s": 9.747263,
+  "gates": [
+    {
+      "utc": "2026-12-17T18:16:00.099249+00:00",
+      "action": "single",
+      "stage": "SINGLE",
+      "tick": 9827702,
+      "operator_attestation": true
+    },
+    {
+      "utc": "2026-12-17T18:16:19.083871+00:00",
+      "action": "double",
+      "stage": "DOUBLE",
+      "tick": 9846886,
+      "operator_attestation": true
+    },
+    {
+      "utc": "2026-12-17T18:16:34.107837+00:00",
+      "action": "hold",
+      "stage": "HOLD",
+      "tick": 9862079,
+      "operator_attestation": true
+    }
+  ],
+  "triple_attempt_observations": [
+    {
+      "role": "hand",
+      "host_utc": "2026-12-17T18:16:38.439633+00:00",
+      "host_monotonic_s": 62024.351405109,
+      "device_log_ms": 210682,
+      "line": "I (210682) gesture: CONTROL_INPUT pitch_rel=-0.5 roll_rel=-6.3 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.5 refR=3.3 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.43 rms=0.30 meanG=1.45 excursion=1.45 btn[ok/raw/db/why/q/intent/age]=1/0/2/6/0/6/1\r"
+    },
+    {
+      "role": "hand",
+      "host_utc": "2026-12-17T18:16:38.772835+00:00",
+      "host_monotonic_s": 62024.684643625,
+      "device_log_ms": 211002,
+      "line": "I (211002) gesture: CONTROL_INPUT pitch_rel=0.0 roll_rel=0.0 state=INVALID reason=FAST_MOTION cal=1 need_neutral=1 map=VERIFIED refP=3.5 refR=3.3 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.43 rms=0.30 meanG=1.45 excursion=1.45 btn[ok/raw/db/why/q/intent/age]=1/0/2/6/0/7/1\r"
+    },
+    {
+      "role": "hand",
+      "host_utc": "2026-12-17T18:16:38.961202+00:00",
+      "host_monotonic_s": 62024.872849178,
+      "device_log_ms": 211202,
+      "line": "I (211202) gesture: CONTROL_INPUT pitch_rel=-1.2 roll_rel=-5.5 state=NEUTRAL reason=OK cal=1 need_neutral=0 map=VERIFIED refP=3.5 refR=3.3 collecting=0 cal_n=51 cal_restarts=0 reject[g/a/i/o]=0/0/0/0 spread=1.43 rms=0.30 meanG=1.45 excursion=1.45 btn[ok/raw/db/why/q/intent/age]=1/1/1/5/1/0/1\r"
+    }
+  ],
+  "Hand_request_result_records": 0,
+  "Bridge_mode_after_initial_records": 0,
+  "all_selected_modes": [
+    4
+  ],
+  "last_reported_return_to_Neutral_to_abort_s": 10.692224,
+  "clock_note": "device log milliseconds only within Hand; host receipt timestamps correlate records; central tick clock not assumed synchronized",
+  "timing_limit": "CONTROL_INPUT logs every500ms or state changes no faster than200ms; exact physical press/gap durations cannot be reconstructed",
+  "supported_failure": "FAST_MOTION invalidates continuous Neutral and cancels Triple Click observer. No recorded Hand recognition/request; acknowledgement loss or tooling filter not supported as initiating cause. Timing violations cannot be excluded.",
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 9,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "all_samples_output_off_zero_START": true,
+  "notes": [
+    "One earlier Forward transcript was safely discarded stale before the fresh pending; no general recognition reliability inference.",
+    "Long-hold negative mode gate passed. FAST_MOTION also occurred in that interval; STOP increment is not independent release-only causality proof.",
+    "Cleanup STOP reason Ctrl+C/EOF occurred after the supervisor latch, distinct from successful pending pause STOP.",
+    "No held-source, VOICE-return/resume or F-01 phase completion; no C4 ending fabricated."
+  ]
+}

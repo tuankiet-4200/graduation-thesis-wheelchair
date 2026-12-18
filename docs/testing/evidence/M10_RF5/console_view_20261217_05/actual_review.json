@@ -1,0 +1,115 @@
+{
+  "scope": "OFFLINE evidence only",
+  "original_ABORT": {
+    "utc": "2026-12-17T16:11:11.556609+00:00",
+    "actor": "B",
+    "reason": "KeyboardInterrupt: "
+  },
+  "B_ending": {
+    "utc": "2026-12-17T16:11:11.558118+00:00",
+    "planned": false
+  },
+  "actual_VOICE_ACK": {
+    "utc": "2026-12-17T16:11:00.317286+00:00",
+    "monotonic_s": 55472.925812083,
+    "request": 1,
+    "outcome": 10,
+    "selected": 4,
+    "state": 0,
+    "epoch": "9ada91a57268704c"
+  },
+  "serial_settings": {
+    "bridge": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268573874,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    },
+    "hand": {
+      "pyserial": {
+        "baudrate": 115200,
+        "bytesize": 8,
+        "parity": "N",
+        "stopbits": 1,
+        "xonxoff": false,
+        "dsrdtr": false,
+        "rtscts": false,
+        "timeout": 0,
+        "write_timeout": null,
+        "inter_byte_timeout": null
+      },
+      "kernel": {
+        "ispeed": 115200,
+        "ospeed": 115200,
+        "B115200": 115200,
+        "CS8": true,
+        "PARENB": false,
+        "CSTOPB": false,
+        "CRTSCTS": false,
+        "IXON": false,
+        "IXOFF": false,
+        "ISTRIP": false,
+        "ICANON": false,
+        "raw_flags": [
+          0,
+          0,
+          268573874,
+          0,
+          115200,
+          115200
+        ]
+      },
+      "DTR_requested": false,
+      "RTS_requested": false,
+      "exclusive": true
+    }
+  },
+  "raw_reconstruction_and_source_pins_PASS": true,
+  "raw_bytes": {
+    "hand": 20888,
+    "bridge": 4899
+  },
+  "A_or_PC_started": false,
+  "diagnostic_D2": {
+    "status": "PASS",
+    "actual_exit": 0,
+    "closed": true,
+    "tx_bytes": 0,
+    "age_at_review_s": 583.3272516319994,
+    "existing_readiness_limit_s": 180
+  },
+  "classification": "Operator-reported accidental Ctrl+C after actual ACK; raw campaign ABORT preserved, not spontaneous runtime failure",
+  "continuation": "Preserve D2 PASS as historical evidence; its180s freshness is now expired. One fresh RX-only window is required under unchanged admission guard; no firmware/deployment repeat."
+}

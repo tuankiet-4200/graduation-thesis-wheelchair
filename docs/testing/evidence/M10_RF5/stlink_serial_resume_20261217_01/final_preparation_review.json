@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-17T09:29:23.261311+00:00",
+  "scope": "OFFLINE source/evidence/mock review only; no serial/ST-Link/USB hardware probes or commands",
+  "HEAD": "15e72f781694528d7d95ac03d8ff646de6bb00b1",
+  "tests": {
+    "scope": "OFFLINE ONLY: observed raw sysfs serial, actual enumeration/VID/PID/unique guards on fake sysfs; exact STM32-only wrappers and existing C0 with mocks",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "helper_sha256": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "continuation_sha256": "45033d2f32cbf3ec86fa0d8d8a98038ae015e340ab3e659a33587e030ecb6995",
+    "hardware_execution": false
+  },
+  "historical_files": 488,
+  "historical_file_set_and_hashes_unchanged": true,
+  "Hand": "RETAINED FULL IDENTITY PASS",
+  "Bridge": "RETAINED ACTUAL ALL LIVE FULL IDENTITY PASS; exit0; reset requested/completed",
+  "original_STM32_failure": {
+    "utc": "2026-12-17T09:18:04.301658+00:00",
+    "actor": "stm32",
+    "error": "RuntimeError: Expected ST-Link SN not uniquely present"
+  },
+  "original_STM32_once_worker_commands_absent": true,
+  "original_STM32_worker_exit": "ABSENT; no worker launched; do not fabricate",
+  "new_STM32": "PREPARED/NOT EXECUTED",
+  "new_session_unconsumed": true,
+  "VMoff_unconsumed": true,
+  "VMoff_files_pinned": 88,
+  "VMoff_scripts_unchanged": true,
+  "old_helper_preimage_sha256": "5621897db0cab80ae8946b3b9a593d943183c148d210b2cfc82e986e0751a842",
+  "firmware_artifacts_manifest_SHA256": "3fb5b497c8bc0e74fdad86eb5dd695d7f4d6a050127c5e2429372711ce1232a1",
+  "STM32_application_SHA256": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+  "firmware_Voice_runtime_unchanged": true,
+  "git_index_empty": true,
+  "no_hardware_build_commit_push": true,
+  "scripts": {
+    "terminal_c0_retained_identity.sh": "2bdb8639bd49c34042da10b70ab37353e7f5f00ee38a4d4af328bad1d6162064",
+    "terminal_s1_stm32.sh": "e3b3176471ff83d5dd1c417272695389a919108b4a0c041b678b6c1cbdf88372",
+    "terminal_s0_plan.sh": "5fc8210f5a7c9d22123bb1a4c12d70fcecb0f39c3989034536b8d47ab58c3860"
+  },
+  "serial_fix": {
+    "observed_raw_hex": "37C3BF71064E57343643C3A71443",
+    "normalized_SN": "37FF71064E57343643E71443",
+    "VID": "0483",
+    "PID": "3748",
+    "unique_device_required": true,
+    "lossy_decode": false
+  }
+}

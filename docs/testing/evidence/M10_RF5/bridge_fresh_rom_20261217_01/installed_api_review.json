@@ -1,0 +1,44 @@
+{
+  "esptool": "4.13.0",
+  "reviewed": {
+    "read_flash_command": {
+      "file": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py",
+      "line": 1378,
+      "file_sha256": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab",
+      "signature": "(esp, args)"
+    },
+    "read_flash_loader": {
+      "file": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py",
+      "line": 1399,
+      "file_sha256": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+      "signature": "(self, offset, length, progress_fn=None)"
+    },
+    "connect": {
+      "file": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py",
+      "line": 755,
+      "file_sha256": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+      "signature": "(self, mode='default_reset', attempts=7, detecting=False, warnings=True)"
+    },
+    "run_stub": {
+      "file": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py",
+      "line": 1214,
+      "file_sha256": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+      "signature": "(self, stub=None)"
+    }
+  },
+  "configuration": {
+    "baud": 115200,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1,
+    "flow_control": false,
+    "serial_timeout_s": 3,
+    "exclusive": true,
+    "connect_mode": "default_reset",
+    "connect_attempts": 1,
+    "read_api": "esptool.cmds.read_flash",
+    "native_packet_size": 4096,
+    "SDK_MD5_retained": true
+  },
+  "hardware_execution": false
+}

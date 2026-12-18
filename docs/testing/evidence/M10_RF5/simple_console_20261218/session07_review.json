@@ -1,0 +1,42 @@
+{
+  "scope": "Offline session07 serial-open review, no hardware access",
+  "ABORT": {
+    "utc": "2026-12-17T18:51:37.754883+00:00",
+    "actor": "B",
+    "reason": "CampaignAbort: Corrupted console RX before VOICE; no official retry"
+  },
+  "VOICE_TX_record_exists": false,
+  "roles": {
+    "hand": {
+      "bytes": 8325,
+      "bad_bytes": 26,
+      "first_receipt_s": 0.0,
+      "last_receipt_s": 4.884128244004387,
+      "POWERON_RESET_count": 1,
+      "original_HUPCL": true
+    },
+    "bridge": {
+      "bytes": 4805,
+      "bad_bytes": 0,
+      "first_receipt_s": 0.020799540005100425,
+      "last_receipt_s": 0.7740015510062221,
+      "POWERON_RESET_count": 1,
+      "original_HUPCL": true
+    }
+  },
+  "pyserial": {
+    "version": "3.5",
+    "path": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/serial/serialposix.py",
+    "sha256": "5d56f98513391e1766a1847a04e2e1202ced4172a152803ba1c823a149a9b6f9",
+    "open_order": [
+      "os.open",
+      "_reconfigure_port",
+      "_update_dtr_state",
+      "_update_rts_state",
+      "_reset_input_buffer"
+    ]
+  },
+  "interpretation": "Old Hand uptime text is followed by boot and new Hand uptime near serial-open. Consistent with open/USB lifecycle; POWERON_RESET does not uniquely identify a supply, EN or DTR/RTS electrical cause. No signal trace. Firmware defect not demonstrated.",
+  "original_failure": "All earlier startup bytes were accumulated; one initial corrupt Hand chunk poisoned admission even after readable boot/calibrated Neutral. No VOICE transmission record exists.",
+  "new_policy": "One open per port; no scripted reset or flush. DTR/RTS false before open, HUPCL off after open. Initial transient allowance5s, then5 clean seconds plus fresh repeated Neutral, maximum30s to request VOICE, actual ACK within unchanged5s. Subsequent corruption/reset/calibration loss/stale Hand2s fail closed. Existing central telemetry1s/transport/motion deadlines unchanged."
+}
