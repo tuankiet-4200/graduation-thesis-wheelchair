@@ -19,7 +19,9 @@ class Tests(unittest.TestCase):
   E=R/'docs/testing/evidence/M10_SYSTEM/admission_cue_20261218_01/before/tools'
   def nodes(path):return {n.name:ast.dump(n) for n in ast.parse(path.read_text()).body if hasattr(n,'name')}
   a,b=nodes(E/'m10_rf5_operator.py'),nodes(R/'tools/m10_rf5_operator.py')
-  for name in ['Session','IO','capture','hand_ack','fault','finish']:self.assertEqual(a[name],b[name],name)
+  old_io=next(n for n in ast.parse((E/'m10_rf5_operator.py').read_text()).body if getattr(n,'name',None)=='IO');new_io=next(n for n in ast.parse((R/'tools/m10_rf5_operator.py').read_text()).body if getattr(n,'name',None)=='IO')
+  self.assertEqual([ast.dump(n) for n in old_io.body if getattr(n,'name',None)!='input_line'],[ast.dump(n) for n in new_io.body if getattr(n,'name',None)!='input_line'])
+  for name in ['Session','capture','hand_ack','fault','finish']:self.assertEqual(a[name],b[name],name)
   old_udp=next(n for n in ast.parse((E/'m10_rf5_operator.py').read_text()).body if getattr(n,'name',None)=='udp_stop')
   new_udp=next(n for n in ast.parse((R/'tools/m10_rf5_operator.py').read_text()).body if getattr(n,'name',None)=='udp_stop')
   self.assertEqual([ast.dump(n) for n in old_udp.body[:-1]],[ast.dump(n) for n in new_udp.body[:-1]])

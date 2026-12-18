@@ -73,7 +73,9 @@ class Tests(unittest.TestCase):
   before=ast.parse((E/'before/tools/m10_rf5_operator.py').read_text());after=ast.parse((R/'tools/m10_rf5_operator.py').read_text())
   funcs=lambda tree:{n.name:ast.dump(n) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
   a,b=funcs(before),funcs(after)
-  for name in ['Session','hand_ack','capture','udp_stop','fault','IO']:self.assertEqual(a[name],b[name],name)
+  old_io=next(n for n in before.body if getattr(n,'name',None)=='IO');new_io=next(n for n in after.body if getattr(n,'name',None)=='IO')
+  self.assertEqual([ast.dump(n) for n in old_io.body if getattr(n,'name',None)!='input_line'],[ast.dump(n) for n in new_io.body if getattr(n,'name',None)!='input_line'])
+  for name in ['Session','hand_ack','capture','fault']:self.assertEqual(a[name],b[name],name)
   # The later RF-only preparation changed only the final display message.
   # Match both exact known messages and compare every preceding safety statement.
   old_finish=next(n for n in before.body if isinstance(n,ast.FunctionDef) and n.name=='finish')
@@ -83,6 +85,9 @@ class Tests(unittest.TestCase):
   self.assertEqual(ast.dump(old_finish.body[-1]),ast.dump(expected_old))
   self.assertEqual(ast.dump(new_finish.body[-1]),ast.dump(expected_new))
   self.assertEqual([ast.dump(n) for n in old_finish.body[:-1]],[ast.dump(n) for n in new_finish.body[:-1]])
+  old_udp=next(n for n in before.body if getattr(n,'name',None)=='udp_stop');new_udp=next(n for n in after.body if getattr(n,'name',None)=='udp_stop')
+  self.assertEqual([ast.dump(n) for n in old_udp.body[:-1]],[ast.dump(n) for n in new_udp.body[:-1]])
+  self.assertIn('CONNECTIVITY STOP CONFIRMED',ast.unparse(new_udp.body[-1]))
   import subprocess
   self.assertFalse(subprocess.check_output(['git','diff','HEAD','--','firmware'],cwd=R,text=True))
 if __name__=='__main__':

@@ -215,7 +215,10 @@ class IO:
    return dict(authorized=authorized,stopped=stopped,request_trace=client.request_trace,cleanup_CLOSE_requested=True)
   finally:client.close()
  def input_line(self):
-  if select.select([sys.stdin],[],[],0)[0]:return sys.stdin.readline().strip()
+  if select.select([sys.stdin],[],[],0)[0]:
+   line=sys.stdin.readline()
+   need(line!='','Operator stdin closed; EOF is not authorization')
+   return line.strip()
   return None
 
 def verify_local(s):
