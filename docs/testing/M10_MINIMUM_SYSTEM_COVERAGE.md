@@ -1,0 +1,46 @@
+# M10 — coverage tối thiểu trước tích hợp vật lý
+
+18/12/2026 · Offline preparation, không có hardware execution/approval mới.
+Giữ F-01 session08 nguyên trạng, chờ kết quả. Chỉ stationary switching nằm trong
+scope hiện tại; các hàng active-transition trong matrix cũ là lịch sử, không phải
+một campaign bắt buộc mới. HW luôn có giới hạn identity/fixture, không là reliability PASS.
+
+| Chức năng | Phân loại và bằng chứng tái dùng | Thiếu hụt thực sự / xử lý ngắn nhất |
+|---|---|---|
+| HAND 4 hướng/deadman STOP | **HW verified, scoped**: [M9.1](M9_1_HAND_BENCH_CHECKPOINT.md), [RF4](B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md). Hình học và encoder bench; không ground acceptance | Không lặp bench; kiểm thực dụng trên mô hình lắp hoàn chỉnh sau readiness |
+| VOICE 4 hướng + active spoken STOP | **HW verified, scoped RF4/V3**: [Forward/STOP](B_LITE_VOICE_POWERED_SPOKEN_STOP_CLOSEOUT.md), [Backward](B_LITE_VOICE_POWERED_BACKWARD_CLOSEOUT.md), [turns](B_LITE_VOICE_POWERED_TURNS_CLOSEOUT.md). Raw campaigns vẫn ABORT | Chưa phải loaded/ground hoặc RF5 reliability verdict; tái dùng chức năng, không nạp lại firmware |
+| Stationary HAND↔VOICE/ACK | **HW verified, scoped RF5**: [Triple](M10_STATIONARY_TRIPLE_CLICK_CLOSEOUT.md). ACK thực và post-ACK gate có scope riêng | Demo stationary trên mô hình là ngữ cảnh lắp ráp mới, không chạy lại isolated bench |
+| Held-source/no automatic START khi về HAND | **HW verified**: [Held-source04](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md),0START/output,7s held/released | Đóng scope này; không lặp. Fresh movement sau chuyển mode vẫn phải theo release/Neutral/press hoặc voice confirm |
+| Pending VOICE khi đổi mode | **Partially HW verified + SW**: /pause/pending cancel ở RF5 session06; /pause/settled/resume ở turns. Core authority/epoch software tests | Dùng /pause trước đổi mode, /resume sau ACK/settled; chưa có tự hủy pending qua mode subscription. Đây là giới hạn phối hợp, không cần redesign |
+| M10-XSTOP-ACK-01 | **Partially verified**: PC/core/Bridge STOP mode-independent đã SW verified; actual idle HAND UDP transaction timeout chưa ACK | Một direct STOP0START dưới HAND, payload/timestamps +telemetry; [procedure](M10_XSTOP_OFFLINE_FINDINGS.md). Review trước ground admission |
+| ESP-NOW loss/return | **SW verified + historical/partial HW**: challenge120ms, no cached renewal, expiry/epoch guards; các raw RF4 incidents vẫn FAIL khi đã FAIL | Thiếu current RF5 loss-return end-to-end/no restart. Chỉ kiểm đường còn thiếu; không RF stress/range campaign |
+| UDP/source loss | **SW verified + historical scoped HW**: [UDPv2 loss282ms +47.512s off tail](B_LITE_M9_2_VOICE_SESSION_HARDWARE_REVIEW.md); fail-closed silence đã quan sát | Không relabel identity cũ là current RF5. Bổ sung current path nếu review không đủ; không mặc định flag loss cũ sẽ thắng Monitor440ms |
+| UART errors/stale/duplicate/malformed | **SW verified + partial HW**: parser/CRC/source/epoch tests; actual soft/resync và UART incidents/các closeout cũ | Không cần physical packet-fuzz matrix. Dùng receipts hiện có; thêm stimulus chỉ khi defect thật hoặc thiếu proof output-off/no restart quan trọng |
+| F-01 controlled recovery | **SW verified / current HW PENDING**: đã triển khai F-01; session06/07 chưa tới Monitor/K0 | Chạy đúng session08 đã prepared, rồi review. Không chuẩn bị lại hoặc reset để clear fault |
+| CPU hang/IWDG/WWDG | **Deferred, absent verification** | Giới hạn rõ; cooperative guards không thay watchdog độc lập. Không implementation/campaign mới |
+| Obstacle | **SOFTWARE VERIFIED, physical deferred** | Current OBSTACLE0 không bảo vệ vật cản; không chặn lắp cơ bản |
+
+## Thủ tục hệ thống ngắn nhất đề nghị
+
+1. Kết quả F-01 session08 → review logical START/fault/recovery/no restart; giữ raw ABORT
+   nếu có. Không coi preparation là hardware PASS.
+2. XSTOP: một idle VM-OFF direct STOP dưới actual HAND,0START. Capture trước gửi,
+   đối chiếu outcome/central action riêng. Không hỏi mic/Triple/ARM cho phép đo này.
+3. Chỉ loss-return còn thiếu: cùng cấu hình đang dùng, snapshot output-off và source
+   epoch/authorization trước/sau mất và nối lại. Một stimulus cho mỗi đường RF/UDP
+   thật sự chưa có đủ bằng chứng; không mở active-switch matrix/UART-fuzz rộng.
+   Idle0START có thể chứng minh source retirement/no restart, **không** chứng minh
+   active braking. Nếu active evidence cần bổ sung, đề xuất riêng đúng một stimulus
+   bị thiếu và operator approval; không suy từ idle thành active PASS.
+4. Review cùng existing host/hardware evidence rồi mới đề nghị ground approval.
+   M10-XSTOP phải được giải quyết/characterize bằng dữ liệu; không tự waive.
+
+VM-OFF active loss có thể bị Monitor440ms cắt trước source-loss mechanism: khi đó
+là evidence không isolate được, không communication-loss PASS. Source cache300ms /
+proof160ms và PC feedback148ms là các lớp khác nhau; không tăng timeout, không
+lặp blind. Dùng first cause/timestamps, chọn tối thiểu bổ sung sau review thay vì
+bắt operator thực hiện một timing race thủ công.
+
+Chưa có hardware mới được phép chạy từ tài liệu này. Không tạo launcher cạnh tranh
+hoặc thay pins F-01. Khi F-01 có kết quả, assemble/mocking chỉ scope còn thiếu thực tế,
+tái dùng console/capture/M10.1 cleanup helpers đã kiểm, một terminal nếu khả thi.

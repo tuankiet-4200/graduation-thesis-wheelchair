@@ -5,6 +5,20 @@
 xe lăn hoặc độ tin cậy an toàn sản phẩm. Không tự thực hiện hardware/VM-ON.
 [Bản roadmap trước quyết định mới, giữ nguyên](evidence/M10_SYSTEM/f01_streamlined_20261218_01/roadmap_before_reprioritization.md).
 
+## Gói offline sẵn có để về nhà dùng ngay
+
+F-01 session08 giữ nguyên/pending; không có firmware hay runtime change mới.
+[Coverage thiết yếu](M10_MINIMUM_SYSTEM_COVERAGE.md),
+[XSTOP offline/procedure0START](M10_XSTOP_OFFLINE_FINDINGS.md),
+[checklist điện/cơ](../hardware/M10_PHYSICAL_INTEGRATION_CHECKLIST_VI.md),
+[ground proposal8movement +measurement sheets](M10_GROUND_DEMO_PREPARATION_VI.md),
+[obstacle deferred readiness](M10_OBSTACLE_DEFERRED_READINESS.md),
+[technical reference cho LaTeX](../thesis/M10_TECHNICAL_REFERENCE.md).
+4XSTOP pure-host checks PASS; fresh native obstacle-owner5cases/3976checks PASS,
+không target build. Không có defect buộc đổi deployed source. Chỉ logic-supply/
+assembly/current losses/ground measurements còn phải kiểm thật, không tự điền số đo.
+Các proposal mới không cấp approval hardware; phase1F-01 vẫn là bước đầu khi về nhà.
+
 ## Đã có, không lặp lại bench để làm đẹp verdict
 
 - HAND RF4 và VOICE Forward/Backward/Left/Right, deadman/active spoken STOP đã có

@@ -1,3 +1,21 @@
+**18December — offline physical-integration preparation complete; F-01 unchanged/pending.**
+Current basefa56d1d5; no hardware IO/build/flash/reset/readback and no deployed-code
+or VoiceV3 change. Existing F-01 session08 pins/scripts/empty directories retained,
+no new execution marker. Concise [essential coverage](docs/testing/M10_MINIMUM_SYSTEM_COVERAGE.md),
+[XSTOP source findings/procedure](docs/testing/M10_XSTOP_OFFLINE_FINDINGS.md), [Vietnamese electrical/mechanical
+checklist](docs/hardware/M10_PHYSICAL_INTEGRATION_CHECKLIST_VI.md), [conditional8-movement ground sequence](docs/testing/M10_GROUND_DEMO_PREPARATION_VI.md),
+[deferred obstacle checklist](docs/testing/M10_OBSTACLE_DEFERRED_READINESS.md) and [thesis technical reference](docs/thesis/M10_TECHNICAL_REFERENCE.md)
+prepared. Blank CSV sheets contain no fabricated measurements.4 existing XSTOP
+Python checks freshly PASS with in-memory sockets; one fresh native obstacle-owner
+compatibility run on current shared core PASS5cases/3976checks, fake IO only.
+Acquisition/full platform suites reused by verified historical log hashes; no
+unnecessary rerun or speculative thresholds. No actual firmware defect established,
+so no runtime/host-control source changes were needed. Whole prototype assembly,
+logic-supply topology and ground measurements remain physically unconfirmed.
+Next home order: existing F-01→review→essential XSTOP/loss/no-restart gaps only→
+physical readiness→separately approved riderless ground demo. No new comprehensive
+fault campaign, active switching, watchdog implementation or obstacle activation.
+
 **Local host checkpoint7cf2afed:** F-01 bounded-input/settled-proof corrections and
 focused regressions committed locally; hardware session08 still unexecuted.
 

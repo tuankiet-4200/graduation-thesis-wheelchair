@@ -1,0 +1,6 @@
+CASE shared central policy: both sources x all commands x all obstacle/failure states
+CASE active restricted direction STOP/revoke and clear/recovery never restarts
+CASE active degraded failure retains authority; recovered blocked sensor STOPs; near beams do not stop pivots
+CASE degraded stale/invalid remains unavailable, healthy peer restricts, fresh recovery is automatic
+CASE degraded never masks context/service faults, communication loss or motor faults
+PASS obstacle owner 5 cases/3976 checks; actual cores, modeled hardware only
