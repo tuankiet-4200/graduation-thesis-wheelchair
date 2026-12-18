@@ -4,7 +4,11 @@ Follows [EVIDENCE_RETENTION](EVIDENCE_RETENTION.md) and the established
 [indexed archive policy](M9_2_VOICE_GIT_ARCHIVE.md). No new conflicting retention
 rule: original paths/bytes/results stay intact, source/tests/docs and required
 metadata stay reviewable, large raw/generated payload stays local and indexed.
-No blanket add, clean/reset, deletion, untracking, history rewrite or push.
+No blanket add, clean/reset, original-file deletion, history rewrite or push.
+68 generated preimages briefly added by this checkpoint were subsequently removed
+from the index only, after exact archive membership/SHA verification. Their original
+files remain in place. No path tracked at baseline9d6f1aaa was untracked. The two
+commits and preimage_retention.json preserve this correction transparently.
 
 Before:12651 tracked files,6 modified tracked,0 staged;6642 visible untracked and
 51072 already-ignored untracked files. VS Code's6648 entries are the6+6642, not6648
@@ -42,3 +46,16 @@ Mandatory remaining F-01 is prepared independently with the same deployed images
 Firmware source/tree/artifacts, VoiceV3, RF4 archives and the original preservation
 worktree are unchanged. Full powered/system-fault/ground/sensor/IWDG scopes remain
 open or deferred; repository cleanup does not alter their verdicts.
+
+The immutable F-01 preparation overlays are110757 and107879 bytes, with independent
+full restore/SHA checks. The final overlay includes the empty prepared directory
+structure. The EOF guard is a separate targeted host correction; final34 tests and
+the exact final one-START mock PASS. Final hardware session06 is unexecuted.
+25 older source/test helpers remain intentionally visible/untracked, all byte-identical
+to the before-state and covered by the base archive; they are not hidden or declared
+reviewed. Final counts/checks are in final_audit.json beside the before-inventory.
+
+Final index contains13139 tracked files (baseline12651); visible untracked6642→25.
+Tracked modifications6→0 and staged0 after the local checkpoint. The25 intentional
+helpers remain listed in final_audit.json. Ignored generated/local files remain on
+disk; they were not removed to reduce the Source Control count.

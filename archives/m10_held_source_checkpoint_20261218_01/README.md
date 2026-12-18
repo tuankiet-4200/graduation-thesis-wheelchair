@@ -28,3 +28,10 @@ inventory identity. Restore into a NEW empty directory, never over live evidence
 or reviewed current source; this is also a snapshot of earlier uncommitted tools.
 Historical75 filenames retain their existing provenance/decisions and are not
 primary source to stage. Narrow ignore rules change visibility only after proof.
+
+Later F-01 overlays are separately immutable: f01_preparation_payload.tar.gz
+(first unused preparation,110757bytes) and f01_final_payload.tar.gz (final EOF-safe
+source/mock and session06, including empty prepared directories). Each has its own
+member inventory/manifest and complete temporary restore verification. Keep all
+three archives; never overwrite current source with the earlier before-state.
+The final Git source plus matching local artifact/evidence payload is authoritative.

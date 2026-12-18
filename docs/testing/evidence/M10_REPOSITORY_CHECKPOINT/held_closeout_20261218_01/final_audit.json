@@ -1,0 +1,88 @@
+{
+  "scope": "OFFLINE final checkpoint verification; no F-01 hardware verdict",
+  "before_counts": {
+    "tracked": 12651,
+    "visible_untracked": 6642,
+    "ignored_untracked": 51072,
+    "modified_tracked": 6,
+    "staged": 0
+  },
+  "after_index_counts": {
+    "tracked": 13139,
+    "visible_untracked": 25,
+    "ignored_untracked": 57457,
+    "unstaged_tracked": 0,
+    "staged": 111
+  },
+  "baseline_tracked_paths_all_retained": true,
+  "historical75": {
+    "count": 75,
+    "all_SHA256_size_match": true,
+    "original_paths_untracked": true
+  },
+  "original_archives_unchanged": 16,
+  "new_archives": [
+    {
+      "path": "archives/m10_held_source_checkpoint_20261218_01/checkpoint_payload.tar.gz",
+      "bytes": 92198337,
+      "sha256": "c445e6115c5bd0293c8bcfc360c53f70cf1d2996f4d20b113d9aa89ec12d3265"
+    },
+    {
+      "path": "archives/m10_held_source_checkpoint_20261218_01/f01_preparation_payload.tar.gz",
+      "bytes": 110757,
+      "sha256": "015c9662fc9cc18516aa721c6df4fbae49a85c956705378f139a01ee1b277955"
+    },
+    {
+      "path": "archives/m10_held_source_checkpoint_20261218_01/f01_final_payload.tar.gz",
+      "bytes": 107879,
+      "sha256": "6ea270b1cc7456811dfaa6905bdba114d37ba26643206b15ed45d8ad95579528"
+    }
+  ],
+  "original_hardware_evidence_files_unchanged": 5220,
+  "firmware_and_Voice_source_unchanged": true,
+  "deployed_readback_files_verified": 7,
+  "Voice_tree": "894a3414220f5585ee30f1dc3450298f8e872c4b",
+  "historical_refs_unchanged_except_approved_develop": true,
+  "worktrees": "worktree /home/kietnt/Projects/graduation-thesis-wheelchair\nHEAD 83314ff9d1d7a6675589f1b7210e2d74cf1ffd78\nbranch refs/heads/preservation/pre-m9-2-voice-20261217\n\nworktree /home/kietnt/Projects/graduation-thesis-voice\nHEAD 854c032c00259d170a1801d14dff66258f049f2e\nbranch refs/heads/feature/voice-whisper\n\nworktree /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01\nHEAD 7e228321d8663d512621edea5b979c1df5cdb1c8\nbranch refs/heads/develop\n\nworktree /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/m9_2_voice_20261216_01\nHEAD 0188691477fc012f37ae15492c3de85a290fd09c\nbranch refs/heads/integration/m9-2-voice-v3-20261216\n\n",
+  "intentional_visible_untracked": [
+    "tests/m10_rf5/deploy_mock.py",
+    "tests/m10_rf5/deploy_verification_c0_mock.py",
+    "tests/m10_rf5/fresh_identity_mock.py",
+    "tests/m10_rf5/recovery_mock.py",
+    "tests/m10_rf5/run_operator_mock.py",
+    "tests/m10_rf5/run_simple_mock.py",
+    "tests/m10_rf5/serial_rx_mock.py",
+    "tests/m10_rf5/stm32_resume_mock.py",
+    "tests/m10_rf5/test_console_view.py",
+    "tests/m10_rf5/test_deployment.py",
+    "tests/m10_rf5/test_execution_order.py",
+    "tests/m10_rf5/test_fresh_identity.py",
+    "tests/m10_rf5/test_guards.py",
+    "tests/m10_rf5/test_nm_powersave.py",
+    "tests/m10_rf5/test_recovery.py",
+    "tests/m10_rf5/test_remaining.py",
+    "tests/m10_rf5/test_serial_rx.py",
+    "tests/m10_rf5/test_simple_console.py",
+    "tests/m10_rf5/test_stlink_resume.py",
+    "tools/build_m10_rf5.py",
+    "tools/m10_rf5_readback_recovery.py",
+    "tools/m10_rf5_simple.py",
+    "tools/m10_rf5_stm32_resume.py",
+    "tools/review_m10_hand_timing.py",
+    "tools/review_m10_rf5_build.py"
+  ],
+  "retention": "All originals remain local; archived payload integrity and temporary restoration verified separately; no remote backup claimed",
+  "final_preparation": {
+    "session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261218_06",
+    "mock_PASS": true,
+    "source_script_identity_PASS": true,
+    "not_executed": true,
+    "planned_STARTs": 1
+  },
+  "checkpoints": [
+    "3fa9673c186cee81b0a76a06f5d33209ecfb434d",
+    "8e47d1efa74dec1301731f1a2796533cab53a8ad",
+    "7e228321d8663d512621edea5b979c1df5cdb1c8"
+  ],
+  "review_note": "68 newly-added generated preimages removed from index only; not original baseline tracked files. Originals and before-state archive retained. final commit identity reported after commit, avoiding self-reference."
+}

@@ -5,8 +5,10 @@ Capture INTENTIONAL_OPERATOR_CLOSURE, both exits0, final VM OFF receipt, ABORT n
 resync+1 on released Hand proof clears prior comm_hold; no new soft/hard/UART/parser/
 overflow. Earlier ABORTs retained. [Closeout](docs/testing/M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md).
 Tooling3fa9673c retains automatic physical proofs +explicit mode/START/K0 authorization,
-readable prompts/full raw and concise file-backed outcomes.24 host tests PASS; exact
-simplified F-01 mock PASS. F-01 remains HARDWARE PENDING, with same diagnostic Hand /
+readable prompts/full raw and concise file-backed outcomes. EOF guard7e228321
+rejects closed stdin as authorization.34 focused host tests PASS; final exact
+simplified F-01 mock PASS. Fresh f01_recovery_vmoff_20261218_06 is unexecuted. Archive
+overlays preserve both unused preparations; no fabricated hardware PASS. F-01 remains HARDWARE PENDING, with same diagnostic Hand /
 RF5 Bridge /STM32F-01 OBSTACLE0/V3. No firmware/build/flash/reset/readback/hardware IO.
 Repository checkpoint uses existing retention policy:16962-file archive full restore/
 SHA/mode PASS,75 historical payloads intact, selective Git/source visibility changes

@@ -1,9 +1,11 @@
 **Held-source scope CLOSED:** session04 has scoped hardware PASS; do not rerun A.
 Use [closeout](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md). Next is the independently
 prepared simplified F-01 using the same deployed firmware, explicit manual START/
-K0 and automatic physical proof. Other active/system scopes below remain pending.
+K0 and automatic physical proof. Only fresh f01_recovery_vmoff_20261218_06 is current;
+all older numbered preparation commands below are historical. Other active/system
+scopes below remain pending.
 
-**Latest continuation:** held-source01 aborted during shared console initialization,
+**Historical preparation note (superseded by closed session04):** held-source01 aborted during shared console initialization,
 not a held-source result. Use ONLY session02 in the
 [operator runbook](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md), after reading the
 [shared connection review](M10_SHARED_CONSOLE_CONNECTION_REVIEW.md). Physical cause/

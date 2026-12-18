@@ -1,0 +1,75 @@
+{
+  "status": "PROPOSED pin allocation retained, electrical/physical readiness NOT VERIFIED",
+  "hardware_execution": false,
+  "motor_VM": "Must remain physically disconnected",
+  "known_inventory": "Two GY-530 boards owned per10December record; no new assembly/power/I2C evidence",
+  "bus": {
+    "instance": "I2C1",
+    "clock_hz_proposed": 100000,
+    "SCL": "PB8 AF4 open-drain",
+    "SDA": "PB9 AF4 open-drain",
+    "external_pullups": "Audit actual rail/equivalent resistance and levels; no automatic3.3V pull-up addition",
+    "GPIO1": "unconnected, scheduled readiness polling"
+  },
+  "front": {
+    "VCC": "proposed module input3.3V only after rail/regulator verification",
+    "GND": "common logicGND",
+    "XSHUT": "PC4 open-drain LOW/release, GPIO_NOPULL",
+    "address_7bit": "0x30",
+    "HAL_address": "0x60"
+  },
+  "rear": {
+    "VCC": "same verified logic supply, never VM",
+    "GND": "common logicGND",
+    "XSHUT": "PC5 open-drain LOW/release, GPIO_NOPULL",
+    "address_7bit": "0x31",
+    "HAL_address": "0x62"
+  },
+  "initial_address": {
+    "address_7bit": "0x29",
+    "HAL_address": "0x52"
+  },
+  "pin_conflicts_to_verify": [
+    "PB8 shared nRF_IRQ/socket",
+    "PC5 shared TFT PEN via reference R17; not a pull-up",
+    "No numeric header index guaranteed; use physical GPIO labels and measured continuity"
+  ],
+  "electrical_blockers": [
+    "Unknown breakout10-pin IC/regulator/translation topology",
+    "Sensor AVDD/IO rail/pull-ups not measured",
+    "Module supply headroom/combined bus rise/fall/LOW margins not established"
+  ],
+  "placement_blockers": [
+    "Front/rear lens heights/angles/body offsets not measured",
+    "Swept pivot coverage not established; pivot_coverage_verified must remain false until reviewed proof"
+  ],
+  "physical_parameters_not_selected": [
+    "block/clear mm",
+    "clear acquisition count",
+    "stale/service/transaction/init/ranging deadlines",
+    "maximum validated physical speed/stopping envelope"
+  ],
+  "preserved_pins": [
+    "PA2/3 USART2",
+    "PA13/14 SWD",
+    "PA5 diagnostic",
+    "PA0/1 TIM2 encoder",
+    "PA6/7 TIM3 encoder",
+    "PD12/13 TIM4 PWM",
+    "PD0..4 motor",
+    "PE4 K0"
+  ],
+  "reused_sources": {
+    "firmware/stm32_controller/SensorMeasurement/Inc/sensor_measurement.h": "498db1ea6e79cdb03f974a09c3d2544143b8bc5b75cdf520b8e32a813e22e438",
+    "firmware/stm32_controller/SensorMeasurement/Src/sensor_measurement.c": "9b4400844dab416728cfe30c9ccc6ccd3efc45d7f65c8578ba152c3e5e00d925",
+    "firmware/stm32_controller/ObstacleMonitor/Inc/obstacle_monitor.h": "545fefe80926a8ea4560480115188bb8e4f37bcda5299ba688c26b97d067b866",
+    "firmware/stm32_controller/ObstacleMonitor/Src/obstacle_monitor.c": "726498138a8d9f7d6807d67f25b4f3221d2ffd4c9f8d76a45f154e502dc0086a"
+  },
+  "current_project_scope": [
+    "English Voice",
+    "Continuous Forward/Backward with existing limits",
+    "90-degree odometry Left/Right",
+    "Two drive encoders, no independent measurement wheel"
+  ],
+  "plan": "docs/testing/M10_OBSTACLE_INTEGRATION_PLAN.md"
+}

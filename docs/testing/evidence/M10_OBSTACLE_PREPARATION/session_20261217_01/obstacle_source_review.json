@@ -1,0 +1,51 @@
+{
+  "M8_SENSOR_MEASUREMENT_CORE": {
+    "receipt_sha256": "02715ad5ebad659098cc7a5626f7eedcb606ff84a2b9905f6e6a35a97885bfff",
+    "historical_only": true,
+    "matched_reusable_sources": 7,
+    "changed_reusable_sources": [],
+    "passed": "historical runs exit0",
+    "compiled_now": false
+  },
+  "M8_OBSTACLE_MONITOR_CORE": {
+    "receipt_sha256": "372606c407f4f418459245e77751b97d6add9b78b445ed46ed2c24bb6f2b5439",
+    "historical_only": true,
+    "matched_reusable_sources": 11,
+    "changed_reusable_sources": [],
+    "passed": true,
+    "compiled_now": false
+  },
+  "current_target": {
+    "I2C_HAL_disabled": true,
+    "HAL_I2C_source_files": [],
+    "VL53_driver_files": [],
+    "new_firmware_diff": false
+  },
+  "web_references": [
+    {
+      "title": "VL53L0X datasheet DS11555 Rev6",
+      "url": "https://www.st.com/resource/en/datasheet/vl53l0x.pdf",
+      "used_for": "chip operating levels, not identification of unknown breakout PCB"
+    },
+    {
+      "title": "AN4846 Rev1",
+      "url": "https://www.st.com/resource/en/application_note/an4846-using-multiple-vl53l0x-in-a-single-design-stmicroelectronics.pdf",
+      "used_for": "independent XSHUT/address enumeration"
+    },
+    {
+      "title": "UM2039 Rev2",
+      "url": "https://www.st.com/resource/en/user_manual/um2039-world-smallest-timeofflight-ranging-and-gesture-detection-sensor-application-programming-interface-stmicroelectronics.pdf",
+      "used_for": "platform-isolated API and start/data-ready/result operation"
+    },
+    {
+      "title": "STM32F407 DS8626 Rev12",
+      "url": "https://www.st.com/resource/en/datasheet/stm32f407ve.pdf",
+      "used_for": "PB8/PB9 AF4 and package pin mapping"
+    },
+    {
+      "title": "F4VE reference schematic2016-01-05",
+      "url": "https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F407VET6-STM32_F4VE_V2.0.pdf",
+      "used_for": "reference board shared nets only; actual board continuity still unmeasured"
+    }
+  ]
+}
