@@ -71,12 +71,14 @@ def require_serial_readiness(s):
 def report_not_started(p,action,exc):
  append(p/'sequence_rejections.jsonl',dict(utc=UTC(),action=action,reason=str(exc),classification='NOT_STARTED_PREREQUISITE',actual_exit=3))
  print('NOT STARTED: '+str(exc)+'. No execution marker or hardware action by this invocation.\nOrder: P0 -> C0 -> B -> A -> C1 -> C2 -> A fault -> C3 -> C4 -> C5.\nComplete the prerequisite; existing live budgets still apply.',flush=True)
-def copy_output(child,path,session,buffer=None):
+def copy_output(child,path,session,buffer=None,emit=None):
  try:
   with path.open('x') as f:
    for line in child.stdout:
     if buffer is not None:buffer.append(line)
-    f.write(line);f.flush();print(line,end='',flush=True)
+    f.write(line);f.flush()
+    if emit is None:print(line,end='',flush=True)
+    else:emit(line)
  except BaseException as exc:latch(session,'C/log','Raw PC writer failed: '+str(exc))
 def rows(p):
  if not Path(p).exists():return []
@@ -242,6 +244,15 @@ def preflight(s):
  save(s.p/'preflight.json',dict(utc=UTC(),VM='PHYSICALLY DISCONNECTED',readback_references=references,home_connection=home,network_used=not s.pins.get('rf_only',False)))
  print('PREFLIGHT PASS. No device command sent. Start B, then A idle.')
 
+def console_message(text,independent=False,single_console=False):
+ if independent and text.startswith('[B] READY / VOICE ACK'):
+  return '[B] VOICE MODE ACK CONFIRMED — ADMISSION NOT COMPLETE. KEEP DEADMAN RELEASED AND HAND NEUTRAL. DO NOT PRESS OR TILT.'
+ if independent and text.startswith('[hand] HAND READY:'):
+  return '[hand] CALIBRATION/NEUTRAL READY ONLY — wait for the current launcher instruction; this is not a press cue.'
+ if single_console and text.startswith('[B] READY / VOICE ACK'):
+  return '[B] READY / VOICE ACK CONFIRMED. Launcher continues automatically; no extra terminal command.'
+ return text
+
 def console(s):
  verify_local(s);need((s.p/'preflight.json').exists(),'C0 required');once(s.p/'console.once')
  s.io.usb();ports={};start=time.monotonic();buffers={'bridge':'','hand':''};sent=False;ack=False;done_requests=set();pending=None;hand_ready=None;startup_raw=[]
@@ -250,11 +261,11 @@ def console(s):
  initialization=ConsoleInitialization(start) if s.pins.get('single_console') else None
  initial_mode=s.pins.get('initial_mode',4);need(initial_mode in (1,4),'Invalid initial mode')
  from m10_rf5_console_view import ConsoleView
- view=ConsoleView(start,emit=lambda text:print('[B] READY / VOICE ACK CONFIRMED. Launcher continues automatically; no extra terminal command.' if initialization and text.startswith('[B] READY / VOICE ACK') else text,flush=True))
+ view=ConsoleView(start,emit=lambda text:print(console_message(text,bool(s.pins.get('independent_scope')),bool(initialization)),flush=True))
  pattern=re.compile(r'MODE_RESULT request=(\d+) outcome=(\d+) selected=(\d+) state=(\d+) session=([0-9a-fA-F]+)')
  try:
   for role in PORTS:ports[role]=s.io.serial(role)
-  save(s.p/'console/serial_settings.json',{role:s.io.serial_settings(port) for role,port in ports.items()})
+  save(s.p/'console/serial_settings.json',{role:dict(**s.io.serial_settings(port),connection_setup=getattr(port,'m10_connection_setup',None)) for role,port in ports.items()})
   if initialization:print('Single-open console: up to5s initial open transients retained; require5 clean seconds and fresh calibrated Neutral, then actual VOICE ACK. No reopen/reset.',flush=True)
   while not (s.p/'operator_finished.json').exists():
    s.clear();now=time.monotonic();need(now-start<1200,'Fixed1200s console budget')
@@ -342,7 +353,7 @@ def udp_stop(s):
  (s.p/'pc/udp_stop/console.log').write_text(text)
  save(s.p/'pc/udp_stop/exit.json',dict(actual_exit=child.returncode,utc=UTC()))
  need(child.returncode==0 and 'STOPPED' in text,'Connectivity STOP not confirmed')
- print('UDP STOP PASS. Start the single persistent PC phase.')
+ print('PASS — CONNECTIVITY STOP CONFIRMED. KEEP DEADMAN RELEASED/NEUTRAL; wait for the START authorization prompt.' if s.pins.get('independent_scope')=='f01' else 'UDP STOP PASS. Start the single persistent PC phase.')
 
 def hand_ack(s,mode,since):
  records=[r for r in rows(s.p/'console/hand_mode.jsonl') if r['monotonic_s']>=since]
@@ -540,10 +551,14 @@ def review(s):
  # Read-only; ABORT is deliberately allowed here.
  inventory={str(p.relative_to(s.p)):sha(p) for p in s.p.rglob('*') if p.is_file() and p.name!='offline_review.json'}
  report=dict(utc=UTC(),scope='OFFLINE ONLY; no automatic hardware acceptance',ABORT=load(s.p/'ABORT.json') if (s.p/'ABORT.json').exists() else None,files=inventory,capture={})
- if s.pins.get('standalone_phase'):report['declared_phase']=s.pins['standalone_phase']
+ if s.pins.get('standalone_phase'):report['declared_phase']=s.pins.get('independent_scope',s.pins['standalone_phase'])
  for name in ('idle','fault'):
-  f=s.p/f'capture/{name}/ending.json';report['capture'][name]=load(f) if f.exists() else 'NOT PLANNED IN TRIPLE PHASE' if name=='fault' and s.pins.get('standalone_phase')=='triple' else 'INCOMPLETE'
- save(s.p/'offline_review.json',report);print(json.dumps({k:v for k,v in report.items() if k!='files'},indent=2))
+  f=s.p/f'capture/{name}/ending.json';report['capture'][name]=load(f) if f.exists() else ('NOT PLANNED IN HELD-SOURCE PHASE' if s.pins.get('independent_scope')=='held' else 'NOT PLANNED IN TRIPLE PHASE') if name=='fault' and s.pins.get('standalone_phase')=='triple' else 'INCOMPLETE'
+ save(s.p/'offline_review.json',report)
+ if s.pins.get('independent_scope'):
+  summary=dict(scope='OFFLINE SUMMARY; hardware verdict requires review',phase=report['declared_phase'],ABORT=report['ABORT'],capture={k:v.get('status') if isinstance(v,dict) else v for k,v in report['capture'].items()},evidence=str(s.p),full_inventory='offline_review.json')
+  print(json.dumps(summary,indent=2))
+ else:print(json.dumps({k:v for k,v in report.items() if k!='files'},indent=2))
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--session',type=Path,required=True);p.add_argument('action',choices=['preflight','console','capture-idle','capture-fault','check-c1','udp-stop','pc-idle','fault','finish','review','abort']);a=p.parse_args();pins=load(a.session/'pins.json');backend=os.environ.get('M10_RF5_MOCK_BACKEND')

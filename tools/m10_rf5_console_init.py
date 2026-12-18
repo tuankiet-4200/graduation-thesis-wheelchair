@@ -5,18 +5,20 @@ may contain corruption/POWERON boot records; then require five clean seconds,
 fresh repeated calibrated Neutral, and a separately requested actual VOICE ACK.
 No reopening, flush, reset, movement or deadline changes are performed here.
 """
-import re
+import re,time
 from m10_rf5_serial_rx import HAND,bad_bytes
 
 BOOT=re.compile(r'rst:0x[0-9a-fA-F]+|ets Jun|ESP-ROM:|boot:.*ESP-IDF|main_task: Calling app_main')
 FATAL=re.compile(r'Guru Meditation|abort\(\)|FIRST_FAULT reason|UART_RECOVERY|Rebooting|Brownout')
 
 def open_console(role):
- """pyserial3.5 POSIX open, preserving queued input instead of its implicit flush.
+ """One descriptor, one explicit baud edge57600 ->115200 before admission.
 
- False DTR/RTS are requested BEFORE opening. No software pulse is issued, but
- this cannot guarantee that the USB driver/board produces no electrical edge.
- HUPCL is cleared to avoid requesting a hangup on normal close.
+ Requests DTR/RTS false before open; never flushes or reopens. The intermediate
+ rate forces a different termios configuration rather than reapplying an equal
+ cached setting. Both states are checked; all received bytes remain available
+ for raw capture and the unchanged initial5s/clean5s/bounded30s policy.
+ This cannot prove the electrical baud/reset state; those remain hardware facts.
  """
  import serial,termios
  from m10_rf5_operator import PORTS
@@ -24,11 +26,20 @@ def open_console(role):
  if serial.VERSION!='3.5':raise RuntimeError('Console open policy reviewed for installed pyserial3.5 only')
  class PreserveInput(serial.Serial):
   def _reset_input_buffer(self):pass  # Serial.open() in the installed3.5 calls this.
- port=PreserveInput(port=None,baudrate=115200,bytesize=8,parity='N',stopbits=1,timeout=0,xonxoff=False,rtscts=False,dsrdtr=False,exclusive=True)
+ port=PreserveInput(port=None,baudrate=57600,bytesize=8,parity='N',stopbits=1,timeout=0,xonxoff=False,rtscts=False,dsrdtr=False,exclusive=True)
  port.dtr=False;port.rts=False;port.port=PORTS[role]
  try:
-  port.open();flags=termios.tcgetattr(port.fileno());flags[2]&=~termios.HUPCL;termios.tcsetattr(port.fileno(),termios.TCSANOW,flags)
-  serial_settings(port);return port
+  begin=time.monotonic();port.open()
+  flags=termios.tcgetattr(port.fileno())
+  if flags[4]!=termios.B57600 or flags[5]!=termios.B57600:raise RuntimeError('Initial57600 termios configuration not applied')
+  flags[2]&=~termios.HUPCL;termios.tcsetattr(port.fileno(),termios.TCSANOW,flags)
+  transition=time.monotonic();port.baudrate=115200
+  serial_settings(port)
+  port.m10_connection_setup=dict(policy='single_open_explicit_baud_edge_v1',role=role,
+      opened_monotonic_s=begin,baud_transition_monotonic_s=transition,
+      target_ready_monotonic_s=time.monotonic(),baud_sequence=[57600,115200],
+      serial_opens=1,flush_calls=0,UART_TX_bytes=0,DTR_requested=False,RTS_requested=False)
+  return port
  except BaseException:port.close();raise
 
 class ConsoleInitialization:
