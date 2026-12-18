@@ -1,7 +1,23 @@
+**18December current scope overrides historical plan below:** use only simplified
+F-01 session08 in the [seven-step runbook](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md).
+Held-source/bench Triple/directions are CLOSED. After F-01, only essential STOP,
+loss-output inhibition/no-auto-restart and M10-XSTOP-ACK-01 characterization remain
+before physical readiness/ground admission. Stationary mode switching only; old
+active-transition/seven-stimulus campaign proposals are outside current scope.
+IWDG/CPU-hang deferred with explicit limitations; physical sensors after basic
+ground functionality. [Authoritative roadmap](M10_COMPLETION_PLAN.md).
+All older preparation commands below are historical, not current instructions.
+
+**F-01 current continuation:** session06 is ABORT due to the host18RPM expectation,
+not operator sequence or a demonstrated firmware defect. Correct RF5 target is
++30/+30RPM. Monitor/K0 are still unverified.28 host tests/four launcher mocks PASS;
+use only session07 in the [current runbook](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md).
+[Forensic review](M10_F01_TARGET_GUARD_REVIEW.md). Same deployed firmware/V3, no build.
+
 **Held-source scope CLOSED:** session04 has scoped hardware PASS; do not rerun A.
 Use [closeout](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md). Next is the independently
 prepared simplified F-01 using the same deployed firmware, explicit manual START/
-K0 and automatic physical proof. Only fresh f01_recovery_vmoff_20261218_06 is current;
+K0 and automatic physical proof. Only fresh f01_recovery_vmoff_20261218_07 is current;
 all older numbered preparation commands below are historical. Other active/system
 scopes below remain pending.
 

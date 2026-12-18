@@ -1,0 +1,178 @@
+{
+  "verdict": "Original session06 ABORT retained; demonstrated host exact-target expectation/mock defect; no firmware defect supported",
+  "original_files_verified": 359,
+  "segments": {
+    "idle": {
+      "samples": 47,
+      "CLI_receipts": 142,
+      "first_tick": 5562888,
+      "last_tick": 5577944
+    },
+    "fault": {
+      "samples": 52,
+      "CLI_receipts": 157,
+      "first_tick": 5578695,
+      "last_tick": 5595106
+    }
+  },
+  "CLI_exit0_and_raw_pair_decode_PASS": 299,
+  "serial_raw_reconstruction_PASS": true,
+  "ABORT": {
+    "utc": "2026-12-18T09:15:02.515301+00:00",
+    "actor": "A/fault",
+    "reason": "CampaignAbort: Wrong Forward targets"
+  },
+  "offending": {
+    "row_index": 51,
+    "cli_request": "cli_00154.txt",
+    "cli_snapshot": "cli_00155.txt",
+    "cli_companion": "cli_00156.txt",
+    "host_receive_utc": "2026-12-18T09:15:02.515096+00:00",
+    "host_request_monotonic_s": 6303.425343413,
+    "host_receive_monotonic_s": 6303.529238183,
+    "central_tick": 5595106,
+    "ack": 415,
+    "companion_tick": 5595106,
+    "companion_ack": 415,
+    "left_millirpm": 30000,
+    "right_millirpm": 30000,
+    "old_host_expected_each": 18000,
+    "reviewed_RF5_expected_each": 30000,
+    "generation": 1,
+    "command": 1,
+    "central_state": 2,
+    "motion_state": 2,
+    "motion_state_name": "MOTION_FORWARD",
+    "central_state_name": "ICR_ACTIVE",
+    "motion_reason": 2,
+    "start_ms": 5594907,
+    "elapsed_since_backend_start_ms": 199,
+    "STBY": 1,
+    "PI_mask": 3,
+    "CCR1": 160,
+    "CCR2": 138,
+    "speed_millirpm": [
+      0,
+      0
+    ],
+    "first_valid": 0,
+    "faults": 0,
+    "icr_fault": 0,
+    "service_gap_max": 5
+  },
+  "explicit_inputs": [
+    {
+      "utc": "2026-12-18T09:14:58.414207+00:00",
+      "prompt": "VM OFF. Press ENTER to AUTHORIZE ONE MONITOR START (logical Forward only); actual START still needs your manual /confirm 1: ",
+      "actual": "",
+      "expected": ""
+    },
+    {
+      "utc": "2026-12-18T09:15:02.193381+00:00",
+      "actual": "/confirm 1",
+      "scope": "Explicit sole logical START confirmation"
+    }
+  ],
+  "PC_START": {
+    "request": 2,
+    "type": "START",
+    "sent_token": "3dea2a33858b5c6e3dea2a33858b5c6f",
+    "active": 0,
+    "send_utc": "2026-12-18T09:15:02.229299+00:00",
+    "send_monotonic_s": 6303.243454037,
+    "receive_monotonic_s": 6303.278813831,
+    "rtt_ms": 35.35979399930511,
+    "authority": "ACCEPTED",
+    "central_beacon_ms": 5594902,
+    "reason": "OK",
+    "received_token": "3dea2a33858b5c6e3dea2a33858b5c6f"
+  },
+  "PC_START_receive_utc_derived": "2026-12-18T09:15:02.264659+00:00",
+  "PC_STOP": {
+    "request": 8,
+    "type": "STOP",
+    "sent_token": "",
+    "active": 0,
+    "send_utc": "2026-12-18T09:15:02.517827+00:00",
+    "send_monotonic_s": 6303.531974734,
+    "receive_monotonic_s": 6303.571552414,
+    "rtt_ms": 39.57767999963835,
+    "authority": "STOPPED",
+    "central_beacon_ms": 5595196,
+    "reason": "OK",
+    "received_token": ""
+  },
+  "PC_STOP_receive_utc_derived": "2026-12-18T09:15:02.557405+00:00",
+  "PC_final_transport_state": "STOPPED",
+  "cleanup_STOP_after_snapshot_receipt_ms": 2.7365509995433968,
+  "cleanup_STOP_after_ABORT_UTC_ms": 2.5260000000000002,
+  "STOP_report_minus_backend_START_ms": 289,
+  "STOP_timestamp_limit": "5595196 is a STOPPED report tick; no post-STOP backend snapshot proves exact stop_ms. No host/STM clock synchronization assumed.",
+  "counter_deltas_through_last_sample": {
+    "starts": 1,
+    "icr_starts": 1,
+    "generation": 1,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0,
+    "recoveries": 0
+  },
+  "actual_exit_records": {
+    "utc": "2026-12-18T09:15:02.581254+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "console",
+        "actual_exit": -2
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": 0
+      },
+      {
+        "action": "capture-fault",
+        "actual_exit": -2
+      },
+      {
+        "action": "pc-fault",
+        "actual_exit": 2
+      }
+    ]
+  },
+  "raw_PC_exit_receipt": {
+    "utc": "2026-12-18T09:15:02.517546+00:00",
+    "actual_exit": null,
+    "classification": "INCOMPLETE/ABORT; no expected-fault PASS"
+  },
+  "capture_fault_ending_present": false,
+  "source_commit": "15e72f781694528d7d95ac03d8ff646de6bb00b1",
+  "verified_source_hashes": {
+    "firmware/stm32_controller/MotionControl/Src/motion_controller.c": "6654fc9dfb095a7cf4994f27e41a980ed2fb74880f8261bda886e629c396ed3f",
+    "firmware/stm32_controller/MotionControl/Src/differential_drive.c": "94afd780f835d9519cd92d75921e8951d935fcc99896ca517cc3adb6d8622e08",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "c911841fddff751df9754f02f08b75425d00b4fefd81141271baadcad8fdeaaa",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "0a87ee02f4ae02246667b84241d2702f131200baab529ac5d7345d3fb916000e"
+  },
+  "compiled_configuration_obstacle": 0,
+  "retained_deployment_images_PASS": 7,
+  "prior_accepted_Forward": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_spoken_stop_v3_20261216_01/capture/snapshots.jsonl",
+    "sha256": "074de8eeb241c99f30f1f8d87b07d3f01c89372af6da858a38c0212c81d98a4c",
+    "active_samples": 8,
+    "right_left_millirpm": [
+      30000,
+      30000
+    ]
+  },
+  "fix": "Only host exact-target predicate 18000->30000 and detailed failure message; fake active targets corrected independently. Other guard AST unchanged.",
+  "limitations": [
+    "No Monitor fault, K0 recovery, post-STOP settled tail or complete F-01 PASS.",
+    "PC exit2 in cleanup is not classified EXPECTED_MONITOR_FAULT_STIMULUS; raw INCOMPLETE/ABORT receipt with actual_exit null remains. launcher_exit records actual PC exit2.",
+    "Missing capture/fault/ending.json is retained as missing; no synthetic ending or completion marker.",
+    "Unchanged cumulative uart_errors/comm_soft predate this attempt; no new sampled integrity fault.",
+    "No powered operation or physical rotation inferred with VM disconnected."
+  ]
+}

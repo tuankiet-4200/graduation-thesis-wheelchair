@@ -1,0 +1,230 @@
+{
+  "classification": "SOFTWARE/MOCK VERIFIED; HARDWARE PENDING",
+  "session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261218_08",
+  "focused_host_tests": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "test_streamlined_f01",
+      "test_forward_target_evidence",
+      "test_independent",
+      "test_physical_gate_ui",
+      "test_stdin_authorization",
+      "test_concise_output"
+    ],
+    "hardware_execution": false,
+    "firmware_build": false
+  },
+  "final_assembled_cases": [
+    {
+      "scope": "f01",
+      "case": "stdin_eof",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "confirm_timeout",
+      "actual_exit": 1,
+      "manual_START_confirmations": 0,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "held_k0_recovers",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "normal",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "input_corrections",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "cleanup_failure",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "wrong_fault",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "released_proof_stale",
+      "actual_exit": 1,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "premature_confirm",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    },
+    {
+      "scope": "f01",
+      "case": "delayed_telemetry",
+      "actual_exit": 0,
+      "manual_START_confirmations": 1,
+      "PASS": true,
+      "hardware_execution": false
+    }
+  ],
+  "case_proofs": {
+    "wrong_fault": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 0,
+      "raw_ABORT": {
+        "utc": "2026-12-18T14:03:03.372268+00:00",
+        "actor": "A/fault",
+        "reason": "CampaignAbort: Not intended Monitor startup fault"
+      }
+    },
+    "released_proof_stale": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n"
+      ],
+      "manual_K0_observations": 1,
+      "raw_ABORT": {
+        "utc": "2026-12-18T14:03:56.654079+00:00",
+        "actor": "independent/f01",
+        "reason": "CampaignAbort: Bounded evidence wait expired"
+      }
+    },
+    "delayed_telemetry": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n",
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 2,
+      "raw_ABORT": null
+    },
+    "premature_confirm": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n",
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 2,
+      "raw_ABORT": null
+    },
+    "stdin_eof": {
+      "manual_confirmations": 0,
+      "mode_writes": [
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 0,
+      "raw_ABORT": {
+        "utc": "2026-12-18T09:39:54.492805+00:00",
+        "actor": "independent/f01",
+        "reason": "CampaignAbort: Operator stdin closed; EOF is not authorization"
+      }
+    },
+    "confirm_timeout": {
+      "manual_confirmations": 0,
+      "mode_writes": [
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 0,
+      "raw_ABORT": {
+        "utc": "2026-12-18T09:40:28.919912+00:00",
+        "actor": "independent/f01",
+        "reason": "CampaignAbort: Expected Monitor FAULT/actual exit2 not isolated"
+      }
+    },
+    "held_k0_recovers": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n"
+      ],
+      "manual_K0_observations": 1,
+      "raw_ABORT": {
+        "utc": "2026-12-18T09:41:09.783101+00:00",
+        "actor": "independent/f01",
+        "reason": "CampaignAbort: Settled mode/fault mismatch"
+      }
+    },
+    "cleanup_failure": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n",
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 2,
+      "raw_ABORT": {
+        "utc": "2026-12-18T09:40:36.504415+00:00",
+        "actor": "console",
+        "reason": "RuntimeError: MOCK console cleanup failure"
+      }
+    },
+    "input_corrections": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n",
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 2,
+      "raw_ABORT": null
+    },
+    "normal": {
+      "manual_confirmations": 1,
+      "mode_writes": [
+        "\nmode voice\n",
+        "\nmode hand\n",
+        "\nmode voice\n"
+      ],
+      "manual_K0_observations": 2,
+      "raw_ABORT": null
+    }
+  },
+  "exact_generated_script_match": true,
+  "prepared_directories_PASS": true,
+  "pins_and_7_deployment_images_PASS": true,
+  "Whisper_assets_required": false,
+  "planned_STARTs": 1,
+  "sole_authorization": "Fresh manual /confirm 1 after visible [2/7] pending cue; no preceding Enter authorization",
+  "original_session06_files_unchanged": 359,
+  "original_session07_files_unchanged": 321,
+  "firmware_and_Voice_unchanged": true,
+  "hardware_execution": false,
+  "session08_not_executed": true
+}

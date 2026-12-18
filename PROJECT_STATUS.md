@@ -1,3 +1,51 @@
+**Local host checkpoint7cf2afed:** F-01 bounded-input/settled-proof corrections and
+focused regressions committed locally; hardware session08 still unexecuted.
+
+**18December — current: F-01 simplified session08 READY; prototype-first scope approved.**
+Session07 ABORT retained:87 raw pairs/263 CLI verified,0 new START/output; typed
+`/confirm 1` hit a redundant Enter gate before Forward PC launch. That gate is
+removed. Sole START authorization is `/confirm 1` after cue[2/7]. Queued input is
+rejected; harmless input corrections keep the original deadline; EOF/timeout never
+authorize. Post-transition settled proof retains full7s and all live/off/counter
+checks, without pulling pre-transition samples from an8s lookback. Boot/raw logs
+remain complete in files; Home profile read automatically; unused Whisper assets
+excluded only for non-audio scopes.34 focused host checks +10 final assembled
+mock branches PASS. Session08 is PREPARED, NOT EXECUTED, one logical START/manual
+K0/fresh ARM-only/STOP; same deployed Hand diagnostic/RF5 Bridge/STM32F-01 OBSTACLE0/
+VoiceV3, no build/flash/reset/readback/hardware IO. [Seven steps](docs/testing/M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md),
+[full review](docs/testing/M10_F01_STREAMLINED_REVIEW.md). Session06/07 and earlier PASS/ABORT/FAIL remain unchanged.
+
+**Confirmed roadmap supersedes older mandatory matrices below:** finish F-01,
+then reuse existing evidence for only essential STOP/loss-output-off/no-restart
+checks; resolve or characterize M10-XSTOP-ACK-01 before ground admission. Switching
+scope stationary only; no comprehensive active-transition campaign. Prioritize
+power/motor/mechanical assembly, riderless ground HAND+VOICE and measured90° turns.
+IWDG/WWDG/CPU-hang protection and verification are deferred from current thesis
+scope and explicit limitations, not autonomous-watchdog PASS. Physical obstacle
+after basic ground functionality; deployed OBSTACLE0 has no obstacle protection.
+No further broad optimization/test framework. Hardware needs separate operator
+approval. [Authoritative six-phase roadmap](docs/testing/M10_COMPLETION_PLAN.md). Historical plans below retain
+old decisions/evidence, not new prerequisites. Local selective checkpoints allowed;
+no push/main merge or powered action performed.
+
+**Current18December — F-01 session06 ABORT: demonstrated host target expectation defect.**
+359 original files unchanged;99 raw snapshot/companion pairs and299 CLI receipts
+verified. Sole confirmed Forward: generation1, actual +30000/+30000millirpm,
+MOTION_FORWARD at tick5595106 (start5594907,199ms elapsed), same companion ACK415.
+RF5 compiled source/default30RPM and previous accepted Forward agree; host/mock
+incorrectly expected18RPM. Correct exact host expectation30RPM; no firmware change,
+range broadening, timing/STOP/authority/fault guard change. Raw ABORT/exit2/null
+incomplete PC receipt and missing fault ending preserved. Cleanup STOPPED report
+5595196 is not an observed backend stop_ms. Monitor/K0 remain HARDWARE PENDING.
+28 focused tests +four exact assembled F-01 mocks PASS (normal, wrong target,
+wrong fault, held-K0 unexpected recovery); no Held-source/Triple/direction repeat.
+Fresh f01_recovery_vmoff_20261218_07 pins the same deployed Hand diagnostic/RF5
+Bridge/STM32F-01 OBSTACLE0/VoiceV3. Zero actual execution, one planned explicitly
+confirmed logical START then restricted recovery +ARM-only/STOP; no auto retry.
+[Raw/source review](docs/testing/M10_F01_TARGET_GUARD_REVIEW.md),
+[one-terminal command](docs/testing/M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md). Current edits uncommitted for review; no push,
+firmware build/flash/reset/readback, hardware IO or powered operation. VM stays off.
+
 **Current18December — Held-source04 SCOPED HARDWARE PASS; no repeat.**
 167 raw snapshot/companion pairs/502 CLI receipts verified. Explicit ENTER precedes
 actual HAND ACK/new epoch; held gate7159ms and release tail7171ms,0START/output.

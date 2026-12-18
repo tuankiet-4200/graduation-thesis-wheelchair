@@ -1,0 +1,88 @@
+{
+  "scope": "session07 original ABORT preserved; F-01 hardware still pending",
+  "original_files_verified": 321,
+  "segments": {
+    "idle": {
+      "samples": 47,
+      "raw_CLI_receipts": 142,
+      "first_tick": 6320455,
+      "last_tick": 6335617
+    },
+    "fault": {
+      "samples": 40,
+      "raw_CLI_receipts": 121,
+      "first_tick": 6336371,
+      "last_tick": 6348969
+    }
+  },
+  "ABORT": {
+    "utc": "2026-12-18T09:27:29.738892+00:00",
+    "actor": "independent/f01",
+    "reason": "CampaignAbort: Operator gate response mismatch: "
+  },
+  "operator_input": {
+    "utc": "2026-12-18T09:27:29.738118+00:00",
+    "prompt": "VM OFF. Press ENTER to AUTHORIZE ONE MONITOR START (logical Forward only); actual START still needs your manual /confirm 1: ",
+    "actual": "/confirm 1",
+    "expected": ""
+  },
+  "STARTs_new": 0,
+  "Forward_PC_process_started": false,
+  "fault_marker_consumed": false,
+  "all_sampled_output_off": true,
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "generation": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0,
+    "recoveries": 0
+  },
+  "PC_connectivity_STOP": 0,
+  "raw_launcher_exit": {
+    "utc": "2026-12-18T09:27:29.762214+00:00",
+    "ABORT": true,
+    "processes": [
+      {
+        "action": "console",
+        "actual_exit": -2
+      },
+      {
+        "action": "capture-idle",
+        "actual_exit": 0
+      },
+      {
+        "action": "capture-fault",
+        "actual_exit": -2
+      }
+    ]
+  },
+  "original_fault_capture_ending_present": true,
+  "mode_ACKs": [
+    {
+      "utc": "2026-12-18T09:27:00.778913+00:00",
+      "monotonic_s": 7021.792857684,
+      "request": 1,
+      "outcome": 10,
+      "selected": 4,
+      "state": 0,
+      "epoch": "08a5b35c6e02c402"
+    }
+  ],
+  "unchanged_guard_functions": [
+    "Session",
+    "capture",
+    "console",
+    "udp_stop",
+    "fault",
+    "all existing real IO methods"
+  ],
+  "new_readonly_IO": "home_profile: two nmcli reads; no switch",
+  "deployed_identity_files_verified": 7,
+  "firmware_and_Voice_tree_unchanged": true
+}
