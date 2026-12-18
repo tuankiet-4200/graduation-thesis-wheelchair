@@ -73,14 +73,14 @@ class IO(RealIO):
   self.trace('snapshot_reader',segment=segment);tick=10000 if segment=='idle' else 100000;counter=0;started=None
   def sample():
    nonlocal tick,counter,started
-   tick+=250;counter+=1;starts=self.get('starts',0);fault=self.get('fault',False);ever=self.get('ever_fault',False)
+   tick=(int(time.monotonic()*1000)&0xffffffff) if s.pins.get('independent_scope') else tick+250;counter+=1;starts=self.get('starts',0);fault=self.get('fault',False);ever=self.get('ever_fault',False)
    if starts and not ever:
-    if started is None:started=tick
-    if tick-started>=500:self.set('fault',True);self.set('ever_fault',True);fault=ever=True
+    if started is None:started=(int(self.get('start_host_monotonic_s')*1000)&0xffffffff) if s.pins.get('independent_scope') else tick
+    if ((tick-started)&0xffffffff)>=(440 if s.pins.get('independent_scope') else 500):self.set('fault',True);self.set('ever_fault',True);fault=ever=True
    active=starts and not ever
    a={name:0 for _,name in s.pins['snapshot']['fields']};d={name:0 for _,name in s.pins['diagnostics']['fields']}
    a.update(version=0xB2000003,profile=2,tick=tick,initialized=1,ack=counter,feedback_valid=1,stationary_ms=200,output_inhibited=int(not active),starts=starts,icr_starts=starts,generation=starts,icr_stops=self.get('stops'),recoveries=self.get('recoveries'),start_ms=started or 0,stop_ms=(started or 100000)+440 if ever else 0,icr_state=3 if fault else 2 if active else 0,command=1 if active else 0)
-   if active:a.update(authorized=1,drive_permit=1,stby=1,ccr1=100,ccr2=100,pi_enabled_mask=3,target_right_millirpm=18000,target_left_millirpm=18000)
+   if active:a.update(authorized=1,drive_permit=1,stby=1,ccr1=100,ccr2=100,pi_enabled_mask=3,target_right_millirpm=30000,target_left_millirpm=30000)
    if ever:a.update(first_valid=1,first_tick=100440,first_origin=8,first_stage=4,first_monitor_reason=1,first_monitor_start_ms=100000,first_monitor_trip_ms=100440)
    if fault:a.update(icr_fault=4,faults=8)
    if self.role_case=='repeated_start' and counter>=2:a.update(starts=2,icr_starts=2,generation=2)
@@ -119,7 +119,7 @@ class IO(RealIO):
     if line=='/pause':self.event(dict(event='STOP',confirmed=True));self.event(dict(event='PAUSED',STOP_confirmed=True))
     elif line=='/resume':self.event(dict(event='RESUMED'))
     elif line=='/quit':self.event(dict(event='WORKER_DIAGNOSTICS',diagnostics={'first_exception':None,'unhandled_timeout':None,'processes':[{'exitcode':0}]}));self.returncode=0;self.stdout.q.put(None)
-    elif line=='/confirm 1':assert owner.child_kind=='fault' and not self.started;self.started=True;owner.set('starts',1)
+    elif line=='/confirm 1':assert owner.child_kind=='fault' and not self.started;self.started=True;owner.set('start_host_monotonic_s',time.monotonic());owner.set('starts',1)
     else:raise AssertionError(line)
    def flush(self):pass
    def poll(self):

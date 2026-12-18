@@ -147,7 +147,9 @@ class Session:
   if not delta:need(not any(s[k] for k in OFF),'Output before authorized START')
   if s['authorized']:
    need(segment=='fault' and delta==1 and s['command']==1 and d['selected']==4,'Wrong source/command')
-   need(s['target_right_millirpm']==s['target_left_millirpm']==18000,'Wrong Forward targets')
+   # Reviewed RF5 motion_defaults(): +30 RPM on both equal-diameter wheels.
+   need(s['target_right_millirpm']==s['target_left_millirpm']==30000,
+        f"Wrong Forward targets: right={s['target_right_millirpm']} left={s['target_left_millirpm']} millirpm; expected +30000 each")
    need(s['comm_soft']==base['comm_soft'],'Active communication expiry before intended fault')
   if s['faults'] or s['icr_fault'] or s['first_valid']:
    need(segment=='fault' and delta==1,'Unexpected fault/FIRST_FAULT')
@@ -171,6 +173,19 @@ class IO:
    need(result.returncode==1,'Busy or unverifiable '+role+' serial')
    found[role]=str(p.resolve())
   need(found['hand']!=found['bridge'],'USB roles overlap');return found
+ def home_profile(self):
+  # Read-only NetworkManager discovery; no Wi-Fi switch during setup.
+  receipts=[]
+  def read(args):
+   q=subprocess.run(['nmcli','--escape','no',*args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=5)
+   receipts.append(dict(argv=['nmcli','--escape','no',*args],actual_exit=q.returncode,stdout=q.stdout))
+   need(q.returncode==0,'Cannot identify Home Wi-Fi; no device command sent');return q.stdout.strip()
+  devices=read(['-t','-f','DEVICE,TYPE','device','status'])
+  wifi=[line.rsplit(':',1)[0] for line in devices.splitlines() if line.rsplit(':',1)[-1]=='wifi']
+  need(wifi,'No Wi-Fi interface; no device command sent')
+  profile=read(['-g','GENERAL.CONNECTION','device','show',wifi[0]])
+  need(profile not in ('','--','wheelchair-b-lite'),'Connect Home Wi-Fi before launcher; no device command sent')
+  return dict(interface=wifi[0],profile=profile,commands=receipts)
  def serial(self,role):
   from m10_rf5_console_init import open_console
   return open_console(role)
@@ -225,7 +240,9 @@ def verify_local(s):
  s.clear()
  for n,h in s.pins['files'].items():need((ROOT/n).is_file() and sha(ROOT/n)==h,'Pinned file mismatch: '+n)
  for name,h in s.pins.get('scripts',{}).items():need(sha(s.p/name)==h,'Session script changed: '+name)
- for key in ('binary','model'):need(sha(s.pins['whisper'][key])==s.pins['whisper'][key+'_sha256'],'Whisper artifact changed')
+ need(s.pins.get('requires_audio',True) or s.pins.get('independent_scope') in ('held','f01'),'Audio exclusion restricted to independent non-audio scope')
+ if s.pins.get('requires_audio',True):
+  for key in ('binary','model'):need(sha(s.pins['whisper'][key])==s.pins['whisper'][key+'_sha256'],'Whisper artifact changed')
  need(sha(s.pins['manifest_path'])==s.pins['manifest_sha256'],'Candidate manifest changed')
  need(s.pins['classification']=='BUILT / NOT DEPLOYED / PENDING HARDWARE VERIFICATION','Invalid candidate class')
 

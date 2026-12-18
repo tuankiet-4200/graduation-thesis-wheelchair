@@ -34,7 +34,7 @@ def references():
 
 def prepare(p, scope, mock_only=False):
     refs=references()  # file-only validation of all retained actual identities
-    p=assemble(p,MANIFEST,mock_only=mock_only); pin=o.load(p/'pins.json')
+    p=assemble(p,MANIFEST,mock_only=mock_only,requires_audio=False); pin=o.load(p/'pins.json')
     pin.update(independent_scope=scope, single_console=True, initial_mode=4,
                standalone_phase='triple' if scope=='held' else 'fault',
                rf_only=scope=='held', require_p0=True,
@@ -134,26 +134,37 @@ class Run:
     def say(self,message):
         with self.display_lock:print(message,flush=True)
     def show_console_line(self,line):
-        # Complete stdout still goes to console_launcher.log and raw RX files.
-        # Do not redraw periodic status/state chatter across an operator prompt.
-        important=re.search(r'MODE_RESULT|MODE REQUEST|ABORT|FAULT|ERROR|Traceback|corrupt|stale|reset',line,re.I)
-        if not self.prompt_active or important:
+        # Raw console output is always saved by start(); normal boot/RX stays quiet.
+        # Unexpected resets/corruption still latch ABORT inside the unchanged owner.
+        if re.search(r'ABORT|FAULT|ERROR|Traceback|corrupt|stale|MODE_RESULT',line,re.I):
             with self.display_lock:print(line,end='',flush=True)
+    def reject_input(self,value,scope):
+        o.append(self.p/'input_rejections.jsonl',dict(utc=o.UTC(),scope=scope,actual=value,classification='NOT_AUTHORIZED; no command forwarded'))
+    def discard_queued_input(self,scope):
+        # Require a new line after the visible action cue; no queued Enter/confirm.
+        for _ in range(32):
+            value=self.io.input_line()  # EOF raises, never becomes Enter.
+            if value is None:return
+            self.reject_input(value,scope)
+        raise o.CampaignAbort('Input flood; no command sent')
     def ask(self,message,expected):
-        self.health()
-        if not self.io.mock:
-            o.need(self.io.input_line() is None,'Queued input before operator confirmation; no command sent')
+        self.health();start=time.monotonic()
+        self.discard_queued_input('BEFORE ACTION CUE: '+message)
         self.prompt_active=True
         try:
-            self.say('\n=== OPERATOR CONFIRMATION —35s ===\n'+message)
-            value=self.io.prompt(message) if self.io.mock else None
-            if not self.io.mock:
-                start=time.monotonic()
-                while value is None:
-                    self.health();o.need(time.monotonic()-start<35,'Operator gate35s expired; no retry')
-                    value=self.io.input_line();self.io.sleep(.05)
-            o.append(self.p/'operator_inputs.jsonl',dict(utc=o.UTC(),prompt=message,actual=value,expected=expected))
-            o.need(value==expected,'Operator gate response mismatch: '+expected)
+            self.say('\n=== HÀNH ĐỘNG / ACTION REQUIRED — tối đa35s ===\n'+message)
+            if self.io.mock:self.io.begin_prompt(message,expected)
+            while True:
+                self.health();o.need(time.monotonic()-start<35,'Operator gate35s expired; no retry')
+                value=self.io.input_line()
+                if value is None:self.io.sleep(.05);continue
+                if value!=expected:
+                    self.reject_input(value,message)
+                    self.say('CHƯA XÁC NHẬN — '+('chỉ nhấn Enter.' if expected=='' else 'nhập đúng '+expected+'.')+
+                             ' Sửa dòng nhập trong hạn cũ; KHÔNG bấm lại K0 hoặc lặp thao tác phần cứng.')
+                    continue
+                o.append(self.p/'operator_inputs.jsonl',dict(utc=o.UTC(),prompt=message,actual=value,expected=expected))
+                return
         finally:self.prompt_active=False
     def start(self,action):
         f=(self.p/(action+'_launcher.log')).open('x');self.streams.append(f)
@@ -170,6 +181,7 @@ class Run:
         before=o.rows(self.p/'console/modes.jsonl')[-1];self.allowed_modes+=1
         ack=self.s.mode(selected)
         o.need(ack['epoch']!=before['epoch'] and ack['state']==(3 if fault else 0),'Mode ACK epoch/state mismatch')
+        self.say('VERIFIED — actual '+('HAND' if selected==1 else 'VOICE')+' ACK / '+('FAULT còn latched' if fault else 'IDLE')+'. WAIT: đang thu settled telemetry.')
         return ack
     def settle(self,mode,fault=False,since=None,held=None,seconds=7):
         boundary=time.monotonic() if since is None else since
@@ -184,11 +196,14 @@ class Run:
             if len(post)<3 or (post[-1]['snapshot']['tick']-post[0]['snapshot']['tick'])&0xffffffff<seconds*1000:return None
             # Host duration AND central sampled duration must both pass.
             if time.monotonic()-boundary<seconds:return None
-            self.s.admit(self.segment,fault,seconds)
+            # Validate only this post-boundary proof. Session.admit's broader
+            # seconds+1 lookback can include the preceding ACTIVE/fault phase.
+            for key in (*o.HARD,'starts','icr_starts','generation'):
+                o.need(len({r['snapshot'][key] for r in post})==1,'Settled counter changed: '+key)
             return dict(utc=o.UTC(),samples=len(post),first_tick=post[0]['snapshot']['tick'],last_tick=post[-1]['snapshot']['tick'],selected=mode,fault=fault,seconds=seconds)
         return self.wait(proof,budget=12)
     def finish(self,capture,phase):
-        self.ask('Final closing gate: type exactly VM OFF (VM was NEVER connected): ','VM OFF')
+        self.ask('[7/7] ĐÓNG PHIÊN — Final closing gate: nhập VM OFF, xác nhận VM KHÔNG BAO GIỜ được nối: ','VM OFF')
         o.once(self.p/'finish.once');o.save(self.p/'operator_finished.json',dict(utc=o.UTC(),VM='NEVER CONNECTED',scope='Independent '+phase))
         self.stop_capture(capture)
         for name,c,_ in self.children:
@@ -248,17 +263,17 @@ def wait_release(r):
 
 def physical_action(r,held,receipt):
     # Reuse the former35s manual-action budget, not a larger control deadline.
-    message=('PRESS AND HOLD DEADMAN IN NEUTRAL, THEN TILT FORWARD' if held
-             else 'RELEASE DEADMAN AND RETURN NEUTRAL; DO NOT PRESS K0 BEFORE ITS EXPLICIT PROMPT')
+    message=('GIỮ DEADMAN TỪ NEUTRAL, SAU ĐÓ NGHIÊNG FORWARD' if held
+             else 'THẢ DEADMAN, VỀ NEUTRAL; CHƯA BẤM K0')
     r.prompt_active=True
     try:
-        r.say('\n=== AUTOMATIC TELEMETRY CHECK —35s ===\n'+message+'\nDO NOT TYPE HELD/RELEASED; wait for VERIFIED.')
+        r.say('\n=== ACTION / TỰ KIỂM TRA TELEMETRY —35s ===\n'+message+'\nKhông gõ HELD/RELEASED. Chờ VERIFIED.')
         if r.io.mock:
             o.need(r.s.pins['mock_only'],'Physical simulation forbidden in real session')
             r.io.operator_physical_action(held)
         observed=wait_physical(r,held,budget=35);o.save(r.p/receipt,observed)
     finally:r.prompt_active=False
-    r.say('VERIFIED: '+('HELD + VALID DIRECTION' if held else 'RELEASED + CALIBRATED NEUTRAL')+' — fresh actual Hand telemetry.')
+    r.say('VERIFIED: '+('HELD + VALID DIRECTION' if held else 'RELEASED + CALIBRATED NEUTRAL')+' — telemetry thực, còn mới.')
     return observed
 
 def held_test(r):
@@ -282,24 +297,38 @@ def display_pc_line(line,path):
 
 def f01_test(r):
     r.settle(4,held=False)
-    print('F-01 START ADMISSION PASS — KEEP DEADMAN RELEASED AND HAND NEUTRAL. Only the text confirmation below permits the sole logical START.',flush=True)
-    r.ask('VM OFF. Press ENTER to AUTHORIZE ONE MONITOR START (logical Forward only); actual START still needs your manual /confirm 1: ','')
+    r.say('F-01 START ADMISSION PASS — giữ deadman RELEASED/NEUTRAL. WAIT: chuẩn bị pending Forward; CHƯA gõ.')
+    r.discard_queued_input('BEFORE Forward process; premature input')
     o.once(r.p/'fault.once');r.s.update(fault_armed=True);out=r.p/'pc/fault'
     env={**os.environ,'PYTHONPATH':str(R/'tools/voice'),'PYTHONDONTWRITEBYTECODE':'1'}
     argv=[PY,'-B','-u','-m','voice_control','--text','Forward','--udp','192.168.4.1:8765','--device-profile','B_LITE_DEVICE','--udp-timeout','.15']
-    child=r.io.child(argv,env,out);buffer=[]
-    t=threading.Thread(target=lambda:o.copy_output(child,out/'console.log',r.p,buffer,emit=lambda line:display_pc_line(line,out/'console.log')),daemon=True);t.start()
-    # Register active PC for priority STOP/owned-process cleanup on every failure.
-    r.children.append(('pc-fault',child,t));start=time.monotonic();confirmed=False
-    print('Wait PENDING_CONFIRMATION, then type /confirm 1 ONCE. Expected Monitor FAULT, not LIMIT.',flush=True)
+    child=r.io.child(argv,env,out);buffer=[];pending=threading.Event()
+    def display(line):
+        if line.startswith('PENDING_CONFIRMATION:'):pending.set()
+        elif 'STM32/transport result:' in line and '"authority": "ACCEPTED"' in line:
+            r.say('VERIFIED — START ACCEPTED / ACTIVE. WAIT: chờ Monitor FAULT; KHÔNG bấm K0.')
+        elif line.lstrip().startswith('{') and '"transport_state"' in line:display_pc_line(line,out/'console.log')
+        elif re.search(r'UNCERTAIN|ERROR|Traceback',line):r.say(line.rstrip())
+    t=threading.Thread(target=lambda:o.copy_output(child,out/'console.log',r.p,buffer,emit=display),daemon=True);t.start()
+    r.children.append(('pc-fault',child,t));start=time.monotonic();confirmed=False;shown=False
+    r.prompt_active=True
     try:
         while child.poll() is None:
             r.health();o.need(time.monotonic()-start<20,'Text confirmation/fault20s budget')
+            if pending.is_set() and not shown:
+                r.discard_queued_input('BEFORE visible START cue; premature input')
+                r.say('\n[2/7] HÀNH ĐỘNG — PENDING_CONFIRMATION: gõ /confirm 1 MỘT LẦN trong hạn10s của PC. Không có bước Enter trước đó.')
+                shown=True
+                if r.io.mock:r.io.begin_prompt('PENDING_CONFIRMATION: sole START authorization','/confirm 1')
             line=r.io.input_line()
             if line is not None:
-                o.need(not confirmed and line=='/confirm 1','Exactly one manual /confirm 1 allowed')
-                confirmed=True;child.stdin.write(line+'\n');child.stdin.flush()
-                o.append(r.p/'operator_inputs.jsonl',dict(utc=o.UTC(),actual=line,scope='Explicit sole logical START confirmation'))
+                if line in ('/stop','/cancel','/quit'):raise o.CampaignAbort('Operator requested STOP/cancel; no restart')
+                if not shown or confirmed or line!='/confirm 1':
+                    r.reject_input(line,'START not ready' if not shown else 'START already confirmed' if confirmed else 'START correction')
+                    r.say('CHƯA GỬI LỆNH — '+('chờ cue [2/7].' if not shown else 'đã xác nhận; chỉ CHỜ fault.' if confirmed else 'chỉ gõ /confirm 1; hạn10s KHÔNG được gia hạn.'))
+                else:
+                    confirmed=True;child.stdin.write(line+'\n');child.stdin.flush()
+                    o.append(r.p/'operator_inputs.jsonl',dict(utc=o.UTC(),actual=line,scope='Explicit sole logical START confirmation'))
             r.io.sleep(.02)
         t.join(1);o.need(not t.is_alive(),'PC log writer stalled')
         results=[json.loads(x) for x in buffer if x.strip().startswith('{') and '"transport_state"' in x]
@@ -309,6 +338,7 @@ def f01_test(r):
         o.need(sum(q['type']=='START' for q in result['request_trace'])==1,'PC START trace count mismatch')
         o.save(out/'exit.json',dict(utc=o.UTC(),actual_exit=child.returncode,classification='EXPECTED_MONITOR_FAULT_STIMULUS',result=result))
     finally:
+        r.prompt_active=False
         if not (out/'exit.json').exists():o.save(out/'exit.json',dict(utc=o.UTC(),actual_exit=child.poll(),classification='INCOMPLETE/ABORT; no expected-fault PASS'))
     # An expected nonzero PC exit is recorded, not a new background crash.
     r.children.remove(('pc-fault',child,t));r.children.append(('expected-pc-fault',child,t))
@@ -316,30 +346,29 @@ def f01_test(r):
     rs=r.health();base=rs[0]['snapshot'];last=rs[-1]['snapshot']
     o.need(last['starts']==base['starts']+1 and any(x['snapshot']['authorized'] for x in rs),'Need one actual central START/ACTIVE sample')
     r.settle(4,True);first=r.health()[-1]['snapshot'];o.save(r.p/'fault_latched.json',first)
-    print('EXPECTED MONITOR FAULT retained; output OFF. No further START. No Triple Click.',flush=True)
-    print('RECOVERY ADMISSION PASS — NOW PRESS AND HOLD DEADMAN, TILT FORWARD',flush=True)
+    r.say('VERIFIED — EXPECTED MONITOR FAULT / output OFF. Không START thêm.\n[3/7] RECOVERY ADMISSION PASS — giữ deadman từ Neutral, nghiêng Forward; chờ VERIFIED.')
     physical_action(r,True,'recovery_held_before.json')
-    r.ask('Keep holding/tilted. Press ENTER to AUTHORIZE MODE HAND for restricted recovery once (fault must stay latched): ','')
+    r.ask('[3/7] Giữ/nghiêng. Enter cho phép AUTHORIZE MODE HAND một lần để recovery; fault phải còn latched: ','')
     physical(r.p,True)
     ack=r.mode(1,True);o.save(r.p/'recovery_mode_ACK.json',ack)
     r.settle(1,True,since=ack['monotonic_s'],held=True)
-    r.ask('Keep deadman held. Press/release STM32 K0 ONCE; then press ENTER to CONFIRM K0 BLOCKED: ','')
+    r.ask('[4/7] Giữ deadman. Bấm/thả K0 MỘT LẦN, rồi Enter — CONFIRM K0 BLOCKED. Nếu nhập nhầm chỉ sửa nhập, không bấm K0 lại: ','')
     r.settle(1,True,held=True,seconds=2)
     before=r.health()[-1]['snapshot'];o.need(before['recoveries']==first['recoveries'],'Held K0 unexpectedly recovered')
     o.save(r.p/'held_k0_rejected.json',dict(utc=o.UTC(),recoveries=before['recoveries'],fault=before['icr_fault'],operator_K0='one press/release; electrical edge not independently recorded'))
+    r.say('[5/7] THẢ DEADMAN, VỀ NEUTRAL. WAIT: chưa bấm K0, đang chờ fresh release proof.')
     physical_action(r,False,'recovery_released_hand.json')
     proof=wait_release(r);o.save(r.p/'fresh_released_proof.json',proof)
     current=r.health()[-1]['snapshot'];o.need(current['recoveries']==before['recoveries'] and current['icr_fault']==4,'Recovery occurred before explicit K0 gate')
-    r.ask('Fresh release proof PASS. Keep released/Neutral. Press/release K0 ONCE; then press ENTER to CONFIRM RECOVERED: ','')
+    r.ask('[5/7] Fresh release proof PASS. Giữ released/Neutral. Bấm/thả K0 MỘT LẦN rồi Enter — CONFIRM RECOVERED: ','')
     def recovered():
         row=r.health()[-1];a=row['snapshot']
         o.need(a['recoveries'] in (before['recoveries'],before['recoveries']+1),'Unexpected recovery count')
         return row if a['recoveries']==before['recoveries']+1 and a['icr_fault']==a['faults']==0 else None
     after=r.wait(recovered);o.need(after['snapshot']['first_tick']==first['first_tick'],'First cause lost')
     r.settle(1,held=False);o.save(r.p/'recovered.json',after)
-    r.ask('Press ENTER to AUTHORIZE MODE VOICE once (no movement START): ','')
+    r.ask('[6/7] Recovery PASS. Enter cho phép AUTHORIZE MODE VOICE rồi ARM-only → STOP, KHÔNG START: ','')
     ack=r.mode(4);r.settle(4,since=ack['monotonic_s'],held=False)
-    r.ask('Type ARM ONLY for fresh authorization followed by STOP; NO START: ','ARM ONLY')
     authorization=r.io.authorize_only();o.save(out/'fresh_authorization.json',authorization)
     o.need(authorization['authorized']['authority']=='AUTHORIZED' and authorization['stopped']['authority']=='STOPPED','Fresh ARM/STOP not confirmed')
     o.need([q['type'] for q in authorization['request_trace']]==['ARM','STOP'],'ARM-only trace must have no START/replay')
@@ -352,38 +381,42 @@ def run(p):
     o.need(not (p/'run.once').exists(),'Launcher consumed; no retry')
     io=backend(p)
     # Physical setup/prerequisites are checked before consuming the launcher marker.
-    off=io.prompt('Type VM OFF (physically disconnected throughout): ');o.need(off=='VM OFF','VM attestation missing')
-    deployed=io.prompt('Type DEPLOYED RF5 (same verified boards, no reprogramming; AUTHORIZE initial MODE VOICE once, no START): ');o.need(deployed=='DEPLOYED RF5','Deployment attestation missing')
+    r=Run(p,io)
+    r.ask('[1/7] VM đã NGẮT VẬT LÝ toàn phiên: nhập VM OFF: ','VM OFF');off='VM OFF'
+    r.ask('[1/7] Nhập DEPLOYED RF5 xác nhận đúng các board đã kiểm tra, không nạp lại; AUTHORIZE initial MODE VOICE một lần, không START: ','DEPLOYED RF5');deployed='DEPLOYED RF5'
     home=None
     if pin['independent_scope']=='f01':
-        home=io.prompt('Exact Home NetworkManager profile for cleanup: ');o.need(home and home!='wheelchair-b-lite','Need Home profile')
-    io.usb();o.once(p/'run.once');r=Run(p,io);home_attempted=False
+        home_info=io.home_profile();home=home_info['profile'];o.save(p/'network/home_profile.json',home_info)
+        r.say('VERIFIED [1/7] — tự ghi nhận Home Wi-Fi: '+home+'. Không cần nhập tên profile.')
+    io.usb();o.once(p/'run.once');home_attempted=False
     try:
         o.save(p/'p0_plan.json',dict(utc=o.UTC(),pins_sha256=o.sha(p/'pins.json'),scope='Integrated offline artifact check'))
         byname={x['name']:x for x in refs};answers=[off,*[byname[x['name']]['path'] for x in pin['identity_images']],deployed]
         if home:answers.append(home)
         env={**os.environ,'M10_MOCK_USE_REAL_C0_INPUT':'1'} if pin['mock_only'] else dict(os.environ)
         q=subprocess.run(['bash',str(p/'terminal_c0_preflight.sh')],input='\n'.join(answers)+'\n',text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env,timeout=20)
-        (p/'preflight_launcher.log').write_text(q.stdout);print(q.stdout,end='');o.need(q.returncode==0,'C0 failed; preserve evidence')
-        print('ADMISSION NOT COMPLETE — KEEP DEADMAN RELEASED AND HAND NEUTRAL. Wait for the explicit launcher action cue.',flush=True)
+        (p/'preflight_launcher.log').write_text(q.stdout);o.need(q.returncode==0,'C0 failed; see preflight_launcher.log');r.say('VERIFIED [1/7] — identity/USB preflight PASS; chi tiết trong preflight_launcher.log.')
+        r.say('WAIT [1/7] — mở console một lần. Giữ deadman THẢ/NEUTRAL; chưa gõ /confirm 1.')
         console=r.start('console');r.wait(lambda: o.load(p/'console/live.json').get('initial_ack') if (p/'console/live.json').exists() else None,40)
         capture=r.start('capture-idle');r.wait(lambda:(p/'capture/idle/live.json').exists(),10);r.segment='idle';r.deadline=time.monotonic()+240
-        print('ADMISSION IN PROGRESS — KEEP DEADMAN RELEASED AND HAND NEUTRAL. Full7s telemetry gate still required.',flush=True)
+        r.say('WAIT [1/7] — actual VOICE ACK đã có; giữ THẢ/NEUTRAL đến hết gate7s.')
         admission=r.settle(4,held=False)
         o.save(p/'initial_admission.json',dict(**admission,completed_monotonic_s=time.monotonic(),scope=pin['independent_scope'],deadman_press_permitted=pin['independent_scope']=='held'))
         if pin['independent_scope']=='held':held_test(r);r.finish(capture,'held')
         else:
-            print('IDLE ADMISSION PASS — KEEP DEADMAN RELEASED AND HAND NEUTRAL throughout connectivity and the text fault stimulus. No deadman press until RECOVERY ADMISSION PASS.',flush=True)
+            r.say('VERIFIED [1/7] — admission PASS. Giữ THẢ/NEUTRAL; WAIT: kiểm tra mạng/STOP, không gõ.')
             # Existing complete C1 script, actual150ms connectivity STOP in VOICE.
-            q=subprocess.run(['bash',str(p/'terminal_c1_connect_stop.sh')],cwd=R,timeout=50)
-            o.need(q.returncode==0,'C1 connectivity/powersave failure; no START')
+            q=subprocess.run(['bash',str(p/'terminal_c1_connect_stop.sh')],cwd=R,timeout=50,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            (p/'c1_launcher.log').write_text(q.stdout)
+            o.need(q.returncode==0,'C1 connectivity/powersave failure; no START; see c1_launcher.log')
+            r.say('VERIFIED [1/7] — Wi-Fi/powersave/UDP STOP PASS. Giữ THẢ/NEUTRAL; chờ cue [2/7].')
             r.stop_capture(capture)
             capture=r.start('capture-fault');r.wait(lambda:(p/'capture/fault/live.json').exists(),10);r.segment='fault';r.deadline=time.monotonic()+240
             f01_test(r);r.finish(capture,'f01')
             home_attempted=True
             q=subprocess.run(['nmcli','--wait','20','connection','up','id',home],timeout=25)
             o.save(p/'home_cleanup.json',dict(utc=o.UTC(),actual_exit=q.returncode,profile=home));o.need(q.returncode==0,'Home cleanup failed')
-        print('INDEPENDENT PROCEDURE COMPLETE — preserve evidence for offline review; no automatic hardware acceptance.',flush=True)
+        r.say('PASS — thủ tục hoàn tất. Giữ VM ngắt; lưu bằng chứng để review offline. Không tự chạy lại.')
     except BaseException as exc:
         o.latch(p,'independent/'+pin['independent_scope'],type(exc).__name__+': '+str(exc));print('ABORT. VM stays disconnected. No retry, K0, re-arm or additional movement.',flush=True);raise
     finally:

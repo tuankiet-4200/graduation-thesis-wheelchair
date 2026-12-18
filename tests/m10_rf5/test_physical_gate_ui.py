@@ -15,11 +15,13 @@ class Tests(unittest.TestCase):
    p=Path(d);r=self.make(p,Mock(side_effect=[None,'']))
    r.ask('Press ENTER to AUTHORIZE MODE HAND once: ','')
    receipt=o.rows(p/'operator_inputs.jsonl');self.assertEqual(receipt[0]['actual'],'');self.assertIn('AUTHORIZE MODE HAND',receipt[0]['prompt']);self.assertFalse(r.prompt_active)
- def test_queued_enter_is_not_later_mode_authorization(self):
-  with tempfile.TemporaryDirectory() as d:
-   p=Path(d);r=self.make(p,Mock(return_value=''))
-   with self.assertRaisesRegex(o.CampaignAbort,'Queued input'):r.ask('AUTHORIZE MODE HAND','')
-   self.assertFalse((p/'operator_inputs.jsonl').exists());self.assertFalse((p/'console/requests').exists())
+ def test_queued_enter_discarded_new_enter_required(self):
+  with tempfile.TemporaryDirectory() as d,contextlib.redirect_stdout(io.StringIO()):
+   p=Path(d);r=self.make(p,Mock(side_effect=['',None,None,'']))
+   r.ask('AUTHORIZE MODE HAND','')
+   self.assertEqual(o.rows(p/'input_rejections.jsonl')[0]['actual'],'')
+   self.assertEqual(len(o.rows(p/'operator_inputs.jsonl')),1)
+   self.assertFalse((p/'console/requests').exists())
  def test_manual_deadline_stays35s(self):
   with tempfile.TemporaryDirectory() as d,contextlib.redirect_stdout(io.StringIO()):
    p=Path(d);r=self.make(p,Mock(return_value=None))

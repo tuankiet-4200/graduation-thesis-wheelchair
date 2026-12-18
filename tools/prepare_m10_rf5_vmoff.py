@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,shlex
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def prepare(session,manifest,mock_only=False):
+def prepare(session,manifest,mock_only=False,requires_audio=True):
  session=Path(session).resolve();manifest=Path(manifest).resolve();m=json.loads(manifest.read_text())
  assert m['status']=='BUILT / NOT DEPLOYED / PENDING HARDWARE VERIFICATION'
  session.mkdir(parents=True,exist_ok=False)
@@ -17,11 +17,12 @@ def prepare(session,manifest,mock_only=False):
    files[f['path']]=f['sha256']
    if f['path'].endswith('.bin'):images.append(dict(name=role+'/'+Path(f['path']).name,bytes=f['bytes'],sha256=f['sha256']))
  wp=ROOT/'tools/voice/demo.env';files[str(wp.relative_to(ROOT))]=sha(wp)
- pins=dict(mock_only=mock_only,mock_backend_sha256=sha(ROOT/'tests/m10_rf5/mock_io.py') if mock_only else None,classification=m['status'],manifest_path=str(manifest),manifest_sha256=sha(manifest),files=files,identity_images=images,
+ pins=dict(requires_audio=requires_audio,mock_only=mock_only,mock_backend_sha256=sha(ROOT/'tests/m10_rf5/mock_io.py') if mock_only else None,classification=m['status'],manifest_path=str(manifest),manifest_sha256=sha(manifest),files=files,identity_images=images,
   snapshot=m['boards']['stm32']['snapshot'],diagnostics=m['boards']['stm32']['hand_diagnostics'],
   whisper=dict(binary='/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/build/bin/whisper-cli',model='/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/models/ggml-tiny.en.bin'))
  for key,h in [('binary',old['whisper_metadata_reused']['binary_sha256']),('model',old['whisper_metadata_reused']['model_sha256'])]:
-  assert sha(pins['whisper'][key])==h;pins['whisper'][key+'_sha256']=h
+  if requires_audio:assert sha(pins['whisper'][key])==h
+  pins['whisper'][key+'_sha256']=h
  (session/'pins.json').write_text(json.dumps(pins,indent=2)+'\n');(session/'state.json').write_text(json.dumps(dict(fault_armed=False))+'\n')
  python='/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python'
  command=shlex.join([python,'-B','-u',str(ROOT/'tools/m10_rf5_operator.py'),'--session',str(session)])
