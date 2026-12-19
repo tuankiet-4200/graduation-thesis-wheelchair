@@ -147,15 +147,19 @@ class Run:
             if value is None:return
             self.reject_input(value,scope)
         raise o.CampaignAbort('Input flood; no command sent')
-    def ask(self,message,expected):
+    def ask(self,message,expected,*,initial_vm=False):
+        if initial_vm:
+            o.need(expected=='VM OFF' and self.segment is None and not self.children and not (self.p/'run.once').exists(),
+                   '120s attestation is only allowed before execution/IO')
+        budget=120 if initial_vm else 35
         self.health();start=time.monotonic()
         self.discard_queued_input('BEFORE ACTION CUE: '+message)
         self.prompt_active=True
         try:
-            self.say('\n=== HÀNH ĐỘNG / ACTION REQUIRED — tối đa35s ===\n'+message)
+            self.say(f'\n=== HÀNH ĐỘNG / ACTION REQUIRED — tối đa{budget}s ===\n'+message)
             if self.io.mock:self.io.begin_prompt(message,expected)
             while True:
-                self.health();o.need(time.monotonic()-start<35,'Operator gate35s expired; no retry')
+                self.health();o.need(time.monotonic()-start<budget,f'Operator gate{budget}s expired; no retry')
                 value=self.io.input_line()
                 if value is None:self.io.sleep(.05);continue
                 if value!=expected:
@@ -382,7 +386,7 @@ def run(p):
     io=backend(p)
     # Physical setup/prerequisites are checked before consuming the launcher marker.
     r=Run(p,io)
-    r.ask('[1/7] VM đã NGẮT VẬT LÝ toàn phiên: nhập VM OFF: ','VM OFF');off='VM OFF'
+    r.ask('[1/7] VM đã NGẮT VẬT LÝ toàn phiên: nhập VM OFF: ','VM OFF',initial_vm=True);off='VM OFF'
     r.ask('[1/7] Nhập DEPLOYED RF5 xác nhận đúng các board đã kiểm tra, không nạp lại; AUTHORIZE initial MODE VOICE một lần, không START: ','DEPLOYED RF5');deployed='DEPLOYED RF5'
     home=None
     if pin['independent_scope']=='f01':

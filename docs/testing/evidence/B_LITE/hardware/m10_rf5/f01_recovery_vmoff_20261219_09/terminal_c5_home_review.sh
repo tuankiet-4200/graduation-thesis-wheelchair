@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01
+M10_HOME_CONNECTION=$(/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -c 'import json,sys;print(json.load(open(sys.argv[1]))["home_connection"])' /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261219_09/preflight.json)
+/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -c 'import json,sys;from pathlib import Path;p=Path(sys.argv[1]);assert (p/"console/ending.json").exists(),"Close B first";assert all((p/"capture"/n/"ending.json").exists() for n in ("idle","fault") if (p/("capture_"+n+".once")).exists()),"Close A first"' /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261219_09
+nmcli --wait 20 connection up id "$M10_HOME_CONNECTION"
+/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -u /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tools/m10_rf5_operator.py --session /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261219_09 review

@@ -1,3 +1,14 @@
+**19December — fresh F-01 session09 ready; initial VM-only wait120s.**
+Session08 initial attestation expiry is user-reported;15 original preparation files
+unchanged, no run.once/preflight/USB/serial/UDP receipts or saved ABORT/timeout trace.
+Source ordering plus focused actual-run clock replay confirms expiry precedes all
+hardware/NetworkManager/cleanup calls. Do not synthesize historical receipts.
+Only initial VM OFF timeout is120s, guarded to pre-execution context. Other manual
+prompts35s, PC pending10s/text20s, phase240s/capture300s and all runtime protections
+unchanged.14 focused host tests PASS; prior full mock campaign reused, not repeated.
+Fresh f01_recovery_vmoff_20261219_09 is unexecuted; same deployed images/VoiceV3.
+[Current command](docs/testing/M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md). No firmware/build/flash/reset/readback/hardware IO/push.
+
 **18December — offline physical-integration preparation complete; F-01 unchanged/pending.**
 Current basefa56d1d5; no hardware IO/build/flash/reset/readback and no deployed-code
 or VoiceV3 change. Existing F-01 session08 pins/scripts/empty directories retained,

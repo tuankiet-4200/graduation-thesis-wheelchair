@@ -1,3 +1,14 @@
+**19December — fresh F-01 session09 ready; initial VM-only wait120s.**
+Session08 initial attestation expiry is user-reported;15 original preparation files
+unchanged, no run.once/preflight/USB/serial/UDP receipts or saved ABORT/timeout trace.
+Source ordering plus focused actual-run clock replay confirms expiry precedes all
+hardware/NetworkManager/cleanup calls. Do not synthesize historical receipts.
+Only initial VM OFF timeout is120s, guarded to pre-execution context. Other manual
+prompts35s, PC pending10s/text20s, phase240s/capture300s and all runtime protections
+unchanged.14 focused host tests PASS; prior full mock campaign reused, not repeated.
+Fresh f01_recovery_vmoff_20261219_09 is unexecuted; same deployed images/VoiceV3.
+[Current command](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md). No firmware/build/flash/reset/readback/hardware IO/push.
+
 # M10 — roadmap cuối: ưu tiên mô hình chạy thực tế
 
 18December2026. Quyết định phạm vi mới của operator **thay thế** các yêu cầu mở rộng

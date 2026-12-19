@@ -1,7 +1,8 @@
 # F-01 VM-OFF — một lệnh, bảy bước
 
-**Chỉ dùng session08 bên dưới.** Session06/07 cùng ABORT và các receipt gốc được
-bảo toàn. Held-source, stationary Triple Click và các hướng bench đã đóng: không
+**Chỉ dùng session09 bên dưới.** Session06/07 cùng ABORT và các receipt gốc được
+bảo toàn. Session08 hết hạn ở VM OFF ban đầu trước IO;15 file preparation giữ nguyên,
+không có ABORT.json/timeout traceback được lưu trong folder. Held-source, stationary Triple Click và các hướng bench đã đóng: không
 lặp lại. Host checkpoint7cf2afed: SOFTWARE/MOCK VERIFIED, chưa có F-01 hardware PASS.
 
 Firmware giữ nguyên: Hand diagnostic5b6f6d88/app f463b1d8…475ee56;
@@ -17,7 +18,7 @@ Nếu đang ở SoftAP thì về Home thủ công trước khi chạy. Không d�
 
 ```bash
 cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01
-bash docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261218_08/run.sh
+bash docs/testing/evidence/B_LITE/hardware/m10_rf5/f01_recovery_vmoff_20261219_09/run.sh
 ```
 
 Chỉ làm theo **cue hiện tại**, không paste nhiều câu trả lời hoặc gõ trước.
@@ -35,7 +36,8 @@ Chỉ làm theo **cue hiện tại**, không paste nhiều câu trả lời ho�
 Chỉ có **một START mới** so với baseline; counter tích lũy có thể đã khác0 từ
 phiên06. Không reset counter hay board.
 
-Không phải tự canh thời gian. PC giữ cửa sổ xác nhận10s; launcher giữ20s text/fault,
+Chỉ câu hỏi **VM OFF đầu tiên được chờ120s**, trước mọi IO. DEPLOYED RF5, mode,
+K0 và VM OFF cuối vẫn35s. Không phải tự canh thời gian. PC giữ cửa sổ xác nhận10s; launcher giữ20s text/fault,
 35s mỗi action và240s phase/300s capture. Sửa lỗi nhập không gia hạn các hạn này.
 Gõ nhầm/Enter sai ở prompt không tác động sẽ được nhắc sửa. Dòng gõ trước cue bị
 bỏ; phải nhập lại sau cue. EOF/timeout không bao giờ được xem là xác nhận.
@@ -54,7 +56,7 @@ launcher còn chạy. Không retry, re-arm, K0 thêm, reset hoặc chạy moveme
 `/stop`/`/cancel`/`/quit` trong bước START cũng dừng scope, không tạo một lần thử mới.
 Giữ nguyên evidence để review; không tự sửa marker/ABORT.
 
-Tất cả bằng chứng ở session08: raw console/CLI/snapshots, input_rejections,
+Tất cả bằng chứng ở session09: raw console/CLI/snapshots, input_rejections,
 operator_inputs, PC traces/exits, home_profile, ending/launcher_exit/offline_review.
 Lỗi cleanup không biến thành PASS; Monitor fault mong đợi không che bất thường khác.
 
