@@ -1,3 +1,15 @@
+**19December — F-01 deferred by operator; exactly one30s RX-only observation prepared.**
+Use [approved one-command RX procedure](docs/testing/M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Shared opener/firmware/VoiceV3/runtime
+guards unchanged. New tiny observation helper reuses existing RX preflight/opener,
+records raw RX +same-descriptor midstream settings +read-only fuser ownership.
+One execution marker, no reopen/retry, no MODE/START/UDP/SWD/reset/flash and no
+readiness token. Corrupt data is retained; observation completion is not control
+PASS.9 focused fake-device/clock tests PASS; actual operator run remains pending.
+After review do not start extended serial/F-01 work: prioritize independent physical
+assembly/power, existing STOP/loss evidence and minimum missing safety, then separately
+approved riderless ground readiness/demonstration. F-01 stays INCOMPLETE/NOT VERIFIED;
+no powered ground approval and no waived safety guards. Raw history unchanged.
+
 **19December — F-01 session09 serial admission ABORT; investigation timeboxed.**
 35 original files preserved;0MODE/START TX, no VOICE ACK/capture/UDP. Hand09 raw
 27592bytes/16996nontext,8-value alphabet, no readable calibration. Bridge becomes

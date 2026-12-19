@@ -1,3 +1,15 @@
+**19December — F-01 deferred by operator; exactly one30s RX-only observation prepared.**
+Use [approved one-command RX procedure](M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Shared opener/firmware/VoiceV3/runtime
+guards unchanged. New tiny observation helper reuses existing RX preflight/opener,
+records raw RX +same-descriptor midstream settings +read-only fuser ownership.
+One execution marker, no reopen/retry, no MODE/START/UDP/SWD/reset/flash and no
+readiness token. Corrupt data is retained; observation completion is not control
+PASS.9 focused fake-device/clock tests PASS; actual operator run remains pending.
+After review do not start extended serial/F-01 work: prioritize independent physical
+assembly/power, existing STOP/loss evidence and minimum missing safety, then separately
+approved riderless ground readiness/demonstration. F-01 stays INCOMPLETE/NOT VERIFIED;
+no powered ground approval and no waived safety guards. Raw history unchanged.
+
 **19December — F-01 session09 serial admission ABORT; investigation timeboxed.**
 35 original files preserved;0MODE/START TX, no VOICE ACK/capture/UDP. Hand09 raw
 27592bytes/16996nontext,8-value alphabet, no readable calibration. Bridge becomes
@@ -31,7 +43,8 @@ xe lăn hoặc độ tin cậy an toàn sản phẩm. Không tự thực hiện 
 
 ## Gói offline sẵn có để về nhà dùng ngay
 
-F-01 session08 giữ nguyên/pending; không có firmware hay runtime change mới.
+F-01 hardware verification hoãn theo quyết định19December; các session lịch sử giữ
+nguyên, không mở campaign tiếp sau diagnostic RX. Không có firmware/runtime change mới.
 [Coverage thiết yếu](M10_MINIMUM_SYSTEM_COVERAGE.md),
 [XSTOP offline/procedure0START](M10_XSTOP_OFFLINE_FINDINGS.md),
 [checklist điện/cơ](../hardware/M10_PHYSICAL_INTEGRATION_CHECKLIST_VI.md),
@@ -53,16 +66,19 @@ Các proposal mới không cấp approval hardware; phase1F-01 vẫn là bước
 - Deployed Hand diagnostic5b6f6d88/f463b1d8…475ee56; BridgeRF5a66b6413…488c;
   STM32F-01d839cf56…627a/STM32_OBSTACLE=0; PC Voice indoorV3 giữ nguyên.
 
-## 1. Hoàn tất F-01 đang làm
+## 1. F-01 hoãn; đóng đúng một RX observation
 
-Session06 ABORT do host18RPM expectation;07 ABORT do Enter thừa trước `/confirm 1`.
-Giữ nguyên mọi dữ liệu. Session08 đã được đơn giản hóa: một launcher,34 focused host
-checks và10 final assembled mock cases PASS. Chỉ một `/confirm 1` sau cue[2/7],
-không Enter trước START; telemetry tự kiểm held/released/Neutral; K0 và mode vẫn cần
-thao tác/ủy quyền operator. Không có actual hardware PASS cho Monitor/K0 tới lúc này.
-[Runbook7 bước](M10_INDEPENDENT_VM_OFF_OPERATOR_RUNBOOK.md),
-[review toàn luồng](M10_F01_STREAMLINED_REVIEW.md).
-Nhận evidence operator, closeout phần có bằng chứng; không tự lặp sau ABORT.
+Operator19December duyệt một RX-only30s, không control/UDP/SWD/reset. Dùng
+[runbook một lệnh](M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Review raw/settings/ownership,
+sau đó **không mở extended serial investigation hoặc F-01 campaign**. Không chuẩn bị
+lại các session ABORT09/08/07/06; giữ nguyên kết quả và functional scope đã đóng.
+F-01 recovery vẫn INCOMPLETE/NOT VERIFIED, không suy PASS vì đã có software tests.
+
+Tiếp tục độc lập theo thứ tự: power/mechanical assembly→rà STOP/loss evidence→
+minimum essential missing safety→ground readiness/approval→HAND+VOICE demonstration.
+Không đổi STOP/authority/fault/deadline protections; không cấp powered ground khi
+readiness điện/cơ và essential safety chưa đủ. F-01 deferral là scope disposition,
+không chứng minh K0/Monitor recovery hoặc bỏ qua một fault thực tế đang latched.
 
 ## 2. Chỉ xác minh hệ thống tối thiểu còn thiếu
 
@@ -76,7 +92,7 @@ trong đường hoàn thành hiện tại. Không đổi logic arbitration/runti
 | STOP hiệu lực | Bench deadman và powered spoken STOP đã accepted; không chạy lại các hướng | Chỉ kiểm đường STOP còn thật sự thiếu, tách tác động central khỏi ACK |
 | M10-XSTOP-ACK-01 | Direct UDP STOP dưới HAND timeout; chưa chứng minh firmware lỗi hoặc nguyên nhân vật lý. [Review](M10_HAND_UDP_STOP_REVIEW.md) | Một phép kiểm idle VM-OFF,0START/direct STOP, timestamps/payload và telemetry để giải quyết hoặc xác định rõ action/ACK. Không ARM, không tăng timeout. Phải review kết quả trước admission chạy nền |
 | Mất liên lạc / reconnect | Host proofs, các baseline/fail-closed hardware cũ và Voice source-loss282ms/off-tail có scope/identity lịch sử | Tái dùng đầy đủ; chỉ bổ sung thiếu hụt thiết yếu của output inhibition và no automatic restart trên đường điều khiển đang dùng. Ưu tiên VM-OFF và không tạo matrix loss/stress/range mới |
-| Fault recovery | F-01 session08 chuẩn bị | Review đúng fault/K0/fresh authorization; không mở rộng sang CPU-hang hay mọi lớp lỗi |
+| Fault recovery | F-01 deferred, hardware incomplete; software đã verified | Giữ limitation và latching/fresh-authorization protections; không tự mở lại campaign sau RX observation |
 
 Không có root cause đã chứng minh thì không redesign hoặc kéo timeout. Nếu defect
 thực sự cản mô hình thì sửa hẹp, review riêng. Không coi một dòng ghi “limitation”
