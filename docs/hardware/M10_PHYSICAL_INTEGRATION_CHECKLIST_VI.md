@@ -1,3 +1,10 @@
+**19December — A confirmed; bước tiếp theo là nhận dạng trước migration B.**
+Operator xác nhận nhánh motor A battery→fuse3A→LM2596→cutoff→VM và yêu cầu B direct
+pack/motor, buck cho STM32/Bridge; Hand nguồn riêng. Chưa có rewiring/VM connection.
+Theo [review A→B](M10_POWER_MIGRATION_A_TO_B.md): cần nhãn pack/charger và actual
+board power topology trước khi chốt pin nguồn. Không ghép USB với external logic.
+Chỉ thực hiện từng bước; checklist cũ bên dưới là baseline A, không proof của B.
+
 # M10 — checklist lắp ráp thực tế (điền khi về nhà)
 
 **19December — bắt đầu lắp ráp; F-01 hoãn, RX diagnostic đã đóng.**

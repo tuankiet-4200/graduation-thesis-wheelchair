@@ -1,3 +1,11 @@
+**19December — A hiện tại được operator xác nhận; B đang review, chưa đấu.**
+A: battery→fuse3A→LM2596→motor cutoff→TB6612 VM. STM32/Bridge hiện dùng USB laptop.
+Yêu cầu B: battery→fuse→motor cutoff→VM trực tiếp; LM2596 chuyển sang nguồn logic,
+Hand độc lập. [Compatibility và từng bước](M10_POWER_MIGRATION_A_TO_B.md).
+Chưa xác nhận max pack/board input/USB isolation/current-thermal ở cấu hình mới;
+VM giữ rời, không firmware change hoặc ground approval. Các record bên dưới giữ
+nguyên theo thời điểm; không lấy chúng làm bằng chứng B đã triển khai.
+
 > Update10/12/2026: M6–M7.3 và M7.4 Stage A không có cầu chì ngoài;
 > operator xác nhận đã lắp fuse trước M7.4 Stage B. Rating/type/coordination chưa
 > xác minh. [Timeline/gate hiện hành](POWER_PROTECTION_STATUS.md).

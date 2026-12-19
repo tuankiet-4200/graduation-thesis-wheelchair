@@ -1,3 +1,16 @@
+**19December — configuration A confirmed; configuration B requested, compatibility review pending physical identities.**
+A remains battery→3Afuse→LM2596→motor cutoff→TB VM; STM32/Bridge USB laptop.
+Requested B moves motor to direct pack, reuses LM2596 for regulated STM32/Bridge
+logic, keeps Hand independent. No rewiring/energization claimed. Existing HS2408V
+motor6V reference plus supplier3–12V operating verified; full2S8.4V conditional on
+actual4.2V/cell pack/charger. TB VM operating compatible in principle, not module
+current/thermal PASS. Actual STM32/Bridge input/USB isolation still unknown; no
+external+USB parallel connection or raw-pack board feed. [Migration review](../hardware/M10_POWER_MIGRATION_A_TO_B.md).
+Next physical step: all-power-off component/label identification only. VM remains
+disconnected; firmware/Voice/deadlines unchanged, no build/flash/reset/hardware IO.
+F-01 deferred and RX diagnostic closed; essential safety/electrical readiness
+and separate approval still required before ground operation.
+
 **19December — one RX observation completed/reviewed; serial branch closed.**
 Raw OBSERVATION_COMPLETE_ONLY/exit0,30.010613s; both ports closed, hostTX0.
 10 recorded hashes plus reconstructed raw verified. Bridge4805bytes/0nontext;
