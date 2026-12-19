@@ -1,0 +1,23 @@
+{
+  "scope": "Prepared current-boot SWD observation only, no deployed changes",
+  "operator_hardware_execution_pending": true,
+  "files": {
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_boot_20261220_01/probe.py": "c70116bf78066932194e81b49edec97b1999100b5f72746c3ae414f993ffe1ea",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_boot_20261220_01/run.sh": "46926b3539cb20b7bf40403c2f2936d0fded6b85e9d14da32e8627f1238db913",
+    "tools/m10_rf5_operator.py": "bda141aa69b2950e1c20df46ca65411d5ba27dfd31ed5db4f23ab977a372f360",
+    "tools/m10_independent_operator.py": "c708b9bbb899f99b3be19fa866061fc998c4b5e53a88c8fe87c7fa3c65727e33",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/b2_hardware.py": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/candidate_manifest.json": "8bb99bec78a6de161100936600bb870b407e6c5f418e57798627e87b0d6909dd",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/stationary_closeout_20261218_01/actual_review.json": "9b5a78164622c4d44245075bc445098800fc3bfeee621b19bd629c263b7efbb5"
+  },
+  "retained_readback_image_count": 7,
+  "reviewed_source_matches": {
+    "firmware/common/icr/icr_lite.c": "cecec7315d640949f0d43c393a2c82f2dab3842c208be7a4a53c412db245f2c9",
+    "firmware/esp32_bridge/main/app_b_lite.c": "ec1ea7d913d558b1f9cca9e9803a7c04bb6d9829da0e7f41063bef8bc9b02ef6",
+    "firmware/esp32_bridge/main/voice_b_lite.c": "34fabfa96009fdf30ac83551264ef62cbbe80cc8fa1b4e0241e5a67acc91c3f8"
+  },
+  "source_findings": "Central icr_init selected=ICR_HAND; Bridge vbl_init mode=ICR_HAND. No PC or serial mode command required after a genuine fresh boot. Existing running mode/fault may differ.",
+  "physical_configuration": "Operator confirms Bridge USB\u2192STM32 via5V/GND, no separate STM32 USB, Hand independent USB, power bank disconnected and LM2596 OUT+ completely disconnected from logic5V; motor VM physically disconnected. Actual rail measurements/current boot telemetry pending.",
+  "limitations": "No actual current-state capture yet; no standalone power/ground acceptance; snapshot handshake writes only diagnostic request word via existing HOTPLUG reader"
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Operator-approved replacement: ONE Hand-only USB off>=5s/reconnect; no EN/RST needed",
+  "files": {
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_input_20261220_01/probe.py": "f32e951a5e4c79cb8395fa604821683e2dde8bc35f03610d7160e83b13a69cec",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_input_20261220_01/run.sh": "d83896656aafa1b258a07f8a4f85d127fd99ac5f1b9ff16296377f9f58e9367a",
+    "tools/m10_rf5_operator.py": "bda141aa69b2950e1c20df46ca65411d5ba27dfd31ed5db4f23ab977a372f360",
+    "tools/m10_independent_operator.py": "c708b9bbb899f99b3be19fa866061fc998c4b5e53a88c8fe87c7fa3c65727e33",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_serial_rx.py": "c119bc6c4b7828b4d9d2ecb12fbb284d974474c69b1c5f7a25b63edfdaf91ef4",
+    "tools/capture_b_lite_hand.py": "f478ff309887da135aecffac3840089a60896cab8ed9e01adbe42c0553fdfb97",
+    "tools/b2_hardware.py": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/candidate_manifest.json": "8bb99bec78a6de161100936600bb870b407e6c5f418e57798627e87b0d6909dd",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/stationary_closeout_20261218_01/actual_review.json": "9b5a78164622c4d44245075bc445098800fc3bfeee621b19bd629c263b7efbb5",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_debug_20261220_01/debug.py": "8857aef4b3a11b91a645442fe1933519e787887c353de65b8ab90cadd15f2b01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_debug_20261220_01/run.sh": "8db8e617cf9fb6abe78c9316312f1b681d522206f343ce9be95a08a62aad6b61",
+    "docs/testing/evidence/M10_SYSTEM/assembled_hand_debug_review_20261220_01/ram_layout.json": "66595954cd327d02b909354dfb0eac1608e7a02a06759e4755a3125356bb1265",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_usb_powercycle_20261220_01/observe.py": "fbe4a5891c9a72d2a64dce167aaa120a49520e9933f400580fccb6600e0192f3",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_usb_powercycle_20261220_01/run.sh": "46600853bf2ee80cfc49d0e66ad3e7fd8a1f1b55c543a0ad2ddf32104d48e517"
+  },
+  "actual_hardware_pending": true,
+  "VM": "physically disconnected",
+  "reset_commands_sent": 0,
+  "planned_movement_START": 0,
+  "hand_by_path": "pci-0000:00:14.0-usb-0:4:1.0-port0",
+  "bridge_by_path": "pci-0000:00:14.0-usb-0:2:1.0-port0",
+  "USB_actions": "Wait for actual disappearance before5s hold; reconnect only after cue to same Hand port; verify role again; one new serial open only",
+  "host_budgets": {
+    "wait_unplug_s": 60,
+    "off_hold_min_s": 5,
+    "wait_replug_s": 60,
+    "receiver_s": 10,
+    "overall_operator_workflow_s": 180,
+    "udev_permission_grace_s": 5
+  },
+  "safety_note": "These are VM-OFF operator wait budgets only. Calibration3s, RF/UART/proof/motion/STOP deadlines and firmware unchanged.",
+  "continuity": "Bridge USB node identity continuously watched; Bridge epoch and STM32 tick compared before/after from existing read-only instrumentation",
+  "no_automatic_retry": true
+}

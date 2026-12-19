@@ -1,0 +1,183 @@
+{
+  "scope": "OFFLINE REVIEW ONLY; no new hardware procedure",
+  "original_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_forward_release_20261220_01",
+  "original_verdict": "ABORT/INCOMPLETE",
+  "artifact_inventory_entries_verified": 83,
+  "paired_raw_snapshots_verified": 25,
+  "CLI_receipts_verified": 76,
+  "all_CLI_actual_exit": 0,
+  "first_failing_row": 24,
+  "baseline_tick": 4197426,
+  "last_good_tick": 4200789,
+  "Bridge_source_STOP_at": 4200912,
+  "last_tick": 4200969,
+  "trigger_predicates": {
+    "comm_soft_unchanged": true,
+    "accepted_live": false,
+    "comm_hold_clear": false,
+    "rx_age_ms": 79,
+    "rx_age_below200": true,
+    "beacon_age_ms": 118,
+    "beacon_age_below160": true
+  },
+  "current_STOP_source": 2,
+  "current_STOP_source_name": "ICR_BRIDGE",
+  "session_increment": 1,
+  "stop_delta": 1,
+  "hand_report_accepted_during_capture": 168,
+  "delivery_ms_last": 121.82301800203277,
+  "central_faults": 0,
+  "icr_fault": 0,
+  "powered_idle_receipt_exists": false,
+  "VM_physical_edge_time": null,
+  "calibration": "VALID released reports accepted through tick4200890; no evidence of recurrent calibration failure",
+  "finding": "Real central restrictive STOP/session revocation from source Bridge; not an expired central proof-age predicate or stale decoded host snapshot",
+  "unresolved": [
+    "Origin within Bridge STOP-producing branches",
+    "Physical VM connection/cutoff edge relative to STOP",
+    "RF challenge/source expiry vs peer change vs Bridge UART receive/parse recovery vs other Bridge STOP producer; no Bridge runtime log in session"
+  ],
+  "original_file_hashes": {
+    "result.json": "a3cc901f77e7af56e8ef0731d321fec82ebdf02f8745a889030d766487e4fb34",
+    "inventory.json": "b89eae61989efdee0acf1a4f697c340ae11de9b1d8bc2383620f51f1881bcf08",
+    "run.once": "151c0aaf81218ded09cbbe371fdc0752e0ecf98599086c80f675a11b5f8bfb99",
+    "observe.py": "27b9b593b39ca4f509bae1e035400627d37b04038f87826abdcf196263126f92",
+    "preparation.json": "c88282996f508a4f3d9afec294bd0d69277885f9f098250feeb51d1853c0c523",
+    "run.sh": "657140ca8ec2c6ac5b8f6858e6399716b88dc379cc9ac62b7967e36df9c943d4",
+    "capture/boot/cli_00058.txt": "b067e958e40de344c66b5f9009db5baef23c0671eafbbc93db880990aba25bf4",
+    "capture/boot/cli_00019.txt": "6bed91ba27adf3a5a383a784b945c46983dfe0c8fb711488fc014fe05d747415",
+    "capture/boot/cli_00010.txt": "2ee18e64598741870ee2cf49ae69ab79317c6fd32570b669bffaedaced805145",
+    "capture/boot/cli_00060.txt": "3c9583d8ee3bc56ec9f88ec9eb01ff270867f69cad513cb2a139479771bd9675",
+    "capture/boot/cli_00048.txt": "93c2496e58812b7a7e9e152e4acf1476e5560dc59ce27a313d02b4a6b138b17e",
+    "capture/boot/cli_00054.txt": "ae6ec287deed55356cd14a641528f73e82a983179037ebad45a526749bdcc7df",
+    "capture/boot/cli_00070.txt": "09cfe065d6a441cd537b6de86ad23fec4e7d2c1b2e3cebc1e358695fd16c5612",
+    "capture/boot/cli_00040.txt": "16860e224f15372fefc6d3ef8088081cca36d6bd2a5f7d03c6dd26f138f60898",
+    "capture/boot/cli_00000.txt": "c5ca392670e0349e4df089dbabb185d20be4ef0d06546686256c7dc5b7b5e3c0",
+    "capture/boot/cli_00011.txt": "fb4ee022fe7e67668e49e17b33a8137ed4158a8f125f946564b5fd2e6dffbfa0",
+    "capture/boot/cli_00038.txt": "f55c625227df6f24bc5cc35fb9d057dd7c7c8a3a6816573e90f5c0ddc8ddd5e6",
+    "capture/boot/cli_00022.txt": "5deff5b02ba261dedddeee2a64f3e547af4041739c4998f851805a809f83540d",
+    "capture/boot/cli_00008.txt": "a5fa5c739cfa411c1b64ab60b0062eb8448bae87f72ebd99c64dbbd5ee45d96a",
+    "capture/boot/cli_00005.txt": "67fc0e9e5fe7b6a2cc95db8e91b5136490d75ce1d3e414d9237df69b1048c433",
+    "capture/boot/cli_00012.txt": "e658005b2b4b6d52ca44b0662705697303a505101314265da4461a0a4501f1f3",
+    "capture/boot/cli_00056.txt": "ba969c47bda278905f062bce0ea398405006aefaee5ff9b52b212675e643a422",
+    "capture/boot/cli_00025.txt": "d8e09c3d5190a5c4030584d8db1ac6cbebfde3a291c9ef3a20a39009d749bf93",
+    "capture/boot/cli_00074.txt": "8eed695d68842088dd24a844990da3fdc6a180e4cf11506497023ce44265ca33",
+    "capture/boot/cli_00003.txt": "e18a93ff977a72698445cde959a8f9fe59cde3af2bba0b06d703da2828fdbe07",
+    "capture/boot/cli_00041.txt": "c2119319b2c072d90b32a0e10eef62c15029a5a3db011eb3ac2ee481eb2ef805",
+    "capture/boot/cli_00013.txt": "7992c061bfe56de5c05b1d756279c8bc4f6bafc71fa51c03cae1c2db0112b7e6",
+    "capture/boot/cli_00020.txt": "12ed2f9dadce6c91ae1015fe4ee81a4211295ddf2e8d9d527547238219c49aa8",
+    "capture/boot/cli_00006.txt": "e180a9a6d9a604f23897fc6d0121bd19e7c9a164dfab975a1cc1627ab5e0380b",
+    "capture/boot/cli_00009.txt": "1450c6063fa8ad9f260abb8e9c464607f0bd63778aeb787fffcaf59fd9e4d096",
+    "capture/boot/cli_00066.txt": "cb6cba7687a9636033a62a29f16f954b654618d01c9c59d241cbea03221f400e",
+    "capture/boot/cli_00034.txt": "adf43dbbc12d04b3f8086f02111c0745a13d0ba0da377896a85c3862dfa8f378",
+    "capture/boot/cli_00061.txt": "f17052a959373eb0b57dc6a170c289d6af204e036041e07d5a103209fbe8a5b4",
+    "capture/boot/cli_00014.txt": "d32bf41b2b33b427486821664c64b755a9127490743ec2dd87a3c6619d5795e3",
+    "capture/boot/cli_00039.txt": "c5fb5a615114abe1485abe0d8e9d17ce679e6e23f77e74282a6d9c68efd82da9",
+    "capture/boot/cli_00015.txt": "744ab58df49e64e4f94c2c34a6b7c17ed7ae75b9e04cfd092619d93acb9c2339",
+    "capture/boot/cli_00053.txt": "b67974f25986b2b9343f3f0c0d9083447b6a3ae7a15e84b34cc22744dbee8929",
+    "capture/boot/cli_00050.txt": "d895e51052efdee2bdb741f6c6c69c2dac726d62bf91268b0413534f522ea633",
+    "capture/boot/cli_00044.txt": "9bcc6420d5ea7d4d967d8b287f5044fbbd902bb6cf6c457ee74356ae312ad08d",
+    "capture/boot/cli_00036.txt": "2e2464da13a3edb538868b08f47457ea8f6b696d683768e8b2989ccb403d25a1",
+    "capture/boot/cli_00037.txt": "883e17614a6b3fb7059788234c5d9d02c8dd66d45a7b263fa6957e73013d3672",
+    "capture/boot/cli_00017.txt": "f2c87b6d873fb07dcb093330e73c97e0d5cb6000244ada5d0964682416d68599",
+    "capture/boot/cli_00007.txt": "695c18e7bd9e8b6e70d1a3b9fd4a19c629fa3e5f37051e3e21db3d047f779a88",
+    "capture/boot/cli_00018.txt": "6d3d2565a1ea6ef7aac7907b4f4e5960ddb72c328682cf588ca58685abe81bd5",
+    "capture/boot/cli_00073.txt": "e790f78c56d2ac82834229e0dee79f9bbc63516a90b442c6a7a844838778e6b2",
+    "capture/boot/cli_00004.txt": "fd72e4515df5cc0c26bbf3dc0eb17354144c927031c2ed3d7a6d0dcdd7c4cfb4",
+    "capture/boot/cli_00027.txt": "3a28432f43a1fadf7a1644c9e54007c1bace4208de5304e8335476becee72dbd",
+    "capture/boot/cli_00052.txt": "d1d607ac946337494bd8f6fdf3355297143e4128b72c85c11efe7e718a88c20e",
+    "capture/boot/cli_00049.txt": "5b2efd189154a888112589044d2409d74b52a0e87d1e65a2e8b8944373caf829",
+    "capture/boot/cli_00069.txt": "e95a9c436da72b9e580af48dfb7ef84bdeea0c5a32780e32515047c254eea3fa",
+    "capture/boot/cli_00045.txt": "5dbe1c92ac172cab9e7e2701a26797f5d1b51cbbd68e94617314790444342a34",
+    "capture/boot/cli_00028.txt": "a887e2292007075d5a79ca9ca9c16e3a26e3fb107ff651ce0641f2a696d02b9d",
+    "capture/boot/cli_00043.txt": "d7091778ca3bc26246c5724135ca3a0f0061b499302f4c98e7e0b5cb886b05d1",
+    "capture/boot/cli_00072.txt": "486e97398cb17a6ef91e1355a13468ae1a1c7e32e4abf31413a41c8d62b62522",
+    "capture/boot/cli_00024.txt": "f8c3d7d3f013fd9e13fd6130f62d6751d6bffecb3db1c118b142afcb0ba02830",
+    "capture/boot/cli_00063.txt": "5ab7ee5b34be88080637e8ad9210c0ae30765371e61fdb8c9c4c6105dd26c1fc",
+    "capture/boot/cli_00064.txt": "028d777bd027284cb15d996e09339773eeeb64e933378ed7b5e33e837a8b9384",
+    "capture/boot/cli_00046.txt": "414856167b12a8c3ebf781500a8f99b6ee0bdaa253ac482e9de01087d0705fbd",
+    "capture/boot/cli_00002.txt": "d3da4dce7914d6f6231454436607cf160aaf3f1d0fbf0ab66d051e47f4d31078",
+    "capture/boot/cli_00031.txt": "b5ada7b1985365f169ad4cf5087c219cd05f02cd08312c92717928613ef1885c",
+    "capture/boot/cli_00067.txt": "a6f7adeb6c02b7ca9e8f45e98e60f214e33d3ecbb38c90e57d89f3fda488efed",
+    "capture/boot/cli_00042.txt": "cc8f343494fe5c1d180e21a334d45f2ce545c15a6529d7d5074446864dc4fee4",
+    "capture/boot/cli_00055.txt": "b2757a46e2da2b9e24f912441f596fef3a98f7940d033000a0e78bf10d346884",
+    "capture/boot/cli_00075.txt": "eebc39f53e514930dbbe1cd8b3d40671f49554b74acbdd92b5078b91a51a1139",
+    "capture/boot/cli_00033.txt": "c23bb918aa695cf045ded7e0193fde652b6db41cd9fac7988add3462ab649e3c",
+    "capture/boot/cli_00051.txt": "fb947440f27745b81ab617455d7aaf9289e496ab93657a62d17e9b653f17dbca",
+    "capture/boot/cli_00047.txt": "e8d8385ad81bd44ef53db3ff938cc281153c6d9af3842f9a5b229858098383e8",
+    "capture/boot/cli_00062.txt": "7e2946e8a3acf272681b7fc84d5df4c41abe9f3a4a410ce01e8faaef9162546e",
+    "capture/boot/cli_00035.txt": "90efb9d16c107609fd87baa6d24b02bb2c82b1b7eb6cbac6d8f202342726050a",
+    "capture/boot/cli_00071.txt": "02e9ace25e82bfd4357658166f6b88d95326657c05898b05aac48e281222e495",
+    "capture/boot/cli_00023.txt": "e69d8201d86877b5726066f5164c1992ca26e0b4dd04d58dfab83ec3a87b485b",
+    "capture/boot/cli_00001.txt": "e29821ba8420845dfdd100353f80188dc6691bc05732b9269e4cc46a09780b52",
+    "capture/boot/cli.jsonl": "9aad7da4e6177eb1565d71ea89bc363bfb4b8b82ea1b9d6bdec4027127fa64cb",
+    "capture/boot/cli_00032.txt": "915db90300723d43924d4441785503480585ca4752911f85e924d2c1431f8cb4",
+    "capture/boot/cli_00029.txt": "abb9ad7cbd496d5233f2b86a51a4a24f3f8ec9d3ceab7730a54818b8a13e08b3",
+    "capture/boot/cli_00057.txt": "9b57be3a4984e8040237a228a5fa5bfbd36d87ab071a3b117bf82b1604ce5fac",
+    "capture/boot/cli_00016.txt": "b18b659d8d72b2e587d07476149e4f6db5622554d03c4a04760269a05705af7f",
+    "capture/boot/cli_00065.txt": "08a097620561cc25154b5d569b06df021666cb05eb192fe05bfaed78ac812910",
+    "capture/boot/cli_00059.txt": "85f0ba76b24c8883e083d098b72a9b90b0b8689b783a9179a1e5bccbe0065b92",
+    "capture/boot/cli_00068.txt": "b0c1c717bb818028aa563c576b806acbd18bc0bfca48049e14d0e401474ad3cc",
+    "capture/boot/cli_00026.txt": "43d7ad865c8407ddc9a3990493dc2060a6e501a87b39c61da7982c15b096acd1",
+    "capture/boot/snapshots.jsonl": "9c41a6303dd1f0cf6c6a4cfac32612fe6296bfdbc200c21f9826813e0056e59a",
+    "capture/boot/cli_00021.txt": "27ca4d4c3c2608f7b0e25637788649ee08d5cbdd9e991d4ec7ca5722da6c599e",
+    "capture/boot/cli_00030.txt": "156cd096809f771f2c392c12ef167cab894f91de3077aaf216484f6e1a1d0064"
+  },
+  "counters_before_after": {
+    "starts": [
+      0,
+      0
+    ],
+    "icr_starts": [
+      0,
+      0
+    ],
+    "generation": [
+      0,
+      0
+    ],
+    "icr_stops": [
+      97,
+      98
+    ],
+    "comm_soft": [
+      70,
+      70
+    ],
+    "comm_resyncs": [
+      98,
+      98
+    ],
+    "comm_hard": [
+      0,
+      0
+    ],
+    "uart_errors": [
+      51,
+      51
+    ],
+    "parse_errors": [
+      1,
+      1
+    ],
+    "overflows": [
+      0,
+      0
+    ]
+  },
+  "older_comm_incident_record": {
+    "comm_cause": 1,
+    "comm_at": 4186843,
+    "comm_rx_age": 140,
+    "comm_beacon_age": 160
+  },
+  "older_record_precedes_current_STOP_ms": 14069,
+  "operator_clarification": {
+    "source": "User follow-up during offline review",
+    "VM_lead_connected_before_abort": true,
+    "cutoff_state_at_abort": "OFF, not activated",
+    "physical_edge_timestamp": null,
+    "VM_voltage_at_driver": null,
+    "limit": "No motor cutoff ON edge occurred per operator; no timestamped electrical measurement. Connection/ground/contact disturbance and spontaneous RF/UART event remain distinguishable hypotheses, not established causes."
+  }
+}

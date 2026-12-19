@@ -1,0 +1,33 @@
+{
+  "scope": "OFFLINE MOCK ONLY; no device access",
+  "checks": [
+    {
+      "case": "healthy",
+      "pass_check": true,
+      "transport_calls": 25,
+      "repeat_blocked_before_IO": true
+    },
+    {
+      "case": "fault",
+      "pass_check": true,
+      "transport_calls": 25,
+      "repeat_blocked_before_IO": true
+    },
+    {
+      "case": "voice",
+      "pass_check": true,
+      "transport_calls": 25,
+      "repeat_blocked_before_IO": true
+    },
+    {
+      "case": "bad_companion_ack",
+      "pass_check": true,
+      "transport_calls": 4,
+      "repeat_blocked_before_IO": true
+    }
+  ],
+  "real_existing_snapshot_reader_exercised": true,
+  "only_allowed_memory_write": "diagnostic snapshot-request word",
+  "firmware_changes": false,
+  "build": false
+}

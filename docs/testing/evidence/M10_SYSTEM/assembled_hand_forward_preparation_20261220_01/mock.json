@@ -1,0 +1,32 @@
+{
+  "scope": "OFFLINE fake IO only; not hardware/electrical acceptance",
+  "checks": [
+    {
+      "case": "historical_UART51_parser1_not_new_error",
+      "PASS": true
+    },
+    {
+      "case": "ICR_accept_before_backend_targets_no_false_abort",
+      "PASS": true
+    },
+    {
+      "case": "repeated_START",
+      "PASS": true
+    },
+    {
+      "case": "new_UART_error",
+      "PASS": true
+    },
+    {
+      "case": "wrong_active_target18",
+      "PASS": true
+    },
+    {
+      "case": "exact_assembled_sequence_early_input_typo_manual_report",
+      "PASS": true,
+      "physical_IO": false
+    }
+  ],
+  "firmware_build": false,
+  "actual_hardware_pending": true
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "OFFLINE fake serial/SWD only; no device access",
+  "checks": [
+    {
+      "case": "healthy",
+      "PASS": true
+    },
+    {
+      "case": "RF_hold",
+      "PASS": true
+    },
+    {
+      "case": "calibration",
+      "PASS": true
+    },
+    {
+      "case": "button",
+      "PASS": true
+    },
+    {
+      "case": "exact_readonly_receiver15s",
+      "PASS": true,
+      "serial_opens": 1,
+      "modem_writes": 0,
+      "flushes": 0
+    }
+  ],
+  "firmware_changed": false,
+  "actual_hardware_run_pending": true
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "PROPOSAL ONLY: one secured raised-wheel HAND Forward then deadman release; no additional movement",
+  "execution_status": "PENDING three electrical readings/review and operator powered approval",
+  "planned_STARTs": 1,
+  "files": {
+    "tools/m10_rf5_operator.py": "bda141aa69b2950e1c20df46ca65411d5ba27dfd31ed5db4f23ab977a372f360",
+    "tools/m10_independent_operator.py": "c708b9bbb899f99b3be19fa866061fc998c4b5e53a88c8fe87c7fa3c65727e33",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_serial_rx.py": "c119bc6c4b7828b4d9d2ecb12fbb284d974474c69b1c5f7a25b63edfdaf91ef4",
+    "tools/capture_b_lite_hand.py": "f478ff309887da135aecffac3840089a60896cab8ed9e01adbe42c0553fdfb97",
+    "tools/b2_hardware.py": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/candidate_manifest.json": "8bb99bec78a6de161100936600bb870b407e6c5f418e57798627e87b0d6909dd",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/stationary_closeout_20261218_01/actual_review.json": "9b5a78164622c4d44245075bc445098800fc3bfeee621b19bd629c263b7efbb5",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_forward_release_20261220_01/observe.py": "27b9b593b39ca4f509bae1e035400627d37b04038f87826abdcf196263126f92",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_forward_release_20261220_01/run.sh": "657140ca8ec2c6ac5b8f6858e6399716b88dc379cc9ac62b7967e36df9c943d4"
+  },
+  "deployed_limits": {
+    "proof_ms": 120,
+    "source_deadline_ms": 160,
+    "UART_rx_ms": 200,
+    "queue_ms": 20,
+    "Voice_source_ms": 300,
+    "Voice_publisher_ms": 50,
+    "Voice_motion_ms": 4000,
+    "HAND_motion_ms": 30000,
+    "Monitor_startup_ms": 440,
+    "PWM_CCR_cap": 160
+  },
+  "source_commands_sent": 0,
+  "serial_opens": 0,
+  "firmware_changed": false,
+  "readiness": {
+    "VM_source": "Operator confirms direct2S battery",
+    "TB_VCC_voltage": null,
+    "VM_feed_voltage": null,
+    "driver_STBY_idle_voltage": null,
+    "fixture_and_cutoff_reachable": "Operator confirms yes",
+    "logic_power": "Bridge USB supplies STM32; Hand own USB; LM OUT+ disconnected"
+  },
+  "electrical_check": "One VCC/STBY measurement at driver and VM feed polarity/voltage with driver VM still physically disconnected. Do not infer fuse3A is driver current limit.",
+  "known_limits": "12V-winding current/thermal and active RF5 communication-loss behavior not newly accepted; no ground authorization"
+}

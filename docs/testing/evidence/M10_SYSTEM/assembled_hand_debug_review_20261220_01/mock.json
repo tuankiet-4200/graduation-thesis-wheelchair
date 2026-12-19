@@ -1,0 +1,34 @@
+{
+  "scope": "OFFLINE ONLY; no real serial/SWD/device calls",
+  "checks": [
+    {
+      "case": "partial_then_readable",
+      "PASS": true,
+      "raw_bytes": 12909,
+      "parser_trimmed_bytes": 0,
+      "elapsed_s": 10.199999999999996
+    },
+    {
+      "case": "retained16442_then_readable",
+      "PASS": true,
+      "raw_bytes": 28307,
+      "parser_trimmed_bytes": 15360,
+      "elapsed_s": 10.199999999999996
+    },
+    {
+      "case": "sustained_nontext",
+      "PASS": true,
+      "raw_bytes": 52224,
+      "parser_trimmed_bytes": 49152,
+      "elapsed_s": 10.199999999999996
+    },
+    {
+      "case": "RAM_decoder_exact_ELF_offsets",
+      "PASS": true,
+      "SWD_calls_fake": 1,
+      "target_RAM_only": true
+    }
+  ],
+  "firmware_changed": false,
+  "build": false
+}

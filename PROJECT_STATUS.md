@@ -1,3 +1,120 @@
+**20December — assembled ground prototype: operator-observed HAND and stationary switching work.**
+Operator confirms ground HAND Forward/Backward/Left/Right, stationary HAND→VOICE
+and VOICE→HAND Triple Click, and PC receipt of actual central VOICE/STOPPED/IDLE ACK.
+These are operator-observed functional results, not a new instrumented ground
+acceptance, measured90° accuracy, STOP latency or communication-reliability verdict.
+Voice STOP was recognized; movement speech failed, with repeated recognition timeout/
+unhealthy-worker reports. Ground VOICE movement remains unverified/unreliable.
+[Physical checkpoint](docs/testing/M10_PHYSICAL_PROTOTYPE_CHECKPOINT_VI.md).
+All historical ABORTs, including assembled powered-idle Bridge-source STOP, remain
+unchanged and their causes/limitations are not retroactively resolved. Current
+Hand diagnostic/RF5 Bridge/F-01 STM32 OBSTACLE0/PC Voice V3 unchanged; no rebuild,
+flash, reset or Codex hardware action. New source proposals (ASR diagnosis, retained
+Neutral/NVS/calibration gesture, four-click mode, angle adjustments, HAND cap)
+are REVIEW ONLY, pending final design/parameters approval. No implementation.
+Local checkpoint follows existing retention: indexed restore-verified raw archive,
+originals kept, concise docs/helpers/metadata selectively committed. No push.
+
+**20December — assembled HAND attempt ABORT before Forward: actual Bridge-source STOP.**
+[Offline review](docs/testing/M10_ASSEMBLED_HAND_IDLE_ABORT_REVIEW_VI.md):83 inventory entries,
+25raw snapshot/companion pairs and76 CLI receipts verified; original guard replay
+passes rows0–23 and fails row24. At tick4200969 accepted_live1→0/comm_hold0→1;
+comm_soft70 unchanged, RX age79<200 and beacon118<160. Central decoded Bridge-source
+STOP at4200912, STOP97→98/session+1, zero START/output/fault. Old comm_at4186843
+is not this incident. Operator confirms VM connected but cutoff still OFF; no
+powered-idle Enter receipt/Forward cue or timestamped VM edge. Real authority
+revocation, not a stale decoder/age-threshold failure; Bridge STOP producer and
+physical/electrical cause remain unlocalized (no contemporaneous Bridge log).
+No calibration-regression evidence. Preserve raw ABORT; no new motor attempt,
+firmware/guard/deadline change, build/flash/reset or Codex hardware access. VM stays
+physically disconnected. Earlier recovery PASS and completed functional scopes
+remain valid; proposed Forward procedure below is now ON HOLD pending cause review.
+
+**20December — HAND input recovered; one raised-wheel Forward/release proposal prepared.**
+[Input recovery closeout](docs/testing/M10_HAND_INPUT_RECOVERY_CLOSEOUT_VI.md):26 original hashes,
+two raw snapshot/companion pairs and7 CLI receipts verified. Central READY/HAND,
+accepted0→372, RX age6ms/proof36ms, released VALID and outputs off; zero START.
+Calibration inferred through deployed gate, not direct cal1 log; physical Neutral
+operator-reported, not inferred solely from released packet. USB off9.024s; Bridge
+epoch unchanged/STM tick continuous. resync+1, no new soft/hard/UART/parser errors;
+historical UART51/parser1 retained. Not an active loss/reconnect or motor PASS.
+[One assembled Forward→deadman-release proposal](docs/testing/M10_ASSEMBLED_HAND_FORWARD_RELEASE_VI.md)
+prepared,6 focused mock checks PASS, no hardware execution. Direct2S VM and secured
+raised wheels/reachable cutoff confirmed; TB VCC, idle STBY and VM-feed voltage/
+polarity still unmeasured: review before connecting VM. Same USB-only logic, LM OUT+
+routed away. RF5/Voice V3 unchanged; no build/flash/reset/serial reopen. Current
+RF5 active loss and XSTOP limitation remain before ground; F-01/watchdog/obstacle
+stay deferred. No new ground authorization or repeat direction/Triple/Held-source.
+Older pending-recovery entries below describe the pre-recovery state.
+
+**20December — operator replaces inaccessible Hand EN with one USB power-cycle.**
+[One-command USB procedure](docs/testing/M10_HAND_USB_POWERCYCLE_VI.md) observes Hand by-path disappearance, waits5s,
+then cues reconnect to same port, verifies role and opens one new RX descriptor.
+Bridge USB stays untouched/continuously watched; Bridge epoch and STM32 tick checked
+before/after. No FD held across disconnect, no stale tty assumption, no auto retry.
+7small fake lifecycle/assembled checks PASS; actual powercycle still operator-only
+pending. Host unplug/replug wait budgets are separate from unchanged calibration,
+proof/UART/STOP/motion deadlines. No firmware/build/flash/mode/START/K0 or VM power.
+
+**20December — actual HAND blocker: failed one-shot calibration remains uncalibrated.**
+Ordinary capture26-file inventory and5deployed Hand source hashes verified.20live
+MPU samples have norm0.981..1.013g (gate0.8..1.2), gyro norm1.02..2.91dps; current
+readings do not explain persistent ACCEL. cal0/collecting0/cal_n3 and frozen window
+stats show ended startup attempt; owner does not auto-retry. Raw button1 is released;
+db0/q0 follows invalid-input revoke. whyINPUT_INVALID instead of RF_HOLD supports
+fresh radio/challenge in corresponding loop, but ready=false blocks report generation.
+[Review / one proposed Hand-only stationary restart](docs/testing/M10_HAND_CALIBRATION_LATCH_REVIEW_VI.md). No cause assigned to
+startup motion versus transient sensor/power anomaly; no firmware/threshold change.
+6small new cue/classifier checks PASS; actual restart/calibration/proof recovery
+pending operator, VM off. No Bridge/STM32 reset, START, mode, build/flash or F-01.
+
+**20December — input observer stopped prematurely on parser limit; ordinary debug replaces serial gating.**
+Failed capture preserved:16442bytes/no CRLF/8-value alphabet, stopped at0.185s.
+Not a normal partial ASCII line; buffered burst, sustained live corruption unknown.
+No Hand COMMAND root cause established. [One10s ordinary observation](docs/testing/M10_HAND_ORDINARY_DEBUG_VI.md)
+resyncs parser without discarding raw; no clean-window/line-length gate. Existing
+SWD snapshots plus read-only UART-TX RAM fields (offline exact deployed-ELF layout)
+separate missing STM32 STATUS production from downstream Hand/Bridge proof issues.
+4 targeted fake-device checks PASS; operator execution pending. No firmware,
+MODE/START/reset/flash, Bridge console, F-01 or powered campaign; VM stays off.
+
+**20December — current HAND blocker localized before central Hand-COMMAND receipt.**
+Boot observation33-file inventory verified,8paired samples: HAND1/init1/fault0,
+UART+931 without parser/errors, but last_hand IDs/received_at and accepted/rejected
+all0.34980ms is uptime minus unset timestamp, not an expired previously valid proof.
+No decoded Hand COMMAND observed; UART byte progress does not prove reverse path.
+[Source trace / one15s input observation](docs/testing/M10_ASSEMBLED_HAND_INPUT_TRACE_VI.md) reads Hand calibration/MPU/button/
+RF_HOLD plus central before/after; no Bridge console/MODE/START/K0/reset/flash.
+5 focused fake-IO checks PASS; actual input capture pending. No root-cause/firmware
+fix claim, no resumed F-01/serial/direction campaign or powered admission.
+
+**20December — assembled prototype HAND nonrotation: current-boot diagnosis prepared.**
+Operator reports Bridge USB powers STM32 via5V/GND (no separate STM32 USB), Hand
+independent USB, power bank and LM2596 OUT+ disconnected from logic rail, VM off.
+Actual blocker not yet established. Exact retained compiled sources default central
+and Bridge to HAND; serial MODE/PC not required after a genuine boot. Existing mode
+or latched fault may differ now. [One current-state command](docs/testing/M10_ASSEMBLED_HAND_FIRST_BLOCKER_VI.md) uses existing
+HOTPLUG paired snapshot reader only; no serial/MODE/START/K0/reset/flash/readback.
+Seven retained image identities verified offline;4 targeted fake-SWD checks PASS.
+No actual device access, new motion acceptance or ground approval. Earlier migration
+wiring remains a proposal until measured/confirmed; current debug supply is USB.
+
+**19December — B assembly consolidated at operator request.**
+One complete wiring table and three essential check groups replace per-wire gates:
+unpowered net/input/cutoff verification, isolated buck5V check with VM lead free,
+then logic-only loaded rails/STBY. Actual STM32/Bridge5V input compatibility remains
+unverified; keep those5V connectors free until resolved and no USB parallel supply.
+No physical completion, VM connection or ground approval claimed. [Current table](docs/hardware/M10_POWER_MIGRATION_A_TO_B.md).
+
+**19December — operator confirms12V motors and authorizes stepwise B rewiring.**
+Both GA12-N20 rated12V, Li-ion2S7.4V2000mAh, LM2596 set5V, fuse3A. This supersedes
+current-use6V assumptions; old supplier6V current/speed specs are historical and
+not transferable. First instructed step only isolates power and removes buck OUT+
+from motor-cutoff input; no completion/VM or external-board connection claimed.
+[Current physical step](docs/hardware/M10_POWER_MIGRATION_A_TO_B.md). Actual board
+input/USB isolation and12V-winding current/thermal readiness remain unverified.
+Firmware/encoder/GPIO unchanged; no build/flash/reset/device access or ground approval.
+
 **19December — configuration A confirmed; configuration B requested, compatibility review pending physical identities.**
 A remains battery→3Afuse→LM2596→motor cutoff→TB VM; STM32/Bridge USB laptop.
 Requested B moves motor to direct pack, reuses LM2596 for regulated STM32/Bridge

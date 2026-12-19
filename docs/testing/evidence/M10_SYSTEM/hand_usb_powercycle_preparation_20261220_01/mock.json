@@ -1,0 +1,44 @@
+{
+  "scope": "OFFLINE fake USB/serial/SWD only",
+  "checks": [
+    {
+      "case": "normal",
+      "PASS": true,
+      "off_s": 6.999999999999993,
+      "tty_renumber_allowed": true
+    },
+    {
+      "case": "early_replug",
+      "PASS": true,
+      "stopped_before_serial_open": true
+    },
+    {
+      "case": "wrong_bridge_unplug",
+      "PASS": true,
+      "stopped_before_serial_open": true
+    },
+    {
+      "case": "unplug_timeout",
+      "PASS": true,
+      "stopped_before_serial_open": true
+    },
+    {
+      "case": "replug_timeout",
+      "PASS": true,
+      "stopped_before_serial_open": true
+    },
+    {
+      "case": "exact_assembled_launcher",
+      "PASS": true,
+      "no_extra_serial_open": true,
+      "repeated_execution_blocked": true
+    },
+    {
+      "case": "proof_inference_explicit_and_Bridge_restart_not_accepted",
+      "PASS": true
+    }
+  ],
+  "actual_device_access": false,
+  "firmware_build": false,
+  "reset_commands": 0
+}

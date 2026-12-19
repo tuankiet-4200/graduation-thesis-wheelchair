@@ -1,0 +1,85 @@
+{
+  "scope": "OFFLINE existing-evidence analysis; no build/hardware access",
+  "source_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/assembled_hand_debug_20261220_01",
+  "source_result_sha256": "94e1d29c97b3fa456a658f5f069dd36a210917f80cd1a1a202f60e8caedf0e00",
+  "original_files_verified": 26,
+  "deployed_source_hashes_verified": {
+    "firmware/esp32_hand/components/hand_gesture/hand_gesture.c": "ce4a2eb8d93c313817e2353f4f0690ed8a5983d886dab1812cd0a4bbd28f5b31",
+    "firmware/esp32_hand/components/mpu6050/mpu6050_idf.c": "c6ed5ef4f299d441f794ff92acc3d3560dafc9f3df6a97c7d2371ef86d2fbd19",
+    "firmware/esp32_hand/components/hand_control_input/hand_control_input.c": "2418dc08595eb10cb412b9f7768be712b80165cc7c1fd64f2e34f246b5e182c7",
+    "firmware/esp32_hand/main/app_icr.c": "75cd22eeda15daf22594ec8cca53f76fdca2b3ca0f13038ed11c604ab4d40937",
+    "firmware/esp32_hand/components/hand_gesture/include/hand_mounting.h": "708adaba39a1713b63062d4790b86d91f08eb910293c487f04ee8714257ce7a0"
+  },
+  "logged_IMU_samples": 20,
+  "logged_control_rows": 20,
+  "accel_axes_ranges_g": [
+    [
+      0.04,
+      0.06
+    ],
+    [
+      0.0,
+      0.06
+    ],
+    [
+      -1.01,
+      -0.98
+    ]
+  ],
+  "accel_norm_g": {
+    "min": 0.9812746812182611,
+    "median": 0.9920433455071074,
+    "max": 1.0125709851659783
+  },
+  "gyro_norm_dps": {
+    "min": 1.02469507659596,
+    "median": 1.5730776073384627,
+    "max": 2.906888370749727
+  },
+  "validity_thresholds": {
+    "accel_norm_min_g": 0.8,
+    "accel_norm_max_g": 1.2,
+    "gross_gyro_max_dps": 120,
+    "per_sample_accel_delta_g": 0.35
+  },
+  "all_logged_norms_in_ACC_validity": true,
+  "MPU_sample_count_delta": 475,
+  "MPU_log_tick_delta_ms": 9500,
+  "frozen_calibration_tuple": [
+    "0",
+    "3",
+    "2",
+    "1",
+    "2",
+    "0",
+    "0",
+    "2.88",
+    "1.22",
+    "88.24",
+    "3.53"
+  ],
+  "frozen_fields": [
+    "collecting",
+    "cal_n",
+    "cal_restarts",
+    "reject_gyro",
+    "reject_accel_variation",
+    "reject_invalid_accel",
+    "reject_other",
+    "spread_deg",
+    "rms_deg",
+    "mean_gyro_dps",
+    "excursion_deg"
+  ],
+  "findings": [
+    "Current rounded MPU samples are normal enough for ACCEL magnitude gate; orthogonal mounting transform preserves norms.",
+    "cal0/collecting0 means unsuccessful calibration attempt ended. hg_update does not restart it; calibration_started one-shot owner prevents another automatic attempt. Normal later samples retain INVALID/reason because no calibrated reference.",
+    "Current whyINPUT_INVALID instead of RF_HOLD means link was healthy/fresh in corresponding app loop (publish_diag overrides reason with RF_HOLD on !link). hc_capture.ready=false prevents ordinary report generation, explaining central last_hand0.",
+    "Counters cal_restarts2, reject_accel_variation2, reject_gyro1 imply extra terminal gyro invalidation beyond two window resets, consistent with gross gyro>120dps gate; no startup sample saved to distinguish real movement versus transient sensor/power/read anomaly. Current ACCEL text is not proof of current accel magnitude fault."
+  ],
+  "limits": [
+    "Scaled/rounded2Hz log, not full50Hz raw registers; cannot reconstruct exact startup samples or certify electrical integrity.",
+    "No current wiring/power fault evidenced; intermittent startup issue not excluded.",
+    "A fresh stationary calibration attempt after one operator Hand-only restart is justified; keep VM off and do not change firmware/thresholds."
+  ]
+}

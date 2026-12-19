@@ -1,0 +1,34 @@
+{
+  "interface": "wlo1",
+  "profile": "FPT Telecom",
+  "commands": [
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-t",
+        "-f",
+        "DEVICE,TYPE",
+        "device",
+        "status"
+      ],
+      "actual_exit": 0,
+      "stdout": "wlo1:wifi\nlo:loopback\nbr-1f1adfce0fcc:bridge\ndocker0:bridge\np2p-dev-wlo1:wifi-p2p\n"
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-g",
+        "GENERAL.CONNECTION",
+        "device",
+        "show",
+        "wlo1"
+      ],
+      "actual_exit": 0,
+      "stdout": "FPT Telecom\n"
+    }
+  ]
+}

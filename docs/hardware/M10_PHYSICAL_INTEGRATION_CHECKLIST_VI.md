@@ -1,3 +1,42 @@
+**20December latest — operator reports assembled ground HAND4 directions and both
+stationary mode transitions functional.** No new numeric rail/current/thermal,
+turn-angle, stop-latency or ground telemetry dataset supplied. Historical readiness
+unknowns below remain unknown; physical operation report does not fill measurement
+cells. Last confirmed debug logic supply was Bridge USB→STM325V/GND with LM OUT+
+isolated and Hand own USB; do not infer migration to standalone battery logic.
+[Scoped checkpoint](../testing/M10_PHYSICAL_PROTOTYPE_CHECKPOINT_VI.md).
+
+**20December — HAND proof recovered; electrical readings remain before motor VM.**
+Operator confirms direct2S battery→fuse3A→cutoff→TB VM, secured raised wheels and
+cutoff reachable. Current debug: Bridge USB→STM325V/GND, Hand independent USB;
+LM2596 OUT+ disconnected. Do not introduce external logic power alongside USB.
+[One Forward/release proposal](../testing/M10_ASSEMBLED_HAND_FORWARD_RELEASE_VI.md)
+needs only TB VCC (expected3.3V), idle STBY (near0V), and free VM-feed polarity/
+voltage (standard2S≤8.4V) for review first; driver VM stays physically disconnected
+through measurement. No measurements invented, no motor/ground acceptance yet.
+Input recovery is closed independently; no calibration repeat or F-01 required.
+
+**20December — mô hình lắp xong theo operator; đang debug HAND với nguồn USB.**
+Bridge USB→STM325V/GND, STM32 không USB riêng; Hand USB độc lập. Power bank rời và
+LM2596 OUT+ được xác nhận rời rail5V logic. VM motor rời ban đầu; chưa có rail/current
+measurement mới, chưa ground approval. [Current-boot triage](../testing/M10_ASSEMBLED_HAND_FIRST_BLOCKER_VI.md)
+đi trước START/powered test; không lặp F-01/Triple/direction campaigns.
+
+**19December — operator chọn lắp B một lượt, kiểm điện gộp.**
+Theo [bảng đấu B đầy đủ](M10_POWER_MIGRATION_A_TO_B.md): lắp harness khi mọi nguồn
+rời, giữ đầu VM tại driver và hai đầu5V board rời đến bước kiểm. Chỉ ba lượt kiểm:
+nguồn tắt/pin nguồn/cutoff đúng→buck-only5V, VM rời→logic-only rail/STBY.
+Không cần receipt sau từng dây; actual board input/USB topology vẫn phải xác minh
+trước cắm5V. Chưa có physical completion/energization receipt, không firmware change.
+Các hướng dẫn từng bước cũ bên dưới được thay bởi lựa chọn gộp này.
+
+**19December — cập nhật operator: hai motor hiện tại định mức12V.**
+Li-ion2S7.4V2000mAh, LM2596 đang chỉnh5V, fuse3A được xác nhận. B rewiring từng bước
+được yêu cầu; bước1 mới hướng dẫn tách buck OUT+ khỏi motor cutoff khi mọi nguồn
+rời và rail0V. Chưa có receipt hoàn tất hoặc VM/external logic connection. Mốc6V,
+400mA/95mA và300RPM của supplier trong record cũ không mô tả winding12V hiện tại.
+[Thao tác hiện tại và các điểm còn thiếu](M10_POWER_MIGRATION_A_TO_B.md).
+
 **19December — A confirmed; bước tiếp theo là nhận dạng trước migration B.**
 Operator xác nhận nhánh motor A battery→fuse3A→LM2596→cutoff→VM và yêu cầu B direct
 pack/motor, buck cho STM32/Bridge; Hand nguồn riêng. Chưa có rewiring/VM connection.

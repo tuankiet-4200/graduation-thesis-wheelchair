@@ -1,0 +1,52 @@
+{
+  "scope": "OFFLINE REVIEW",
+  "original_inventory_verified": 15,
+  "original_result": {
+    "utc": "2026-12-19T20:19:45.054366+00:00",
+    "classification": "INCOMPLETE",
+    "actual_exit": 1,
+    "error": "CampaignAbort: Unterminated Hand line; stop, no serial investigation/reopen",
+    "serial_TX": 0,
+    "movement_requested": false,
+    "reset_requested": false,
+    "Bridge_console_opened": false,
+    "central_after": {
+      "tick": 696759,
+      "mode": 1,
+      "fault": 0,
+      "accepted_live": 0,
+      "received_at": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "flags": 0,
+      "command": 0,
+      "rx_age_ms": 696759,
+      "proof_age_ms": 696759,
+      "starts": 0,
+      "stby": 0,
+      "ccr1": 0,
+      "ccr2": 0
+    }
+  },
+  "raw_bytes": 16442,
+  "RX_chunks": 993,
+  "first_elapsed_s": 2.7180001779925078e-05,
+  "last_elapsed_s": 0.18538218900357606,
+  "CR": 0,
+  "LF": 0,
+  "byte_alphabet": [
+    "0x0",
+    "0xc",
+    "0x70",
+    "0x7c",
+    "0x80",
+    "0x8c",
+    "0xf0",
+    "0xfc"
+  ],
+  "nontext_bytes": 8374,
+  "raw_sha256": "27dcfe540f082379a0f1cd9691a50032ff61474d49a63a8e8c02825535f80fb8",
+  "finding": "Not an ordinary partial ASCII line.16.4KB patterned nontext burst; capture aborted at0.185s, so sustained live corruption cannot be established. Data volume exceeds1152008N1 real-time capacity in0.185s, demonstrating backlog/host buffering contribution.",
+  "host_defect": "Parser buffer limit was incorrectly fatal for ordinary non-actuating observation; raw truncation/resync should be independent from observation duration.",
+  "unresolved": "No Hand calibration/deadman/RF evidence decoded; central missing Hand COMMAND remains upstream. Do not infer firmware cause from corrupted USB console."
+}

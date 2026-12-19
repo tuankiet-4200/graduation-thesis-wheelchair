@@ -1,5 +1,23 @@
 # M10 — coverage tối thiểu trước tích hợp vật lý
 
+20/12 latest: operator reports ground HAND4 directions and both stationary Triple
+transitions work; PC actual VOICE/STOPPED/IDLE ACK reported. Classify as functional
+operator observation, not new instrumented reliability/STOP/loss/ground-angle PASS.
+VOICE movement recognition remains unreliable. [Checkpoint](M10_PHYSICAL_PROTOTYPE_CHECKPOINT_VI.md).
+
+20/12 latest: assembled Forward attempt **ABORT before action**; central received
+Bridge-source STOP, not a violated central age threshold. Operator had connected
+VM but cutoff was OFF. [Review](M10_ASSEMBLED_HAND_IDLE_ABORT_REVIEW_VI.md).
+No START/output; Bridge producer unlocalized, no new hardware attempt prepared.
+Prior input recovery/bench/held-source scopes remain closed independently.
+
+20/12: [fresh released Hand input recovered](M10_HAND_INPUT_RECOVERY_CLOSEOUT_VI.md),
+zero START/output. Calibration inferred from VALID source gate, not readable cal1
+log; USB cycle started without prior accepted source, so no loss/return verdict.
+[One assembled raised-wheel Forward/release proposal](M10_ASSEMBLED_HAND_FORWARD_RELEASE_VI.md)
+is prepared/mock-only, pending VCC/STBY/VM readings review. Direct2S motor supply
+and fixture/cutoff confirmed; no ground admission or repeated bench campaign.
+
 19/12/2026 · F-01 hardware verification hoãn/chưa verified; một RX observation đã
 [review và đóng](M10_RX_ONLY_ONCE_CLOSEOUT.md), không chạy lại. Tất cả session F-01
 giữ nguyên; không thêm hardware approval. Chỉ stationary switching nằm trong
@@ -8,13 +26,13 @@ một campaign bắt buộc mới. HW luôn có giới hạn identity/fixture, k
 
 | Chức năng | Phân loại và bằng chứng tái dùng | Thiếu hụt thực sự / xử lý ngắn nhất |
 |---|---|---|
-| HAND 4 hướng/deadman STOP | **HW verified, scoped**: [M9.1](M9_1_HAND_BENCH_CHECKPOINT.md), [RF4](B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md). Hình học và encoder bench; không ground acceptance | Không lặp bench; kiểm thực dụng trên mô hình lắp hoàn chỉnh sau readiness |
+| HAND 4 hướng/deadman STOP | **HW verified, scoped**: [M9.1](M9_1_HAND_BENCH_CHECKPOINT.md), [RF4](B_LITE_HAND_RF4_WORKSTREAM_CLOSEOUT.md). Hình học và encoder bench; không ground acceptance | Không lặp bốn hướng bench; một Forward/release trên mô hình mới sau review VCC/STBY/VM, rồi review evidence trước bước khác |
 | VOICE 4 hướng + active spoken STOP | **HW verified, scoped RF4/V3**: [Forward/STOP](B_LITE_VOICE_POWERED_SPOKEN_STOP_CLOSEOUT.md), [Backward](B_LITE_VOICE_POWERED_BACKWARD_CLOSEOUT.md), [turns](B_LITE_VOICE_POWERED_TURNS_CLOSEOUT.md). Raw campaigns vẫn ABORT | Chưa phải loaded/ground hoặc RF5 reliability verdict; tái dùng chức năng, không nạp lại firmware |
 | Stationary HAND↔VOICE/ACK | **HW verified, scoped RF5**: [Triple](M10_STATIONARY_TRIPLE_CLICK_CLOSEOUT.md). ACK thực và post-ACK gate có scope riêng | Demo stationary trên mô hình là ngữ cảnh lắp ráp mới, không chạy lại isolated bench |
 | Held-source/no automatic START khi về HAND | **HW verified**: [Held-source04](M10_HELD_SOURCE_HARDWARE_CLOSEOUT.md),0START/output,7s held/released | Đóng scope này; không lặp. Fresh movement sau chuyển mode vẫn phải theo release/Neutral/press hoặc voice confirm |
 | Pending VOICE khi đổi mode | **Partially HW verified + SW**: /pause/pending cancel ở RF5 session06; /pause/settled/resume ở turns. Core authority/epoch software tests | Dùng /pause trước đổi mode, /resume sau ACK/settled; chưa có tự hủy pending qua mode subscription. Đây là giới hạn phối hợp, không cần redesign |
 | M10-XSTOP-ACK-01 | **Partially verified**: PC/core/Bridge STOP mode-independent đã SW verified; actual idle HAND UDP transaction timeout chưa ACK | Một direct STOP0START dưới HAND, payload/timestamps +telemetry; [procedure](M10_XSTOP_OFFLINE_FINDINGS.md). Review trước ground admission |
-| ESP-NOW loss/return | **SW verified + historical/partial HW**: challenge120ms, no cached renewal, expiry/epoch guards; các raw RF4 incidents vẫn FAIL khi đã FAIL | Thiếu current RF5 loss-return end-to-end/no restart. Chỉ kiểm đường còn thiếu; không RF stress/range campaign |
+| ESP-NOW loss/return | **SW verified + historical/partial HW**: challenge120ms, no cached renewal, expiry/epoch guards; các raw RF4 incidents vẫn FAIL khi đã FAIL | Thiếu current RF5 loss-return end-to-end/no restart; USB recovery20/12 không đóng scope này vì trước đó chưa có proof hợp lệ. Chỉ kiểm đường còn thiếu; không RF stress/range campaign |
 | UDP/source loss | **SW verified + historical scoped HW**: [UDPv2 loss282ms +47.512s off tail](B_LITE_M9_2_VOICE_SESSION_HARDWARE_REVIEW.md); fail-closed silence đã quan sát | Không relabel identity cũ là current RF5. Bổ sung current path nếu review không đủ; không mặc định flag loss cũ sẽ thắng Monitor440ms |
 | UART errors/stale/duplicate/malformed | **SW verified + partial HW**: parser/CRC/source/epoch tests; actual soft/resync và UART incidents/các closeout cũ | Không cần physical packet-fuzz matrix. Dùng receipts hiện có; thêm stimulus chỉ khi defect thật hoặc thiếu proof output-off/no restart quan trọng |
 | F-01 controlled recovery | **SW verified / HW DEFERRED, INCOMPLETE**: các session chưa đóng Monitor/K0 recovery scope | Ghi limitation, không mở lại F-01; không reset/bỏ latch để vượt một fault thật |

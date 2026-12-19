@@ -1,0 +1,30 @@
+{
+  "scope": "OFFLINE ONLY",
+  "original_inventory_verified": 33,
+  "source_result_sha256": "07e28178cd9d76becb392f7a9d03b267670ea428afee08756ebac83b4f39ebff",
+  "snapshots": 8,
+  "all_pairs_match": true,
+  "first_tick": 33094,
+  "last_tick": 34980,
+  "central_mode": 1,
+  "ICR_fault": 0,
+  "backend_faults": 0,
+  "Hand_command_ever_recorded": false,
+  "raw_Hand_record": {
+    "received_at": 0,
+    "packet_hand_lo": 0,
+    "packet_hand_hi": 0,
+    "packet_session_lo": 0,
+    "packet_bridge_lo": 0,
+    "flags": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "accepted_live": 0,
+    "accepted_rx_at": 0,
+    "accepted_beacon": 0
+  },
+  "explanation": "34980 is uptime minus uninitialized0 timestamp, not age of a previously valid proof. Runtime records decoded Hand COMMAND before authority acceptance; last_hand0 plus parser errors0 means no Hand COMMAND observed up to this snapshot.",
+  "UART_RX_delta": 931,
+  "UART_inference": "931=19*49 bytes is consistent with periodic HELLO frames over1.886s; payload not captured, so frame type and duplex health not proven.",
+  "next": "One15s Hand RX while released/Neutral, central before/after; no MODE/START/K0/reset"
+}

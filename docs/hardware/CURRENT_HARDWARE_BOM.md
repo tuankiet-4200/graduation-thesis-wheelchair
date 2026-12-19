@@ -1,3 +1,10 @@
+**19December — cập nhật operator: hai motor hiện tại định mức12V.**
+Li-ion2S7.4V2000mAh, LM2596 đang chỉnh5V, fuse3A được xác nhận. B rewiring từng bước
+được yêu cầu; bước1 mới hướng dẫn tách buck OUT+ khỏi motor cutoff khi mọi nguồn
+rời và rail0V. Chưa có receipt hoàn tất hoặc VM/external logic connection. Mốc6V,
+400mA/95mA và300RPM của supplier trong record cũ không mô tả winding12V hiện tại.
+[Thao tác hiện tại và các điểm còn thiếu](M10_POWER_MIGRATION_A_TO_B.md).
+
 **19December — A hiện tại được operator xác nhận; B đang review, chưa đấu.**
 A: battery→fuse3A→LM2596→motor cutoff→TB6612 VM. STM32/Bridge hiện dùng USB laptop.
 Yêu cầu B: battery→fuse→motor cutoff→VM trực tiếp; LM2596 chuyển sang nguồn logic,
