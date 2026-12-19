@@ -29,7 +29,10 @@ thật: retained timeout trace, direct STOP accepted dưới HAND/VOICE, timeout
 UNCERTAIN/no retry, RF-only scope không lén chạy UDP. Không compile lại firmware.
 Chưa chứng minh được defect → không có correction firmware được biện minh.
 
-## Một phép kiểm đề nghị,0START, sau review F-01
+## Một phép kiểm đề nghị,0START, chỉ khi thiếu evidence thiết yếu sau review
+
+19December: F-01 hardware recovery hoãn/chưa verified; không chờ một campaign
+F-01 khác. Ưu tiên lắp ráp/nguồn; đề nghị này chưa có approval hay execution mới.
 
 Không ghép vào Triple/Held-source đã đóng; không dùng session/once/ABORT cũ.
 Giữ VM physically disconnected; source/USB identities dùng readback đã verified.
@@ -56,4 +59,4 @@ Console một lần; Hand released/Neutral; actual HAND ACK và7s output-off/sta
 
 Đây là procedure chuẩn bị để review, chưa phải approval/launcher hardware mới.
 Không cấp sẵn lệnh dùng expired campaign hoặc recorder cũ. Final command chỉ assemble
-sau kết quả F-01 nếu không cần đổi scope; không phải chờ triển khai thuật toán mới.
+sau review essential safety/readiness nếu cần; không phải chờ F-01 hoặc thuật toán mới.

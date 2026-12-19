@@ -1,7 +1,8 @@
 # M10 — coverage tối thiểu trước tích hợp vật lý
 
-18/12/2026 · Offline preparation, không có hardware execution/approval mới.
-Giữ F-01 session08 nguyên trạng, chờ kết quả. Chỉ stationary switching nằm trong
+19/12/2026 · F-01 hardware verification hoãn/chưa verified; một RX observation đã
+[review và đóng](M10_RX_ONLY_ONCE_CLOSEOUT.md), không chạy lại. Tất cả session F-01
+giữ nguyên; không thêm hardware approval. Chỉ stationary switching nằm trong
 scope hiện tại; các hàng active-transition trong matrix cũ là lịch sử, không phải
 một campaign bắt buộc mới. HW luôn có giới hạn identity/fixture, không là reliability PASS.
 
@@ -16,14 +17,14 @@ một campaign bắt buộc mới. HW luôn có giới hạn identity/fixture, k
 | ESP-NOW loss/return | **SW verified + historical/partial HW**: challenge120ms, no cached renewal, expiry/epoch guards; các raw RF4 incidents vẫn FAIL khi đã FAIL | Thiếu current RF5 loss-return end-to-end/no restart. Chỉ kiểm đường còn thiếu; không RF stress/range campaign |
 | UDP/source loss | **SW verified + historical scoped HW**: [UDPv2 loss282ms +47.512s off tail](B_LITE_M9_2_VOICE_SESSION_HARDWARE_REVIEW.md); fail-closed silence đã quan sát | Không relabel identity cũ là current RF5. Bổ sung current path nếu review không đủ; không mặc định flag loss cũ sẽ thắng Monitor440ms |
 | UART errors/stale/duplicate/malformed | **SW verified + partial HW**: parser/CRC/source/epoch tests; actual soft/resync và UART incidents/các closeout cũ | Không cần physical packet-fuzz matrix. Dùng receipts hiện có; thêm stimulus chỉ khi defect thật hoặc thiếu proof output-off/no restart quan trọng |
-| F-01 controlled recovery | **SW verified / current HW PENDING**: đã triển khai F-01; session06/07 chưa tới Monitor/K0 | Chạy đúng session08 đã prepared, rồi review. Không chuẩn bị lại hoặc reset để clear fault |
+| F-01 controlled recovery | **SW verified / HW DEFERRED, INCOMPLETE**: các session chưa đóng Monitor/K0 recovery scope | Ghi limitation, không mở lại F-01; không reset/bỏ latch để vượt một fault thật |
 | CPU hang/IWDG/WWDG | **Deferred, absent verification** | Giới hạn rõ; cooperative guards không thay watchdog độc lập. Không implementation/campaign mới |
 | Obstacle | **SOFTWARE VERIFIED, physical deferred** | Current OBSTACLE0 không bảo vệ vật cản; không chặn lắp cơ bản |
 
 ## Thủ tục hệ thống ngắn nhất đề nghị
 
-1. Kết quả F-01 session08 → review logical START/fault/recovery/no restart; giữ raw ABORT
-   nếu có. Không coi preparation là hardware PASS.
+1. Bắt đầu physical assembly/power readiness độc lập. Giữ F-01 deferred/unverified,
+   không coi hoãn scope là recovery PASS hoặc yêu cầu chạy lại bench.
 2. XSTOP: một idle VM-OFF direct STOP dưới actual HAND,0START. Capture trước gửi,
    đối chiếu outcome/central action riêng. Không hỏi mic/Triple/ARM cho phép đo này.
 3. Chỉ loss-return còn thiếu: cùng cấu hình đang dùng, snapshot output-off và source
@@ -42,5 +43,5 @@ lặp blind. Dùng first cause/timestamps, chọn tối thiểu bổ sung sau re
 bắt operator thực hiện một timing race thủ công.
 
 Chưa có hardware mới được phép chạy từ tài liệu này. Không tạo launcher cạnh tranh
-hoặc thay pins F-01. Khi F-01 có kết quả, assemble/mocking chỉ scope còn thiếu thực tế,
+hoặc thay pins F-01. Sau review readiness/evidence đã có, chỉ chuẩn bị scope còn thiếu thực tế,
 tái dùng console/capture/M10.1 cleanup helpers đã kiểm, một terminal nếu khả thi.

@@ -1,3 +1,17 @@
+**19December — one RX observation completed/reviewed; serial branch closed.**
+Raw OBSERVATION_COMPLETE_ONLY/exit0,30.010613s; both ports closed, hostTX0.
+10 recorded hashes plus reconstructed raw verified. Bridge4805bytes/0nontext;
+Hand28002bytes/121nontext only in first chunk, then readable calibrated Neutral
+through ending. Initial bad-prefix recurred; sustained session09 corruption did
+not recur.14 settings snapshots stable115200/8N1,14 ownership snapshots ownPID only.
+Root cause still UNRESOLVED; no claim reset/wire-level/exclusivity or reliability
+PASS. No repeat diagnostic/extended serial work/F-01. F-01 remains DEFERRED /
+INCOMPLETE / NOT VERIFIED; historical raw outcomes unchanged.
+[Actual review](M10_RX_ONLY_ONCE_CLOSEOUT.md). Operator confirms three boards still USB-laptop powered;
+next step is existing motor-power topology confirmation and physical assembly,
+then minimum essential STOP/loss/no-restart review. No ground-power admission,
+firmware/runtime change, build/flash/reset/readback or new hardware campaign.
+
 **19December — F-01 deferred by operator; exactly one30s RX-only observation prepared.**
 Use [approved one-command RX procedure](M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Shared opener/firmware/VoiceV3/runtime
 guards unchanged. New tiny observation helper reuses existing RX preflight/opener,
@@ -66,11 +80,11 @@ Các proposal mới không cấp approval hardware; phase1F-01 vẫn là bước
 - Deployed Hand diagnostic5b6f6d88/f463b1d8…475ee56; BridgeRF5a66b6413…488c;
   STM32F-01d839cf56…627a/STM32_OBSTACLE=0; PC Voice indoorV3 giữ nguyên.
 
-## 1. F-01 hoãn; đóng đúng một RX observation
+## 1. F-01 hoãn; RX observation đã đóng
 
-Operator19December duyệt một RX-only30s, không control/UDP/SWD/reset. Dùng
-[runbook một lệnh](M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Review raw/settings/ownership,
-sau đó **không mở extended serial investigation hoặc F-01 campaign**. Không chuẩn bị
+Operator19December đã hoàn tất một RX-only30s, không control/UDP/SWD/reset.
+[Review raw/settings/ownership hoàn tất](M10_RX_ONLY_ONCE_CLOSEOUT.md);
+**không lặp diagnostic, mở extended serial investigation hoặc F-01 campaign**. Không chuẩn bị
 lại các session ABORT09/08/07/06; giữ nguyên kết quả và functional scope đã đóng.
 F-01 recovery vẫn INCOMPLETE/NOT VERIFIED, không suy PASS vì đã có software tests.
 
@@ -87,7 +101,7 @@ không biến toàn bộ các hàng cũ thành campaign bắt buộc. Phạm vi 
 là **stationary HAND↔VOICE**; active mode switching và full fault matrix không nằm
 trong đường hoàn thành hiện tại. Không đổi logic arbitration/runtime đang có.
 
-| Việc thiết yếu | Bằng chứng tái dùng / giới hạn | Bước ngắn nhất sau review F-01 |
+| Việc thiết yếu | Bằng chứng tái dùng / giới hạn | Bước ngắn nhất, song song lắp ráp |
 |---|---|---|
 | STOP hiệu lực | Bench deadman và powered spoken STOP đã accepted; không chạy lại các hướng | Chỉ kiểm đường STOP còn thật sự thiếu, tách tác động central khỏi ACK |
 | M10-XSTOP-ACK-01 | Direct UDP STOP dưới HAND timeout; chưa chứng minh firmware lỗi hoặc nguyên nhân vật lý. [Review](M10_HAND_UDP_STOP_REVIEW.md) | Một phép kiểm idle VM-OFF,0START/direct STOP, timestamps/payload và telemetry để giải quyết hoặc xác định rõ action/ACK. Không ARM, không tăng timeout. Phải review kết quả trước admission chạy nền |
@@ -117,7 +131,8 @@ Chưa có powered ground approval; xử lý readiness thực tế trước khi �
 
 ## 4. Mô hình chạy nền, không người ngồi
 
-Sau khi review F-01, các thiếu hụt hệ thống thiết yếu và readiness, chuẩn bị thủ tục
+Sau khi review các thiếu hụt hệ thống thiết yếu và readiness, giữ F-01 hardware
+recovery deferred/unverified đúng scope operator chọn, chuẩn bị thủ tục
 ngắn rồi xin approval riêng. Khu vực sàn trống, tốc độ/giới hạn motion đang có,
 cutoff độc lập trong tầm tay. Không tái bench directions nếu không có thay đổi/lỗi.
 
@@ -152,6 +167,6 @@ watchdogs không bao phủ CPU ngừng chạy. Ghi rõ giới hạn, không mở
 Physical obstacle bảo vệ chưa có; ground accuracy, stopping under floor load và
 power/mechanics vẫn cần bằng chứng thực tế. Không tuyên bố production safety.
 
-Sau F-01 và kiểm hệ thống thiết yếu, dừng mở rộng software verification để tập
+Giữ F-01 deferred; sau kiểm hệ thống thiết yếu, dừng mở rộng software verification để tập
 trung lắp ráp/chạy nền theo các bước trên. Optimizations, fault-injection toàn diện,
 active switching matrix, stress/range/reliability study không phải điều kiện mới.

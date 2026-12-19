@@ -1,5 +1,13 @@
 # M10 — checklist lắp ráp thực tế (điền khi về nhà)
 
+**19December — bắt đầu lắp ráp; F-01 hoãn, RX diagnostic đã đóng.**
+Operator xác nhận STM32, Bridge và Hand hiện vẫn dùng USB laptop. Đây là xác nhận
+nguồn đang dùng, chưa phải số đo rail/backfeed hoặc standalone operation PASS.
+Chưa xác nhận thay đổi nhánh motor/khung sau bench. Bước hiện tại: nguồn tắt, đối
+chiếu đúng battery→fuse→LM2596→OUT+ cutoff→driver VM đang có; chưa đấu lại hoặc cấp VM.
+Chỉ hỏi số đo/chi tiết còn thiếu theo từng bước, không lặp direction/Triple/serial.
+[RX review và giới hạn](../testing/M10_RX_ONLY_ONCE_CLOSEOUT.md).
+
 18/12/2026. **Chưa xác nhận mô hình đã lắp xong; chưa có powered ground approval.**
 Giữ cấu hình đã verified, không đổi pin/rail theo tài liệu BOM cũ bị supersede.
 Nguồn: [power timeline](POWER_PROTECTION_STATUS.md), [BOM](CURRENT_HARDWARE_BOM.md),
@@ -46,7 +54,8 @@ logical target ở hai bánh là Forward, không phải cùng mức GPIO hướn
    STBY/off, không reset-loop. Giữ đúng admission existing firmware, không flash.
 3. Điền những ô còn thiếu trong [phiếu điện/cơ](../testing/templates/m10_physical/readiness.csv).
    Chỉ số đo thực mới được điền; ô trống là chưa biết, không điền0 thay unknown.
-4. Gửi ảnh/số đo + F-01/essential-system outcomes để review. Chưa tự chuyển sang
+4. Gửi ảnh/số đo và essential-system evidence để review. F-01 hardware recovery
+   hoãn/chưa verified, không bắt mở lại campaign hoặc coi là recovery PASS. Chưa tự chuyển sang
    VM-ON hoặc đặt xe chạy trên sàn. Chỉ sau approval riêng mới kiểm idle/load/cutoff
    và ground; ngắt VM ngay khi bất thường, không tự retry/re-arm.
 

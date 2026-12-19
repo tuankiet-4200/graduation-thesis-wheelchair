@@ -1,3 +1,17 @@
+**19December — one RX observation completed/reviewed; serial branch closed.**
+Raw OBSERVATION_COMPLETE_ONLY/exit0,30.010613s; both ports closed, hostTX0.
+10 recorded hashes plus reconstructed raw verified. Bridge4805bytes/0nontext;
+Hand28002bytes/121nontext only in first chunk, then readable calibrated Neutral
+through ending. Initial bad-prefix recurred; sustained session09 corruption did
+not recur.14 settings snapshots stable115200/8N1,14 ownership snapshots ownPID only.
+Root cause still UNRESOLVED; no claim reset/wire-level/exclusivity or reliability
+PASS. No repeat diagnostic/extended serial work/F-01. F-01 remains DEFERRED /
+INCOMPLETE / NOT VERIFIED; historical raw outcomes unchanged.
+[Actual review](docs/testing/M10_RX_ONLY_ONCE_CLOSEOUT.md). Operator confirms three boards still USB-laptop powered;
+next step is existing motor-power topology confirmation and physical assembly,
+then minimum essential STOP/loss/no-restart review. No ground-power admission,
+firmware/runtime change, build/flash/reset/readback or new hardware campaign.
+
 **19December — F-01 deferred by operator; exactly one30s RX-only observation prepared.**
 Use [approved one-command RX procedure](docs/testing/M10_RX_ONLY_ONCE_RUNBOOK_VI.md). Shared opener/firmware/VoiceV3/runtime
 guards unchanged. New tiny observation helper reuses existing RX preflight/opener,

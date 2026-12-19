@@ -9,7 +9,8 @@ confirmation, stationary Triple, turn COMPLETED. Chưa có defect buộc sửa c
 
 ## Điều kiện trước một session được duyệt
 
-F-01 có review; [essential system](M10_MINIMUM_SYSTEM_COVERAGE.md)/XSTOP đủ scope;
+F-01 hardware recovery hoãn/chưa verified theo operator19December, không mở lại
+campaign. [Essential system](M10_MINIMUM_SYSTEM_COVERAGE.md)/XSTOP đủ scope;
 [điện/cơ](../hardware/M10_PHYSICAL_INTEGRATION_CHECKLIST_VI.md) đã kiểm; VM-off fresh
 mode/telemetry admission. Sau đó xin approval riêng cho powered idle và clear-floor
 riderless sequence. Chọn vùng trống đủ đường dừng/quay, không người/vật cản trong
@@ -62,7 +63,7 @@ PYTHONPATH="$PWD/tools/voice" /home/kietnt/.espressif/python_env/idf5.4_py3.14_e
 
 Template không được chạy trước readiness/approval; không tự định nghĩa session rồi
 cấp VM. Event log là file mới, không tee; full JSON trong file, màn hình human.
-Current F-01 vẫn dùng launcher08 độc lập, không template này.
+F-01 đang hoãn; không chạy launcher08 hoặc mở session mới từ template này.
 
 ## Đo gộp vào các lượt trên, không thêm campaign
 
@@ -86,5 +87,5 @@ không bắt gõ lúc đang giữ glove. Mẫu không chứa số đo giả.
 
 Nếu sensor/worker/transport chưa READY hoặc central từ chối: không confirm. Khi có
 hành vi khác dự kiến cắt VM, release, giữ evidence; không tự chỉnh firmware hay chạy
-thêm. Launcher chung cho session ground chỉ chốt sau actual F-01/readiness outcome;
+thêm. Launcher chung cho session ground chỉ chốt sau essential-system/readiness review;
 existing runtime đã đủ, không chờ một subsystem điều khiển mới.
