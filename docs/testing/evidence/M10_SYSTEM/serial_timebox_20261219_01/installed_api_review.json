@@ -1,0 +1,25 @@
+{
+  "pyserial_version": "3.5",
+  "pyserial_module": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/serial/__init__.py",
+  "pyserial_module_sha256": "5dec897fdef45a0eaf63eacda1e01d62e1e75490302584ae0238f75376592344",
+  "serialposix_module": "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/serial/serialposix.py",
+  "serialposix_sha256": "5d56f98513391e1766a1847a04e2e1202ced4172a152803ba1c823a149a9b6f9",
+  "termios_constants": {
+    "B57600": 57600,
+    "B115200": 115200,
+    "HUPCL": 1024,
+    "CBAUD": 4111
+  },
+  "exclusive_source_snippets": [
+    "\n        # if exclusive lock is requested, create it before we modify anything else\n        if self._exclusive is not None:\n            if self._exclusive:",
+    "        # if exclusive lock is requested, create it before we modify anything else\n        if self._exclusive is not None:\n            if self._exclusive:\n                try:",
+    "        if self._exclusive is not None:\n            if self._exclusive:\n                try:\n                    fcntl.flock(self.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)",
+    "                try:\n                    fcntl.flock(self.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except IOError as msg:\n                    raise SerialException(msg.errno, \"Could not exclusively lock port {}: {}\".format(self._port, msg))",
+    "                except IOError as msg:\n                    raise SerialException(msg.errno, \"Could not exclusively lock port {}: {}\".format(self._port, msg))\n            else:\n                fcntl.flock(self.fd, fcntl.LOCK_UN)",
+    "            else:\n                fcntl.flock(self.fd, fcntl.LOCK_UN)\n\n        custom_baud = None"
+  ],
+  "open_order": "os.open -> reconfigure(force_update=True) -> update DTR -> update RTS -> _reset_input_buffer (overridden no-op by current opener)",
+  "line_state_limit": "Requested false/readback attributes do not prove electrical waveform or absence of driver open/close line changes; some EINVAL/ENOTTY ioctl errors are ignored by installed pyserial.",
+  "ownership_limit": "pyserial exclusive=True uses advisory flock; not proof of absence of all non-cooperating owners throughout RX",
+  "device_access": false
+}

@@ -1,3 +1,8 @@
+> **19December: F-01 ON HOLD. Session09 has ABORT during console RX, before mode/START.**
+> Do not execute the historical session09 command below or prepare session10.
+> [Timeboxed serial review / proposed RX-only scope](M10_SERIAL_ADMISSION_TIMEBOX_REVIEW.md).
+> Independent power-off assembly may proceed; no powered ground approval.
+
 # F-01 VM-OFF — một lệnh, bảy bước
 
 **Chỉ dùng session09 bên dưới.** Session06/07 cùng ABORT và các receipt gốc được

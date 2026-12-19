@@ -1,3 +1,16 @@
+**19December — F-01 session09 serial admission ABORT; investigation timeboxed.**
+35 original files preserved;0MODE/START TX, no VOICE ACK/capture/UDP. Hand09 raw
+27592bytes/16996nontext,8-value alphabet, no readable calibration. Bridge becomes
+readable after two initial bad chunks. Same single-descriptor57600→115200 edge
+was applied/termios checked; initializer pin/final settings match successful
+Held-source04. Thus the connection normalization has not resolved recurrence.
+Root cause UNRESOLVED; no evidence-backed firmware/baud/timeout/guard correction.
+Seven sessions/five old RX windows compared; exact raw replay +5focused tests PASS,
+no full campaign repeat or new hardware execution. [Review/proposed next scope](docs/testing/M10_SERIAL_ADMISSION_TIMEBOX_REVIEW.md).
+No new F-01 session prepared. Temporarily defer recovery verification while doing
+independent power-off assembly/power planning. F-01/XSTOP/essential loss-no-restart
+remain open; powered ground NOT approved. Existing accepted functions unchanged.
+
 **19December — fresh F-01 session09 ready; initial VM-only wait120s.**
 Session08 initial attestation expiry is user-reported;15 original preparation files
 unchanged, no run.once/preflight/USB/serial/UDP receipts or saved ABORT/timeout trace.
