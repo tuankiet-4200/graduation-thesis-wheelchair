@@ -1,0 +1,157 @@
+{
+  "scope": "OFFLINE / NO DEVICES / NO LAUNCHER OR FIRMWARE CHANGES",
+  "inventory_payload_files_verified": 30,
+  "raw_RX_reassembled": true,
+  "trace_collector": {
+    "BEGIN_seen": false,
+    "DATA_words": 0,
+    "END_seen": false,
+    "complete": false
+  },
+  "marks": {
+    "boot": [
+      {
+        "monotonic_s": 22073.82205158,
+        "text": "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r"
+      }
+    ],
+    "BT_READY": [
+      {
+        "monotonic_s": 22074.604920973,
+        "text": "I (768) bridge_trace: BT_READY export=1 version=42540101 words=114\r"
+      }
+    ],
+    "BT_ARM": [
+      {
+        "monotonic_s": 22074.604947423,
+        "text": "I (775) bridge_trace: BT_ARM result=0 at=290\r"
+      }
+    ],
+    "boot_identity": [
+      {
+        "monotonic_s": 22074.59438401,
+        "text": "I (762) b_lite_bridge: B_LITE_BRIDGE wire3 boot=99dc09da821d4985\r"
+      }
+    ],
+    "fault": []
+  },
+  "timeline": {
+    "serial_open_monotonic_s": 22073.810320635,
+    "serial_open_to_boot_record_ms": 11.73094499972649,
+    "serial_open_to_arm_send_ms": 304.21421200298937,
+    "serial_open_to_BT_READY_ms": 794.6003380020557,
+    "arm_send_to_reply_ms": 490.4125759967428,
+    "firmware_arm_ms": 290,
+    "previous_retained_Bridge_uptime_ms": 1130117
+  },
+  "snapshot_before_after": {
+    "tick": [
+      3406060,
+      3409039
+    ],
+    "icr_state": [
+      1,
+      1
+    ],
+    "output_inhibited": [
+      1,
+      1
+    ],
+    "authorized": [
+      0,
+      0
+    ],
+    "stby": [
+      0,
+      0
+    ],
+    "ccr1": [
+      0,
+      0
+    ],
+    "ccr2": [
+      0,
+      0
+    ],
+    "pi_enabled_mask": [
+      0,
+      0
+    ],
+    "drive_permit": [
+      0,
+      0
+    ],
+    "icr_starts": [
+      0,
+      0
+    ],
+    "starts": [
+      0,
+      0
+    ],
+    "icr_stops": [
+      226,
+      226
+    ],
+    "comm_soft": [
+      87,
+      88
+    ],
+    "comm_resyncs": [
+      227,
+      228
+    ],
+    "comm_hard": [
+      0,
+      0
+    ],
+    "uart_errors": [
+      1,
+      50
+    ],
+    "parse_errors": [
+      0,
+      0
+    ],
+    "overflows": [
+      0,
+      0
+    ],
+    "session_lo": [
+      3182368887,
+      3182368889
+    ],
+    "session_hi": [
+      370069584,
+      370069584
+    ]
+  },
+  "firmware_semantics": "bt_t trace is BSS-zero each Bridge boot; bt_arm only succeeds once; observed sole request result0 after fresh boot indicates entry preconditions rejected, not already-used proof",
+  "trace_state_supported": "NOT ARMED BY THIS REQUEST / NO CAPTURE EXPORTED IN RETAINED RAW; fresh-boot/source evidence supports UNUSED state, no direct live RAM query",
+  "unresolved": [
+    "No per-predicate rejected bitmask, exact gate cannot be chosen between missing current status/released-Neutral trace or pending STOP at that point",
+    "Reset temporal correlation with console open; DTR/RTS requested false not electrical proof of reset cause",
+    "Boot banner POWERON_RESET does not prove deliberate operator power cycle, spontaneous power defect or driver modem glitch uniquely"
+  ],
+  "actual_phase": {
+    "console_commands": [
+      {
+        "utc": "2026-12-20T19:08:00.635713+00:00",
+        "host_monotonic_s": 22074.114534847,
+        "command": "trace arm",
+        "bytes": 11,
+        "hex": "0a74726163652061726d0a"
+      }
+    ],
+    "capture": false,
+    "UDP_client": false,
+    "microphone": false,
+    "STARTs": 0,
+    "motor_power": "not requested"
+  },
+  "next_action": "No additional Bridge reset justified. Do not rerun old launcher. Source-visible minimal fix is establish/recheck current post-open Bridge/Hand readiness before single arm, keeping same console open; no arbitrary sleep extension. No change implemented or new hardware attempt requested.",
+  "document_sha256": "6193fd8d52f2f893b8c302772efc93187dab25c702fc966c2d30143d7fa9740c",
+  "additional_reset_justified": false,
+  "hardware_execution_by_Codex": false,
+  "firmware_or_launcher_modified_in_review": false
+}

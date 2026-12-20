@@ -1,0 +1,94 @@
+{
+  "scope": "ONE APPROVED operator powered Forward/spokenSTOP, passive UDP diagnostics; no firmware actions",
+  "planned_STARTs": 1,
+  "budget_s": 120,
+  "packet_filter": "udp and ((dst host 192.168.4.1 and dst port 8765) or (src host 192.168.4.1 and src port 8765))",
+  "files": {
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x10000_readback.bin": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x1000_readback.bin": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x8000_readback.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x10000_readback.bin": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x1000_readback.bin": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x8000_readback.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/stm32_0x08000000_readback.bin": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+    "docs/testing/evidence/B_LITE/hardware/m9_2_voice/powered_turns_feedback_once_20261216_01/pcap_records.py": "21c77b8ee4e663b07bea46f796ab76ce666dad018c12ce57193df8c7bfb0e61d",
+    "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/bootloader__bootloader.bin": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678",
+    "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/partition_table__partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/wheelchair_bridge_m4_1.bin": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c",
+    "docs/testing/evidence/M10_RF5/build_20261217_02/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/bootloader__bootloader.bin": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/partition_table__partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "docs/testing/evidence/M10_TRIPLE_CLICK/hand_diag_build_20261218_01/hand/artifacts/wheelchair_hand_m4_2a.bin": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56",
+    "tools/m10_rf5_nm_powersave.py": "7b9f1496c69fc2743ab858fb20b2561006313b5c366616b80428c6f1096d662d",
+    "tools/run_voice_feedback_once.py": "4371eaa7eff73d39b60138098bd4b9ae41d76f5d3add1fa1bbe8ba2088a1c3d9",
+    "tools/voice/demo.env": "074abd79be403b8438e9dc11d09d1d3d63df90cb2af7b6313b40efd80c5d3bba",
+    "tools/voice/scripts/run_device_mic.sh": "ddfbb6218d34797919e1fe9eb822e86f3e6025932671c51d0c032277d32e563d",
+    "tools/voice/voice_control/__init__.py": "df853e95303911ee8ac9413541df4cc52ba9b2c598c6e4ab41edb5ea2b42031c",
+    "tools/voice/voice_control/__main__.py": "074fdb648a67ccbc042efd50b8f0133a5d779dd2d1f4285aa760ed2c4cfc747a",
+    "tools/voice/voice_control/audio.py": "a08954f1a0c30adabe91fcfdfbcb2c21f3b2d1375972fce3e055307a4780b932",
+    "tools/voice/voice_control/core.py": "4f0a148a727ed6d071020951dcb465bf0e2b4b185f35570e4d9661744f928538",
+    "tools/voice/voice_control/device_session.py": "5dae67531a92026fdca1e4479817279123c2496b8fe1d0f060314d5c111e01aa",
+    "tools/voice/voice_control/fake_bridge.py": "f3a1e8e3958cde86df7bd21628336fea89efd3546a63ea54a53f2c0084220844",
+    "tools/voice/voice_control/interactive.py": "d11a444436088d270006d391e68e8bc14440e2d4242f9052b87b4f225a671cc3",
+    "tools/voice/voice_control/interactive_audio.py": "aee2b4c8242b8f5443ff76d77745413cb9021422749a55a8cd211ebc712dfce7",
+    "tools/voice/voice_control/operator_console.py": "acef79f825327d43f308bd9fabfe061b0fb71698faed4c508beb3b30d0602330",
+    "tools/voice/voice_control/pc_protocol.py": "a8cb3c793959296fca550aad0eff73b52e682d73794e8b20515f492df6515cb5",
+    "tools/voice/voice_control/udp_transport.py": "c053b69e96e495d2d049dcdb1347235e459de18a8d6d0773ac6822b699b41785",
+    "tools/voice_campaign/__init__.py": "74d524966e6ff07c654e2ea8fb32d547b416abc217519e589575eb8a9f999f5d",
+    "tools/voice_campaign/events.py": "102335cf637f441fe138d30188cc44c79b016dba51623a7aa59ec62ac75cf49b",
+    "tools/voice_campaign/recorder.py": "cb51446359f844e6fb5e85e41c5b78dafc017d5707b7e91d9b426d345e8ef328",
+    "tools/voice_campaign/turn_sequence.py": "fa5871883a9e97eaacc3f3ba3a57950b219d44f5f24f2208fdfd369dc5bd107c",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_feedback_once_20261220_02/run.sh": "5cd5d2157c55a70e6926ec7c6f1e573679bc50522ef3f19a26cc739259f5c5fc",
+    "tools/voice/voice_control/network_preflight.py": "86c202c1c13459926822d7fe67ca07f949c5fc36734bb6bba794fe814b410d87"
+  },
+  "external_files": {
+    "/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/build/bin/whisper-cli": "63b308ed0a1811c6f77671a5547648ac8f5825ec5dba42c2cd4ea7630247b35a",
+    "/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/models/ggml-tiny.en.bin": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
+  },
+  "PC_base": "ed3eb76ce13439e409159f44ce7ca308776bbfbb",
+  "logging_patch": "Host diagnostic counters + H/T/report only; control/148ms/300ms deadlines unchanged",
+  "source_deadlines_unchanged": true,
+  "retained_readback_references": [
+    {
+      "name": "bridge/wheelchair_bridge_m4_1.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x10000_readback.bin",
+      "sha256": "a66b641312f996d4a735352828a28c003242304c665d61fcb60bf1e8523c488c",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "bridge/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x1000_readback.bin",
+      "sha256": "4df3f376f86f151a78264e40b970fa8a31dfcaef199b481c081ecd17f2701678",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "bridge/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/readback_bridge_fresh_rom_20261217_01/bridge/bridge_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "stm32/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/stm32_serial_resume_20261217_01/stm32/stm32_0x08000000_readback.bin",
+      "sha256": "d839cf560dbeee142273c2a742f16621cd583b6a7859db2708b6c2de538b627a",
+      "scope": "Operator-supplied prior deployment readback; no new device read"
+    },
+    {
+      "name": "hand/bootloader__bootloader.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x1000_readback.bin",
+      "sha256": "8b9c7771b5ca51a541057c7934768b9eb02f42bba9ee9009ac7a2a2c27afacb4"
+    },
+    {
+      "name": "hand/wheelchair_hand_m4_2a.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x10000_readback.bin",
+      "sha256": "f463b1d8c84b375e578729571a6225a25d3fa5d60c28329279b68e413475ee56"
+    },
+    {
+      "name": "hand/partition_table__partition-table.bin",
+      "path": "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_eligibility_diag_20261218_01/deploy/hand/hand_0x8000_readback.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  ],
+  "host_preflight_correction": "Read-only standalone network admission requires actual SoftAP and profile/runtime powersave OFF; no firmware change",
+  "previous_preparation": "Session01 preserved unchanged: blocked on Home Wi-Fi before run.once/capture/UDP/mic"
+}

@@ -1,3 +1,13 @@
+**20December supplementary evidence:** operator reports UDP STOP under HAND
+returned STOPPED/IDLE ACK, RTT28.14ms. [Separate addendum](evidence/M10_SYSTEM/voice_mic_closeout_20261220_01/operator_addendum.json).
+The supplied XUj0uO microphone JSONL contains VOICE ACKs only; no raw HAND28.14ms
+payload/timestamp is fabricated. Earlier retained jCOraw also has two HAND STOP
+ACKs (89.512/79.821ms), different observations. These successes do not localize
+or resolve the original intermittent timeout and do not prove active cross-source
+physical STOP or communication reliability. No repeat merely to obtain clean
+history; preserve original failures and reviewed guards. Older next-test advice
+below describes the evidence gap at that earlier date.
+
 # M10-XSTOP-ACK-01 — kết luận offline và phép kiểm tối thiểu
 
 18/12/2026. Không có sửa firmware, timeout hay hardware access.

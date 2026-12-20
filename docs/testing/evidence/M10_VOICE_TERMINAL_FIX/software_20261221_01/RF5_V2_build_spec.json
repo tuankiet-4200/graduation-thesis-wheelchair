@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "make",
+    "-j1",
+    "-C",
+    "tests/icr_lite",
+    "-f",
+    "Makefile",
+    "-f",
+    "-",
+    "build/terminal_rf5_0.so",
+    "build/terminal_rf5_1.so",
+    "FLAGS=-std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DVPD_ENABLED=1 -DICR_HAND_INTERACTIVE_V2=1 -DHAND_MODE_TRIPLE_CLICK=1 -DB2_HAND_DEMO_MS=30000",
+    "V_SRC=../../firmware/esp32_bridge/main/voice_b_lite.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c ../../firmware/esp32_bridge/main/voice_path_diag_bridge.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c"
+  ],
+  "make_fragment": "build/terminal_rf5_%.so: $(SESSION_PLATFORM)\n\t$(CC) $(FLAGS) -fPIC -shared -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_PLATFORM) -lm -o $@\n",
+  "hardware": false
+}

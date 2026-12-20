@@ -1,3 +1,15 @@
+**Latest20December — current blocker is active feedback silence, not ASR latency.**
+Microphone VM-OFF PASS reviewed; powered1yw99m actuates but is incomplete.
+[Review and diagnostic-only PC logging patch](M10_VOICE_POWERED_FEEDBACK_SILENCE_REVIEW_VI.md).
+Keep4threads/deadlines; no inference overlaps the active failure. Hand2–5 stay on
+hold; no blind retry of the powered procedure below.
+
+**Latest20December:** [actual microphone VM-OFF scoped PASS](M10_VOICE_MIC_HARDWARE_CLOSEOUT_VI.md)
+is now reviewed. Do not repeat the four-command pending/cancel checks below.
+Use [one powered Forward/STOP proposal](M10_VOICE_POWERED_FORWARD_ONCE_VI.md) after
+separate powered approval. Old pending-live statements below are historical;
+current powered acceptance/local checkpoint/Phases2–5 still wait for real results.
+
 # Phase1 — PC Voice4 threads, giữ nguyên deadline
 
 20/12/2026. **Software/retained-PCM verified candidate; chưa live microphone hoặc

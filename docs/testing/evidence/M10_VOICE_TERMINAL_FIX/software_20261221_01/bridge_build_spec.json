@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "make",
+    "-j1",
+    "-C",
+    "tests/icr_lite",
+    "-f",
+    "Makefile",
+    "-f",
+    "-",
+    "build/bridge_retirement",
+    "FLAGS=-std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DHAND_RF_TWO_STAGE=1 -DHAND_MODE_TRIPLE_CLICK=1 -DICR_HAND_INTERACTIVE_V2=1 -DCONFIG_B_LITE_VOICE=1"
+  ],
+  "make_fragment": "build/bridge_retirement: test_bridge_retirement.c $(CORE)\n\t$(CC) $(FLAGS) $(APP_INC) -I$(V_APP) -I$(V_JSON) test_bridge_retirement.c $(CORE) $(COMMON)/icr/hand_rf.c $(COMMON)/icr/hand_mode.c $(V_APP)/hand_mode_bridge.c $(V_APP)/voice_b_lite.c $(V_APP)/voice_udp_protocol.c $(V_JSON)/cJSON.c $(V_APP)/bridge_trace.c -Wl,--wrap=fcntl -Wl,--wrap=read -o $@\n"
+}

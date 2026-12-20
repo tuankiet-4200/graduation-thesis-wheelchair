@@ -1,3 +1,370 @@
+**21December — deployed Voice correction: one powered Forward + ACTIVE spoken STOP scoped PASS; stability OPEN.**
+[Correlated success and limits](M10_VOICE_CONTINUATION_CLOSEOUT_VI.md), [local checkpoint/restore](M10_VOICE_OPERATIONAL_CHECKPOINT_VI.md).
+119 raw hashes verified. Exactly one manual Forward: generation1/+30,+30RPM,
+start7947800→stop7949688=1888ms; spoken Stop audio during ACTIVE, STOP ACK33.988ms,
+136ms before proof expiry/2112ms before RUN_LIMIT; /quit12s later. No keyboard STOP,
+UNCERTAIN, BLOCKED or ABORT. Pcap98 packets/47CENTRAL_STATUS maxgap72.445ms,
+35KEEP maxsendgap54.182ms;48acceptedfeedback/0reject. Ending off sample14.344s after
+STOP, not a continuous tail capture. Recorder actual124 intentional cleanup retained.
+New Bridge deployed2a6da194…dec22c/816864, STM2bc85095/Handf463b1d8 unchanged.
+Raw/failure/artifact archive678members/24,211,084bytes full restore/SHA PASS; originals
+retained. Selective local checkpoint approved; no push. Latest successful session
+has no active fault/terminal-retirement trigger and no first-stop export, so does
+NOT prove intermittent issue/root cause resolved. Next one practical6VOICE+1HAND
+movement sequence with stationary mode switches, current firmware, no mandatory trace
+arm; manual confirmation perVOICE, cutoff on first abnormality. Hand improvements
+remain pending until practical result review. No hardware execution by Codex.
+
+**21December — one retained-firmware operational continuation approved/prepared; NOT hardware executed.**
+[One-command procedure and trace observability limits](M10_VOICE_OPERATIONAL_CONTINUATION_VI.md).
+Session `voice_operational_continue_20261221_01` combines post-console readiness,
+post-open network/IP/powersave proof, immediate8765 capture, one idleSTOP request/ACK,
+then persistent micREADY; explicit operator permission BEFORE VM connection and fresh
+powered-idle guard before exactly one manually confirmed Forward/spoken STOP.
+Existing VOICE admission does not require a retired HAND proof; actual HAND mode
+still requires released/Neutral proof. MODE ACK must match fresh actual central epoch.
+Retain deployed Bridge2a6da194…dec22c/816864 +STM/Hand/Voice identities from saved PASS;
+no programming/build/full flash readback/reset. No separate idle campaign.
+Trace status query unavailable: no trace arm/re-arm in continuation; correlate boot/
+prior receipt, retain passive export, label unavailable/historical coverage honestly.
+Diagnostic coverage is separate; all motion/STOP/fault/communication protections
+remain mandatory.20 focused test methods PASS, including16 exact continuation mock
+flows and explicit power approval failure paths. No hardware actions by Codex.
+All prior ABORT/raw104 identities preserved. VM disconnected until operator-approved
+connection cue. Actual outcome/stability review remains pending; Hand improvements
+HOLD; no commit/push. Do not run consumed deployment or earlier idle-only launcher.
+
+**21December — corrected Bridge DEPLOYED/full readback PASS; combined trial ABORT at pre-mic connectivity STOP.**
+[Exact RPC timeline, host corrections and verification-only proposal](M10_VOICE_OPERATIONAL_ABORT_REVIEW_VI.md).
+Session `voice_operational_once_20261221_01`: app816864 SHA2a6da194…dec22c,
+104 raw artifact hashes verified, original ABORT preserved. Post-open proof/trace arm/
+actual VOICE ACK passed. UDP STOP request1 timed out at150ms before mic/START/power.
+Wi-Fi admission preceded console-open Bridge boot; AP/IP path was not requalified.
+Pcap header only:0 captured/2 received by filter/0 kernel drops; early INT/buffered
+capture cannot establish UDP loss. After mode: central VOICE/IDLE/output-off, START0,
+STATUS+60/RESULT+1/STOPcounter+1, no new UART/soft/resync/hard/parse/overflow.
+Active terminal correction NOT exercised; no new firmware defect or initiating
+ACTIVE feedback root cause established. Host only: network after console proof,
+one IP probe; immediate capture mode.33 focused tests/mock checks PASS. New idleSTOP
+verification-only command prepared, NOT run; requires separate hardware approval.
+No serial/MODE/ARM/START/mic/flash/reset in that continuation. Do not redeploy or
+rerun consumed combined session. Keep new Bridge/STM/Hand identities; Voice operational
+stability OPEN; Hand improvements HOLD. VM remains rời. No commit/push.
+
+**21December — approved Bridge-only operational deployment + ONE Forward/spoken STOP: preparation complete, NOT hardware executed.**
+[One-command operator procedure](M10_VOICE_OPERATIONAL_ONCE_RUNBOOK_VI.md).
+New session `voice_operational_once_20261221_01`; app816864 SHA2a6da194…dec22c,
+38400 app-only/MAC/full-byte SHA readback, no rebuild/STM/Hand programming.
+Verified rollback archive and prior full-readback identities retained. Reuses corrected
+post-console-open progressing proof, one trace arm, actual VOICE ACK, powersaveOFF,
+passive8765 capture before connectivity STOP, micREADY then explicit powered-idle gate.
+Exactly one manual Forward confirmation; immediate spoken STOP; physical cutoff on
+any abnormality. First trace/raw ABORT/actual recorder exits preserved; no retry.
+17 focused tests PASS (including18 exact combined mock flows); file/API preflight
+PASS, no device access. Physical runtime result and first causal event still pending;
+Voice stability OPEN, Hand improvements HOLD. Prior unrun `_02` is superseded for
+this operator execution; do not run both. No commit/push.
+
+**21December — Voice operational blocker stillOPEN; targeted Bridge correction SOFTWARE/BUILD PASS, NOT DEPLOYED.**
+[Confirmed defects, corrections, tests and shortestnextstep](M10_VOICE_OPERATIONAL_CORRECTION_VI.md).
+Source proves safe_stop discarded active terminalroute; softUARTrecovery additionally
+closed8765/resetcontext. Newvbl_restrict immediatelyrevokes/STOPs but retains exactly
+one session0 actualcentralterminalquery; repeatedrestriction cannot erase it. Separate
+centralavailability blocksnewARM/START/MODE whileUARTunready; socketretainedforSTOP/
+terminalonly, hardfaultstillcloses. No fakeACK/health/authority, autoSTART, retry or
+communicationdeadlinechange. InactiveHANDcause NOTproven; invalidatedHandproofcannot
+expire in actualapphostcheck; genuineHandSTOP/sharedUART remain globalrestrictive.
+3Bridgefirmwarefileschanged; STM/Hand/PCVoiceASRunchanged.34newnative regressions
+in2configs(base+actualRF5/V2/HAND30s),68executionsPASS,
+6normal+6sanitizedretirement, actualBridgehooknormal+san,10adapter+3proofchecksPASS.
+Legacyresetreproducesfailure. OneBridgebuildPASS816864B SHA2a6da194…dec22c (+240B),
+SDKconfigunchanged/noCwarning; existingBTKconfigwarningretained. Candidate/rollback
+archivefullrestoreSHA PASS; deployedca8cc976/STM2bc85095/Handf463b1d8/artifacts/evidence
+preserved. Serialadapter nowrequiresactualpostopenreleasedproofprogress beforeonearm,
+not300ms sleep. No newhardwareexecution. Recommendreview/approveBridgeapp-only38400
+fullreadback thenonecontrolledForward/spokenSTOP; optional correctedtraceoncurrent
+firmware prepared separately,_02, onlyifchosen+approved; do notrunbothcampaigns.
+PhysicalinitiatingUART/RF/UDPcause and ACTIVE stability remainunverified; do notclose
+Voice milestone or startHandPhases2–5. No commit/push. VM remains disconnected.
+
+**21December — ACTIVE first-stop setup ABORT reviewed; no rearm/reset/another hardware attempt.**
+[15min review and shortest decision](M10_VOICE_ACTIVE_ARM_FAILURE_REVIEW_VI.md).
+Consoleopen→11.731ms POWERONRESET; hostsentarm304.214ms afteropen, beforeBT_READY
+794.600ms. Live BT_ARM0 atBridgeuptime290ms confirms freshboot, previousHandREADY
+snapshot was beforeopen. Evidence/source supports postboot context guard rejection,
+not alreadyusedtrace; exact missing predicate not exported. ZeroBEGIN/DATA/END,
+no usefulcapturedrecord toextract; BSS trace reset onfreshboot. No furtherreset
+justified. Original30fileinventory/ABORT preserved; firstfailure insetupblocked,
+roottracefailure is cleanup. NoMODE/capture/UDPclient/mic/START/VMpowercue. STM
+remainsrunning/off/zeroSTART, UARTerrors+49 duringconsoleopen, soft/resync+1,
+epoch+2; actual electrical reset cause notuniquelyproven. No newbuild/flash/device
+operation/launcheredit byCodex. Do not rerunoldlauncher. Minimal connection-order
+correction would require actualpostopenreadiness thenoneapprovedarm, notlongersleep.
+Demo-first recommendation: stophardwarediagnosticloop; reviewoffline inactiveHand
+ownership versus globalSTOP/sharedUART and terminalreporting; no unsupportedfirmware
+patch or timeoutrelaxation. OriginalACTIVEfeedbackrootcauseOPEN. KeepVMdisconnected.
+
+**21December — ONE approved ACTIVE first-stop diagnostic prepared; operator execution pending.**
+[Single-terminal procedure and authority semantics](M10_VOICE_ACTIVE_FIRST_STOP_RUNBOOK_VI.md).
+Sessionvoice_active_first_stop_20261221_01 reuses deployed diagnostic STM/Bridge and
+unchanged Hand/Voice4threads/ASR2s. No build/flash/reset/live readback or hardware IO
+byCodex. Existing first-stop trace114words/checksum +8765pcap +STM RAM; no8766reuse.
+Reviewed source: ordinary HAND reports filtered outsideHAND; mode change invalidates
+HandRFproof; real cross-sourceHandSTOP and sharedUART recovery stay global restrictive.
+No speculative source gating/timeouts change. Existing mic/capture supervisor reused
+with optional ready/event hooks; one console descriptor, debugarm once +actualVOICE
+mode ACK. MicREADY whileVMoff; operator VMconnect/Enter, automatic powered-idle proof,
+then exactly1manually typed Forward confirmation→spokenSTOP; immediate physicalcutoff
+on UNCERTAIN/abnormal. Manual input adapter never auto-confirms/retries. First trace
+immutable through STOP cleanup; preACTIVE first event stops without forced movement.
+10focused mocks/checksPASS; original successful supervisor source retained matching
+historicalcapture03 pin. All firmware/Hand/PC ASR hashes and historical evidence kept.
+Current command is preparation, not ACTIVE hardware PASS; causal correlation pending.
+No commit/push; VM remains disconnected until operator follows approved physical gate.
+
+**21December — partial diagnostic observation reviewed: genuine epoch retirement; no more idle retries.**
+[Timeline, salvaged metrics and minimal next step](M10_VOICE_DIAG_EPOCH_PARTIAL_CLOSEOUT_VI.md).
+Original ABORT preserved; expected160ed050bdaf17a8 matched125STATUS, q126 reportsA9
+(+1), READY→IDLE with progressing beacon and Bridge reset331→332. Lastwhy11 may
+be stale: new reset cause not established without fresh cause timestamp/detail.
+Not initial stale/endian mismatch. Partial4.974s:126socketSTATUS/125pcapSTATUS;
+Bridge RX gaps38–42ms, hostmax92.066ms, no8765traffic, observer/control errors0.
+Baseline historical detail0x10003 means RF proof-expiry path2.845s BEFORE observation;
+new detail/time unavailable, do not attribute it to q126. UART line_error279/gap1478
+are lifetime baseline, not current deltas. No final STM/D bank, no exact new STOP
+cause/tick or post-output claim. Pcap140complete/kernel0; q126 rawsocket retained but
+not captured in INT tail. Recorder raw124 intentional cleanup before75s, not timeout;
+rawcapture_okfalse/ABORT kept. Source hashes match deployed diagnostic firmware.
+3cached native injections: centralSTOP→REVOKED; Bridge reset→STALE_SESSION; reset+
+control unavailable→actual148ms health-silence. Not unique hardware root cause.
+No firmware/timeout/launcher change or build/hardware/reset/readback/push in review.
+Observer8766 single-use/boot is spent: no rearm/reset/another idle campaign. If ACTIVE
+cause remains needed, propose one separately approved raised-wheel Forward/spokenSTOP
+with existing Bridge first-event trace+8765pcap+STM RAM, no repeated direction tests.
+KeepSTOP, source guards and no restart. VM stays physically disconnected.
+
+**21December — both diagnostic identities PASS; observation blocked by host IDLE-only expectation, corrected offline.**
+[Exact predicates and observation-only command](M10_VOICE_DIAG_READY_REVIEW_VI.md).
+Snapshot tick6541: icr_state1=READY, output_inhibited1; authorized/STBY/CCR1/CCR2/PI/
+drive_permit all0. initialized1/faults0/icr_fault0/command0/starts0. All88raw snapshot
+and28diag words match saved decoding; independentdiag READY1. Deployed source permits
+safe released-Neutral READY without authorization. No unsafe output or decode defect
+shown; host required state==IDLE0 incorrectly. Corrected snapshot+STATUS diagnostic
+admission to nonmoving IDLE/READY, retained every output/fault/START/freshness guard,
+explicit command0. No firmware/deadline change, reset/K0/fault clearing or hardware IO.
+Pre-capture UARTerrors1/soft1/resync1 retained; comm_hold0/hard0, physical cause unknown.
+STM164STATUS completions/max43ms gap beforecapture; not ACTIVE/end-to-end proof.
+Original session27payload inventory/ABORT/exit1 remains; deployment exit0/readbackPASS.
+No OBS1/pcap previously started.5focused testsPASS and exact observation-only mock;
+new --observe-only verifies both retained identities from files, no deployment/reflash/
+readback chip, then existing one30s observation. Operator execution PENDING; no push.
+KeepVMphysicallydisconnected. ACTIVE feedback defect remains OPEN.
+
+**21December — Bridge diagnostic recovery full identity PASS; STM32-only continuation prepared.**
+[One-command STM32+30s observation](M10_VOICE_DIAG_STM_RESUME_VI.md).
+Actual recovery MAC/write verification/full816624-byte readback byte+SHAca8cc976…6cfe7
+PASS/exit0/application-reset receipt reviewed;8inventory payload entries unchanged.
+Original115200 checksum failure12files/ABORT/exit1 retained. Successful38400 recovery
+is not proof of unique transport root cause. No further Bridge flash/readback/reset.
+Existing launcher now has --resume-stm32: verifies retained recovery FILES, programs
+unchanged39084-byte STM diagnostic image/full readback, then existing single30s idle
+observer with zero control requests.4focused assembled mocks and file-only checkPASS;
+no rebuild/device execution byCodex. Actual STM deployment/observation still PENDING.
+Hand/Voice/bootloader/partition retained; keepVMphysicallydisconnected. No repeat after
+failure and no idle-PASS claim that ACTIVE feedback defect is resolved. No commit/push.
+
+**21December — diagnostic Bridge deployment FAILED before STM32/observation; recovery PREPARED, NOT APPROVED/EXECUTED.**
+[Exact failed footprint and one-command recovery](M10_VOICE_DIAG_BRIDGE_RECOVERY_VI.md).
+Sessionvoice_path_diag_once_20261221_01 Bridge app write at115200/8N1 failed seq1/C100
+bad data checksum before write MD5/full readback. Application footprint0x10000–0xD7FFF
+may be partially erased/programmed; previous app bootability UNKNOWN. No claim of old
+Bridge operational readiness. Bootloader/partition/NVS/PHY outside submitted write range;
+Hand untouched; STM32 only USB preflight, not programmed/reset; observation not started.
+All12 original files +root/deployment exit1/ABORT preserved/hash-inventoried. Lower38400
+single-ROM/app-write/full supported readback prepared using unchanged diagnostic artifact;
+esptool-only timeout10s accommodates low-baud16KiB payload, no firmware deadline change.
+8focused recovery mocks +installed config/API checkPASS; no build/device/reset/flash/push.
+Recovery requires new explicit approval; no automatic retry/rollback/STM/observation.
+KeepVMphysicallydisconnected. Old functional closeouts remain historical, current Bridge
+application identity incomplete; active-feedback cause remains OPEN.
+
+**21December — diagnostic deployment + exactly one30s VM-OFF observation approved; operator execution pending.**
+[One-terminal procedure](M10_VOICE_PATH_DIAG_ONCE_VI.md).
+New wrapper reuses unchanged reviewed deployment helper/images: Bridge app only +STM,
+MAC/SN/hash/full readback; Hand/bootloader/partition preserved. No hardware action by
+Codex and no firmware rebuild. Exactly one OBS1 subscription, diagnostic UDP8766 only;
+no MODE/ARM/START/STOP/K0/microphone or control UDP stimulus. Actual idle/output-off RAM
+baseline/end, pcap, STATUS counters/epochs/raw payloads; automatic SoftAP and profile/
+runtime powersave admission. Single manual VM-OFF attestation;9assembled mocks PASS.
+New fixed30s idle observation supersedes old proposed STOP-onlyload, not a change to
+runtime148ms or other communication guards. Recorder independent75s, owned cleanup and
+raw exit classification preserved. Fail stops without repeat/redeploy/automatic rollback.
+Existing root-cause uncertainty and ACTIVE-only limitations retained; no hardware PASS
+claimed before operator evidence. VM remains disconnected; no commit/push.
+
+**21December — diagnostic-only STM32/Bridge candidate SOFTWARE/BUILD PASS; NOT DEPLOYED.**
+[Candidate, actual scope and limitations](M10_VOICE_PATH_DIAG_CANDIDATE_VI.md), [future operator deployment/rollback](M10_VOICE_PATH_DIAG_DEPLOY_VI.md).
+User approved instrumentation/tests/build only; no device access/flash/reset executed.
+STM app39084B SHA2bc85095…49dea; Bridge app816624B SHAca8cc976…6cfe7.
+Baseed3eb76 plus exact dirty-source SHA map in M10_VOICE_PATH_DIAG/build_20261220_01;
+not a clean-commit firmware identity. One STM buildPASS; Bridge initial compile failure
+preserved, one corrected incremental buildPASS; no final C warning (existing BT Kconfig
+warning retained). STM_OBSTACLE0/VM-enabled existing profile/HAND30s/VOICE4s, UART wire3,
+RF5/UDPv2 and all authority/STOP/communication deadlines unchanged. Hand/ASR unchanged.
+RAM-only TX/complete/gap diagnostics, Bridge RX/eligibility/reset/send-error counters;
+non-authoritative latest-real-STATUS observer8766 bounded30s, no added logger/task.
+34 newly compiled native regressions +4diagnostic tests +8deployment mocks PASS;
+84observer assertions normal+ASan/UBSan PASS (no real sockets). Not hardware evidence.
+Working applications/bootloader/partition/Hand and historical outcomes preserved;
+verified candidate/rollback archive retained without removing originals. Future deployment
+writes only Bridge app and STM app, checks physical identities/full readback; approval
+still required. VM-OFF observer can test producer/UART/sideband/host, cannot verify ACTIVE
+session eligibility/KEEP/PC feedback deadline or motor interference. Root cause OPEN;
+no timeout correction justified, no additional powered campaign, Hand Phases2–5 HOLD.
+No commit/push. VM remains physically disconnected.
+
+**20December — renewed recurring Voice failure remains operational blocker; Hand improvements HOLD.**
+[Focused per-hop review](M10_VOICE_PER_HOP_REVIEW_VI.md), [non-actuating diagnostic design](M10_VOICE_PER_HOP_DIAGNOSTIC_DESIGN_VI.md).
+New YJreKq/HxFusM/0RWEx8 each START ACCEPTED then UNCERTAIN after149.533/148.787/
+149.951ms accepted-feedback gap; discard counters0. Separate9LIrnO startupVAD
+rejection beforeREADY, noARM/START. PowersaveOFF verified. Operator confirms HAND
+selection AFTER UNCERTAIN; HAND/IDLE ACK33.483s later is not its initiating cause.
+RF5 production sources byte-match reviewed15e72f7; audited STM STATUS40ms gatedby
+TXbusy/RESULT priority and Bridge UART/RF/UDP queues/scheduling/suppression/sendto.
+No measured end-to-end148ms SLA or unique hardware root cause; no timeout/controller
+patch justified. Cached native characterization reproduces identical silence for
+UDPdownlink loss, STM TXhold and UARTloss;5fault/control cases +STOP-only200probe
+case +2loss-bound checksPASS, no newbuild/network/hardware. Preserve all oldPASS/
+FAIL/ABORT; currentfunctionalForward/spokenSTOP PASS is not operational stability.
+Supersede prior recommendation to proceedHand: fixVoice blocker first; no more
+powered standalone trials and nohardwareSTART whenVMoff. Proposed one30s VM-OFF
+per-hop observer/STOP-onlyload uses existingUSB/SWD, noextraanalyzer or rewiring;
+diagnostic-onlySTM+Bridge counters needed for sourceTXcompletion versus delivery.
+DesignONLY, firmware notedited/built/deployed; explicitapproval required before
+build/deployment. No newlauncherframework, hardware/reset/readback/commit/push.
+
+**20December — powered Forward and ACTIVE spoken STOP: scoped FUNCTIONAL PASS.**
+[Packet/evidence closeout](M10_VOICE_POWERED_FORWARD_SPOKEN_STOP_CLOSEOUT_VI.md). Session `voice_feedback_once_20261220_03` completed;
+operator confirms both wheels rotated on Forward and stopped on Stop. Exactly1START,
+38KEEP,52CENTRAL_STATUS;53accepted feedback, all rejection counters0, noUNCERTAIN/
+LIMIT/FAULT/ASRtimeout. Pcap ingress STATUS mean40.119ms/max54.854ms;KEEP50.272–55.508ms.
+STOP RTT28.984ms packet/29.312ms PC; STARTsend→STOPsend2095.627ms. Stop audio starts
+123.106ms afterSTARTACK, ASRcompletion→STOPsend2.676ms; cleanupSTOP25.125s after
+firstSTOPACK. Speech onset→STOPACK1.971s, not instantaneous physical STOP latency.
+106complete packets/0kernel drops; all20raw inventory entries,36source/artifact pins,
+2model/CLI pins verified. Voice exit0/noABORT. Recorder rawexit124 retained with
+successful ownedINT/50.154s<120s provenance: intentional launcher cleanup, not timeout.
+Rawresult OBSERVATION_COMPLETE unchanged; no fabricated VM disconnection/motor tick.
+Existing4direction VOICE functional observations retained. Intermittent feedback
+silence cause/reliability remains OPEN; this PASS does not fix or localize failed
+runs withoutpcap. No actionable controller defect/new timing correction established.
+Demo-first recommendation: close Phase1 functional demonstration with this documented
+limitation; no more repetitive campaigns. Next selective localVoice checkpoint, then
+previously approved Hand Phases2–5 software; implementation not started in this review,
+not contingent on another clean campaign. Keep all runtime protections and separate
+future Hand build/deployment review. No hardware/build/flash/reset/readback/commit/push
+byCodex. All historicalFAIL/ABORT and deployed identities retained.
+
+**20December — powersave-OFF hardware and mode lifecycle reviewed; active-feedback defect still OPEN.**
+[Evidence, actual host fixes and minimal next step](M10_VOICE_TRANSITION_STABILITY_REVIEW_VI.md).
+Seven new sessions have profile/runtimeOFF receipts;13accepted =4STOPPED/3COMPLETED/
+2LIMIT/4UNCERTAIN. First app7W9msv has8accepted/all4intents/noUNCERTAIN; operator
+physical observations retained separately. All13 feedback rejection counters zero;
+failed4 admit18–63 valid reports then see no new protocol-valid packet before
+148.560–150.343ms guard.13newPCUUIDs/tokens; first later failure uses prior ending
+epochaf, so stale-mode/token causal claim unsupported. SaOg5T ARMrequest1 rejected
+WRONG_MODE/HAND, noSTARTsent. QmhTLR separate capture/VAD startup failure, noREADY.
+UI defect fixed: confirmedSTOP no longer claims Listening while blocked/paused;
+mode/state from actualSTOPACK shown. No latch/control/deadline/ASR change.
+Recorder02 failure preserved: sudo noninteractive auth beforecapture/UDP/Voice,
+zeroSTART; helper detached authenticated terminal session. Retain session and
+precheck actual sudo-n shell authorization before marker; no credential bypass.
+70focused tests PASS (34cached-native/25owner/11launcher); no newfirmware build,
+no hardware/network/mic/ASR execution. RapidCLOSE20ms native probe can be notready
+before newSTATUS40ms; retained receipt, not cause of4alreadyACTIVE failures.
+Use stationary/pause/actualVOICESTOPACK/resume/fresh-confirm workflow, no automatic
+restart. Capture03 prepared/mockonly for one unchanged Forward/spokenSTOP diagnostic;
+no new general campaign. Allraw/inventories/ABORT preserved. Root cause notresolved,
+no unsupported timing/firmware fix; Hand Phases2–5 remain PENDING. No commit/push.
+
+**20December — recurring Voice feedback silence:10 accepted commands reviewed; underlying cause OPEN.**
+[Current investigation and one focused next step](M10_VOICE_ACTIVE_FEEDBACK_REVIEW_VI.md).
+Seven new raw logs retained/hash-indexed: F4/B3/L1/R2;7UNCERTAIN,2STOP_CONFIRMED,
+1actualLeftCOMPLETED. Exact accepted-feedback H→T gaps148.532–152.262ms; report
+reuse under same request correctly refreshes H. KEEP50.214–55.832ms observed;6/7
+silence windows have no recorded ASR overlap. No proven firmware/period mismatch:
+STM STATUS40ms, UDP latest-slot forwarding per loop, UART publisher50ms, PC KEEP50ms,
+PC148ms guard remains explicit. No new pcap/central telemetry: production versus
+network versus filtering remains unlocalized; null KEEP RTT is not a lost-ACK proof.
+Operator confirms powersave was not checked after SoftAP reconnect. Earlier setup01
+was blocked on FPT Telecom (runtimeON), not proof of SoftAP runtime state. Fixed
+normal standalone missing network admission: actualSSID +profile/runtime powersave
+OFF required before mic; raw network receipt retained. Added diagnostic-only discard
+counters, no health/authority synthesis, timeout/ASR/firmware change.61focused host
+checks PASS, including33 cached-native C/PC cases (no rebuild). One unused capture
+preparation02 pins current host changes; prior blocked01 unchanged. One powersave-OFF
+Forward/spokenStop +pcap is the remaining targeted diagnostic, not a broad campaign.
+No hardware/build/flash/reset/readback/commit/push. Do not call root cause resolved
+or active spokenSTOP accepted in these new logs without packet/origin review.
+Hand Phases2–5 remain PENDING; no proven common root with intermittent XSTOP.
+
+**20December — ONE approved powered Voice feedback diagnostic prepared, not executed.**
+[One-terminal Vietnamese instructions](M10_VOICE_FEEDBACK_ONCE_RUNBOOK_VI.md). Session `voice_feedback_once_20261220_01`;
+VM remains disconnected during setup; actual interface/SSID, disabled profile and
+runtime powersave, sudo/capture readiness and full endpoint STOP/VOICE ACK packet
+pair required before VM cue. Existing4-thread mic +single manual Forward confirm,
+immediate spoken STOP; cut VM on first abnormality/no retry.120s passive capture
+budget is independent of unchanged runtime deadlines. Original artifacts/readbacks
+and model/CLI/source pinned; no new device read.10 fake assembled-launcher tests
++2 profile tests PASS; file-only identity/bash checks PASS. Actual exit124 only
+intentional with owned-signal/timing provenance, never blindly normalized. New
+TRANSPORT_END health/check/report fields retained; pcap/clock anchors allow earliest
+proven packet-versus-PC-admission boundary review, not a presumed firmware fix.
+No hardware/network/mic execution, build/flash/reset, commit/push. Powered Voice
+control/active spoken STOP still INCOMPLETE; Hand Phases2–5 remain pending review.
+
+**20December — powered VOICE Forward actuates; feedback silence blocks control closeout.**
+[Exact review/next-test proposal](M10_VOICE_POWERED_FEEDBACK_SILENCE_REVIEW_VI.md).
+1yw99m raw SHA c7865198…473ec retained: one Forward/manual confirm1, actual ARM
+AUTHORIZED41.481ms and START ACCEPTED/ACTIVE20.150ms; operator wheels rotated<1s.
+Record operator-observed actuation SUCCESS only; no active spoken STOP before
+interruption, powered control verification INCOMPLETE. Three KEEP sends52–53ms
+apart, one admitted CONTINUING request2/report723737; PC148ms feedback guard triggers
+UNCERTAIN201.071ms after START send. Exact last health timestamp absent in old
+trace; gap bounded148..180.921ms, not an invented exact point. Later STOP ACK is
+12.198s after UNCERTAIN/idle, not proof of active STOP or original stop cause.
+Whisper inference ended4.397s before ARM; next starts4.438s after error, no4-thread
+inference overlap. No worker exception/ASR timeout. No pcap/current central/Bridge
+telemetry; underlying production/forwarding/UDP/filter cause unlocalized, no proven
+common root with idle XSTOP or Bridge STOP. Mic-only XUj0uO PASS remains valid.
+Minimal diagnostic-only PC patch adds existing H/T/gap/report scalars to
+TRANSPORT_END after restrictive STOP; no control/protocol/filter/deadline/ASR or
+firmware change.7fake replay +45focused regressions PASS. Patch remains uncommitted;
+no powered-control PASS checkpoint. Earlier proposal (now approved/prepared above): one unchanged4-thread
+Forward/spokenStop attempt with existing bounded passive UDP capture and current
+interface/powersave provenance before VM, not F-01/logical-start or broad campaign.
+VM disconnected; no Codex hardware/capture/build/flash/reset/push. Hand Phases2–5
+remain PENDING until this Voice issue is resolved and powered evidence reviewed.
+
+**20December — actual PC4-thread microphone VM-OFF scoped hardware PASS.**
+[Raw review/closeout](M10_VOICE_MIC_HARDWARE_CLOSEOUT_VI.md):XUj0uO
+35252bytes/68events SHA0f6d1921…2488 unchanged. FORWARD/BACKWARD/LEFT/RIGHT each
+produced manual pending;4correlated spoken STOP cancellations with actual central
+VOICE/STOPPED/IDLE/active0/empty token ACK. No confirmation/ARM/START in recorded PC
+traces (no central START counter capture), no ASR timeout/unhealthy FAIL_CLOSED.
+Both workers exit0; closing worker-not-alive label is after workers.close, not
+runtime failure. Five discarded results are context-barrier only/age_expired=false;
+two incomplete Right clips safely refused before fresh complete Right pending.
+Supplementary operator reports idle HAND UDP STOP ACK RTT28.14ms; raw receipt not
+in supplied mic file, so recorded separately. M10-XSTOP-ACK-01 intermittent cause
+remains OPEN, not active cross-source/reliability PASS. No mic-only repeat needed.
+[One powered Forward→spoken Stop proposal](M10_VOICE_POWERED_FORWARD_ONCE_VI.md)
+is prepared for separate operator powered approval, wheels raised/riderless/cutoff,
+one manual confirmation, same standalone app and all deadlines. No firmware or
+runtime changes/build/flash/readback/hardware execution. Keep VM disconnected until
+approved powered step. No new commit yet: after supported actual powered result
+and offline review, local checkpoint THEN Phases2–5. No Hand/STM32 changes now.
+
 **20December — Final Functional Improvements Phase1: measured PC Voice4-thread candidate.**
 [Diagnosis/correction/tests/operator procedure](M10_VOICE_LATENCY_CORRECTION_VI.md).
 Preserve4ac29090 physical prototype checkpoint and original indoorV3/RF5 identities.

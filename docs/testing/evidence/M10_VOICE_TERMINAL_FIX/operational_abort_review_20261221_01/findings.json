@@ -1,0 +1,101 @@
+{
+  "raw_inventory_entries_verified": 104,
+  "original_inventory_sha256": "b5b23279cbdb5851ed0c60597c16120e1333c89e38490c6fb96977bd823877f4",
+  "all_session_source_pins_match_before_review": true,
+  "transaction": {
+    "request": 1,
+    "type": "STOP",
+    "sent_token": "",
+    "active": 0,
+    "send_utc": "2026-12-20T19:54:50.917763+00:00",
+    "send_monotonic_s": 24884.396578067,
+    "receive_monotonic_s": null,
+    "rtt_ms": null,
+    "authority": null,
+    "central_beacon_ms": null
+  },
+  "deadline_monotonic_s": 24884.546578067002,
+  "deadline_UTC_estimate": "2026-12-20T19:54:51.067763+00:00",
+  "expected_response": {
+    "status": "ACK",
+    "authority": "STOPPED",
+    "mode": "VOICE",
+    "state": "IDLE",
+    "active": 0,
+    "token": ""
+  },
+  "significant_console": [
+    {
+      "monotonic_s": 24883.579762435,
+      "text": "I (734) b_lite_bridge: B_LITE_BRIDGE wire3 boot=d6eca5f8c20cf602\r"
+    },
+    {
+      "monotonic_s": 24883.579777952,
+      "text": "I (740) bridge_trace: BT_READY export=1 version=42540101 words=114\r"
+    },
+    {
+      "monotonic_s": 24883.579805859,
+      "text": "I (840) wifi:station: b4:8c:9d:d3:89:a9 join, AID=1, bgn, 20\r"
+    },
+    {
+      "monotonic_s": 24884.119832117,
+      "text": "I (1389) bridge_trace: BT_ARM result=1 at=903\r"
+    },
+    {
+      "monotonic_s": 24884.153446339,
+      "text": "I (1425) voice: MODE_RESULT request=1 outcome=10 selected=4 state=0 session=160ed050bdaf1928\r"
+    },
+    {
+      "monotonic_s": 24885.60083247,
+      "text": "I (2873) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2\r"
+    }
+  ],
+  "after_mode_to_after_run_counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "before_open_to_post_open_ready_counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 0,
+    "comm_soft": 1,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 48,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "post_open_ready_to_after_mode_counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 0,
+    "comm_soft": 1,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "stm_after_mode_to_after_run_diagnostic_deltas": {
+    "status_attempt": 60,
+    "status_started": 60,
+    "status_done": 60,
+    "result_started": 1,
+    "result_done": 1,
+    "hal_error": 0,
+    "uart_errors": 0
+  },
+  "pcap_bytes": 24,
+  "tcpdump_log": "tcpdump: listening on wlo1, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n0 packets captured\n2 packets received by filter\n0 packets dropped by kernel\n",
+  "first_stop_trace_exists": false,
+  "microphone_started": false,
+  "Bridge_bank_observer_counters_captured": false,
+  "raw_session_modified": false
+}

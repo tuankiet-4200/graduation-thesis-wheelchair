@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "make",
+    "-j1",
+    "-C",
+    "tests/icr_lite",
+    "-f",
+    "Makefile",
+    "-f",
+    "-",
+    "build/retirement",
+    "FLAGS=-std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DVPD_ENABLED=1",
+    "V_SRC=../../firmware/esp32_bridge/main/voice_b_lite.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c ../../firmware/esp32_bridge/main/voice_path_diag_bridge.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c"
+  ],
+  "make_fragment": "build/retirement: test_voice_retirement.c $(SESSION_PLATFORM)\n\t$(CC) $(FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 $(V_INC) test_voice_retirement.c $(filter-out voice_session_fixture.c,$(SESSION_PLATFORM)) -lm -o $@\n",
+  "hardware": false
+}

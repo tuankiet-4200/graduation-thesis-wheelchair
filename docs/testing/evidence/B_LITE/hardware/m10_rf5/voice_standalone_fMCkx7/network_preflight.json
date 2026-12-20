@@ -1,0 +1,90 @@
+{
+  "utc": "2026-12-20T08:44:27.640486+00:00",
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.4.1"
+      ],
+      "actual_exit": 0,
+      "stdout": "[{\"dst\":\"192.168.4.1\",\"dev\":\"wlo1\",\"prefsrc\":\"192.168.4.2\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-g",
+        "GENERAL.CONNECTION",
+        "device",
+        "show",
+        "wlo1"
+      ],
+      "actual_exit": 0,
+      "stdout": "wheelchair-b-lite\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-g",
+        "802-11-wireless.ssid",
+        "connection",
+        "show",
+        "id",
+        "wheelchair-b-lite"
+      ],
+      "actual_exit": 0,
+      "stdout": "wheelchair-b-lite\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlo1",
+        "link"
+      ],
+      "actual_exit": 0,
+      "stdout": "Connected to 38:3e:51:cb:11:dd (on wlo1)\n\tSSID: wheelchair-b-lite\n\tfreq: 2437.0\n\tRX: 2347 bytes (30 packets)\n\tTX: 2454 bytes (27 packets)\n\tsignal: -28 dBm\n\trx bitrate: 72.2 MBit/s MCS 7 short GI\n\ttx bitrate: 65.0 MBit/s MCS 7\n\tbss flags: short-preamble short-slot-time\n\tdtim period: 1\n\tbeacon int: 100\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "-g",
+        "802-11-wireless.powersave",
+        "connection",
+        "show",
+        "id",
+        "wheelchair-b-lite"
+      ],
+      "actual_exit": 0,
+      "stdout": "disable\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlo1",
+        "get",
+        "power_save"
+      ],
+      "actual_exit": 0,
+      "stdout": "Power save: off\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS",
+  "interface": "wlo1",
+  "connection": "wheelchair-b-lite",
+  "profile_powersave": "disable",
+  "runtime_powersave": "Power save: off"
+}

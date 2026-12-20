@@ -1,0 +1,41 @@
+{
+  "powered": {
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  38956\t    124\t  11512\t  50592\t   c5a0\t/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.elf\n",
+    "stack_usage": [
+      "../ICR/Src/icr_stm32.c:203:6:HAL_UART_TxCpltCallback\t8\tstatic",
+      "../ICR/Src/icr_stm32.c:243:6:icr_stm32_step\t168\tstatic,ignoring_inline_asm",
+      "../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c:2619:13:HAL_UART_TxCpltCallback\t0\tstatic"
+    ],
+    "RAM_observation": {
+      "address": "0x2000000c",
+      "bytes": 112
+    }
+  },
+  "bridge": {
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 701974\t 126456\t  35345\t 863775\t  d2e1f\t/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/bridge/artifacts/wheelchair_bridge_m4_1.elf\n",
+    "stack_usage": [
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/app_b_lite.c:249:6:app_main\t432\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:25:6:vpd_bridge_loop\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:33:6:vpd_bridge_status\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:43:6:vpd_cause\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:50:6:vpd_reset\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:52:6:vpd_selected\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:54:6:vpd_send\t32\tstatic",
+      "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M10_VOICE_PATH_DIAG/build_20261220_01/work/bridge/firmware/esp32_bridge/main/voice_path_diag_bridge.c:61:6:vpd_observer_poll\t208\tstatic"
+    ],
+    "RAM_observation": {
+      "address": "0x3ffb037c",
+      "bytes": 196
+    }
+  },
+  "unchanged": {
+    "firmware/esp32_hand/": {
+      "count": 26,
+      "changed": []
+    },
+    "tools/voice/": {
+      "count": 12,
+      "changed": []
+    }
+  }
+}

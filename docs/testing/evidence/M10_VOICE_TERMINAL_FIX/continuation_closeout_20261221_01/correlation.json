@@ -1,0 +1,109 @@
+{
+  "classification": "SCOPED POWERED VOICE FORWARD + ACTIVE SPOKEN STOP FUNCTIONAL PASS; OPERATIONAL STABILITY OPEN",
+  "raw_files_SHA256_verified": 119,
+  "raw_inventory_SHA256": "4f267cae5c293b41677e2357e039b4dba013729810a4a5b4432ceabcaa89a5f0",
+  "source": "independent correlation; original results unchanged",
+  "pcap": {
+    "meta": {
+      "byte_order": "<",
+      "timestamp_fraction_ns": 1000,
+      "version": [
+        2,
+        4
+      ],
+      "snaplen": 262144,
+      "linktype": 1,
+      "bytes": 30444,
+      "complete_record_bytes": 30444,
+      "pending_bytes": 0,
+      "packet_count": 98
+    },
+    "sha256": "120b1afc4b4073126bf87dbebbeb4ed867a9be4dc9b10d913ff22ddb5f2193c1",
+    "CENTRAL_STATUS": {
+      "count": 47,
+      "min_gap_ms": 13.031,
+      "max_gap_ms": 72.445,
+      "mean_gap_ms": 40.184652173913044
+    },
+    "KEEP": {
+      "count": 35,
+      "min_gap_ms": 51.757,
+      "max_gap_ms": 54.182,
+      "mean_gap_ms": 53.42794117647059
+    }
+  },
+  "transport": {
+    "ARM_RTT_ms": 22.48390299791936,
+    "START_RTT_ms": 17.861896001704736,
+    "STOP_RTT_ms": 33.98752700013574,
+    "PC_START_to_STOP_send_ms": 1876.285653001105,
+    "KEEP_requests": 35,
+    "feedback": {
+      "accepted": 48,
+      "wrong_session_or_source": 0,
+      "unknown_request": 0,
+      "context_mismatch": 0,
+      "age_expired": 0,
+      "nonadvancing_report": 0,
+      "elapsed_regressed": 0,
+      "max_accepted_age_ms": 68.56919805795769,
+      "last_rejected_age_ms": null
+    },
+    "scope": "pcap interarrival is not exact PC owner processing gap"
+  },
+  "central": {
+    "generation": 1,
+    "START_tick": 7947800,
+    "STOP_tick": 7949688,
+    "motion_duration_ms": 1888,
+    "targets_millirpm": [
+      30000,
+      30000
+    ],
+    "CCR": [
+      160,
+      91
+    ],
+    "encoder_delta_from_sampled_ACTIVE_to_tail": [
+      -1037,
+      1144
+    ],
+    "last_proof_beacon": 7949664,
+    "STOP_before_beacon160_expiry_ms": 136,
+    "STOP_before_RUN_LIMIT_ms": 2112,
+    "tail_tick": 7964032,
+    "tail_after_STOP_ms": 14344,
+    "output_off": true,
+    "counter_deltas": {
+      "starts": 1,
+      "icr_starts": 1,
+      "icr_stops": 3,
+      "comm_soft": 1,
+      "comm_resyncs": 1,
+      "comm_hard": 0,
+      "uart_errors": 0,
+      "parse_errors": 0,
+      "overflows": 0
+    }
+  },
+  "spoken_STOP": {
+    "transcript": "Stop.",
+    "audio_start": 26575.524658436,
+    "audio_end": 26576.024658436,
+    "asr_completed": 26577.058787992,
+    "STOP_send": 26577.062514169,
+    "quit": 26589.060523429,
+    "keyboard_STOP_entered": false,
+    "priority_mailbox_precedes_transcript_log": true
+  },
+  "terminal_feedback_correction_active_retirement_branch_exercised": false,
+  "first_stop_export": false,
+  "limitations": [
+    "one successful movement does not resolve intermittent stability",
+    "no synchronized PC/STM/Bridge clocks",
+    "single ACTIVE sample and one final tail; not continuous output-off capture",
+    "no first-stop trace export",
+    "physical wheel observation not separately timestamped",
+    "old failures retained"
+  ]
+}

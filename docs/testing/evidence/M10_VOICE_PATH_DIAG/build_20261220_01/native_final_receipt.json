@@ -1,0 +1,35 @@
+{
+  "newly_compiled": true,
+  "hardware": false,
+  "build_command": [
+    "make",
+    "-B",
+    "-j1",
+    "-C",
+    "tests/icr_lite",
+    "build/voice_session_0.so",
+    "build/voice_session_1.so",
+    "FLAGS=-std=c11 -O1 -g -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -DICR_LITE=1 -DVPD_ENABLED=1",
+    "V_SRC=../../firmware/esp32_bridge/main/voice_b_lite.c ../../firmware/esp32_bridge/main/voice_udp_protocol.c ../../firmware/esp32_bridge/main/voice_path_diag_bridge.c /home/kietnt/esp/esp-idf/components/json/cJSON/cJSON.c"
+  ],
+  "results": [
+    {
+      "name": "native_final_regressions",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "test_voice_session.py"
+      ]
+    },
+    {
+      "name": "diagnostic_final_native",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "test_path_diag.py"
+      ]
+    }
+  ]
+}
