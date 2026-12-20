@@ -1,3 +1,19 @@
+**21December — practical VOICE/HAND/VOICE sequence prepared; no new hardware execution.**
+[One-command operator instructions](M10_VOICE_PRACTICAL_STABILITY_VI.md).
+Local checkpoint: source `49a12ef860bd7dcc4eaaad54a70e3b8167314f92`, evidence/docs
+`a5df6edc` (full identity in Git). Prior continuation independently PASS oneForward+
+active spoken STOP, duration1888ms, STOP33.988ms, pcapstatusmaxgap72.445ms; no
+UNCERTAIN/ABORT, but intermittent stability remainsOPEN.119 raw hashes retained;
+678member/24,211,084-byte archive full restore PASS;75historicalpayload hashes intact.
+Fresh practical session `voice_practical_stability_20261221_01`:6manualconfirmed
+VOICE movements F/B/L/R then stationary pause→HAND1Forward/releaseSTOP→stationary
+VOICEACK/resume→F/B spokenSTOP; same mic process; actual central COMPLETED for turns,
+independent off/stationary checks and exact plannedSTART counts. No mandatory trace,
+firmware edit/build/reset/flash/readback. Capture600s only; all runtime deadlines
+unchanged.16focused methods PASS (4practical including8assembled flows,12capture/
+supervisor regressions). Operator hardware result and review required before closing
+practical VOICE blocker; Hand improvements HOLD until then. No push.
+
 **21December — deployed Voice correction: one powered Forward + ACTIVE spoken STOP scoped PASS; stability OPEN.**
 [Correlated success and limits](M10_VOICE_CONTINUATION_CLOSEOUT_VI.md), [local checkpoint/restore](M10_VOICE_OPERATIONAL_CHECKPOINT_VI.md).
 119 raw hashes verified. Exactly one manual Forward: generation1/+30,+30RPM,

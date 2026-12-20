@@ -83,6 +83,18 @@ class Fake(x.Hardware):
  def close_handles(self):pass
  def anchor(self):return {'utc_ns':1766210000000000000+int(self.t*1e9),'monotonic_before_ns':int(self.t*1e9),'monotonic_after_ns':int(self.t*1e9)}
 class LaunchTests(unittest.TestCase):
+ def test_passive_budget_override_does_not_change_control_default(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=Path(tmp);(p/'network').mkdir();read,write=os.pipe();os.write(write,b'11002\n');os.close(write)
+   proc=SimpleNamespace(pid=11001,stdout=os.fdopen(read,'rb'));h=x.Hardware();h.capture_budget_s=600
+   try:
+    with patch('subprocess.Popen',return_value=proc) as launch,patch('os.getuid',return_value=1000),patch('pwd.getpwuid',return_value=SimpleNamespace(pw_name='kietnt')):
+     h.start_capture(p,'wlo9')
+    self.assertIn('600',launch.call_args.args[0]);self.assertEqual(x.BUDGET,120)
+    self.assertEqual(json.loads((p/'network/spec.json').read_text())['budget_s'],600)
+   finally:h.close_handles()
+  h=x.Hardware();h.capture_budget_s=601
+  with self.assertRaisesRegex(RuntimeError,'budget'):h.start_capture(Path('/tmp/UNUSED'),'wlo9')
  def test_recorder_retains_authenticated_terminal_session_without_real_sudo(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=Path(tmp);(p/'network').mkdir();read,write=os.pipe()

@@ -72,11 +72,13 @@ class Hardware:
   self.command(['/usr/bin/sudo','-n','--','/bin/sh','-c','true'],p)
   return dict(utc=utc(),route=route,interface=interface,connection=connection,SSID=ssid,link=link,profile_powersave=profile,runtime_powersave=runtime,VM='Operator attests physically disconnected')
  def start_capture(self,p,interface):
+  capture_budget=getattr(self,'capture_budget_s',BUDGET)
+  need(type(capture_budget) is int and 0<capture_budget<=600,'Invalid passive capture budget')
   user=pwd.getpwuid(os.getuid()).pw_name;need(os.getuid()!=0,'Run launcher as normal user, not sudo')
   argv=['/usr/bin/sudo','-n','--','/bin/sh','-c','printf "%s\\n" "$$"; exec "$@"','voice-passive',
-        '/usr/bin/timeout','--foreground','--signal=INT','--kill-after=3',str(BUDGET),'/usr/bin/tcpdump',
+        '/usr/bin/timeout','--foreground','--signal=INT','--kill-after=3',str(capture_budget),'/usr/bin/tcpdump',
         '-Z',user,'-p','-n','-i',interface,'--immediate-mode','--time-stamp-type=host','--time-stamp-precision=micro','-s','0','-U','-c','20000','-w',str(p/'network/traffic.pcap'),pcap.FILTER]
-  save(p/'network/spec.json',dict(argv=argv,filter=pcap.FILTER,interface=interface,budget_s=BUDGET,max_bytes=pcap.MAX_BYTES))
+  save(p/'network/spec.json',dict(argv=argv,filter=pcap.FILTER,interface=interface,budget_s=capture_budget,max_bytes=pcap.MAX_BYTES))
   self.capture_log=(p/'network/tcpdump.stderr.log').open('xb')
   # Retain the terminal session authenticated by sudo -v. A new session loses
   # sudo-rs's per-terminal/session credential scope; PID ownership stays explicit.
