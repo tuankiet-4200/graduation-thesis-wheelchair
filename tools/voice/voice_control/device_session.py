@@ -22,6 +22,11 @@ class DeviceSession:
         self.last_elapsed = 0
         self.due = 0.0
         self.recent = {}
+        # End-of-session diagnostics only; never renew health or change admission.
+        self.feedback_diagnostics = dict(accepted=0, wrong_session_or_source=0,
+            unknown_request=0, context_mismatch=0, age_expired=0,
+            nonadvancing_report=0, elapsed_regressed=0,
+            max_accepted_age_ms=None, last_rejected_age_ms=None)
 
     def cancel(self):
         self.recent.clear()
@@ -47,6 +52,7 @@ class DeviceSession:
 
     def feedback(self, reply, now):
         if reply["epoch"] != self.epoch or reply["token"] != self.c.token:
+            self.feedback_diagnostics['context_mismatch'] += 1
             raise ProtocolError("feedback context changed")
         # ARM request send precedes Bridge nonce issue. Never renew age at receipt.
         lower = self.arm_sent + reply["elapsed"] / 1010 - .002
@@ -54,14 +60,21 @@ class DeviceSession:
         if age < 0:
             raise ProtocolError("future feedback timestamp")
         if age >= .300:
+            self.feedback_diagnostics['age_expired'] += 1
+            self.feedback_diagnostics['last_rejected_age_ms'] = age*1000
             return False
         if self.report is not None:
             advance = (reply["report"]-self.report) % (1 << 32)
             if not 0 < advance < (1 << 31) or reply["elapsed"] < self.last_server_elapsed:
+                key = 'nonadvancing_report' if not 0 < advance < (1 << 31) else 'elapsed_regressed'
+                self.feedback_diagnostics[key] += 1
                 return False
         self.report = reply["report"]
         self.last_server_elapsed = reply["elapsed"]
         self.health_received = now
+        self.feedback_diagnostics['accepted'] += 1
+        self.feedback_diagnostics['max_accepted_age_ms'] = max(
+            self.feedback_diagnostics['max_accepted_age_ms'] or 0, age*1000)
         return True
 
     def open(self):
@@ -129,9 +142,11 @@ class DeviceSession:
                     break
                 reply = decode_response(raw, c.profile)
                 if reply["session"] != c.session or reply["source"] != "VOICE":
+                    self.feedback_diagnostics['wrong_session_or_source'] += 1
                     continue
                 entry = self.recent.get(reply["request"])
                 if entry is None:
+                    self.feedback_diagnostics['unknown_request'] += 1
                     continue
                 now = self.clock()
                 if reply["status"] == "REJECT":

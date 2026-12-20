@@ -303,5 +303,31 @@ class VoiceSessionTests(unittest.TestCase):
         self.assertEqual(c.token,'');self.assertIsNone(c.device.arm_received)
         n.advance(.1);self.assertFalse(n.lib.vs_authorized())
 
+    def test_stationary_mode_roundtrips_require_new_confirmed_session_and_reject_old_source(self):
+        n,c=self.network()
+        for index in range(3):
+            s=Session(sink=UDPSink(c),clock=n.clock);before=len(n.sent)
+            s.recognize('forward');self.assertEqual(len(n.sent),before)
+            self.assertTrue(s.confirm(s.pending_id),s.error)
+            self.drive(n,c,.2)
+            old=next(dict(r) for _,r in reversed(n.sent) if r['type']=='KEEP')
+            old_token,old_epoch=c.token,c.device.epoch
+            c.stop();c.close();n.advance(.25)
+            n.lib.vs_mode(1);n.advance(.05)
+            n.lib.vs_mode(4);n.advance(.05)
+            n.inject(old);n.advance(.02)
+            self.assertEqual(n.lib.vs_starts(),index+1)
+            self.assertFalse(n.lib.vs_authorized());self.assertFalse(n.lib.vs_output())
+            fresh=UDPClient(profile='B_LITE_DEVICE');fresh.socket=n;fresh.open()
+            self.assertNotEqual(fresh.session,c.session)
+            self.assertNotEqual(fresh.token,old_token);self.assertNotEqual(fresh.device.epoch,old_epoch)
+            self.assertIsNone(fresh.device.health_received)
+            self.assertFalse(n.lib.vs_authorized()) # ARM-only cannot restart.
+            # CLOSE is one-way. Admit the next test round only after the same
+            # fixture stationary interval; do not assume its cached STATUS has
+            # the new epoch after just20ms (<STATUS40ms).
+            fresh.close();n.advance(.25)
+            c=UDPClient(profile='B_LITE_DEVICE');c.socket=n
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

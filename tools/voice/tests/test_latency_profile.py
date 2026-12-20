@@ -40,11 +40,15 @@ class LatencyProfileTests(unittest.TestCase):
             model=root/'model';model.touch()
             (root/'tools/voice/demo.env').write_text(f'export VOICE_WHISPER_CLI="{cli}"\nexport VOICE_MODEL="{model}"\n')
             python=root/'fake-python'
-            python.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$VOICE_TEST_ARGS"\n')
+            python.write_text('#!/bin/sh\ncase "$*" in *voice_control.network_preflight*)\n'
+                              'printf checked > "$VOICE_TEST_NETWORK_CALLED"\n'
+                              'exit "${VOICE_TEST_NETWORK_EXIT:-0}";; esac\n'
+                              'test -s "$VOICE_TEST_NETWORK_CALLED" || exit 98\n'
+                              'printf "%s\\n" "$@" > "$VOICE_TEST_ARGS"\n')
             python.chmod(0o700)
             args=root/'args'
             result=subprocess.run(['bash',str(script)],env={**os.environ,'VOICE_PYTHON':str(python),
-                                  'VOICE_TEST_ARGS':str(args)},capture_output=True,text=True,timeout=3)
+                                  'VOICE_TEST_ARGS':str(args),'VOICE_TEST_NETWORK_CALLED':str(root/'checked')},capture_output=True,text=True,timeout=3)
             self.assertEqual(result.returncode,0,result.stderr)
             values=args.read_text().splitlines()
             for flag,value in [('--threads','4'),('--asr-timeout','2'),('--udp-timeout','0.15'),
@@ -55,5 +59,26 @@ class LatencyProfileTests(unittest.TestCase):
             self.assertNotIn('--offline-mic',values)
             self.assertIn('require actual central VOICE ACK separately',result.stdout)
             self.assertEqual(len(list((root/'docs/testing/evidence/B_LITE/hardware/m10_rf5').iterdir())),1)
+            # The approved wrapper supplies one existing empty directory. It
+            # must never overwrite a previous microphone event log.
+            logdir=root/'prepared';logdir.mkdir()
+            env={**os.environ,'VOICE_PYTHON':str(python),'VOICE_TEST_ARGS':str(args),
+                 'VOICE_LOG_DIR':str(logdir),'VOICE_TEST_NETWORK_CALLED':str(root/'checked')}
+            result=subprocess.run(['bash',str(script)],env=env,capture_output=True,text=True,timeout=3)
+            self.assertEqual(result.returncode,0,result.stderr)
+            values=args.read_text().splitlines()
+            self.assertEqual(values[values.index('--event-log')+1],str(logdir/'voice_events.jsonl'))
+            (logdir/'voice_events.jsonl').write_text('retained raw evidence\n')
+            args.unlink()
+            result=subprocess.run(['bash',str(script)],env=env,capture_output=True,text=True,timeout=3)
+            self.assertNotEqual(result.returncode,0)
+            self.assertFalse(args.exists())
+            self.assertEqual((logdir/'voice_events.jsonl').read_text(),'retained raw evidence\n')
+            # A blocked network must prevent microphone/UDP execution entirely.
+            fresh=root/'blocked';fresh.mkdir()
+            result=subprocess.run(['bash',str(script)],env={**env,'VOICE_LOG_DIR':str(fresh),
+                                  'VOICE_TEST_NETWORK_EXIT':'2'},capture_output=True,text=True,timeout=3)
+            self.assertEqual(result.returncode,2)
+            self.assertFalse(args.exists())
 
 if __name__=='__main__':unittest.main(verbosity=2)

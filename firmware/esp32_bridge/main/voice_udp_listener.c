@@ -1,4 +1,7 @@
 #include "voice_udp_listener.h"
+#if VPD_ENABLED
+#include "voice_path_diag.h"
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <string.h>
@@ -57,6 +60,9 @@ void vudp_listener_poll(vudp_listener_t *s,bool online,uint32_t generation,uint3
             vudp_receive(&s->protocol,buffer,(size_t)n,identity,now,response,sizeof response);
         if(length) {
             ssize_t sent=sendto(s->fd,response,length,0,(const struct sockaddr *)&peer,sizeof peer);
+#if VPD_ENABLED
+            int send_error=sent<0?errno:0;vpd_send(sent==(ssize_t)length,send_error,now);
+#endif
             if(sent!=(ssize_t)length) ++s->send_errors;
             else ++s->replies;
         }
@@ -67,6 +73,9 @@ void vudp_listener_poll(vudp_listener_t *s,bool online,uint32_t generation,uint3
         if(length){
             struct sockaddr_in peer={.sin_family=AF_INET,.sin_port=identity.port,.sin_addr.s_addr=identity.ip};
             ssize_t sent=sendto(s->fd,response,length,0,(const struct sockaddr *)&peer,sizeof peer);
+#if VPD_ENABLED
+            int send_error=sent<0?errno:0;vpd_send(sent==(ssize_t)length,send_error,now);
+#endif
             if(sent!=(ssize_t)length)++s->send_errors;else ++s->replies;
         }
     }

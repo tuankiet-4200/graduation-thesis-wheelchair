@@ -25,9 +25,12 @@ typedef struct {
     bool control_lock,internal_stop;
 #endif
     bool have_status,queued,awaiting,ready_reply,stop_pending,feedback_ready,source_valid;
+    bool central_available; /* Soft UART recovery blocks grants, not restrictive replies. */
 } vbl_t;
 void vbl_init(vbl_t *,uint64_t);
 void vbl_reset(void *);
+void vbl_restrict(vbl_t *,uint32_t);
+void vbl_central_available(vbl_t *,bool,uint32_t);
 void vbl_status(vbl_t *,const icr_packet_t *,uint32_t);
 void vbl_result(vbl_t *,const icr_packet_t *);
 bool vbl_mode(vbl_t *,uint8_t,uint32_t);

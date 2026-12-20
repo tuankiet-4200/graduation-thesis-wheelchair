@@ -1,5 +1,6 @@
 #include "icr_stm32.h"
 #include "momentary_button.h"
+#include "voice_path_diag.h"
 #if STM32_OBSTACLE
 #include "obstacle_hw.h"
 #endif
@@ -42,6 +43,35 @@ static icr_packet_t result_packet;
 static bool result_pending;
 #endif
 volatile icr_stm32_status_t g_icr_stm32;
+#if VPD_ENABLED
+volatile vpd_stm32_t g_vpd_stm32={.magic=VPD_MAGIC,.words=sizeof(vpd_stm32_t)/4u};
+static void vpd_tx_begin(uint32_t kind,uint32_t beacon,uint32_t at)
+{
+    g_vpd_stm32.tx_kind=kind;g_vpd_stm32.tx_since=at;
+    if(kind==ICR_STATUS){
+        if(g_vpd_stm32.status_attempt && at-g_vpd_stm32.status_begin_at>g_vpd_stm32.status_begin_gap_max)
+            g_vpd_stm32.status_begin_gap_max=at-g_vpd_stm32.status_begin_at;
+        ++g_vpd_stm32.status_attempt;g_vpd_stm32.status_begin_at=at;g_vpd_stm32.status_beacon=beacon;
+    }
+}
+static void vpd_tx_return(HAL_StatusTypeDef rc,uint32_t kind)
+{
+    g_vpd_stm32.last_hal=(uint32_t)rc;
+    if(rc==HAL_OK){if(kind==ICR_STATUS)++g_vpd_stm32.status_started;else ++g_vpd_stm32.result_started;}
+    else {++g_vpd_stm32.hal_error;g_vpd_stm32.tx_kind=0;}
+}
+static void vpd_tx_done(uint32_t at)
+{
+    uint32_t elapsed=at-g_vpd_stm32.tx_since;
+    if(elapsed>g_vpd_stm32.tx_duration_max)g_vpd_stm32.tx_duration_max=elapsed;
+    if(g_vpd_stm32.tx_kind==ICR_STATUS){
+        if(g_vpd_stm32.status_done && at-g_vpd_stm32.status_done_at>g_vpd_stm32.status_done_gap_max)
+            g_vpd_stm32.status_done_gap_max=at-g_vpd_stm32.status_done_at;
+        ++g_vpd_stm32.status_done;g_vpd_stm32.status_done_at=at;
+    }else if(g_vpd_stm32.tx_kind==ICR_RESULT)++g_vpd_stm32.result_done;
+    g_vpd_stm32.tx_done_at=at;g_vpd_stm32.tx_kind=0;
+}
+#endif
 #if STM32_ICR_MOTION
 #if B2_ALLOW_VM
 #if ICR_LITE
@@ -170,7 +200,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
 #endif
     }
 }
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) { if(uart==port) tx_busy=false; }
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) { if(uart==port) {tx_busy=false;VPD_DO(vpd_tx_done(HAL_GetTick()));} }
 static void repair(void)
 {
 #if ICR_LITE
@@ -217,6 +247,7 @@ void icr_stm32_step(void)
     if(g_icr_stm32.service_gap>g_icr_stm32.service_gap_max)g_icr_stm32.service_gap_max=g_icr_stm32.service_gap;
 #endif
     inhibit();
+    VPD_DO(if(HAL_GetTick()-last_step>g_vpd_stm32.main_gap_max)g_vpd_stm32.main_gap_max=HAL_GetTick()-last_step);
     if((uint32_t)(HAL_GetTick()-last_step)>ICR_QUEUE_MS) {
 #if ICR_LITE
 #if ICR_HAND_INTERACTIVE_V2
@@ -379,7 +410,10 @@ void icr_stm32_step(void)
             result_packet.flags=runtime.fault?ICR_R_FAULT:ICR_R_REVOKED;
         size_t n=icr_frame(&result_packet,tx_frame);result_pending=false;
         if(n){tx_busy=true;
-            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK){
+            VPD_DO(vpd_tx_begin(ICR_RESULT,result_packet.beacon,HAL_GetTick()));
+            HAL_StatusTypeDef sent=HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n);
+            VPD_DO(vpd_tx_return(sent,ICR_RESULT));
+            if(sent!=HAL_OK){
                 tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit();
             }
         }
@@ -389,10 +423,17 @@ void icr_stm32_step(void)
         icr_packet_t status=icr_status(&runtime,HAL_GetTick());size_t n=icr_frame(&status,tx_frame);
         if(n) {
             tx_busy=true;
-            if(HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n)!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit(); }
+            VPD_DO(vpd_tx_begin(ICR_STATUS,status.beacon,HAL_GetTick()));
+            HAL_StatusTypeDef sent=HAL_UART_Transmit_IT(port,tx_frame,(uint16_t)n);
+            VPD_DO(vpd_tx_return(sent,ICR_STATUS));
+            if(sent!=HAL_OK) { tx_busy=false;icr_fault(&runtime,ICR_TRANSPORT);inhibit(); }
         }
         status_at=HAL_GetTick();
     }
+    VPD_DO(g_vpd_stm32.tick=HAL_GetTick();g_vpd_stm32.busy_age=tx_busy?HAL_GetTick()-g_vpd_stm32.tx_since:0;
+        g_vpd_stm32.mode=runtime.selected;g_vpd_stm32.state=runtime.state;g_vpd_stm32.fault=runtime.fault;
+        g_vpd_stm32.starts=runtime.starts;g_vpd_stm32.uart_errors=g_icr_stm32.uart_errors;
+        g_vpd_stm32.session_lo=(uint32_t)runtime.session;g_vpd_stm32.session_hi=(uint32_t)(runtime.session>>32));
     ++g_icr_stm32.publication;__DMB();
     g_icr_stm32.runtime=runtime;g_icr_stm32.tick=HAL_GetTick();++g_icr_stm32.loops;
     g_icr_stm32.rx_bytes+=count;if(count>g_icr_stm32.max_slice) g_icr_stm32.max_slice=count;

@@ -177,9 +177,21 @@ class Interactive:
     def retire(self, reason):
         if self.client is not None:
             c = self.client
+            # Snapshot existing owner-clock fields only, after restrictive STOP
+            # on failure. Repeated START-id STATUS can renew health without a
+            # new first-response trace; retain that clock before client close.
+            device = getattr(c, 'device', None)
+            feedback_clock = None
+            if device is not None:
+                checked, accepted = device.last_now, device.health_received
+                feedback_clock = dict(last_check_monotonic_s=checked,
+                    last_accepted_monotonic_s=accepted,
+                    gap_ms=None if checked is None or accepted is None else (checked-accepted)*1000,
+                    last_report=device.report, last_server_elapsed_ms=device.last_server_elapsed)
             self.report(dict(event='TRANSPORT_END', reason=reason, state=c.state,
                 last_response=c.last_response, request_trace=c.request_trace,
-                trace_dropped=c.trace_dropped))
+                trace_dropped=c.trace_dropped, feedback_clock=feedback_clock,
+                feedback_diagnostics=getattr(device, 'feedback_diagnostics', None)))
             c.close()  # Restrictive CLOSE; never reopens or replays a START.
             self.client = None
         self.session.cancel()
@@ -196,6 +208,9 @@ class Interactive:
             if self.client is not None:
                 self.client.best_effort_stop()
         self.report(dict(event='STOP', reason=reason, confirmed=confirmed,local_confirmed=self.offline,offline=self.offline,kind='MOCK_ONLY' if self.offline else 'B_LITE_DEVICE',
+                         blocked=self.blocked,paused=self.paused,failed=self.failed,
+                         central_mode=(self.client.last_response or {}).get('mode') if confirmed else None,
+                         central_state=(self.client.last_response or {}).get('state') if confirmed else None,
                          error=self.session.error, instruction='No new movement without fresh speech/confirmation'))
         self.retire(reason)
         return confirmed or self.offline

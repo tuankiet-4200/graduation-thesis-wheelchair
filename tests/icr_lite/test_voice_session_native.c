@@ -24,6 +24,7 @@ static void arm(void)
 }
 static void begin(void)
 {arm();send_request("START",now-pc_at);run_ms(20);CHECK(vs_authorized() && vs_starts()==1);}
+#ifndef SESSION_NATIVE_NO_MAIN
 int main(int argc,char **argv)
 {
     CHECK(argc==2);const char *c=argv[1];vs_init(!strcmp(c,"wrap")?UINT32_MAX-200u:2000000u);
@@ -56,3 +57,4 @@ int main(int argc,char **argv)
     }else CHECK(0);
     printf("PASS Voice session native profile=%u %s: %lu checks; production UART/Bridge, fake IO\n",B2_ALLOW_VM,c,(unsigned long)checks);return 0;
 }
+#endif

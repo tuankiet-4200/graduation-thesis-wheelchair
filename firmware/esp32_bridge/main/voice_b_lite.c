@@ -1,4 +1,5 @@
 #include "voice_b_lite.h"
+#include "voice_path_diag.h"
 #include <stdio.h>
 #include <string.h>
 static bool same_peer(vudp_peer_t a,vudp_peer_t b){return a.ip==b.ip && a.port==b.port;}
@@ -15,10 +16,11 @@ static size_t response(const vudp_request_t *r,uint8_t mode,const char *authorit
     return n>0 && (size_t)n<cap && (size_t)n<=VUDP_MAX_PACKET?(size_t)n:0;
 }
 void vbl_init(vbl_t *v,uint64_t bridge)
-{*v=(vbl_t){.bridge=bridge,.connection=bridge,.mode=ICR_HAND};}
+{*v=(vbl_t){.bridge=bridge,.connection=bridge,.mode=ICR_HAND,.central_available=true};}
 void vbl_reset(void *context)
 {
     vbl_t *v=context;
+    VPD_DO(vpd_reset(v->now,(uint32_t)v->phase,v->protocol.bound?1u:0u));
     if(v->protocol.bound || v->queued || v->awaiting || v->phase!=VBL_IDLE)v->stop_pending=true;
     vudp_reset(&v->protocol);v->queued=v->awaiting=v->ready_reply=v->feedback_ready=v->source_valid=false;
 #if HAND_MODE_TRIPLE_CLICK
@@ -64,13 +66,30 @@ static void retire(vbl_t *v)
         v->pending.command=command;v->phase=VBL_ENDING;
     }
 }
+void vbl_restrict(vbl_t *v,uint32_t now)
+{
+    v->now=now;
+    /* Retain only one bounded terminal query, never an authority/health lease.
+     * Repeated restrictive events must not erase the outstanding terminal route. */
+    if(v->phase==VBL_ENDING && (v->queued || v->awaiting || v->ready_reply))return;
+    if(v->ready_reply && (v->result.flags==ICR_R_REVOKED || v->result.flags==ICR_R_STOPPED ||
+        v->result.flags==ICR_R_CLOSED || v->result.flags==ICR_R_COMPLETED ||
+        v->result.flags==ICR_R_LIMIT || v->result.flags==ICR_R_FAULT))return;
+    if(v->wire_active && v->protocol.bound)retire(v);
+    else vbl_reset(v);
+}
+void vbl_central_available(vbl_t *v,bool available,uint32_t now)
+{
+    if(v->central_available && !available)vbl_restrict(v,now);
+    v->central_available=available;
+}
 void vbl_tick(vbl_t *v,uint32_t now)
 {
     v->now=now;
     if((v->queued && (uint32_t)(now-v->queued_at)>ICR_QUEUE_MS) ||
-       (v->awaiting && (uint32_t)(now-v->sent_at)>=ICR_BEACON_MS)){vbl_reset(v);return;}
-    if(v->source_valid && (uint32_t)(now-v->source_at)>=VBL_SOURCE_MS){retire(v);return;}
-    if(v->phase==VBL_ARMED && (uint32_t)(now-v->arm_at)>=VBL_ARM_MS){vbl_reset(v);return;}
+       (v->awaiting && (uint32_t)(now-v->sent_at)>=ICR_BEACON_MS)){VPD_DO(vpd_cause(v->queued?VPD_QUEUE:VPD_RESULT_TIMEOUT,now,0));vbl_reset(v);return;}
+    if(v->source_valid && (uint32_t)(now-v->source_at)>=VBL_SOURCE_MS){VPD_DO(vpd_cause(VPD_SOURCE,now,0));retire(v);return;}
+    if(v->phase==VBL_ARMED && (uint32_t)(now-v->arm_at)>=VBL_ARM_MS){VPD_DO(vpd_cause(VPD_ARM_TIMEOUT,now,0));vbl_reset(v);return;}
     if((v->phase==VBL_ACTIVE || v->phase==VBL_STARTING) && (uint32_t)(now-v->arm_at)>VBL_ELAPSED_MAX+VBL_ARM_MS)
         retire(v);
 }
@@ -78,18 +97,18 @@ void vbl_status(vbl_t *v,const icr_packet_t *p,uint32_t now)
 {
     vbl_tick(v,now);if(p->type!=ICR_STATUS || !p->session)return;
     v->status=*p;v->status_at=now;v->have_status=true;
-    if(v->epoch && p->session!=v->epoch){retire(v);return;}
+    if(v->epoch && p->session!=v->epoch){VPD_DO(vpd_cause(VPD_STATUS_CONTEXT,now,0));retire(v);return;}
     if(v->phase==VBL_ACTIVE){
-        if(p->state!=ICR_RUNNING || p->command!=v->command || p->intent){retire(v);return;}
-        v->feedback=*p;v->feedback_at=now;v->feedback_ready=true;
+        if(p->state!=ICR_RUNNING || p->command!=v->command || p->intent){VPD_DO(vpd_cause(VPD_STATUS_STATE,now,p->state));retire(v);return;}
+        v->feedback=*p;v->feedback_at=now;v->feedback_ready=true;VPD_DO(++g_vpd_bridge.eligible);
     }
 }
 bool vbl_mode(vbl_t *v,uint8_t source,uint32_t now)
 {
     vbl_tick(v,now);
-    if(!v->have_status || (uint32_t)(now-v->status_at)>=ICR_TIMEOUT_MS || v->mode_seq==UINT32_MAX ||
+    if(!v->central_available || !v->have_status || (uint32_t)(now-v->status_at)>=ICR_TIMEOUT_MS || v->mode_seq==UINT32_MAX ||
        (source!=0 && source!=ICR_HAND && source!=ICR_VOICE))return false;
-    vbl_reset(v);v->stop_pending=false;
+    VPD_DO(vpd_cause(VPD_MODE,now,source));vbl_reset(v);v->stop_pending=false;
     v->pending=(icr_packet_t){.type=ICR_MODE,.source=ICR_BRIDGE,.bridge=v->bridge,
         .session=v->status.session,.beacon=v->status.beacon,.seq=++v->mode_seq,.command=source};
     v->queued=true;v->queued_at=now;return true;
@@ -116,8 +135,11 @@ size_t vbl_receive(void *context,const void *raw,size_t n,vudp_peer_t peer,uint3
     }
     if(!r.voice){error="WRONG_SOURCE";goto reject;}
     if(r.type==VUDP_STOP){
-        vbl_reset(v);exclusive(v,&r,peer,ICR_V_STOP);return 0;
+        VPD_DO(vpd_cause(VPD_STOP,now,0));vbl_reset(v);exclusive(v,&r,peer,ICR_V_STOP);return 0;
     }
+    /* Receive STOP even while UART is recovering. Never grant/revive movement
+     * from UDP merely because the socket remains open for terminal feedback. */
+    if(!v->central_available && r.type!=VUDP_KEEP){error="CENTRAL_UNAVAILABLE";goto reject;}
 #if HAND_MODE_TRIPLE_CLICK
     if(v->control_lock){error="MODE_PENDING";goto reject;}
 #endif
@@ -142,7 +164,7 @@ size_t vbl_receive(void *context,const void *raw,size_t n,vudp_peer_t peer,uint3
         if(r.type==VUDP_KEEP)return 0; /* One-way duplicate/reorder: discard, no age renewal. */
         error="STALE_REQUEST";goto reject;
     }
-    if(r.type==VUDP_CLOSE){vbl_reset(v);exclusive(v,&r,peer,ICR_V_CLOSE);return 0;}
+    if(r.type==VUDP_CLOSE){VPD_DO(vpd_cause(VPD_CLOSE,now,0));vbl_reset(v);exclusive(v,&r,peer,ICR_V_CLOSE);return 0;}
     if(r.type==VUDP_START){
         if(v->phase!=VBL_ARMED || v->queued || v->awaiting || v->ready_reply){error="ARM_CONSUMED";goto reject;}
     }else if(r.type==VUDP_KEEP){
@@ -168,7 +190,7 @@ bool vbl_take(vbl_t *v,uint32_t now,icr_packet_t *out)
     }
     if(v->awaiting || (v->phase!=VBL_ARMED && v->phase!=VBL_ACTIVE) ||
        (uint32_t)(now-v->publisher_at)<VBL_PUBLISH_MS)return false;
-    if(!v->have_status || v->status.session!=v->epoch || (uint32_t)(now-v->status_at)>=ICR_BEACON_MS){retire(v);return false;}
+    if(!v->have_status || v->status.session!=v->epoch || (uint32_t)(now-v->status_at)>=ICR_BEACON_MS){VPD_DO(vpd_cause(VPD_STATUS_CONTEXT,now,now-v->status_at));retire(v);return false;}
     uint32_t serial=next_wire(v);if(!serial)return false;
     *out=(icr_packet_t){.type=ICR_VOICE_REQUEST,.source=ICR_VOICE,.bridge=v->bridge,.hand=v->connection,
         .session=v->status.session,.beacon=v->status.beacon,.seq=serial,
@@ -232,7 +254,7 @@ size_t vbl_reply(void *context,vudp_peer_t *peer,char *out,size_t cap)
         return n;
     }
     if(!v->feedback_ready || v->phase!=VBL_ACTIVE || !v->source_valid)return 0;
-    v->feedback_ready=false;*peer=v->protocol.peer;
+    v->feedback_ready=false;*peer=v->protocol.peer;VPD_DO(vpd_selected(v->feedback.beacon,v->now));
     vudp_request_t request={.version=2,.voice=true,.request=v->protocol.watermark};memcpy(request.session,v->protocol.session,33);
     return response(&request,v->mode,"CONTINUING","CENTRAL_STATUS",v->active,v->token,v->epoch,
         (uint32_t)(v->feedback_at-v->arm_at),v->feedback.beacon,out,cap);

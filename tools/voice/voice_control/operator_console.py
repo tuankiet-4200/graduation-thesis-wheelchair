@@ -21,8 +21,19 @@ def message(e):
     if kind=='CONFIRM_RESULT':
         if e.get('offline'):return 'CONFIRMED LOCAL ONLY — no UDP / no motor. Listening.'
         r=e.get('response') or {}
+        if r.get('reason')=='WRONG_MODE' and r.get('request')==1:
+            return 'BLOCKED — ARM refused: HAND selected; no START sent. Stationary VOICE ACK required, then /resume and fresh speech/confirmation.'
         return ('ACTIVE — STM32 ACCEPTED. Say Stop or /stop.' if r.get('authority')=='ACCEPTED' and r.get('state')=='ACTIVE' else 'BLOCKED — START not confirmed; review before resuming.')
-    if kind=='STOP':return ('STOPPED — LOCAL ONLY; no hardware claim. Listening.' if e.get('offline') else 'STOP confirmed — Listening.' if e.get('confirmed') else 'STOP UNCERTAIN — CUT VM; BLOCKED.')
+    if kind=='STOP':
+        if not (e.get('offline') or e.get('confirmed')):return 'STOP UNCERTAIN — CUT VM; BLOCKED.'
+        prefix='STOPPED — LOCAL ONLY; no hardware claim.' if e.get('offline') else 'STOP confirmed.'
+        if not e.get('offline') and e.get('central_mode') in ('OFF','HAND','VOICE') and e.get('central_state')=='IDLE':
+            prefix+=' Central '+e['central_mode']+' / IDLE.'
+        if e.get('failed'):return prefix+' BLOCKED — worker/application failed; keep VM OFF.'
+        if e.get('blocked'):return prefix+' BLOCKED remains — review with VM OFF; /resume only after safe VOICE readiness.'
+        if e.get('paused'):return prefix+' PAUSED — switch only while stationary; /resume after actual VOICE ACK.'
+        if e.get('central_mode') and e.get('central_state')=='IDLE':return prefix+' Listening.'
+        return 'STOPPED — LOCAL ONLY; no hardware claim. Listening.' if e.get('offline') else 'STOP confirmed — Listening.'
     if kind=='ASR_RECOVERED':return 'Recognition timed out; pending cleared. Pause briefly, then say a fresh command.'
     if kind=='PENDING_CANCELLED':return 'Pending canceled: '+e['reason']+' — Listening.'
     if kind=='CONFIRMATION_EXPIRED':return 'Confirmation expired — Listening.'
@@ -76,7 +87,7 @@ class Console:
             if kind=='PENDING_CONFIRMATION':self.pending_prompt=e['prompt']+' or /cancel'
             elif kind in ('STOP','PENDING_CANCELLED','CONFIRMATION_EXPIRED','CONFIRM_RESULT','FAIL_CLOSED','UNCERTAIN','ASR_RECOVERED','PAUSED','TERMINAL'):
                 self.pending_prompt=None
-                if kind=='STOP':self.live='STOPPED' if e.get('offline') or e.get('confirmed') else 'BLOCKED'
+                if kind=='STOP':self.live=('BLOCKED' if e.get('blocked') or e.get('failed') or not (e.get('offline') or e.get('confirmed')) else 'PAUSED' if e.get('paused') else 'STOPPED')
                 elif kind in ('FAIL_CLOSED','UNCERTAIN'):self.live='BLOCKED'
                 elif kind=='PAUSED':self.live='PAUSED'
                 elif kind=='ASR_RECOVERED':self.live='RECOVERING — pause briefly'

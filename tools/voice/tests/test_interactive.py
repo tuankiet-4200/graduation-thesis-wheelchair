@@ -190,6 +190,17 @@ class InteractiveTests(unittest.TestCase):
         self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
         self.app.key('/resume',self.clock());self.speech();self.confirm()
         self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
+    def test_pending_pause_resume_discards_old_confirmation_and_requires_new_speech(self):
+        self.speech();old_time=self.clock();old_id=self.app.session.pending_id
+        self.app.key('/pause',self.clock())
+        self.assertIsNone(self.app.session.pending);self.assertIsNone(self.app.client)
+        self.assertFalse(any(x[0]=='ARM' or x[0]=='START' for x in self.calls))
+        self.clock.advance(.5);self.app.key('/resume',self.clock())
+        self.app.key('/confirm '+str(old_id),old_time)
+        self.assertFalse(any(x[0]=='ARM' or x[0]=='START' for x in self.calls))
+        self.speech();self.confirm()
+        self.assertEqual(sum(x[0]=='ARM' for x in self.calls),1)
+        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
     def test_keyboard_only_stop_fallback_reenables_listening_after_terminal(self):
         self.app.keyboard_stop_only=True;self.start();self.assertFalse(self.w.signals.enabled.is_set())
         self.w.signals.stop();self.app.poll();self.assertTrue(self.w.signals.enabled.is_set())
@@ -197,6 +208,18 @@ class InteractiveTests(unittest.TestCase):
         self.start();self.app.client.stop_ok=False;self.w.signals.stop();self.app.poll()
         self.assertTrue(self.app.blocked);self.speech();self.confirm()
         self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
+    def test_confirmed_STOP_does_not_claim_listening_after_block_or_pause(self):
+        from voice_control.operator_console import message
+        for state,label in [('blocked','BLOCKED'),('paused','PAUSED'),('failed','BLOCKED')]:
+            self.setUp();setattr(self.app,state,True)
+            self.assertTrue(self.app.stop('retained blocked/pause context'))
+            event=next(e for e in reversed(self.reports) if e['event']=='STOP')
+            self.assertTrue(event[state]);self.assertTrue(getattr(self.app,state))
+            self.assertIn(label,message(event));self.assertNotIn('Listening',message(event))
+        text=message(dict(event='CONFIRM_RESULT',response=dict(reason='WRONG_MODE',request=1)))
+        self.assertIn('ARM refused',text);self.assertIn('no START sent',text)
+        text=message(dict(event='STOP',confirmed=True,paused=True,central_mode='HAND',central_state='IDLE'))
+        self.assertIn('Central HAND / IDLE',text);self.assertIn('PAUSED',text)
     def test_keyboard_priority_bypasses_queue_and_EOF(self):
         queue=Queue(1);queue.put(('old confirm',0));quit_event=threading.Event()
         with patch('sys.stdin',io.StringIO('/stop\n/quit\n')):

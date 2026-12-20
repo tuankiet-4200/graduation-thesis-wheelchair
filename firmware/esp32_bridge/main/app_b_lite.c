@@ -1,5 +1,6 @@
 #include "sdkconfig.h"
 #include "icr.h"
+#include "voice_path_diag.h"
 #include "espnow_link.h"
 #include "driver/uart.h"
 #include "hal/uart_ll.h"
@@ -150,6 +151,7 @@ static void trace_capture(uint32_t reason,int detail)
 }
 static void safe_stop(uint32_t reason,int detail)
 {
+    VPD_DO(vpd_cause(VPD_EXTERNAL_STOP,ms(),(reason<<16)|(uint32_t)(detail&65535)));
 #ifdef HAND_RF_TWO_STAGE
     hr_bridge_invalidate(&hand_rf);
 #endif
@@ -158,13 +160,14 @@ static void safe_stop(uint32_t reason,int detail)
 #if HAND_MODE_TRIPLE_CLICK
     hmb_cancel(&hand_mode_control,&voice);
 #endif
-    vbl_reset(&voice);
+    vbl_restrict(&voice,ms());
 #endif
     bridge.have_pending=false;
     if(!bridge.fault){bridge.have_stop=true;bridge.stop=(icr_packet_t){.type=ICR_STOP,.source=ICR_BRIDGE,.bridge=bridge.id};}
 }
 static void fail(unsigned reason)
 {
+    VPD_DO(vpd_cause(VPD_HARD_FAULT,ms(),reason));
 #ifdef HAND_RF_TWO_STAGE
     hr_bridge_invalidate(&hand_rf);
 #endif
@@ -182,7 +185,7 @@ static void discard_uart(void)
 }
 static void line_error(void)
 {
-    ++bridge.rejected;
+    ++bridge.rejected;VPD_DO(++g_vpd_bridge.line_error);
     if(bridge.fault)return; /* Never downgrade or clear an existing hard latch. */
     trace_capture(BT_UART_LINE,(int)trace_line_mask);
     bool first=!uart_recovery.active;
@@ -194,6 +197,7 @@ static void line_error(void)
 }
 static void status_report(const icr_packet_t *p,uint32_t now)
 {
+    VPD_DO(vpd_bridge_status(p,now));
 #ifdef CONFIG_B_LITE_VOICE
     if(p->type==ICR_RESULT){
         vbl_tick(&voice,now); /* Late RESULT cannot beat source/session expiry. */
@@ -239,7 +243,7 @@ static bool released_report(const icr_packet_t *p,uint32_t arrived,uint32_t now)
 static void frame_error(int result,uint32_t origin)
 {
     trace_capture(origin,result);
-    ++bridge.rejected;
+    ++bridge.rejected;VPD_DO(++g_vpd_bridge.parse_error);
     if(icr_parse_recoverable(result))safe_stop(origin,result);else fail(4);
 }
 void app_main(void)
@@ -297,11 +301,12 @@ void app_main(void)
         size_t pending=0;
         if(uart_get_buffered_data_len(UART_NUM_2,&pending)!=ESP_OK)fail(3);
         trace_uart_buffered=(uint32_t)pending;
+        VPD_DO(vpd_bridge_loop(now,(uint32_t)pending,(uint32_t)uxQueueMessagesWaiting(events)));
         if(pending && (uint32_t)(now-last_service)>ICR_QUEUE_MS)fail(3);
         last_service=now;
         uint8_t bytes[ICR_UART_SLICE];int n=uart_read_bytes(UART_NUM_2,bytes,sizeof bytes,0);
         if(n<0)fail(3);
-        trace_uart_slice=n>0?(uint32_t)n:0;
+        trace_uart_slice=n>0?(uint32_t)n:0;VPD_DO(if(n>0)g_vpd_bridge.uart_bytes+=(uint32_t)n);
         if(uart_recovery.active && !uart_recovery.drained)n=0; /* Drain, never parse pre-STOP bytes. */
         for(int i=0;i<n;++i){
             trace_parser_used=(uint32_t)parser.used;trace_parser_last=parser.last_ms;
@@ -400,7 +405,10 @@ void app_main(void)
         hmb_tick(&hand_mode_control,&voice,ms());
 #endif
         console_poll(ms());
-        vudp_listener_poll(&listener,!bridge.fault && (!uart_recovery.active || uart_recovery.proof),
+        vbl_central_available(&voice,!bridge.fault && (!uart_recovery.active || uart_recovery.proof),ms());
+        /* UART recovery revokes authority above; keep the already-owned UDP
+         * socket for STOP/actual terminal delivery. Hard faults still close it. */
+        vudp_listener_poll(&listener,!bridge.fault,
             1,ms(),8765);
 #endif
         if(bridge.fault && (uint32_t)(ms()-notice_at)>=ICR_TIMEOUT_MS){icr_bridge_fault(&bridge);notice_at=ms();}
@@ -477,7 +485,13 @@ void app_main(void)
             }else
 #endif
             if(hr_bridge_challenge(&hand_rf,&binding,rf_at,&challenge) && hr_encode(&challenge,raw))
-                (void)rl_send_latest(raw,sizeof raw,ms());
+                {
+#if VPD_ENABLED
+                    uint32_t rf_begin=ms();
+#endif
+                    (void)rl_send_latest(raw,sizeof raw,ms());
+                    VPD_DO(if(ms()-rf_begin>g_vpd_bridge.rf_call_max)g_vpd_bridge.rf_call_max=ms()-rf_begin);
+                }
             if(hand_rf.exhausted)fail(7);
         }
 #else
@@ -491,6 +505,15 @@ void app_main(void)
         if(bridge.fault && !fault_reported && ((notice_sent && uart_wait_tx_done(UART_NUM_2,0)==ESP_OK) || (uint32_t)(ms()-fault_at)>=ICR_TIMEOUT_MS)){
             fault_reported=true;ESP_LOGE("b_lite_bridge","FIRST_FAULT reason=%u at=%lu",fault_reason,(unsigned long)fault_at);
         }
-        g_icr_bridge=bridge;vTaskDelay(1);
+        g_icr_bridge=bridge;
+        VPD_DO(g_vpd_bridge.rf_send_errors=g_rf_link_status.send_errors;g_vpd_bridge.rf_callbacks=g_rf_link_status.diagnostic.callback.count;
+            vpd_observer_poll(ms(),(uint32_t)voice.phase,voice.mode,voice.source_valid?1u:0u));
+#if VPD_ENABLED && defined(ESP_PLATFORM)
+        static uint32_t diag_stack_at;
+        if((uint32_t)(ms()-diag_stack_at)>=1000u){uint32_t available=(uint32_t)uxTaskGetStackHighWaterMark(NULL);
+            if(!g_vpd_bridge.stack_min || available<g_vpd_bridge.stack_min){g_vpd_bridge.stack_min=available;}
+            diag_stack_at=ms();}
+#endif
+        vTaskDelay(1);
     }
 }
