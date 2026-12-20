@@ -1,3 +1,40 @@
+**20December — Final Functional Improvements Phase1: measured PC Voice4-thread candidate.**
+[Diagnosis/correction/tests/operator procedure](M10_VOICE_LATENCY_CORRECTION_VI.md).
+Preserve4ac29090 physical prototype checkpoint and original indoorV3/RF5 identities.
+Only PC changes: Workers default4 instead of2 and standalone run_device_mic.sh
+explicit4; ASR2s, freshness2s, VAD/decoder/grammar/confirmation/STOP/communication
+unchanged. Sequential retained-PCM median2threads1.607s vs4threads1.131s; max4threads
+1.457s. Real ASR worker+owner with fake capture heartbeat/transport and300ms injected
+backlog recognizes all5 intents incl3STOP; owner age1.210–1.612s, no timeout in this
+sample. 205distinct Python cases have PASS receipts after targeted23-case environment
+rerun; original21-error host run retained (socket sandbox/legacy HOST path). No
+new native build; cached C host server only. New live microphone/powered result
+PENDING, not hardware acceptance. One short VM-OFF pending/STOP then separately
+approved raised-wheel one Forward/manual-confirm/spoken-STOP proposal; no campaign.
+Do not modify Hand/STM32 until operator-observed powered VOICE result is reviewed.
+Phases2–5 queued: stable manual calibration/NVS, mutually-exclusive Four Click,
+Backward13/Neutral12/other entry14/max60, then HAND F/B continuous with guards.
+Sensors remain physical-deferred/OBSTACLE0; watchdog/CPU-hang deferred. M11 Mobile
+App OPTIONAL after core completion, not mandatory or an M10 acceptance dependency.
+No firmware/build/flash/reset/device access/push performed in this phase.
+
+**Approved order, supersedes older scheduling below:**
+1. Phase1 PC latency candidate →review →one operator powered VOICE result. Stop
+   here until actual observations/logs are reviewed; no automatic hardware access.
+2. Then review/implement coordinated Hand manual stable reference/NVS +Four Click
+   arbitration +Backward13° (Neutral12°, other entry14°, max60°, dwell unchanged).
+   Missing/invalid persisted reference inhibits movement; no auto boot redefinition;
+   STOP/release/fresh press, actual central ACK and replay guards remain.
+3. STM32 HAND Forward/Backward continuous only with live authority/deadman/proof;
+   no repeated START workaround; VOICE4s and90° turns remain. Focused host tests
+   and one justified coordinated firmware release, no repeated builds/deployments.
+4. Short operator unloaded-wheel verification before any further ground scope;
+   reuse accepted HAND/Triple/direction observations, preserve all raw ABORTs.
+5. Front/rear VL53L0X physical integration uses existing M10.3 when available;
+   keep current OBSTACLE0 until acquisition/electrical/physical STOP verification.
+6. Consolidate practical measurements/limitations/release. IWDG/CPU-hang deferred.
+   M11 smartphone replacement/monitoring remains optional; do not implement now.
+
 **20December — assembled ground prototype: operator-observed HAND and stationary switching work.**
 Operator confirms ground HAND Forward/Backward/Left/Right, stationary HAND→VOICE
 and VOICE→HAND Triple Click, and PC receipt of actual central VOICE/STOPPED/IDLE ACK.

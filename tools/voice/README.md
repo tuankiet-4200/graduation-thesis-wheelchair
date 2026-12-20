@@ -1,3 +1,12 @@
+**20December Phase1 PC latency candidate:** use
+`bash tools/voice/scripts/run_device_mic.sh` from the active develop worktree.
+This persistent device launcher selects four measured CPU threads; ASR/freshness
+remain2s, manual confirmation and STOP unchanged. Retained PCM and host regressions
+pass; actual new microphone/powered results pending. Original indoorV3 checkpoint
+and all raw failures remain preserved. See
+[Phase1 evidence/procedure](../../docs/testing/M10_VOICE_LATENCY_CORRECTION_VI.md).
+Older two-thread examples below are historical, superseded for this candidate.
+
 **16December PC offline development closed:** actual microphone alias validation
 successful; exit2 followed operator Ctrl+C with no fatal worker failure. Current
 runtime and aliases are frozen for local demo-voice-pc-offline-v1. No further

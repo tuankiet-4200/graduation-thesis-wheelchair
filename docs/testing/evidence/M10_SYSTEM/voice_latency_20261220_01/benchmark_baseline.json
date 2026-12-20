@@ -1,0 +1,353 @@
+{
+  "scope": "OFFLINE CPU inference only; retained PCM; no audio capture/UDP/hardware",
+  "runtime_ASR_limit_s": 2.0,
+  "runtime_audio_age_limit_s": 2.0,
+  "measurement_timeout_s": 5.0,
+  "timeout_note": "5s measurement ceiling only; runtime unchanged",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "available_CPUs": 16,
+  "loadavg": [
+    1.21630859375,
+    1.3173828125,
+    0.8447265625
+  ],
+  "CLI": "/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/build/bin/whisper-cli",
+  "CLI_sha256": "63b308ed0a1811c6f77671a5547648ac8f5825ec5dba42c2cd4ea7630247b35a",
+  "model_sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+  "source_before_sha256": "a08954f1a0c30adabe91fcfdfbcb2c21f3b2d1375972fce3e055307a4780b932",
+  "inputs": [
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_00.wav",
+      "sha256": "9b119e7f58c54e0b562884926de0b3812330d9edb8c1c0bc85a4e36ce48888a4",
+      "expected": "FORWARD",
+      "start": 13.680000000000001,
+      "end": 14.8,
+      "complete": true,
+      "end_reason": "endpoint"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_01.wav",
+      "sha256": "895bd2e0ca687edfd6e0aba235ab0e10f94001859d57ba79126e3a49aa4330cb",
+      "expected": "BACKWARD",
+      "start": 17.26,
+      "end": 18.04,
+      "complete": true,
+      "end_reason": "endpoint"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_02.wav",
+      "sha256": "f084f090555a8df24b22570ddba683b92e365e839182d041a8bd9756b5cc7e1e",
+      "expected": "TURN_LEFT",
+      "start": 20.900000000000002,
+      "end": 21.62,
+      "complete": true,
+      "end_reason": "endpoint"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_03.wav",
+      "sha256": "7e1ca31960ded2fd905bb63e21d8172c830a0675478a3a3861675a066ffa44f2",
+      "expected": "TURN_RIGHT",
+      "start": 24.560000000000002,
+      "end": 25.48,
+      "complete": true,
+      "end_reason": "endpoint"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_04.wav",
+      "sha256": "cbb642432ae8d4fa576e4291ebbfc4d799cc1b7d855c834d5fba7731fed09272",
+      "expected": null,
+      "start": 27.200000000000003,
+      "end": 29.2,
+      "complete": false,
+      "end_reason": "cap"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_05.wav",
+      "sha256": "78385dbc7d99d4320cbe3c5988f11783c08279a0113829da147ddc687ddfcaa3",
+      "expected": "STOP",
+      "start": 29.200000000000003,
+      "end": 30.14,
+      "complete": false,
+      "end_reason": "clipped_tail"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_06.wav",
+      "sha256": "4311372f26162e94586703f10d024a725eb8309cd3217d7716e0eaa2eee13290",
+      "expected": "STOP",
+      "start": 34.28,
+      "end": 34.96,
+      "complete": true,
+      "end_reason": "endpoint"
+    },
+    {
+      "path": "docs/testing/evidence/B_LITE/M9_2_VOICE/vad_indoor_fix_20261216_01/production/clip_07.wav",
+      "sha256": "7695b04fb08543ce0beff59e09250d7b2f5756973c74fdf4f13db6b58b614e22",
+      "expected": "STOP",
+      "start": 37.68,
+      "end": 38.34,
+      "complete": true,
+      "end_reason": "endpoint"
+    }
+  ],
+  "rows": [
+    {
+      "repeat": 0,
+      "clip": 0,
+      "threads": 2,
+      "text": "forward.",
+      "intent": "FORWARD",
+      "expected": "FORWARD",
+      "match": true,
+      "asr_s": 1.3068107689999806,
+      "wall_s": 1.3107098670000141,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 0,
+      "threads": 4,
+      "text": "forward.",
+      "intent": "FORWARD",
+      "expected": "FORWARD",
+      "match": true,
+      "asr_s": 0.9054018399999677,
+      "wall_s": 0.9066127959999903,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 1,
+      "threads": 4,
+      "text": "Go back.",
+      "intent": "BACKWARD",
+      "expected": "BACKWARD",
+      "match": true,
+      "asr_s": 0.9050355519999584,
+      "wall_s": 0.9061109330000363,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 1,
+      "threads": 2,
+      "text": "Go back.",
+      "intent": "BACKWARD",
+      "expected": "BACKWARD",
+      "match": true,
+      "asr_s": 1.3572987989999774,
+      "wall_s": 1.3580782679999857,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 2,
+      "threads": 2,
+      "text": "Left.",
+      "intent": "TURN_LEFT",
+      "expected": "TURN_LEFT",
+      "match": true,
+      "asr_s": 1.3076572790000682,
+      "wall_s": 1.308789815999944,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 2,
+      "threads": 4,
+      "text": "Left.",
+      "intent": "TURN_LEFT",
+      "expected": "TURN_LEFT",
+      "match": true,
+      "asr_s": 0.9555815889999622,
+      "wall_s": 0.9567375489999677,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 3,
+      "threads": 4,
+      "text": "Right.",
+      "intent": "TURN_RIGHT",
+      "expected": "TURN_RIGHT",
+      "match": true,
+      "asr_s": 0.9559538949999933,
+      "wall_s": 0.9570493630000101,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 3,
+      "threads": 2,
+      "text": "Right.",
+      "intent": "TURN_RIGHT",
+      "expected": "TURN_RIGHT",
+      "match": true,
+      "asr_s": 1.457188712000061,
+      "wall_s": 1.4585390940000025,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 4,
+      "threads": 2,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": null,
+      "match": false,
+      "asr_s": 1.6587022190000198,
+      "wall_s": 1.6613039210000125,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 4,
+      "threads": 4,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": null,
+      "match": false,
+      "asr_s": 1.406986890999974,
+      "wall_s": 1.4087163550000241,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 5,
+      "threads": 4,
+      "text": "[BLANK_AUDIO]",
+      "intent": null,
+      "expected": "STOP",
+      "match": false,
+      "asr_s": 1.4062038409999786,
+      "wall_s": 1.4081939960000227,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 5,
+      "threads": 2,
+      "text": "[BLANK_AUDIO]",
+      "intent": null,
+      "expected": "STOP",
+      "match": false,
+      "asr_s": 1.7096575729999586,
+      "wall_s": 1.7116666760000498,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 6,
+      "threads": 2,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.6065220670000144,
+      "wall_s": 1.6075072910000472,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 6,
+      "threads": 4,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.305837376999989,
+      "wall_s": 1.307268227999998,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 7,
+      "threads": 4,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.155955042999949,
+      "wall_s": 1.1576298070000348,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 0,
+      "clip": 7,
+      "threads": 2,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.607256723999967,
+      "wall_s": 1.608938342999977,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 1,
+      "clip": 0,
+      "threads": 4,
+      "text": "forward.",
+      "intent": "FORWARD",
+      "expected": "FORWARD",
+      "match": true,
+      "asr_s": 1.1054958779999424,
+      "wall_s": 1.1075435080000489,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 1,
+      "clip": 0,
+      "threads": 2,
+      "text": "forward.",
+      "intent": "FORWARD",
+      "expected": "FORWARD",
+      "match": true,
+      "asr_s": 1.6073508810000021,
+      "wall_s": 1.6097554020000189,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 1,
+      "clip": 6,
+      "threads": 4,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.4565852359999099,
+      "wall_s": 1.4578335940000215,
+      "under_runtime_ASR_limit": true
+    },
+    {
+      "repeat": 1,
+      "clip": 6,
+      "threads": 2,
+      "text": "Stop.",
+      "intent": "STOP",
+      "expected": "STOP",
+      "match": true,
+      "asr_s": 1.6565928719999192,
+      "wall_s": 1.6574895359999573,
+      "under_runtime_ASR_limit": true
+    }
+  ],
+  "summary": {
+    "2": {
+      "count": 10,
+      "median_s": 1.6068893954999908,
+      "min_s": 1.3068107689999806,
+      "max_s": 1.7096575729999586,
+      "over_runtime_limit": 0,
+      "matches": 8
+    },
+    "4": {
+      "count": 10,
+      "median_s": 1.1307254604999457,
+      "min_s": 0.9050355519999584,
+      "max_s": 1.4565852359999099,
+      "over_runtime_limit": 0,
+      "matches": 8
+    }
+  }
+}

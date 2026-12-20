@@ -1,3 +1,10 @@
+**20December update:** current standalone candidate uses four threads, selected
+by retained-PCM comparison (median1.131s vs1.607s with two). ASR2s/audio freshness2s,
+VAD/decoder/confirmation/STOP/authority remain unchanged. Run
+`bash tools/voice/scripts/run_device_mic.sh` from active develop. Original V3 and
+two-thread results/examples below remain historical; new live/powered acceptance
+is pending. [Review/procedure](../../../docs/testing/M10_VOICE_LATENCY_CORRECTION_VI.md).
+
 **16December PC offline development closed:** actual microphone alias validation
 successful; exit2 followed operator Ctrl+C with no fatal worker failure. Current
 runtime and aliases are frozen for local demo-voice-pc-offline-v1. No further

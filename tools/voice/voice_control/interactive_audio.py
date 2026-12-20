@@ -396,7 +396,7 @@ def asr_worker(signals, clips, results, executable, model, threads, timeout):
 
 
 class Workers:
-    def __init__(self, executable, model, device='default', threads=2, timeout=2., threshold=.008, endpoint=.20, clip_cap=2.):
+    def __init__(self, executable, model, device='default', threads=4, timeout=2., threshold=.008, endpoint=.20, clip_cap=2.):
         # Validate dependencies/limits without accessing a microphone here.
         Whisper(executable, model, threads, timeout)
         if not .25 <= timeout <= 5:
