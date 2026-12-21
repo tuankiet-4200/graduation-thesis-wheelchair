@@ -77,6 +77,7 @@ class Interactive:
         self.seen_stop = self.signals.stop_serial.value
         self.last_sequence = 0
         self.paused = self.blocked = self.failed = False
+        self.mode_wait = False
         self.keyboard_stop_only = keyboard_stop_only
         self.seen_timeout=0;self.asr_recoveries=0
         self.last_live_at=0.;self.last_live_key=None
@@ -131,6 +132,7 @@ class Interactive:
         elif getattr(getattr(self.signals,'awaiting_quiet',None),'value',0):state='WAITING_QUIET'
         elif self.session.pending is not None:state='PENDING'
         elif self.client is not None and self.client.active:state='ACTIVE'
+        elif self.mode_wait:state='MODE_WAIT'
         elif recording:state='RECORDING'
         elif asr:state='RECOGNIZING'
         else:state='LISTENING'
@@ -166,13 +168,26 @@ class Interactive:
             try:
                 self.client.open()  # ARM is nonmoving; never prefetch/reopen on its own.
                 self.guard()        # STOP during ARM prevents START.
+                if self.mode_wait:
+                    # DeviceSession.open verified actual stationary central
+                    # VOICE authorization, not a cached mode or local IDLE bit.
+                    self.mode_wait = False
+                    self.report(dict(event='MODE_READY', response=self.client.last_response,
+                                     instruction='Fresh manual confirmation authorized; no old command replay'))
                 reply = self.client.start(command)
                 self.guard()        # STOP during START wait: no KEEP, restrictive STOP.
             except BaseException:
-                self.client.best_effort_stop()
+                if not self.hand_mode_refusal():
+                    self.client.best_effort_stop()
                 raise
         self.events.append(reply)
         self.events[:] = self.events[-128:]
+
+    def hand_mode_refusal(self):
+        return (not self.offline and not self.paused and not self.blocked and not self.failed and
+                not self.timeout_pending() and self.healthy() and
+                self.signals.stop_serial.value == self.seen_stop and self.client is not None and
+                getattr(self.client, 'rejected_hand_arm', lambda: False)())
 
     def retire(self, reason):
         if self.client is not None:
@@ -205,10 +220,12 @@ class Interactive:
         confirmed = self.client is not None and self.client.state == 'STOPPED'
         if not (confirmed or self.offline):
             self.blocked = True
+            self.mode_wait = False
             if self.client is not None:
                 self.client.best_effort_stop()
         self.report(dict(event='STOP', reason=reason, confirmed=confirmed,local_confirmed=self.offline,offline=self.offline,kind='MOCK_ONLY' if self.offline else 'B_LITE_DEVICE',
                          blocked=self.blocked,paused=self.paused,failed=self.failed,
+                         mode_wait=self.mode_wait,
                          central_mode=(self.client.last_response or {}).get('mode') if confirmed else None,
                          central_state=(self.client.last_response or {}).get('state') if confirmed else None,
                          error=self.session.error, instruction='No new movement without fresh speech/confirmation'))
@@ -219,6 +236,7 @@ class Interactive:
         if self.failed:
             return
         self.failed = self.blocked = True
+        self.mode_wait = False
         self.signals.enabled.clear()
         if self.client is not None:
             self.client.best_effort_stop()  # Cease renewal first, no ACK wait on failure.
@@ -257,11 +275,13 @@ class Interactive:
                     state = self.client.state
                     if state not in ('STOPPED', 'COMPLETED', 'LIMIT', 'CLOSED'):
                         self.blocked = True
+                        self.mode_wait = False
                     self.report(dict(event='TERMINAL', state=state, response=self.client.last_response,
                         instruction='Fresh speech+confirmation; /resume only after safe review for revoke/fault/uncertainty; no board fault cleared'))
                     self.retire(state)
             except TransportError as exc:
                 self.blocked = True
+                self.mode_wait = False
                 self.client.best_effort_stop()
                 self.report(dict(event='UNCERTAIN', reason=str(exc)))
                 self.retire(str(exc))
@@ -342,7 +362,8 @@ class Interactive:
             self.boundary()
             self.signals.voice_since.value = self.clock()
             self.signals.enabled.set()
-            self.report(dict(event='LISTENING', instruction='VOICE mode required; fresh speech+confirmation; no board fault cleared'))
+            self.report(dict(event='MODE_WAIT' if self.mode_wait else 'LISTENING',
+                instruction='VOICE mode required; fresh speech+confirmation; no board fault cleared'))
         elif line.startswith('/confirm '):
             expected = f'/confirm {self.session.pending_id}'
             if (line != expected or self.session.pending is None or received < self.pending_since or
@@ -351,12 +372,26 @@ class Interactive:
                 return
             self.session.confirm(self.session.pending_id)
             self.boundary()  # Discard audio captured while ARM/START was pending.
+            if self.hand_mode_refusal():
+                self.mode_wait = True
+                self.session.cancel('MODE_WAIT')
+                self.report(dict(event='CONFIRM_RESULT', offline=False, state='MODE_WAIT',
+                    error=self.session.error, response=self.client.last_response, mode_wait=True))
+                self.session.error = ''
+                self.retire('HAND-mode ARM refusal; no START sent, no authority acquired')
+                self.report(dict(event='MODE_WAIT', instruction='Switch stationary to VOICE; new speech and manual confirmation, no /resume needed'))
+                return
             self.report(dict(event='CONFIRM_RESULT', offline=self.offline,state=self.session.state, error=self.session.error,
                 response=None if self.client is None else self.client.last_response))
             if self.offline:
                 self.session.cancel();self.signals.voice_since.value=self.clock()
             elif self.client is None or not self.client.active:
+                if self.client is not None and getattr(self.client, 'rejected_hand_arm', lambda: False)():
+                    # Owner STOP/health could change after the initial refusal
+                    # classification. Preserve restrictive handling of that race.
+                    self.client.best_effort_stop()
                 self.blocked = True
+                self.mode_wait = False
                 self.retire('START not confirmed; no replay')
             elif self.keyboard_stop_only:
                 self.signals.enabled.clear()

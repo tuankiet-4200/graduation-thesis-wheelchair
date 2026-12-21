@@ -21,6 +21,8 @@ def message(e):
     if kind=='CONFIRM_RESULT':
         if e.get('offline'):return 'CONFIRMED LOCAL ONLY — no UDP / no motor. Listening.'
         r=e.get('response') or {}
+        if e.get('mode_wait'):
+            return 'MODE_WAIT — HAND selected; ARM refused, no START. Switch stationary to VOICE; say a NEW command and confirm its NEW ID. No /resume needed.'
         if r.get('reason')=='WRONG_MODE' and r.get('request')==1:
             return 'BLOCKED — ARM refused: HAND selected; no START sent. Stationary VOICE ACK required, then /resume and fresh speech/confirmation.'
         return ('ACTIVE — STM32 ACCEPTED. Say Stop or /stop.' if r.get('authority')=='ACCEPTED' and r.get('state')=='ACTIVE' else 'BLOCKED — START not confirmed; review before resuming.')
@@ -32,6 +34,7 @@ def message(e):
         if e.get('failed'):return prefix+' BLOCKED — worker/application failed; keep VM OFF.'
         if e.get('blocked'):return prefix+' BLOCKED remains — review with VM OFF; /resume only after safe VOICE readiness.'
         if e.get('paused'):return prefix+' PAUSED — switch only while stationary; /resume after actual VOICE ACK.'
+        if e.get('mode_wait'):return prefix+' MODE_WAIT — new speech +confirmation checks actual VOICE authority; no automatic restart.'
         if e.get('central_mode') and e.get('central_state')=='IDLE':return prefix+' Listening.'
         return 'STOPPED — LOCAL ONLY; no hardware claim. Listening.' if e.get('offline') else 'STOP confirmed — Listening.'
     if kind=='ASR_RECOVERED':return 'Recognition timed out; pending cleared. Pause briefly, then say a fresh command.'
@@ -39,6 +42,8 @@ def message(e):
     if kind=='CONFIRMATION_EXPIRED':return 'Confirmation expired — Listening.'
     if kind=='CONFIRMATION_REJECTED':return 'Confirmation rejected — use the current ID only.'
     if kind=='LISTENING':return 'VOICE READY — Listening.'
+    if kind=='MODE_WAIT':return 'MODE_WAIT — no VOICE authority. Choose VOICE while stationary; new speech +manual confirmation, no /resume. No command replay.'
+    if kind=='MODE_READY':return 'VOICE authority verified by STM32 — stationary ARM passed for this freshly confirmed command.'
     if kind=='PAUSED':return 'PAUSED — no movement; /resume needs fresh speech.'
     if kind in ('FAIL_CLOSED','UNCERTAIN'):return 'BLOCKED — '+e.get('reason','failure')+'; CUT VM, no automatic restart.'
     if kind=='TERMINAL':return e['state']+' — '+('Listening.' if e['state'] in ('STOPPED','COMPLETED','LIMIT','CLOSED') else 'BLOCKED; CUT VM and review.')
@@ -85,15 +90,17 @@ class Console:
         with self.live_lock:
             if kind=='READY':self.live='LISTENING';self.live_dirty=True
             if kind=='PENDING_CONFIRMATION':self.pending_prompt=e['prompt']+' or /cancel'
-            elif kind in ('STOP','PENDING_CANCELLED','CONFIRMATION_EXPIRED','CONFIRM_RESULT','FAIL_CLOSED','UNCERTAIN','ASR_RECOVERED','PAUSED','TERMINAL'):
+            elif kind in ('STOP','PENDING_CANCELLED','CONFIRMATION_EXPIRED','CONFIRM_RESULT','FAIL_CLOSED','UNCERTAIN','ASR_RECOVERED','PAUSED','TERMINAL','MODE_WAIT','MODE_READY'):
                 self.pending_prompt=None
-                if kind=='STOP':self.live=('BLOCKED' if e.get('blocked') or e.get('failed') or not (e.get('offline') or e.get('confirmed')) else 'PAUSED' if e.get('paused') else 'STOPPED')
+                if kind=='STOP':self.live=('BLOCKED' if e.get('blocked') or e.get('failed') or not (e.get('offline') or e.get('confirmed')) else 'PAUSED' if e.get('paused') else 'MODE_WAIT' if e.get('mode_wait') else 'STOPPED')
                 elif kind in ('FAIL_CLOSED','UNCERTAIN'):self.live='BLOCKED'
                 elif kind=='PAUSED':self.live='PAUSED'
                 elif kind=='ASR_RECOVERED':self.live='RECOVERING — pause briefly'
+                elif kind=='MODE_WAIT':self.live='MODE_WAIT'
+                elif kind=='MODE_READY':self.live='AUTHORIZED — awaiting confirmed START result'
                 elif kind=='CONFIRM_RESULT':
                     response=e.get('response') or {}
-                    self.live='LISTENING' if e.get('offline') else 'ACTIVE' if response.get('authority')=='ACCEPTED' and response.get('state')=='ACTIVE' else 'BLOCKED'
+                    self.live='LISTENING' if e.get('offline') else 'MODE_WAIT' if e.get('mode_wait') else 'ACTIVE' if response.get('authority')=='ACCEPTED' and response.get('state')=='ACTIVE' else 'BLOCKED'
                 elif kind=='TERMINAL':self.live=e['state'] if e['state'] in ('STOPPED','COMPLETED','LIMIT','CLOSED') else 'BLOCKED'
                 else:self.live='LISTENING'
                 self.toast=None;self.live_dirty=True
