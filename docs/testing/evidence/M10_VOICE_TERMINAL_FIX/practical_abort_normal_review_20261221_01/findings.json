@@ -1,0 +1,150 @@
+{
+  "classification": "PRE-MIC IDLE_STOP TIMEOUT; NO ACTIVE TEST",
+  "raw_hashes_verified": 90,
+  "original_inventory_SHA256": "1da47ef2453e837cf2b8dfa8ec221361045dd821f43ad614035610b84ba86cea",
+  "pcap_meta": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 672,
+    "complete_record_bytes": 672,
+    "pending_bytes": 0,
+    "packet_count": 3
+  },
+  "packets": [
+    {
+      "direction": "PC_TO_DEVICE",
+      "src": "192.168.4.2",
+      "src_port": 41432,
+      "dst": "192.168.4.1",
+      "dst_port": 8765,
+      "udp_length": 103,
+      "payload_hex": "7b2272657175657374223a312c2273657373696f6e223a226435336666376135323639633436656561616536623963616530396535363936222c22736f75726365223a22564f494345222c2274797065223a2253544f50222c2276223a327d",
+      "payload_text": "{\"request\":1,\"session\":\"d53ff7a5269c46eeaae6b9cae09e5696\",\"source\":\"VOICE\",\"type\":\"STOP\",\"v\":2}",
+      "json": {
+        "request": 1,
+        "session": "d53ff7a5269c46eeaae6b9cae09e5696",
+        "source": "VOICE",
+        "type": "STOP",
+        "v": 2
+      },
+      "checksum_note": "Checksum not used as admission proof; host offload can affect captured checksum fields",
+      "index": 0,
+      "file_offset": 24,
+      "timestamp_ns": 1797799923380502000,
+      "captured_length": 137,
+      "original_length": 137
+    },
+    {
+      "direction": "PC_TO_DEVICE",
+      "src": "192.168.4.2",
+      "src_port": 41432,
+      "dst": "192.168.4.1",
+      "dst_port": 8765,
+      "udp_length": 104,
+      "payload_hex": "7b2272657175657374223a322c2273657373696f6e223a226435336666376135323639633436656561616536623963616530396535363936222c22736f75726365223a22564f494345222c2274797065223a22434c4f5345222c2276223a327d",
+      "payload_text": "{\"request\":2,\"session\":\"d53ff7a5269c46eeaae6b9cae09e5696\",\"source\":\"VOICE\",\"type\":\"CLOSE\",\"v\":2}",
+      "json": {
+        "request": 2,
+        "session": "d53ff7a5269c46eeaae6b9cae09e5696",
+        "source": "VOICE",
+        "type": "CLOSE",
+        "v": 2
+      },
+      "checksum_note": "Checksum not used as admission proof; host offload can affect captured checksum fields",
+      "index": 1,
+      "file_offset": 177,
+      "timestamp_ns": 1797799923531040000,
+      "captured_length": 138,
+      "original_length": 138
+    },
+    {
+      "direction": "DEVICE_TO_PC",
+      "src": "192.168.4.1",
+      "src_port": 8765,
+      "dst": "192.168.4.2",
+      "dst_port": 41432,
+      "udp_length": 291,
+      "payload_hex": "7b2276223a322c226b696e64223a22425f4c4954455f444556494345222c22627269646765223a225245434549564544222c2273657373696f6e223a226435336666376135323639633436656561616536623963616530396535363936222c2272657175657374223a312c22736f75726365223a22564f494345222c22737461747573223a2241434b222c22617574686f72697479223a2253544f50504544222c22726561736f6e223a224f4b222c226d6f6465223a22564f494345222c227374617465223a2249444c45222c22616374697665223a302c22746f6b656e223a22222c2265706f6368223a2231363065643035306264616631393262222c22656c6170736564223a302c227265706f7274223a393730353133327d",
+      "payload_text": "{\"v\":2,\"kind\":\"B_LITE_DEVICE\",\"bridge\":\"RECEIVED\",\"session\":\"d53ff7a5269c46eeaae6b9cae09e5696\",\"request\":1,\"source\":\"VOICE\",\"status\":\"ACK\",\"authority\":\"STOPPED\",\"reason\":\"OK\",\"mode\":\"VOICE\",\"state\":\"IDLE\",\"active\":0,\"token\":\"\",\"epoch\":\"160ed050bdaf192b\",\"elapsed\":0,\"report\":9705132}",
+      "json": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "d53ff7a5269c46eeaae6b9cae09e5696",
+        "request": 1,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "STOPPED",
+        "reason": "OK",
+        "mode": "VOICE",
+        "state": "IDLE",
+        "active": 0,
+        "token": "",
+        "epoch": "160ed050bdaf192b",
+        "elapsed": 0,
+        "report": 9705132
+      },
+      "checksum_note": "Checksum not used as admission proof; host offload can affect captured checksum fields",
+      "index": 2,
+      "file_offset": 331,
+      "timestamp_ns": 1797799923537774000,
+      "captured_length": 325,
+      "original_length": 325
+    }
+  ],
+  "STOP_pcap_RTT_ms": 157.272,
+  "deadline_ms": 150,
+  "ACK_late_by_ms": 7.271999999999991,
+  "CLOSE_after_STOP_ms": 150.538,
+  "reply_valid": true,
+  "UDP_trace": {
+    "utc": "2026-12-20T20:52:03.530772+00:00",
+    "reply": null,
+    "error": "TransportError: UNCERTAIN: timed out",
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-20T20:52:03.380361+00:00",
+        "send_monotonic_s": 28316.859179827,
+        "receive_monotonic_s": null,
+        "rtt_ms": null,
+        "authority": null,
+        "central_beacon_ms": null
+      }
+    ]
+  },
+  "central_after_mode_to_end_delta": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 1,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "central_diagnostic_delta": {
+    "status_done": 63,
+    "result_done": 1,
+    "hal_error": 0
+  },
+  "mode": 4,
+  "output_off": true,
+  "source_changes_at_resume": [],
+  "staged_at_resume": [],
+  "mic_events_exist": false,
+  "cause": "Host deadline correctly rejected a late valid idle STOP ACK; delay location unknown",
+  "console_causality": "Boot/reassociation occurred, but ping succeeded16.284ms before STOP; no proof it caused157.272ms UDP round trip",
+  "firmware_regression_proven": false,
+  "original_ABOUT": "ABORT preserved unchanged"
+}

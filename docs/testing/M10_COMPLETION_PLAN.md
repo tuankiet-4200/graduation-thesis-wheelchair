@@ -1,3 +1,77 @@
+**21December — MODE_WAIT hardware FUNCTIONAL PASS; VOICE demo scope closed; HAND HOLD RELEASED.**
+[Evidence closeout](M10_VOICE_MODE_WAIT_CLOSEOUT_VI.md), [HAND implementation dependencies](M10_HAND_IMPROVEMENTS_IMPLEMENTATION_PLAN_VI.md).
+dR885P:9 authorized STARTs,5STOPPED/3COMPLETED/1RUN_LIMIT;3 intentional HAND ARM-only
+refusals/no START,2fresh speech+manualconfirm→actual VOICE stationary ARM grants
+(confirm6/11) without /resume.479validfeedback/0reject, no UNCERTAIN/worker failure;
+5active Stop audio associations, shutdown separate, exit0. Not a pcap/SWD scope:
+complete max STATUS interarrival, exact PWM duration/ground-angle not measured.
+DkOXRZ preserved exit1: valid STOPPED/HAND/IDLE ACK45.024ms, only expectedVOICE
+predicate false; network/powersave PASS. No microphone/ARM/START. No startup software
+bug proven, do not conflate mode mismatch with timeout or all historical startup issues.
+Raw10files archived/fullrestore PASS; previous12raw including OaBNA3 real ACTIVE
+feedback failure unchanged. Source candidate still matches62softwarePASS identity;
+firmware/deadlines/ASR unchanged. No hardware/build/flash/reset/readback by Codex.
+Accept functional VOICE for controlled riderless thesis demo per operator decision;
+intermittent ACTIVE feedback silence and other startup limitations stay explicitly
+OPEN. No additional VOICE campaign required to release HAND improvement HOLD.
+Next approved work: manual2click+thirdhold3s/NVS, fourclick stationary toggle,
+Backward13° (Neutral12unchanged), continuousHAND F/B with liveauthority/protection.
+Review dependencies first; preparation now, no Hand/STM implementation/deployment in
+this closeout. Historical pending/HOLD/ABORT statements below retain original scope.
+
+**21December — approved MODE_WAIT PC-only implementation, SOFTWARE PASS; operator UX pending.**
+[Implementation, short normal-app procedure and next HAND phases](M10_VOICE_MODE_WAIT_VI.md).
+Only explicit first ARM WRONG_MODE/HAND/IDLE refusal with no grant/START and healthy
+unblocked owner becomes MODE_WAIT. Old pending/context retired; no background
+STOP/CLOSE/polling/ARM. New speech +manual confirmation must obtain actual central
+VOICE authorization through unchanged stationary gate before START. Real UNCERTAIN,
+feedback silence, faults and ambiguous START remain BLOCKED; no replay/restart.
+60 focused methods PASS (13new/33interactive/6protocol/4retained/4cached native);
+existing wrapper2methods/6mock cases PASS. No firmware/runtime deadline/ASR changes,
+no hardware execution. W4g3kf10-movement results and OaBNA3 ACTIVE failure unchanged;
+12raw hashes +archive pair reverified. No new hardware UX PASS claimed.
+Latest project decision supersedes older indefinite HAND-HOLD advice below: after
+short MODE_WAIT hardware UX verification/review +local checkpoint, accept scoped
+controlled riderless VOICE demo and release HAND Phases2–5 implementation HOLD.
+Intermittent active feedback silence remains an unresolved reliability limitation;
+it does not indefinitely block further development. No HAND implementation/build/
+flash now. No push. Historical records below retain their original scope/status.
+
+**21December — normal VOICE10-movement functional PASS; intentional no-START mode rejection distinguished.**
+[Evidence/limits and comparison](M10_VOICE_NORMAL_TEN_CLOSEOUT_VI.md), [PC-only UX proposal, not implemented](M10_VOICE_MODE_MISMATCH_UX_PROPOSAL_VI.md).
+W4g3kf:10START ACCEPTED (F5/B2/L2/R1),6STOPPED/3COMPLETED/1RUN_LIMIT;570feedback
+accepted/0reject, no active UNCERTAIN/ASR timeout/worker exception.6Stop transcripts
+associated with active stopping (5complete post-START clips;1capped clip straddles
+START), no raw keyboard-origin capture. App exit2 preserved after intentional
+confirm11: ARMrequest1 WRONG_MODE/HAND, no START. Not an active feedback failure.
+Normal logs have no pcap/SWD/individual MODEACKs: operator stationary switching/HAND
+motion accepted as observation;10VOICEacceptances +final actualHAND/IDLE STOP provide
+partial protocol corroboration, no invented switch-back timestamp/ACK.
+OaBNA3 prior actual ACTIVE UNCERTAIN remains failure:gap150.024ms,28accepted/0reject.
+One10-command success does not resolve intermittent reliability. Controlled thesis
+functional demo supported with supervision/cutoff/limits; no general safety or
+statistical reliability claim. Both raw sessions12files archived/fullrestoreSHA PASS,
+originals retained.3offline classifier characterization tests PASS; runtime/firmware/
+deadlines unchanged. Proposal MODE_WAIT +fresh speech/manualconfirm/central stationary
+ARM check; no background STOP polling or auto-clear of genuine BLOCKED. HAND
+improvements HOLD pending VOICE decision. No new launcher/hardware/commit/push.
+
+**21December — practical launcher ABORT reviewed; switch to ordinary VOICE operation, no new campaign.**
+[Exact late STOP ACK and minimal normal-operation procedure](M10_VOICE_NORMAL_OPERATION_VI.md).
+Resume found tracked/index clean at a6c3b317; no interrupted source edits.90raw hashes
+verified; ABORT unchanged. Idle STOP request1 timedout150ms; pcap captured actual
+matching STOPPED/VOICE/IDLE ACK at157.272ms (7.272ms late), after restrictive CLOSE.
+No mic/newSTART/VM power. Post-console network+ping16.284ms had passed; reset/recovery
+causality NOT established. After-mode UART/parser/soft/resync/hard unchanged; no new
+firmware regression proven and ACTIVE terminal correction not exercised.
+Use existing run_device_mic.sh with minimal network+powersave+single idleSTOP wrapper;
+no serial/SWD/trace/pcap/state machine/firmware edit/reset/build/flash/readback. VMoff
+until actual VOICE/STOPPED/IDLE and micREADY; operator-led F/B/Left/Right thenoptional
+F/B, each manual confirm, immediatecutoff on abnormalities; mode switching separately.
+2focused tests/6mock cases+bash syntax PASS; no hardware actions. Keep scoped prior
+Forward/spokenSTOP PASS and checkpoints49a12ef8/a5df6edc/a6c3b317; stabilityOPEN,
+HAND improvementsHOLD. Historicalraw/evidence preserved; no commit/push.
+
 **21December — practical VOICE/HAND/VOICE sequence prepared; no new hardware execution.**
 [One-command operator instructions](M10_VOICE_PRACTICAL_STABILITY_VI.md).
 Local checkpoint: source `49a12ef860bd7dcc4eaaad54a70e3b8167314f92`, evidence/docs

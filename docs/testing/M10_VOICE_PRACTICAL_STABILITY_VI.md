@@ -1,3 +1,6 @@
+**SUPERSEDED / actual session ABORT before microphone/VM, preserved. Do not rerun the fixed campaign.**
+[Current normal-operation procedure and review](M10_VOICE_NORMAL_OPERATION_VI.md).
+
 # Một lượt thực dụng VOICE → HAND → VOICE, bánh nâng
 
 Dùng firmware đang deployed: Bridge816864/2a6da194…dec22c, STMdiagnostic39084/

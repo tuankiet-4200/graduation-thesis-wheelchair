@@ -1,0 +1,1051 @@
+{
+  "classification": "10 MOVEMENTS FUNCTIONAL PASS; FINAL INTENTIONAL NO-START MODE REJECTION; INTERMITTENT RELIABILITY OPEN",
+  "successful": {
+    "session": "voice_normal_W4g3kf",
+    "files": {
+      "readiness_network.json": {
+        "bytes": 2022,
+        "sha256": "7aed402dfc196ce8f9cfd9f673bc8c0890ee6729a57646f020127f8a111ebeba"
+      },
+      "voice_events.jsonl": {
+        "bytes": 243251,
+        "sha256": "4aa87202b62be1914d297c1441663643875340cd73bd2687b0c0b0c6d0085ec6"
+      },
+      "network_preflight.json": {
+        "bytes": 2022,
+        "sha256": "bdc4682d3c79bc708fb3e513d440db052ac9f83057b54103c83d771bfb36b3b9"
+      },
+      "exit.json": {
+        "bytes": 18,
+        "sha256": "576ad31091215c912b9b1973ddfa70def98a30c3e73bbae13bc9fb3abc3493da"
+      },
+      "readiness_stop.json": {
+        "bytes": 830,
+        "sha256": "65dd6f97ba30fd00e3e3fd9ad4c7c2cafc83e257e5db0dda751a0d3c047b7d2d"
+      },
+      "network_setup.log": {
+        "bytes": 720,
+        "sha256": "08a4c20541f6863afd703f2c976619e5c4c8c7475db959810187650cfd582383"
+      }
+    },
+    "exit": {
+      "actual_exit": 2
+    },
+    "events": {
+      "STARTUP": 1,
+      "AUDIO_STARTUP": 1,
+      "READY": 1,
+      "LIVE_STATUS": 85,
+      "TRANSCRIPT": 23,
+      "PENDING_CONFIRMATION": 11,
+      "CONFIRM_RESULT": 11,
+      "STOP": 7,
+      "TRANSPORT_END": 12,
+      "DISCARDED_STALE_AUDIO": 7,
+      "TERMINAL": 4,
+      "INCOMPLETE_UTTERANCE": 5,
+      "REJECTED_TRANSCRIPT": 3,
+      "WORKER_DIAGNOSTICS": 1
+    },
+    "movement_and_rejection": [
+      {
+        "confirmation": 1,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3e2dbf3200504276bcb96ff14d07bc4a",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7a",
+          "epoch": "b2b154ade584bbb4",
+          "elapsed": 32,
+          "report": 1712915
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "3e2dbf3200504276bcb96ff14d07bc4a",
+          "request": 38,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbb5",
+          "elapsed": 0,
+          "report": 1714846
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 35,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 48,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 96.62272349510204,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1832.046377313,
+          "last_accepted_monotonic_s": 1832.046317039,
+          "gap_ms": 0.06027399990671256,
+          "last_report": 1714798,
+          "last_server_elapsed_ms": 1897
+        },
+        "START_RTT_ms": 43.80543800016312,
+        "START_send_monotonic_s": 1830.15775227,
+        "terminal_report_delta_ms": 1931,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 123.98918399981085,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 40.00278500006971,
+        "START_to_STOP_send_ms": 1893.8766510000278,
+        "speech_STOP_association": [
+          {
+            "text": "Stop.",
+            "audio_started": 1830.482084044,
+            "audio_ended": 1831.1020840439999,
+            "ASR_completed": 1832.050933766,
+            "complete": true,
+            "end_reason": "endpoint",
+            "full_clip_after_START_send": true
+          }
+        ]
+      },
+      {
+        "confirmation": 2,
+        "intent": "BACKWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "61502e99144e4f66b5b18f6c4c7bba1d",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7b",
+          "epoch": "b2b154ade584bbb5",
+          "elapsed": 26,
+          "report": 1722654
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "61502e99144e4f66b5b18f6c4c7bba1d",
+          "request": 37,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbb6",
+          "elapsed": 0,
+          "report": 1724514
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 34,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 47,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 63.618144425618084,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1841.648445211,
+          "last_accepted_monotonic_s": 1841.648384684,
+          "gap_ms": 0.06052700018699397,
+          "last_report": 1724478,
+          "last_server_elapsed_ms": 1833
+        },
+        "START_RTT_ms": 32.27221999986796,
+        "START_send_monotonic_s": 1839.816538792,
+        "terminal_report_delta_ms": 1860,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 102.33756899992841,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 26.7173320000893,
+        "START_to_STOP_send_ms": 1837.1733899998617,
+        "speech_STOP_association": [
+          {
+            "text": "Stop.",
+            "audio_started": 1840.1220840439998,
+            "audio_ended": 1840.722084044,
+            "ASR_completed": 1841.650208869,
+            "complete": true,
+            "end_reason": "endpoint",
+            "full_clip_after_START_send": true
+          }
+        ]
+      },
+      {
+        "confirmation": 3,
+        "intent": "TURN_LEFT",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "69fcc703750c42829537989483428aeb",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7c",
+          "epoch": "b2b154ade584bbb6",
+          "elapsed": 24,
+          "report": 1733705
+        },
+        "outcome": "COMPLETED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "69fcc703750c42829537989483428aeb",
+          "request": 33,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbb7",
+          "elapsed": 0,
+          "report": 1735453
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 32,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 43,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 117.49855476250559,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1852.540044175,
+          "last_accepted_monotonic_s": 1852.496800159,
+          "gap_ms": 43.24401600001693,
+          "last_report": 1735395,
+          "last_server_elapsed_ms": 1699
+        },
+        "START_RTT_ms": 22.544272999994064,
+        "START_send_monotonic_s": 1850.776484149,
+        "terminal_report_delta_ms": 1748,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 111.77899500012245,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap"
+      },
+      {
+        "confirmation": 4,
+        "intent": "TURN_RIGHT",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "04661140b34041c78bdf494d8d3ce989",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7d",
+          "epoch": "b2b154ade584bbb7",
+          "elapsed": 24,
+          "report": 1743855
+        },
+        "outcome": "COMPLETED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "04661140b34041c78bdf494d8d3ce989",
+          "request": 33,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbb8",
+          "elapsed": 0,
+          "report": 1745591
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 32,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 43,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 122.3752652872463,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1862.610042541,
+          "last_accepted_monotonic_s": 1862.550524598,
+          "gap_ms": 59.51794299994617,
+          "last_report": 1745552,
+          "last_server_elapsed_ms": 1706
+        },
+        "START_RTT_ms": 23.422656999855462,
+        "START_send_monotonic_s": 1860.837456678,
+        "terminal_report_delta_ms": 1736,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 113.64465800011203,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap"
+      },
+      {
+        "confirmation": 5,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b54e2c648c2c422b8aec38c643cf81b1",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7e",
+          "epoch": "b2b154ade584bbb8",
+          "elapsed": 23,
+          "report": 1763178
+        },
+        "outcome": "LIMIT",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b54e2c648c2c422b8aec38c643cf81b1",
+          "request": 76,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "LIMIT",
+          "reason": "RUN_LIMIT",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbb9",
+          "elapsed": 0,
+          "report": 1767195
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 74,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 100,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 107.20077945552475,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1884.012149225,
+          "last_accepted_monotonic_s": 1883.979754078,
+          "gap_ms": 32.395146999988356,
+          "last_report": 1767158,
+          "last_server_elapsed_ms": 3970
+        },
+        "START_RTT_ms": 19.323806999864246,
+        "START_send_monotonic_s": 1880.006179118,
+        "terminal_report_delta_ms": 4017,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 128.43296799997006,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap"
+      },
+      {
+        "confirmation": 6,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "ed8e7f34122c4555885b17df241a093b",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b7f",
+          "epoch": "b2b154ade584bbc0",
+          "elapsed": 21,
+          "report": 1801588
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "ed8e7f34122c4555885b17df241a093b",
+          "request": 58,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbc1",
+          "elapsed": 0,
+          "report": 1804593
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 55,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 74,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 92.53299395049908,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1921.059736401,
+          "last_accepted_monotonic_s": 1921.043332786,
+          "gap_ms": 16.403614999944693,
+          "last_report": 1804538,
+          "last_server_elapsed_ms": 2943
+        },
+        "START_RTT_ms": 23.786405000009836,
+        "START_send_monotonic_s": 1918.08970726,
+        "terminal_report_delta_ms": 3005,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 92.13140099996053,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 25.16731500008973,
+        "START_to_STOP_send_ms": 2975.4542569999103,
+        "speech_STOP_association": [
+          {
+            "text": "Stop.",
+            "audio_started": 1918.022084044,
+            "audio_ended": 1920.022084044,
+            "ASR_completed": 1921.061837375,
+            "complete": false,
+            "end_reason": "cap",
+            "full_clip_after_START_send": false
+          }
+        ]
+      },
+      {
+        "confirmation": 7,
+        "intent": "TURN_LEFT",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "a8f6669963164dc2b528ad9f9a4055ea",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b80",
+          "epoch": "b2b154ade584bbc1",
+          "elapsed": 23,
+          "report": 1823239
+        },
+        "outcome": "COMPLETED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "a8f6669963164dc2b528ad9f9a4055ea",
+          "request": 33,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "COMPLETED",
+          "reason": "TURN_COMPLETED",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbc2",
+          "elapsed": 0,
+          "report": 1824972
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 32,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 43,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 80.12649533657168,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1941.299335069,
+          "last_accepted_monotonic_s": 1941.234477881,
+          "gap_ms": 64.85718800013274,
+          "last_report": 1824911,
+          "last_server_elapsed_ms": 1680
+        },
+        "START_RTT_ms": 22.991394999962722,
+        "START_send_monotonic_s": 1939.556397307,
+        "terminal_report_delta_ms": 1733,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 116.98759299997619,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap"
+      },
+      {
+        "confirmation": 8,
+        "intent": "BACKWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "cc569b3684d442878401723f3192d9fa",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b81",
+          "epoch": "b2b154ade584bbc2",
+          "elapsed": 29,
+          "report": 1834289
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "cc569b3684d442878401723f3192d9fa",
+          "request": 40,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbc3",
+          "elapsed": 0,
+          "report": 1836297
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 37,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 50,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 112.84933509909933,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1952.496356482,
+          "last_accepted_monotonic_s": 1952.490788261,
+          "gap_ms": 5.5682209999758925,
+          "last_report": 1836262,
+          "last_server_elapsed_ms": 1984
+        },
+        "START_RTT_ms": 23.227209999959086,
+        "START_send_monotonic_s": 1950.513186917,
+        "terminal_report_delta_ms": 2008,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 129.36626200007595,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 23.321459999806393,
+        "START_to_STOP_send_ms": 1988.414154000111,
+        "speech_STOP_association": [
+          {
+            "text": "Stop.",
+            "audio_started": 1950.982084044,
+            "audio_ended": 1951.5820840439999,
+            "ASR_completed": 1952.499504482,
+            "complete": true,
+            "end_reason": "endpoint",
+            "full_clip_after_START_send": true
+          }
+        ]
+      },
+      {
+        "confirmation": 9,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "2866f4fc9b224ebbbe90851fe7656061",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b82",
+          "epoch": "b2b154ade584bbc9",
+          "elapsed": 48,
+          "report": 1863934
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "2866f4fc9b224ebbbe90851fe7656061",
+          "request": 46,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbca",
+          "elapsed": 0,
+          "report": 1866293
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 43,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 59,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 85.45427204967382,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1982.240848418,
+          "last_accepted_monotonic_s": 1982.224365617,
+          "gap_ms": 16.482800999938263,
+          "last_report": 1866243,
+          "last_server_elapsed_ms": 2336
+        },
+        "START_RTT_ms": 36.02973500005646,
+        "START_send_monotonic_s": 1979.910113594,
+        "terminal_report_delta_ms": 2359,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 86.34676400015451,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 32.24619599996004,
+        "START_to_STOP_send_ms": 2335.9476620000805,
+        "speech_STOP_association": [
+          {
+            "text": "Stop.",
+            "audio_started": 1980.762084044,
+            "audio_ended": 1981.242084044,
+            "ASR_completed": 1982.245847129,
+            "complete": true,
+            "end_reason": "endpoint",
+            "full_clip_after_START_send": true
+          }
+        ]
+      },
+      {
+        "confirmation": 10,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "e3079034924440259658e61ad1e44fc7",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b83",
+          "epoch": "b2b154ade584bbca",
+          "elapsed": 29,
+          "report": 1886903
+        },
+        "outcome": "STOPPED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "e3079034924440259658e61ad1e44fc7",
+          "request": 50,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "STOPPED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "b2b154ade584bbcb",
+          "elapsed": 0,
+          "report": 1889481
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 47,
+        "STOP_count": 1,
+        "feedback": {
+          "accepted": 63,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 82.75600255433346,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 2005.232828411,
+          "last_accepted_monotonic_s": 2005.184512062,
+          "gap_ms": 48.31634899983328,
+          "last_report": 1889396,
+          "last_server_elapsed_ms": 2500
+        },
+        "START_RTT_ms": 43.18049499988774,
+        "START_send_monotonic_s": 2002.689871194,
+        "terminal_report_delta_ms": 2578,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 118.73341599994092,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap",
+        "STOP_RTT_ms": 29.763422999849354,
+        "START_to_STOP_send_ms": 2548.3760750000783,
+        "speech_STOP_association": [
+          {
+            "text": "stop.",
+            "audio_started": 2003.802084044,
+            "audio_ended": 2004.282084044,
+            "ASR_completed": 2005.235735502,
+            "complete": true,
+            "end_reason": "endpoint",
+            "full_clip_after_START_send": true
+          }
+        ]
+      },
+      {
+        "confirmation": 11,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "e0db7ed3a58b4dbf9f87d872c203e4c8",
+          "request": 1,
+          "source": "VOICE",
+          "status": "REJECT",
+          "authority": "REJECTED",
+          "reason": "WRONG_MODE",
+          "mode": "HAND",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "0000000000000000",
+          "elapsed": 0,
+          "report": 0
+        },
+        "outcome": "REJECTED",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "e0db7ed3a58b4dbf9f87d872c203e4c8",
+          "request": 1,
+          "source": "VOICE",
+          "status": "REJECT",
+          "authority": "REJECTED",
+          "reason": "WRONG_MODE",
+          "mode": "HAND",
+          "state": "IDLE",
+          "active": 0,
+          "token": "",
+          "epoch": "0000000000000000",
+          "elapsed": 0,
+          "report": 0
+        },
+        "ARM_count": 1,
+        "START_count": 0,
+        "KEEP_count": 0,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 0,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": null,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": null,
+          "last_accepted_monotonic_s": null,
+          "gap_ms": null,
+          "last_report": null,
+          "last_server_elapsed_ms": 0
+        },
+        "confirmed_no_START_HAND_rejection": true
+      }
+    ],
+    "worker": {
+      "first_exception": null,
+      "unhandled_timeout": null,
+      "asr_timeout_serial": 0,
+      "asr_resume_serial": 0,
+      "processes": [
+        {
+          "pid": 13805,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 13806,
+          "exitcode": 0,
+          "alive": false
+        }
+      ]
+    },
+    "full_mode_transition_instrumentation": false,
+    "physical_observations": "Operator confirms directions/STOP and stationary HAND<->VOICE/HAND motion; no raw central MODE_RESULT/encoders/targets/ground angle in this normal session"
+  },
+  "previous_failure": {
+    "session": "voice_normal_OaBNA3",
+    "files": {
+      "readiness_network.json": {
+        "bytes": 2026,
+        "sha256": "d29afb4b67fca5581dc8292e8b7a60625f7af61e9b6aa8763f49fc375ee991a4"
+      },
+      "voice_events.jsonl": {
+        "bytes": 30198,
+        "sha256": "fd2c1e0e214f639b2058b5a13fab000c21ee3d7145bef7efe85af15daa1c0c28"
+      },
+      "network_preflight.json": {
+        "bytes": 2026,
+        "sha256": "6ca194ff074d64928070218b6917d1bea0a43a47af5cd0fe6d3029bdb2c00dae"
+      },
+      "exit.json": {
+        "bytes": 18,
+        "sha256": "576ad31091215c912b9b1973ddfa70def98a30c3e73bbae13bc9fb3abc3493da"
+      },
+      "readiness_stop.json": {
+        "bytes": 829,
+        "sha256": "70ef4646293c502031de734a8f8aed211d3f22274b173d9683e35bea0c9a60e1"
+      },
+      "network_setup.log": {
+        "bytes": 559,
+        "sha256": "06115243eac64f18b49b2b8e5afc6d6b0258f6f13ddd4f190233ae3a20713625"
+      }
+    },
+    "exit": {
+      "actual_exit": 2
+    },
+    "events": {
+      "STARTUP": 1,
+      "AUDIO_STARTUP": 1,
+      "READY": 1,
+      "LIVE_STATUS": 8,
+      "TRANSCRIPT": 2,
+      "PENDING_CONFIRMATION": 1,
+      "CONFIRM_RESULT": 1,
+      "UNCERTAIN": 1,
+      "TRANSPORT_END": 3,
+      "STOP": 2,
+      "DISCARDED_STALE_AUDIO": 1,
+      "WORKER_DIAGNOSTICS": 1
+    },
+    "movement_and_rejection": [
+      {
+        "confirmation": 1,
+        "intent": "FORWARD",
+        "response": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b744b524fe804890827f25c0ebd6605f",
+          "request": 2,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "ACCEPTED",
+          "reason": "OK",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b79",
+          "epoch": "b2b154ade584bbb3",
+          "elapsed": 21,
+          "report": 1547378
+        },
+        "outcome": "UNCERTAIN",
+        "terminal": {
+          "v": 2,
+          "kind": "B_LITE_DEVICE",
+          "bridge": "RECEIVED",
+          "session": "b744b524fe804890827f25c0ebd6605f",
+          "request": 20,
+          "source": "VOICE",
+          "status": "ACK",
+          "authority": "CONTINUING",
+          "reason": "CENTRAL_STATUS",
+          "mode": "VOICE",
+          "state": "ACTIVE",
+          "active": 2,
+          "token": "12e85583eb463b7812e85583eb463b79",
+          "epoch": "b2b154ade584bbb3",
+          "elapsed": 1085,
+          "report": 1548452
+        },
+        "ARM_count": 1,
+        "START_count": 1,
+        "KEEP_count": 21,
+        "STOP_count": 0,
+        "feedback": {
+          "accepted": 28,
+          "wrong_session_or_source": 0,
+          "unknown_request": 0,
+          "context_mismatch": 0,
+          "age_expired": 0,
+          "nonadvancing_report": 0,
+          "elapsed_regressed": 0,
+          "max_accepted_age_ms": 150.7178892277352,
+          "last_rejected_age_ms": null
+        },
+        "feedback_clock": {
+          "last_check_monotonic_s": 1667.196537108,
+          "last_accepted_monotonic_s": 1667.046513193,
+          "gap_ms": 150.02391500001977,
+          "last_report": 1548452,
+          "last_server_elapsed_ms": 1085
+        },
+        "START_RTT_ms": 138.8281779998124,
+        "START_send_monotonic_s": 1665.958383499,
+        "terminal_report_delta_ms": 1074,
+        "terminal_report_note": "RESULT/STATUS report interval; not exact motor START/STOP duration",
+        "traced_first_reply_max_gap_ms": 193.92737100019986,
+        "gap_limit": "Not complete CENTRAL_STATUS cadence: repeated START-id feedback is not appended to first-reply trace; no pcap"
+      }
+    ],
+    "worker": {
+      "first_exception": null,
+      "unhandled_timeout": null,
+      "asr_timeout_serial": 0,
+      "asr_resume_serial": 0,
+      "processes": [
+        {
+          "pid": 13197,
+          "exitcode": 0,
+          "alive": false
+        },
+        {
+          "pid": 13198,
+          "exitcode": 0,
+          "alive": false
+        }
+      ]
+    },
+    "full_mode_transition_instrumentation": false,
+    "physical_observations": "Operator confirms directions/STOP and stationary HAND<->VOICE/HAND motion; no raw central MODE_RESULT/encoders/targets/ground angle in this normal session"
+  },
+  "successful_feedback_accepted": 570,
+  "caveats": [
+    "Normal logs have no pcap/SWD or keyboard-origin log: speech association strong, cannot exclude simultaneous keyboard STOP",
+    "One capped STOP clip straddles START send; five full clips wholly after START send",
+    "Final rejection modeHAND/epoch0/report0 is Bridge-local; not a fresh central stationary ACK",
+    "Final shutdown STOP actually reports HAND/IDLE with nonzero epoch; operator return-to-VOICE timing not independently instrumented",
+    "Pronunciation as cause of missed speech is operator attribution, not proven audio analysis",
+    "No automatic recovery prototype is implemented in runtime"
+  ]
+}
