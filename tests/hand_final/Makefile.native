@@ -1,0 +1,11 @@
+include ../icr_lite/Makefile
+O?=build
+FLAGS += $(EXTRA_SAN)
+HM=$(COMMON)/icr/hand_mode.c $(COMMON)/icr/hand_rf.c $(COMMON)/input/triple_click.c
+TRIPLE=-DHAND_MODE_TRIPLE_CLICK=1 -DHAND_RF_TWO_STAGE=1 $(HAND_V2_FLAGS)
+$(O)/app: ../triple_click/test_hand_gesture_loop.c $(HM) $(V_APP)/hand_mode_bridge.c $(CORE) $(V_SRC) | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	mkdir -p $(O)
+	$(CC) $(FLAGS) $(TRIPLE) -DCONFIG_HAND_MANUAL_CALIBRATION=1 $(APP_INC) -I$(V_APP) -I$(V_JSON) $^ -o $@
+$(O)/continuous: test_continuous.c $(CORE) $(MOTION)
+	mkdir -p $(O)
+	$(CC) $(FLAGS) $(HAND_V2_FLAGS) -DB2_HAND_CONTINUOUS=1 -DSTM32_ICR_MOTION=1 $(M_INC) $^ -lm -o $@

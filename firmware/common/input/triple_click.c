@@ -11,7 +11,8 @@ bool tc_init(tc_t *t,const tc_config_t *c)
     t->config=*c;t->configured=true;return true;
 }
 static void cancel(tc_t *t)
-{t->clicks=0;t->pending_release=false;mb_reset(&t->button);}
+{t->clicks=0;t->pending_release=false;mb_reset(&t->button);
+ if(t->manual_reserved)t->cooldown=true;}
 static void diag(tc_t *t,tc_edge_t edge,tc_reason_t reason,uint32_t now,
                  uint32_t press,uint32_t gap,uint32_t total,uint8_t clicks)
 {
@@ -40,16 +41,18 @@ const char *tc_reason_name(tc_reason_t r)
     case TC_RELEASE_BOUNCE:return "RELEASE_BOUNCE";
     }return "INVALID";
 }
-bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
+static bool step(tc_t *t,bool high,bool neutral,bool manual,bool safe,uint32_t now)
 {
     if(!t||!t->configured)return false;
+    t->manual_prepare=t->manual_commit=t->manual_cancel=false;
     t->diagnostic_ready=false;
     if(t->clock_set&&(uint32_t)(now-t->last_now)>=UINT32_C(0x80000000)){
         diag(t,TC_REJECT,TC_CLOCK_REVERSED,now,0,0,0,t->clicks);
         cancel(t);t->clock_set=false;return false;
     }
     t->clock_set=true;t->last_now=now;
-    if(!neutral){
+    if(!(manual?safe:neutral)){
+        t->manual_cancel=t->manual_reserved;t->manual_reserved=false;
         if(t->clicks||t->pending_release||t->button.state==MB_HELD||
            (t->button.state==MB_RELEASED&&t->button.timing)){
             uint32_t press=now-(t->button.state==MB_RELEASED?t->button.since_ms:t->press_low);
@@ -58,11 +61,13 @@ bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
         cancel(t);return false;
     }
     if(t->cooldown){
+        if(manual && !t->manual_committed)t->manual_cancel=true;
         if(!high)t->last_high=now;
         if(!high||(uint32_t)(now-t->last_high)<=t->config.gap_max_ms)return false;
-        t->cooldown=false;cancel(t);
+        t->manual_reserved=false;t->manual_committed=false;t->cooldown=false;cancel(t);
     }
-    if(t->clicks&&(uint32_t)(now-t->first_low)>t->config.total_ms){
+    bool third_hold=manual && t->clicks==2 && t->button.state==MB_HELD;
+    if(t->clicks&&!third_hold&&(uint32_t)(now-t->first_low)>t->config.total_ms){
         diag(t,TC_REJECT,TC_TOTAL_EXPIRED,now,0,now-t->last_high,now-t->first_low,t->clicks);
         cancel(t);
     }else if(t->clicks&&high&&t->button.state!=MB_HELD&&!t->pending_release&&
@@ -78,9 +83,18 @@ bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
             if(gap<t->config.gap_min_ms){reason=TC_GAP_SHORT;t->clicks=0;}
             else if(gap>t->config.gap_max_ms){reason=TC_GAP_LONG;t->clicks=0;}}
         if(!t->clicks)t->first_low=t->press_low;
+        if(!t->clicks)t->mode_prefix=neutral;
+        if(manual && t->clicks==2){t->manual_reserved=true;t->manual_prepare=true;t->manual_committed=false;}
         diag(t,TC_PRESS,reason,now,now-t->press_low,gap,now-t->first_low,t->clicks);
     }
+    if(manual && !neutral)t->mode_prefix=false;
+    if(manual && t->manual_reserved && !high &&
+       (uint32_t)(now-t->press_low)>=3000u+MB_DEBOUNCE_MS){
+        t->manual_commit=t->manual_committed=true;t->clicks=0;t->cooldown=true;t->last_high=now;
+        return false;
+    }
     if(e.released){
+        if(manual && t->manual_reserved)t->manual_cancel=true;
         uint32_t press=now-t->press_low;t->last_high=now;
         if(press<t->config.press_min_ms||press>t->config.press_max_ms){
             diag(t,TC_REJECT,press<t->config.press_min_ms?TC_PRESS_SHORT:TC_PRESS_LONG,
@@ -94,10 +108,14 @@ bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
             diag(t,TC_RELEASE,t->clicks==3?TC_COMPLETE:TC_OK,now,
                  t->last_high-t->press_low,0,now-t->first_low,t->clicks);
             if(t->clicks==3){
-                bool good=(uint32_t)(now-t->first_low)<=t->config.total_ms;
+                bool good=(uint32_t)(now-t->first_low)<=t->config.total_ms && (!manual || t->mode_prefix);
                 t->clicks=0;t->cooldown=true;t->last_high=now;return good;
             }
         }
     }
     return false;
 }
+bool tc_step(tc_t *t,bool high,bool neutral,uint32_t now)
+{return step(t,high,neutral,false,false,now);}
+bool tc_manual_step(tc_t *t,bool high,bool neutral,bool safe,uint32_t now)
+{return step(t,high,neutral,true,safe,now);}

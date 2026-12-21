@@ -471,7 +471,8 @@ void app_main(void)
              * so released-Neutral can satisfy the existing manual K0 gate.
              * UART STATUS/proof/fault and final central authority stay intact. */
             icr_packet_t binding=bridge.status;
-            binding.state=ICR_IDLE;binding.intent=0;
+            binding.state=bridge.status.state==ICR_RUNNING?ICR_RUNNING:HR_OUTPUT_OFF;
+            binding.intent=0; /* FAULT still allows released proof, never motion. */
 #if HAND_MODE_TRIPLE_CLICK
             if(hand_mode_control.ready){
                 hand_mode_control.ready=false; /* One submission, no ACK retry loop. */

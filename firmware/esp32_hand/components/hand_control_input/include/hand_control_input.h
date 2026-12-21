@@ -10,6 +10,9 @@ typedef struct {
     uint32_t acquired_ms, stale_ms;
     bool ready, have_sample;
     bool transitioning; /* Calibrated AMBIGUOUS only; no movement eligibility. */
+    bool raw_valid; /* Physical validity, independent of old Neutral. */
+    uint32_t calibration_generation;
+    uint8_t calibration_result;
 } hc_snapshot_t;
 /* ICR owner -> existing IMU logger, one synchronized latest-value diagnostic.
  * debounced uses MB_*; reason uses ICR_H_*. Never used for authorization. */
@@ -40,4 +43,6 @@ void hc_step(hand_control_input_t *input, hand_policy_t *hand,
              const hc_snapshot_t *sample, hc_operator_t operator_input, uint32_t now);
 /* ESP-IDF sampling-task mailbox; nonblocking peek, no sensor access here. */
 bool mpu6050_control_read(hc_snapshot_t *out);
+enum {HC_CAL_NONE,HC_CAL_PREPARE,HC_CAL_FINISH,HC_CAL_CANCEL};
+void mpu6050_calibration_control(uint32_t generation,uint8_t action,bool permitted,uint32_t started,uint32_t now);
 #endif

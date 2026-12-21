@@ -19,6 +19,8 @@ bool hg_init(hand_gesture_t *g,hg_config_t c)
     *g=(hand_gesture_t){.state=HG_INVALID,.reason=HG_CAL_REQUIRED};
     if(!isfinite(c.enter_deg) || !isfinite(c.neutral_deg) || !isfinite(c.filter_tau_ms) ||
        c.neutral_deg<=0 || c.enter_deg<=c.neutral_deg || c.enter_deg>45 ||
+       !isfinite(c.backward_enter_deg) || (c.backward_enter_deg!=0 &&
+       (c.backward_enter_deg<=c.neutral_deg || c.backward_enter_deg>45)) ||
        c.filter_tau_ms<=0 || c.filter_tau_ms>1000 || c.dwell_ms==0 || c.dwell_ms>2000 ||
        (c.neutral_dwell_ms && (c.neutral_dwell_ms<40u || c.neutral_dwell_ms>c.dwell_ms)) ||
        c.stale_ms==0 || c.stale_ms>1000 || c.forward_axis>1 ||
@@ -233,7 +235,9 @@ hg_state_t hg_update(hand_gesture_t *g,const hg_sample_t *s,uint32_t at,uint32_t
         float dominant=forward?af:al,other=forward?al:af;
         hg_state_t direction=forward?(f>0?HG_FORWARD:HG_BACKWARD):(l>0?HG_LEFT:HG_RIGHT);
         bool unambiguous=other<=exit || dominant-other>=10.0f;
-        if(unambiguous && (dominant>=g->config.enter_deg ||
+        float entry=direction==HG_BACKWARD && g->config.backward_enter_deg!=0?
+                    g->config.backward_enter_deg:g->config.enter_deg;
+        if(unambiguous && (dominant>=entry ||
                            (g->state==direction && dominant>exit))) candidate=direction;
         else g->reason=HG_DIAGONAL;
     }

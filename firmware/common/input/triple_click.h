@@ -18,12 +18,16 @@ typedef struct {
     uint8_t clicks;
     bool configured,clock_set,pending_release,cooldown;
     tc_diag_t diagnostic;bool diagnostic_ready;
+    bool manual_prepare,manual_commit,manual_cancel,manual_reserved,mode_prefix,manual_committed;
 } tc_t;
 bool tc_init(tc_t *,const tc_config_t *);
 void tc_defaults(tc_config_t *);
 /* Observer only. No IO or dead-man mutation. neutral_fresh must be true on EVERY
  * observation; ordinary dead-man processing/release STOP precedes this call. */
 bool tc_step(tc_t *,bool high,bool neutral_fresh,uint32_t now);
+/* Same short-click timing; third hold is reserved for manual calibration.
+ * cal_safe is fresh valid raw IMU + nonmoving central state, NOT old Neutral. */
+bool tc_manual_step(tc_t *,bool high,bool neutral_fresh,bool cal_safe,uint32_t now);
 /* At most one diagnostic per step; read after ordinary STOP/report publication.
  * PRESS/RELEASE are emitted only after20ms stable qualification. Durations use
  * first observed LOW/HIGH candidates; total ends at third qualified release. */

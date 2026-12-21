@@ -24,6 +24,7 @@ static void info_log(const char *,const char *,...) __attribute__((format(printf
 #include "hand_mode_bridge.h"
 static hmb_t coordinator;static vbl_t vm;
 static unsigned control_requests,mode_requests;
+
 static jmp_buf done;
 static const char *which;
 static uint32_t tick=1;
@@ -39,6 +40,17 @@ static hr_packet_t last_challenge;
 static icr_runtime_t central;
 volatile rl_status_t g_rf_link_status;
 #define C(x) do{++checks;if(!(x)){fprintf(stderr,"FAIL Hand RF %s t=%u line%d %s\n",which,tick,__LINE__,#x);assert(x);}}while(0)
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+static unsigned cal_previews,cal_commits;static uint32_t observed_cal_generation;
+void mpu6050_calibration_control(uint32_t generation,uint8_t action,bool permitted,uint32_t started,uint32_t now)
+{
+    (void)started;(void)now;
+    if(action==HC_CAL_PREPARE && permitted && generation!=observed_cal_generation){++cal_previews;observed_cal_generation=generation;}
+    if(action==HC_CAL_FINISH && permitted && cal_commits==0)++cal_commits;
+    if(action==HC_CAL_FINISH)C(!g_icr_hand.active && !g_icr_hand.command);
+
+}
+#endif
 static bool is(const char *s){return !strcmp(which,s);}
 static bool eligibility_case(void){return !strncmp(which,"elig_",5);}
 static bool eligibility_fault(void){return eligibility_case() && !strstr(which,"_clean");}
@@ -49,6 +61,9 @@ static bool high(void)
     /* First LOW100, HIGH286, qualified release306; second LOW449.
      * At458 it is only a9ms candidate, not a completed short press.
      * Remaining synthetic presses complete a903ms eligible baseline. */
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    if(!strncmp(which,"manual_",7))return !((tick>=100 && tick<250)||(tick>=400 && tick<550)||(tick>=700 && tick<3800));
+#endif
     if(eligibility_case())return !((tick>=100 && tick<286)||(tick>=449 && tick<636)||(tick>=816 && tick<983));
     if(is("natural"))return !((tick>=100 && tick<400)||(tick>=650 && tick<950)||(tick>=1200 && tick<1500));
     if(tick>=100 && tick<200)return false;
@@ -78,6 +93,10 @@ void mpu6050_bringup_start(void){}
 bool mpu6050_control_read(hc_snapshot_t *s)
 {
     *s=(hc_snapshot_t){.state=(hg_state_t)(HG_NEUTRAL+gesture()),.ready=true,.have_sample=true,.acquired_ms=tick-1};
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    s->raw_valid=true;
+    if(is("manual_noref")){s->ready=false;s->state=HG_INVALID;}
+#endif
     if(inject("_ready"))s->ready=false;
     if(inject("_sample"))s->have_sample=false;
     if(inject("_stale"))s->acquired_ms=tick-ICR_SAMPLE_MS-1;
@@ -108,6 +127,9 @@ bool rl_event(rl_event_t *e,uint32_t now)
     if(eligibility_case() && strstr(which,"_rf") && tick>338 && tick<600)return false;
     emitted=true;if(is("challenge_loss") && tick>=180 && tick<800)return false;
     icr_packet_t s=icr_status(&central,now);hr_packet_t c;
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    s.state=is("manual_old_bridge")?ICR_IDLE:HR_OUTPUT_OFF;
+#endif
     if(eligibility_case()){s.state=ICR_IDLE;s.intent=0;} /* Actual Bridge binding projection. */
     if(is("fault_query_recovery")){s.state=ICR_IDLE;s.intent=0;}
     C(hr_bridge_challenge(&gateway,&s,now,&c));
@@ -158,9 +180,9 @@ void vTaskDelay(unsigned n)
     if(is("fault_query_recovery") && tick==1000){
         C(central.source_released);C(icr_recover(&central,true,true,tick));C(!central.authorized);
     }
-    if(tick==1100 && !is("fault_query_recovery") && !is("natural") && !eligibility_case())C(central.selected==ICR_VOICE && mode_requests==1);
-    if(tick==2190 && !eligibility_case())C(central.selected==(is("lost_ack")||is("natural")?ICR_VOICE:ICR_HAND));
-    ++tick;emitted=false;if(tick>=(eligibility_case()?1200u:2200u))longjmp(done,1);
+    if(tick==1100 && strncmp(which,"manual_",7) && !is("fault_query_recovery") && !is("natural") && !eligibility_case())C(central.selected==ICR_VOICE && mode_requests==1);
+    if(tick==2190 && strncmp(which,"manual_",7) && !eligibility_case())C(central.selected==(is("lost_ack")||is("natural")?ICR_VOICE:ICR_HAND));
+    ++tick;emitted=false;if(tick>=(!strncmp(which,"manual_",7)?4200u:eligibility_case()?1200u:2200u))longjmp(done,1);
 }
 void mock_log(const char *tag,const char *fmt,...){(void)tag;(void)fmt;C(false);}
 static void info_log(const char *tag,const char *fmt,...)
@@ -200,6 +222,12 @@ int main(int argc,char **argv)
     if(initial_voice()){icr_mode(&central,ICR_VOICE);vm.mode=ICR_VOICE;}
     if(is("fault_query_recovery")){icr_mode(&central,ICR_VOICE);icr_fault(&central,ICR_MOTION);}
     if(setjmp(done)==0)app_main();
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    if(!strncmp(which,"manual_",7)){
+        C(cal_previews==(is("manual_old_bridge")?0u:1u) && cal_commits==(is("manual_old_bridge")?0u:1u) && !control_requests && !mode_requests && !directions && !central.starts);
+        printf("PASS actual Hand manual prefix %s no movement; previews=%u commits=%u mode_requests=0\n",which,cal_previews,cal_commits);return 0;
+    }
+#endif
     if(eligibility_case()){
         C(!central.starts && !central.authorized && !central.fault);
         if(eligibility_fault()){
@@ -219,7 +247,12 @@ int main(int argc,char **argv)
         printf("PASS actual Hand eligibility %s checks=%u first_HIGH_STOP=%u modes=%u START=0\n",which,checks,verified_release_stops,mode_requests);return 0;
     }
     C(!central.authorized && !central.starts && !central.fault && control_requests==(is("natural")?1u:2u));
-    C(mode_requests==(is("fault_query_recovery")?0u:is("lost_ack")||is("natural")?1u:2u));C(stops>=3);
+    C(mode_requests==(is("fault_query_recovery")?0u:is("lost_ack")||is("natural")?1u:2u));
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    C(stops>=(is("natural")?2u:3u));
+#else
+    C(stops>=3);
+#endif
     C(press_logs==(is("natural")?3u:6u) && release_logs==press_logs && complete_logs==(is("natural")?1u:2u) && !reject_logs);
     C(request_logs==control_requests);
     printf("PASS actual Hand Triple Click %s checks=%u requests=%u modes=%u STOP=%u START=0 edge_logs=%u immediate_release_submissions=%u\n",which,checks,control_requests,mode_requests,stops,press_logs+release_logs,verified_release_stops);return 0;

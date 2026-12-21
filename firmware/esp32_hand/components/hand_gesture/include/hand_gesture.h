@@ -13,6 +13,7 @@ typedef enum { HG_CAL_GYRO, HG_CAL_ACCEL_VARIATION, HG_CAL_INVALID_ACCEL,
                HG_CAL_OTHER, HG_CAL_CAUSES } hg_cal_cause_t;
 typedef struct {
     float enter_deg, neutral_deg, filter_tau_ms;
+    float backward_enter_deg; /* 0 inherits enter_deg for retained profiles. */
     uint32_t dwell_ms, stale_ms;
     uint32_t neutral_dwell_ms; /* 0 inherits dwell_ms for retained profiles. */
     unsigned forward_axis; /* 0 = relative pitch, 1 = relative roll; other = left. */

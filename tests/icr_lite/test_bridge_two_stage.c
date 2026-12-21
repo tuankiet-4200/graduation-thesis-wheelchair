@@ -25,6 +25,7 @@ bool rl_use_latest(void){return true;}
 bool rl_send_latest(const uint8_t *raw,size_t n,uint32_t now)
 {
     hr_packet_t c;CHECK(hr_decode(raw,n,&c)==1 && c.type==HR_CHALLENGE);++rf_statuses;
+    CHECK(c.command==(bridge.status.state==ICR_RUNNING?ICR_RUNNING:HR_OUTPUT_OFF));
     if(named("rf_pressure") && now>=150 && now<175)return false;
     CHECK((uint32_t)(now-last_submit)>=HR_PERIOD_MS || !last_submit);last_submit=now;
     (void)hr_hand_challenge(&sender,&publisher,&c,now);return true;
@@ -106,5 +107,5 @@ int main(int argc,char **argv)
     if(named("release"))CHECK(off_at<=221);
     if(named("stop"))CHECK(off_at<=227);
     if(named("mode_voice") || named("mode_voice_held"))CHECK(commands==commands_before_voice && controller.selected==ICR_VOICE);
-    printf("PASS actual Bridge RF4 %s checks=%u START=%u off=%u STOP=%u soft=%u\n",which,checks,controller.starts,off_at,stops,controller.comm_soft);return 0;
+    printf("PASS actual Bridge RF%u %s checks=%u START=%u off=%u STOP=%u soft=%u\n",HR_VERSION,which,checks,controller.starts,off_at,stops,controller.comm_soft);return 0;
 }

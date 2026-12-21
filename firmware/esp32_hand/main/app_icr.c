@@ -78,6 +78,9 @@ void app_main(void)
     tc_t clicks;tc_config_t click_config;tc_defaults(&click_config);
     if(!tc_init(&clicks,&click_config))return;
     hm_hand_t mode_control={0};
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    uint32_t cal_generation=0,cal_started=0;uint8_t cal_action=HC_CAL_NONE;
+#endif
 #endif
     for(;;){
         rl_poll(ms());rl_event_t event;
@@ -101,6 +104,9 @@ void app_main(void)
 #if HAND_MODE_TRIPLE_CLICK
                 if(accepted && old_bridge && old_bridge!=p.bridge){
                     (void)tc_init(&clicks,&click_config);
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+                    cal_action=HC_CAL_CANCEL;
+#endif
                     mode_control.assembling=mode_control.waiting=mode_control.known=false;
                     mode_control.uncertain=mode_control.serial!=0; /* Reconcile only prior mode work; ordinary boot recovery is unchanged. */
                     mode_control.bridge=p.bridge;
@@ -124,6 +130,11 @@ void app_main(void)
         /* UNKNOWN must never authorize movement, but cannot suppress genuine
          * released-Neutral proof needed by the separate F-01/K0 path. */
         bool control_hold=control_busy || (mode_control.uncertain && (!high || !valid || command));
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+        /* Two completed short clicks reserve press3 BEFORE deadman processing.
+         * A normal press without that prefix has no additional movement delay. */
+        control_hold=control_hold || clicks.clicks>=2 || clicks.manual_reserved;
+#endif
         uint8_t hand_db_before=(uint8_t)hand.button.state;bool active_before=hand.active;
         (void)hand_db_before;(void)active_before; /* Host SDK shims may discard log arguments. */
 #else
@@ -137,7 +148,23 @@ void app_main(void)
         uint8_t click_db_before=(uint8_t)clicks.button.state;
         (void)hand_db_after;(void)active_after;(void)click_db_before;
         bool neutral=link && valid && !s.transitioning && !command;
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+        bool physical=link && available && s.have_sample && s.raw_valid &&
+            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS && !hand.moved;
+        bool cal_safe=physical && hand.context.state==HR_OUTPUT_OFF;
+        /* Reserve the third press even on an old/non-idle Bridge. It must not
+         * fall through to ordinary motion just because calibration is denied. */
+        bool mode_gesture=tc_manual_step(&clicks,high,neutral,physical,now);
+        if(clicks.manual_prepare){
+            if(cal_generation!=UINT32_MAX){++cal_generation;cal_started=now;cal_action=HC_CAL_PREPARE;}
+            else cal_action=HC_CAL_CANCEL;
+        }
+        if(clicks.manual_commit){cal_action=HC_CAL_FINISH;icr_hand_input(&hand,high,false,false,0,now,now);}
+        if(clicks.manual_cancel || !physical)cal_action=HC_CAL_CANCEL;
+        mpu6050_calibration_control(cal_generation,cal_action,cal_safe,cal_started,now);
+#else
         bool mode_gesture=tc_step(&clicks,high,neutral,now);
+#endif
         if(mode_gesture){
             hm_hand_gesture(&mode_control,rf.challenge.bridge,now);
         }

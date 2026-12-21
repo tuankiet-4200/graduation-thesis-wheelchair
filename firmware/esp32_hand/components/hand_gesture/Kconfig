@@ -4,6 +4,10 @@ config HAND_GESTURE_ENABLED
     depends on HAND_MPU6050_ENABLED
     default n
 if HAND_GESTURE_ENABLED
+config HAND_MANUAL_CALIBRATION
+    bool "Explicit manual Neutral/NVS (reviewed RF5 candidate)"
+    depends on HAND_GESTURE_FINAL_MOUNT_V2 && ICR_ENABLED
+    default n
 config HAND_GESTURE_FINAL_MOUNT_V2
     bool "Measured final back-of-hand V2 mounting (rotate accel and gyro)"
     default n

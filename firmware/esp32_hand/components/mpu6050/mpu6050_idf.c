@@ -1,5 +1,11 @@
 #include "mpu6050.h"
 #include "sdkconfig.h"
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+#include "hand_manual.h"
+#include "nvs.h"
+#include "icr.h"
+#include <string.h>
+#endif
 #include "hand_mounting.h"
 #include "esp_idf_version.h"
 #include "driver/i2c_master.h"
@@ -37,12 +43,91 @@ bool mpu6050_observation_read(go_snapshot_t *out)
 #define GESTURE_ROLE "LOG_ONLY"
 #endif
 static hand_gesture_t gesture;
+#ifndef CONFIG_HAND_MANUAL_CALIBRATION
 static bool calibration_started;
+#endif
+
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+typedef struct {uint32_t generation,started,at;uint8_t action;bool permitted;} cal_control_t;
+static StaticQueue_t cal_queue_control;
+static uint8_t cal_storage[sizeof(cal_control_t)];
+static QueueHandle_t cal_queue;
+static hm_cal_t manual_candidate;
+static uint32_t cal_generation,cal_done;
+static uint8_t cal_result;
+static bool raw_good;
+void mpu6050_calibration_control(uint32_t generation,uint8_t action,bool permitted,uint32_t started,uint32_t now)
+{
+    cal_control_t c={generation,started,now,action,permitted};
+    if(cal_queue)(void)xQueueOverwrite(cal_queue,&c);
+}
+static bool nvs_read_reference(void *ctx,const char *key,uint8_t *bytes,size_t *n)
+{return nvs_get_blob(*(nvs_handle_t *)ctx,key,bytes,n)==ESP_OK;}
+static bool nvs_write_reference(void *ctx,const char *key,const uint8_t *bytes,size_t n)
+{
+    nvs_handle_t h=*(nvs_handle_t *)ctx;
+    return nvs_set_blob(h,key,bytes,n)==ESP_OK && nvs_commit(h)==ESP_OK;
+}
+static void reference_load(void)
+{
+    nvs_handle_t h;float p,r;bool ok=false;
+    if(nvs_open("hand_neutral",NVS_READONLY,&h)==ESP_OK){
+        hm_store_t store={&h,nvs_read_reference,nvs_write_reference};
+        ok=hm_store_load(&store,&p,&r);nvs_close(h);
+    }
+    if(ok)ok=gesture.config.forward_axis==1 && gesture.config.forward_sign==-1 &&
+             gesture.config.left_sign==-1 && hm_ref_apply(&gesture,p,r);
+    ESP_LOGI("manual_cal","NVS %s; release/Neutral/new press required; no boot calibration",ok?"RESTORED":"MISSING/INVALID; movement inhibited");
+}
+static bool reference_save(float p,float r)
+{
+    nvs_handle_t h;if(nvs_open("hand_neutral",NVS_READWRITE,&h)!=ESP_OK)return false;
+    hm_store_t store={&h,nvs_read_reference,nvs_write_reference};
+    bool ok=hm_store_save(&store,p,r);nvs_close(h);return ok;
+}
+static void manual_sample(const hg_sample_t *sample,uint32_t acquired,uint32_t now)
+{
+    raw_good=hm_raw_valid(sample);
+    cal_control_t c={0};
+    bool safe=cal_queue && xQueuePeek(cal_queue,&c,0)==pdTRUE && c.generation && c.permitted &&
+              (uint32_t)(now-c.at)<=ICR_SAMPLE_MS && raw_good;
+    if(!safe || c.action==HC_CAL_CANCEL || c.action==HC_CAL_NONE){
+        if(manual_candidate.active){manual_candidate.active=false;cal_result=3;
+            ESP_LOGW("manual_cal","CANCELLED; reference retained, fresh rearm required");}
+        return;
+    }
+    if(c.generation==cal_done)return;
+    if(c.action==HC_CAL_PREPARE && c.generation!=cal_generation){
+        cal_generation=c.generation;cal_result=1;
+        hm_cal_begin(&manual_candidate,gesture.config,c.started);
+        ESP_LOGI("manual_cal","PREVIEW; keep held/stationary; no motion authority");
+    }
+    if(c.generation!=cal_generation)return;
+    if((uint32_t)(acquired-c.started)>=UINT32_C(0x80000000))return; /* pre-request sample */
+    hm_cal_sample(&manual_candidate,sample,acquired,now);
+    if(manual_candidate.failed){
+        manual_candidate.active=false;cal_done=c.generation;cal_result=3;
+        ESP_LOGW("manual_cal","FAILED invalid/unstable IMU; reference retained");return;
+    }
+    if(c.action==HC_CAL_FINISH){
+        float p,r;cal_done=c.generation;
+        bool ok=hm_cal_finish(&manual_candidate,now,&p,&r);
+        if(ok)ok=reference_save(p,r);
+        if(ok){(void)hm_ref_apply(&gesture,p,r);cal_result=2;}
+        else {hg_invalidate(&gesture,HG_CAL_REQUIRED);cal_result=3;}
+        ESP_LOGI("manual_cal","%s; release, Neutral, fresh press required",ok?"SUCCESS STORED":"FAILED; previous reference retained");
+    }
+}
+#endif
+
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
 static void control_publish(bool have_sample,uint32_t at)
 {
     if (!control_queue) return;
     hc_snapshot_t s=hc_capture(&gesture,have_sample,at);
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    s.raw_valid=raw_good;s.calibration_generation=cal_generation;s.calibration_result=cal_result;
+#endif
     (void)xQueueOverwrite(control_queue,&s);
 }
 #endif
@@ -62,6 +147,9 @@ static void gesture_setup(void)
 {
     hg_config_t c=hg_default_config();
     c.enter_deg=(float)CONFIG_HAND_GESTURE_ENTER_DEG;
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    c.backward_enter_deg=13;
+#endif
     c.neutral_deg=(float)CONFIG_HAND_GESTURE_NEUTRAL_DEG;
     c.dwell_ms=CONFIG_HAND_GESTURE_DWELL_MS;
 #ifdef CONFIG_HAND_GESTURE_NEUTRAL_DWELL_MS
@@ -202,6 +290,9 @@ static void imu_task(void *unused)
     uint32_t samples=0;
 #ifdef CONFIG_HAND_GESTURE_ENABLED
     gesture_setup();
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    reference_load();
+#endif
 #endif
     for(;;) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
@@ -210,7 +301,10 @@ static void imu_task(void *unused)
         if(!imu.ready) {
             if(!discover(&imu)) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
-                hg_invalidate(&gesture,HG_IO);
+    #ifdef CONFIG_HAND_MANUAL_CALIBRATION
+            raw_good=false;manual_candidate.failed=true;
+#endif
+            hg_invalidate(&gesture,HG_IO);
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
                 control_publish(false,0);
 #endif
@@ -224,6 +318,7 @@ static void imu_task(void *unused)
             vTaskDelay(pdMS_TO_TICKS(100)); /* Conservative wake/PLL settling. */
             previous=xTaskGetTickCount(); logged=previous;
 #ifdef CONFIG_HAND_GESTURE_ENABLED
+#ifndef CONFIG_HAND_MANUAL_CALIBRATION
             if(!calibration_started && gesture.initialized) {
                 calibration_started=hg_begin_calibration(&gesture,gesture_ms());
                 ESP_LOGI("gesture",GESTURE_ROLE " neutral: settle=%lums stable_window=%lums deadline=%lums; wait for cal=1/NEUTRAL before bending; terminal failure needs explicit retry/restart",
@@ -231,6 +326,7 @@ static void imu_task(void *unused)
                          (unsigned long)gesture.config.cal_window_ms,
                          (unsigned long)gesture.config.cal_deadline_ms);
             }
+#endif
 #endif
         }
         TickType_t now=xTaskGetTickCount();
@@ -243,6 +339,9 @@ static void imu_task(void *unused)
         if(result==MPU_OK) result=mpu6050_read(&imu,&sample);
         if(result!=MPU_OK) {
 #ifdef CONFIG_HAND_GESTURE_ENABLED
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+            raw_good=false;manual_candidate.failed=true;
+#endif
             hg_invalidate(&gesture,HG_IO);
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
             control_publish(false,0);
@@ -265,6 +364,9 @@ static void imu_task(void *unused)
         }
 #ifdef CONFIG_HAND_GESTURE_FINAL_MOUNT_V2
         hg_final_mount_v2(&input);
+#endif
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+        manual_sample(&input,acquired_ms,gesture_ms());
 #endif
         (void)hg_update(&gesture,&input,acquired_ms,gesture_ms());
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
@@ -293,6 +395,9 @@ void mpu6050_bringup_start(void)
     if(started) return;
     started=true;
 #if defined(CONFIG_HAND_CONTROL_GESTURE_INPUT) || defined(CONFIG_ICR_ENABLED)
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    cal_queue=xQueueCreateStatic(1,sizeof(cal_control_t),cal_storage,&cal_queue_control);
+#endif
     control_queue=xQueueCreateStatic(1,sizeof(hc_snapshot_t),control_storage,&control_queue_control);
     if(!control_queue) ESP_LOGE(TAG,"control mailbox unavailable; no valid control samples");
 #endif

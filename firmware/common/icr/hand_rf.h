@@ -15,6 +15,10 @@
 #define HR_PERIOD_MS 40u
 #define HR_HISTORY 4u
 #define HR_SAMPLE 8u
+/* RF5 calibration capability: legacy binding projection was always IDLE(0).
+ * READY(1) now witnesses fresh central output-inhibited state; RUNNING denies.
+ * This metadata never grants motion or certifies encoder stationary. */
+#define HR_OUTPUT_OFF ICR_READY
 enum { HR_CHALLENGE=1,HR_REPORT,HR_STOP,HR_MODE_REQUEST,HR_MODE_RESULT };
 typedef struct {
     uint64_t session,bridge,hand;
