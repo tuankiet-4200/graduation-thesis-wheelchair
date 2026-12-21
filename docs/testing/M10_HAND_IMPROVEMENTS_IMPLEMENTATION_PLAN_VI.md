@@ -1,103 +1,81 @@
-# HAND Phases2–5 — HOLD đã được gỡ, review phụ thuộc trước implementation
+# HAND final Phases2–5 — implementation candidate 21/12/2026
 
-21/12: VOICE functional/MODE_WAIT hardware PASS đã review. Sau local checkpoint
-PC-only +evidence, chuyển sang các thay đổi HAND đã được duyệt. Tài liệu này là
-**implementation preparation**, chưa sửa/build/deploy firmware. Không đổi protocol,
-Bridge hoặc Voice nếu không có lỗi cụ thể. Deployment luôn cần phê duyệt riêng.
+**Final mapping giữ TRIPLE CLICK. Four Click đã bị operator hủy.** VOICE functional
+scope đóng, MODE_WAIT checkpoints134f4016/cc171ab2 giữ; reliability limitation còn OPEN.
 
-## Các ràng buộc hiện tại từ source
+Hiện trạng: **IMPLEMENTED / SOFTWARE-TESTED / BUILT; NOT DEPLOYED/HARDWARE-VERIFIED**.
+Nguồn Hand Phases2–4 +minimal RF metadata:3f5c927a. STM Phase5:ee76e7f8.
+[Manifest candidate](evidence/M10_HAND_FINAL/build_20261221_01/candidate_manifest.json),
+[operator plan](M10_HAND_FINAL_HW_RUNBOOK_VI.md), [implementation closeout](M10_HAND_FINAL_IMPLEMENTATION_VI.md).
 
-- Hand `app_icr.c` chạy ordinary deadman trước observer `tc_step`. Eligibility toggle
-  yêu cầu link/challengefresh +calibratedready +samplefresh +Neutral. Released STOP
-  được publish trước mode request/diagnostic. ACK chỉ reset authority, không motioncredit.
-- `triple_click.c`: debounce20ms, press60–400ms, gap60–600ms, total2000ms,
-  request sau release thứ3 đã debounce. `hand_mode.c` giữ request serial/attempt,
-  correlated central result, UNKNOWN/query và anti-replay; tái sử dụng nguyên semantics.
-- `mpu6050_idf.c` sampler là owner duy nhất classifier; hiện tự gọi
-  `hg_begin_calibration()` khi startup. `hc_snapshot_t.ready` phụ thuộc reference
-  đãcal/need_neutral; không dùng ready đó làm điều kiện bắt đầu manualcal khi thiếu
-  reference. `hg_begin_calibration` hiện xóa struct/reference nên không dùng trực tiếp
-  lên active reference nếu phải giữ reference cũ khi lầncal mới thất bại.
-- RF5 config `sdkconfig.b_lite`: Neutral12°, entry14°, directiondwell120ms,
-  Neutral40ms; không lấy default helper20°/10° làm deployed config.
-- `icr_motion.c` dùng budget B2_HAND_DEMO_MS30000 và authorization+1000; backend
-  `motion_controller.c` còn max_run30000/max_authorization31000, deadline equality,
-  duration check. Xóa một macro không đủ cho continuous HAND.
+## Gesture và reference
 
-## Xung đột gesture và cách tách tối thiểu
+- Ordinary deadman không prefix: giữ đường xử lý cũ, không thêm movement delay.
+- Debounce20ms; short press60–400ms, gap60–600ms, toàn shortsequence≤2000ms.
+-3short releases: toggle chỉ sau thirdrelease debounce, Neutral/link/actual ACK
+  như cũ. Không Four Click, không mode request ở pressedge.
+-2short releases +thirdhold3s tính từ debounced press: reserve thirdpress trước
+  ordinary input; thu candidate IMU trong hold, chỉ commit sau3s. Timerhold riêng,
+  không bị shortsequence2s/400ms hủy. Release401..2999ms (tính hold đủ debounce)
+  cancel, không mode/cal/motion. Release STOP luôn đi trước observer.
+- Prefix thứ3 bị giữ inhibit kể cả khi denied calibration, không rơi xuống ordinary
+  movement. Invalid/linkloss/cancel/ACK/reset không tái dùng input/authority cũ.
+- Manualcal không dùng `ready`/Neutral cũ làm điều kiện; rawvalid/fresh/stable từ
+  IMU đã áp final mountV2, candidate tách active reference. Existing settle200ms,
+  window1000ms/stability plus whole-hold spread/RMS/gyro-excursion checks được giữ.
+  Không tự define Neutral ở boot; input xấu/unstable/interrupted thì fail, không retry.
 
-Dùng một bộ phân xử local button/gesture trong main loop; STOP-release luôn chạy
-trước. Shortclick prefix và mode request không được sinh direction authority.
-Normal held deadman không có prefix vẫn dùng input hiện tại; không chèn3s vào
-normal control. Một khi prefix short-click được nhận diện phải inhibit HAND command
-publication/revoke intent, không chỉ ẩn UI; không phát lại state/command giữ từ trước.
+## Bridge compatibility need đã xác lập từ source
 
-| Chuỗi | Kết quả duy nhất | Bắt buộc không xảy ra |
-|---|---|---|
-|1/2shortclick rồi hếtgap|Hủy prefix, thả/Neutral rồi fresh press|Không switch/cal/replay|
-|2shortclick +thirdhold ≥3000ms|Candidate calibration, không mode request|Không motion trong calibration|
-|Thirdshortrelease|Tiếp tục chờ click4|Không old Triple Click, không calibration|
-|4short releases|Mode request sau release4 debounce|Không calibration|
-|3rdhold dài nhưng <3s, bounce, missingedge|Reject/reset, fresh input|Không coi là4click hay autorun|
+Old `app_b_lite.c` chiếu binding.state=IDLE cả khi central RUNNING. Vì vậy không
+thể dùng old IDLE làm calibration output-off proof. Sửa tối thiểu metadata: READY
+(HR_OUTPUT_OFF) khi central inhibited, RUNNING khi active. FAULT tiếp tục cho genuine
+released proof, không cấp motion. Frame46bytes/RF5/UART3/UDP2, CRC, source/session,
+sequence/nonce/ACK, publisher/deadlines và VOICE correction không đổi.
+Hand mới **không cho calibration trên old Bridge IDLE**. Pair Hand+Bridge mới cần
+deploy có review; old Hand đọc frame mới vẫn tương thích. Gate này là logicaloff,
+không encoder-stationary measurement. Operator phải để mô hình đứng yên/VM rời khi
+calibration; không tuyên bố independent physical stationary proof từ metadata.
 
-Fourclick vẫn có thể làm tự nhiên trong2s (vd4×150ms +3×150ms +debounce);
-không tăng2000ms chỉ để chấp nhận mọi tổ hợpmaxpress/maxgap. Khi2click hợp lệ rồi
-bắt đầu thirdhold, nhánh calibration riêng không được bị timeout2s hoặc reject
-presslong400ms của nhánh shortclick.3s là hold liên tục; sensor stability phải được
-đánh giá, không chỉ counter thời gian. Candidate có thể tích lũy trong hold nhưng
-không publish/persist thành công trước3s; release sớm, inputinvalid hay unstable
-không commit. Xử lý ranh giới2999/3000/3001ms và tickwrap rõ ràng.
+## NVS và angle
 
-Calibration không đòi pose mới trùng Neutral cũ; cần raw valid/fresh/stationary IMU,
-không bypass ACCEL/gyro/POSE safeguards. Chỉ vào calibration khi nonmoving và không
-có motion authority sống; dùng published central challenge/state hiện có để chặn
-cal khi active/unknown, không chế mode protocol mới. Gesture trong Neutral cũ có
-thể latch calibration prefix rồi cho đổi sang pose mới. Nếu không có reference,
-chỉ calibration path hoạt động, mọi ordinary control giữ inhibited. Không được
-coi các click đầu ở một directional pose là đảm bảo không actuation: main-loop test
-phải kiểm cả prefix recognition và deadman; entry contract phải chặn trường hợp
-này, trước khi cấp phép firmware deployment.
+Record24bytes: magic,version1,mount/profile0x4d563201,pitch/rollfloat32,CRC32.
+Validation length/version/profile/finite/range/integrity; ESP-IDF NVS namespace
+hand_neutral, key reference +previous good record. Save chỉ manual success, backup
+old validated blob trước replacement, set_blob/commit/readback, không erase/repair/
+loopwrite. Missing/corrupt/incompatible record inhibit tới manualcal. Failedcal hay
+persistfail giữ previous reference; interruption chỉ cho complete validated old/new
+record sau boot, output vẫn inhibit tới release/Neutral/freshpress. No old pendingintent.
+Sampler vẫn sole classifier owner; command/result qua static latest-value mailboxes,
+NVS không nằm trong RF/STOP owner. Không HAL/UART/UDP protocol cho calibration.
 
-## Commit/test tách được theo phụ thuộc
+Chỉ Backward entry13°, Neutral12°, F/L/R14°, dwellNeutral40/direction120ms,
+diagonal rejection và max60° giữ. HysteresisBackward1°. POSE/invalid revoke/STOP,
+phải Neutral/release/newpress, không autocal để “sửa” inputinvalid.
 
-1. **Manualcal core +gesture arbitration:** sửa common/input observer, Hand app,
-   sampler và local mailbox request/result. Giữ sampler là soleowner, không gọi
-   trực tiếp classifier từ taskRF. Candidate/reference cũ tách rõ, failcal không
-   overwrite; sau success/failure vẫn release+freshNeutral+press, không restart.
-   Test sequence arbitration tại actual Hand main-loop host fixture, không chỉ
-   isolated button test; release STOP, RFexpiry/invalid IMU, normal deadman, missingref.
-2. **NVS persistence:** blob riêng có version, length, finite/range, mounting/profile
-   identity và integrity; dùng ESP-IDF NVS atomic commit. Load không làm reference
-   thay đổi theo tư thế boot. Init NVS hiện ở espnow_link, không tự erase. Missing/
-   corrupt/incompatible/IOerror thì inhibit; failed newcal không overwrite blob tốt.
-   Một save cho mỗi success, không write trong polling. NVS operation chỉ khi off;
-   không block đường STOP/RF owner. Mock read/write/commitfail/powerloss/truncatedblob,
-   runtime lẫn persisted fallback đều cần fresh rearm. Test persistence không đòi
-   power-cycle board trong task offline.
-3. **Fourclick finalized +threshold:** toggle release4, modeACK/replay giữ nguyên.
-   `hg_config_t` thêm Backward entry riêng13° khi mapped direction là BACKWARD;
-   Neutral12, F/L/R14, max60, dwell40/120 không đổi. Test12/13/14 boundary, diagonal,
-   hysteresis trên12°, noise/tickwrap và INVALID/POSE cần releaseNeutralfreshpress.
-4. **HAND continuous F/B:** adapter và backend thêm explicit source-scoped continuous
-   operation, không kéo duration lênUINT_MAX hay bỏ deadline toàn hệ. Chỉ HAND F/B
-   qua liveauthority/proof/deadman hợp lệ mỗi bước; thay duration/fixed backend grant
-   envelope tương ứng, generation vẫn duy nhất. Không gia hạn từ packet stale,
-   không re-START để giả continuous. HAND turn90° vẫn finite/completed, VOICE4s và
-   ARM500ms nguyên. Per-step proof/STOP/fault/encoder/PI/Monitor giữ nguyên.
-   Host test >30s và uint32wrap, mấtproof/deadman/invalid/STOP/modechange/fault phải
-   off và không restart khi reconnect. Không sửa timeout/cap của nguồn khác.
+## Continuous HAND
 
-Các bước1/3 chung arbitration phải review cùng nhau trước release để không có bản
-trung gian vừa calibration vừa oldTriple. Có thể commit riêng core/NVS/threshold/
-continuous để test và rollback, rồi build một coordinated candidate cho board thực
-sự bị ảnh hưởng sau source review; không mặc định build/reflash Bridge.
+Adapter opt-in `B2_HAND_CONTINUOUS=1`, chỉ selectedHAND +F/B +existing eligible proof.
+Backend API riêng `motion_start_hand_continuous`: initial stationary/finite ARM/
+request/generation validation giữ. Trong đúngrun đó, live HAND input+same generation
+thay fixedduration/authorization envelope; per-step ICR120/160/200, feedback/loopgap,
+Monitor/PI/encoder, mode/STOP/fault inhibition giữ. Không UINT_MAX duration, không
+periodic new START. Off/STOP/fault xóa continuous flag. HAND turn vẫn90° và finite
+existing envelope; VOICE4s và Voice ARM500ms giữ. Không nới timeout nguồn khác.
 
-## Phần hoàn thành tiếp theo
+## Review/test/build và bước tới
 
-Implement/test offline theo thứ tự trên; chỉ targeted host suites existing gesture,
-Triple/Fourclick, Hand app RF fixture, HAND interactive/motion/Monitor, Voice source
-exclusion. Review candidate trước build/deploy; hardware ngắn chỉ phần thay đổi và
-regression thiết yếu, không chạy lại historical campaigns. Bảo toàn deployed Hand
-f463b1d8…, Bridge2a6da194…, STMdiagnostic2bc85095… và mọi rollback/archive. Voice
-reliability limitation không giữ HOLD vô hạn, nhưng các fail-closed safeguards vẫn
-có hiệu lực. F-01 hardware/IWDG/obstacle physical còn limitations/deferred như roadmap.
+Focused portable cal/NVS/angle normal+sanitizer; actual Hand loop prefix/no-ref/
+oldBridge/running/mid-hold restriction; real Bridge metadata+ordinary/release/loss/
+VOICE transitions; real adapter/backend35s F/B/wrap/release/loss/no-restart/fault;
+retained motion1100checks×normal/san and TripleClick64groups×normal/san PASS.
+Không claim hardware PASS. Historical M7 isolation hash-freeze không dùng làm proof
+cho source mới; executable safety suites chạy lại, guard cũ không bị sửa để né lỗi.
+
+Build mỗi affected board1lần: Hand780592B, Bridge816880B (metadata cần thiết),
+STM39316B. Không compiler error/warning; ESP SDK existing Kconfig warning retained.
+Bootloader/partition generated mới **không phải flash authorization**; app-only
+candidate dùng layout cũ. STM_OBSTACLE0, no obstacle protection. Hardware watchdog/
+CPU-hang vẫn deferred. Chờ review trước deployment; sau identity/fullreadback rồi
+manualcal/NVSpersistence/TripleClick, sau đó bench powered riêng theo runbook. Không
+thêm diagnostic campaign, không VOICE debug lại, không ground test mới trong task.

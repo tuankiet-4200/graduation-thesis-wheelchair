@@ -1,0 +1,39 @@
+{
+  "classification": "IMPLEMENTED/SOFTWARE-TESTED/BUILT; NOT DEPLOYED/HARDWARE-VERIFIED",
+  "source_commits": [
+    "3f5c927a",
+    "ee76e7f8"
+  ],
+  "target_builds_PASS": 3,
+  "target_builds_each_board": 1,
+  "compiler_errors": 0,
+  "compiler_warnings": 0,
+  "known_ESP_SDK_Kconfig_warning": "visible-if unsupported (retained)",
+  "focused_executions_PASS": 26,
+  "candidate_manifest_SHA256": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+  "archive_SHA256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+  "archive_bytes": 11285270,
+  "archive_restore_members": 97,
+  "deployed_rollback_images_rehashed": 3,
+  "VOICE_PC_unchanged": true,
+  "hardware_operations": 0,
+  "build_flash_reset_readback": {
+    "build": 3,
+    "flash": 0,
+    "reset": 0,
+    "readback": 0
+  },
+  "known_limitations": [
+    "Pending physical calibration/NVS restart/power-loss test and candidate motion tests",
+    "Fresh logical ICR output-off metadata is not independent wheel encoder stationary proof; operator stationary/VM OFF during calibration",
+    "Independent hardware watchdog/CPU-hang protection deferred",
+    "Physical obstacle acquisition deferred; compiled STM32_OBSTACLE=0",
+    "Intermittent VOICE active feedback silence remains unresolved; PC unchanged",
+    "Existing SDK Kconfig visible-if warning retained; no compiler warnings/errors in three builds"
+  ],
+  "documents_SHA256": {
+    "docs/testing/M10_HAND_FINAL_IMPLEMENTATION_VI.md": "af00b6c170064605d6fccd9c1b92e18f58f1aff24de97edc4db7fd7ffe9a48c8",
+    "docs/testing/M10_HAND_FINAL_HW_RUNBOOK_VI.md": "40663177aa86b4f45733f31181915dd4a414f1d6865e323178bb84e477d96827",
+    "docs/testing/M10_HAND_IMPROVEMENTS_IMPLEMENTATION_PLAN_VI.md": "0acd85f62b24da48f3f0f9338c16360d44114c468bc57c21f3cd3b5ae5eab328"
+  }
+}

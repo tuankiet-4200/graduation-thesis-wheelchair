@@ -128,7 +128,7 @@ bool rl_event(rl_event_t *e,uint32_t now)
     emitted=true;if(is("challenge_loss") && tick>=180 && tick<800)return false;
     icr_packet_t s=icr_status(&central,now);hr_packet_t c;
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
-    s.state=is("manual_old_bridge")?ICR_IDLE:HR_OUTPUT_OFF;
+    s.state=is("manual_old_bridge")?ICR_IDLE:(is("manual_running")||(is("manual_active_late")&&tick>=1800))?ICR_RUNNING:HR_OUTPUT_OFF;
 #endif
     if(eligibility_case()){s.state=ICR_IDLE;s.intent=0;} /* Actual Bridge binding projection. */
     if(is("fault_query_recovery")){s.state=ICR_IDLE;s.intent=0;}
@@ -224,7 +224,7 @@ int main(int argc,char **argv)
     if(setjmp(done)==0)app_main();
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
     if(!strncmp(which,"manual_",7)){
-        C(cal_previews==(is("manual_old_bridge")?0u:1u) && cal_commits==(is("manual_old_bridge")?0u:1u) && !control_requests && !mode_requests && !directions && !central.starts);
+        C(cal_previews==((is("manual_old_bridge")||is("manual_running"))?0u:1u) && cal_commits==((is("manual_old_bridge")||is("manual_running")||is("manual_active_late"))?0u:1u) && !control_requests && !mode_requests && !directions && !central.starts);
         printf("PASS actual Hand manual prefix %s no movement; previews=%u commits=%u mode_requests=0\n",which,cal_previews,cal_commits);return 0;
     }
 #endif

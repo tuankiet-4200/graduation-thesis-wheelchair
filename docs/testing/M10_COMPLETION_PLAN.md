@@ -1,3 +1,25 @@
+**21December — final HAND candidate IMPLEMENTED / HOST-TESTED / BUILT, NOT DEPLOYED.**
+[Implementation/build/pins](M10_HAND_FINAL_IMPLEMENTATION_VI.md), [short approval-gated hardware plan](M10_HAND_FINAL_HW_RUNBOOK_VI.md).
+Final operator decision retains Triple Click, Four Click CANCELLED.2shortclick+
+thirdhold3s manualNeutral/NVS, no bootautocal; thirdshortrelease toggles as before.
+Missing/invalidrecord inhibit; failedcal preservesgoodreference; releaseNeutralfresh
+press required. Backward13°, Neutral12/F-L-R14/dwell40-120/max60 retained.
+ContinuousHAND F/B explicit liveauthority path; oneSTART through35s/wrap; all proof/
+deadman/Monitor/PI/STOP/fault guards, VOICE4s and turn90° retained.26 focused normal/
+sanitizer native executions PASS; no new hardware. Historical hash-freeze guard
+not passed/rewritten as new core proof; executable safety suites PASS.
+Bridge source need established: old binding.state alwaysIDLE evenRUNNING. Minimal
+READY=output-off/RUNNING=deny metadata, sameRF5/46B, no deadline/authority/layoutchange;
+legacyBridge deniesnewcal. AdditionalBridgebuild justified by this safety dependency,
+not renewedVoice debug. Pairreview before deploy; marker not encoderstationarityproof.
+Hand780592/56f487f3…, Bridge816880/9885f881…, STM39316/98503027… BUILT, no compiler
+warnings/errors; existingESP SDK Kconfigwarning retained. STM_OBSTACLE0/VPD1/VMcapable
+safeBootoff. Current deployedHandf463/Bridge2a6da/STM2bc850 unchanged +rollback retained.
+Source checkpoints3f5c927a (Hand+metadata),ee76e7f8 (STM); docs/test addenda follow.
+VOICE functional demo scope CLOSED, intermittentfeedbacksilence remainslimitation.
+No hardware/reset/flash/readback/push. Next separate deploymentapproval then VMoff
+setup and separatelyapproved secured riderless poweredbench; sensors/IWDG deferred.
+
 **21December — MODE_WAIT hardware FUNCTIONAL PASS; VOICE demo scope closed; HAND HOLD RELEASED.**
 [Evidence closeout](M10_VOICE_MODE_WAIT_CLOSEOUT_VI.md), [HAND implementation dependencies](M10_HAND_IMPROVEMENTS_IMPLEMENTATION_PLAN_VI.md).
 dR885P:9 authorized STARTs,5STOPPED/3COMPLETED/1RUN_LIMIT;3 intentional HAND ARM-only
