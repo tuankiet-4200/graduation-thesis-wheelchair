@@ -2,6 +2,14 @@
 typedef int b2_excluded_from_other_profiles_t;
 #else
 #include "icr_motion.h"
+#ifndef B2_HAND_CONTINUOUS
+#define B2_HAND_CONTINUOUS 0
+#endif
+static bool continuous_hand(const icr_runtime_t *r)
+{
+    return B2_HAND_CONTINUOUS && ICR_LITE && r->selected==ICR_HAND &&
+           (r->command==MOTION_INTENT_FORWARD || r->command==MOTION_INTENT_BACKWARD);
+}
 #include <limits.h>
 #include <stddef.h>
 static bool eligible(const icr_runtime_t *r)
@@ -106,13 +114,13 @@ void b2_restrict(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     /* A Neutral/new-intent packet serviced exactly at the old motion cap must
      * not turn an already-expired run into a continuously held reauthorization.
      * Leave the ordinary active path to Motion/Monitor (fault priority intact). */
-    if(b->active && b->have_budget && b->budget_source==ICR_HAND && r->hand_control &&
+    if(!b->motion.continuous_hand && b->active && b->have_budget && b->budget_source==ICR_HAND && r->hand_control &&
        (!eligible(r) || !same) && (uint32_t)(now-b->budget_deadline)<UINT32_C(0x80000000))
         icr_stop_local(r);
 #endif
     /* A direction transition/settling cannot renew the same held intent budget.
      * Active Motion enforces its own remaining duration before any apply. */
-    if(!b->active && b->have_budget && same && b->budget_source==r->selected && eligible(r) &&
+    if(!continuous_hand(r) && !b->active && b->have_budget && same && b->budget_source==r->selected && eligible(r) &&
        (uint32_t)(now-b->budget_deadline)<UINT32_C(0x80000000)) {
         off(b);icr_voice_end(r,ICR_R_LIMIT);icr_stop_local(r);
     }
@@ -150,16 +158,18 @@ static bool start(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     }
     uint32_t duration=4000u;
 #if ICR_LITE
-    if(r->selected==ICR_HAND)duration=B2_HAND_DEMO_MS;
-    if(!b->have_budget || b->session!=r->session || b->intent!=r->intent || b->budget_source!=r->selected) {
+    if(r->selected==ICR_HAND && !continuous_hand(r))duration=B2_HAND_DEMO_MS;
+    if(!continuous_hand(r) && (!b->have_budget || b->session!=r->session || b->intent!=r->intent || b->budget_source!=r->selected)) {
         b->budget_deadline=now+duration;b->budget_source=r->selected;b->have_budget=true;
     }
-    duration=b->budget_deadline-now;
+    if(continuous_hand(r))b->have_budget=false;
+    duration=continuous_hand(r)?4000u:b->budget_deadline-now;
     if(!duration || duration>=UINT32_C(0x80000000)) {
         off(b);icr_voice_end(r,ICR_R_LIMIT);icr_stop_local(r);return false;
     }
 #endif
     b->input.authorized=true;b->input.authorization_generation=b->generation+1u;
+    b->input.hand_live=continuous_hand(r) && eligible(r);
     /* Fixed backend envelope, never refreshed/restarted by periodic commands.
      * ICR independently gates every step/apply using its120/160/200ms proof. */
     b->input.authorization_deadline_ms=now+duration+1000u;
@@ -169,7 +179,8 @@ static bool start(b2_motion_t *b,icr_runtime_t *r,uint32_t now)
     bool started;
 #if ICR_LITE
     bool normal_limit=r->selected==ICR_HAND || (r->selected==ICR_VOICE && r->command<=MOTION_INTENT_BACKWARD);
-    started=normal_limit?motion_start_bounded(&b->motion,&request,&b->input):motion_start(&b->motion,&request,&b->input);
+    started=continuous_hand(r)?motion_start_hand_continuous(&b->motion,&request,&b->input):
+        normal_limit?motion_start_bounded(&b->motion,&request,&b->input):motion_start(&b->motion,&request,&b->input);
 #else
     started=motion_start(&b->motion,&request,&b->input);
 #endif
@@ -203,6 +214,7 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
      * Do not overwrite its original reason with our secondary propagation. */
     b->input.external_fault=b->motion.output.state==MOTION_FAULT?0u:b->faults;
     b->input.authorized=b->active && eligible(r);
+    b->input.hand_live=continuous_hand(r) && b->input.authorized;
     if(b->active && r->command!=b->command) {
         off(b);motion_stop(&b->motion,now);mm_disarm(&b->monitor);
         b->active=false;b->input.authorized=false;++b->changes;

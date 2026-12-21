@@ -26,6 +26,7 @@ typedef struct {
     encoder_speed_result_t right_speed, left_speed; /* Existing estimator sign+1. */
     uint32_t now_ms, authorization_generation, authorization_deadline_ms;
     bool authorized, stop;
+    bool hand_live; /* Adapter-only current HAND authority, never transport input. */
     uint32_t external_fault; /* Future monitor/adapter restriction, 0 means absent. */
 } motion_inputs_t;
 typedef struct { motion_intent_t intent; uint32_t request_id, duration_ms; } motion_request_t;
@@ -62,6 +63,7 @@ typedef struct {
     bool configured, have_time, stationary_candidate, have_stationary_sample;
     bool have_request, have_authorization;
     bool normal_duration_end; /* Set only by bounded-start API after full validation. */
+    bool continuous_hand; /* Only explicit HAND F/B API; no periodic re-START. */
 } motion_t;
 motion_config_t motion_defaults(const dd_geometry_t *geometry);
 bool motion_init(motion_t *m, const motion_config_t *config);
@@ -71,6 +73,7 @@ bool motion_start(motion_t *m, const motion_request_t *request, const motion_inp
  * Requires bounded_demo config; does not clear/preempt real faults or reauthorize.
  * Legacy motion_start remains strict, including failed90-degree turn timeouts. */
 bool motion_start_bounded(motion_t *m, const motion_request_t *request, const motion_inputs_t *in);
+bool motion_start_hand_continuous(motion_t *m,const motion_request_t *request,const motion_inputs_t *in);
 void motion_stop(motion_t *m, uint32_t now_ms);
 void motion_fault(motion_t *m, uint32_t fault_code);
 void motion_step(motion_t *m, const motion_inputs_t *in, motion_output_t *out);

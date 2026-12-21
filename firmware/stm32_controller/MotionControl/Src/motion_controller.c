@@ -12,6 +12,7 @@ static void no_output(motion_t *m)
 {
     m->output.drive_permit = false; m->output.require_pi_stop = true;
     m->output.targets = (dd_targets_t){0};
+    m->continuous_hand=false;
 }
 static void fault(motion_t *m, motion_reason_t reason)
 {
@@ -44,7 +45,8 @@ static bool authority_good(const motion_t *m, const motion_inputs_t *in)
 {
     uint32_t remaining = m->authorization_deadline - in->now_ms;
     return in->authorized && in->authorization_generation == m->authorization_generation &&
-        in->authorization_deadline_ms == m->authorization_deadline && interval(remaining);
+        (m->continuous_hand ? in->hand_live :
+         (in->authorization_deadline_ms == m->authorization_deadline && interval(remaining)));
 }
 static void stationary(motion_t *m, const motion_inputs_t *in)
 {
@@ -186,7 +188,7 @@ void motion_step(motion_t *m, const motion_inputs_t *in, motion_output_t *out)
     if (m->output.state == MOTION_FAULT) goto done;
     if (!turn_observe(m)) { fault(m,MOTION_REASON_ODOMETRY); goto done; }
     if (active(m->output.state)) {
-        if ((uint32_t)(now - m->start_ms) >= m->duration_ms) begin_stop(m,now,MOTION_REASON_TIMEOUT);
+        if (!m->continuous_hand && (uint32_t)(now - m->start_ms) >= m->duration_ms) begin_stop(m,now,MOTION_REASON_TIMEOUT);
         else if (m->turn_sign != 0 && m->output.progress_rad >= DD_PI / 2.0) {
             m->output.turn_crossed = true;
             m->output.crossing_relative_heading_rad = m->output.relative_heading_rad;
@@ -272,6 +274,15 @@ bool motion_start(motion_t *m, const motion_request_t *request, const motion_inp
 { return start_request(m,request,in,false); }
 bool motion_start_bounded(motion_t *m, const motion_request_t *request, const motion_inputs_t *in)
 { return start_request(m,request,in,true); }
+bool motion_start_hand_continuous(motion_t *m,const motion_request_t *request,const motion_inputs_t *in)
+{
+    if(!m||!in||!request||!in->hand_live||!m->config.bounded_demo||
+       (request->intent!=MOTION_INTENT_FORWARD && request->intent!=MOTION_INTENT_BACKWARD))return false;
+    /* Initial stationary/finite ARM authorization validation is unchanged.
+     * Only the successfully started source-scoped run uses per-step live proof. */
+    if(!start_request(m,request,in,true))return false;
+    m->continuous_hand=true;return true;
+}
 bool motion_reset_fault(motion_t *m, const motion_inputs_t *in)
 {
     if (m == NULL || in == NULL) return false;
