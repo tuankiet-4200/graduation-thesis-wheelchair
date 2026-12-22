@@ -28,7 +28,10 @@ class Tests(unittest.TestCase):
                         return dict(status='ACK',authority='STOPPED',mode='HAND' if case=='HAND' else 'VOICE',state='IDLE',active=0,token='')
                     def close(self):self.closed=True
                 c=Client()
-                with contextlib.redirect_stdout(io.StringIO()),patch.object(udp,'UDPClient',return_value=c) as ctor,patch.object(sys,'argv',['readiness',tmp]):
+                from types import SimpleNamespace
+                import voice_control.control as control
+                control_fake=SimpleNamespace(query=lambda:dict(mode='VOICE',output_off=True,stationary=True,fault=False,authority=False),close=lambda:None)
+                with contextlib.redirect_stdout(io.StringIO()),patch.object(udp,'UDPClient',return_value=c) as ctor,patch.object(sys,'argv',['readiness',tmp]),patch.object(control,'ControlClient',return_value=control_fake):
                     if case=='ok':exec(compile(code,str(SCRIPT),'exec'),{})
                     else:
                         with self.assertRaises(RuntimeError):exec(compile(code,str(SCRIPT),'exec'),{})

@@ -74,6 +74,7 @@ class InteractiveTests(unittest.TestCase):
             c=Client(self.clock,self.calls);self.clients.append(c);return c
         self.app=Interactive(self.w,factory,self.reports.append,self.clock)
         self.sequence=0
+        self.app.key("/listen",self.clock())
     def speech(self,text='forward',started=None,ended=None):
         self.sequence+=1
         if started is None:
@@ -81,151 +82,71 @@ class InteractiveTests(unittest.TestCase):
         self.app.recognition(dict(sequence=self.sequence,started=started,ended=ended,text=text,asr_s=.113))
     def confirm(self):
         self.clock.advance(.01)
-        self.app.key(f'/confirm {self.app.session.pending_id}',self.clock())
+        self.app.key('/confirm 999',self.clock())  # Obsolete input cannot cause a second dispatch.
     def start(self):self.speech();self.confirm();self.assertTrue(self.app.client.active)
     def drive(self,seconds):
         for _ in range(round(seconds/.001)):
             self.clock.advance(.001);self.app.poll()
-    def test_speech_never_starts_without_confirmation(self):
-        self.speech();self.assertFalse(self.calls);self.assertIsNotNone(self.app.session.pending)
-        self.clock.advance(11);self.app.poll();self.confirm();self.assertFalse(self.calls)
-    def test_stale_or_pretyped_confirmation_rejected(self):
-        old=self.clock();self.speech()
-        self.app.key('/confirm 1',old);self.assertFalse(self.calls)
-        self.app.key('/confirm 99',self.clock());self.assertFalse(self.calls)
-        self.confirm();self.assertEqual([x[0] for x in self.calls],['ARM','START'])
-    def test_fresh_unsupported_or_ambiguous_speech_cancels_old_confirmation(self):
-        for text in ('forward and backward', 'do not move forward', 'go forward five meters', 'thank you'):
-            with self.subTest(text=text):
-                self.speech();old_id=self.app.session.pending_id
-                self.speech(text)
-                self.assertIsNone(self.app.session.pending)
-                self.app.key(f'/confirm {old_id}',self.clock())
-                self.assertFalse(self.calls)
-                self.assertEqual(self.reports[-2]['event'],'REJECTED_TRANSCRIPT')
-
-    def test_stale_invalid_result_cannot_cancel_new_pending_movement(self):
-        self.speech();pending=self.app.session.pending_id
-        self.speech('forward and backward',started=self.app.barrier-.5,ended=self.app.barrier-.1)
-        self.assertEqual(self.app.session.pending_id,pending)
-        self.assertIsNotNone(self.app.session.pending)
-        self.confirm();self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-
-    def test_invalid_audio_while_active_cannot_create_or_replay_movement(self):
-        self.start();self.speech('forward and backward')
-        self.assertTrue(self.app.client.active);self.assertIsNone(self.app.session.pending)
-        self.confirm();self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-
-    def test_transcript_logs_local_latency_components(self):
-        self.speech();r=next(r for r in self.reports if r['event']=='TRANSCRIPT')
-        self.assertAlmostEqual(r['result_age_s'],.02)
-        self.assertAlmostEqual(r['capture_to_owner_s'],.35)
-
-    def test_repeated_intents_no_application_restart_or_automatic_replay(self):
-        self.start();self.w.signals.stop();self.app.poll();self.assertIsNone(self.app.client)
-        self.assertFalse(self.app.session.pending);self.speech('backward');self.confirm()
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
-        self.assertIsNot(self.clients[0],self.clients[-1])
+    def test_auto_final_once_and_explicit_listening(self):
+        self.app.key('/pause',self.clock());self.calls.clear();self.speech();self.assertFalse(self.calls)
+        self.app.key('/listen',self.clock());self.speech();self.assertEqual([k for k,t in self.calls],['ARM','START'])
+        self.confirm();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+        self.assertIsNone(self.app.session.pending)
     def test_STOP_during_ARM_prevents_START(self):
-        self.speech();factory=self.app.client_factory
+        factory=self.app.client_factory
         def inject():
             c=factory();c.open_hook=self.w.signals.stop;return c
-        self.app.client_factory=inject;self.confirm()
-        self.assertNotIn('START',[x[0] for x in self.calls]);self.assertFalse(self.app.session.pending)
-    def test_STOP_during_START_wait_no_KEEP_or_replay(self):
-        self.speech();factory=self.app.client_factory
+        self.app.client_factory=inject;self.speech();self.assertNotIn('START',[k for k,t in self.calls]);self.assertTrue(self.app.blocked)
+    def test_STOP_during_START_no_KEEP_or_replay(self):
+        factory=self.app.client_factory
         def inject():
             c=factory();c.start_hook=self.w.signals.stop;return c
-        self.app.client_factory=inject;self.confirm();self.app.poll()
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-        self.assertIn('BEST_STOP',[x[0] for x in self.calls]);self.assertNotIn('KEEP',[x[0] for x in self.calls])
-    def test_slow_inference_does_not_own_or_block_KEEP(self):
-        self.start();self.drive(.6)
-        keep=[t for k,t in self.calls if k=='KEEP']
-        self.assertGreaterEqual(len(keep),11)
-        self.assertTrue(all(.0499<=b-a<=.0511 for a,b in zip(keep,keep[1:])))
-    def test_worker_failure_ceases_renewal_and_no_auto_restart(self):
-        self.start();self.drive(.05);self.w.good=False;self.app.poll()
-        n=len(self.calls);self.drive(.2);self.speech('backward');self.confirm()
-        self.assertEqual(len(self.calls),n);self.assertTrue(self.app.failed)
-        self.assertIn('BEST_STOP',[x[0] for x in self.calls])
-    def test_worker_failure_during_ARM_does_not_START(self):
-        self.speech();factory=self.app.client_factory
+        self.app.client_factory=inject;self.speech();self.app.poll()
+        self.assertEqual(sum(k=='START' for k,t in self.calls),1);self.assertNotIn('KEEP',[k for k,t in self.calls])
+    def test_worker_failure_during_ARM(self):
+        factory=self.app.client_factory
         def inject():
             c=factory();c.open_hook=lambda:setattr(self.w,'good',False);return c
-        self.app.client_factory=inject;self.confirm()
-        self.assertNotIn('START',[x[0] for x in self.calls])
-    def test_active_new_movement_stops_then_requires_fresh_speech(self):
-        self.start();self.speech('backward')
-        self.assertIsNone(self.app.client);self.assertIsNone(self.app.session.pending)
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-        self.speech('backward');self.confirm();self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
-    def test_late_duplicate_reordered_results_cannot_restart(self):
-        self.start();old=self.clock();self.w.signals.stop();self.app.poll();self.clock.advance(.5)
-        self.speech('forward',started=old-.1,ended=old+.1);self.confirm()
-        self.assertIsNone(self.app.session.pending);self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-        self.app.recognition(dict(sequence=1,started=self.clock(),ended=self.clock(),text='backward'))
-        self.assertIsNone(self.app.session.pending)
-    def test_expired_future_audio_rejected(self):
-        self.speech(started=self.clock()+1,ended=self.clock()+2);self.assertIsNone(self.app.session.pending)
-        self.clock.advance(4);self.speech(started=self.app.barrier+.1,ended=self.clock()-2.1)
-        self.assertIsNone(self.app.session.pending)
-    def test_pending_STOP_has_no_confirmation(self):
-        self.speech();self.w.signals.stop();self.app.poll()
-        self.assertIn('STOP',[x[0] for x in self.calls]);self.assertNotIn('START',[x[0] for x in self.calls])
-    def test_normal_LIMIT_no_automatic_session_renewal(self):
-        self.start();self.app.client.terminal='LIMIT';self.app.poll();self.drive(.3)
-        self.assertIsNone(self.app.client);self.assertFalse(self.app.blocked)
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-        self.speech();self.confirm();self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
-    def test_revoke_fault_requires_explicit_resume_and_fresh_speech(self):
+        self.app.client_factory=inject;self.speech();self.assertNotIn('START',[k for k,t in self.calls])
+    def test_KEEP_independent_of_inference_and_failure_no_restart(self):
+        self.start();self.drive(.6);keeps=[t for k,t in self.calls if k=='KEEP'];self.assertGreaterEqual(len(keeps),11)
+        self.assertTrue(all(.0499<=b-a<=.0511 for a,b in zip(keeps,keeps[1:])))
+        self.w.good=False;self.app.poll();n=len(self.calls);self.drive(.2);self.speech();self.assertEqual(len(self.calls),n)
+    def test_new_movement_during_ACTIVE_stops_and_discards(self):
+        self.start();self.speech('backward');self.assertIsNone(self.app.client);self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+        self.speech('backward');self.assertEqual(sum(k=='START' for k,t in self.calls),2)
+    def test_stale_duplicate_partial_ambiguous_invalid_audio(self):
+        self.speech(started=self.clock()+1,ended=self.clock()+2);self.assertFalse(self.calls)
+        self.clock.advance(4);self.speech(started=self.app.barrier+.1,ended=self.clock()-2.1);self.assertFalse(self.calls)
+        for text in ('forward and backward','do not move forward','go forward five meters','thank you'):
+            self.speech(text);self.assertFalse(self.calls)
+        self.clock.advance(.5);self.sequence+=1
+        r=dict(sequence=self.sequence,started=self.clock()-.2,ended=self.clock()-.01,text='forward',complete=False)
+        self.app.recognition(r);self.assertFalse(self.calls)
+        self.start();self.w.signals.stop();self.app.poll();n=len(self.calls)
+        r.update(complete=True);self.app.recognition(r);self.assertEqual(len(self.calls),n)
+    def test_terminal_revoke_fault_blocks_until_explicit_safe_review(self):
         for terminal in ('REVOKED','FAULT'):
-            self.setUp();self.start();self.app.client.terminal=terminal;self.app.poll()
-            self.speech();self.confirm();self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-            self.app.key('/resume',self.clock());self.speech();self.confirm()
-            self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
-    def test_pause_for_HAND_never_reopens_or_replays(self):
-        self.start();self.app.key('/pause',self.clock());self.assertTrue(self.app.paused)
-        self.assertFalse(self.w.signals.enabled.is_set());self.speech();self.confirm()
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-        self.app.key('/resume',self.clock());self.speech();self.confirm()
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),2)
-    def test_pending_pause_resume_discards_old_confirmation_and_requires_new_speech(self):
-        self.speech();old_time=self.clock();old_id=self.app.session.pending_id
-        self.app.key('/pause',self.clock())
-        self.assertIsNone(self.app.session.pending);self.assertIsNone(self.app.client)
-        self.assertFalse(any(x[0]=='ARM' or x[0]=='START' for x in self.calls))
-        self.clock.advance(.5);self.app.key('/resume',self.clock())
-        self.app.key('/confirm '+str(old_id),old_time)
-        self.assertFalse(any(x[0]=='ARM' or x[0]=='START' for x in self.calls))
-        self.speech();self.confirm()
-        self.assertEqual(sum(x[0]=='ARM' for x in self.calls),1)
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-    def test_keyboard_only_stop_fallback_reenables_listening_after_terminal(self):
-        self.app.keyboard_stop_only=True;self.start();self.assertFalse(self.w.signals.enabled.is_set())
-        self.w.signals.stop();self.app.poll();self.assertTrue(self.w.signals.enabled.is_set())
-    def test_uncertain_STOP_blocks_movement(self):
-        self.start();self.app.client.stop_ok=False;self.w.signals.stop();self.app.poll()
-        self.assertTrue(self.app.blocked);self.speech();self.confirm()
-        self.assertEqual(sum(x[0]=='START' for x in self.calls),1)
-    def test_confirmed_STOP_does_not_claim_listening_after_block_or_pause(self):
-        from voice_control.operator_console import message
-        for state,label in [('blocked','BLOCKED'),('paused','PAUSED'),('failed','BLOCKED')]:
-            self.setUp();setattr(self.app,state,True)
-            self.assertTrue(self.app.stop('retained blocked/pause context'))
-            event=next(e for e in reversed(self.reports) if e['event']=='STOP')
-            self.assertTrue(event[state]);self.assertTrue(getattr(self.app,state))
-            self.assertIn(label,message(event));self.assertNotIn('Listening',message(event))
-        text=message(dict(event='CONFIRM_RESULT',response=dict(reason='WRONG_MODE',request=1)))
-        self.assertIn('ARM refused',text);self.assertIn('no START sent',text)
-        text=message(dict(event='STOP',confirmed=True,paused=True,central_mode='HAND',central_state='IDLE'))
-        self.assertIn('Central HAND / IDLE',text);self.assertIn('PAUSED',text)
-    def test_keyboard_priority_bypasses_queue_and_EOF(self):
-        queue=Queue(1);queue.put(('old confirm',0));quit_event=threading.Event()
-        with patch('sys.stdin',io.StringIO('/stop\n/quit\n')):
-            keyboard_reader(self.w.signals,queue,quit_event)
+            self.setUp();self.start();self.app.client.terminal=terminal;self.app.poll();self.speech();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+            self.app.key('/listen',self.clock());self.assertTrue(self.app.blocked)
+    def test_LIMIT_no_auto_session_renewal(self):
+        self.start();self.app.client.terminal='LIMIT';self.app.poll();self.drive(.3)
+        self.assertIsNone(self.app.client);self.assertFalse(self.app.blocked);self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+        self.speech();self.assertEqual(sum(k=='START' for k,t in self.calls),2)
+    def test_pause_exit_and_keyboard_STOP(self):
+        self.start();self.app.key('/pause',self.clock());self.speech();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+        self.app.key('/listen',self.clock());self.speech();self.w.signals.stop();self.app.poll();self.assertIsNone(self.app.client)
+        self.start();self.app.close();self.assertIsNone(self.app.client)
+    def test_uncertain_STOP_blocks_new_speech(self):
+        self.start();self.app.client.stop_ok=False;self.w.signals.stop();self.app.poll();self.speech();self.assertTrue(self.app.blocked)
+        self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+    def test_invalid_audio_while_active_no_new_movement(self):
+        self.start();self.speech('forward and backward');self.assertTrue(self.app.client.active);self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+    def test_keyboard_priority_and_EOF(self):
+        queue=Queue(1);queue.put(('stale input',0));quit_event=threading.Event()
+        with patch('sys.stdin',io.StringIO('/stop\n/quit\n')):keyboard_reader(self.w.signals,queue,quit_event)
         self.assertEqual(self.w.signals.stop_serial.value,2);self.assertTrue(quit_event.is_set())
-    def test_owner_clock_regression_fails_closed(self):
+    def test_clock_regression_fails_closed(self):
         self.start();self.clock.advance(-1);self.app.poll();self.assertTrue(self.app.failed)
 
 

@@ -11,7 +11,14 @@ ap.add_argument('--hand-interactive-v2',action='store_true',default=True,help='E
 ap.add_argument("--voice-path-diag",action="store_true",help="Approved diagnostic STM32/Bridge only; record dirty source snapshot")
 ap.add_argument("--hand-final",action="store_true",help="Approved manual Neutral/NVS + HAND continuous candidate; Hand or STM32 only")
 ap.add_argument('--hand-recalibration',action='store_true',help='Hand-only reviewed dirty-source snapshot; no commit required')
+ap.add_argument('--m11',action='store_true',help='Reviewed Android/status-mode extension; retained final diagnostic configuration, no Hand build')
 a=ap.parse_args()
+if a.m11:
+ assert a.stage in ('bridge','powered') and a.hand_final and a.voice_path_diag
+ allowed={'firmware/common/icr/icr.c','firmware/common/icr/icr.h','firmware/common/icr/icr_lite.c','firmware/esp32_bridge/main/voice_b_lite.c','firmware/esp32_bridge/main/voice_b_lite.h','firmware/esp32_bridge/main/voice_udp_protocol.c','firmware/esp32_bridge/main/voice_udp_protocol.h'}
+ changed=set(subprocess.check_output(['git','diff','HEAD','--name-only','--','firmware'],cwd=R,text=True).splitlines())
+ assert changed<=allowed, 'Unexpected firmware changes in M11'
+
 if a.hand_final:assert a.stage in ("hand","powered","bridge"), "Affected boards only"
 if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
 # The synchronized RF5 candidate requires V2 on BOTH ESPs and STM32.

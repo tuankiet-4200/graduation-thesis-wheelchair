@@ -236,3 +236,11 @@ hand_responsive: build/hand_responsive
 	./build/hand_responsive
 hand_responsive_sanitize: build/hand_responsive_san
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./build/hand_responsive_san
+
+M11_CONTROL = test_m11_control.c $(filter-out voice_session_fixture.c,$(SESSION_PLATFORM))
+build/m11_control_%: $(M11_CONTROL) voice_session_fixture.c test_voice_session_native.c
+	$(CC) $(FLAGS) -DHAND_MODE_TRIPLE_CLICK=1 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(M11_CONTROL) -lm -o $@
+build/m11_control_san_%: $(M11_CONTROL) voice_session_fixture.c test_voice_session_native.c
+	$(CC) $(FLAGS) $(SAN) -DHAND_MODE_TRIPLE_CLICK=1 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(M11_CONTROL) -lm -o $@
+m11_control: build/m11_control_0 build/m11_control_1 build/m11_control_san_0 build/m11_control_san_1
+	for exe in build/m11_control_0 build/m11_control_1 build/m11_control_san_0 build/m11_control_san_1; do for c in read mode busy active timeout preempt schema; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 $$exe $$c || exit 1; done; done

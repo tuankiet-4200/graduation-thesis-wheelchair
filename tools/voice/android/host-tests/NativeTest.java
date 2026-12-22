@@ -15,6 +15,7 @@ public final class NativeTest {
             pcm=new float[samples.remaining()];
             for (int i=0; i<pcm.length; ++i) pcm[i]=samples.get()/32768.0f;
         }
+        NativeWhisper.prepare(args[0]);
         NativeWhisper.setGeneration(1);
         long started=System.nanoTime();
         String text=NativeWhisper.transcribe(args[0], pcm, 1);

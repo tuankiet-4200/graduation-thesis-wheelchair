@@ -127,7 +127,31 @@ static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool st
             }
         }
     }else if(p->type==ICR_VOICE_REQUEST){
-        if(p->flags==ICR_V_STOP || p->flags==ICR_V_CLOSE){
+        bool query_context=p->session==r->session && (uint32_t)(now-p->beacon)<=ICR_BEACON_MS;
+        bool arm_authority=r->selected==ICR_VOICE && r->released && r->have_rx &&
+                           r->voice_outcome==ICR_R_AUTHORIZED;
+        bool released_hand=r->selected==ICR_HAND && r->source_released && r->have_rx &&
+                           (uint32_t)(now-r->last_rx)<ICR_TIMEOUT_MS &&
+                           (uint32_t)(now-r->beacon)<ICR_DEADLINE_MS;
+        if(p->flags==ICR_V_QUERY && query_context){
+            /* Read-only: no accepted/seq/proof/epoch/authority mutation. */
+            uint16_t bits=(uint16_t)((stationary?ICR_Q_STATIONARY:0u)|
+                (stationary && r->output_inhibited && !r->authorized && !r->intent?ICR_Q_OUTPUT_OFF:0u)|
+                (r->authorized || arm_authority?ICR_Q_AUTHORITY:0u)|
+                (r->fault?ICR_Q_FAULT:0u)|(released_hand?ICR_Q_HAND_RELEASED:0u));
+            return (icr_packet_t){.type=ICR_RESULT,.source=ICR_STM32,.flags=ICR_R_STATUS,
+                .session=r->session,.bridge=p->bridge,.hand=p->hand,.seq=p->seq,
+                .beacon=now,.command=r->selected,.state=r->state,.age=bits};
+        }else if((p->flags==ICR_V_MODE_HAND || p->flags==ICR_V_MODE_VOICE) && query_context &&
+                  stationary && !r->authorized && !arm_authority && !r->intent && !r->fault &&
+                  (r->selected!=ICR_HAND || released_hand)){
+            /* Same actual MODE gate/revocation/replay policy as physical control. */
+            icr_packet_t mode={.type=ICR_MODE,.source=ICR_BRIDGE,.bridge=p->bridge,
+                .session=p->session,.seq=p->seq,.beacon=p->beacon,
+                .command=p->flags==ICR_V_MODE_HAND?ICR_HAND:ICR_VOICE};
+            icr_packet_t reply=voice_receive(r,&mode,stationary,false,now);
+            reply.hand=p->hand;return reply;
+        }else if(p->flags==ICR_V_STOP || p->flags==ICR_V_CLOSE){
             icr_voice_end(r,p->flags==ICR_V_STOP?ICR_R_STOPPED:ICR_R_CLOSED);
             icr_stop_local(r);outcome=p->flags==ICR_V_STOP?ICR_R_STOPPED:ICR_R_CLOSED;
         }else if(p->flags==ICR_V_KEEP && p->hand==r->voice &&

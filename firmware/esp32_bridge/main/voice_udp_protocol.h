@@ -8,7 +8,7 @@
 #define VUDP_SESSION_MS 5000u
 #define VUDP_HISTORY 32u
 typedef struct { uint32_t ip; uint16_t port; } vudp_peer_t;
-typedef enum { VUDP_OPEN, VUDP_START, VUDP_KEEP, VUDP_STOP, VUDP_CLOSE } vudp_type_t;
+typedef enum { VUDP_OPEN, VUDP_START, VUDP_KEEP, VUDP_STOP, VUDP_CLOSE, VUDP_QUERY, VUDP_MODE } vudp_type_t;
 typedef struct {
     char session[33], token[33];
     uint32_t request, active;

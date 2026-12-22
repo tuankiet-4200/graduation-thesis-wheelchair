@@ -63,6 +63,7 @@ class Tests(unittest.TestCase):
         def factory():
             c=UDPClient('192.168.4.1',8765,.15,'B_LITE_DEVICE');c.socket=self.backend.socket();self.clients.append(c);return c
         self.app=Interactive(self.workers,factory,self.reports.append,self.clock)
+        self.app.key("/listen",self.clock())
     def speech(self,text='forward'):
         self.sequence+=1;start=self.clock()+.01;self.clock.advance(.3)
         self.app.recognition(dict(sequence=self.sequence,text=text,started=start,ended=self.clock()-.01,complete=True,asr_s=.1))
@@ -79,22 +80,20 @@ class Tests(unittest.TestCase):
         self.assertFalse(c.token);self.assertFalse(c.active);self.assertFalse(c.pending);self.assertIsNone(c.device.epoch);self.assertIsNone(c.device.arm_received)
         self.assertTrue(self.workers.signals.enabled.is_set())
         self.assertTrue(any(e['event']=='MODE_WAIT' for e in self.reports))
-        self.assertIn('MODE_WAIT',message(next(e for e in self.reports if e['event']=='CONFIRM_RESULT')))
+        self.assertIn('MODE_WAIT',message(next(e for e in self.reports if e['event']=='EXECUTION_RESULT')))
     def test_no_poll_or_restart_and_repeated_explicit_HAND_refusal(self):
         self.mismatch();old_id=self.app.session.pending_id;old_start=self.clock()-.1
         for _ in range(50):self.clock.advance(.01);self.app.poll()
         self.assertEqual(self.kinds(),['ARM'])
         self.app.key('/confirm '+str(old_id),self.clock());self.assertEqual(self.kinds(),['ARM'])
         self.app.recognition(dict(sequence=99,text='backward',started=old_start,ended=self.clock()-.01));self.assertIsNone(self.app.session.pending)
-        self.sequence=99;self.speech('backward');self.assertEqual(self.kinds(),['ARM'])
-        self.confirm();self.assertEqual(self.kinds(),['ARM','ARM']);self.assertTrue(self.app.mode_wait)
+        self.sequence=99;self.speech('backward');self.assertEqual(self.kinds(),['ARM','ARM']);self.assertTrue(self.app.mode_wait)
         self.assertNotEqual(self.clients[0].session,self.clients[1].session)
     def test_switch_then_new_speech_manual_confirm_checks_central_before_START(self):
         self.mismatch();self.backend.mode='VOICE'
         for _ in range(5):self.clock.advance(.01);self.app.poll()
         self.assertEqual(self.kinds(),['ARM']);self.assertTrue(self.app.mode_wait)
-        self.speech('backward');self.assertEqual(self.kinds(),['ARM'])
-        self.confirm();self.assertEqual(self.kinds(),['ARM','ARM','START'])
+        self.speech('backward');self.assertEqual(self.kinds(),['ARM','ARM','START'])
         self.assertFalse(self.app.mode_wait);self.assertFalse(self.app.blocked);self.assertEqual(self.app.client.state,'ACTIVE')
         self.assertEqual(self.backend.sent[-1]['command']['intent'],'BACKWARD')
         self.assertNotEqual(self.backend.sent[0]['session'],self.backend.sent[1]['session'])
@@ -114,7 +113,7 @@ class Tests(unittest.TestCase):
         self.speech();self.confirm();self.assertEqual(self.kinds().count('START'),1)
         end=next(e for e in reversed(self.reports) if e['event']=='TRANSPORT_END')
         self.assertEqual(end['reason'],'START not confirmed; no replay')
-        result=next(e for e in reversed(self.reports) if e['event']=='CONFIRM_RESULT')
+        result=next(e for e in reversed(self.reports) if e['event']=='EXECUTION_RESULT')
         self.assertIsNone(result.get('unconfirmed_operation'))
         self.assertTrue(self.app.blocked);self.assertFalse(self.app.mode_wait)
         self.speech();self.confirm();self.assertEqual(self.kinds().count('START'),1)
@@ -128,7 +127,7 @@ class Tests(unittest.TestCase):
         self.speech();self.confirm()
         self.assertTrue(self.app.blocked);self.assertFalse(self.app.mode_wait)
         self.assertNotIn('START',self.kinds());self.assertIn('STOP',self.kinds())
-        result=next(e for e in reversed(self.reports) if e['event']=='CONFIRM_RESULT')
+        result=next(e for e in reversed(self.reports) if e['event']=='EXECUTION_RESULT')
         end=next(e for e in reversed(self.reports) if e['event']=='TRANSPORT_END')
         self.assertEqual(result['unconfirmed_operation'],'ARM')
         self.assertIn('ARM not confirmed; no START sent',message(result))
@@ -146,7 +145,7 @@ class Tests(unittest.TestCase):
     def test_existing_BLOCKED_or_failed_never_auto_cleared(self):
         for state in ('blocked','failed'):
             with self.subTest(state=state):
-                self.setUp();self.speech();setattr(self.app,state,True);self.confirm()
+                self.setUp();setattr(self.app,state,True);self.speech();self.confirm()
                 self.assertTrue(getattr(self.app,state));self.assertFalse(self.app.mode_wait);self.assertFalse(self.backend.sent)
     def test_real_prior_feedback_silence_remains_BLOCKED_even_after_mode_change_and_STOP(self):
         self.backend.mode='VOICE';self.speech();self.confirm()
@@ -194,7 +193,7 @@ class Tests(unittest.TestCase):
         with patch('threading.Thread.start'):
             console=Console(self.workers.signals,Queue(),threading.Event(),stdin=io.StringIO(),stdout=io.StringIO())
         self.mismatch()
-        e=next(e for e in self.reports if e['event']=='CONFIRM_RESULT');console.publish(e)
+        e=next(e for e in self.reports if e['event']=='EXECUTION_RESULT');console.publish(e)
         self.assertEqual(console.live,'MODE_WAIT');self.assertNotIn('VOICE READY',message(e))
         e=dict(event='STOP',confirmed=True,blocked=True,mode_wait=True,central_mode='VOICE',central_state='IDLE')
         console.publish(e);self.assertEqual(console.live,'BLOCKED');self.assertIn('BLOCKED remains',message(e))

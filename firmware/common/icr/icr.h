@@ -87,10 +87,17 @@ void icr_fault(icr_runtime_t *r,uint8_t reason);
 #if ICR_LITE
 /* Recoverable loss rejects/revokes, never clears a hard latch or authorizes. */
 void icr_comm_interrupt(icr_runtime_t *r,uint32_t now);
-enum { ICR_V_OPEN, ICR_V_START, ICR_V_KEEP, ICR_V_STOP, ICR_V_CLOSE };
+enum { ICR_V_OPEN, ICR_V_START, ICR_V_KEEP, ICR_V_STOP, ICR_V_CLOSE,
+       ICR_V_QUERY, ICR_V_MODE_HAND, ICR_V_MODE_VOICE };
 enum { ICR_R_REJECTED, ICR_R_AUTHORIZED, ICR_R_ACCEPTED, ICR_R_CONTINUING,
        ICR_R_STOPPED, ICR_R_CLOSED, ICR_R_COMPLETED, ICR_R_LIMIT,
-       ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE };
+       ICR_R_REVOKED, ICR_R_FAULT, ICR_R_MODE, ICR_R_STATUS };
+/* Only ICR_R_STATUS uses age as a small status bitset. No timestamp renewal. */
+#define ICR_Q_STATIONARY 1u
+#define ICR_Q_OUTPUT_OFF 2u
+#define ICR_Q_AUTHORITY 4u
+#define ICR_Q_FAULT 8u
+#define ICR_Q_HAND_RELEASED 16u
 icr_packet_t icr_voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,uint32_t now);
 void icr_voice_end(icr_runtime_t *r,uint8_t outcome);
 /* STM32 recovery-only MODE HAND. Trusted owner supplies fresh physical off +

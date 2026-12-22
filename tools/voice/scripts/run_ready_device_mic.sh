@@ -30,8 +30,16 @@ PYTHONPATH="$ROOT/tools/voice" "$VOICE_PYTHON" -B - "$VOICE_LOG_DIR" <<'PY'
 import json,sys
 from pathlib import Path
 from voice_control.udp_transport import UDPClient
+from voice_control.control import ControlClient
 p=Path(sys.argv[1]);c=UDPClient('192.168.4.1',8765,.15,'B_LITE_DEVICE');reply=None;error=None
 try:
+    status=ControlClient()
+    try:
+        actual=status.query()
+        (p/'central_readiness.json').write_text(json.dumps(actual,indent=2)+'\n')
+        if not (actual['mode']=='VOICE' and actual['output_off'] and actual['stationary'] and not actual['fault'] and not actual['authority']):
+            raise RuntimeError('Need actual central VOICE/output-off/stationary without another owner; no STOP during HAND/other owner')
+    finally:status.close()
     reply=c.stop()  # One STOP only. No ARM/START/MODE or retry.
     if not (reply['status']=='ACK' and reply['authority']=='STOPPED' and reply['mode']=='VOICE' and reply['state']=='IDLE' and reply['active']==0 and reply['token']==''):
         raise RuntimeError('Need actual central VOICE/STOPPED/IDLE; keep VM OFF')
@@ -43,6 +51,6 @@ finally:
     (p/'readiness_stop.json').write_text(json.dumps(dict(reply=reply,error=error,request_trace=c.request_trace),indent=2)+'\n')
     c.close()  # Existing restrictive CLOSE on disposal, never another START/STOP retry.
 PY
-echo 'WAIT — đang mở mic bình thường. Chỉ khi READY +idle STOP PASS: bạn tự quyết định nối VM, kiểm bánh đứng yên. Mỗi movement phải /confirm ID thủ công.'
+echo 'WAIT — đang mở mic bình thường. Chỉ khi READY +idle STOP PASS: bạn tự quyết định nối VM, kiểm bánh đứng yên. Start Listening chỉ khi mô hình an toàn; fresh final movement speech tự chạy qua ARM/START.'
 echo 'UNCERTAIN/BLOCKED/bất thường: cắt/rút VM ngay; /stop hoặc /quit; KHÔNG /resume/retry. Kết thúc: rút VM rồi /quit.'
 bash tools/voice/scripts/run_device_mic.sh

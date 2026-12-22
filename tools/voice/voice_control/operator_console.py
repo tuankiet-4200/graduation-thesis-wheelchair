@@ -16,17 +16,17 @@ import tty
 def message(e):
     kind=e.get('event')
     if kind=='STARTUP':return 'Starting microphone — keep quiet:1–2s stabilization, then400ms calibration.'
-    if kind=='READY':return ('LOCAL MOCK — NO UDP / NO MOTOR\n' if e.get('offline') else 'B_LITE_DEVICE — actual central acceptance required\n')+'VOICE READY — Listening\nSay Forward / Go back / Left / Right / Stop.'
-    if kind=='PENDING_CONFIRMATION':return f'Heard: {e["text"]!r}\nCommand: {e["command"]["intent"]}\n{e["prompt"]} or /cancel —10s, no automatic confirmation.'
-    if kind=='CONFIRM_RESULT':
+    if kind=='READY':return ('LOCAL MOCK — NO UDP / NO MOTOR\n' if e.get('offline') else 'B_LITE_DEVICE — actual central acceptance required\n')+'MIC READY — PAUSED. Type /listen only when riderless model is safe. Recognized movement executes automatically.'
+    if kind=='AUTO_EXECUTE':return f'Heard: {e["text"]!r} → {e["command"]["intent"]}; checking central authority.'
+    if kind=='EXECUTION_RESULT':
         if e.get('unconfirmed_operation')=='ARM':
             return 'BLOCKED — ARM not confirmed; no START sent. CUT VM; review before a new session.'
-        if e.get('offline'):return 'CONFIRMED LOCAL ONLY — no UDP / no motor. Listening.'
+        if e.get('offline'):return 'EXECUTED LOCAL ONLY — no UDP / no motor. Listening.'
         r=e.get('response') or {}
         if e.get('mode_wait'):
-            return 'MODE_WAIT — HAND selected; ARM refused, no START. Switch stationary to VOICE; say a NEW command and confirm its NEW ID. No /resume needed.'
+            return 'MODE_WAIT — HAND selected; ARM refused, no START. Switch stationary to VOICE; say a NEW final command. No /resume needed.'
         if r.get('reason')=='WRONG_MODE' and r.get('request')==1:
-            return 'BLOCKED — ARM refused: HAND selected; no START sent. Stationary VOICE ACK required, then /resume and fresh speech/confirmation.'
+            return 'BLOCKED — ARM refused: HAND selected; no START sent. Stationary VOICE ACK required, then /resume and fresh final speech.'
         return ('ACTIVE — STM32 ACCEPTED. Say Stop or /stop.' if r.get('authority')=='ACCEPTED' and r.get('state')=='ACTIVE' else 'BLOCKED — START not confirmed; review before resuming.')
     if kind=='STOP':
         if not (e.get('offline') or e.get('confirmed')):return 'STOP UNCERTAIN — CUT VM; BLOCKED.'
@@ -36,16 +36,16 @@ def message(e):
         if e.get('failed'):return prefix+' BLOCKED — worker/application failed; keep VM OFF.'
         if e.get('blocked'):return prefix+' BLOCKED remains — review with VM OFF; /resume only after safe VOICE readiness.'
         if e.get('paused'):return prefix+' PAUSED — switch only while stationary; /resume after actual VOICE ACK.'
-        if e.get('mode_wait'):return prefix+' MODE_WAIT — new speech +confirmation checks actual VOICE authority; no automatic restart.'
+        if e.get('mode_wait'):return prefix+' MODE_WAIT — new final speech checks actual VOICE authority; no automatic restart.'
         if e.get('central_mode') and e.get('central_state')=='IDLE':return prefix+' Listening.'
         return 'STOPPED — LOCAL ONLY; no hardware claim. Listening.' if e.get('offline') else 'STOP confirmed — Listening.'
     if kind=='ASR_RECOVERED':return 'Recognition timed out; pending cleared. Pause briefly, then say a fresh command.'
     if kind=='PENDING_CANCELLED':return 'Pending canceled: '+e['reason']+' — Listening.'
-    if kind=='CONFIRMATION_EXPIRED':return 'Confirmation expired — Listening.'
-    if kind=='CONFIRMATION_REJECTED':return 'Confirmation rejected — use the current ID only.'
+    if kind=='AUTO_EXECUTE':return 'AUTO — fresh final utterance; requesting central authorization.'
+    if kind=='INPUT_REJECTED':return e.get('reason','Input rejected')
     if kind=='LISTENING':return 'VOICE READY — Listening.'
-    if kind=='MODE_WAIT':return 'MODE_WAIT — no VOICE authority. Choose VOICE while stationary; new speech +manual confirmation, no /resume. No command replay.'
-    if kind=='MODE_READY':return 'VOICE authority verified by STM32 — stationary ARM passed for this freshly confirmed command.'
+    if kind=='MODE_WAIT':return 'MODE_WAIT — no VOICE authority. Choose VOICE while stationary; new final speech, no /resume. No command replay.'
+    if kind=='MODE_READY':return 'VOICE authority verified by STM32 — stationary ARM passed for this fresh utterance.'
     if kind=='PAUSED':return 'PAUSED — no movement; /resume needs fresh speech.'
     if kind in ('FAIL_CLOSED','UNCERTAIN'):return 'BLOCKED — '+e.get('reason','failure')+'; CUT VM, no automatic restart.'
     if kind=='TERMINAL':return e['state']+' — '+('Listening.' if e['state'] in ('STOPPED','COMPLETED','LIMIT','CLOSED') else 'BLOCKED; CUT VM and review.')
@@ -68,7 +68,7 @@ class Console:
         kind=e.get('event')
         if kind=='LIVE_STATUS':
             state=e['state']
-            if state=='PENDING':value=f"PENDING — /confirm {e['pending_id']} or /cancel"
+            if state=='PENDING':value='AUTHORIZING — central admission'
             elif state=='RECORDING':value='RECORDING — speech detected'
             elif state=='RECOGNIZING':value='RECOGNIZING'
             elif state=='WAITING_QUIET':value='RECOVERING — pause briefly; waiting for quiet input'
@@ -76,7 +76,7 @@ class Console:
             else:value=state
             with self.live_lock:
                 self.live=value;self.live_dirty=True
-                if state=='PENDING':self.pending_prompt=f"/confirm {e['pending_id']} or /cancel"
+                if state=='PENDING':self.pending_prompt=None
                 elif state in ('RECOVERING','BLOCKED','PAUSED'):self.pending_prompt=None
             return
         if kind in ('REJECTED_TRANSCRIPT','INCOMPLETE_UTTERANCE','DISCARDED_STALE_AUDIO'):
@@ -90,9 +90,9 @@ class Console:
                     self.toast_at=now;self.toast_until=now+2;self.live_dirty=True
             return
         with self.live_lock:
-            if kind=='READY':self.live='LISTENING';self.live_dirty=True
-            if kind=='PENDING_CONFIRMATION':self.pending_prompt=e['prompt']+' or /cancel'
-            elif kind in ('STOP','PENDING_CANCELLED','CONFIRMATION_EXPIRED','CONFIRM_RESULT','FAIL_CLOSED','UNCERTAIN','ASR_RECOVERED','PAUSED','TERMINAL','MODE_WAIT','MODE_READY'):
+            if kind=='READY':self.live='PAUSED — /listen';self.live_dirty=True
+            if kind=='AUTO_EXECUTE':self.pending_prompt=None;self.live='AUTHORIZING';self.live_dirty=True
+            elif kind in ('STOP','PENDING_CANCELLED','CONFIRMATION_EXPIRED','EXECUTION_RESULT','FAIL_CLOSED','UNCERTAIN','ASR_RECOVERED','PAUSED','TERMINAL','MODE_WAIT','MODE_READY','LISTENING'):
                 self.pending_prompt=None
                 if kind=='STOP':self.live=('BLOCKED' if e.get('blocked') or e.get('failed') or not (e.get('offline') or e.get('confirmed')) else 'PAUSED' if e.get('paused') else 'MODE_WAIT' if e.get('mode_wait') else 'STOPPED')
                 elif kind in ('FAIL_CLOSED','UNCERTAIN'):self.live='BLOCKED'
@@ -100,7 +100,7 @@ class Console:
                 elif kind=='ASR_RECOVERED':self.live='RECOVERING — pause briefly'
                 elif kind=='MODE_WAIT':self.live='MODE_WAIT'
                 elif kind=='MODE_READY':self.live='AUTHORIZED — awaiting confirmed START result'
-                elif kind=='CONFIRM_RESULT':
+                elif kind=='EXECUTION_RESULT':
                     response=e.get('response') or {}
                     self.live='LISTENING' if e.get('offline') else 'MODE_WAIT' if e.get('mode_wait') else 'ACTIVE' if response.get('authority')=='ACCEPTED' and response.get('state')=='ACTIVE' else 'BLOCKED'
                 elif kind=='TERMINAL':self.live=e['state'] if e['state'] in ('STOPPED','COMPLETED','LIMIT','CLOSED') else 'BLOCKED'

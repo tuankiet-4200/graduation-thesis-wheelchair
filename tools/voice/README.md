@@ -1,3 +1,16 @@
+# M11 current normal application
+
+Normal PC Voice now executes fresh final utterances automatically after explicit
+`/listen`; central ARM/START, freshness, STOP and all runtime guards remain.
+No `/confirm` prompt or Manual/Auto selector in the normal microphone app.
+Use `bash tools/voice/scripts/run_ready_device_mic.sh` after approved paired M11
+Bridge/STM32 deployment; Android must be closed. See
+[operator/build scope](../../docs/testing/M11_ANDROID_AUTO_VOICE_VI.md) and
+[offline Android](android/README.md). The CLI text/mock/manual APIs below are retained
+as historical development tools, not the normal microphone workflow.
+
+---
+
 **20December Phase1 PC latency candidate:** use
 `bash tools/voice/scripts/run_device_mic.sh` from the active develop worktree.
 This persistent device launcher selects four measured CPU threads; ASR/freshness

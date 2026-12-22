@@ -26,6 +26,7 @@ typedef struct {
 #endif
     bool have_status,queued,awaiting,ready_reply,stop_pending,feedback_ready,source_valid;
     bool central_available; /* Soft UART recovery blocks grants, not restrictive replies. */
+    bool app_control;
 } vbl_t;
 void vbl_init(vbl_t *,uint64_t);
 void vbl_reset(void *);

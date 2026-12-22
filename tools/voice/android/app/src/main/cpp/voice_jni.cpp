@@ -4,10 +4,14 @@
 #include <chrono>
 #include <cmath>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
 static std::atomic<jlong> generation{0};
+static std::mutex model_mutex;
+static std::unique_ptr<whisper_context, decltype(&whisper_free)> context(nullptr, whisper_free);
+static std::string loaded_model;
 using Clock = std::chrono::steady_clock;
 struct Request { jlong token; Clock::time_point deadline; };
 static bool aborted(void * data) {
@@ -28,8 +32,8 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
     try {
         if (!path || !audio) return fail(env, "missing model/audio");
         const jsize count = env->GetArrayLength(audio);
-        if (count < 4000 || count > 128000) return fail(env, "audio must be 0.25 to 8 seconds");
-        Request request{token, Clock::now() + std::chrono::seconds(60)};
+        if (count < 4000 || count > 32000) return fail(env, "audio must be 0.25 to 2 seconds");
+        Request request{token, Clock::now() + std::chrono::seconds(2)};
         if (aborted(&request)) return fail(env, "cancelled");
         std::vector<float> pcm(count);
         env->GetFloatArrayRegion(audio, 0, count, pcm.data());
@@ -40,16 +44,8 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
             energy += sample * sample;
         }
         if (std::sqrt(energy / count) < 0.001) return fail(env, "silent audio");
-        const char * chars = env->GetStringUTFChars(path, nullptr);
-        if (!chars) return nullptr;
-        std::string model(chars);
-        env->ReleaseStringUTFChars(path, chars);
-        auto config = whisper_context_default_params();
-        config.use_gpu = false;
-        config.flash_attn = true; // same as the pinned CLI default
-        std::unique_ptr<whisper_context, decltype(&whisper_free)> context(
-            whisper_init_from_file_with_params(model.c_str(), config), whisper_free);
-        if (!context) return fail(env, "could not load model");
+        std::lock_guard<std::mutex> lock(model_mutex);
+        if (!context) return fail(env, "model not prepared");
         if (aborted(&request)) return fail(env, "cancelled or timed out");
         auto params = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
         params.strategy = WHISPER_SAMPLING_BEAM_SEARCH;
@@ -72,4 +68,18 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
         if (text.empty()) return fail(env, "empty transcript");
         return env->NewStringUTF(text.c_str());
     } catch (const std::exception & exc) { return fail(env, exc.what()); }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_thesis_voice_NativeWhisper_prepare(JNIEnv * env, jclass, jstring path) {
+    if (!path) { fail(env, "missing model"); return; }
+    const char * chars = env->GetStringUTFChars(path, nullptr);
+    if (!chars) return;
+    std::string model(chars); env->ReleaseStringUTFChars(path, chars);
+    std::lock_guard<std::mutex> lock(model_mutex);
+    if (context && loaded_model == model) return;
+    auto config = whisper_context_default_params(); config.use_gpu=false; config.flash_attn=true;
+    context.reset(whisper_init_from_file_with_params(model.c_str(), config));
+    if (!context) { fail(env, "could not load offline model"); return; }
+    loaded_model=model;
 }

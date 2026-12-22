@@ -3,6 +3,22 @@
 #include <stdio.h>
 #include <string.h>
 static bool same_peer(vudp_peer_t a,vudp_peer_t b){return a.ip==b.ip && a.port==b.port;}
+static size_t control_response(const vudp_request_t *r,const icr_packet_t *p,const char *error,char *out,size_t cap)
+{
+    bool ok=p && (p->flags==ICR_R_STATUS || p->flags==ICR_R_MODE);
+    unsigned bits=ok?(p->flags==ICR_R_MODE?3u:p->age):0u;
+    int n=snprintf(out,cap,"{\"v\":2,\"kind\":\"B_LITE_CONTROL\",\"session\":\"%s\",\"request\":%lu,"
+        "\"type\":\"%s\",\"status\":\"%s\",\"reason\":\"%s\",\"mode\":\"%s\",\"state\":\"%s\","
+        "\"epoch\":\"%016llx\",\"report\":%lu,\"stationary\":%s,\"output_off\":%s,\"authority\":%s,\"fault\":%s,\"hand_released\":%s}",
+        r->session,(unsigned long)r->request,r->type==VUDP_QUERY?"QUERY_STATUS":"MODE_REQUEST",
+        ok?"ACK":"REJECT",ok?"OK":error,
+        !ok?"UNKNOWN":p->command==ICR_HAND?"HAND":p->command==ICR_VOICE?"VOICE":"OFF",
+        !ok?"UNKNOWN":p->state==ICR_FAULT?"FAULT":p->state==ICR_RUNNING?"ACTIVE":"IDLE",
+        (unsigned long long)(ok?p->session:0),(unsigned long)(ok?p->beacon:0),
+        bits&ICR_Q_STATIONARY?"true":"false",bits&ICR_Q_OUTPUT_OFF?"true":"false",
+        bits&ICR_Q_AUTHORITY?"true":"false",bits&ICR_Q_FAULT?"true":"false",bits&ICR_Q_HAND_RELEASED?"true":"false");
+    return n>0 && (size_t)n<cap && (size_t)n<=VUDP_MAX_PACKET?(size_t)n:0;
+}
 static size_t response(const vudp_request_t *r,uint8_t mode,const char *authority,const char *reason,
                        uint32_t active,const char *token,uint64_t epoch,uint32_t elapsed,uint32_t report,char *out,size_t cap)
 {
@@ -23,6 +39,7 @@ void vbl_reset(void *context)
     VPD_DO(vpd_reset(v->now,(uint32_t)v->phase,v->protocol.bound?1u:0u));
     if(v->protocol.bound || v->queued || v->awaiting || v->phase!=VBL_IDLE)v->stop_pending=true;
     vudp_reset(&v->protocol);v->queued=v->awaiting=v->ready_reply=v->feedback_ready=v->source_valid=false;
+    v->app_control=false;
 #if HAND_MODE_TRIPLE_CLICK
     v->internal_stop=false;
 #endif
@@ -46,6 +63,11 @@ static void exclusive(vbl_t *v,const vudp_request_t *r,vudp_peer_t peer,uint8_t 
 bool vbl_control_stop(vbl_t *v,uint32_t now)
 {
     vbl_tick(v,now);
+    /* Physical mode gesture takes precedence over a read-only app query.
+     * Discard only its route; a late RESULT cannot match the next wire seq. */
+    if(v->app_control && v->request.type==VUDP_QUERY){
+        v->queued=v->awaiting=v->ready_reply=v->app_control=false;
+    }
     if(v->queued||v->awaiting||v->protocol.bound||v->phase!=VBL_IDLE||v->wire_seq==UINT32_MAX)return false;
     v->pending=(icr_packet_t){.type=ICR_VOICE_REQUEST,.source=ICR_VOICE,.bridge=v->bridge,
         .hand=v->connection,.seq=next_wire(v),.flags=ICR_V_STOP};
@@ -87,7 +109,15 @@ void vbl_tick(vbl_t *v,uint32_t now)
 {
     v->now=now;
     if((v->queued && (uint32_t)(now-v->queued_at)>ICR_QUEUE_MS) ||
-       (v->awaiting && (uint32_t)(now-v->sent_at)>=ICR_BEACON_MS)){VPD_DO(vpd_cause(v->queued?VPD_QUEUE:VPD_RESULT_TIMEOUT,now,0));vbl_reset(v);return;}
+       (v->awaiting && (uint32_t)(now-v->sent_at)>=ICR_BEACON_MS)){
+        if(v->app_control){
+            /* A status read timeout cannot STOP HAND, renew proof or revoke. */
+            v->queued=v->awaiting=v->app_control=false;
+            v->reply_request=v->request;v->reply_peer=v->peer;v->result=(icr_packet_t){0};v->ready_reply=true;
+            return;
+        }
+        VPD_DO(vpd_cause(v->queued?VPD_QUEUE:VPD_RESULT_TIMEOUT,now,0));vbl_reset(v);return;
+    }
     if(v->source_valid && (uint32_t)(now-v->source_at)>=VBL_SOURCE_MS){VPD_DO(vpd_cause(VPD_SOURCE,now,0));retire(v);return;}
     if(v->phase==VBL_ARMED && (uint32_t)(now-v->arm_at)>=VBL_ARM_MS){VPD_DO(vpd_cause(VPD_ARM_TIMEOUT,now,0));vbl_reset(v);return;}
     if((v->phase==VBL_ACTIVE || v->phase==VBL_STARTING) && (uint32_t)(now-v->arm_at)>VBL_ELAPSED_MAX+VBL_ARM_MS)
@@ -134,6 +164,30 @@ size_t vbl_receive(void *context,const void *raw,size_t n,vudp_peer_t peer,uint3
         goto reject;
     }
     if(!r.voice){error="WRONG_SOURCE";goto reject;}
+    if(r.type==VUDP_QUERY || r.type==VUDP_MODE){
+        if(!v->central_available || !v->have_status || (uint32_t)(now-v->status_at)>=ICR_BEACON_MS)
+            return control_response(&r,NULL,"CENTRAL_STALE",out,cap);
+        if(r.type==VUDP_QUERY && v->phase==VBL_ACTIVE && v->status.session==v->epoch &&
+           v->status.state==ICR_RUNNING && !v->status.intent){
+            /* Current central epoch/STATUS plus actual START-confirmed VOICE
+             * selection. Read-only, no UART contention or authority/health refresh. */
+            icr_packet_t live={.flags=ICR_R_STATUS,.session=v->status.session,.beacon=v->status.beacon,
+                .command=ICR_VOICE,.state=ICR_RUNNING,.age=ICR_Q_AUTHORITY};
+            return control_response(&r,&live,"OK",out,cap);
+        }
+        if(v->phase!=VBL_IDLE || v->protocol.bound || v->queued || v->awaiting || v->ready_reply)
+            return control_response(&r,NULL,"BUSY",out,cap);
+#if HAND_MODE_TRIPLE_CLICK
+        if(v->control_lock)return control_response(&r,NULL,"MODE_PENDING",out,cap);
+#endif
+        if(v->connection==UINT64_MAX || (r.type==VUDP_MODE && v->mode_seq==UINT32_MAX))
+            return control_response(&r,NULL,"EXHAUSTED",out,cap);
+        ++v->connection; /* Unique RPC correlation across query/wire and MODE sequence domains. */
+        exclusive(v,&r,peer,r.type==VUDP_QUERY?ICR_V_QUERY:r.command==ICR_HAND?ICR_V_MODE_HAND:ICR_V_MODE_VOICE);
+        v->pending.session=v->status.session;v->pending.beacon=v->status.beacon;
+        if(r.type==VUDP_MODE)v->pending.seq=++v->mode_seq;
+        v->app_control=true;return 0;
+    }
     if(r.type==VUDP_STOP){
         VPD_DO(vpd_cause(VPD_STOP,now,0));vbl_reset(v);exclusive(v,&r,peer,ICR_V_STOP);return 0;
     }
@@ -205,6 +259,11 @@ void vbl_result(vbl_t *v,const icr_packet_t *p)
     if(p->type!=ICR_RESULT || p->source!=ICR_STM32 || p->bridge!=v->bridge)return;
     if(v->awaiting && p->seq==v->pending.seq && p->hand==v->pending.hand &&
        (v->pending.type==ICR_MODE || p->intent==v->pending.intent)){
+        if(v->app_control){
+            v->awaiting=v->app_control=false;
+            if(p->flags==ICR_R_STATUS || p->flags==ICR_R_MODE)v->mode=p->command;
+            save_reply(v,&v->request,v->peer,p);return;
+        }
         vudp_request_t request=v->request;vudp_peer_t peer=v->peer;v->awaiting=false;v->mode=p->command;
 #if HAND_MODE_TRIPLE_CLICK
         if(v->internal_stop){v->internal_stop=false;return;}
@@ -236,6 +295,8 @@ size_t vbl_reply(void *context,vudp_peer_t *peer,char *out,size_t cap)
     vbl_t *v=context;const char *authority="REJECTED",*reason="CENTRAL_REJECTED";
     if(v->ready_reply){
         v->ready_reply=false;*peer=v->reply_peer;uint8_t code=v->result.flags;
+        if(v->reply_request.type==VUDP_QUERY || v->reply_request.type==VUDP_MODE)
+            return control_response(&v->reply_request,&v->result,"CENTRAL_REJECTED_OR_TIMEOUT",out,cap);
         switch(code){
         case ICR_R_AUTHORIZED:authority="AUTHORIZED";reason="OK";break;
         case ICR_R_ACCEPTED:authority="ACCEPTED";reason="OK";break;

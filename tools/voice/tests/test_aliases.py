@@ -52,14 +52,11 @@ class AliasOwnerTests(unittest.TestCase):
     setUp=base.InteractiveTests.setUp
     speech=base.InteractiveTests.speech
     confirm=base.InteractiveTests.confirm
-    def test_alias_repeat_does_not_extend_pending_or_confirm(self):
-        self.speech('forward');deadline=self.app.session.deadline;pending=self.app.session.pending_id
-        for text in ('go forward','go straight'):
-            self.speech(text);self.assertEqual(self.app.session.deadline,deadline);self.assertEqual(self.app.session.pending_id,pending)
-        self.assertFalse(self.calls);self.confirm();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
-    def test_conflicting_alias_cancels_without_replacement(self):
-        self.speech('left');self.speech('right');self.assertIsNone(self.app.session.pending)
-        self.confirm();self.assertFalse(self.calls)
+    def test_each_alias_auto_executes_once(self):
+        for text in ('go forward','go straight','go back','backwards','left','right'):
+            self.setUp();self.speech(text);self.confirm();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+    def test_new_alias_during_active_stops_and_discards(self):
+        self.speech('left');self.speech('right');self.assertIsNone(self.app.client);self.assertEqual(sum(k=='START' for k,t in self.calls),1)
     def test_incomplete_and_stale_aliases_cannot_create_authority(self):
         for text in ('go straight','go back','left','right','backwards'):
             self.sequence+=1;self.clock.advance(.5)
@@ -71,6 +68,6 @@ class AliasOwnerTests(unittest.TestCase):
     def test_STOP_priority_revokes_alias_pending_no_confirmation(self):
         self.speech('go back');old=self.app.session.pending_id;self.w.signals.stop();self.app.poll()
         self.assertIsNone(self.app.session.pending);self.app.key(f'/confirm {old}',self.clock())
-        self.assertNotIn('START',[k for k,t in self.calls]);self.assertIn('STOP',[k for k,t in self.calls])
+        self.assertEqual(sum(k=='START' for k,t in self.calls),1);self.assertIn('STOP',[k for k,t in self.calls])
 
 if __name__=='__main__':unittest.main(verbosity=2)

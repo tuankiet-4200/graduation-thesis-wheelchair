@@ -20,12 +20,13 @@ static bool schema(const icr_packet_t *p)
             !p->hand && !p->intent && p->bridge && p->seq &&
             (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE);
     case ICR_VOICE_REQUEST:
-        return p->source==ICR_VOICE && p->flags<=ICR_V_CLOSE && !p->age && !p->state &&
+        return p->source==ICR_VOICE && p->flags<=ICR_V_MODE_VOICE && !p->age && !p->state &&
             p->bridge && p->hand && p->seq &&
             ((p->flags==ICR_V_START || p->flags==ICR_V_KEEP)?
                 (p->command>=1 && p->command<=4 && p->intent!=0):(!p->command && !p->intent));
     case ICR_RESULT:
-        return p->source==ICR_STM32 && p->flags<=ICR_R_MODE && !p->age &&
+        return p->source==ICR_STM32 && p->flags<=ICR_R_STATUS &&
+            (p->flags==ICR_R_STATUS?p->age<=31u:!p->age) &&
             p->state<=ICR_FAULT &&
             (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE);
 #endif

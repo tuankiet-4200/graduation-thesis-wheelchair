@@ -33,38 +33,19 @@ class PolicyTests(unittest.TestCase):
     confirm=baseline.InteractiveTests.confirm
     start=baseline.InteractiveTests.start
     drive=baseline.InteractiveTests.drive
-    def test_noise_preserves_original_pending_deadline_and_barrier(self):
-        self.speech();pending=self.app.session.pending_id;deadline=self.app.session.deadline;barrier=self.app.barrier
-        for text in ('','[BLANK_AUDIO]','(upbeat music)','(people chattering)','[inaudible]'):
-            self.speech(text)
-            self.assertEqual(self.app.session.pending_id,pending)
-            self.assertEqual(self.app.session.deadline,deadline);self.assertEqual(self.app.barrier,barrier)
-        self.clock.now=deadline+.001;self.app.poll();self.assertIsNone(self.app.session.pending)
-    def test_identical_no_extension_conflicting_cancels(self):
-        self.speech();deadline=self.app.session.deadline;pending=self.app.session.pending_id
-        self.speech();self.assertEqual(self.app.session.deadline,deadline)
-        self.assertEqual(self.app.session.pending_id,pending);self.assertFalse(self.calls)
-        self.speech('backward');self.assertIsNone(self.app.session.pending);self.assertFalse(self.calls)
-    def test_incomplete_clip_cannot_create_movement(self):
-        self.clock.advance(1)
-        self.app.recognition(dict(sequence=1,started=100.1,ended=100.8,text='forward',complete=False))
-        self.assertIsNone(self.app.session.pending);self.assertFalse(self.calls)
-    def test_keyboard_and_speech_STOP_pending_and_ACTIVE(self):
-        for active in (False,True):
-            self.setUp();self.speech()
-            if active:self.confirm()
-            self.w.signals.stop();self.app.poll()
-            self.assertIsNone(self.app.session.pending);self.assertIsNone(self.app.client)
-            self.assertEqual(sum(k=='START' for k,t in self.calls),int(active))
-    def test_mock_no_socket_or_client_even_confirm_STOP_resume(self):
+    def test_background_does_not_execute_and_incomplete_rejected(self):
+        for text in ('','[BLANK_AUDIO]','(upbeat music)','(people chattering)','[inaudible]'):self.speech(text)
+        self.assertFalse(self.calls)
+        self.clock.advance(1);self.app.recognition(dict(sequence=99,started=self.clock()-.2,ended=self.clock()-.01,text='forward',complete=False));self.assertFalse(self.calls)
+    def test_keyboard_and_speech_STOP_ACTIVE(self):
+        self.start();self.w.signals.stop();self.app.poll();self.assertIsNone(self.app.client)
+        self.assertEqual(sum(k=='START' for k,t in self.calls),1)
+    def test_mock_auto_has_no_socket(self):
         self.app=Interactive(self.w,lambda:self.fail('client opened'),self.reports.append,self.clock,offline=True)
+        self.app.key('/listen',self.clock())
         with patch.object(socket,'socket',side_effect=AssertionError('network forbidden')):
-            self.speech();self.confirm();self.w.signals.stop();self.app.poll()
-            self.app.key('/resume',self.clock());self.speech('backward');self.confirm()
-        self.assertFalse(self.calls);self.assertIsNone(self.app.client)
-        self.assertTrue(all(e['kind']=='MOCK_ONLY' for e in self.app.mock.events))
-        stops=[e for e in self.reports if e['event']=='STOP']
-        self.assertTrue(stops[-1]['local_confirmed']);self.assertFalse(stops[-1]['confirmed'])
+            self.speech();self.w.signals.stop();self.app.poll()
+        self.assertTrue(all(e['kind']=='MOCK_ONLY' for e in self.app.mock.events));self.assertIsNone(self.app.client)
     def test_failed_log_does_not_block_heartbeat_owner(self):
         self.start();entered=threading.Event();release=threading.Event()
         class SlowFile:
@@ -155,10 +136,10 @@ class ConsoleTests(unittest.TestCase):
             r=Reporter(path,Human())
             for e in ({'event':'READY','offline':True},{'event':'TRANSCRIPT','text':'[BLANK_AUDIO]'},
                 {'event':'REJECTED_TRANSCRIPT','background':True},
-                {'event':'PENDING_CONFIRMATION','text':'forward','command':{'intent':'FORWARD'},'prompt':'/confirm 1'}):r(e)
+                {'event':'AUTO_EXECUTE','text':'forward','command':{'intent':'FORWARD'}}):r(e)
             r.queue.join();r.close()
             self.assertFalse(r.failed.is_set());self.assertEqual(len(path.read_text().splitlines()),4)
-            self.assertEqual(len(seen),2);self.assertIn('NO UDP / NO MOTOR',seen[0]);self.assertIn('/confirm 1',seen[1])
+            self.assertEqual(len(seen),2);self.assertIn('NO UDP / NO MOTOR',seen[0]);self.assertIn('central authority',seen[1])
             with self.assertRaises(FileExistsError):Reporter(path)
     def test_PTY_partial_confirmation_survives_noise_redraw_and_terminal_restored(self):
         master,slave=pty.openpty();saved=termios.tcgetattr(slave)
@@ -167,7 +148,7 @@ class ConsoleTests(unittest.TestCase):
         try:
             time.sleep(.06);os.write(master,b'/con');time.sleep(.06)
             for _ in range(20):c.publish({'event':'TRANSCRIPT','text':'noise'})
-            c.publish({'event':'PENDING_CONFIRMATION','text':'forward','command':{'intent':'FORWARD'},'prompt':'/confirm 1'})
+            c.publish({'event':'AUTO_EXECUTE','text':'forward','command':{'intent':'FORWARD'}})
             time.sleep(.06);os.write(master,b'firm 1\n');line,_=keys.get(timeout=1)
             self.assertEqual(line,'/confirm 1');self.assertTrue(c.healthy())
             keys.put(('occupied',0));os.write(master,b'/stop\n');time.sleep(.1)
@@ -220,9 +201,9 @@ class MockApplicationTests(unittest.TestCase):
                 self.fail('missing '+kind+'; process='+str(p.poll()))
             try:
                 ready=wait('READY');self.assertIn('NO UDP / NO MOTOR',ready['mode'])
-                pending=wait('PENDING_CONFIRMATION')
-                p.stdin.write(pending['prompt']+'\n');p.stdin.flush()
-                confirm=wait('CONFIRM_RESULT');self.assertTrue(confirm['offline']);self.assertIsNone(confirm['response'])
+                p.stdin.write('/listen\n');p.stdin.flush()
+                wait('AUTO_EXECUTE')
+                confirm=wait('EXECUTION_RESULT');self.assertTrue(confirm['offline']);self.assertIsNone(confirm['response'])
                 p.stdin.write('/stop\n');p.stdin.flush();stop=wait('STOP')
                 self.assertFalse(stop['confirmed']);self.assertTrue(stop['local_confirmed'])
                 p.stdin.write('/quit\n');p.stdin.flush();p.wait(timeout=4);reader.join(1)

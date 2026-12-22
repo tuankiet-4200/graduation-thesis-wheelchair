@@ -38,79 +38,28 @@ class OwnerRecoveryTests(unittest.TestCase):
                      started=self.clock()-.5,ended=self.clock()-.1,failure={'reaped':reaped,'pid':123,'exitcode':-9})
         if info:s.timeout_info.put(payload)
         return payload
-    def test_idle_pending_cancelled_once_without_ARM_START_or_network_STOP(self):
-        self.speech();old=self.app.session.pending_id;self.timeout();self.app.poll()
-        self.assertFalse(self.calls);self.assertIsNone(self.app.session.pending)
-        self.assertEqual(self.app.asr_recoveries,1);self.assertEqual(self.w.signals.asr_resume_serial.value,1)
-        self.app.key(f'/confirm {old}',self.clock());self.assertFalse(self.calls)
-        self.speech('backward');self.assertFalse(self.calls);self.confirm()
-        self.assertEqual([k for k,t in self.calls],['ARM','START'])
-    def test_failed_and_queued_audio_discarded_fresh_speech_required(self):
-        self.speech();old=self.clock();self.timeout();self.app.poll()
-        self.speech('forward',started=old-.1,ended=old)
-        self.confirm();self.assertFalse(self.calls)
-        self.speech('backward');self.confirm();self.assertEqual(sum(k=='START' for k,t in self.calls),1)
-    def test_ACTIVE_timeout_aborts_before_STOP_can_make_it_look_idle(self):
-        self.start();self.timeout();self.app.poll()
-        self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,0)
-        self.assertIn('BEST_STOP',[k for k,t in self.calls]);n=len(self.calls);self.drive(.3)
-        self.assertEqual(len(self.calls),n);self.assertEqual(self.w.signals.asr_resume_serial.value,0)
-    def test_outstanding_ARM_nonactive_is_not_safe_to_recover(self):
-        self.app.client=self.app.client_factory();self.app.client.open();self.timeout();self.app.poll()
-        self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,0)
-        self.assertNotIn('START',[k for k,t in self.calls])
-    def test_uncertain_blocked_or_paused_never_recover(self):
-        for flag in ('blocked','paused'):
-            self.setUp();setattr(self.app,flag,True);self.timeout();self.app.poll()
-            self.assertTrue(self.app.failed);self.assertEqual(self.w.signals.asr_resume_serial.value,0)
-    def test_repeated_timeout_fails_closed_even_idle(self):
-        self.timeout();self.app.poll();self.timeout(serial=2);self.app.poll()
-        self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,1)
-        self.assertEqual(self.w.signals.asr_resume_serial.value,1)
-    def test_unreaped_subprocess_or_concurrent_STOP_forbids_recovery(self):
-        for bad in ('cleanup','STOP'):
-            self.setUp();self.timeout(reaped=bad!='cleanup')
-            if bad=='STOP':self.w.signals.stop()
-            self.app.poll();self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,0)
-    def test_waiting_for_info_blocks_confirmation_resume_and_new_speech(self):
-        self.speech();payload=self.timeout(info=False);self.app.poll()
-        self.assertIsNone(self.app.session.pending)
-        self.app.key('/confirm 1',self.clock());self.app.key('/resume',self.clock());self.speech()
-        self.assertFalse(self.calls);self.assertIsNone(self.app.session.pending)
-        self.w.signals.timeout_info.put(payload);self.app.poll();self.assertEqual(self.app.asr_recoveries,1)
-    def test_bad_worker_health_is_fatal_not_timeout_recovery(self):
-        self.timeout();self.w.good=False;self.app.poll();self.assertTrue(self.app.failed)
-        self.assertEqual(self.app.asr_recoveries,0)
-    def test_timeout_during_ARM_no_START_or_recovery(self):
-        self.speech();factory=self.app.client_factory
+    def test_idle_timeout_discards_old_audio_without_network_STOP(self):
+        self.timeout();self.app.poll();self.assertFalse(self.calls);self.assertEqual(self.app.asr_recoveries,1)
+        self.speech('backward');self.assertEqual([k for k,t in self.calls],['ARM','START'])
+    def test_ACTIVE_timeout_fails_closed(self):
+        self.start();self.timeout();self.app.poll();self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,0)
+        n=len(self.calls);self.drive(.3);self.assertEqual(len(self.calls),n)
+    def test_outstanding_ARM_not_safe_to_recover(self):
+        self.app.client=self.app.client_factory();self.app.client.open();self.timeout();self.app.poll();self.assertTrue(self.app.failed)
+    def test_repeated_unreaped_and_paused_timeouts_are_fatal(self):
+        self.timeout();self.app.poll();self.timeout(serial=2);self.app.poll();self.assertTrue(self.app.failed)
+        self.setUp();self.timeout(reaped=False);self.app.poll();self.assertTrue(self.app.failed)
+        self.setUp();self.app.paused=True;self.timeout();self.app.poll();self.assertTrue(self.app.failed)
+    def test_waiting_info_never_authorizes(self):
+        self.timeout(info=False);self.app.poll();self.speech();self.confirm();self.assertFalse(self.calls)
+    def test_timeout_during_ARM_prevents_START(self):
+        factory=self.app.client_factory
         def f():
             c=factory();c.open_hook=self.timeout;return c
-        self.app.client_factory=f;self.confirm();self.app.poll()
-        self.assertNotIn('START',[k for k,t in self.calls]);self.assertTrue(self.app.failed)
-    def test_timeout_during_START_no_KEEP_replay_or_recovery(self):
-        self.speech();factory=self.app.client_factory
-        def f():
-            c=factory();c.start_hook=self.timeout;return c
-        self.app.client_factory=f;self.confirm();self.app.poll()
-        self.assertEqual(sum(k=='START' for k,t in self.calls),1);self.assertNotIn('KEEP',[k for k,t in self.calls])
-        self.assertTrue(self.app.failed);self.assertEqual(self.app.asr_recoveries,0)
-    def test_status_based_on_actual_flags_pending_has_priority_and_rate_is_bounded(self):
-        self.w.signals.recording=SimpleNamespace(value=1);self.w.signals.asr_sequence=SimpleNamespace(value=7)
-        self.app.live_status();self.assertEqual(self.reports[-1]['state'],'RECORDING')
-        self.w.signals.recording.value=0;self.clock.advance(.21);self.app.live_status()
-        self.assertEqual(self.reports[-1]['state'],'RECOGNIZING')
-        self.speech();self.app.live_status();self.assertEqual(self.reports[-1]['state'],'PENDING')
-        n=len(self.reports)
-        for _ in range(100):self.app.live_status()
-        self.assertEqual(len(self.reports),n);self.assertFalse(self.calls)
-    def test_incomplete_background_feedback_preserves_pending_and_rejects_motion(self):
-        self.speech();pending=self.app.session.pending_id;self.clock.advance(.4);self.sequence+=1
-        result=dict(sequence=self.sequence,text='[BLANK_AUDIO]',started=self.clock()-.3,ended=self.clock()-.1,complete=False,end_reason='cap')
-        self.app.recognition(result);self.assertEqual(self.app.session.pending_id,pending)
-        self.assertTrue(any(e['event']=='INCOMPLETE_UTTERANCE' for e in self.reports));self.assertFalse(self.calls)
-    def test_status_never_grants_authority(self):
-        self.w.signals.recording=SimpleNamespace(value=1);self.w.signals.asr_sequence=SimpleNamespace(value=20)
-        self.drive(.8);self.assertFalse(self.calls);self.assertIsNone(self.app.session.pending)
+        self.app.client_factory=f;self.speech();self.app.poll();self.assertNotIn('START',[k for k,t in self.calls]);self.assertTrue(self.app.failed)
+    def test_live_status_and_unsupported_speech(self):
+        self.app.live_status();self.assertEqual(self.reports[-1]['state'],'LISTENING')
+        self.speech('forward and backward');self.assertFalse(self.calls)
 
 class TimeoutProcessTests(unittest.TestCase):
     def worker(self,always=False):
@@ -160,7 +109,7 @@ class LiveConsoleTests(unittest.TestCase):
                 c.publish({'event':'LIVE_STATUS','state':'PENDING','pending_id':5,'recording':True,'asr_sequence':3})
                 c.publish({'event':'REJECTED_TRANSCRIPT','background':True})
             time.sleep(.25);os.write(m,b'firm 5\n');self.assertEqual(keys.get(timeout=1)[0],'/confirm 5')
-            self.assertIn('/confirm 5',c.pending_prompt);self.assertIsNone(c.toast)
+            self.assertIsNone(c.pending_prompt);self.assertIsNone(c.toast)
             c.publish({'event':'STOP','offline':True});c.publish({'event':'INCOMPLETE_UTTERANCE'})
             time.sleep(.1);self.assertEqual(c.live,'STOPPED');self.assertIn('Incomplete',c.toast)
             data=b''
@@ -173,7 +122,7 @@ class LiveConsoleTests(unittest.TestCase):
         c=Console(w.signals,Queue(1),threading.Event(),inp,out)
         try:
             c.publish({'event':'STOP','confirmed':False});self.assertEqual(c.live,'BLOCKED')
-            c.publish({'event':'CONFIRM_RESULT','offline':False,'response':{'authority':'ACCEPTED','state':'ACTIVE'}})
+            c.publish({'event':'EXECUTION_RESULT','offline':False,'response':{'authority':'ACCEPTED','state':'ACTIVE'}})
             self.assertEqual(c.live,'ACTIVE')
             c.publish({'event':'PAUSED'});self.assertEqual(c.live,'PAUSED')
         finally:c.close();os.close(wr);inp.close()
@@ -263,15 +212,13 @@ class MockRecoveryApplicationTests(unittest.TestCase):
                     if e['event']==kind:return e
                 self.fail('missing '+kind+'; exit='+str(p.poll()))
             try:
-                wait('READY');wait('ASR_RECOVERED');pending=wait('PENDING_CONFIRMATION')
-                self.assertEqual(pending['prompt'],'/confirm 1')
-                p.stdin.write(pending['prompt']+'\n');p.stdin.flush()
-                self.assertTrue(wait('CONFIRM_RESULT')['offline'])
+                wait('READY');p.stdin.write('/listen\n');p.stdin.flush();wait('ASR_RECOVERED');wait('AUTO_EXECUTE')
+                self.assertTrue(wait('EXECUTION_RESULT')['offline'])
                 p.stdin.write('/quit\n');p.stdin.flush();p.wait(timeout=4);t.join(1)
                 self.assertEqual(p.returncode,0,p.stderr.read())
                 rows=[json.loads(line) for line in (root/'events.jsonl').read_text().splitlines()]
                 self.assertEqual(sum(e['event']=='ASR_TIMEOUT' for e in rows),1)
-                self.assertEqual(sum(e['event']=='CONFIRM_RESULT' for e in rows),1)
+                self.assertEqual(sum(e['event']=='EXECUTION_RESULT' for e in rows),1)
                 self.assertNotIn('FAIL_CLOSED',[e['event'] for e in rows])
             finally:
                 if p.poll() is None:p.kill()

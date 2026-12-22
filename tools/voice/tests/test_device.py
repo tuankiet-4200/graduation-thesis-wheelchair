@@ -13,8 +13,8 @@ from voice_control.core import Parser, Session
 from voice_control.pc_protocol import encode_response, decode_response, ProtocolError
 from voice_control.udp_transport import UDPClient, UDPSink, TransportError, next_keep_at
 
-HOST = Path(os.environ.get("M92_HOST_SERVER", str(Path(__file__).resolve().parents[4] /
-    "graduation-thesis-wheelchair/tests/icr_lite/build/voice_host_server")))
+HOST = Path(os.environ.get("M92_HOST_SERVER", str(Path(__file__).resolve().parents[3] /
+    "tests/icr_lite/build/voice_host_server")))
 
 
 @contextmanager

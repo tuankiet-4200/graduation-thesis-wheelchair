@@ -100,13 +100,19 @@ unsigned vudp_decode(const void *raw,size_t n,vudp_request_t *r)
     r->voice=text(field(o,"source"),"VOICE"); result=1;
     if(!number(field(o,"v"),1,&version) || version>2) goto done;
     r->version=version;
-    const char *const names[]={"OPEN","START","KEEP","STOP","CLOSE"};
+    const char *const names[]={"OPEN","START","KEEP","STOP","CLOSE","QUERY_STATUS","MODE_REQUEST"};
     unsigned kind=0;
-    for(;kind<5;++kind) if(text(field(o,"type"),(version==2 && kind==0)?"ARM":names[kind])) break;
-    if(kind==5) goto done;
+    for(;kind<7;++kind) if(text(field(o,"type"),(version==2 && kind==0)?"ARM":names[kind])) break;
+    if(kind==7 || (kind>=5 && version!=2)) goto done;
     r->type=(vudp_type_t)kind;
     const char *base[]={"v","type","source","session","request","token","command","elapsed"};
     unsigned count=5;
+    if(r->type==VUDP_MODE){
+        base[5]="mode";count=6;
+        if(text(field(o,"mode"),"HAND"))r->command=1;
+        else if(text(field(o,"mode"),"VOICE"))r->command=4;
+        else goto done;
+    }
     if(r->type==VUDP_START || r->type==VUDP_KEEP) {
         if(!id(field(o,"token"))) goto done;
         memcpy(r->token,field(o,"token")->valuestring,33); count=7;
