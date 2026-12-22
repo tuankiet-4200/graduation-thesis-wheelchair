@@ -1,0 +1,78 @@
+{
+  "scope": "OFFLINE artifact-source/config evidence; no live firmware readback",
+  "acceptance_record_SHA256": "8b9bb029395a2bc6cdb1add3bab1fca97488697afb52ca029381b683b1c302d3",
+  "current_bridge": {
+    "offset": "0x10000",
+    "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 816880,
+    "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7"
+  },
+  "previous_bridge": {
+    "offset": "0x10000",
+    "path": "docs/testing/evidence/M10_VOICE_TERMINAL_FIX/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 816864,
+    "sha256": "2a6da1947010bd55e36ee4881136d89b676aec4f466d0e64e8e42b7592dec22c"
+  },
+  "source_identity": {
+    "firmware/esp32_bridge/main/app_b_lite.c": {
+      "current_sha256": "db07b8f3deed160894289110d9edd75fa47e7c68ea15cf63d236e703393508b5",
+      "matches_current_deployed_build": true,
+      "matches_old_success_build": false
+    },
+    "firmware/esp32_bridge/main/voice_b_lite.c": {
+      "current_sha256": "89caa6402190bd781aebc1c59975a6eaa85b5104fe4cebcd7278ad70b48cb6cc",
+      "matches_current_deployed_build": true,
+      "matches_old_success_build": true
+    },
+    "firmware/esp32_bridge/main/voice_b_lite.h": {
+      "current_sha256": "ebd3998de8b391f377ae8266616ae0f5cec9fc9116d6cc6833915311d1167a61",
+      "matches_current_deployed_build": true,
+      "matches_old_success_build": true
+    },
+    "firmware/esp32_bridge/main/voice_udp_listener.c": {
+      "current_sha256": "3a2970148c132696a5e089928a622ef32da4de0ee5ea2082afde5896ec58216a",
+      "matches_current_deployed_build": true,
+      "matches_old_success_build": true
+    },
+    "firmware/esp32_components/espnow_link/espnow_link.c": {
+      "current_sha256": "690a1c7b6f0a0412e40d1f73474484d140863501cd2173a09ab7c43454ec0aac",
+      "matches_current_deployed_build": true,
+      "matches_old_success_build": true
+    },
+    "compiled_sdkconfig": {
+      "sha256": "ae8b76edbf1f3d8ca5958c0633cc514f40a9131c7d074c4b6f780ce6140628b1",
+      "byte_equal_old_current": true,
+      "B_LITE_VOICE": true,
+      "APSTA": true,
+      "powersave_init": "WIFI_PS_NONE"
+    },
+    "tools/voice/voice_control/interactive.py": {
+      "current_sha256": "1f50891fc8fbe20e4bf2d8b7e5ddc81ceea61648ae77597e5cdffd5d5f65dd08",
+      "scope": "PC source as invoked by current normal launcher; no MCU artifact claim"
+    },
+    "tools/voice/voice_control/udp_transport.py": {
+      "current_sha256": "4767a7b82e7035ca45831711ce5820c43201f816518915f8c388bb976ec517fb",
+      "scope": "PC source as invoked by current normal launcher; no MCU artifact claim"
+    },
+    "tools/voice/voice_control/device_session.py": {
+      "current_sha256": "5dae67531a92026fdca1e4479817279123c2496b8fe1d0f060314d5c111e01aa",
+      "scope": "PC source as invoked by current normal launcher; no MCU artifact claim"
+    },
+    "tools/voice/voice_control/network_preflight.py": {
+      "current_sha256": "86c202c1c13459926822d7fe67ca07f949c5fc36734bb6bba794fe814b410d87",
+      "scope": "PC source as invoked by current normal launcher; no MCU artifact claim"
+    },
+    "tools/voice/scripts/run_device_mic.sh": {
+      "current_sha256": "ddfbb6218d34797919e1fe9eb822e86f3e6025932671c51d0c032277d32e563d",
+      "scope": "PC source as invoked by current normal launcher; no MCU artifact claim"
+    }
+  },
+  "confirmed_paths": [
+    "safe_stop calls vbl_restrict; retained terminal ending query and repeated-restriction retention",
+    "UART soft recovery blocks authority while retaining UDP socket (hard fault still closes)",
+    "Bridge WIFI_PS_NONE; normal PC preflight requires disabled profile and runtime off",
+    "MODE_WAIT exact ARM-only HAND refusal; fresh speech/manual confirmation/actual VOICE ARM required",
+    "PC fresh feedback epoch/token/progression/age validation and148ms silence fail-closed remain"
+  ],
+  "limitation": "Presence in accepted artifact/source is not proof that all fixes exercised in this idle measurement."
+}

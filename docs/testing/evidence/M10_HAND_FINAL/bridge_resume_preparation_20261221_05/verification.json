@@ -1,0 +1,75 @@
+{
+  "classification": "RESUMABLE READBACK PREPARATION PASS; NO HARDWARE EXECUTED",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "source04_inventory_sha256": "0740afba75238b5108f8e35e7f6cc8d9b2c43be064c80da79eedc6808470f4df",
+  "retained_regions": {
+    "classification": "SOURCE04 REGION IDENTITIES ACCEPTED; OVERALL ABORT PRESERVED",
+    "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_readback_continue_20261221_04",
+    "source_files": 19,
+    "verified_regions": 5,
+    "verified_bytes": 327680,
+    "addresses": [
+      "0x10000",
+      "0x20000",
+      "0x30000",
+      "0x40000",
+      "0x50000"
+    ],
+    "next_address": "0x60000",
+    "region_validation": "Actual sizes/addresses/path provenance/producer+manifest pin/SHA+byte comparison PASS",
+    "application_identity": "Still INCOMPLETE pending remaining489200 bytes",
+    "physical_new_IO": 0
+  },
+  "new_read": {
+    "baud": 19200,
+    "start": "0x60000",
+    "maximum_region_bytes": 16384,
+    "count": 30,
+    "last_address": "0xD4000",
+    "last_bytes": 14064,
+    "total_new_bytes": 489200,
+    "library": "Unmodified supported cmds.read_flash",
+    "retry": false,
+    "Bridge_write_erase": false,
+    "Hand_IO": false
+  },
+  "durability": "Region file fsync, atomic JSON replace+file/directory fsync after every successful comparison; assembly independently checked",
+  "future_resume": "Closed interrupted session, exact approved producer or current helper, same candidate/MAC, no intervening flash attestation, parent hashes/region links and bytes checked; fresh destination only",
+  "protocol_review": {
+    "data_frame_expected": 4096,
+    "terminal_digest_bytes": 16,
+    "unexpected16_midstream": "Native SDK failclosed reproduced; cause unknown without raw packet",
+    "successful_terminal16": "Native SDK digest check reproduced",
+    "library_modified": false,
+    "malformed_frame_skipped": false
+  },
+  "tests": {
+    "methods": 7,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/bridge_resume_preparation_20261221_05/mock_tests_02.log",
+    "sha256": "b3f1710a5fce287b1f4ad2321c4ae7cdf6df07d6f7f84bd92e3f9d753155dd5d",
+    "cases": [
+      "Real five cachedregions validated offline",
+      "30fresh reads from60000, fullapp/STMonlyafterPASS",
+      "Partial interruption then28reads starting68000",
+      "Bad cachedfile/address/mockproof failbeforeIO",
+      "Real SDK read_flash unexpected16 and legitimate terminal16",
+      "MAC/mismatch noSTM/reset",
+      "No hardware plan or same-folder retry"
+    ]
+  },
+  "reviewed_files": {
+    "tools/continue_bridge_readback.py": "f08c1ca08ff012f81cf6f1cbfa05a2fe77dbea818f5627c32d10fda3f1a53f4d",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tests/hand_final/test_bridge_readback_resume.py": "4914b21a44a3be93fe4d2e2ee1715069507370a41255bdbafc1505345f82ffbb",
+    "docs/testing/M10_HAND_FINAL_BRIDGE_RESUME_VI.md": "5a745a264584792b3bcbb1458ea3898863b93f885b580457748f7f6d3d0c8db7"
+  },
+  "SDK_source_sha256": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+  "rollback_archive_sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+  "all_historical_files_preserved": true,
+  "actual_next_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_readback_resume_20261221_05 NOT CREATED"
+}

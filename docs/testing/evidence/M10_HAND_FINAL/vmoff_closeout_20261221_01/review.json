@@ -1,0 +1,116 @@
+{
+  "status": "SCOPED_VM_OFF_FUNCTIONAL_PASS",
+  "scope": [
+    "output-off/stationary/zero START at initial and final snapshots",
+    "manual calibration second deliberate hold succeeds, NVS commit",
+    "stored Neutral restored after operator-reported Hand power-cycle",
+    "four stationary central-correlated mode confirmations, HAND->VOICE->HAND->VOICE->HAND"
+  ],
+  "operator_statement": "Hand power-cycle performed; VM remained physically disconnected throughout (user report)",
+  "idles": {
+    "idle_i_hccl1r": {
+      "tick": 969350,
+      "icr_state": 0,
+      "output_inhibited": 1,
+      "authorized": 0,
+      "starts": 0,
+      "icr_starts": 0,
+      "stationary_ms": 969238
+    },
+    "idle_4vw0010v": {
+      "tick": 1618490,
+      "icr_state": 1,
+      "output_inhibited": 1,
+      "authorized": 0,
+      "starts": 0,
+      "icr_starts": 0,
+      "stationary_ms": 1618379
+    }
+  },
+  "RX": {
+    "hand_rx_q3z85kxj": {
+      "first_host_utc": "2026-12-21T16:39:45.460193+00:00",
+      "last_host_utc": "2026-12-21T16:41:04.740100+00:00",
+      "bytes": 71394,
+      "control_rows": 158,
+      "events": [
+        "I (744) manual_cal: NVS MISSING/INVALID; movement inhibited; release/Neutral/new press required; no boot calibration",
+        "I (13645) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "W (13765) manual_cal: FAILED invalid/unstable IMU; reference retained",
+        "I (25705) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "I (28710) manual_cal: SUCCESS STORED; release, Neutral, fresh press required",
+        "I (32265) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "W (32273) manual_cal: FAILED invalid/unstable IMU; reference retained",
+        "I (32361) hand_mode: REQUEST gesture=1 attempt=1 query=0",
+        "I (32460) hand_mode: RESULT gesture=1 attempt=1 outcome=1 known=1 actual=4 epoch=e42041578699252f",
+        "I (42145) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "W (42185) manual_cal: FAILED invalid/unstable IMU; reference retained",
+        "I (42227) hand_mode: REQUEST gesture=2 attempt=1 query=0",
+        "I (42349) hand_mode: RESULT gesture=2 attempt=1 outcome=1 known=1 actual=1 epoch=e420415786992530",
+        "I (50925) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "W (50926) manual_cal: FAILED invalid/unstable IMU; reference retained",
+        "I (51016) hand_mode: REQUEST gesture=3 attempt=1 query=0",
+        "I (51113) hand_mode: RESULT gesture=3 attempt=1 outcome=1 known=1 actual=4 epoch=e420415786992533",
+        "I (60685) manual_cal: PREVIEW; keep held/stationary; no motion authority",
+        "W (60686) manual_cal: FAILED invalid/unstable IMU; reference retained",
+        "I (60767) hand_mode: REQUEST gesture=4 attempt=1 query=0",
+        "I (60850) hand_mode: RESULT gesture=4 attempt=1 outcome=1 known=1 actual=1 epoch=e420415786992534"
+      ],
+      "references": [
+        "refP=-1.2 refR=-3.0",
+        "refP=0.0 refR=0.0"
+      ],
+      "raw_equals_timestamped_chunks": true,
+      "raw_capture_status": "INTENTIONAL_OPERATOR_CLOSURE",
+      "actual_exit": 130
+    },
+    "hand_rx_rruf_mmm": {
+      "first_host_utc": "2026-12-21T16:45:11.013285+00:00",
+      "last_host_utc": "2026-12-21T16:46:12.401729+00:00",
+      "bytes": 94451,
+      "control_rows": 0,
+      "events": [],
+      "references": [],
+      "raw_equals_timestamped_chunks": true,
+      "raw_capture_status": "INTENTIONAL_OPERATOR_CLOSURE",
+      "actual_exit": 130
+    },
+    "hand_rx_scrau1zz": {
+      "first_host_utc": "2026-12-21T16:48:37.699060+00:00",
+      "last_host_utc": "2026-12-21T16:49:15.591454+00:00",
+      "bytes": 37061,
+      "control_rows": 78,
+      "events": [
+        "I (745) manual_cal: NVS RESTORED; release/Neutral/new press required; no boot calibration"
+      ],
+      "references": [
+        "refP=-1.2 refR=-3.0"
+      ],
+      "raw_equals_timestamped_chunks": true,
+      "raw_capture_status": "INTENTIONAL_OPERATOR_CLOSURE",
+      "actual_exit": 130
+    }
+  },
+  "limitations": [
+    "Polling endpoints are not continuous physical output observation or tight STOP latency measurement",
+    "hand_rx_rruf_mmm has no readable CONTROL_INPUT; retained as inconclusive RX, not hardware PASS",
+    "Initial calibration invalid/unstable attempt and later failed short-click PREVIEW messages retained; reference unchanged after success",
+    "Boot banners may be duplicated/backlogged; no exact physical reset count inferred",
+    "No powered motion, 13-degree mechanical accuracy, >30s run or motor thermal acceptance from these records",
+    "Bridge acceptance is approved ROM MD5 +partial readback, not full device SHA256 readback",
+    "Intermittent Voice ACTIVE feedback silence, startup/serial limitations retained; obstacle0/watchdog deferred"
+  ],
+  "counter_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 75,
+    "comm_soft": 59,
+    "comm_resyncs": 62,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "counter_attribution": "No START anywhere in endpoint cumulative counts; these are non-actuating intervals. No continuous central snapshots localize each STOP/soft/resync event; no reliability PASS or unique electrical/RF cause inferred.",
+  "raw_inventory_sha256": "a5a39488649e700d11febe6f733419be82fcd7cb95b78d6de8b706db6cdb8a35"
+}

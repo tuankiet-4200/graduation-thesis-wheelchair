@@ -1,0 +1,273 @@
+{
+  "scope": "Focused offline review and per-hop design; no claimed controller fix",
+  "raw_inventory": {
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_9LIrnO/voice_events.jsonl": {
+      "bytes": 28689,
+      "sha256": "37bd96922889ab3a92dee7c39a8b0d569052e1261719f70c92e1e4ccb8c0855c"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_9LIrnO/network_preflight.json": {
+      "bytes": 2026,
+      "sha256": "c1dc8079151caed23a767201ffcd826f714b4ed70c27ae78c11c3e4d4477cf0e"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_YJreKq/voice_events.jsonl": {
+      "bytes": 34137,
+      "sha256": "baa61c7cfdf8d25f2ba4a79bbe616ffb4f461c607b31427e86d13571ad2c87eb"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_YJreKq/network_preflight.json": {
+      "bytes": 2022,
+      "sha256": "9f8ee3097e1222e96ff259f8511349770eb25a6e8c4ec33a23fd1f53976db4ac"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_HxFusM/voice_events.jsonl": {
+      "bytes": 39463,
+      "sha256": "ca72843d2a23f5fc2e5312f667c258b4b316fd94aa68e79d5f2cd1de860fb90c"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_HxFusM/network_preflight.json": {
+      "bytes": 2022,
+      "sha256": "c6ae91a74891137b195190b32c70a1dcb1ff1e1e490c01fa7a8fa2bef5098e68"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_0RWEx8/voice_events.jsonl": {
+      "bytes": 25209,
+      "sha256": "e96a3ec618332184530d2dc62da620ee1aad0caf6dd8f63c64fdcf14ae9ccaec"
+    },
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_0RWEx8/network_preflight.json": {
+      "bytes": 2022,
+      "sha256": "c42faefcf37786abd733cf9c051b3465bb912d37b03693811ef09758339ac1f3"
+    }
+  },
+  "episodes": [
+    {
+      "directory": "voice_standalone_YJreKq",
+      "reason": "UNCERTAIN: central feedback silence",
+      "feedback_clock": {
+        "last_check_monotonic_s": 8886.7967442,
+        "last_accepted_monotonic_s": 8886.647211245,
+        "gap_ms": 149.53295500163222,
+        "last_report": 6595339,
+        "last_server_elapsed_ms": 937
+      },
+      "diagnostics": {
+        "accepted": 24,
+        "wrong_session_or_source": 0,
+        "unknown_request": 0,
+        "context_mismatch": 0,
+        "age_expired": 0,
+        "nonadvancing_report": 0,
+        "elapsed_regressed": 0,
+        "max_accepted_age_ms": 157.0490887042979,
+        "last_rejected_age_ms": null
+      },
+      "last_response": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "b85b973f59424da089cd395678dae6dd",
+        "request": 18,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "CENTRAL_STATUS",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "cb35acecc886a3fdcb35acecc886a417",
+        "epoch": "86aad0c100acefde",
+        "elapsed": 937,
+        "report": 6595339
+      },
+      "START": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "cb35acecc886a3fdcb35acecc886a417",
+        "active": 0,
+        "send_utc": "2026-12-20T09:23:18.717518+00:00",
+        "send_monotonic_s": 8885.737089792,
+        "receive_monotonic_s": 8885.763159264,
+        "rtt_ms": 26.069472000017413,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 6594440,
+        "reason": "OK",
+        "received_token": "cb35acecc886a3fdcb35acecc886a417"
+      },
+      "KEEP_count": 19,
+      "KEEP_max_interval_ms": 54.724652000004426
+    },
+    {
+      "directory": "voice_standalone_HxFusM",
+      "reason": "UNCERTAIN: central feedback silence",
+      "feedback_clock": {
+        "last_check_monotonic_s": 8917.36913565,
+        "last_accepted_monotonic_s": 8917.220348361,
+        "gap_ms": 148.78728900112037,
+        "last_report": 6626203,
+        "last_server_elapsed_ms": 2204
+      },
+      "diagnostics": {
+        "accepted": 56,
+        "wrong_session_or_source": 0,
+        "unknown_request": 0,
+        "context_mismatch": 0,
+        "age_expired": 0,
+        "nonadvancing_report": 0,
+        "elapsed_regressed": 0,
+        "max_accepted_age_ms": 152.0592497818143,
+        "last_rejected_age_ms": null
+      },
+      "last_response": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "ea994f1f1a1648f5b9d1fa2ebb8be02a",
+        "request": 43,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "CENTRAL_STATUS",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "cb35acecc886a3fdcb35acecc886a418",
+        "epoch": "86aad0c100acefdf",
+        "elapsed": 2204,
+        "report": 6626203
+      },
+      "START": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "cb35acecc886a3fdcb35acecc886a418",
+        "active": 0,
+        "send_utc": "2026-12-20T09:23:48.001196+00:00",
+        "send_monotonic_s": 8915.020772937,
+        "receive_monotonic_s": 8915.041345948,
+        "rtt_ms": 20.573011001033592,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 6624000,
+        "reason": "OK",
+        "received_token": "cb35acecc886a3fdcb35acecc886a418"
+      },
+      "KEEP_count": 44,
+      "KEEP_max_interval_ms": 54.563042998779565
+    },
+    {
+      "directory": "voice_standalone_0RWEx8",
+      "reason": "UNCERTAIN: central feedback silence",
+      "feedback_clock": {
+        "last_check_monotonic_s": 8942.723648442,
+        "last_accepted_monotonic_s": 8942.57369781,
+        "gap_ms": 149.95063199967262,
+        "last_report": 6651727,
+        "last_server_elapsed_ms": 651
+      },
+      "diagnostics": {
+        "accepted": 17,
+        "wrong_session_or_source": 0,
+        "unknown_request": 0,
+        "context_mismatch": 0,
+        "age_expired": 0,
+        "nonadvancing_report": 0,
+        "elapsed_regressed": 0,
+        "max_accepted_age_ms": 145.1160031283507,
+        "last_rejected_age_ms": null
+      },
+      "last_response": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "cab38a066e6c4be2bd0b00605bc4e0cf",
+        "request": 13,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "CENTRAL_STATUS",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "cb35acecc886a3fdcb35acecc886a419",
+        "epoch": "86aad0c100acefe0",
+        "elapsed": 651,
+        "report": 6651727
+      },
+      "START": {
+        "request": 2,
+        "type": "START",
+        "sent_token": "cb35acecc886a3fdcb35acecc886a419",
+        "active": 0,
+        "send_utc": "2026-12-20T09:24:14.830324+00:00",
+        "send_monotonic_s": 8941.849906147,
+        "receive_monotonic_s": 8941.877402604,
+        "rtt_ms": 27.496456999870134,
+        "authority": "ACCEPTED",
+        "central_beacon_ms": 6651090,
+        "reason": "OK",
+        "received_token": "cb35acecc886a3fdcb35acecc886a419"
+      },
+      "KEEP_count": 16,
+      "KEEP_max_interval_ms": 55.148509998616646
+    }
+  ],
+  "startup_failure": {
+    "phase": "FAILED",
+    "reason": "VAD calibration too noisy; lower input gain/quieter room; no READY",
+    "warmup_frames": 63,
+    "startup_frames": 83,
+    "startup_max_frames": 120,
+    "noise_floor": 0.008130037460918269,
+    "required_threshold": 0.02032509365229567,
+    "rejection_threshold": 0.02
+  },
+  "operator_reply": {
+    "HAND_selected_after_UNCERTAIN": true,
+    "no_spare_analyzer_or_USB_UART": true,
+    "no_complicated_rewiring_requested": true
+  },
+  "HAND_ACK_after_UNCERTAIN_s": 33.483166615998925,
+  "HAND_ACK": {
+    "v": 2,
+    "kind": "B_LITE_DEVICE",
+    "bridge": "RECEIVED",
+    "session": "b8ac7adc77084b749af9ba53a81cdb17",
+    "request": 1,
+    "source": "VOICE",
+    "status": "ACK",
+    "authority": "STOPPED",
+    "reason": "OK",
+    "mode": "HAND",
+    "state": "IDLE",
+    "active": 0,
+    "token": "",
+    "epoch": "86aad0c100acefe8",
+    "elapsed": 0,
+    "report": 6685764
+  },
+  "source_identities": {
+    "firmware/stm32_controller/ICR/Src/icr_stm32.c": {
+      "sha256": "f0d5b7cb700c583f8bc885f083676a831ac43cfc8a8f1e7fd4b0efc975c3aa95",
+      "reviewed_RF5_source_equal": true
+    },
+    "firmware/esp32_bridge/main/app_b_lite.c": {
+      "sha256": "ec1ea7d913d558b1f9cca9e9803a7c04bb6d9829da0e7f41063bef8bc9b02ef6",
+      "reviewed_RF5_source_equal": true
+    },
+    "firmware/esp32_bridge/main/voice_b_lite.c": {
+      "sha256": "34fabfa96009fdf30ac83551264ef62cbbe80cc8fa1b4e0241e5a67acc91c3f8",
+      "reviewed_RF5_source_equal": true
+    },
+    "firmware/esp32_bridge/main/voice_udp_listener.c": {
+      "sha256": "588e029bf37f6b35a263e156f770539318d8508c917ac6d4aaf684ab7625fb34",
+      "reviewed_RF5_source_equal": true
+    },
+    "firmware/esp32_components/espnow_link/espnow_link.c": {
+      "sha256": "690a1c7b6f0a0412e40d1f73474484d140863501cd2173a09ab7c43454ec0aac",
+      "reviewed_RF5_source_equal": true
+    },
+    "docs/testing/evidence/M10_RF5/build_20261217_01/bridge/artifacts/sdkconfig": {
+      "sha256": "ae8b76edbf1f3d8ca5958c0633cc514f40a9131c7d074c4b6f780ce6140628b1",
+      "scope": "retained deployed Bridge build config"
+    }
+  },
+  "earliest_proven_boundary": "Absence of protocol-valid feedback processed at PC after last accepted H, with all discard counters0; cannot distinguish producer/UART/Bridge/host NIC/socket without missing hop evidence",
+  "correction": "No speculative controller/timing patch. Need instrumentation-only per-hop observation; no actual firmware source edit/build/deployment in this task",
+  "candidate_status": "DESIGN ONLY; future build and deployment require separate approval",
+  "VM_OFF_diagnostic": "One30s observation plus STOP-only load; no microphone, ARM, MODE, K0 or START sent to hardware; no extra wiring",
+  "tests": "5 cached-native characterization cases +1cached STOP-only load case +2cached stopping-bound checks; no compiler invocation",
+  "Hand_improvements": "HOLD until recurring Voice operational blocker addressed"
+}

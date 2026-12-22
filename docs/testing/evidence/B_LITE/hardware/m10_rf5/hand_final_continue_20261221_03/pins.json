@@ -1,0 +1,42 @@
+{
+  "manifest_sha256": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+  "helper_sha256": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+  "recovery_helper_sha256": "c7dbbed73900b7b62b4a968d4448f792d9b204a842bdfc0490932e053b8b3a24",
+  "tool_config_sha256": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343",
+  "mock_only": false,
+  "roles": [
+    "bridge",
+    "stm32"
+  ],
+  "baud": 38400,
+  "images": {
+    "hand": [
+      {
+        "offset": "0x10000",
+        "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+        "bytes": 780592,
+        "sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666"
+      }
+    ],
+    "bridge": [
+      {
+        "offset": "0x10000",
+        "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+        "bytes": 816880,
+        "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7"
+      }
+    ],
+    "stm32": [
+      {
+        "offset": "0x08000000",
+        "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+        "bytes": 39316,
+        "sha256": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1"
+      }
+    ]
+  },
+  "failed_attempt_inventory_sha256": "4e1ce430de403f01ca87fd9a8d57c598cf06e59b01120d681e271abd0e0470c9",
+  "bridge_boot": "manual",
+  "failed_continuation_inventory_sha256": "4e938413c80e4c908e235326a9854a4a2dedb4feaf37e3280a4e4d7676e3b419",
+  "utc": "2026-12-21T15:19:10.153402+00:00"
+}

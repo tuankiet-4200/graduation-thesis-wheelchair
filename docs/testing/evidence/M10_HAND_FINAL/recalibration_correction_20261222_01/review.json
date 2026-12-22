@@ -1,0 +1,41 @@
+{
+  "classification": "SOFTWARE-VERIFIED; pending separate Hand build/deploy and VM-OFF hardware validation",
+  "firmware_files": [
+    "firmware/esp32_hand/components/hand_control_input/hand_control_input.c",
+    "firmware/esp32_hand/components/hand_control_input/include/hand_control_input.h",
+    "firmware/esp32_hand/components/hand_gesture/hand_manual.c",
+    "firmware/esp32_hand/components/hand_gesture/include/hand_manual.h",
+    "firmware/esp32_hand/components/mpu6050/mpu6050_idf.c",
+    "firmware/esp32_hand/main/app_icr.c"
+  ],
+  "unchanged_deployed_artifacts": {
+    "hand": {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 780592,
+      "sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666"
+    },
+    "bridge": {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 816880,
+      "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7"
+    },
+    "powered": {
+      "offset": "0x08000000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39316,
+      "sha256": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1"
+    }
+  },
+  "retained_deployment_acceptance_SHA256": "8b9bb029395a2bc6cdb1add3bab1fca97488697afb52ca029381b683b1c302d3",
+  "voice_YMRL6R_raw_inventory_SHA256": "1b74269e1e0c6631d107e09c9e30de86f70e9aaaaef2b5479e0f2f5dd43411ed",
+  "voice_raw_files_unchanged": true,
+  "existing_runtime_safety_deadlines_unchanged": true,
+  "bridge_stm32_firmware_changes": false,
+  "hardware_executed": false,
+  "firmware_image_built": false,
+  "candidate_patch_SHA256": "eea77b79afeb60c4724397ffa44362ab21e1041479cefad0b3b3a380b7dfb48e",
+  "runtime_executions": 34,
+  "documentation": "docs/testing/M10_HAND_RECALIBRATION_CORRECTION_VI.md"
+}

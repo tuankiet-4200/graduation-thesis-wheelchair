@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "DEPLOYMENT_ACCEPTED_FROM_RETAINED_EVIDENCE",
+  "mock_only": false,
+  "review_utc": "2026-12-21T16:32:07.352458+00:00",
+  "manifest_sha256": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+  "reviewed_helper_sha256": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+  "inventory_path": "docs/testing/evidence/M10_HAND_FINAL/deployment_acceptance_20261221_01/retained_evidence_inventory.json",
+  "inventory_sha256": "909754b484bf2efcbe8c20fabe914055a6e4092bae72999f1f39d07b34e74782",
+  "source_roots": [
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_02",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_03",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_deploy_20261221_01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_md5_continue_20261221_06",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_readback_continue_20261221_04",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_readback_resume_20261221_05",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_recover_20261221_01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_rom_recover_20261221_01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_sector_recover_20261221_01",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_stm32_continue_20261221_07"
+  ],
+  "boards": {
+    "hand": {
+      "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_sector_recover_20261221_01",
+      "bytes": 780592,
+      "candidate_SHA256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666",
+      "offset": "0x10000",
+      "identity": "38:18:2b:2e:e9:d4",
+      "method": "FULL_BYTE_SHA256_READBACK",
+      "full_byte_readback_PASS": true,
+      "SHA256_readback_PASS": true
+    },
+    "bridge": {
+      "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_md5_continue_20261221_06",
+      "bytes": 816880,
+      "candidate_SHA256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+      "offset": "0x10000",
+      "identity": "38:3e:51:cb:11:dc",
+      "method": "APPROVED_ROM_MD5_WRITE_VERIFICATION_PARTIAL_EXACT_READBACK",
+      "full_byte_readback_PASS": false,
+      "SHA256_readback_PASS": false,
+      "device_MD5": "7aa443c4158b568cdeb03ef360ccc419",
+      "partial_exact_readback_bytes": 393216,
+      "method_approval_source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_md5_continue_20261221_06/method_approval.json"
+    },
+    "stm32": {
+      "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_stm32_continue_20261221_07",
+      "bytes": 39316,
+      "candidate_SHA256": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1",
+      "offset": "0x08000000",
+      "identity": [
+        "0x53004f",
+        "0x30395119",
+        "0x35353239"
+      ],
+      "method": "FULL_BYTE_SHA256_READBACK",
+      "full_byte_readback_PASS": true,
+      "SHA256_readback_PASS": true
+    }
+  },
+  "historical_campaign_verdicts": "UNCHANGED, including source06 ABORT; per-board acceptance only",
+  "functional_hardware_verdict": "PENDING VM-OFF calibration/persistence/switching; no powered approval",
+  "hardware_IO_performed_by_review": false
+}

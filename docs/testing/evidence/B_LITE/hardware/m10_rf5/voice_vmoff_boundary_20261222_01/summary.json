@@ -1,0 +1,2589 @@
+{
+  "scope": "VM-OFF generic STATUS and one ARM->STOP; ACTIVE publisher/KEEP/motor effects NOT TESTED",
+  "counter_windows_unsynchronized": true,
+  "control": {
+    "anchor": {
+      "utc_ns": 1797878090763691795,
+      "monotonic_before_ns": 23279237271118,
+      "monotonic_after_ns": 23279237271886
+    },
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-21T18:34:50.763907+00:00",
+        "send_monotonic_s": 23279.23749615,
+        "receive_monotonic_s": 23279.273977631,
+        "rtt_ms": 36.4814810018288,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 7940543,
+        "reason": "OK",
+        "received_token": "2e8a39ec434925352e8a39ec43492539"
+      },
+      {
+        "request": 2,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-21T18:34:50.802990+00:00",
+        "send_monotonic_s": 23279.276584711,
+        "receive_monotonic_s": 23279.406746649,
+        "rtt_ms": 130.1619380028569,
+        "authority": "STOPPED",
+        "central_beacon_ms": 7940586,
+        "reason": "OK",
+        "received_token": ""
+      }
+    ],
+    "ARM": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "ceed318d62d44ff980e432ba7fd29a27",
+      "request": 1,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "AUTHORIZED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "2e8a39ec434925352e8a39ec43492539",
+      "epoch": "e4204157869925a2",
+      "elapsed": 1,
+      "report": 7940543
+    },
+    "STOP": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "ceed318d62d44ff980e432ba7fd29a27",
+      "request": 2,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "STOPPED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "e4204157869925a3",
+      "elapsed": 0,
+      "report": 7940586
+    },
+    "errors": [],
+    "ARM_attempted": true,
+    "STOP_attempted": true
+  },
+  "control_packet_types": [
+    "ARM",
+    "STOP"
+  ],
+  "pcap_transactions": [
+    {
+      "type": "ARM",
+      "request": 1,
+      "kernel_send_ns": 1797878090764022000,
+      "kernel_reply_ns": 1797878090800111000,
+      "kernel_RTT_ms": 36.089,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    },
+    {
+      "type": "STOP",
+      "request": 2,
+      "kernel_send_ns": 1797878090803072000,
+      "kernel_reply_ns": 1797878090932975000,
+      "kernel_RTT_ms": 129.903,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    }
+  ],
+  "observer_packets": 295,
+  "observer_epoch_segments": [
+    "e4204157869925a2",
+    "e4204157869925a3"
+  ],
+  "observer_delivery_pairs": [
+    {
+      "host_gap_ms": 29.583,
+      "Bridge_gap_ms": 27,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7940454,
+      "beacon_after": 7940494
+    },
+    {
+      "host_gap_ms": 33.315,
+      "Bridge_gap_ms": 34,
+      "Bridge_UART_gap_ms": 38,
+      "q_advance": 1,
+      "beacon_before": 7940494,
+      "beacon_after": 7940534
+    },
+    {
+      "host_gap_ms": 95.294,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940534,
+      "beacon_after": 7940574
+    },
+    {
+      "host_gap_ms": 59.148,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7940574,
+      "beacon_after": 7940614
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940614,
+      "beacon_after": 7940654
+    },
+    {
+      "host_gap_ms": 6.985,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7940654,
+      "beacon_after": 7940694
+    },
+    {
+      "host_gap_ms": 35.545,
+      "Bridge_gap_ms": 38,
+      "Bridge_UART_gap_ms": 38,
+      "q_advance": 1,
+      "beacon_before": 7940694,
+      "beacon_after": 7940734
+    },
+    {
+      "host_gap_ms": 37.611,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940734,
+      "beacon_after": 7940774
+    },
+    {
+      "host_gap_ms": 141.955,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7940774,
+      "beacon_after": 7940814
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940814,
+      "beacon_after": 7940854
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940854,
+      "beacon_after": 7940894
+    },
+    {
+      "host_gap_ms": 14.302,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7940894,
+      "beacon_after": 7940934
+    },
+    {
+      "host_gap_ms": 98.587,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940934,
+      "beacon_after": 7940974
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7940974,
+      "beacon_after": 7941014
+    },
+    {
+      "host_gap_ms": 103.44,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941014,
+      "beacon_after": 7941054
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941054,
+      "beacon_after": 7941094
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941094,
+      "beacon_after": 7941134
+    },
+    {
+      "host_gap_ms": 40.738,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941134,
+      "beacon_after": 7941174
+    },
+    {
+      "host_gap_ms": 36.319,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941174,
+      "beacon_after": 7941214
+    },
+    {
+      "host_gap_ms": 141.841,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941214,
+      "beacon_after": 7941254
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941254,
+      "beacon_after": 7941294
+    },
+    {
+      "host_gap_ms": 0.776,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941294,
+      "beacon_after": 7941334
+    },
+    {
+      "host_gap_ms": 17.388,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941334,
+      "beacon_after": 7941374
+    },
+    {
+      "host_gap_ms": 38.042,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941374,
+      "beacon_after": 7941414
+    },
+    {
+      "host_gap_ms": 43.991,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941414,
+      "beacon_after": 7941454
+    },
+    {
+      "host_gap_ms": 126.769,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941454,
+      "beacon_after": 7941494
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7941494,
+      "beacon_after": 7941534
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941534,
+      "beacon_after": 7941574
+    },
+    {
+      "host_gap_ms": 27.666,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941574,
+      "beacon_after": 7941614
+    },
+    {
+      "host_gap_ms": 44.195,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941614,
+      "beacon_after": 7941654
+    },
+    {
+      "host_gap_ms": 150.52,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941654,
+      "beacon_after": 7941694
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941694,
+      "beacon_after": 7941734
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941734,
+      "beacon_after": 7941774
+    },
+    {
+      "host_gap_ms": 3.53,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941774,
+      "beacon_after": 7941814
+    },
+    {
+      "host_gap_ms": 40.641,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941814,
+      "beacon_after": 7941854
+    },
+    {
+      "host_gap_ms": 49.555,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7941854,
+      "beacon_after": 7941894
+    },
+    {
+      "host_gap_ms": 119.02,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941894,
+      "beacon_after": 7941934
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941934,
+      "beacon_after": 7941974
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7941974,
+      "beacon_after": 7942014
+    },
+    {
+      "host_gap_ms": 32.279,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942014,
+      "beacon_after": 7942054
+    },
+    {
+      "host_gap_ms": 40.395,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942054,
+      "beacon_after": 7942094
+    },
+    {
+      "host_gap_ms": 147.324,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942094,
+      "beacon_after": 7942134
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942134,
+      "beacon_after": 7942174
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942174,
+      "beacon_after": 7942214
+    },
+    {
+      "host_gap_ms": 9.626,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942214,
+      "beacon_after": 7942254
+    },
+    {
+      "host_gap_ms": 38.165,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942254,
+      "beacon_after": 7942294
+    },
+    {
+      "host_gap_ms": 39.524,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942294,
+      "beacon_after": 7942334
+    },
+    {
+      "host_gap_ms": 131.249,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942334,
+      "beacon_after": 7942374
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942374,
+      "beacon_after": 7942414
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942414,
+      "beacon_after": 7942454
+    },
+    {
+      "host_gap_ms": 27.992,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942454,
+      "beacon_after": 7942494
+    },
+    {
+      "host_gap_ms": 53.97,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942494,
+      "beacon_after": 7942534
+    },
+    {
+      "host_gap_ms": 137.903,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942534,
+      "beacon_after": 7942574
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942574,
+      "beacon_after": 7942614
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942614,
+      "beacon_after": 7942654
+    },
+    {
+      "host_gap_ms": 7.002,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942654,
+      "beacon_after": 7942694
+    },
+    {
+      "host_gap_ms": 45.787,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942694,
+      "beacon_after": 7942734
+    },
+    {
+      "host_gap_ms": 31.65,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942734,
+      "beacon_after": 7942774
+    },
+    {
+      "host_gap_ms": 135.757,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942774,
+      "beacon_after": 7942814
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942814,
+      "beacon_after": 7942854
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942854,
+      "beacon_after": 7942894
+    },
+    {
+      "host_gap_ms": 26.22,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942894,
+      "beacon_after": 7942934
+    },
+    {
+      "host_gap_ms": 54.826,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7942934,
+      "beacon_after": 7942974
+    },
+    {
+      "host_gap_ms": 20.206,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7942974,
+      "beacon_after": 7943014
+    },
+    {
+      "host_gap_ms": 118.836,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943014,
+      "beacon_after": 7943054
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943054,
+      "beacon_after": 7943094
+    },
+    {
+      "host_gap_ms": 4.419,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943094,
+      "beacon_after": 7943134
+    },
+    {
+      "host_gap_ms": 36.001,
+      "Bridge_gap_ms": 38,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943134,
+      "beacon_after": 7943174
+    },
+    {
+      "host_gap_ms": 40.097,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943174,
+      "beacon_after": 7943214
+    },
+    {
+      "host_gap_ms": 138.034,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7943214,
+      "beacon_after": 7943255
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943255,
+      "beacon_after": 7943295
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943295,
+      "beacon_after": 7943335
+    },
+    {
+      "host_gap_ms": 43.543,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943335,
+      "beacon_after": 7943375
+    },
+    {
+      "host_gap_ms": 187.167,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943375,
+      "beacon_after": 7943415
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7943415,
+      "beacon_after": 7943456
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943456,
+      "beacon_after": 7943497
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943497,
+      "beacon_after": 7943537
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943537,
+      "beacon_after": 7943577
+    },
+    {
+      "host_gap_ms": 39.205,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943577,
+      "beacon_after": 7943617
+    },
+    {
+      "host_gap_ms": 40.431,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943617,
+      "beacon_after": 7943657
+    },
+    {
+      "host_gap_ms": 130.981,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943657,
+      "beacon_after": 7943697
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943697,
+      "beacon_after": 7943737
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943737,
+      "beacon_after": 7943777
+    },
+    {
+      "host_gap_ms": 19.341,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943777,
+      "beacon_after": 7943817
+    },
+    {
+      "host_gap_ms": 42.862,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943817,
+      "beacon_after": 7943857
+    },
+    {
+      "host_gap_ms": 38.306,
+      "Bridge_gap_ms": 38,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7943857,
+      "beacon_after": 7943897
+    },
+    {
+      "host_gap_ms": 90.111,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943897,
+      "beacon_after": 7943937
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943937,
+      "beacon_after": 7943977
+    },
+    {
+      "host_gap_ms": 34.849,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7943977,
+      "beacon_after": 7944017
+    },
+    {
+      "host_gap_ms": 34.867,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944017,
+      "beacon_after": 7944057
+    },
+    {
+      "host_gap_ms": 46.517,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944057,
+      "beacon_after": 7944097
+    },
+    {
+      "host_gap_ms": 133.239,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944097,
+      "beacon_after": 7944137
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944137,
+      "beacon_after": 7944177
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944177,
+      "beacon_after": 7944217
+    },
+    {
+      "host_gap_ms": 23.029,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944217,
+      "beacon_after": 7944257
+    },
+    {
+      "host_gap_ms": 34.264,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 38,
+      "q_advance": 1,
+      "beacon_before": 7944257,
+      "beacon_after": 7944297
+    },
+    {
+      "host_gap_ms": 44.313,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944297,
+      "beacon_after": 7944337
+    },
+    {
+      "host_gap_ms": 130.596,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944337,
+      "beacon_after": 7944377
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944377,
+      "beacon_after": 7944417
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 38,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944417,
+      "beacon_after": 7944457
+    },
+    {
+      "host_gap_ms": 30.198,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944457,
+      "beacon_after": 7944497
+    },
+    {
+      "host_gap_ms": 34.969,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944497,
+      "beacon_after": 7944537
+    },
+    {
+      "host_gap_ms": 143.604,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944537,
+      "beacon_after": 7944577
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944577,
+      "beacon_after": 7944617
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944617,
+      "beacon_after": 7944657
+    },
+    {
+      "host_gap_ms": 13.383,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944657,
+      "beacon_after": 7944697
+    },
+    {
+      "host_gap_ms": 37.266,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944697,
+      "beacon_after": 7944737
+    },
+    {
+      "host_gap_ms": 178.382,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944737,
+      "beacon_after": 7944777
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944777,
+      "beacon_after": 7944817
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944817,
+      "beacon_after": 7944857
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944857,
+      "beacon_after": 7944897
+    },
+    {
+      "host_gap_ms": 25.39,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7944897,
+      "beacon_after": 7944937
+    },
+    {
+      "host_gap_ms": 48.744,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944937,
+      "beacon_after": 7944977
+    },
+    {
+      "host_gap_ms": 135.261,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7944977,
+      "beacon_after": 7945017
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945017,
+      "beacon_after": 7945057
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945057,
+      "beacon_after": 7945097
+    },
+    {
+      "host_gap_ms": 9.911,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945097,
+      "beacon_after": 7945137
+    },
+    {
+      "host_gap_ms": 39.585,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945137,
+      "beacon_after": 7945177
+    },
+    {
+      "host_gap_ms": 215.349,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945177,
+      "beacon_after": 7945217
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945217,
+      "beacon_after": 7945257
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945257,
+      "beacon_after": 7945297
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945297,
+      "beacon_after": 7945337
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7945337,
+      "beacon_after": 7945378
+    },
+    {
+      "host_gap_ms": 28.725,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945378,
+      "beacon_after": 7945418
+    },
+    {
+      "host_gap_ms": 152.67,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945418,
+      "beacon_after": 7945458
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945458,
+      "beacon_after": 7945498
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945498,
+      "beacon_after": 7945538
+    },
+    {
+      "host_gap_ms": 1.297,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7945538,
+      "beacon_after": 7945579
+    },
+    {
+      "host_gap_ms": 48.107,
+      "Bridge_gap_ms": 42,
+      "Bridge_UART_gap_ms": 42,
+      "q_advance": 1,
+      "beacon_before": 7945579,
+      "beacon_after": 7945621
+    },
+    {
+      "host_gap_ms": 50.073,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945621,
+      "beacon_after": 7945661
+    },
+    {
+      "host_gap_ms": 114.6,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945661,
+      "beacon_after": 7945701
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945701,
+      "beacon_after": 7945741
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945741,
+      "beacon_after": 7945781
+    },
+    {
+      "host_gap_ms": 36.75,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945781,
+      "beacon_after": 7945822
+    },
+    {
+      "host_gap_ms": 36.177,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945822,
+      "beacon_after": 7945862
+    },
+    {
+      "host_gap_ms": 160.357,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7945862,
+      "beacon_after": 7945902
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7945902,
+      "beacon_after": 7945942
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7945942,
+      "beacon_after": 7945983
+    },
+    {
+      "host_gap_ms": 1.941,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7945983,
+      "beacon_after": 7946024
+    },
+    {
+      "host_gap_ms": 57.361,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946024,
+      "beacon_after": 7946064
+    },
+    {
+      "host_gap_ms": 16.215,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946064,
+      "beacon_after": 7946104
+    },
+    {
+      "host_gap_ms": 138.58,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946104,
+      "beacon_after": 7946144
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7946144,
+      "beacon_after": 7946185
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946185,
+      "beacon_after": 7946225
+    },
+    {
+      "host_gap_ms": 23.717,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946225,
+      "beacon_after": 7946265
+    },
+    {
+      "host_gap_ms": 37.358,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946265,
+      "beacon_after": 7946305
+    },
+    {
+      "host_gap_ms": 152.158,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946305,
+      "beacon_after": 7946345
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946345,
+      "beacon_after": 7946385
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946385,
+      "beacon_after": 7946425
+    },
+    {
+      "host_gap_ms": 16.079,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946425,
+      "beacon_after": 7946465
+    },
+    {
+      "host_gap_ms": 35.574,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946465,
+      "beacon_after": 7946505
+    },
+    {
+      "host_gap_ms": 36.321,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946505,
+      "beacon_after": 7946545
+    },
+    {
+      "host_gap_ms": 139.818,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946545,
+      "beacon_after": 7946585
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946585,
+      "beacon_after": 7946626
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946626,
+      "beacon_after": 7946666
+    },
+    {
+      "host_gap_ms": 17.262,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946666,
+      "beacon_after": 7946706
+    },
+    {
+      "host_gap_ms": 39.106,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946706,
+      "beacon_after": 7946746
+    },
+    {
+      "host_gap_ms": 156.045,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946746,
+      "beacon_after": 7946786
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946786,
+      "beacon_after": 7946827
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946827,
+      "beacon_after": 7946867
+    },
+    {
+      "host_gap_ms": 8.911,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946867,
+      "beacon_after": 7946907
+    },
+    {
+      "host_gap_ms": 36.348,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946907,
+      "beacon_after": 7946947
+    },
+    {
+      "host_gap_ms": 38.527,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7946947,
+      "beacon_after": 7946987
+    },
+    {
+      "host_gap_ms": 136.124,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7946987,
+      "beacon_after": 7947027
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947027,
+      "beacon_after": 7947067
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947067,
+      "beacon_after": 7947107
+    },
+    {
+      "host_gap_ms": 33.737,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947107,
+      "beacon_after": 7947147
+    },
+    {
+      "host_gap_ms": 29.918,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947147,
+      "beacon_after": 7947187
+    },
+    {
+      "host_gap_ms": 40.654,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947187,
+      "beacon_after": 7947227
+    },
+    {
+      "host_gap_ms": 124.688,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947227,
+      "beacon_after": 7947267
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947267,
+      "beacon_after": 7947307
+    },
+    {
+      "host_gap_ms": 7.869,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947307,
+      "beacon_after": 7947347
+    },
+    {
+      "host_gap_ms": 28.733,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947347,
+      "beacon_after": 7947387
+    },
+    {
+      "host_gap_ms": 36.776,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947387,
+      "beacon_after": 7947427
+    },
+    {
+      "host_gap_ms": 147.403,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947427,
+      "beacon_after": 7947467
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947467,
+      "beacon_after": 7947507
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947507,
+      "beacon_after": 7947547
+    },
+    {
+      "host_gap_ms": 11.734,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947547,
+      "beacon_after": 7947587
+    },
+    {
+      "host_gap_ms": 38.872,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947587,
+      "beacon_after": 7947627
+    },
+    {
+      "host_gap_ms": 41.733,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947627,
+      "beacon_after": 7947667
+    },
+    {
+      "host_gap_ms": 124.047,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947667,
+      "beacon_after": 7947707
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947707,
+      "beacon_after": 7947747
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947747,
+      "beacon_after": 7947787
+    },
+    {
+      "host_gap_ms": 30.31,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947787,
+      "beacon_after": 7947827
+    },
+    {
+      "host_gap_ms": 41.171,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947827,
+      "beacon_after": 7947867
+    },
+    {
+      "host_gap_ms": 142.313,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947867,
+      "beacon_after": 7947907
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947907,
+      "beacon_after": 7947947
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7947947,
+      "beacon_after": 7947987
+    },
+    {
+      "host_gap_ms": 15.5,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7947987,
+      "beacon_after": 7948027
+    },
+    {
+      "host_gap_ms": 46.781,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948027,
+      "beacon_after": 7948067
+    },
+    {
+      "host_gap_ms": 35.254,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948067,
+      "beacon_after": 7948107
+    },
+    {
+      "host_gap_ms": 122.212,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948107,
+      "beacon_after": 7948147
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948147,
+      "beacon_after": 7948187
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948187,
+      "beacon_after": 7948227
+    },
+    {
+      "host_gap_ms": 33.415,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948227,
+      "beacon_after": 7948267
+    },
+    {
+      "host_gap_ms": 42.752,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948267,
+      "beacon_after": 7948307
+    },
+    {
+      "host_gap_ms": 146.824,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948307,
+      "beacon_after": 7948347
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948347,
+      "beacon_after": 7948387
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948387,
+      "beacon_after": 7948427
+    },
+    {
+      "host_gap_ms": 14.109,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948427,
+      "beacon_after": 7948467
+    },
+    {
+      "host_gap_ms": 36.341,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7948467,
+      "beacon_after": 7948507
+    },
+    {
+      "host_gap_ms": 38.165,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948507,
+      "beacon_after": 7948548
+    },
+    {
+      "host_gap_ms": 132.833,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948548,
+      "beacon_after": 7948588
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948588,
+      "beacon_after": 7948628
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948628,
+      "beacon_after": 7948668
+    },
+    {
+      "host_gap_ms": 32.342,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7948668,
+      "beacon_after": 7948709
+    },
+    {
+      "host_gap_ms": 38.093,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7948709,
+      "beacon_after": 7948750
+    },
+    {
+      "host_gap_ms": 151.584,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948750,
+      "beacon_after": 7948791
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948791,
+      "beacon_after": 7948831
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948831,
+      "beacon_after": 7948871
+    },
+    {
+      "host_gap_ms": 8.613,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948871,
+      "beacon_after": 7948911
+    },
+    {
+      "host_gap_ms": 39.806,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7948911,
+      "beacon_after": 7948952
+    },
+    {
+      "host_gap_ms": 35.967,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7948952,
+      "beacon_after": 7948992
+    },
+    {
+      "host_gap_ms": 138.179,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7948992,
+      "beacon_after": 7949032
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949032,
+      "beacon_after": 7949072
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949072,
+      "beacon_after": 7949112
+    },
+    {
+      "host_gap_ms": 24.332,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949112,
+      "beacon_after": 7949152
+    },
+    {
+      "host_gap_ms": 42.423,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7949152,
+      "beacon_after": 7949193
+    },
+    {
+      "host_gap_ms": 143.939,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949193,
+      "beacon_after": 7949233
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949233,
+      "beacon_after": 7949273
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7949273,
+      "beacon_after": 7949314
+    },
+    {
+      "host_gap_ms": 13.901,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949314,
+      "beacon_after": 7949354
+    },
+    {
+      "host_gap_ms": 41.844,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949354,
+      "beacon_after": 7949394
+    },
+    {
+      "host_gap_ms": 40.657,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949394,
+      "beacon_after": 7949434
+    },
+    {
+      "host_gap_ms": 127.155,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949434,
+      "beacon_after": 7949474
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949474,
+      "beacon_after": 7949514
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949514,
+      "beacon_after": 7949554
+    },
+    {
+      "host_gap_ms": 30.848,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949554,
+      "beacon_after": 7949594
+    },
+    {
+      "host_gap_ms": 35.936,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949594,
+      "beacon_after": 7949634
+    },
+    {
+      "host_gap_ms": 149.921,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949634,
+      "beacon_after": 7949674
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949674,
+      "beacon_after": 7949714
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949714,
+      "beacon_after": 7949754
+    },
+    {
+      "host_gap_ms": 20.35,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949754,
+      "beacon_after": 7949794
+    },
+    {
+      "host_gap_ms": 32.682,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949794,
+      "beacon_after": 7949834
+    },
+    {
+      "host_gap_ms": 39.517,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 38,
+      "q_advance": 1,
+      "beacon_before": 7949834,
+      "beacon_after": 7949874
+    },
+    {
+      "host_gap_ms": 130.059,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949874,
+      "beacon_after": 7949914
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 38,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7949914,
+      "beacon_after": 7949954
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949954,
+      "beacon_after": 7949994
+    },
+    {
+      "host_gap_ms": 36.493,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7949994,
+      "beacon_after": 7950034
+    },
+    {
+      "host_gap_ms": 31.881,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950034,
+      "beacon_after": 7950074
+    },
+    {
+      "host_gap_ms": 38.872,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950074,
+      "beacon_after": 7950114
+    },
+    {
+      "host_gap_ms": 133.764,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950114,
+      "beacon_after": 7950154
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950154,
+      "beacon_after": 7950194
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950194,
+      "beacon_after": 7950234
+    },
+    {
+      "host_gap_ms": 21.301,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950234,
+      "beacon_after": 7950274
+    },
+    {
+      "host_gap_ms": 40.507,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950274,
+      "beacon_after": 7950314
+    },
+    {
+      "host_gap_ms": 141.934,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950314,
+      "beacon_after": 7950354
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950354,
+      "beacon_after": 7950394
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950394,
+      "beacon_after": 7950434
+    },
+    {
+      "host_gap_ms": 20.147,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950434,
+      "beacon_after": 7950474
+    },
+    {
+      "host_gap_ms": 35.69,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950474,
+      "beacon_after": 7950514
+    },
+    {
+      "host_gap_ms": 39.703,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950514,
+      "beacon_after": 7950554
+    },
+    {
+      "host_gap_ms": 123.917,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950554,
+      "beacon_after": 7950594
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950594,
+      "beacon_after": 7950634
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950634,
+      "beacon_after": 7950674
+    },
+    {
+      "host_gap_ms": 37.89,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950674,
+      "beacon_after": 7950714
+    },
+    {
+      "host_gap_ms": 35.813,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950714,
+      "beacon_after": 7950754
+    },
+    {
+      "host_gap_ms": 44.374,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950754,
+      "beacon_after": 7950794
+    },
+    {
+      "host_gap_ms": 94.633,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950794,
+      "beacon_after": 7950834
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950834,
+      "beacon_after": 7950874
+    },
+    {
+      "host_gap_ms": 23.156,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950874,
+      "beacon_after": 7950914
+    },
+    {
+      "host_gap_ms": 47.062,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950914,
+      "beacon_after": 7950954
+    },
+    {
+      "host_gap_ms": 35.207,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7950954,
+      "beacon_after": 7950994
+    },
+    {
+      "host_gap_ms": 116.913,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7950994,
+      "beacon_after": 7951034
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7951034,
+      "beacon_after": 7951074
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951074,
+      "beacon_after": 7951114
+    },
+    {
+      "host_gap_ms": 36.281,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951114,
+      "beacon_after": 7951154
+    },
+    {
+      "host_gap_ms": 44.975,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951154,
+      "beacon_after": 7951194
+    },
+    {
+      "host_gap_ms": 138.677,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951194,
+      "beacon_after": 7951234
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951234,
+      "beacon_after": 7951275
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7951275,
+      "beacon_after": 7951315
+    },
+    {
+      "host_gap_ms": 18.708,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951315,
+      "beacon_after": 7951355
+    },
+    {
+      "host_gap_ms": 37.638,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951355,
+      "beacon_after": 7951395
+    },
+    {
+      "host_gap_ms": 41.381,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951395,
+      "beacon_after": 7951435
+    },
+    {
+      "host_gap_ms": 120.274,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951435,
+      "beacon_after": 7951476
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951476,
+      "beacon_after": 7951516
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951516,
+      "beacon_after": 7951556
+    },
+    {
+      "host_gap_ms": 42.339,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7951556,
+      "beacon_after": 7951596
+    },
+    {
+      "host_gap_ms": 37.41,
+      "Bridge_gap_ms": 41,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7951596,
+      "beacon_after": 7951636
+    },
+    {
+      "host_gap_ms": 141.501,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951636,
+      "beacon_after": 7951677
+    },
+    {
+      "host_gap_ms": 0.001,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7951677,
+      "beacon_after": 7951717
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951717,
+      "beacon_after": 7951757
+    },
+    {
+      "host_gap_ms": 18.985,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951757,
+      "beacon_after": 7951797
+    },
+    {
+      "host_gap_ms": 37.184,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951797,
+      "beacon_after": 7951837
+    },
+    {
+      "host_gap_ms": 37.042,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951837,
+      "beacon_after": 7951878
+    },
+    {
+      "host_gap_ms": 117.669,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951878,
+      "beacon_after": 7951918
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7951918,
+      "beacon_after": 7951958
+    },
+    {
+      "host_gap_ms": 12.872,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951958,
+      "beacon_after": 7951998
+    },
+    {
+      "host_gap_ms": 34.118,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7951998,
+      "beacon_after": 7952038
+    },
+    {
+      "host_gap_ms": 36.912,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 40,
+      "q_advance": 1,
+      "beacon_before": 7952038,
+      "beacon_after": 7952079
+    },
+    {
+      "host_gap_ms": 146.351,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 41,
+      "q_advance": 1,
+      "beacon_before": 7952079,
+      "beacon_after": 7952119
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 40,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7952119,
+      "beacon_after": 7952159
+    },
+    {
+      "host_gap_ms": 0.0,
+      "Bridge_gap_ms": 39,
+      "Bridge_UART_gap_ms": 39,
+      "q_advance": 1,
+      "beacon_before": 7952159,
+      "beacon_after": 7952199
+    },
+    {
+      "host_gap_ms": 17.132,
+      "Bridge_gap_ms": 42,
+      "Bridge_UART_gap_ms": 42,
+      "q_advance": 1,
+      "beacon_before": 7952199,
+      "beacon_after": 7952240
+    }
+  ],
+  "max_host_observer_gap_ms": 215.349,
+  "observation_boundary_evidence": [
+    "Delay observed between Bridge sideband snapshot and host packet ingress; UART RX interval in this pair <=80ms"
+  ],
+  "boundary": "Delay observed between Bridge sideband snapshot and host packet ingress; UART RX interval in this pair <=80ms",
+  "host_clock_anchors": [
+    {
+      "utc_ns": 1797878090414698372,
+      "monotonic_before_ns": 23278888277341,
+      "monotonic_after_ns": 23278888278556
+    },
+    {
+      "utc_ns": 1797878102620795347,
+      "monotonic_before_ns": 23291094374757,
+      "monotonic_after_ns": 23291094375414
+    }
+  ],
+  "host_wall_monotonic_offset_stable_within1ms": true,
+  "central_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 2,
+    "comm_soft": 1,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "STM_VPD_deltas": {
+    "status_attempt": 301,
+    "status_started": 301,
+    "status_done": 300,
+    "result_started": 2,
+    "result_done": 2,
+    "hal_error": 0
+  },
+  "STM_STATUS_TX_progress_observed": true,
+  "central_epochs": [
+    "e4204157869925a2",
+    "e4204157869925a3"
+  ],
+  "STM_maxima_before_after": {
+    "main_gap_max": [
+      5,
+      5
+    ],
+    "status_begin_gap_max": [
+      46,
+      46
+    ],
+    "status_done_gap_max": [
+      47,
+      47
+    ],
+    "tx_duration_max": [
+      5,
+      5
+    ],
+    "busy_age": [
+      0,
+      3
+    ]
+  },
+  "Bridge_deltas": {
+    "status_rx": 294,
+    "result_rx": 2,
+    "eligible": 0,
+    "feedback_selected": 0,
+    "control_send": 2,
+    "control_ok": 2,
+    "control_error": 0,
+    "parse_error": 0,
+    "line_error": 0,
+    "reset_count": 2,
+    "observer_error": 0
+  },
+  "Bridge_UART_STATUS_progress_observed": true,
+  "Bridge_maxima_before_after": {
+    "loop_gap_max": [
+      12,
+      12
+    ],
+    "status_gap_max": [
+      1512,
+      1512
+    ],
+    "uart_pending_max": [
+      49,
+      49
+    ],
+    "event_depth_max": [
+      2,
+      2
+    ],
+    "rf_call_max": [
+      2,
+      2
+    ]
+  },
+  "Bridge_last_cause_before_after": {
+    "cause": [
+      11,
+      2
+    ],
+    "cause_at": [
+      8655674,
+      8694499
+    ],
+    "cause_detail": [
+      393219,
+      0
+    ],
+    "reset_at": [
+      8655674,
+      8694517
+    ],
+    "reset_phase": [
+      0,
+      0
+    ],
+    "reset_bound": [
+      0,
+      0
+    ]
+  }
+}

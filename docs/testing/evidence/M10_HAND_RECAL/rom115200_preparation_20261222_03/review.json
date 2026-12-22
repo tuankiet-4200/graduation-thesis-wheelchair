@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_OFFLINE_NOT_EXECUTED",
+  "candidate": {
+    "offset": "0x10000",
+    "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783168,
+    "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9"
+  },
+  "command": [
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/hand_final",
+    "-p",
+    "test_recal_rom_connection.py",
+    "-v"
+  ],
+  "actual_exit": 0,
+  "focused_test_methods": 4,
+  "connector_scenarios": 5,
+  "raw_failed_files_unchanged": 16,
+  "hardware_execution": false,
+  "rebuild": false,
+  "sector_helper_unchanged": true,
+  "history_inventory_SHA256": "5cede4282514452703c84a92a28f544fafaf87aefd4acb0a021ac2cb5f4c2b55",
+  "connector_SHA256": "61c542402e3c95a783d5560715e3e7a037a85e4d62791ccdc572b7dfd35a052d",
+  "test_source_SHA256": "a19597e0947460de12ea1ed9cda0d5f7cfc86a7b5a3e2ecc6ee43cb0df777587",
+  "test_log_SHA256": "d2f4287d360f4927c2b046a6fbb08d3b1d3101227c467431b9fcb6e2ead0f39e",
+  "next_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_recalibration_20261222_03",
+  "uncertainty": "Neither baud nor reset/physical root cause established; hardware gates and bounded raw trace discriminate next failure."
+}

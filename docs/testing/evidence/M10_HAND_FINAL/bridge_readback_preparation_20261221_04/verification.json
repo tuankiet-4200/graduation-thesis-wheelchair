@@ -1,0 +1,73 @@
+{
+  "classification": "READBACK-ONLY BRIDGE +STM CONTINUATION PREPARED; NO HARDWARE EXECUTED",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "retained_write": {
+    "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_03",
+    "image_bytes": 816880,
+    "image_SHA256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "builtin_write_hash": "PASS",
+    "independent_readback": "INCOMPLETE/ABORT preserved",
+    "actual_exit": 1,
+    "failure": "Corrupt data expected0x1000 got0x10 around204800B; rawframe absent",
+    "conclusion": "No proven physical flash mismatch; no write justified"
+  },
+  "method": {
+    "manual_Bridge_ROM_MAC": "38:3e:51:cb:11:dc",
+    "baud": 19200,
+    "region_bytes": 65536,
+    "region_count": 13,
+    "last_region_bytes": 30448,
+    "SDK": "4.13 supported cmds.read_flash; internal4096B frames/transferMD5 unchanged",
+    "retry": false,
+    "Bridge_flash_write": false,
+    "Bridge_erase": false,
+    "Hand_IO": false,
+    "whole_byte_SHA_required": true,
+    "mismatch": "Save affected sectors+actualregion; abort before STM, no recoverywrite",
+    "STM": "Existing deploy/fullreadback only after BridgefullIDPASS",
+    "bootloader_limits": {
+      "transfer_s": 25,
+      "Bridge_budget_s": 1200,
+      "STM_budget_s": 600
+    },
+    "firmware_deadlines": "UNCHANGED"
+  },
+  "tests": {
+    "methods": 7,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/bridge_readback_preparation_20261221_04/mock_tests_02.log",
+    "sha256": "80612b2fd9f66ebfdf9da64c6196e8549f2f537f135993e3cca0f81a0b8584da",
+    "old_38400_manual_adapter_regression": {
+      "result": "PASS",
+      "log": "docs/testing/evidence/M10_HAND_FINAL/bridge_readback_preparation_20261221_04/retained_38400_adapter_test.log",
+      "sha256": "62833385c4d1233423de2e9d9a4e81d3694645a3ec1595ef19de7ccef11f7162"
+    },
+    "scope": "Fake hardware only; real installed SDK read_flash file algorithm,13reads,fullassembly/handoff and failures"
+  },
+  "preservation": {
+    "source03files": 15,
+    "Bridge01_02files": 29,
+    "Hand_successfiles": 89,
+    "older_Hand_failurefiles": 32,
+    "inventory_hashes": {
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_readback_preparation_20261221_04/write_verified_abort_inventory.json": "0259b02a1e5bdd66a9261c707298225f33610ea7be474e58b31a1128a50c73fd",
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_manual_preparation_20261221_03/bridge_aborts_inventory.json": "bb16dec3fb5c21c332087f86d094b7242405d906f50cc524be708105f117e193",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_continuation_preparation_20261221_01/successful_hand_inventory.json": "efeed40af77f395992d7dbb9c7198f891f652797de253a81e1993c026e795a9d",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_sector_preparation_20261221_01/failed_attempts_inventory.json": "f5aa4c136e9c76c4c206288481d014ea3e98b1fe2766d549998e787b6d6c3ee5"
+    },
+    "rollback_archive_unchanged": true
+  },
+  "reviewed_files": {
+    "tools/continue_bridge_readback.py": "74cf4360cca85112018d3adfbb21bf88f759200fde1d3056a98d445b3da7e7e4",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/m10_rf5_fresh_identity.py": "858393b95fa3b78ec0413d7801f4ab2ef0f6c74fdbd21e3bc5c8c89b99ab63c8",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tests/hand_final/test_bridge_readback_continuation.py": "794c14a5c3f4c1cba3af79e880dec57f45b9e44ed866c0b0d40a29706aba060c",
+    "docs/testing/M10_HAND_FINAL_BRIDGE_READBACK_VI.md": "e6ecdd6f2406a21c7ad15bc8573f4a96a6ca366a3e12e002085ad784e799d556"
+  },
+  "actual_future_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_readback_continue_20261221_04 NOT CREATED",
+  "remaining": "Operator readback/fullBridgeidentity then STMdeploy/fullidentity; existing VM-OFF checks afterward"
+}

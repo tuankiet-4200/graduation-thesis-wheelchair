@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-21T19:05:00.075387+00:00",
+  "classification": "SOFTWARE/MOCK-VERIFIED; PENDING OPERATOR REVIEW; NO ASSOCIATION CHANGE",
+  "host_override_tests": {
+    "methods": 10,
+    "actual_exit": 0
+  },
+  "VOICE_regression_tests": {
+    "methods": 24,
+    "actual_exit": 0
+  },
+  "real_Gio_variant_serialization": "PASS; actual GLib Variant(ssv)/a{sv} disable_ht int32, no system bus connection",
+  "firmware_source_changed": false,
+  "PC_VOICE_runtime_changed": false,
+  "target_builds": 0,
+  "hardware_operations": 0,
+  "host_radio_or_profile_changes": 0,
+  "commits_or_push": 0,
+  "source_reuse": "Current accepted Bridge safe_stop terminal-retention and UART soft-recovery socket fixes verified; current PC MODE_WAIT/feedback regressions PASS",
+  "limits": [
+    "No-HT actual association/radio effect unverified",
+    "OBS1 consumed on baseline boot; no hidden reset/re-arm",
+    "No complete STATUS ingress history in earlier normal success sessions",
+    "No new latency result or resolved-root-cause claim"
+  ],
+  "files": {
+    "tools/voice/scripts/host_no_ht.py": {
+      "bytes": 6373,
+      "sha256": "b51a361244718deb9831c4bf2cbeff634747050277b7a01972e9448965bedf49"
+    },
+    "tests/voice_campaign/test_host_no_ht.py": {
+      "bytes": 5803,
+      "sha256": "d81a7f50adeb13f9234ab3c1938020e3915b65d64cd8e107250d701249033d42"
+    },
+    "docs/testing/M10_VOICE_NO_HT_PROPOSAL_VI.md": {
+      "bytes": 11510,
+      "sha256": "6fd94f33ded7cfbfb43640941f9c82fc2c37c46a496fe1ac567ee7ac4982a5ab"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/host_override_tests.log": {
+      "bytes": 1525,
+      "sha256": "ce50a5af21897d750e09fdf525b1f923239cb33403118e6a81db8a23fea7af54"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/compare_packets.py": {
+      "bytes": 3049,
+      "sha256": "693726100983f76e2d11e54ed318c15a8f7366c446b4dfd09d28a76fcbf01f7b"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/voice_regressions.log": {
+      "bytes": 4096,
+      "sha256": "06a9929188ba52f3379dcba3d3d30e56b7572334e589cabb2d784bae5751a50d"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/fix_presence.json": {
+      "bytes": 4028,
+      "sha256": "ea062dc81e7fc685e16210379076cf96d977ce9e5e12df08ae1f9852137ec31d"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/upstream_sources.json": {
+      "bytes": 433,
+      "sha256": "ecbfa8bdb2897648b75230bb02dc338c1610afae6745db1d385f8551baacd362"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/cohort_comparison.json": {
+      "bytes": 5056,
+      "sha256": "649a66d75bf534ca778acdebebdd075e5599de12fc3c3a9059fead8113a18062"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/host_support.json": {
+      "bytes": 3142,
+      "sha256": "0b72ec14fc06b4fb7c04c0f0b760ca9ac0157fbca522768e8f6b6c52d13538d0"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_no_ht_preparation_20261222_01/raw_inventory.json": {
+      "bytes": 5895,
+      "sha256": "c27e6edd2823f279f801d35531e51a6c1d718939077ac6f3c828451e3c60475a"
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "scope": "OFFLINE REVIEW ONLY; no hardware retry/reset/build/flash or runtime changes",
+  "raw_inventory_entries_verified": {
+    ".": 49,
+    "measurement": 31
+  },
+  "unique_original_files_including_root_inventory": 50,
+  "root_inventory_sha256": "37a20d1f14792101aede730636787efed00da7c780090e6e489c534aea01e769",
+  "pcap_sha256": "382e9a0bde8b148bfa2fea5d9a9c59d8b39585dc0e233be691fef55f9a35ae87",
+  "original_root_result": {
+    "restart_setup_deltas": {
+      "comm_soft": 0,
+      "comm_resyncs": 0,
+      "comm_hard": 0,
+      "uart_errors": 48,
+      "parse_errors": 1,
+      "overflows": 0
+    },
+    "status": "ABORT/INCOMPLETE",
+    "error": "RuntimeError: Measurement incomplete/ABORT; no repeat",
+    "host_HT_restoration": "RESTORED",
+    "VM": "Operator attested disconnected",
+    "mock_only": false
+  },
+  "original_measurement_result": "ABORT/INCOMPLETE",
+  "recorder_actual_exit": 124,
+  "recorder_classification": {
+    "actual_exit": 124,
+    "termination": "INTENTIONAL_INTERRUPTION",
+    "capture_ok": true,
+    "reason": "Recorded operator INT and closed process before independent capture deadline"
+  },
+  "control_types": [
+    "ARM",
+    "STOP"
+  ],
+  "actual_ARM_reply": {
+    "v": 2,
+    "kind": "B_LITE_DEVICE",
+    "bridge": "RECEIVED",
+    "session": "93da728c2be64ef0a9a6d0b7348d353c",
+    "request": 1,
+    "source": "VOICE",
+    "status": "REJECT",
+    "authority": "REJECTED",
+    "reason": "CENTRAL_REJECTED",
+    "mode": "VOICE",
+    "state": "IDLE",
+    "active": 0,
+    "token": "",
+    "epoch": "e4204157869925a3",
+    "elapsed": 0,
+    "report": 11267377
+  },
+  "pcap_transactions": [
+    {
+      "type": "ARM",
+      "request": 1,
+      "kernel_send_ns": 1797881389578776000,
+      "kernel_reply_ns": 1797881389598201000,
+      "kernel_RTT_ms": 19.425,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    },
+    {
+      "type": "STOP",
+      "request": 2,
+      "kernel_send_ns": 1797881389598708000,
+      "kernel_reply_ns": 1797881389738080000,
+      "kernel_RTT_ms": 139.372,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    }
+  ],
+  "application_RPC_trace": [
+    {
+      "request": 1,
+      "type": "ARM",
+      "sent_token": "",
+      "active": 0,
+      "send_utc": "2026-12-21T19:29:49.578668+00:00",
+      "send_monotonic_s": 26578.052254334,
+      "receive_monotonic_s": 26578.072072168,
+      "rtt_ms": 19.817833999695722,
+      "authority": "REJECTED",
+      "central_beacon_ms": 11267377,
+      "reason": "CENTRAL_REJECTED",
+      "received_token": ""
+    },
+    {
+      "request": 2,
+      "type": "STOP",
+      "sent_token": "",
+      "active": 0,
+      "send_utc": "2026-12-21T19:29:49.598671+00:00",
+      "send_monotonic_s": 26578.072257682,
+      "receive_monotonic_s": 26578.211936972,
+      "rtt_ms": 139.67928999772994,
+      "authority": "STOPPED",
+      "central_beacon_ms": 11267396,
+      "reason": "OK",
+      "received_token": ""
+    }
+  ],
+  "rejection_reconstruction": {
+    "old_Bridge_boot_id": "2e8a39ec43492535",
+    "new_Bridge_boot_id": "c8631ce59b1f76ab",
+    "unchanged_accepted_counter": 93441,
+    "unchanged_runtime_sequence": 59,
+    "unchanged_epoch": "e4204157869925a3",
+    "failing_guard": "!r->bridge || p->bridge == r->bridge",
+    "guard_location": "firmware/common/icr/icr_lite.c:139-141",
+    "basis": "Old accepted ARM binds old Bridge; no accepted command or epoch-changing MODE rebind afterward. New boot uses different identity. Query/STOP can report VOICE without rebinding authority.",
+    "limitation": "Wire reason is generic CENTRAL_REJECTED. Runtime r.bridge and raw UART OPEN packet were not directly captured; reconstruction uses retained write-chain invariants and unchanged epoch/counters, not a new diagnostic subcode."
+  },
+  "host_restoration": {
+    "override_status": "RESTORED",
+    "disable_ht": 0,
+    "fresh_reassociation": true,
+    "original_runtime": "Power save: on",
+    "final_runtime": "Power save: on",
+    "wireless_profile_unchanged": true,
+    "post_restore_HT_width": "NOT CAPTURED; do not claim on-air HT renegotiation proof"
+  },
+  "non_HT_verified_twice": true,
+  "powersave_off_during_measurement": true,
+  "packets": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 5884,
+    "complete_record_bytes": 5884,
+    "pending_bytes": 0,
+    "packet_count": 39
+  },
+  "observer_q": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "observer_span_host_ms": 221.613,
+  "observer_span_Bridge_ms": 197,
+  "pairs": [
+    {
+      "q": [
+        1,
+        2
+      ],
+      "packet_indices": [
+        1,
+        9
+      ],
+      "UTC": [
+        "2026-12-21T19:29:49.518168Z",
+        "2026-12-21T19:29:49.552699Z"
+      ],
+      "host_gap_ms": 34.531,
+      "Bridge_gap_ms": 38,
+      "UART_gap_ms": 40,
+      "differential_delay_change_ms": -3.469
+    },
+    {
+      "q": [
+        2,
+        3
+      ],
+      "packet_indices": [
+        9,
+        18
+      ],
+      "UTC": [
+        "2026-12-21T19:29:49.552699Z",
+        "2026-12-21T19:29:49.593551Z"
+      ],
+      "host_gap_ms": 40.852,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 39,
+      "differential_delay_change_ms": 0.852
+    },
+    {
+      "q": [
+        3,
+        4
+      ],
+      "packet_indices": [
+        18,
+        22
+      ],
+      "UTC": [
+        "2026-12-21T19:29:49.593551Z",
+        "2026-12-21T19:29:49.738545Z"
+      ],
+      "host_gap_ms": 144.994,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 41,
+      "differential_delay_change_ms": 104.994
+    },
+    {
+      "q": [
+        4,
+        5
+      ],
+      "packet_indices": [
+        22,
+        23
+      ],
+      "UTC": [
+        "2026-12-21T19:29:49.738545Z",
+        "2026-12-21T19:29:49.739027Z"
+      ],
+      "host_gap_ms": 0.482,
+      "Bridge_gap_ms": 39,
+      "UART_gap_ms": 39,
+      "differential_delay_change_ms": -38.518
+    },
+    {
+      "q": [
+        5,
+        6
+      ],
+      "packet_indices": [
+        23,
+        24
+      ],
+      "UTC": [
+        "2026-12-21T19:29:49.739027Z",
+        "2026-12-21T19:29:49.739781Z"
+      ],
+      "host_gap_ms": 0.754,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "differential_delay_change_ms": -39.246
+    }
+  ],
+  "partial_gap_descriptive_stats": {
+    "n": 5,
+    "median": 34.531,
+    "p95_order_statistic": 40.852,
+    "max": 144.994
+  },
+  "gaps_ge148ms": 0,
+  "q4_q6_host_span_ms": 1.236,
+  "q4_q6_Bridge_span_ms": 79,
+  "baseline_full": {
+    "n": 294,
+    "median": 29.7505,
+    "p95_order_statistic": 143.604,
+    "max": 215.349
+  },
+  "baseline_first_six_packets": {
+    "n": 5,
+    "median": 33.315,
+    "p95_order_statistic": 59.148,
+    "max": 95.294
+  },
+  "no_valid_mitigation_effect_estimate": "Only6STATUS/5intervals,0.222s; cannot compare full baseline12s/P95/frequency or declare meaningful improvement. Batching still observed under non-HT.",
+  "STM_VPD_deltas": {
+    "status_attempt": 13,
+    "status_started": 13,
+    "status_done": 13,
+    "result_started": 2,
+    "result_done": 2,
+    "hal_error": 0
+  },
+  "central_deltas": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 2,
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "Bridge_deltas": {
+    "status_rx": 5,
+    "result_rx": 2,
+    "eligible": 0,
+    "feedback_selected": 0,
+    "control_send": 2,
+    "control_ok": 2,
+    "control_error": 0,
+    "parse_error": 0,
+    "line_error": 0,
+    "reset_count": 3,
+    "observer_error": 0
+  },
+  "RF_callbacks_delta": 5,
+  "RF_errors_delta": 0,
+  "restart_setup_deltas": {
+    "comm_soft": 0,
+    "comm_resyncs": 0,
+    "comm_hard": 0,
+    "uart_errors": 48,
+    "parse_errors": 1,
+    "overflows": 0
+  },
+  "setup_parse_error": {
+    "reason": 2,
+    "classification": "ICR_PARSE_LENGTH",
+    "tick": 11225749,
+    "note": "Inside authorized restart/setup interval; no raw UART or reset-edge timing to attribute48UART errors individually. No new errors during measured window."
+  },
+  "HAND_stage4": "NOT REACHED; no released/Neutral functional PASS",
+  "decision": "Preserve ABORT. No hardware repeat or runtime patch. Launcher equated selected VOICE with current Bridge binding after restart; future readiness correction must preserve the binding guard, not bypass it."
+}

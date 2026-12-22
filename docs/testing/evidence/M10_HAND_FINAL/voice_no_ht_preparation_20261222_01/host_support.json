@@ -1,0 +1,101 @@
+{
+  "scope": "Read-only host software/driver metadata; no network changes",
+  "commands": [
+    {
+      "argv": [
+        "uname",
+        "-r"
+      ],
+      "actual_exit": 0,
+      "stdout": "7.0.0-48-generic\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--version"
+      ],
+      "actual_exit": 0,
+      "stdout": "nmcli tool, version 1.54.3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "iw",
+        "--version"
+      ],
+      "actual_exit": 0,
+      "stdout": "iw version 6.17\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wpa_supplicant",
+        "-v"
+      ],
+      "actual_exit": 0,
+      "stdout": "wpa_supplicant v2.11\nCopyright (c) 2003-2024, Jouni Malinen <j@w1.fi> and contributors\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "modinfo",
+        "-p",
+        "mt7921e"
+      ],
+      "actual_exit": 0,
+      "stdout": "disable_aspm:disable PCI ASPM support (bool)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "modinfo",
+        "-p",
+        "mt7921_common"
+      ],
+      "actual_exit": 0,
+      "stdout": "disable_clc:disable CLC support (bool)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "modinfo",
+        "-F",
+        "depends",
+        "mt7921_common"
+      ],
+      "actual_exit": 0,
+      "stdout": "mt792x-lib,mt76-connac-lib,cfg80211,mt76,mac80211\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "readlink",
+        "-f",
+        "/sys/class/net/wlo1/device/driver"
+      ],
+      "actual_exit": 0,
+      "stdout": "/sys/bus/pci/drivers/mt7921e\n",
+      "stderr": ""
+    }
+  ],
+  "local_sources": {
+    "/usr/share/doc/wpasupplicant/examples/wpa_supplicant.conf": "7ea818965882d18a64cde707a5d8f8dc7922fbd926257148a78ec1d3a8d59ebc",
+    "/usr/share/man/man5/nm-settings-nmcli.5.gz": "70f99b9bc655bfe18480c4ac4b2fe0a39152da5ebabd21e3301d31bd7115e6b5",
+    "/usr/src/linux-headers-7.0.0-48/include/uapi/linux/nl80211.h": "20b2386b945f809f0378eac1fc25ff7999ecb72b45753f3be7fb866effc4eb81",
+    "/usr/sbin/wpa_supplicant": "9ca8deb984b8a003c3fbf89a6cfa12e9818466c2da1b69af2c002ac8b4444a52",
+    "/lib/modules/7.0.0-48-generic/kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921e.ko.zst": "52246728a9787ddc38b4ffaa29561cb4361dc73c83ad695f8c237f3b79f57a1f"
+  },
+  "device_PCI_vendor": "14c3",
+  "device_PCI_id": "7961",
+  "D_Bus_live_query": "Denied by service policy for normal user; sudo -n requires interactive authentication. Runtime setter/association NOT executed.",
+  "Gio_serialization": "Real system Python gi.GLib variant(ssv), dictionarya{sv} disable_ht:int32 verified offline without bus connection",
+  "supported_path": "wpa_supplicant Network.Properties disable_ht -> nl80211 DISABLE_HT -> mac80211(mt7921e). Effect on this association pending operator verification.",
+  "unsupported_claims_rejected": [
+    "NM band=bg does not disable HT",
+    "NM channel-width is AP-only, not this station profile",
+    "No mt7921e11n_disable parameter",
+    "iw bitrate masks do not establish receive-side HT negotiation disabled",
+    "iw tidconf help alone does not prove driver support"
+  ]
+}

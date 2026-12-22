@@ -1,0 +1,23 @@
+{
+  "helper_sha256": "8cd79149cf4fcc24c425f003793d6390ed45e1a40ff58dc3deec502c1fce0889",
+  "parent_sha256": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+  "previous_recovery_helper_sha256": "dfffaa6b5a00f176083a8a6ada8bdcecf7e8820f777f6ba611f4077a55e9767c",
+  "manifest_sha256": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+  "failed_attempts_inventory_sha256": "c17b99523618cb3f16c0f774612beb13fd1041ca56b36fe83c73f3bcf6459973",
+  "tool_config_sha256": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+  "mock_only": false,
+  "image": {
+    "offset": "0x10000",
+    "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 780592,
+    "sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666"
+  },
+  "contract": {
+    "esptool": "4.13.0",
+    "method": "ROM --no-stub write_flash --no-compress",
+    "baud": 19200,
+    "block_bytes": 1024,
+    "readback": "RAM stub / supported read_flash after ROM MD5 PASS"
+  },
+  "port": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0"
+}

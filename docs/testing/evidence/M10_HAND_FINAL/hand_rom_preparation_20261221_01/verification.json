@@ -1,0 +1,74 @@
+{
+  "classification": "OFFLINE SOFTWARE PREPARATION PASS / HARDWARE RECOVERY NOT APPROVED OR EXECUTED",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "failed_attempts_inventory_sha256": "c17b99523618cb3f16c0f774612beb13fd1041ca56b36fe83c73f3bcf6459973",
+  "historical_files_preserved": 22,
+  "failure_boundary": {
+    "first": "38400 host SLIP invalid response header0xFF during compressed write",
+    "second": "19200 stub C100 reply during compressed write seq11",
+    "application_runtime": "Not exercised",
+    "root_cause": "Not established",
+    "USB_disconnect_reset": "No retained kernel trace; neither proven nor excluded",
+    "competing_access": "fuser1/exclusive at preflight; no continuous audit",
+    "power": "No measurement captured",
+    "decompression": "C100 checksum label, not C700 inflate; does not prove decompressor defect"
+  },
+  "selected_method": {
+    "ROM": "ESP32 no-stub uncompressed write_flash",
+    "baud": 19200,
+    "ROM_block_bytes": 1024,
+    "blocks": 763,
+    "ROM_MD5": "Required, SDK unsupported skip fails closed",
+    "stub": "Only uploaded after ROM MD5 PASS, for full application read",
+    "image_bytes": 780592,
+    "sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666",
+    "erase_scope": "0x10000–0xCEFFF",
+    "padding_end": "0xCEBFF",
+    "readback": "Complete byte identity +SHA256",
+    "application_reset": "Only after full identity PASS",
+    "transfer_timeout_s": 25,
+    "board_budget_s": 1500,
+    "control_deadlines": "UNCHANGED"
+  },
+  "tests": {
+    "methods": 7,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/hand_rom_preparation_20261221_01/mock_tests_04.log",
+    "sha256": "b9d1998c18bdbe9973df0aac0fad9e072afadd5aaf12e35975ce4577ddb6044e",
+    "actual_installed_SDK_algorithm": true,
+    "backend": "Fake ROM/USB/serial only",
+    "case_notes": [
+      "7631KiB blocks;no compressed/stub-write",
+      "checksum error and missing/wrong MD5 stop before stub",
+      "wrongMAC/chip/busyport no write",
+      "readback mismatch no appreset",
+      "no retry in actual ROM flash_block",
+      "plan and invalid input no device access"
+    ]
+  },
+  "reviewed_files": {
+    "tools/recover_hand_rom.py": "8cd79149cf4fcc24c425f003793d6390ed45e1a40ff58dc3deec502c1fce0889",
+    "tools/recover_hand_final.py": "dfffaa6b5a00f176083a8a6ada8bdcecf7e8820f777f6ba611f4077a55e9767c",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tests/hand_final/test_rom_recovery.py": "f5e1c19486c35a07b4282c05a8b116c46488f0310e346e9c15dc9841c92f260d",
+    "docs/testing/M10_HAND_FINAL_ROM_RECOVERY_VI.md": "6a9f010cd3bead9c64d0bc07f32868e5269fd28115964bb5256c3cfc641d16fa"
+  },
+  "installed_sources": {
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/__init__.py": "203e1bf1d531a253da49b9a8732f42f49e376731e423118b7fcd595356a2868c",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/targets/esp32.py": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/util.py": "65fc59e4db77d24d42f3536bde1120093571aacaaf8505c529720d6d94266056"
+  },
+  "rollback_archive": {
+    "path": "archives/m10_hand_final_20261221_01/candidate_and_rollback.tar.gz",
+    "bytes": 11285270,
+    "sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+    "unchanged": true
+  },
+  "actual_next_session": "NOT CREATED; awaiting operator approval",
+  "bridge_stm32": "Not touched; blocked until real Hand identity PASS"
+}

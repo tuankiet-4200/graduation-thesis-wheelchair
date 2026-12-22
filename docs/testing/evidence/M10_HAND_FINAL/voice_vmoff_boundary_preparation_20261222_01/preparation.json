@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-21T18:29:01.448468+00:00",
+  "scope": "OFFLINE FILE CHECKS AND MOCKS ONLY; NO HARDWARE EXECUTION",
+  "command": "python -B -m unittest discover -s tests/voice_campaign -p test_vmoff_boundary_once.py -v",
+  "actual_exit": 0,
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "file_only_check": "PASS; candidate, rollback, acceptance receipts, ELF/map and VPD layout verified",
+  "firmware_changes": false,
+  "build_flash_reset_readback_executed": false,
+  "operator_session_created": false,
+  "session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_vmoff_boundary_20261222_01",
+  "maximum_observation_s": 20,
+  "ARM_attempts": 1,
+  "STOP_attempts": 1,
+  "START": 0,
+  "capture": "immediate-mode UDP8765/8766; independent INT17s/+3s KILL; strict ending provenance",
+  "limitations": [
+    "Only idle/generic STATUS and ARM/STOP paths; no ACTIVE publisher or KEEP test",
+    "No inference of UART loss from unsynchronized counter-window totals",
+    "OBS1 unavailable/previously consumed: stop; no reset/re-subscription",
+    "If no useful boundary, document uncertainty and stop; no enlarged campaign"
+  ],
+  "files": {
+    "tools/run_voice_vmoff_boundary_once.py": {
+      "bytes": 22930,
+      "sha256": "da5fa30f81884dc790e6bd8d05d936365ab3387641f837dae98ff09934a8da23"
+    },
+    "tests/voice_campaign/test_vmoff_boundary_once.py": {
+      "bytes": 14524,
+      "sha256": "99e61783a06d82f731039153bb0fed54ddc792500c177f007b31ed2e871d37bb"
+    },
+    "docs/testing/M10_VOICE_VM_OFF_BOUNDARY_ONCE_VI.md": {
+      "bytes": 5110,
+      "sha256": "8230270672ad58a994de68cf255231161570215f5ba6a322a1ba4cd889d1f65a"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_vmoff_boundary_preparation_20261222_01/layout.json": {
+      "bytes": 2365,
+      "sha256": "f25121de3e32d3bfb2839819b724a529fb9a4bfccd00949e2de283f986a671ee"
+    },
+    "docs/testing/evidence/M10_HAND_FINAL/voice_vmoff_boundary_preparation_20261222_01/host_tests.log": {
+      "bytes": 5029,
+      "sha256": "3a904a932cc29ee8015aa22a64c350dd6240c8e61d914af250f47257c04d99da"
+    }
+  }
+}

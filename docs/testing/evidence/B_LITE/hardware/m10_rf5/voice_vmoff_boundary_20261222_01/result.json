@@ -1,0 +1,117 @@
+{
+  "status": "MEASUREMENT_COMPLETE; NO ACTIVE ACCEPTANCE",
+  "reason": null,
+  "VM": "Operator attested disconnected throughout",
+  "control": {
+    "anchor": {
+      "utc_ns": 1797878090763691795,
+      "monotonic_before_ns": 23279237271118,
+      "monotonic_after_ns": 23279237271886
+    },
+    "request_trace": [
+      {
+        "request": 1,
+        "type": "ARM",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-21T18:34:50.763907+00:00",
+        "send_monotonic_s": 23279.23749615,
+        "receive_monotonic_s": 23279.273977631,
+        "rtt_ms": 36.4814810018288,
+        "authority": "AUTHORIZED",
+        "central_beacon_ms": 7940543,
+        "reason": "OK",
+        "received_token": "2e8a39ec434925352e8a39ec43492539"
+      },
+      {
+        "request": 2,
+        "type": "STOP",
+        "sent_token": "",
+        "active": 0,
+        "send_utc": "2026-12-21T18:34:50.802990+00:00",
+        "send_monotonic_s": 23279.276584711,
+        "receive_monotonic_s": 23279.406746649,
+        "rtt_ms": 130.1619380028569,
+        "authority": "STOPPED",
+        "central_beacon_ms": 7940586,
+        "reason": "OK",
+        "received_token": ""
+      }
+    ],
+    "ARM": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "ceed318d62d44ff980e432ba7fd29a27",
+      "request": 1,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "AUTHORIZED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "2e8a39ec434925352e8a39ec43492539",
+      "epoch": "e4204157869925a2",
+      "elapsed": 1,
+      "report": 7940543
+    },
+    "STOP": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "ceed318d62d44ff980e432ba7fd29a27",
+      "request": 2,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "STOPPED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "e4204157869925a3",
+      "elapsed": 0,
+      "report": 7940586
+    },
+    "errors": [],
+    "ARM_attempted": true,
+    "STOP_attempted": true
+  },
+  "observation_budget_s": 20,
+  "observation_elapsed_s": 12.206113143998664,
+  "postprocessing_elapsed_s": 0.04834990400195238,
+  "recorder": {
+    "started_monotonic_s": 23278.88848348,
+    "budget_s": 17,
+    "recorder_pid": 38311,
+    "stop": {
+      "reason": "operator",
+      "requested_monotonic_s": 23291.094409728,
+      "owner_pid": 38308,
+      "recorder_pid": 38311,
+      "signal": 2,
+      "running_before_signal": true,
+      "signal_returncode": 0,
+      "signal_error": null,
+      "signal_started_monotonic_s": 23291.09445916,
+      "signal_output": "",
+      "signal_finished_monotonic_s": 23291.105091589
+    },
+    "deadline_monotonic_s": 23295.88848348,
+    "owner_pid": 38308,
+    "ended_monotonic_s": 23291.141958544,
+    "actual_exit": 124,
+    "closed": true,
+    "packet_file_complete": true,
+    "kernel_drops": 0,
+    "prior_failure": null,
+    "classification": {
+      "actual_exit": 124,
+      "termination": "INTENTIONAL_INTERRUPTION",
+      "capture_ok": true,
+      "reason": "Recorded operator INT and closed process before independent capture deadline"
+    }
+  },
+  "boundary": "Delay observed between Bridge sideband snapshot and host packet ingress; UART RX interval in this pair <=80ms"
+}

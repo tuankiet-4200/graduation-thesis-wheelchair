@@ -1,0 +1,863 @@
+{
+  "scope": "OFFLINE ONLY; existing VM-OFF one ARM/STOP. NO new hardware operation",
+  "original_result": "MEASUREMENT_COMPLETE; NO ACTIVE ACCEPTANCE",
+  "raw_inventory_files": 31,
+  "raw_inventory_bytes": 1010795,
+  "raw_inventory_sha256": "f33d2bd981e0c5a938d30104e9834f7eccb009d56db2d1ae03e2bc57bf071883",
+  "pcap_sha256": "8dbeff4d71af673f45fd52b1a880c629e1a6bb73d1cb933a68589b552a2714dc",
+  "raw_inventory_mismatches": [],
+  "pcap": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 107347,
+    "complete_record_bytes": 107347,
+    "pending_bytes": 0,
+    "packet_count": 328
+  },
+  "control_types": [
+    "ARM",
+    "STOP"
+  ],
+  "observer_packets": 295,
+  "observer_q_contiguous": true,
+  "observer_ETH_destinations": {
+    "b4:8c:9d:d3:89:a9": 295
+  },
+  "intervals": {
+    "host_gap_ms": {
+      "n": 294,
+      "min": 0.0,
+      "median": 29.7505,
+      "p95": 143.604,
+      "max": 215.349
+    },
+    "Bridge_gap_ms": {
+      "n": 294,
+      "min": 27,
+      "median": 40.0,
+      "p95": 41,
+      "max": 42
+    },
+    "UART_gap_ms": {
+      "n": 294,
+      "min": 38,
+      "median": 40.0,
+      "p95": 41,
+      "max": 42
+    },
+    "beacon_advance_ms": {
+      "n": 294,
+      "min": 40,
+      "median": 40.0,
+      "p95": 41,
+      "max": 42
+    }
+  },
+  "Bridge_snapshot_after_UART_ms": {
+    "n": 295,
+    "min": 0,
+    "median": 1,
+    "p95": 1,
+    "max": 19
+  },
+  "worst_pair": {
+    "packet_before": 137,
+    "packet_after": 138,
+    "q_before": 119,
+    "q_after": 120,
+    "UTC_before": "2026-12-21T18:34:55.379973Z",
+    "UTC_after": "2026-12-21T18:34:55.595322Z",
+    "host_gap_ms": 215.349,
+    "Bridge_gap_ms": 40,
+    "UART_gap_ms": 40,
+    "beacon_advance_ms": 40,
+    "differential_delay_change_ms": 175.349,
+    "Bridge_ms_before": 8699071,
+    "Bridge_ms_after": 8699111,
+    "UART_ms_before": 8699070,
+    "UART_ms_after": 8699110
+  },
+  "host_gaps_ge148ms": [
+    {
+      "packet_before": 49,
+      "packet_after": 50,
+      "q_before": 31,
+      "q_after": 32,
+      "UTC_before": "2026-12-21T18:34:51.889126Z",
+      "UTC_after": "2026-12-21T18:34:52.039646Z",
+      "host_gap_ms": 150.52,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 110.52,
+      "Bridge_ms_before": 8695576,
+      "Bridge_ms_after": 8695616,
+      "UART_ms_before": 8695575,
+      "UART_ms_after": 8695615
+    },
+    {
+      "packet_before": 92,
+      "packet_after": 93,
+      "q_before": 74,
+      "q_after": 75,
+      "UTC_before": "2026-12-21T18:34:53.613198Z",
+      "UTC_after": "2026-12-21T18:34:53.800365Z",
+      "host_gap_ms": 187.167,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 147.167,
+      "Bridge_ms_before": 8697284,
+      "Bridge_ms_after": 8697324,
+      "UART_ms_before": 8697283,
+      "UART_ms_after": 8697323
+    },
+    {
+      "packet_before": 126,
+      "packet_after": 127,
+      "q_before": 108,
+      "q_after": 109,
+      "UTC_before": "2026-12-21T18:34:54.942700Z",
+      "UTC_after": "2026-12-21T18:34:55.121082Z",
+      "host_gap_ms": 178.382,
+      "Bridge_gap_ms": 39,
+      "UART_gap_ms": 39,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 139.382,
+      "Bridge_ms_before": 8698635,
+      "Bridge_ms_after": 8698674,
+      "UART_ms_before": 8698634,
+      "UART_ms_after": 8698673
+    },
+    {
+      "packet_before": 137,
+      "packet_after": 138,
+      "q_before": 119,
+      "q_after": 120,
+      "UTC_before": "2026-12-21T18:34:55.379973Z",
+      "UTC_after": "2026-12-21T18:34:55.595322Z",
+      "host_gap_ms": 215.349,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 175.349,
+      "Bridge_ms_before": 8699071,
+      "Bridge_ms_after": 8699111,
+      "UART_ms_before": 8699070,
+      "UART_ms_after": 8699110
+    },
+    {
+      "packet_before": 143,
+      "packet_after": 144,
+      "q_before": 125,
+      "q_after": 126,
+      "UTC_before": "2026-12-21T18:34:55.624047Z",
+      "UTC_after": "2026-12-21T18:34:55.776717Z",
+      "host_gap_ms": 152.67,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 112.67,
+      "Bridge_ms_before": 8699310,
+      "Bridge_ms_after": 8699350,
+      "UART_ms_before": 8699309,
+      "UART_ms_after": 8699349
+    },
+    {
+      "packet_before": 154,
+      "packet_after": 155,
+      "q_before": 136,
+      "q_after": 137,
+      "UTC_before": "2026-12-21T18:34:56.063721Z",
+      "UTC_after": "2026-12-21T18:34:56.224078Z",
+      "host_gap_ms": 160.357,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 120.357,
+      "Bridge_ms_before": 8699751,
+      "Bridge_ms_after": 8699791,
+      "UART_ms_before": 8699750,
+      "UART_ms_after": 8699790
+    },
+    {
+      "packet_before": 165,
+      "packet_after": 166,
+      "q_before": 147,
+      "q_after": 148,
+      "UTC_before": "2026-12-21T18:34:56.499251Z",
+      "UTC_after": "2026-12-21T18:34:56.651409Z",
+      "host_gap_ms": 152.158,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 112.158,
+      "Bridge_ms_before": 8700190,
+      "Bridge_ms_after": 8700230,
+      "UART_ms_before": 8700189,
+      "UART_ms_after": 8700229
+    },
+    {
+      "packet_before": 176,
+      "packet_after": 177,
+      "q_before": 158,
+      "q_after": 159,
+      "UTC_before": "2026-12-21T18:34:56.935570Z",
+      "UTC_after": "2026-12-21T18:34:57.091615Z",
+      "host_gap_ms": 156.045,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 116.045,
+      "Bridge_ms_before": 8700628,
+      "Bridge_ms_after": 8700668,
+      "UART_ms_before": 8700627,
+      "UART_ms_after": 8700667
+    },
+    {
+      "packet_before": 226,
+      "packet_after": 227,
+      "q_before": 208,
+      "q_after": 209,
+      "UTC_before": "2026-12-21T18:34:58.926109Z",
+      "UTC_after": "2026-12-21T18:34:59.077693Z",
+      "host_gap_ms": 151.584,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 41,
+      "differential_delay_change_ms": 111.584,
+      "Bridge_ms_before": 8702616,
+      "Bridge_ms_after": 8702656,
+      "UART_ms_before": 8702615,
+      "UART_ms_after": 8702655
+    },
+    {
+      "packet_before": 248,
+      "packet_after": 249,
+      "q_before": 230,
+      "q_after": 231,
+      "UTC_before": "2026-12-21T18:34:59.801294Z",
+      "UTC_after": "2026-12-21T18:34:59.951215Z",
+      "host_gap_ms": 149.921,
+      "Bridge_gap_ms": 40,
+      "UART_gap_ms": 40,
+      "beacon_advance_ms": 40,
+      "differential_delay_change_ms": 109.921,
+      "Bridge_ms_before": 8703492,
+      "Bridge_ms_after": 8703532,
+      "UART_ms_before": 8703491,
+      "UART_ms_after": 8703531
+    }
+  ],
+  "host_gaps_le5us": 105,
+  "same_host_timestamp_bursts": [
+    {
+      "host_UTC": "2026-12-21T18:34:50.932975Z",
+      "q": [
+        5,
+        6
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:51.155071Z",
+      "q": [
+        10,
+        11,
+        12
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:51.267960Z",
+      "q": [
+        14,
+        15
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:51.371400Z",
+      "q": [
+        16,
+        17
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:51.590299Z",
+      "q": [
+        21,
+        22
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:51.817265Z",
+      "q": [
+        27,
+        28,
+        29
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:52.039647Z",
+      "q": [
+        33,
+        34
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:52.252393Z",
+      "q": [
+        38,
+        39,
+        40
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:52.472391Z",
+      "q": [
+        43,
+        44,
+        45
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:52.690955Z",
+      "q": [
+        49,
+        50,
+        51
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:52.910820Z",
+      "q": [
+        54,
+        55,
+        56
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:53.131016Z",
+      "q": [
+        60,
+        61,
+        62
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:53.351104Z",
+      "q": [
+        66,
+        67
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:53.569655Z",
+      "q": [
+        71,
+        72,
+        73
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:53.800366Z",
+      "q": [
+        76,
+        77,
+        78,
+        79
+      ],
+      "Bridge_span_ms": 119
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:54.010983Z",
+      "q": [
+        82,
+        83,
+        84
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:54.201603Z",
+      "q": [
+        88,
+        89
+      ],
+      "Bridge_span_ms": 41
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:54.451076Z",
+      "q": [
+        94,
+        95
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:54.683279Z",
+      "q": [
+        100,
+        101
+      ],
+      "Bridge_span_ms": 38
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:54.892051Z",
+      "q": [
+        105,
+        106
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:55.121082Z",
+      "q": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "Bridge_span_ms": 120
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:55.330477Z",
+      "q": [
+        115,
+        116,
+        117
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:55.595322Z",
+      "q": [
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "Bridge_span_ms": 160
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:55.776717Z",
+      "q": [
+        126,
+        127,
+        128
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:55.990794Z",
+      "q": [
+        132,
+        133,
+        134
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:56.224078Z",
+      "q": [
+        137,
+        138,
+        139
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:56.438176Z",
+      "q": [
+        144,
+        145
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:56.651409Z",
+      "q": [
+        148,
+        149,
+        150
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:56.879202Z",
+      "q": [
+        155,
+        156
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:57.091616Z",
+      "q": [
+        160,
+        161
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:57.311526Z",
+      "q": [
+        165,
+        166,
+        167
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:57.761306Z",
+      "q": [
+        177,
+        178
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:57.977692Z",
+      "q": [
+        182,
+        183,
+        184
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:58.191487Z",
+      "q": [
+        188,
+        189
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:58.411234Z",
+      "q": [
+        193,
+        194,
+        195
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:58.634226Z",
+      "q": [
+        199,
+        200
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:58.855674Z",
+      "q": [
+        204,
+        205,
+        206
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:59.077694Z",
+      "q": [
+        210,
+        211
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:59.300259Z",
+      "q": [
+        215,
+        216,
+        217
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:59.510953Z",
+      "q": [
+        220,
+        221,
+        222
+      ],
+      "Bridge_span_ms": 81
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:59.734510Z",
+      "q": [
+        226,
+        227,
+        228
+      ],
+      "Bridge_span_ms": 80
+    },
+    {
+      "host_UTC": "2026-12-21T18:34:59.951215Z",
+      "q": [
+        231,
+        232,
+        233
+      ],
+      "Bridge_span_ms": 81
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:00.173823Z",
+      "q": [
+        237,
+        238,
+        239
+      ],
+      "Bridge_span_ms": 78
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:00.414833Z",
+      "q": [
+        243,
+        244
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:00.618576Z",
+      "q": [
+        248,
+        249,
+        250
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:00.838034Z",
+      "q": [
+        255,
+        256
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:01.050744Z",
+      "q": [
+        260,
+        261
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:01.273083Z",
+      "q": [
+        266,
+        267
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:01.493016Z",
+      "q": [
+        270,
+        271,
+        272
+      ],
+      "Bridge_span_ms": 79
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:01.711018Z",
+      "q": [
+        277,
+        278
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:01.932269Z",
+      "q": [
+        282,
+        283
+      ],
+      "Bridge_span_ms": 40
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:02.143149Z",
+      "q": [
+        287,
+        288
+      ],
+      "Bridge_span_ms": 39
+    },
+    {
+      "host_UTC": "2026-12-21T18:35:02.373402Z",
+      "q": [
+        292,
+        293,
+        294
+      ],
+      "Bridge_span_ms": 79
+    }
+  ],
+  "pcap_to_python_receive_ms": {
+    "n": 295,
+    "min": 0.07424,
+    "median": 0.16896,
+    "p95": 0.684544,
+    "max": 157.3632
+  },
+  "pcap_to_python_receive_ms_q_ge7": {
+    "n": 289,
+    "min": 0.07424,
+    "median": 0.164864,
+    "p95": 0.618496,
+    "max": 3.15648
+  },
+  "worst_pair_python_receive_ms": [
+    {
+      "q": 119,
+      "pcap_to_python_ms": 0.126464
+    },
+    {
+      "q": 120,
+      "pcap_to_python_ms": 0.151808
+    }
+  ],
+  "clock_offset_change_ns": 256.0,
+  "RPC_kernel_intervals": [
+    {
+      "type": "ARM",
+      "request": 1,
+      "kernel_send_ns": 1797878090764022000,
+      "kernel_reply_ns": 1797878090800111000,
+      "kernel_RTT_ms": 36.089,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    },
+    {
+      "type": "STOP",
+      "request": 2,
+      "kernel_send_ns": 1797878090803072000,
+      "kernel_reply_ns": 1797878090932975000,
+      "kernel_RTT_ms": 129.903,
+      "matching_packets": 1,
+      "valid_matching_packets": 1
+    }
+  ],
+  "RPC_application_trace": [
+    {
+      "request": 1,
+      "type": "ARM",
+      "sent_token": "",
+      "active": 0,
+      "send_utc": "2026-12-21T18:34:50.763907+00:00",
+      "send_monotonic_s": 23279.23749615,
+      "receive_monotonic_s": 23279.273977631,
+      "rtt_ms": 36.4814810018288,
+      "authority": "AUTHORIZED",
+      "central_beacon_ms": 7940543,
+      "reason": "OK",
+      "received_token": "2e8a39ec434925352e8a39ec43492539"
+    },
+    {
+      "request": 2,
+      "type": "STOP",
+      "sent_token": "",
+      "active": 0,
+      "send_utc": "2026-12-21T18:34:50.802990+00:00",
+      "send_monotonic_s": 23279.276584711,
+      "receive_monotonic_s": 23279.406746649,
+      "rtt_ms": 130.1619380028569,
+      "authority": "STOPPED",
+      "central_beacon_ms": 7940586,
+      "reason": "OK",
+      "received_token": ""
+    }
+  ],
+  "STM_counters": {
+    "status_attempt": 301,
+    "status_started": 301,
+    "status_done": 300,
+    "result_started": 2,
+    "result_done": 2,
+    "hal_error": 0
+  },
+  "central_counters": {
+    "starts": 0,
+    "icr_starts": 0,
+    "icr_stops": 2,
+    "comm_soft": 1,
+    "comm_resyncs": 1,
+    "comm_hard": 0,
+    "uart_errors": 0,
+    "parse_errors": 0,
+    "overflows": 0
+  },
+  "Bridge_counters": {
+    "status_rx": 294,
+    "result_rx": 2,
+    "eligible": 0,
+    "feedback_selected": 0,
+    "control_send": 2,
+    "control_ok": 2,
+    "control_error": 0,
+    "parse_error": 0,
+    "line_error": 0,
+    "reset_count": 2,
+    "observer_error": 0
+  },
+  "RF_callbacks_delta": 292,
+  "RF_send_errors_delta": 0,
+  "original_cumulative_UART_history": {
+    "Bridge_line_errors": 206,
+    "Bridge_status_gap_max_ms": 1512
+  },
+  "STOP_ACK_and_observer_shared_timestamp": [
+    {
+      "index": 22,
+      "UTC": "2026-12-21T18:34:50.932975Z",
+      "source_port": 8765,
+      "q": null,
+      "authority": "STOPPED"
+    },
+    {
+      "index": 23,
+      "UTC": "2026-12-21T18:34:50.932975Z",
+      "source_port": 8766,
+      "q": 5,
+      "authority": null
+    },
+    {
+      "index": 24,
+      "UTC": "2026-12-21T18:34:50.932975Z",
+      "source_port": 8766,
+      "q": 6,
+      "authority": null
+    }
+  ],
+  "boundary": "Bridge software snapshot/send path -> host kernel ingress: differential delay/batching proven; Wi-Fi queues/air/host NIC-driver split NOT LOCALIZED",
+  "application_scheduling_stall_explanation": "Inconsistent with unchanged12ms main-loop maximum and complete27-42ms observer progression",
+  "limitations": [
+    "Not absolute one-way latency; clocks not synchronized",
+    "sendto success is enqueue acceptance, not radio transmission timestamp",
+    "Ethernet pcap has no802.11 retries, BlockAck/reorder or AP/NIC TX/RX hardware timestamps",
+    "Historical UART anomalies and untested ACTIVE-only paths remain OPEN",
+    "No concrete production firmware logic defect established; no code/deadline correction applied"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Offline investigation and diagnostic logging only; root feedback loss unlocalized",
+  "original_failure_and_mic_PASS_raw_unchanged": true,
+  "deployed_source_identity_unchanged": true,
+  "Hand_or_STM32_changes": false,
+  "deadlines_or_protocol_or_ASR_changes": false,
+  "logging_change": {
+    "path": "tools/voice/voice_control/interactive.py",
+    "before_sha256": "64391fdaeeac3563824a4707e6297319ac37e98fc62526d954ce7f6593aecafc",
+    "after_sha256": "4788ffff6c7703acb1462b4878fe68200643d28db29eb02eb563723e84990e1c",
+    "description": "Read existing owner health/check/report scalars into TRANSPORT_END; no additional clock/IO calls or control branch changes",
+    "scope": "Does not fix upstream feedback failure"
+  },
+  "fake_replay_checks": 7,
+  "focused_regressions": 45,
+  "prior_6_case_receipt_retained": true,
+  "hardware_network_mic_ASR_execution": false,
+  "build_flash_reset": false,
+  "new_commit_or_push": false,
+  "Phases2_to5": "PENDING Voice resolution and reviewed powered control",
+  "files": {
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/replay.log": {
+      "bytes": 988,
+      "sha256": "88f1507dfee278fdf7ea1936f9d73663eb47268a884ec246d47ab0cab95cb3e8"
+    },
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/diagnostic_replay.log": {
+      "bytes": 1145,
+      "sha256": "f8839850818261092a5ccbcf97e3b2efb514618f3c904e1ca1ac043bf05c3ade"
+    },
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/test_replay.py": {
+      "bytes": 4967,
+      "sha256": "d0f672c947f89bb8255eefb809e3995682e7bbd2c3beab293b1f137d00186a58"
+    },
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/review.json": {
+      "bytes": 8511,
+      "sha256": "ebbd0eb4a638642785ff9692e4d47fd13d11170f68c42863d92845ecb2c67308"
+    },
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/focused_regressions.log": {
+      "bytes": 6904,
+      "sha256": "9ce093f3e650fcf5521113b1da839534602c1cccc9c44d2e04bf1e2adf9f1445"
+    },
+    "docs/testing/evidence/M10_SYSTEM/voice_feedback_silence_20261220_01/review.py": {
+      "bytes": 6613,
+      "sha256": "545ef2fffed0259027e7286191cda3d96f56724e587eca0b265d708e3083488c"
+    }
+  }
+}

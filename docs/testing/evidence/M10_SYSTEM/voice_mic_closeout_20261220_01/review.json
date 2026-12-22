@@ -1,0 +1,114 @@
+{
+  "verdict": "SCOPED HARDWARE FUNCTIONAL PASS: actual mic4 movement pending +spoken STOP cancellation/central ACK; VM physically disconnected per operator",
+  "source": "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_XUj0uO/voice_events.jsonl",
+  "sha256": "0f6d1921a5adfe5d7c0d0a4a85d6bbb1c2b126e98087964459569023eb3c2488",
+  "bytes": 35252,
+  "rows": 68,
+  "events": {
+    "STARTUP": 1,
+    "AUDIO_STARTUP": 1,
+    "READY": 1,
+    "LIVE_STATUS": 32,
+    "TRANSCRIPT": 11,
+    "PENDING_CONFIRMATION": 4,
+    "STOP": 5,
+    "TRANSPORT_END": 5,
+    "DISCARDED_STALE_AUDIO": 5,
+    "INCOMPLETE_UTTERANCE": 2,
+    "WORKER_DIAGNOSTICS": 1
+  },
+  "original_status_rewritten": false,
+  "correlations": [
+    {
+      "intent": "FORWARD",
+      "pending_id": "/confirm 1",
+      "pending_utc": "2026-12-20T07:36:08.365611+00:00",
+      "spoken_STOP_sequence": 2,
+      "STOP_send_after_ASR_ms": 6.814778999796545,
+      "STOP_RTT_ms": 21.234642999843345,
+      "STOP_ACK_utc": "2026-12-20T07:36:11.076067+00:00",
+      "central_report_tick": 107710,
+      "source": "Actual STOP transcript + priority mailbox/UDP ACK correlation; operator confirms spoken action. Mailbox label alone does not exclude concurrent keyboard input."
+    },
+    {
+      "intent": "BACKWARD",
+      "pending_id": "/confirm 2",
+      "pending_utc": "2026-12-20T07:36:15.478862+00:00",
+      "spoken_STOP_sequence": 4,
+      "STOP_send_after_ASR_ms": 3.669279999940045,
+      "STOP_RTT_ms": 73.17868100017222,
+      "STOP_ACK_utc": "2026-12-20T07:36:20.263166+00:00",
+      "central_report_tick": 116983,
+      "source": "Actual STOP transcript + priority mailbox/UDP ACK correlation; operator confirms spoken action. Mailbox label alone does not exclude concurrent keyboard input."
+    },
+    {
+      "intent": "TURN_LEFT",
+      "pending_id": "/confirm 3",
+      "pending_utc": "2026-12-20T07:36:24.260747+00:00",
+      "spoken_STOP_sequence": 7,
+      "STOP_send_after_ASR_ms": 1.4104950000728422,
+      "STOP_RTT_ms": 95.38685600000463,
+      "STOP_ACK_utc": "2026-12-20T07:36:27.962262+00:00",
+      "central_report_tick": 124704,
+      "source": "Actual STOP transcript + priority mailbox/UDP ACK correlation; operator confirms spoken action. Mailbox label alone does not exclude concurrent keyboard input."
+    },
+    {
+      "intent": "TURN_RIGHT",
+      "pending_id": "/confirm 4",
+      "pending_utc": "2026-12-20T07:36:41.569257+00:00",
+      "spoken_STOP_sequence": 11,
+      "STOP_send_after_ASR_ms": 1.9114200003969017,
+      "STOP_RTT_ms": 21.799931999794353,
+      "STOP_ACK_utc": "2026-12-20T07:36:44.735922+00:00",
+      "central_report_tick": 141691,
+      "source": "Actual STOP transcript + priority mailbox/UDP ACK correlation; operator confirms spoken action. Mailbox label alone does not exclude concurrent keyboard input."
+    }
+  ],
+  "cleanup_STOP": {
+    "utc": "2026-12-20T07:36:53.515892+00:00",
+    "spoken_transcript_correlated": false,
+    "classification": "Application-ending/keyboard cleanup consistent with following worker shutdown; not counted as spoken STOP"
+  },
+  "recorded_transport_requests": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "PC_ARM_START_or_confirmation_evidence": false,
+  "central_START_counter_instrumented": false,
+  "worker_first_exception": null,
+  "worker_unhandled_timeout": null,
+  "worker_exitcodes": [
+    0,
+    0
+  ],
+  "closing_health_label": "worker process not alive",
+  "closing_label_explanation": "interactive.run logs WORKER_DIAGNOSTICS after workers.close; dead workers are normal here, not FAIL_CLOSED runtime",
+  "application_shell_exit_not_recorded": true,
+  "stale_result_count": 5,
+  "stale_due_to_context_barrier_only": true,
+  "incomplete_movement_transcripts": "Two Right clips (cap/clipped_tail) safely refused; later complete Right produced pending. No claim of first-attempt recognition reliability.",
+  "operator_VM_disconnected_confirmation": true,
+  "powered_motor_or_active_spoken_STOP_verdict": "NOT TESTED IN THIS SESSION",
+  "asr_s": {
+    "min": 0.9038987570002064,
+    "median": 1.1047349119999126,
+    "max": 1.2562197389997891
+  },
+  "movement_result_age_s": {
+    "min": 1.1435025299997505,
+    "median": 1.243969385499895,
+    "max": 1.3597934979998172
+  },
+  "startup": {
+    "phase": "READY",
+    "warmup_frames": 57,
+    "startup_frames": 77,
+    "saturated_samples": 435,
+    "noise_floor": 0.0035656818188828667,
+    "selected_threshold": 0.008914204547207167,
+    "rejection_threshold": 0.02
+  }
+}

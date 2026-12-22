@@ -1,0 +1,111 @@
+{
+  "scope": "HOST ONLY, existing deployed behavior characterized; correction NOT IMPLEMENTED; no target build/hardware",
+  "executions": [
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/manual"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/manual_unit.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "manual_recal_outside"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_manual_recal_outside.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "manual_recal_prefix_motion"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_manual_recal_prefix_motion.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "manual_noref"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_manual_noref.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "manual_running"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_manual_running.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "manual_active_late"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_manual_active_late.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "elig_hand_clean"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_elig_hand_clean.txt"
+    },
+    {
+      "argv": [
+        "/tmp/m10_recal_host_w67xw39q/app",
+        "elig_voice_clean"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M10_HAND_FINAL/voice_YMRL6R_recalibration_review_20261222_01/host_characterization/app_elig_voice_clean.txt"
+    }
+  ],
+  "compiler_command": [
+    "make",
+    "-C",
+    "tests/hand_final",
+    "-f",
+    "Makefile.native",
+    "O=/tmp/m10_recal_host_w67xw39q",
+    "/tmp/m10_recal_host_w67xw39q/app"
+  ],
+  "host_binary_SHA256": {
+    "app": "045df09d48ab117bb38e8fa5cd3349246cf484e5fb853df66f591c8fc8a4e25d",
+    "manual": "2330002e45594a685ded519b70527796a5170b6d0c4d406053d95d71d142f499"
+  },
+  "source_SHA256": {
+    "tests/hand_final/test_manual.c": "cf0636c2e2f696a302f5ce6587cfa60244690d861c20ee5ca4939be1c8f4f52d",
+    "tests/triple_click/test_hand_gesture_loop.c": "447d03ba3ad505e38019f2410a4a581c5e9f4df8b93237a4f9958477e4cff5f0",
+    "firmware/esp32_hand/main/app_icr.c": "266cf5f885b6929974daf6f8b4a89211c4a9702f6f6fc379d5a960a15c6a1f62",
+    "firmware/common/input/triple_click.c": "4dc4637dbae10d3cc85c466867ac429a9961dae20b09f9a88639d2d86de3318e",
+    "firmware/esp32_hand/components/hand_gesture/hand_manual.c": "f63cfa3abcb4d80839c66c0ea38385c5c0eddfc3db76f784542f04048a2c6e05",
+    "firmware/esp32_hand/components/mpu6050/mpu6050_idf.c": "e824547e2d2f8c950ff676afb0fdb5d15cdfdbeb0246c1c69b5310db882bb971"
+  },
+  "important_result": "Outside stable pose permits calibration. Old-Neutral press followed by tilt produces central START1 before calibration reservation; captured as existing hazard, not safety PASS.",
+  "logs_SHA256": {
+    "app_elig_voice_clean.txt": "237c2427ad223e1561f2f6b921d99cc823081fb09c7aeae58b9082e291ee3d16",
+    "compile_app_final.txt": "733cb2d17951eda9ff0480ce3f7ae562ad7a04190911695635cf47b11734439b",
+    "compile_manual_final.txt": "884afcfb5a8eeea5654528d2d21d1fb54c9c5f5c0311c861c59df6ba067d8a67",
+    "app_manual_recal_outside.txt": "c523cff4477f6fe482b6fbe578dea845a97edb8c888cf86cb74b1cb5d32404ce",
+    "manual_unit.txt": "0f958e895569b69e433abc7475049634c1ca6d091d99e945a082d6419cf699f6",
+    "app_manual_active_late.txt": "e9e51e08a883c3dcfc0190ea320f347cf6a64381cf62faa20eab12b56e0f47ce",
+    "app_elig_hand_clean.txt": "11355ba0c95ad8e05b323129c4618e615f114c25e9ca4c5ea3a583cd6df8482b",
+    "compile_0.txt": "884afcfb5a8eeea5654528d2d21d1fb54c9c5f5c0311c861c59df6ba067d8a67",
+    "compile_1.txt": "733cb2d17951eda9ff0480ce3f7ae562ad7a04190911695635cf47b11734439b",
+    "app_manual_recal_prefix_motion.txt": "3c8e18c20c7309defb0d3da89ed4f293be4eb15f7550ba93eb4836133c14e0b6",
+    "app_manual_noref.txt": "32fcb12bb7112b799e58e0a4dadd0afcdc93a5020c8eddfd2ec3163e2ecac8d4",
+    "app_manual_running.txt": "45a36be15308c8de6f57bab6e4c392782c2ac082afe7d0bbcecbc56326ff8dd6"
+  },
+  "manual_compiler_command": [
+    "make",
+    "-C",
+    "tests/hand_final",
+    "O=/tmp/m10_recal_host_w67xw39q",
+    "/tmp/m10_recal_host_w67xw39q/manual"
+  ]
+}

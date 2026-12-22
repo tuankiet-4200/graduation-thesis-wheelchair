@@ -1,0 +1,77 @@
+{
+  "classification": "BRIDGE BOOT CONNECTION PREPARATION PASS; NO HARDWARE EXECUTED",
+  "hardware_operations": 0,
+  "builds": 0,
+  "firmware_changes": 0,
+  "failure": {
+    "session": "hand_final_continue_20261221_01",
+    "phase": "ROM_CONNECT_ONCE",
+    "error": "No serial data received",
+    "baud": 38400,
+    "by_path": "pci-0000:00:14.0-usb-0:2:1.0-port0",
+    "resolved": "/dev/ttyUSB0",
+    "fuser_exit": 1,
+    "write_may_have_occurred": false,
+    "MAC_read": false,
+    "stub": false,
+    "erase_or_write": false,
+    "STM_programming": false,
+    "write_once_marker": "Attempt guard only, not proof of hardware write",
+    "cause": "Not established: no ROM response or pin waveform captured"
+  },
+  "correction": {
+    "scope": "Bridge connection only",
+    "default": "One installed SDK ClassicReset.reset() then connect(no_reset,attempts=1)",
+    "old_default": "Linux UnixTightReset first, attempts1 never reached ClassicReset",
+    "manual": "Optional --bridge-boot manual selected before execution; open port first, operatorBOOT+EN, release, Enter then no_reset sync",
+    "fallback": false,
+    "stale_stub": "Rejected beforeMAC/stub/write",
+    "baud": 38400,
+    "tool_timeouts": "UNCHANGED10s",
+    "firmware_deadlines": "UNCHANGED",
+    "flash_method": "UNCHANGED reviewed Bridge app-only write+fullreadback; no Hand recovery strategy"
+  },
+  "tests": {
+    "methods": 5,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/bridge_connect_preparation_20261221_02/mock_tests_01.log",
+    "sha256": "6a45e4659d93f729e826b53956d1ea5b6680575dbb23fd83acb5feb7091070e1",
+    "coverage": [
+      "actual SDKClassicReset overfakeport",
+      "manual no autoDTRRTS reset",
+      "failure/stalestub/decline closes port nofallback",
+      "Handrole forbidden",
+      "assembled Bridge+STM success and connectfailure before anywrite"
+    ]
+  },
+  "preservation": {
+    "failed_continuation_files": 14,
+    "Hand_success_files": 89,
+    "older_failed_files": 32,
+    "inventory_hashes": {
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_connect_preparation_20261221_02/failed_continuation_inventory.json": "4e938413c80e4c908e235326a9854a4a2dedb4feaf37e3280a4e4d7676e3b419",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_continuation_preparation_20261221_01/successful_hand_inventory.json": "efeed40af77f395992d7dbb9c7198f891f652797de253a81e1993c026e795a9d",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_sector_preparation_20261221_01/failed_attempts_inventory.json": "f5aa4c136e9c76c4c206288481d014ea3e98b1fe2766d549998e787b6d6c3ee5"
+    },
+    "rollback_archive": {
+      "path": "archives/m10_hand_final_20261221_01/candidate_and_rollback.tar.gz",
+      "sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+      "unchanged": true
+    }
+  },
+  "reviewed_files": {
+    "tools/recover_hand_final.py": "c7dbbed73900b7b62b4a968d4448f792d9b204a842bdfc0490932e053b8b3a24",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/voice_diag_bridge_recovery.cfg": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343",
+    "tests/hand_final/test_bridge_boot_entry.py": "3ee657feb1eec90a6d02ef5a8c4702fc0a130ecef90f6402d64522c8788e96b4",
+    "docs/testing/M10_HAND_FINAL_CONTINUATION_VI.md": "b787118ede4ad37f753973f766e3e31a9a3dfc13ef37590d02c436de440bda97"
+  },
+  "SDK_sources": {
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/reset.py": "410334df7cb09cafc01efa8d32acb1903bbc5ba6f03df3a0b39823c433b0edef",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503"
+  },
+  "next_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_02 NOT CREATED",
+  "actual_Hand_identity": "Retained PASS, no physical Hand IO",
+  "remaining": "Actual Bridge/STM identities then existing VM-OFF calibration/persistence with session02; powered separate"
+}

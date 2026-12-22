@@ -1,0 +1,87 @@
+{
+  "classification": "STM32-ONLY CONTINUATION PREPARED; ACCEPTED ESP RECEIPTS PRESERVED",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "actual_failure": {
+    "source": "hand_final_md5_continue_20261221_06",
+    "raw": "Error: Serial number not found. Wrong parameter: sn=37ff71064e57343643e71443",
+    "phase": "CLI ST-Link selection before target UID",
+    "actual_exit": 1,
+    "elapsed_s": 0.1054472279993206,
+    "only_command": "HOTPLUG4MHz -r32 0x1FFF7A10 12",
+    "STM32_flash_modified": false,
+    "evidence": "Single read-only argv; no -d; state write_mayfalse; no target identity output",
+    "cause_of_probe_invisibility": "Not established"
+  },
+  "retained_acceptance": {
+    "Hand": "Full byte/SHA identity PASS",
+    "Bridge": "Explicitly approved fullregionROMMD5+writeverification+393216partialexact bytes",
+    "Bridge_device_MD5": "7aa443c4158b568cdeb03ef360ccc419",
+    "Bridge_full_byte_readback_PASS": false,
+    "Bridge_SHA256_readback_PASS": false,
+    "new_ESP_hardware_IO": false
+  },
+  "continuation": {
+    "operator_actions": [
+      "Close debugger/programmer GUI/OpenOCD",
+      "Replug onlyST-LinkUSB; keep targetlogicpower fromBridge; no extra targetpower",
+      "Run oneSTM-only command"
+    ],
+    "preflight": "Existing VID/PID/canonicalSN/sysfs/ownership, then installedCLI -l st-link-only uniqueSN match",
+    "selection": "ExactSN, no index fallback or identity bypass",
+    "target_connection": "UNCHANGED HOTPLUG4000 for UID/readback, NORMAL for programming",
+    "expected_UID": [
+      "0053004F",
+      "30395119",
+      "35353239"
+    ],
+    "candidate_bytes": 39316,
+    "candidate_SHA256": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1",
+    "write_and_fullreadback_required": true,
+    "no_automatic_retry": true
+  },
+  "tests": {
+    "methods": 6,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/stm32_continue_preparation_20261221_07/mock_tests_01.log",
+    "sha256": "3f5cc9dd24e863b00e9a904fd775b38cd372a02a99009e86c953d42264723676",
+    "scope": "Fakehardware; exactSTM-only flow and failures; no ESP paths"
+  },
+  "preservation": {
+    "counts": [
+      20,
+      23,
+      19,
+      15,
+      29,
+      89,
+      32
+    ],
+    "inventories": {
+      "docs/testing/evidence/M10_HAND_FINAL/stm32_continue_preparation_20261221_07/accepted_ESP_failed_STM_inventory.json": "efb4d20dab104520e0b1bc01362189c9aca2886ab045c1fad0472256404476d2",
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_md5_preparation_20261221_06/source05_inventory.json": "80408e51f699534e133bd1f1f99e11b28be1568a7b0facf4545dcfbe2fa66e8e",
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_resume_preparation_20261221_05/source04_inventory.json": "0740afba75238b5108f8e35e7f6cc8d9b2c43be064c80da79eedc6808470f4df",
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_readback_preparation_20261221_04/write_verified_abort_inventory.json": "0259b02a1e5bdd66a9261c707298225f33610ea7be474e58b31a1128a50c73fd",
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_manual_preparation_20261221_03/bridge_aborts_inventory.json": "bb16dec3fb5c21c332087f86d094b7242405d906f50cc524be708105f117e193",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_continuation_preparation_20261221_01/successful_hand_inventory.json": "efeed40af77f395992d7dbb9c7198f891f652797de253a81e1993c026e795a9d",
+      "docs/testing/evidence/M10_HAND_FINAL/hand_sector_preparation_20261221_01/failed_attempts_inventory.json": "f5aa4c136e9c76c4c206288481d014ea3e98b1fe2766d549998e787b6d6c3ee5"
+    },
+    "rollback_archive_sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952"
+  },
+  "reviewed_files": {
+    "tools/continue_stm32_final.py": "2ff057a865e2ad2009f908d6374978e0a9690400f4649c531478d1ad3cb32a2f",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/continue_bridge_md5.py": "2a61957db22b04b8d6036fcefba47358d0aaa6cf616d41a2458aceec068a8eb7",
+    "tests/hand_final/test_stm32_only_continuation.py": "fec5c2bfe736a207b440de31ce2f43faebddf519ab1af1012e369773ba9e57a5",
+    "docs/testing/M10_HAND_FINAL_STM32_ONLY_VI.md": "a3fb7affc39ee37da2157846d5f9ce5fa49f2fb381eb14b4f41c5e2b6efdc93f"
+  },
+  "installed_CLI": {
+    "path": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.linux64_2.2.500.202603051304/tools/bin/STM32_Programmer_CLI",
+    "sha256": "ccd4876a664edadd07a897b0e308fcdedb4fddaa93a293ca049bad21d19c13a9",
+    "version_from_receipt": "2.23.0",
+    "st_link_only_filter": "Verified present in installed CLI parser binary; not executed byCodex"
+  },
+  "actual_future_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_stm32_continue_20261221_07 NOT CREATED"
+}

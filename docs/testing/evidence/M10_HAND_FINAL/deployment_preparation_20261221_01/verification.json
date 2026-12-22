@@ -1,0 +1,97 @@
+{
+  "classification": "DEPLOYMENT PREPARATION/OFFLINE MOCK PASS; ACTUAL DEPLOYMENT NOT APPROVED/NOT RUN",
+  "hardware_operations": 0,
+  "firmware_source_changes": false,
+  "rebuilds": 0,
+  "candidate_manifest_SHA256": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+  "candidate_applications": {
+    "hand": {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 780592,
+      "sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666"
+    },
+    "bridge": {
+      "offset": "0x10000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 816880,
+      "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7"
+    },
+    "powered": {
+      "offset": "0x08000000",
+      "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39316,
+      "sha256": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1"
+    }
+  },
+  "deployed_rollback_file_hashes_verified": 3,
+  "rollback_archive_SHA256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+  "USB_MAC_SN_current_presence": "Not accessed; enforced by operator launcher before writing",
+  "expected_STM_UID": [
+    "0x0053004F",
+    "0x30395119",
+    "0x35353239"
+  ],
+  "retained_UID_receipt": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_path_diag_stm32_observe_20261221_01/deployment/stm32/cli_00.txt",
+    "sha256": "34ad434cc3cbc50d6ce6edabc39f25e316cd8bc9eb560038b39071c9f77f18a3"
+  },
+  "plan": "FILE/API PASS; supported SDK header transforms no-op; successful38400 cfg retained",
+  "tests": {
+    "methods": 10,
+    "result": "PASS",
+    "log": "mock_tests_08.log",
+    "sha256": "b3d19b3c49b21c1358e6a6082442179ebeddc19358bdee98071145d4d6743e00",
+    "hardware": "Fake USB/ROM/flash/SWD/serial only",
+    "cases": [
+      "three app-only writes+full reads",
+      "MAC wrong before stub/write",
+      "USB missing before one-time action",
+      "write/short/corrupt read failure and no reset/retry",
+      "STLink/chip/siliconUID wrong before STM write",
+      "STM full-read mismatch retained",
+      "incorrect attestation/manifest noIO",
+      "consumed session noIO",
+      "explicit selected-board rollback",
+      "profile2 output-off/stationary/zero-START snapshot",
+      "mock results cannot enable physical IO",
+      "RX partial startup retained, Ctrl+C actual130 intentionalclose, TX0",
+      "Build-layout metadata SHA guard before RAM access"
+    ]
+  },
+  "source_review": {
+    "calibration_NVS_mode_does_not_create_motion_authority": true,
+    "first_two_presses": "Ordinary deadman; keep fixed pose throughout prefix, not a guarantee against arbitrary tilt before gesture is known",
+    "third_press": "Reserved before ordinary input; fail/cancel cannot fall through to held motion",
+    "NVS": "Candidate applied only on valid save/readback; old good backup retained, never startup autocal",
+    "RF_marker": "Fresh logical output-off only; VM physically disconnected +operator stationary +current hardware-output/encoder stationary RAM check required",
+    "post_calibration": "Release/Neutral/fresh press before movement",
+    "mode": "Correlated actual central ACK, not marker or click count"
+  },
+  "reviewed_files": {
+    "tools/deploy_m10_hand_final.py": "a48fbe5447d148ed5b0f1cad6483a1fe4146900b6d4de53f88369002ac35c2ce",
+    "tests/hand_final/test_deployment_preparation.py": "356a1642fbe6058a8632afa95e069e58614f743745162f940c47a4d5363953b2",
+    "docs/testing/M10_HAND_FINAL_HW_RUNBOOK_VI.md": "925d2f7253599102bac5ba90d1213a9e8244b547a19992a7bad6792d4123a90a",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_fresh_identity.py": "858393b95fa3b78ec0413d7801f4ab2ef0f6c74fdbd21e3bc5c8c89b99ab63c8",
+    "tools/voice_diag_bridge_recovery.cfg": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343",
+    "tools/b2_hardware.py": "be6c4690b5a33948283e448477454422fc02e0dd9fac4c2d4fc11fe5d576eb73",
+    "tools/m10_rf5_console_init.py": "fd62d483f552765c5cd4d4ca8ff755bec9887f3a3a84c85ead0f08d9d7a574e9",
+    "tools/m10_rf5_serial_rx.py": "c119bc6c4b7828b4d9d2ecb12fbb284d974474c69b1c5f7a25b63edfdaf91ef4",
+    "tools/m10_rf5_operator.py": "bda141aa69b2950e1c20df46ca65411d5ba27dfd31ed5db4f23ab977a372f360",
+    "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/candidate_manifest.json": "a3e5a4d1a2bd7f9086a2c28fa6c8ae46675e67c2e12a198acc47df67b3d69bdc",
+    "docs/testing/evidence/M10_HAND_FINAL/deployment_preparation_20261221_01/deploy_once.sh": "9b2cb0ca38b6fe65156bdcecd0ca960f621ad56214172cbef71d429b58a8f1d4",
+    "docs/testing/evidence/M10_HAND_FINAL/deployment_preparation_20261221_01/launch_files.sha256": "1a5ea01ba4a02c5ea6221565f728dce54b7e71de6a12faa7d6d836875588d757"
+  },
+  "original_checkpoints_preserved": [
+    "3f5c927a",
+    "ee76e7f8",
+    "68f9a974"
+  ],
+  "remaining_approval": [
+    "Actual3board deployment and VM-OFF physical actions",
+    "Powered bench only after VM-OFF review+separate approval"
+  ],
+  "approved_for_execution": false,
+  "shell_wrapper": "bash -n PASS; sha256sum -c PASS; wrapper never executed by Codex"
+}

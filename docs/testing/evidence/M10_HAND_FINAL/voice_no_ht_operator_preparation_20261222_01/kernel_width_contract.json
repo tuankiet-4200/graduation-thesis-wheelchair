@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "https://w1.fi/cgit/hostap/plain/wpa_supplicant/dbus/dbus_new_helpers.c?h=hostap_2_11": {
+      "sha256": "5321a809e6267a0c849538da0eb090f0675d83a7d7ee1488432283b2f95a0e26",
+      "bytes": 37536
+    },
+    "https://w1.fi/cgit/hostap/plain/src/drivers/driver_common.c?h=hostap_2_11": {
+      "sha256": "5218ec9d7cebf21013536b1b9f18f6804954988ac987460713f086b0600e7c5e",
+      "bytes": 7819
+    },
+    "https://w1.fi/cgit/hostap/plain/src/drivers/driver_nl80211.c?h=hostap_2_11": {
+      "sha256": "06faabdda7ffe7307d6fc1d89d28e28f612c45008d6b13623b65ece5eb9ca566",
+      "bytes": 391466
+    }
+  },
+  "contract": "SignalPoll width <- wpa_signal_info.chanwidth <- NL80211_CMD_GET_INTERFACE CHANNEL_WIDTH;20_NOHT maps exactly20 MHz (no HT), distinct from20 MHz",
+  "actual_signal_poll_not_executed": true,
+  "Gio_variant_and_callback_ABI": "PASS using real system GLib variants and fake connection; no system bus connection"
+}

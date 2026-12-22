@@ -1,0 +1,67 @@
+{
+  "classification": "OFFLINE PREPARATION PASS; PHYSICAL READ/SECTOR RECOVERY NOT APPROVED OR RUN",
+  "hardware_operations": 0,
+  "builds": 0,
+  "firmware_changes": 0,
+  "history": {
+    "files": 32,
+    "inventory_sha256": "f5aa4c136e9c76c4c206288481d014ea3e98b1fe2766d549998e787b6d6c3ee5",
+    "all_three_ABORTs_preserved": true,
+    "verified_prefix": "UNKNOWN; never inferred from81%"
+  },
+  "method": {
+    "candidate_bytes": 780592,
+    "candidate_sha256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666",
+    "application_offset": "0x10000",
+    "sector_size": 4096,
+    "total_sectors": 191,
+    "actual_matching_sectors": "UNKNOWN until new hardware read",
+    "last_sector_application_bytes": 2352,
+    "last_sector_preserved_tail_bytes": 1744,
+    "first_step": "Read-only full0..CFFFF span through supported read_flash; complete digest-checked capture mandatory",
+    "write": "Only actual differing4096B sectors, ESP32 ROM no-stub/no-compress, four1024B blocks each",
+    "erase": "ESP32 get_erase_size=4096; actual packet host regression tested",
+    "transform": "Byte-for-byte NOP required for every sector offset>=10000",
+    "phase_connections": "Two planned fresh Hand ROM connections when writes needed; one for read, one for write. Neither is a failure retry.",
+    "final": "Full application bytes/SHA256 +all other span bytes unchanged, before app reset",
+    "all_sectors_differ": "Stop for review, no full rewrite fallback",
+    "short_read": "ABORT before writes, no missing-byte assumptions",
+    "baud": 19200,
+    "bootloader_timeout_s": 25,
+    "session_budget_s": 2400,
+    "control_deadlines": "UNCHANGED"
+  },
+  "tests": {
+    "methods": 10,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/hand_sector_preparation_20261221_01/mock_tests_02.log",
+    "sha256": "f9abaf55b1fe611b99b981b903efb3e04942bf7a1242778ca76cdc803d0c13ae",
+    "hardware": "Fake ROM/flash/serial only; actual installed SDK write_flash/read_flash and ROM erase packet"
+  },
+  "reviewed_files": {
+    "tools/recover_hand_sectors.py": "3837d39434f24dff9e828fdea63df05b76d734e616ebb397042c8ec386a0f3ec",
+    "tools/recover_hand_rom.py": "8cd79149cf4fcc24c425f003793d6390ed45e1a40ff58dc3deec502c1fce0889",
+    "tools/recover_hand_final.py": "dfffaa6b5a00f176083a8a6ada8bdcecf7e8820f777f6ba611f4077a55e9767c",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tests/hand_final/test_sector_recovery.py": "cc6387303cbbab8dadbfaefbdfe8b1e10118b475e6856d2b337da24a5465ed6b",
+    "docs/testing/M10_HAND_FINAL_SECTOR_RECOVERY_VI.md": "9c691d571ca7e096810326be667f114b138c0e0a37ffdd66439bf8c135283932"
+  },
+  "installed_sources": {
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/targets/esp32.py": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5"
+  },
+  "official_sources": [
+    "https://docs.espressif.com/projects/esptool/en/release-v4/esp32/esptool/basic-commands.html",
+    "https://docs.espressif.com/projects/esptool/en/release-v4/esp32/esptool/flash-modes.html"
+  ],
+  "rollback_archive": {
+    "path": "archives/m10_hand_final_20261221_01/candidate_and_rollback.tar.gz",
+    "sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+    "bytes": 11285270,
+    "unchanged": true
+  },
+  "future_hardware_session": "NOT CREATED",
+  "bridge_stm32": "NOT TOUCHED; blocked pending actual Hand identity PASS"
+}

@@ -1,71 +1,167 @@
-# HAND final — combined operator plan, CHƯA ĐƯỢC THỰC THI
+# Current 21/12 — deployment accepted qua recovery
 
-Candidate built/software PASS, **chưa deployed/hardware PASS**. Deployment/reset và
-powered bench phải có phê duyệt riêng; task này không thao tác hardware. Dùng mô hình/
-USB/ST-Link/cutoff hiện có, không rewiring/analyzer mới, không campaign cũ.
+Dùng [VM-OFF command và record tổng hợp](M10_HAND_FINAL_ACCEPTED_VM_OFF_VI.md).
+Không chạy lại deployment hoặc legacy recovery. Hand/STM32 full byte/SHA256 PASS;
+Bridge approved ROM MD5 +write verification +393216 exact bytes, không full SHA
+readback. Các phần deployment/restart bên dưới giữ làm lịch sử; **không reset**
+trong thủ tục hiện tại. NVS commit kiểm ngay; restore qua mất nguồn chờ khởi động
+được operator cho phép.
 
-## A — VM rời suốt deploy và setup
 
-1. Review `evidence/M10_HAND_FINAL/build_20261221_01/candidate_manifest.json`.
-   Cần cả Hand mới và Bridge metadata mới để calibration; STM mới cho continuous.
-   Dùng existing deployment helpers, identity MAC/by-path/SN trước write, baud38400
-   cho ESP, app-only0x10000; full application readback/SHA bắt buộc. STM app0x08000000
-   verify/fullreadback. Giữ bootloader/partition/NVS, không erase toàn chip.
-   Không chạy helper cũ hard-pin artifact RF5 khác; pins candidate phải được chốt
-   khi operator duyệt deployment. Không tự flash trong thủ tục quan sát.
-2. Quan sát Hand serial bằng công cụ hiện có,115200/8N1. Board đã được xác minh
-   identity; không mở/reset Bridge chỉ để nghe Hand. Nếu NVS thiếu, kỳ vọng
-   `MISSING/INVALID; movement inhibited`. Không cố motion để test missingref.
-3. Đặt mô hình đứng yên, Hand ở pose Neutral mong muốn và sensor ổn định.2click
-   ngắn, nhấn lần3 giữ **ít nhất3s sau debounce**, chờ `SUCCESS STORED`. `PREVIEW`
-   ở thirdpress chưa phải thành công. Thả nút, để Neutral, chỉ press mới sau đó
-   được phép motion. Không bắt pose mới trùng Neutral cũ. `FAILED` thì giữ VM rời,
-   dừng và review, không auto retry. Thirdshortrelease hủy preview và có thể toggle;
-   đây không phải một calibration success.
-4. Sau approved Hand-only power-cycle (USB rút5s/cắm lại, Hand thả), kỳ vọng
-   `NVS RESTORED`, reference cũ được giữ dù startup pose khác. Đưa về Neutral đãcal
-   trước fresh press. Không auto-cal theo pose boot. Không erase NVS chỉ để tạo ca
-   missingreference nếu đã có record tốt; ca missing chỉ quan sát lần đầu khi có.
-5. Mô hình vẫn đứng yên/VMrời:3shortclick để HAND↔VOICE, xem actual central và Hand/
-   Bridge correlated ACK qua công cụ hiện có. Không dùng3rdhold để switch. Kiểm một
-   calibration gesture không phát mode request. Không START trong bước setup này.
+---
 
-## B — chỉ sau review A và phê duyệt powered
+Nội dung dưới đây là lịch sử, không phải thủ tục deployment hiện tại.
 
-Mô hình cố định, bánh nâng, không người, fuse/cutoff có sẵn/tầm tay, điện/wiring đúng
-cấu hình đã làm. Hand thả/Neutral, chọnHAND, fresh idle output-off proof trước VM ON.
-Bật VM, bánh phải đứng yên; bất thường thì cắt/rút VM, dừng, không retry/re-arm.
+> **Current:** Handsectorrecovery fullidentity đã PASS. Không nạp/reset/readbackHand
+> lại đểtiếptục. Dùng [Bridge/STM continuation +VM-OFF steps](M10_HAND_FINAL_CONTINUATION_VI.md).
+> Các cảnhbáo HandINCOMPLETE trướcđó giữlịch sử, đã superseded bởi evidence mới.
 
-1. HAND F/B/Left/Right theo press/hold hiện có; dừng bằng deadmanrelease. Kiểm Backward
-   dễ vào hơn ở13° và vềNeutral12°, hai turn actualCOMPLETED/đứngyên, không đo ground90°.
-2. Một lượt sustained F hoặc B **35s**, operator giữ validgesture/deadman, cutoff sẵn.
-   Đây là phép kiểm manual, không auto hold/reSTART. Telemetry generation/START count
-   phải giữ đúng một run qua30s; thảdeadman phải off ngay. Không cần tự tính tick;
-   dùng clock/status công cụ hiện có. Nếu Monitor/loss/fault xuất hiện thì dừngreview,
-   không giữ tiếp để “đủ35s”. Không bỏ Monitor/no-motion guard.
-3. StationaryTripleClick đổi VOICE, actualVOICE ACK; normal app một speech+manualconfirm
-   vàspokenSTOP là compatibilitycheck tối thiểu, không mở lại stabilitycampaign.
-   Cắt/rútVM rồi `/quit`. Chỉ review kết quả thực mới ghi hardwarePASS.
+> **Current:** ROM fullwrite cũng ABORT. Không chạy lại các command cũ.
+> [Read-first partial sector recovery](M10_HAND_FINAL_SECTOR_RECOVERY_VI.md)
+> đã chuẩn bị, chờ approval; VM vẫn rời, Bridge/STM chưa deploy. Nội dung dưới là lịch sử.
 
-Khi tới lượt VOICE được duyệt, app thường một command (không serialBridge/SWD):
+> **Superseded:** recovery19200 compressed cũng đã ABORT, Handapp vẫn INCOMPLETE.
+> Không chạy lại command cũ hay Bridge/STM continuation. Dùng
+> [ROM không nén recovery mới, chờ duyệt](M10_HAND_FINAL_ROM_RECOVERY_VI.md).
+> Giữ nguyên các bước lịch sử dưới đây, chưa phải quyền thực thi lại.
+
+> **Cập nhật sau lần deploy lỗi:** Hand application hiện INCOMPLETE. Không chạy lại
+> command deployment gốc hoặc dùng default session đã ABORT. Dùng
+> [Hand-only recovery và continuation](M10_HAND_FINAL_RECOVERY_VI.md), chờ approval.
+> Sau3identityPASS, các lệnh idle/listen bên dưới phải thêm `--session
+> docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_01`.
+> Hướng dẫn calibration/VM-OFF vẫn giữ nguyên; chưa được cấp motor power.
+
+# HAND final — deployment đã chuẩn bị, CHỜ PHÊ DUYỆT RIÊNG
+
+Review file/API/mock PASS; **chưa hardware access, chưa deploy/function PASS**.
+Giữ3f5c927a/ee76e7f8/68f9a974 và toàn bộ firmware/raw/rollback. Không rebuild.
+[Manifest cố định](evidence/M10_HAND_FINAL/build_20261221_01/candidate_manifest.json),
+[preparation evidence](evidence/M10_HAND_FINAL/deployment_preparation_20261221_01/verification.json).
+
+## 1 — Chuẩn bị vật lý, chưa chạy cho tới khi được duyệt
+
+VM rút vật lý, cutoffOFF, bánh đứng yên/mô hình cố định không người. Hand đặt yên,
+thảdeadman. Đóng Voice/serial/debugger. Giữ nguồn logic/wiring hiện tại, không thêm
+nguồn ST-Link/USB vào rail đã có nguồn. Truy dâyUSB đúng board: Handby-path0:4/MAC
+38:18:2b:2e:e9:d4; Bridge0:2/MAC38:3e:51:cb:11:dc; ST-LinkSN37FF71064E57343643E71443; MCU UID0053004F/30395119/35353239 từreceipt trước.
+Không dựa ttyUSB0/1. Helper kiểm quyền/ownership/uniqueVIDPID-SN, MAC trướcwrite;
+chưa thể xác nhận currentUSB/ownership trong review offline này.
+
+## 2 — Một command deploy3app (chỉ sau phê duyệt)
 
 ```bash
-cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && bash tools/voice/scripts/run_ready_device_mic.sh
+cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && bash docs/testing/evidence/M10_HAND_FINAL/deployment_preparation_20261221_01/deploy_once.sh
 ```
 
-Không tự gọi lệnh này để cấp nguồn/thửhardware trong task offline. VM rời lúc
-readiness, actualVOICE/STOPPED/IDLE và micREADY trước motorpower, mọi movement
-`/confirm ID` mới; UNCERTAIN/BLOCKED/bất thường:cutoff/rútVM, `/stop` hoặc `/quit`,
-không `/resume`/retry. VOICE feedback silence limitation chưa hết, guards giữ nguyên.
+Shell kiểmSHA helper/dependencies trước khi gọi launcher.
+Gõ đúng **NAP 3 BOARD VM OFF** một lần, khi đã kiểm vật lý. Không bấm nút/tilt glovekhi
+đang nạp. Thứ tựHand→Bridge→STM32. ESP38400/8N1, mộtROMconnect/stub/write, supported
+read_flash fullimage;MD5writeverify +byte/SHA256fullreadback. App-only0x10000,
+không eraseboot/partition/NVS/wholechip. STM32identifyUID/family/size/SN trước
+program/verify/reset, full39316B readback0x08000000; không thay optionbytes.
+Mỗi board600s host deploymentbudget; firmware/control deadlines không đổi.
+ESP chỉ appreset sau completeidentityPASS, không reset/retry sau mismatch.
 
-## Rollback nếu được duyệt riêng
+Phải thấy lần lượt **HAND/BRIDGE/STM32 full application identity PASS**, cuối
+`identity của các board đã chọn ... Chưa functional PASS`. Evidence mặc định:
+`evidence/B_LITE/hardware/m10_rf5/hand_final_deploy_20261221_01/`.
+Giữ worker logs, actual exit, MAC/UID, readback toànimage và ABORTnếu có.
+Folder đã tồn tại thì command từ chối trướcIO, không tự resume/retry.
 
-Không tự rollback khi có lỗi. Artifact cũ đã hash-check và archive: Hand776816/
-f463b1d8…, Bridge816864/2a6da194…, STM39084/2bc85095…. Nạp app cũ cùngoffset, identity/
-writeverify/fullreadback như deployment; không đụng boot/partition/NVS. Old Hand
-quay về autocal boot behavior cũ, old STM30s cap; recordNVS mới không bị erase.
-Manifest/rollback inventory và archive có đủ paths/SHA; không dùng rejected Hand build.
+## 3 — Current VM-OFF gate, không START
 
-Giới hạn: chưa physicalNVS interruption/encoderstationary/thermal/continuousbench
-acceptance; IWDG/CPUhang/obstacle physical deferred. Không có rider/ground trial được
-cấp phép bằng tài liệu này. Không push.
+Sau3identityPASS, vẫnVMrời/bánh đứng yên, một frozenRAMsnapshot quaSWD HOTPLUG:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && /home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -u tools/deploy_m10_hand_final.py idle
+```
+
+Enter xác nhận. Chỉ ghi diagnostic snapshot-request word, không MODE/ARM/START/K0/
+reset hoặc firmware readback nữa. Dùng đúng layout mới88words/version/profile2
+(VM rời vật lý, không nhầm với buildVM-inhibited profile1). Cần actualauthorized0,
+output_inhibited1, STBY/CCR1/CCR2/PI/drivepermit0, fault0, stateIDLE/READY, feedback
+valid và measured stationary≥200ms, **starts=icr_starts=0**. RFmarker không thay thế
+các kiểm này hoặc quan sát vật lý. Nếu chưa ready/fault/kháczero thì dừngreview,
+không tựclear/reset hay làmgesture để vượtgate. Không theo đuổi thêmdiagnosticcampaign.
+
+## 4 — Calibration, đọc Hand RX trong cùng một terminal
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && /home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -u tools/deploy_m10_hand_final.py listen
+```
+
+Enter xác nhận VM rời. Chỉ HandRX bằng existing single-descriptor57600→115200 init;
+không mở Bridge console/Wi-Fi, UARTapplicationTX0, không MODE/START. Giữ toànraw+
+timestamps, chỉ hiện important events và status5s. Không tựreopen. Initialpartial/
+garbled/backlog không bị gán firmwareFAIL hay functionalPASS. Mởserial có thể tạo
+startuptransient/reset Hand do USB/DTR; không thể bảo đảm electricalreset-free.
+Không lặp console nếu không đọc được; giữevidence và dừngreview.
+
+1. Chờ2STATUS mới đọc được, Handreleased. Nếu thật sự chưa có validNVS, cần thấy
+   `MISSING/INVALID; movement inhibited`, cal0/INVALID không thể cấp movement.
+   Nếu recordđãvalid thì giữ nó, không xóaNVS để ép ca missing; ghi ca đó NOTOBSERVED.
+2. Đặt **trước** khi click ở Neutralpose mong muốn, giữIMU/mô hình yên suốtgesture.
+  2clickngắn (mỗi60–400ms, gap60–600ms), nhấn lần3 giữtới **SUCCESS STORED** (≥3s
+   saudebounce). Không cần gõ gì khi giữ. `PREVIEW` không phải success. Chỉ dùng
+   SUCCESS mới saugesture vừa làm, không lấy dòngbacklog lúc mở làmreceipt.
+3. Thả, chờcal1/NEUTRAL/need_neutral0 và released telemetry. Cal phải không có
+   `hand_mode REQUEST`/MODEACK đi kèm. FAILED thìdừng; không retry tự động.
+4. Freshauthorization kiểm **chỉpress/release ở Neutral, không tilt**, không cho
+   directionalgesture khiVMrời. Host không phát START. Giữcounters0 ởgate cuối.
+
+Hai click đầu vẫn là deadman thật; giữHand cố định để chúng chỉcó Neutralcontrol,
+không directional command. Không hứa firmware biết từfirstpress làgesture tươnglai.
+Thirdpress/persistence/waitMODEACK được hold/revoke, không được fallthrough movement.
+
+## 5 — Persistence và TripleClick, VM vẫn rời
+
+Ctrl+C đóng RX trước; giữ actualexit130, statusINTENTIONAL_OPERATOR_CLOSURE, không
+phải campaignABORT. Sau phê duyệt Handrestart trong scopeVM-OFF: rút **chỉUSBHand**,
+đợi5s, cắm lại với nútthả, giữBridge/STM32 chạy. Mở lại `listen` command ởtrên;
+đây là hai cửa sổRX theo bước plannedrestart, không auto retry serial.
+
+- Cần `NVS RESTORED` với referencecũ. Startup ở posekhác không được định nghĩa
+  reference mới; đưa về Neutralđãcal mớiđược ready. Các lờiRX startup không phải
+  bằngchứng chỉ cómột physicalreset; mọibootrecords giữraw, không bịa resetcount.
+- Mô hình đứngyên, HandNeutral:3shortpress/releases. Cần `REQUEST gesture=N attempt=M`
+  rồi `RESULT` cùngN/M, **outcome=1 known=1 actual=4** choVOICE hoặc **actual=1** choHAND,
+  epochkhôngzero. Đây là RFresultđãcorrelate từ centralACK quaBridge, không suy từclick.
+  Làm một lần mỗi chiều, khôngđổi khiactive. Nếu đangVOICE trước thì thứtự đảo.
+- Thirdshort có thể hiệncalPREVIEW/CANCELLED: đó là hủy preview, không NVScommit;
+  switch thànhcông phải bằngcorrelatedRESULT. Thirdholdcal không được modeREQUEST.
+- Ctrl+C đóng RX, chạy lại `idle` để kiểm hiệnoutputoff/stationary vàcounters vẫn0
+  trênSTM32khôngrestart. Giữ toànraw để review; chưa tự ghi hardwarePASS.
+
+## 6 — Powered chỉ sau reviewVM-OFF và phê duyệt riêng
+
+Mô hình khôngngười, bánh nâng/cốđịnh, nguồn/cầu chì/cutoffđãan toàn, cutofftrongtầm
+tay. Poweredidle trước; HAND F/B/L/R, deadmanreleaseSTOP, Backward13° usability;
+turn actualCOMPLETED, không claim ground90°. Một sustainedF **hoặc** B35s chỉ khi
+motor/driver/fixturephù hợp: operatorgiữ, đúng1generation/START qua30s, thảSTOP.
+Không auto hold/reSTART; bất thường/fault/loss thì cutVM, dừng, không giữ đểđủgiây.
+StationaryTripleClick→actualVOICEACK, normalapp một movement speech/manualconfirm+
+spokenSTOP compatibility. Cắt/rútVM trước `/quit`. Không rider/ground/chẩn đoán rộng.
+VOICEuncertainty/BLOCKED bất thường:cutVMngay, không `/resume`/retry. IWDG/sensor
+physical/continuous thermal/physicalNVS-powerloss acceptance cònchờ.
+
+## 7 — Nếu deployment lỗi
+
+GiữVMrời; dừng ởABORT, không chạy lạicombinedcommand, không tựrollback. CácboardPASS
+vẫn giữPASS riêng; boardwrite_may_have_occurred=True có thể partial, không coi appcũ
+còn bootable. Review kết quả/actualexit/laststage trước khi chọn recovery.
+
+Rollbackapp sẵn trong manifest: Handf463b1d8…/776816, Bridge2a6da194…/816864,
+STM2bc85095…/39084, archive97members đãrestoreverified. Nếu được duyệt riêng, rollback
+**chỉ board cần thiết** bằng freshsession, ví dụHand:
+
+```bash
+cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && /home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -u tools/deploy_m10_hand_final.py rollback --board hand --session docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_rollback_hand_20261221_01
+```
+
+Prompt **ROLLBACK HAND VM OFF**; Bridge/STM32 không ghi trong ví dụ này. Dùngboard
+bridge/stm32 +freshsession khác chỉ khi đượcduyệt. CũngverifyMAC/SN/write/fullreadback;
+không eraseboot/partition/NVS. Chỉrestorecả3 nếu review kết luận cần. OldHandrollback
+có oldautocal behavior, oldSTM có30s cap, không xóa recordNVS mới. Handmới +oldBridge
+không cho manualcal, nên phải cânnhắc compatibility trướckhi rollbackriêngBridge.
+Không chạy rollbackvì chưa có functionalPASS nếu không có lỗi thật. Không push.

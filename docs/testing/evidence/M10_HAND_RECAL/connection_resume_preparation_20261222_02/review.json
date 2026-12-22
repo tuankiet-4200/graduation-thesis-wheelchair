@@ -1,0 +1,34 @@
+{
+  "classification": "PRE_FLASH_ROM_CONNECTION_FAILURE; no flash erase/write/read or stub",
+  "original_files": 8,
+  "inventory_SHA256": "18366599df93eb92f3337642d1195c9cad93544c64281f852964251880e3dff9",
+  "failed_stage": "READ_FIRST_ROM_MAC",
+  "actual_exit": 1,
+  "actual_USB": {
+    "actual_by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:4:1.0-port0",
+    "resolved": "/dev/ttyUSB0",
+    "fuser_exit": 1
+  },
+  "root_cause": "ROM sync failed; no evidence establishes cable/noise/stale-data root cause",
+  "correction": "No code/config/baud change. Operator Hand-only USB power-cycle, then one fresh automatic default_reset connection via same reviewed helper.",
+  "continuation_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_recalibration_20261222_02",
+  "candidate": {
+    "offset": "0x10000",
+    "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783168,
+    "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9"
+  },
+  "helper_SHA256": "45a1a96690b9c8feea420685994441f70de2d2f9942e17bf84ed33f4769a0092",
+  "manifest_SHA256": "ea155cbce90c7d774f52bc112d9be311b10e79f39ca664162c5157a441ac75b6",
+  "hardware_access_by_Codex": false,
+  "mock_status": {
+    "status": "PASS",
+    "hardware_execution": false,
+    "connect_calls": 1,
+    "flash_IO": 0,
+    "original8files_unchanged": true,
+    "repeat_blocked_before_IO": true
+  },
+  "mock_script_SHA256": "a41dd7da1ecb666e54c9ea8309b88eabffa1528cce82d42d44fabb9dfb530e0e",
+  "mock_console_SHA256": "a9923232b256973d3fdc6f09ec6c5a9c443e89e99155d956503d2f46c09699e8"
+}

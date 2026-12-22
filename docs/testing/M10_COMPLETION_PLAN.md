@@ -1,3 +1,496 @@
+**22 December — HAND/VOICE scoped baseline checkpoint approved; M11 Android/auto-VOICE work begins afterward.**
+[Honest hardware scope and operator addendum](M10_HAND_VOICE_BASELINE_FOR_M11_VI.md).
+Hand783168/3e8efccb… full readback accepted in session03. Recalibration/NVS and actual
+HAND transition functionally confirmed; latest ref4.3/−1.9 is operator-reported, while
+retained raw supplied here shows earlier32.8/11.1 and outcome1/known1/actual1. Keep all
+observer/captureABORTs and both failed no-write connect sessions unchanged. YMRL6R
+practicalVOICE PASS retained, intermittent feedback-silence reliability issue unresolved.
+User authorizes local baseline commits, then automatic PC voice and standalone offline
+Android implementation. No hardware/flash/powered operation or push automatically.
+Manual confirmation removal is deliberate assignment deviation pending supervisor
+acceptance; all central authority/freshness/STOP and no-replay protections remain.
+Obstacle implementation is excluded from M11 and deferred until app validation.
+
+**22 December — Hand ROM connection continuation03 prepared; no hardware/rebuild.**
+[One operator command](M10_HAND_RECALIBRATION_ROM115200_VI.md). Sessions01/02
+bothABORT/no flash modification;16rawfiles inventoried/rehash preserved. Installed
+esptool4.13 Linux default_reset chooses UnixTight first; attempts1 means no Classic
+fallback was tried. Previous sector recovery confirms retained bulk method but not
+current sync root cause. New connector uses installed ClassicReset.reset once,
+ROM115200 identity/MAC, supported clock-corrected ESP32 change_baud19200, then fresh
+MAC check before returning to unchanged read-first/sector/full-readback helper.
+No unsupported CLI flag, host-only baud change, strategy search or automatic retry.
+Bounded16KiB RX/TX sync trace/settings capture boot/sync evidence; trace disabled
+before bulk. Every identity failure stops before flash; sector writes still need
+explicit operator authorization. Source-supported method, not hardware-verified yet.
+4focused mock methodsPASS (5connector outcomes +actual ROM baud packet +entrypoint/
+plan guards); previous8sector/observer mocks retained. No target build/flash/reset
+or Bridge/STM access by Codex. Same783168/3e8efccb…candidate, NVS/boot/partition
+preserved. Actual session03 absent until operator command. If PASS, observe must
+name session03; do not use default01. No commit/push, hardware closeout pending,
+VOICE limitations preserved and obstacle staysHOLD.
+
+**22 December — Hand recalibration session01 PRE-FLASH connect ABORT; firmware/NVS unchanged by attempt.**
+[Short continuation command](M10_HAND_RECALIBRATION_CONNECT_CONTINUE_VI.md).
+Original8files inventoried/rehash preserved. ROM default_reset19200 sync failed with
+head0x20 before MAC/stub/SPI/read/erase/write: write_may_have_occurred=false, no written
+sectors, exit1. No cause inferred beyond failed ROM handshake; fuser free at preflight.
+Do not mark candidate deployed or require rollback. Same verified783168/3e8efccb…
+artifact/helper/manifest retained, no source/baud/config change. Operator Hand-only USB
+power-cycle once with VM physicallyOFF, then fresh session hand_recalibration_20261222_02
+using same automatic entry and read-first/only-differing-sector strategy; no BOOT/EN,
+extra reset experiment, cable purchase, rebuild or Bridge/STM access. Stop on failure,
+no automatic retry/rollback. Exact same-error pre-flash mock PASS (one connection,
+no flash IO, repeated execution blocked). Future VM-OFF observer commands must name
+session02 explicitly after identityPASS; default01 remains ABORT. No hardware by Codex,
+commit/push; HAND recalibration hardware validation remains PENDING, obstacle HOLD.
+
+**22 December — Recalibration Hand-only target BUILD PASS; operator deployment prepared, NOT EXECUTED.**
+[Commands and concise VM-OFF actions](M10_HAND_RECALIBRATION_DEPLOY_VI.md).
+One isolated jobs1 ESP-IDF5.4.1 Hand build:783168bytes, SHA256
+3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9.
+Exact compiled source map matches reviewed dirty Hand snapshot (not a new commit);
+effective sdkconfig values match accepted HAND-final, partition bytes unchanged.
+No C warning/error; retained BT Kconfig visible-if warning only. app partition free
+265408bytes; static app_main frame752/stack3584, not measured high-water/WCET.
+Previous accepted780592/56f487f3… retained as rollback; Bridge/STM not built/modified.
+Candidate+rollback/config/source/tool manifests archived,169member stream-restore/hash
+verified. No existing raw success/failure/ABORT altered; YMRL6R six raw files rehashed.
+Reuses supported esptool4.13 ROM writer/no-compress19200 and stub readback, read-first
+4096byte sector planning, explicit sector-count authorization, only mismatching-sector
+writes and per-sector MD5, full app byte/SHA256 AND outside-region preservation before
+Hand app reset. Preserve bootloader/partition/NVS/PHY/final tail/guard, no erase-all.
+Historical recovery helpers/pins unchanged; new thin adapter handles new candidate size
+and consolidated acceptance. No automatic retry, rollback or extra board operation.
+8focused operator mock methods PASS (real SDK writer over fake devices; RAM/RX mocks),
+including wrongMAC/shortread/writefail/overerase/collateral corruption, zero-write match,
+rollback separation and no-newSTART/cross-phase baseline. No hardware result inferred.
+Next operator sequence: Hand deploy identityPASS → VM-OFF old-ref/cal1 +fresh actual
+VOICE MODE with PC Voice/UDP closed → outside-old-Neutral2short+hold3s →SUCCESS STORED →
+newNeutral/release →stationary3short both ways →closeRX →Hand-only power-cycle →same new
+NVS ref restored. Existing cumulative START compared by delta, no VM-OFF movement.
+No commit/push or obstacle work. Practical VOICE and intermittent reliability limits retained.
+
+**22 December — Approved HAND recalibration correction SOFTWARE-VERIFIED; Hand-only candidate, not built/deployed.**
+[Implementation, limits, tests and minimal VM-OFF procedure](M10_HAND_RECALIBRATION_CORRECTION_VI.md).
+Local reference_valid distinguishes restored reference from missing calibration; replacement
+requires correlated central-confirmed VOICE MODE +matching Bridge/epoch +fresh output-off/raw
+proof. Reserve HAND before first raw click edge, retain hold through cancel/release, no ENABLE
+or direction during admitted prefix. First-ever safe path retained; failed candidate preserves
+old reference; successful store/apply still requires release/new Neutral/fresh press. New
+transition-only admission/failure/NVS logs. Triple Click timing, Backward13/Neutral12, ordinary
+HAND latency/STOP, RF/protocol and all deadlines unchanged. Six Hand firmware files changed;
+no Bridge/STM/Voice runtime changes in this task. Existing unrelated dirty changes preserved.
+34 host executions PASS (includes sanitizer and8groups/812input checks);4Xtensa translation
+units -fsyntax-only/-Werror PASS, no linked target artifact. Main-loop mailbox/peripherals and
+NVS are simulated: actual replacement/power-cycle hardware remains PENDING. No flash/reset/
+hardware execution by Codex, no local commit/push in this task.
+Current RF lacks live ARM-token/encoder-stationary fields: actual MODE proves revocation/
+stationary at admission; PC Voice/otherUDP producers must be CLOSED before that mode change,
+VM physically disconnected throughout calibration. Do not claim RF marker alone or a cached
+mode continuously proves no independent Voice authorization. Future firmware-enforced cross-
+producer lock would need separate metadata/protocol review, not silently assumed here.
+Retained mixed-method deployment acceptance/rollback file hashes and6YMRL6R raw files rechecked
+PASS unchanged. Practical VOICE compatibility remains accepted; intermittent feedback-silence/
+batching limitations retained. Next: review candidate, separately approved Hand-only build and
+app deployment/full readback, one short VM-OFF replacement/NVS-restore check. HAND improvement
+closeout/integration checkpoint still pending; obstacle stays HOLD. No repeated VOICE campaign.
+
+**22 December — YMRL6R practical VOICE compatibility PASS; HAND recalibration replacement remains OPEN.**
+[VOICE scoped closeout](M10_VOICE_YMRL6R_CLOSEOUT_VI.md): preserved6 raw files,
+7actual accepted START (2STOPPED/2COMPLETED/3RUN_LIMIT),2HAND ARM-only MODE_WAIT refusals,
+2fresh-speech/fresh-confirmation recoveries;507accepted feedback/rejection counters0,
+max estimated accepted feedback age115.197ms, exit0/workers0. Two active STOPs correlate
+with ASR Stop clips; final idle cleanup STOP separate. Smooth physical operation is
+operator observation, not instrumented PWM/encoder/ground-angle acceptance. Prior
+intermittent feedback silence, batching and startup limits remain unresolved.
+[HAND recalibration proposal](M10_HAND_RECALIBRATION_PROPOSAL_VI.md): source does
+NOT require old Neutral in manual click recognition. Raw/RF/freshness/!hand.moved and
+output-off/candidate stability gates can deny; no Hand trace of latest failed attempt
+establishes its precise predicate. Actual main-loop HOST characterization: stable
+outside-old-Neutral permits PREVIEW/COMMIT/noSTART; pressing at old Neutral then tilting
+during click1 produces central START1 before third-press reservation and calibration
+denial. This is existing prefix-intent ambiguity, NOT fixed or a safety PASS.
+Proposed replacement admission: central-confirmed stationary VOICE, PC Voice closed,
+VM rút; Bridge/epoch-bound fresh eligibility, reserve whole calibration gesture BEFORE
+click1, preserve STOP and require release/new Neutral/fresh press afterward. Keep safe
+first-ever/no-reference path distinct from restored-but-not-ready. Workflow must be
+reviewed before firmware implementation. Only focused native tests/docs changed;
+no target build/deployment/hardware/deadline changes. HAND improvements/integration
+checkpoint remain OPEN, obstacle deferred. Preserve all success/failure/ABORT evidence.
+No push.
+
+**22 December — Normal-operation recovery prepared; practical HAND/VOICE results pending.**
+[Operator recovery and normal-app procedure](M10_NORMAL_OPERATION_RESTORE_VI.md). Latest priority supersedes the
+previous no-continuation schedule: restore legitimate Bridge binding VM-OFF, practical
+HAND/VOICE, focused reliability corrections if needed, then reviewed local checkpoint;
+only afterward physical obstacle integration. No hardware operation by Codex.
+Reuses deployed HAND-final acceptance (Hand/STM full byte+SHA256; Bridge approved
+full-region ROM MD5+write verification+393216 exact readback bytes, not SHA256 readback).
+Existing authority supports actual stationary MODE/released HAND source reconciliation
+after Bridge boot ID changes. QUERY/STOP selectedVOICE alone is not binding proof.
+Existing observer gains --binding-only: RAM HOTPLUG only, operator TripleClick toHAND
+if needed; two progressing accepted released proofs/current epoch, output-off/fault0,
+zero START delta. No serial/network/ARM/START/reset/reflash; no direct authority writes.
+Actual current readiness remains UNMEASURED until operator runs it. Snapshot mode/proof
+is not a captured correlated wire MODE_RESULT, and released VALID is not a Neutral
+angle measurement. Retained calibration/NVS acceptance and fresh-press guards remain.
+Powered HAND uses corrected existing observer; sustained >30s conditional on fixture/
+motor/driver suitability. VOICE uses unchanged run_ready_device_mic.sh, actual idle
+STOP VOICE ACK, network profile/runtime powersaveOFF, normal microphone and manual
+confirmation. No fixed campaign engine. Stationary mode checks use explicit operator
+STOP while cutoffOFF, never polling STOP during HAND motion. Genuine fault/UNCERTAIN/
+unexpected BLOCKED ends powered work immediately, no retry/resume/deadline extension.
+All historical ABORT/failures retained. Feedback silence/batching unresolved; F-01
+hardware incomplete and independent CPU-hang watchdog deferred remain limitations.
+No acceptance/checkpoint inferred from preparation. Commit only after actual practical
+results reviewed. No firmware/Voice runtime edits, build/flash/push or sensor work.
+
+**22 December — Non-HT hardware experiment ABORT reviewed; host restored, binding prerequisite missing.**
+[Offline closeout and recovered packets](M10_VOICE_NO_HT_ABORT_REVIEW_VI.md). Original root49entries/nested31
+rehash PASS, no raw changes; bothABORT preserved. Kernel20MHz(no HT) verified twice,
+profile disabled/runtimeOFF during measurement. ARM received real CENTRAL_REJECTED/
+VOICE/IDLE at19.818ms (kernel19.425), NOT timeout/active silence/incorrect TripleClick.
+Reconstructed failing authority predicate: current Bridge bootc8631ce59b1f76ab differs
+from old bound2e8a39ec43492535. Accepted93441/seq59/epoche4204157869925a3 unchanged;
+query/STOP can expose actualVOICE without binding new Bridge. Generic wire reason
+has no detailed subcode; r.bridge/rawUART OPEN not directly sampled. Existing guard
+is legitimate; launcher equated selected mode with fresh binding after restart.
+One rehashed cached nativeHOST characterization reproduces VOICE+STOP/ARM refusal
+across changed fixture identity and actualMODE rebind; no build/physical reset/IO.
+ZeroSTART/output; soleSTOP confirmed139.679ms. Six observer packets complete,5gaps:
+34.531/40.852/144.994/0.482/0.754ms; q4..6 span79Bridge-ms but1.236host-ms.
+Batching still occurs under non-HT;0.222s live data cannot establish mitigation
+improvement or compare P95/frequency with full12s baseline. No expanded campaign.
+Host disable_ht restored0 with reassociation, wireless profile unchanged; runtime
+restoredON matching original ON (not currentlyOFF). No post-restore HT-width proof.
+Setup recordedSTM UART+48/parse+1(LENGTH); no new errors within capture, nofault.
+Step4 HAND gate NOT REACHED; RF callbacks+5 is not released-proof hardwarePASS.
+No hardware commands, reset/retry, source/deadline changes,build/flash,commit/push
+by Codex. VM staysOFF. No continuation prepared; preserve unresolved ACTIVE
+reliability and require review before any further hardware or firmware action.
+
+**22 December — Host-only non-HT experiment +one Bridge-only EN approved; operator command ready, NOT RUN.**
+[Single command and physical actions](M10_VOICE_NO_HT_OPERATOR_VI.md). Glue reuses current host helper,
+existing <=20s observer/RAM request-ACK/pcap recorder and retained baseline calculator.
+No new observation engine, firmware change/build/flash/readback, serial, microphone,
+START, Hand/STM reset or deadline edit. Restart Bridge EN BEFORE temporary override;
+never unplug Bridge USB supplying STM32 logic. Operator explicitly authorizes actions.
+Actual non-HT gate requires supplicant SignalPoll kernel width exactly20MHz(no HT)
+and channel6, in addition to live disable_ht1/fresh association; ordinaryHT20 or low
+rate alone cannot pass. NetworkManager wireless profile is read/checked, never modified;
+profile disabled/runtimeOFF required. OneARM->STOP only in capture; no automaticMODE.
+After capture, operator stationary TripleClick toHAND; two fresh released proofs,
+advancing accepted/seq +correct epoch and output-off/zeroSTART; RF callbacks progress,
+no new RF submission/UART error in measurement. This is not powered HAND acceptance.
+Root closes/restores HT and original runtime powersave after bothPASS/FAIL, verifies
+profile unchanged; restoration failure remains explicit ABORT/NOT_CONFIRMED. Actual
+mode after endingHAND. No powered continuation: review effect before new approval.
+22 focused methodsPASS (12host +10 exact-glue mocks), plus realGio ABI/variant checks
+without D-Bus connection. Prior reviewed helper archived with exact originalSHA256;
+raw evidence and accepted firmware/rollback inventories retained. Preparation only:
+voice_vmoff_no_ht_20261222_01 has NOT been created/run. No commit or push.
+
+**22 December — No-HT latency mitigation prepared HOST-FIRST; pending operator review.**
+[Focused proposal, host rollback and VM-OFF comparison](M10_VOICE_NO_HT_PROPOSAL_VI.md). Verified retained
+accepted artifact/source maps: safe_stop vbl_restrict terminal retention, soft UART
+recovery preserving UDP socket while revoking authority, WIFI_PS_NONE +PC profile/
+runtime-off checks, MODE_WAIT and unchanged feedback/authority guards remain present.
+Bridge Voice/UDP/ESP-NOW source and SDK config equal old successful2a6da194; current
+9885f881 changes RF metadata projection only. W4g3kf10/570feedback and dR885P9/
+479feedback functional successes retained; no pcap/all receive timestamps there to
+claim their max STATUS interarrival. Intermittent reliability is NOT resolved.
+Host identified mt7921e/mac80211 PCI14c3:7961, NM1.54.3/supplicant2.11/kernel7.0.
+Verified supported configuration route: temporary supplicant disable_ht=1 -> kernel
+NL80211_ATTR_DISABLE_HT; NM band=bg is only frequency band, no invented htmode option.
+Prepared small operator-only apply/restore helper, no NM profile/module/firmware edit.
+10 focused fake-D-Bus/comparison tests +24 MODE_WAIT/retained-feedback/network tests
+PASS; real Gio serialization checked without bus connection. Actual setter/radio
+association/latency effect NOT EXECUTED/VERIFIED (operator sudo needed).
+Comparative plan reuses retained20s ARM->STOP baseline and unchanged measurement
+entry point, fresh directory, same pcap metrics incl gap/batching frequency and
+rollback host override. OBS1 is once/boot and baseline consumed it: require next
+normal boot or separately approved Bridge-only restart; never automatic reset or
+re-arm. No new hardware campaign run. Bridge SoftAP-only b/g remains a one-API
+fallback proposal, NOT applied/built/flashed. Hand/STM/PC runtime/deadlines and
+all original raw verdicts/rollback artifacts unchanged; no commit or push.
+
+**22 December — Approved single VM-OFF measurement reviewed; downstream latency/batching observed.**
+[Offline packet/counter/source review](M10_VOICE_VM_OFF_BOUNDARY_REVIEW_VI.md). Raw31file inventory rehashed PASS;
+328packets/295observer q1..295 complete, no reorder/loss observed in that mirror.
+One ARM->STOP only, starts unchanged/output-off ending. Original measurement COMPLETE
+and actual recorder exit124/intentional signal provenance retained unchanged.
+Max host ingress gap215.349ms at q119->120 versus Bridge/UART40ms: differential
+delay +175.349ms, NOT absolute one-way latency. q120..124 span160ms in Bridge but
+share one host pcap timestamp. Ten host gaps>=148ms. Bridge loop max12ms/RF call2ms
+unchanged; UART RX38..42ms in this window, no new UART/parser/UDP send error. STM
+STATUSdone+300, BridgeRX+294 have unsynchronized counter windows, not six lost frames.
+Historical Bridge line errors206/max STATUSgap1512ms remain, ACTIVE untested; entire
+UART path NOT ruled out. Strongest supported boundary: Bridge software snapshot/send
+path -> host kernel ingress, unable to split Wi-Fi queues/air versus NIC/driver.
+Observer Python receive at q120 adds~0.152ms; no ASR/motor power in this measurement.
+No new mode/epoch/context event accompanies largest gap; reset+2 is STOP context
+cleanup, not MCU reset. Existing source/config hashes match accepted Bridge build.
+No concrete application logic defect established; no runtime/deadline edit or new
+hardware campaign. Optional review-only mitigation: SoftAP-only11b/g to remove HT
+aggregation; hypothesis, NOT implemented/verified/root-cause claim. No build,flash,
+reset,hardware execution,commit or push. Stop this diagnostic investigation here;
+intermittent ACTIVE reliability and all historical limitations remain OPEN.
+
+**22 December — One approved VM-OFF ARM→STOP measurement prepared; NOT RUN.**
+[Single operator command and limits](M10_VOICE_VM_OFF_BOUNDARY_ONCE_VI.md).
+Reuses accepted Hand780592/Bridge816880/STM39316; Bridge acceptance remains approved
+write +independent full-region ROM MD5 +393216-byte partial exact readback, NOT full
+SHA256 device readback. Exact retained ELF/map fixes diagnostic RAM layout at
+0x2000000c/112bytes. File-only acceptance/layout checks PASS; 12 focused exact-entry
+mock tests PASS, including timeout,20s expiry, malformed reply,epoch change,unsafe
+outputs/START/fault/error guards, recorder exit124 and pcap timing classification.
+Operator-only <=20s observation: immediate pcap8765/8766 +two current RAM snapshots,
+one OBS1, one ARM then one STOP; no START/KEEP/MODE/CLOSE,mic,serial,reset or build.
+Retain actual epoch changes after STOP; no fixed-epoch assumption or deadline change.
+All historical raw results/deployment receipts/rollback unchanged. No hardware access,
+commit or push. Session voice_vmoff_boundary_20261222_01 has NOT been created/run.
+Only generic STATUS/ARM/STOP paths can be observed; ACTIVE publisher,KEEP,motor/EMI
+remain unverified. If observer unavailable or no useful boundary, preserve result and
+STOP investigation here; no automatic retry/reset or expanded diagnostic campaign.
+VOICE reliability remains OPEN; do not infer a feedback fix from idle PASS.
+
+**22 December — Post-HAND-final VOICE review: ARM timeout separated; active reliability still OPEN.**
+[Three-session/source comparison](M10_VOICE_POST_HAND_FINAL_REVIEW_VI.md).
+9V9oMf and KhQm4F: one START accepted each, physical wheels operator-observed;
+feedbackaccepted8/19, discard counters0, receipt gaps149.999/150.554ms exceed
+unchanged148ms guard (~413/~858ms after START ACK). PNLyMW times out ARM request1
+at150ms: NO START sent, no KEEP, not an ambiguous transmitted START. KhQm4F first
+two VM-OFF pending commands canceled via STOP with no ARM/START, RTT143.180/79.938ms;
+non-actuating latency already near budget. All3 later STOP/VOICE IDLE, actualexit2
+and raw events preserved; no synthetic ABORT.json. 18 rawfiles inventoried.
+Compared actual old/new candidate source/build maps and SDK configs: Bridge SDK/
+Voice/UDP/ESP-NOW unchanged; RF metadata projection changed; Hand manual/NVS only
+explicit gestures; STM continuous predicate HAND F/B only, VOICE4s stays finite.
+No proven operational source defect or unique per-hop/electrical cause. Older
+OaBNA3 had same failure before update; new timing regression cannot be excluded by
+source equality. No inference overlap in failing gaps, no four-thread ASR tuning.
+Only PC diagnostic reporting corrected: pending ARM/no START now says ARM not
+confirmed; authority remains uncertain, BLOCKED/STOP/retirement/no-replay unchanged.
+15 focused PC tests PASS (retained3sessions, prior failure and MODE_WAIT safety).
+12 historical native receipts for26 earlier executions rehashed, not new native
+build/execution. This is NOT an operational feedback fix. Firmware/artifacts/
+deadlines/rollback untouched, no hardware or push/commit.
+Next PROPOSAL/pending operator approval: one<=20s VM-OFF per-hop OBS+pcap8765/8766,
+one explicit ARM->STOP, NO START/mic/serial/reset; current STM diagnostic snapshots.
+No more ordinary powered reproduction trials. Idle PASS cannot close ACTIVE-only
+publisher/KEEP/electrical behavior. Keep prior accepted functional scopes and
+IWDG/obstacle0/ground/thermal/reliability limitations; do not speculate rollback.
+
+**22 December — Powered review: HAND observer defect corrected; VOICE feedback limitation recurred.**
+[Focused review and one normal-app procedure](M10_HAND_FINAL_POWERED_REVIEW_VI.md).
+HAND s0erumvj:53 frozen pairs, offending tick3100250/ACK55 decoded from raw CLI;
+Forward target+30/+30RPM, authorized/STBY/PI/permit valid, fault0, source RX7ms/
+beacon28ms, physical movement operator-observed. Host wrongly required released0:
+companion publishes r.released, a retained release/rearm latch required1 for active,
+not physical button state. Packet flags7 =VALID|ENABLE|PRESS; current control/command
+match. Only passive observer corrected (latch1+flags7), firmware/deadlines untouched.
+9focused tests PASS, including exact raw/frozen replay and negative current-input
+cases. Original ABORT unchanged, old producer source frozen. Two actual STARTs:
+first31ms Hand-origin STOP before later proof expiry; exact first trigger unresolved.
+Second ACTIVE sampled89ms after START; no final off-tail or35s proof. No new all4
+powered-direction, release-latency, Backward13 or sustained acceptance claimed.
+VOICE9V9oMf: one Forward ACCEPTED/physical actuation; eight KEEP sends53.127–53.843ms,
+feedbackaccepted8/discards0, last-feedback gap149.999ms trips unchanged148ms guard
+~413ms after START ACK. Same symptom as OaBNA3, no per-hop root cause established.
+PowersaveOFF; Forward ASR correct, Stop speech began~48ms after ACK but ASR finished
+AFTER UNCERTAIN, so active spoken STOP not closed. Stop inference did not overlap
+failing gap. Later STOP ACK/VOICE IDLE and normal worker exit do not cancel exit2/
+BLOCKED. Retain raw failure, no synthetic ABORT.json for normal app (none existed).
+15raw files rehashed/preserved. No Voice source/timing or firmware/build/flash/reset/
+readback/hardware/commit/push action. VMoff review only. One optional short secured
+unloaded-wheel VOICE Forward→spoken STOP via existing normal wrapper, no observer/
+serial/SWD overlap, no retry/resume. If abnormal, physical cutoff and end that trial.
+VM-OFF/NVS/stationary-switching PASS and earlier scopes remain valid; reliability,
+firstHandSTOP, obstacle0/IWDG/ground/thermal limitations remain explicit.
+
+**22 December — HAND final VM-OFF scoped hardware PASS; powered validation prepared.**
+[Closeout](M10_HAND_FINAL_VM_OFF_CLOSEOUT_VI.md): initial tick969350/final1618490
+raw snapshots decode exactly; output-off/stationary/fault0/START0 throughout cumulative
+counters. Manual calibration second PREVIEW succeeds at Hand28710ms (first failure
+retained), NVS committed; operator Hand power-cycle then NVS RESTORED, unchanged
+refP−1.2/refR−3.0, cal1/no boot calibration. Four actual central-correlated mode
+results HAND→VOICE→HAND→VOICE→HAND, matching gesture/attempt. Three RX closures keep
+actualexit130/INTENTIONAL_OPERATOR_CLOSURE; raw equals timestamped chunks. RX
+rruf_mmm unreadable/inconclusive remains preserved; no false RX PASS. 29 rawfiles
+inventoried. Short-click PREVIEW FAILED messages and all historical ABORTs retained.
+Endpoint deltas icr_stops+75/comm_soft+59/resyncs+62, no new hard/UART/parser/overflow;
+no continuous RAM trace attributes each idle incident. No communication reliability
+PASS or root-cause claim. Fresh source admission still required before powered work.
+[One-terminal powered procedure](M10_HAND_FINAL_POWERED_FUNCTIONAL_VI.md): HAND4
+short directions/release STOP, conditional sustainedF/B35s same START, stationary
+mode ACKs, then existing normal VOICE one manual-confirmed Forward/spoken STOP.
+Small passive HandRX/RAM observer (no control commands/flash readback/reset) records
+actual roll/state, generation/counters/proof/PI/Monitor; no fixed campaign state
+machine or auto restart. Close observer before Whisper. 7 focused tests/mock entry
+checks PASS, not powered hardware PASS. Backward13°/Neutral12° compiled policy;
+console/filter/dwell observations are not exact mechanical threshold metrology.
+Three accepted application identities/Bridge revised MD5 method unchanged. No
+Codexhardware/firmware/build/flash/reset/readback/commit/push. Powered candidate,
+>30s endurance/thermal, ground90° remain pending; Voice intermittent feedback/
+startup/XSTOP limitations and obstacle0/IWDG deferred scope remain explicit.
+
+**21 December — Final HAND deployments ACCEPTED; consolidated VM-OFF admission ready.**
+Hand sector recovery: full780592B byte/SHA256 PASS. Bridge: explicitly approved
+full816880B ROM MD5 `7aa443c4158b568cdeb03ef360ccc419` +write verification +393216B
+exact retained readback; NOT full byte/SHA256 readback. STM32 session07: exact UID,
+write/verify and full39316B byte/SHA256 PASS, all CLI exits0; no new ESP action.
+[Current commands and acceptance](M10_HAND_FINAL_ACCEPTED_VM_OFF_VI.md): default idle/listen now use a separate
+hand_final_vmoff_20261221_01 functional area, not the original ABORT deployment.
+Immutable reviewed record/inventory protects251 historical files; original ABORTs
+and rollback archive11285270B/SHA d81d4748…ade952 remain intact. Frozen338e9b89…
+producer preserved; no historical repinning or fabricated Bridge readback status.
+7 focused file-only/mock tests PASS; output/state/fault/zero-START/stationary guards
+unchanged. No Codex hardware/build/flash/reset/readback/commit/push. Calibration,
+NVS commit and stationary Triple Click functional checks are PREPARED, not hardware
+PASS. Per current no-reset constraint, restore of the newly saved reference across
+power loss remains PENDING a later operator-authorized Hand startup. No NVS erase.
+Next: short VM-OFF checks, evidence review, then separate powered approval. Voice
+reliability limitations, obstacle0 and deferred watchdog scope remain unchanged.
+Earlier deployment/recovery instructions below are historical where superseded.
+
+**21December — Hand/Bridge acceptance retained; STM32-only continuation07 PREPARED.**
+ActualCubeProgrammer2.23 error: Serialnumbernotfound/wrongparameterSN, beforetargetUID
+orflashwrite. One-r32command/exit1/0.105s; statewrite_mayfalse. STM flash unchanged.
+[One STM-only command](M10_HAND_FINAL_STM32_ONLY_VI.md): close debugger/replugonlyST-LinkUSB, keep targetlogic
+power fromBridge and no extra targetpower. CLI-STLink-only enumeration/uniqueSN
+before UID, then unchangedHOTPLUG4MHz/exactUID/appwrite/full39316B byte/SHA readback.
+No index/SNbypass, no ESP APIs or repeatedBridgeMD5/readback. Handfullidentity and
+approvedBridgeMD5+partialreadback accepted; still no fullBridgeSHAreadback claim.
+6focused host/mock tests PASS. Source06/ABORT20files preserved; no Codexhardware,
+firmwareedit/build/commit/push. VMoff; actualsession07 notrun.
+
+**21December — Stop Bridge bulk-read campaign; independent deviceMD5 acceptance PROPOSED/pending approval.**
+Source05 retains393216exactreadbytes;423664unread/next0x70000; originaltransportABORT
+preserved. LocalcandidateSHA9885f881… andMD5 7aa443c4158b568cdeb03ef360ccc419 checked.
+[ROM-only MD5 +explicit approval before STM32](M10_HAND_FINAL_MD5_ACCEPTANCE_PROPOSAL_VI.md): opcode13,address10000,size816880,
+noStub/bulkread/Bridgeerase/write orHandIO. InstalledSDK4.13 ROM/stub supportverified.
+Method proposes writePASS+newfullregiondeviceMD5+retainedpartialbytes, NOT fullbyte/
+SHA256readbackPASS. No methodapproval inferred from this preparation task.
+6focused mocktests PASS; matchingMD5 alone cannot startSTM. Exactoperatorapproval
+phrase required, then existingSTMfullreadback; pendingreview exit2/noSTM accurately
+classified. Legacyfullreadbackadmissionguard unchanged, session06usesdistinctstatus.
+No Codexhardware/build/firmwareedit/commit/push, VMoff. DeviceMD5 stillnotmeasured.
+
+**21December — Bridge04 partial readback preserved; resumable16KiB continuation05 PREPARED.**
+Five65536B regions independently byte/SHAverified (327680B), next0x60000. Region6
+transportshort16, no actualflashmismatch/fullBridgePASS; originalABORT stays.
+[One manual resume command](M10_HAND_FINAL_BRIDGE_RESUME_VI.md). No reread of five verifiedhardware regions;
+validate producer/candidate/device/provenance/filebytes before reuse. New16KiBregions
+persist via fsync+atomicjournal perPASS; parentchain validated for future resumes.
+NativeSDK parser short16 failclosed/terminalMD5 accepted tested; rawframecause unknown,
+no parser/timeout/firmware changes.7focused tests PASS including interruption/resume
+at0x68000. Handretained/noHandIO, Bridgeonlyread; STM only after completebyte/SHA PASS.
+No Codexhardware/build/commit/push, VMoff. Actualsession05 notrun. Earlierfullreread
+instructions superseded; allhistoricalABORT/artifacts preserved.
+
+**21December — Bridge03 write/hash PASS, independent readback ABORT; read-only continuation04 PREPARED.**
+Manualentry/MAC/stub and816880bytewrite100%/built-inhashPASS retained. Readstream
+38400 shortframe0x10 vs0x1000 at~25%, no independentfullidentity; STM notstarted.
+[One manual readback-only Bridge→STM command](M10_HAND_FINAL_BRIDGE_READBACK_VI.md).
+19200,13supportedSDKregions<=64KiB, noBridgeerase/write/retry. Wholebytes/SHA PASS
+beforeappreset/STMdeploy; mismatchregionreport stops before any recoverywrite.
+HandsectorPASS retained/noHandIO; artifacts/rollbacks/ABORTs unchanged.7focused
+mock methods PASS. No Codexhardware/build/firmwareedit/commit/push. VMoff; actual
+continuation04 notrun. EarlierBridgewritecontinuation commands superseded; do not reflash.
+
+**21December — Bridge01/02 pre-write ABORT preserved; manual continuation03 ready.**
+Both failed before MAC/stub/erase/write; STM32 not programmed. Hand identity retained.
+Use existing manual BOOT/EN branch with explicit freshsession03; no helper/firmware
+change or auto-reset experiment. Existing manual adapter test +exact assembled argv
+mock PASS, no Hand IO. All29Bridgefailedfiles preserved. No Codex hardware/build/push.
+Current command and button timing: [runbook](M10_HAND_FINAL_CONTINUATION_VI.md).
+
+**21December — Bridge continuation01 ABORT before ROM sync; fresh continuation02 PREPARED.**
+Actualreceipt ROM_CONNECT_ONCE/write_may_have_occurredfalse/noMAC/stub/erase/write;
+Bridgeby-path0:2 resolvedttyUSB0/fuser1. STM32 onlypreflight, no programming.
+Original14files/ABORT retained; HandsectoridentityPASS unchanged/no newHandIO.
+[Shortest session02 command +optional manualBOOT/EN](M10_HAND_FINAL_CONTINUATION_VI.md).
+One installed-SDK ClassicReset then no_reset sync, attempts1; defaultUnixTight had
+failed, rootcause NOT established. Manual selected before run only if accessible;
+port opened before operatorBOOT/EN, then no-reset sync, no automaticfallback.
+Same Bridge38400 artifact/fullreadback and STM32 procedure, no Handrecoverymethod
+applied.5focused host/mock tests PASS. No Codex hardware/build/firmwareedit/commit/
+push. Existingrollbacks/evidence kept; VMoff. Actualsession02 notrun. Earlier
+session01 continuationinstructions superseded; do not delete markers/retry it.
+
+**21December — Hand final sector deployment IDENTITY PASS; Bridge/STM continuation READY.**
+Actualsource `hand_final_sector_recover_20261221_01` exit0/noABORT;155matchingkept,
+36repaired0xAB000..CE000/ROMMD5PASS. Full780592byte/56f487f3… candidate identity
+and boot/partition/NVS/tail/neighbors before-after preservation independentlychecked.
+Handfunctionalcal/NVS/switching verification stillpending; no claim transportrootcausefixed.
+[One continuation command +existing VM-OFF calibration/persistence](M10_HAND_FINAL_CONTINUATION_VI.md).
+Existinglauncher minimally accepts actualsectorreceipt, reuses current Bridge816880/
+9885f881… andSTM39316/98503027…; onlyBridge/STM IO, retainedHandreceipt/fullfilecopy,
+no newHandreadback/reset/write. Fullidentity bothremainingboards required beforeVMOFF.
+5focused host/mock tests PASS including exactBridge→STM flow/noHandIO andabortpaths.
+89Handsuccessfiles inventoried, all3ABORT/32historicalfiles/checkpoints/rollback kept.
+No Codex hardware/build/firmwareedit/commit/push. VMoff; actualcontinuation notrun.
+Earlier HandINCOMPLETE/recoverypending statements below superseded by thisactualidentityPASS.
+
+**21December — third Hand write ABORT; read-first sector recovery PREPARED, hardware pending approval.**
+ROM19200 uncompressed failedseq621/0107 at0xAB400; displayed81% is NOT verifiedprefix.
+All3attempts/32files preserved with originalABORTs; Handapp INCOMPLETE, Bridge/STM
+notprogrammed. [Current single-command partial recovery](M10_HAND_FINAL_SECTOR_RECOVERY_VI.md).
+Readactualflashfirst, compare191aligned4KiB sectors; onlydifferentsectors written
+withsupportedESP32ROM1KiB/no-compress; final2352app+1744tail preserved fromread.
+Fullreadbefore/after also protects boot/partition/NVS and all neighboring bytes.
+No fullrewritefallback ifall191differ, no writesonmissingread, no automaticretry.
+10focused installed-SDK-over-fake-device tests PASS. Actualsectorcounts UNKNOWN;
+no hardware/build/firmwareedit/reset/readback/commit/push byCodex. Allartifact/
+rollback/checkpoint hashes retained. VMoff; Bridge/STM blocked untilrealHandPASS.
+Earlierfullrewritecommands below superseded; do not rerun failedsessions.
+
+**21December — both Hand flash attempts ABORT; ROM/uncompressed recovery PREPARED, not approved/run.**
+38400 SLIP0xFF at9%;19200 stubC100 compressedseq11 at38%; neitherMD5/fullreadbackPASS.
+Handapp INCOMPLETE, Bridge/STM untouched. Both22historicalfiles hashed/preserved.
+No proven USBreset, competingwriter, power or decompressor rootcause; receiptslack
+kernelUSB/powertrace, ownershippassed only atpreflight. Firmware runtime not exercised.
+[One current-cable ROM/no-compress recovery command](M10_HAND_FINAL_ROM_RECOVERY_VI.md):
+19200 unchanged, supported ESP32ROM1KiB write instead of stub16KiB/compression;
+RAMstub only after provenROMMD5 for full780592B readback, appreset only afterSHA PASS.
+ActualMAC/by-path/chip/revision checked, oneattempt, no wholeerase/boot/partition/NVS.
+7focused native-SDK-over-fake-device testmethods PASS, including missingMD5failclosed.
+No hardware operations, firmware source edits/builds/commit/push. VM physicallyoff;
+Bridge/STM continuation blocked until actual HandidentityPASS+review. Earlier recovery
+commands/assumptions below historical where superseded; do not rerun failed sessions.
+
+**21December — Hand final deployment ABORT; Hand application INCOMPLETE, recovery pending operator approval.**
+Original `hand_final_deploy_20261221_01` preserved unchanged: correct HandMAC,
+38400 ROM/stub/write; SLIP0xFF at9%, no MD5/fullreadback PASS or appreset request.
+Only Handapp erase/write scope0x10000–0xCEFFF; Bridge/STM onlyUSBpreflight, notprogrammed.
+Do not assume Handapp bootable. No proven unique physical cause or firmware defect.
+[Hand-only19200 recovery, then Bridge/STM without reflashing Hand](M10_HAND_FINAL_RECOVERY_VI.md).
+Same780592/56f487f3… candidate; freshROM/MAC, app-only write, fullbyte/SHAreadback,
+boot/partition/NVS kept. Bootloader-only25s/1200s transfer budgets, no runtime deadline
+change. Continuation requires retained actual Hand identity before Bridge/STM IO.
+7focused host/mock tests PASS including installed SDK/API configs, actual serial
+adapter settings using fakes, failure/no-retry/provenance and assembled continuation.
+No Codex hardware, firmware edit/build/reset/readback/commit/push. Existing checkpoints,
+archives and all ABORT evidence retained. Powered remains blocked pendingVMOFF+approval.
+Earlier preparation/not-deployed descriptions below are historical where superseded.
+
+**21December — final HAND deployment preparation READY FOR REVIEW, execution NOT approved/not run.**
+[App-only combined command and numbered VM-OFF procedure](M10_HAND_FINAL_HW_RUNBOOK_VI.md).
+All3candidate sizes/SHA +retainedrollback/archive verified without rebuilding.
+New operator adapter reuses successful38400/8N1 ROM/stub +supported fullread_flash,
+MAC/by-path +uniqueSTLinkSN/MCUsiliconUID before writes; only app0x10000/0x08000000,
+boot/partition/NVS retained, no retry/auto rollback.10exact-entrypoint mock methods
+PASS, including failures, partialread, selectedrollback, RXclosure and zeroSTART gate.
+ActualUSB/ownership/device presence not accessed; only checked when operator executes.
+VMOFF helpers: plainHandRX/noUARTcommands, frozenRAM snapshot/profile2 outputoff +
+encoderstationary200ms +starts/icr_starts0, no MODE/ARM/START/K0/reset/readbackrepeat.
+RFmarker alone not physicalstationary proof; operator VMdisconnect/stillness required.
+First2clicks remain ordinarydeadman: fixed pose required; thirdreserved/NVS/modewait
+cannot fallthrough movement. Existing3f5c927a/ee76e7f8/68f9a974 unchanged. No hardware,
+firmware edit/build/flash/reset/readback, push or new deployment session. Powered
+bench only after VM-OFFreview +separateapproval. SOURCE candidate still NOTDEPLOYED.
+
 **21December — final HAND candidate IMPLEMENTED / HOST-TESTED / BUILT, NOT DEPLOYED.**
 [Implementation/build/pins](M10_HAND_FINAL_IMPLEMENTATION_VI.md), [short approval-gated hardware plan](M10_HAND_FINAL_HW_RUNBOOK_VI.md).
 Final operator decision retains Triple Click, Four Click CANCELLED.2shortclick+

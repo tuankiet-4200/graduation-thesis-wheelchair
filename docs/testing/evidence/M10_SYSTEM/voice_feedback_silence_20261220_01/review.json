@@ -1,0 +1,242 @@
+{
+  "verdict": "OPERATOR-OBSERVED POWERED FORWARD ACTUATION; POWERED CONTROL/ACTIVE SPOKEN STOP INCOMPLETE",
+  "original_raw": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_standalone_1yw99m/voice_events.jsonl",
+    "sha256": "c78651983f950d579d74b164aae36cb0115f3aea7cb0a24b7d60fb327c5473ec",
+    "bytes": 28742
+  },
+  "event_counts": {
+    "STARTUP": 1,
+    "AUDIO_STARTUP": 1,
+    "READY": 1,
+    "LIVE_STATUS": 21,
+    "TRANSCRIPT": 6,
+    "INCOMPLETE_UTTERANCE": 4,
+    "REJECTED_TRANSCRIPT": 3,
+    "PENDING_CONFIRMATION": 1,
+    "CONFIRM_RESULT": 1,
+    "UNCERTAIN": 1,
+    "TRANSPORT_END": 3,
+    "STOP": 2,
+    "DISCARDED_STALE_AUDIO": 1,
+    "HELP": 1,
+    "WORKER_DIAGNOSTICS": 1
+  },
+  "PC_checkpoint": "ed3eb76ce13439e409159f44ce7ca308776bbfbb",
+  "pending": {
+    "at_utc": "2026-12-20T07:46:17.265883+00:00",
+    "at_monotonic_s": 3064.285441849,
+    "event": "PENDING_CONFIRMATION",
+    "text": "forward.",
+    "command": {
+      "intent": "FORWARD",
+      "continuous": true
+    },
+    "prompt": "/confirm 1",
+    "timeout_s": 10
+  },
+  "ARM": {
+    "request": 1,
+    "type": "ARM",
+    "sent_token": "",
+    "active": 0,
+    "send_utc": "2026-12-20T07:46:21.662610+00:00",
+    "send_monotonic_s": 3068.682175495,
+    "receive_monotonic_s": 3068.723656944,
+    "rtt_ms": 41.48144900000261,
+    "authority": "AUTHORIZED",
+    "central_beacon_ms": 723692,
+    "reason": "OK",
+    "received_token": "cb35acecc886a3fdcb35acecc886a3fe"
+  },
+  "START": {
+    "request": 2,
+    "type": "START",
+    "sent_token": "cb35acecc886a3fdcb35acecc886a3fe",
+    "active": 0,
+    "send_utc": "2026-12-20T07:46:21.704159+00:00",
+    "send_monotonic_s": 3068.723725178,
+    "receive_monotonic_s": 3068.743875455,
+    "rtt_ms": 20.15027699962957,
+    "authority": "ACCEPTED",
+    "central_beacon_ms": 723712,
+    "reason": "OK",
+    "received_token": "cb35acecc886a3fdcb35acecc886a3fe"
+  },
+  "KEEP": [
+    {
+      "request": 3,
+      "type": "KEEP",
+      "sent_token": "cb35acecc886a3fdcb35acecc886a3fe",
+      "active": 2,
+      "send_utc": "2026-12-20T07:46:21.756518+00:00",
+      "send_monotonic_s": 3068.77608378,
+      "receive_monotonic_s": null,
+      "rtt_ms": null,
+      "authority": null,
+      "central_beacon_ms": null
+    },
+    {
+      "request": 4,
+      "type": "KEEP",
+      "sent_token": "cb35acecc886a3fdcb35acecc886a3fe",
+      "active": 2,
+      "send_utc": "2026-12-20T07:46:21.809236+00:00",
+      "send_monotonic_s": 3068.828808881,
+      "receive_monotonic_s": null,
+      "rtt_ms": null,
+      "authority": null,
+      "central_beacon_ms": null
+    },
+    {
+      "request": 5,
+      "type": "KEEP",
+      "sent_token": "cb35acecc886a3fdcb35acecc886a3fe",
+      "active": 2,
+      "send_utc": "2026-12-20T07:46:21.862366+00:00",
+      "send_monotonic_s": 3068.881932512,
+      "receive_monotonic_s": null,
+      "rtt_ms": null,
+      "authority": null,
+      "central_beacon_ms": null
+    }
+  ],
+  "last_admitted_feedback": {
+    "v": 2,
+    "kind": "B_LITE_DEVICE",
+    "bridge": "RECEIVED",
+    "session": "db5b0501168e4df8bdc254c9b64ba6ed",
+    "request": 2,
+    "source": "VOICE",
+    "status": "ACK",
+    "authority": "CONTINUING",
+    "reason": "CENTRAL_STATUS",
+    "mode": "VOICE",
+    "state": "ACTIVE",
+    "active": 2,
+    "token": "cb35acecc886a3fdcb35acecc886a3fe",
+    "epoch": "86aad0c100acef9c",
+    "elapsed": 46,
+    "report": 723737
+  },
+  "UNCERTAIN": {
+    "at_utc": "2026-12-20T07:46:21.905218+00:00",
+    "at_monotonic_s": 3068.924796225,
+    "event": "UNCERTAIN",
+    "reason": "UNCERTAIN: central feedback silence"
+  },
+  "timeline_relative_START_send_ms": [
+    {
+      "request": 1,
+      "type": "ARM",
+      "send_ms": -41.54968300008477,
+      "RTT_ms": 41.48144900000261
+    },
+    {
+      "request": 2,
+      "type": "START",
+      "send_ms": 0.0,
+      "RTT_ms": 20.15027699962957
+    },
+    {
+      "request": 3,
+      "type": "KEEP",
+      "send_ms": 52.358601999912935,
+      "RTT_ms": null
+    },
+    {
+      "request": 4,
+      "type": "KEEP",
+      "send_ms": 105.08370299976377,
+      "RTT_ms": null
+    },
+    {
+      "request": 5,
+      "type": "KEEP",
+      "send_ms": 158.20733399959863,
+      "RTT_ms": null
+    },
+    {
+      "type": "UNCERTAIN event",
+      "at_ms": 201.07104699991396
+    }
+  ],
+  "KEEP_send_intervals_ms": [
+    52.358601999912935,
+    52.72510099985084,
+    53.12363099983486
+  ],
+  "deadline": {
+    "condition": "now-health_received >=0.148s; checked before next KEEP publication",
+    "last_health_receive_timestamp_recorded": false,
+    "health_receive_bounds_PC_monotonic": [
+      3068.743875455,
+      3068.776796225
+    ],
+    "deadline_bounds_PC_monotonic": [
+      3068.891875455,
+      3068.924796225
+    ],
+    "actual_check_gap_ms_bounds": [
+      148.0,
+      180.9207700002844
+    ],
+    "point_estimate_not_inferred": true,
+    "future_feedback_request_age_max_ms_by_uncertainty": 244.62072999995144,
+    "note": "Bounds use START first ACK as conservative lower bound. UNCERTAIN event occurs after restrictive-send attempts, not exact guard/check timestamp."
+  },
+  "ASR_overlap": {
+    "last_ASR_completed": 3064.284758036,
+    "ARM_sent": 3068.682175495,
+    "UNCERTAIN": 3068.924796225,
+    "next_ASR_started": 3073.36300996,
+    "four_thread_inference_active_during_failure": false,
+    "other_host_CPU_or_network_contention_measured": false
+  },
+  "first_later_confirmed_STOP": {
+    "event": {
+      "at_utc": "2026-12-20T07:46:34.103574+00:00",
+      "at_monotonic_s": 3081.123151706,
+      "event": "STOP",
+      "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+      "confirmed": true,
+      "local_confirmed": false,
+      "offline": false,
+      "kind": "B_LITE_DEVICE",
+      "error": "",
+      "instruction": "No new movement without fresh speech/confirmation"
+    },
+    "delay_after_UNCERTAIN_s": 12.198355480999908,
+    "spoken_Stop_audio_started": 3079.005305561,
+    "classification": "Late idle spoken STOP; not active STOP or exact original motion-ending timestamp"
+  },
+  "runtime_path": "ProtocolError\u2192UDPClient._uncertain sends best-effort STOP\u2192Interactive.poll sends best-effort STOP, BLOCKED and retires\u2192CLOSE. Early STOP/CLOSE sends are not in request_trace; no delivery/early central STOP ACK claim.",
+  "limitations": [
+    "No pcap/Bridge logs/current STM32 telemetry or contemporaneous Wi-Fi power-save state",
+    "No actual central start_ms/stop_ms, generation, targets/PWM/encoder or first-stop cause",
+    "No direct timestamp/disposition of every received/filtered UDP observation; first-response trace does not log later START-id health timestamps",
+    "No demonstrated common root cause with idle HAND XSTOP timeout or earlier Bridge-source idle STOP"
+  ],
+  "source_SHA256": {
+    "tools/voice/voice_control/device_session.py": "ea4dd92766e4b0a20ae85076306ebfa2832628404f2d98186b93f0e2f795a69e",
+    "tools/voice/voice_control/udp_transport.py": "c053b69e96e495d2d049dcdb1347235e459de18a8d6d0773ac6822b699b41785",
+    "tools/voice/voice_control/interactive.py": "64391fdaeeac3563824a4707e6297319ac37e98fc62526d954ce7f6593aecafc",
+    "tools/voice/voice_control/interactive_audio.py": "aee2b4c8242b8f5443ff76d77745413cb9021422749a55a8cd211ebc712dfce7",
+    "firmware/esp32_bridge/main/app_b_lite.c": "ec1ea7d913d558b1f9cca9e9803a7c04bb6d9829da0e7f41063bef8bc9b02ef6",
+    "firmware/esp32_bridge/main/voice_b_lite.c": "34fabfa96009fdf30ac83551264ef62cbbe80cc8fa1b4e0241e5a67acc91c3f8",
+    "firmware/esp32_bridge/main/voice_udp_listener.c": "588e029bf37f6b35a263e156f770539318d8508c917ac6d4aaf684ab7625fb34",
+    "firmware/common/icr/icr_lite.c": "cecec7315d640949f0d43c393a2c82f2dab3842c208be7a4a53c412db245f2c9",
+    "firmware/stm32_controller/ICR/Src/icr_stm32.c": "f0d5b7cb700c583f8bc885f083676a831ac43cfc8a8f1e7fd4b0efc975c3aa95"
+  },
+  "source_changed": false,
+  "no_hardware_execution": true,
+  "operator_report": {
+    "both_physical_wheels_rotated": true,
+    "duration_description": "less than1s",
+    "spoken_STOP_before_interruption": false,
+    "VM_disconnected_during_debug_requested": true,
+    "pretest_VOICE_STOPPED_IDLE_ACK_RTT_ms": 69.82,
+    "pretest_ACK_raw_receipt_in_supplied_file": false
+  },
+  "next_test": "Proposal only: one unchanged-profile Forward/Stop completion attempt with existing bounded passive endpoint UDP capture; add exact PC admission/discard/guard timestamps only if approved. No idle stress/VM-OFF logical START/F-01 or repeated directions."
+}

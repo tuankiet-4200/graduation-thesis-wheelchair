@@ -1,0 +1,103 @@
+{
+  "classification": "REVISED ACCEPTANCE PROPOSAL PREPARED; DEVICE MD5 NOT RUN; APPROVAL NOT GIVEN",
+  "hardware_operations": 0,
+  "builds": 0,
+  "firmware_changes": 0,
+  "evidence": {
+    "inventories": {
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_md5_preparation_20261221_06/source05_inventory.json": {
+        "files": 23,
+        "sha256": "80408e51f699534e133bd1f1f99e11b28be1568a7b0facf4545dcfbe2fa66e8e"
+      },
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_resume_preparation_20261221_05/source04_inventory.json": {
+        "files": 19,
+        "sha256": "0740afba75238b5108f8e35e7f6cc8d9b2c43be064c80da79eedc6808470f4df"
+      },
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_readback_preparation_20261221_04/write_verified_abort_inventory.json": {
+        "files": 15,
+        "sha256": "0259b02a1e5bdd66a9261c707298225f33610ea7be474e58b31a1128a50c73fd"
+      },
+      "docs/testing/evidence/M10_HAND_FINAL/bridge_manual_preparation_20261221_03/bridge_aborts_inventory.json": {
+        "files": 29,
+        "sha256": "bb16dec3fb5c21c332087f86d094b7242405d906f50cc524be708105f117e193"
+      },
+      "docs/testing/evidence/M10_HAND_FINAL/hand_continuation_preparation_20261221_01/successful_hand_inventory.json": {
+        "files": 89,
+        "sha256": "efeed40af77f395992d7dbb9c7198f891f652797de253a81e1993c026e795a9d"
+      },
+      "docs/testing/evidence/M10_HAND_FINAL/hand_sector_preparation_20261221_01/failed_attempts_inventory.json": {
+        "files": 32,
+        "sha256": "f5aa4c136e9c76c4c206288481d014ea3e98b1fe2766d549998e787b6d6c3ee5"
+      }
+    },
+    "partial_exact_Bridge_bytes": 393216,
+    "unread_host_bytes": 423664,
+    "original_ABORThistory": "UNCHANGED",
+    "oldwrite_builtinMD5": "PASS retained"
+  },
+  "candidate": {
+    "bytes": 816880,
+    "offset": "0x10000",
+    "local_SHA256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "local_MD5": "7aa443c4158b568cdeb03ef360ccc419"
+  },
+  "method": {
+    "protocol": "SPI_FLASH_MD5 opcode0x13",
+    "request_words": [
+      "0x10000",
+      816880,
+      0,
+      0
+    ],
+    "ROM_response": "32hexASCII",
+    "stub_response": "16rawbytes",
+    "selected": "ROM-only, no stub/bulkread",
+    "baud": 19200,
+    "device_MD5": "PENDING actual operator execution",
+    "no_Bridge_write_erase": true,
+    "no_Hand_IO": true,
+    "independence": "Fresh transaction/new ROM boot versus prior write-verification; same MD5 algorithm, not an independent algorithm",
+    "acceptance": "PROPOSED writePASS+independent fullregionMD5 MATCH+393216exactretainedbytes; explicit operator approval required",
+    "full_Bridge_byte_readback_PASS": false,
+    "Bridge_SHA256_readback_PASS": false
+  },
+  "approval": {
+    "phrase": "ACCEPT MD5 METHOD AND DEPLOY STM32",
+    "saved_before_appreset_STM": true,
+    "MD5match_without_approval": "Pendingreview/exit2/noSTM/no newABORT; Enter/wronginput/EOF neverauthorize",
+    "legacy_fullreadback_admission": "Unchanged; intentionally rejects newMD5receipt until actual evidence/admission review"
+  },
+  "tests": {
+    "methods": 6,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/bridge_md5_preparation_20261221_06/mock_tests_03.log",
+    "sha256": "18bc4a0d2a94b1260d6ed4d46491830bd968f02f0d1f6f506d8fcc9dbf169ce4",
+    "cases": [
+      "actual393216/localSHA/MD5",
+      "pendingEnter/wronginput/EOF noSTM",
+      "explicitapproval thenSTM fullreadback only",
+      "wrongMAC/MD5/response stop",
+      "nativeROM+stub exact MD5packet/range/response",
+      "plan/invalidinitialinput nohardware"
+    ]
+  },
+  "reviewed_files": {
+    "tools/continue_bridge_md5.py": "2a61957db22b04b8d6036fcefba47358d0aaa6cf616d41a2458aceec068a8eb7",
+    "tools/continue_bridge_readback.py": "f08c1ca08ff012f81cf6f1cbfa05a2fe77dbea818f5627c32d10fda3f1a53f4d",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tests/hand_final/test_bridge_md5_acceptance.py": "d9cc03086abceb50cb3f1d631ce08570671ea6b0a1b881a11cb26f3e7eac9d4e",
+    "docs/testing/M10_HAND_FINAL_MD5_ACCEPTANCE_PROPOSAL_VI.md": "184529808e75041d605330551863fa8f0c00baed1e103c09d4211fd2e0a84847"
+  },
+  "SDK_sources": {
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/targets/esp32.py": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5"
+  },
+  "official_sources": [
+    "https://docs.espressif.com/projects/esptool/en/release-v4/esp32/advanced-topics/serial-protocol.html",
+    "https://docs.espressif.com/projects/esptool/en/release-v4/esp32/esptool/advanced-commands.html"
+  ],
+  "rollback_archive_unchanged": true,
+  "future_actual_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_md5_continue_20261221_06 NOT CREATED"
+}

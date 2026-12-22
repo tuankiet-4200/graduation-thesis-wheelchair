@@ -1,0 +1,232 @@
+{
+  "scope": "ONE operator-observed powered Forward/active spokenSTOP functional PASS; intermittent feedback cause remains OPEN",
+  "raw_inventory_files_verified": 20,
+  "source_pins_verified": 36,
+  "external_pins_verified": 2,
+  "raw_sha256": {
+    "pcap": "0d61276637bc443b05edde295a0867da4309985408413bd93ad51655e4612805",
+    "voice_events": "71d7e4dfa7c6ec918179d4d35307a682c143e0860ca32743744434e134ae8652"
+  },
+  "packet_meta": {
+    "byte_order": "<",
+    "timestamp_fraction_ns": 1000,
+    "version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "bytes": 33085,
+    "complete_record_bytes": 33085,
+    "pending_bytes": 0,
+    "packet_count": 106
+  },
+  "counts": {
+    "START": 1,
+    "KEEP": 38,
+    "CENTRAL_STATUS": 52,
+    "accepted_feedback": 53,
+    "cleanup_CLOSE_STALE_SESSION": 3
+  },
+  "central_status_interarrival": {
+    "count": 51,
+    "min_ms": 28.669,
+    "mean_ms": 40.11886274509804,
+    "median_ms": 40.181,
+    "p95_nearest_rank_ms": 46.263,
+    "max_ms": 54.854
+  },
+  "feedback_ingress_including_START_ACK": {
+    "count": 52,
+    "min_ms": 9.104,
+    "mean_ms": 39.522423076923076,
+    "median_ms": 39.986999999999995,
+    "p95_nearest_rank_ms": 46.263,
+    "max_ms": 54.854
+  },
+  "max_gap_pair": [
+    {
+      "index": 76,
+      "timestamp_ns": 1797757586073528000,
+      "json": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "ee661b17c8fa45dfb7ac3d910bdd718f",
+        "request": 31,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "CENTRAL_STATUS",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "cb35acecc886a3fdcb35acecc886a416",
+        "epoch": "86aad0c100acefdd",
+        "elapsed": 1605,
+        "report": 5572492
+      }
+    },
+    {
+      "index": 78,
+      "timestamp_ns": 1797757586128382000,
+      "json": {
+        "v": 2,
+        "kind": "B_LITE_DEVICE",
+        "bridge": "RECEIVED",
+        "session": "ee661b17c8fa45dfb7ac3d910bdd718f",
+        "request": 32,
+        "source": "VOICE",
+        "status": "ACK",
+        "authority": "CONTINUING",
+        "reason": "CENTRAL_STATUS",
+        "mode": "VOICE",
+        "state": "ACTIVE",
+        "active": 2,
+        "token": "cb35acecc886a3fdcb35acecc886a416",
+        "epoch": "86aad0c100acefdd",
+        "elapsed": 1645,
+        "report": 5572533
+      }
+    }
+  ],
+  "central_report_step_ms": {
+    "count": 51,
+    "min_ms": 40,
+    "mean_ms": 40.411764705882355,
+    "median_ms": 40,
+    "p95_nearest_rank_ms": 43,
+    "max_ms": 44
+  },
+  "KEEP_capture_intervals": {
+    "count": 37,
+    "min_ms": 50.272,
+    "mean_ms": 53.861486486486484,
+    "median_ms": 54.106,
+    "p95_nearest_rank_ms": 55.252,
+    "max_ms": 55.508
+  },
+  "KEEP_owner_send_intervals": {
+    "count": 37,
+    "min_ms": 50.283219999982975,
+    "mean_ms": 53.857655081087984,
+    "median_ms": 54.02974099979474,
+    "p95_nearest_rank_ms": 55.221925000296324,
+    "max_ms": 55.40292200021213
+  },
+  "PC_feedback_diagnostics": {
+    "accepted": 53,
+    "wrong_session_or_source": 0,
+    "unknown_request": 0,
+    "context_mismatch": 0,
+    "age_expired": 0,
+    "nonadvancing_report": 0,
+    "elapsed_regressed": 0,
+    "max_accepted_age_ms": 55.341477713227505,
+    "last_rejected_age_ms": null
+  },
+  "PC_last_feedback_clock": {
+    "last_check_monotonic_s": 7873.582597278,
+    "last_accepted_monotonic_s": 7873.582490889,
+    "gap_ms": 0.10638900039339205,
+    "last_report": 5572979,
+    "last_server_elapsed_ms": 2087
+  },
+  "timing": {
+    "pcap_ARM_RTT_ms": 25.574,
+    "pcap_START_RTT_ms": 30.919,
+    "pcap_STOP_RTT_ms": 28.984,
+    "PC_ARM_RTT_ms": 26.020693000646133,
+    "PC_START_RTT_ms": 31.213913000101456,
+    "PC_STOP_RTT_ms": 29.311796999536455,
+    "pcap_START_send_to_STOP_send_ms": 2095.627,
+    "pcap_START_ACK_to_STOP_send_ms": 2064.708,
+    "central_RESULT_report_difference_ms": 2119,
+    "last_ACTIVE_STATUS_ingress_to_STOP_send_ms": 9.542,
+    "speech_audio_start_after_START_ACK_ms": 123.10615600017627,
+    "speech_audio_end_to_STOP_send_ms": 1301.2478860000556,
+    "ASR_completion_to_STOP_send_ms": 2.67556600010721,
+    "speech_audio_start_to_STOP_ACK_ms": 1970.5596829999195,
+    "first_STOP_ACK_to_cleanup_STOP_send_s": 25.1248590590003
+  },
+  "speech_transcript": {
+    "at_utc": "2026-12-20T09:06:26.598810+00:00",
+    "at_monotonic_s": 7873.618376949,
+    "event": "TRANSCRIPT",
+    "text": "Stop.",
+    "asr_s": 1.155436510999607,
+    "audio_started_monotonic_s": 7871.646876039,
+    "audio_ended_monotonic_s": 7872.286876039,
+    "audio_metadata": {
+      "complete": true,
+      "end_reason": "endpoint",
+      "asr_started": 7872.429094323,
+      "asr_completed": 7873.585448359,
+      "voiced_frames": 11,
+      "noise_floor": 0.0018247237405668736,
+      "vad_threshold": 0.008,
+      "suppressed_frames": 988
+    },
+    "result_age_s": 1.3314775829994687,
+    "capture_to_owner_s": 1.9714775829997961,
+    "sequence": 2
+  },
+  "first_STOP": {
+    "at_utc": "2026-12-20T09:06:26.597915+00:00",
+    "at_monotonic_s": 7873.617491374,
+    "event": "STOP",
+    "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+    "confirmed": true,
+    "local_confirmed": false,
+    "offline": false,
+    "kind": "B_LITE_DEVICE",
+    "blocked": false,
+    "paused": false,
+    "failed": false,
+    "central_mode": "VOICE",
+    "central_state": "IDLE",
+    "error": "",
+    "instruction": "No new movement without fresh speech/confirmation"
+  },
+  "cleanup_STOP": {
+    "at_utc": "2026-12-20T09:06:51.747729+00:00",
+    "at_monotonic_s": 7898.767298133,
+    "event": "STOP",
+    "reason": "priority STOP mailbox (speech/keyboard); worker failures logged separately",
+    "confirmed": true,
+    "local_confirmed": false,
+    "offline": false,
+    "kind": "B_LITE_DEVICE",
+    "blocked": false,
+    "paused": false,
+    "failed": false,
+    "central_mode": "VOICE",
+    "central_state": "IDLE",
+    "error": "",
+    "instruction": "No new movement without fresh speech/confirmation"
+  },
+  "speech_origin": "Supported: Stop utterance captured during ACTIVE; worker parses STOP and posts priority mailbox before queuing transcript; matching send2.676ms after ASR completion; no worker failure; cleanup25s later. No independent per-key input audit exists.",
+  "stale_audio": "Queued transcript discarded by post-STOP barrier after mailbox already acted; age_expired false; not failed spoken STOP.",
+  "recorder": {
+    "actual_exit": 124,
+    "classification": {
+      "actual_exit": 124,
+      "termination": "INTENTIONAL_INTERRUPTION",
+      "capture_ok": true,
+      "reason": "Recorded operator INT and closed process before independent capture deadline"
+    },
+    "elapsed_s": 50.15376439099964,
+    "budget_s": 120,
+    "kernel_drops": 0,
+    "cleanup_trigger": "operator-authorized launcher automatic cleanup; no fabricated manual keypress"
+  },
+  "operator_observation": "Both wheels physically rotated on Forward and stopped on Stop, per user; no physical stop time/angle independently measured.",
+  "limitations": [
+    "Pcap ingress timing is not exact PC admission/physical stop timing",
+    "Central report timestamps are RESULT publication ticks, not independent motor start/stop captures",
+    "No current STM32 PWM/encoder/proof-age/off-tail SWD capture; do not fabricate one",
+    "No failed-run pcap, intermittent silence root unlocalized",
+    "No Wi-Fi interference, mode-switch cause or general reliability claim"
+  ],
+  "recommendation": "Close scoped Forward/active spokenSTOP functional result; no further repetitive campaign or timeout/firmware correction justified. Record reliability limitation; recommend proceeding with previously approved Hand software Phases2\u20135 after checkpoint, separate future build/deployment approvals. No Hand implementation in this review."
+}

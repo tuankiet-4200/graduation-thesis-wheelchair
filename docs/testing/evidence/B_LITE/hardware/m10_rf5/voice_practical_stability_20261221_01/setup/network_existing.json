@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-20T20:51:56.656255+00:00",
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "route",
+        "get",
+        "192.168.4.1"
+      ],
+      "actual_exit": 0,
+      "stdout": "[{\"dst\":\"192.168.4.1\",\"gateway\":\"192.168.1.1\",\"dev\":\"wlo1\",\"prefsrc\":\"192.168.1.73\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-g",
+        "GENERAL.CONNECTION",
+        "device",
+        "show",
+        "wlo1"
+      ],
+      "actual_exit": 0,
+      "stdout": "FPT Telecom\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "nmcli",
+        "--escape",
+        "no",
+        "-g",
+        "802-11-wireless.ssid",
+        "connection",
+        "show",
+        "id",
+        "FPT Telecom"
+      ],
+      "actual_exit": 0,
+      "stdout": "FPT Telecom\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "iw",
+        "dev",
+        "wlo1",
+        "link"
+      ],
+      "actual_exit": 0,
+      "stdout": "Connected to 20:be:b4:46:11:68 (on wlo1)\n\tSSID: FPT Telecom\n\tfreq: 5320.0\n\tRX: 15841100 bytes (39662 packets)\n\tTX: 11276667 bytes (26318 packets)\n\tsignal: -62 dBm\n\trx bitrate: 1080.6 MBit/s 80MHz HE-MCS 10 HE-NSS 2 HE-GI 0 HE-DCM 0\n\ttx bitrate: 108.0 MBit/s 80MHz HE-MCS 2 HE-NSS 1 HE-GI 0 HE-DCM 0\n\tbss flags: short-preamble short-slot-time\n\tdtim period: 1\n\tbeacon int: 100\n",
+      "stderr": ""
+    }
+  ],
+  "status": "BLOCKED",
+  "error": "RuntimeError: Connect wheelchair-b-lite while VM is disconnected"
+}

@@ -1,0 +1,42 @@
+{
+  "classification": "CONTINUATION PREPARATION READY; ACTUAL BRIDGE/STM DEPLOYMENT NOT RUN",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "tests": {
+    "methods": 5,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/hand_continuation_preparation_20261221_01/mock_tests_03.log",
+    "sha256": "a7d79d60bf207bd0a897fd14dac5c2fe300c4c35e07aad2c8269f2e05e56050f",
+    "cases": [
+      "Retained actual Hand sector receipt accepted offline",
+      "Complete fakeBridge/STM deployment; no Hand IO",
+      "Existing idle gate works with aggregated identity",
+      "Bridge failure stops beforeSTM",
+      "ABORT/count/span/producer/mockreceipt rejection before IO",
+      "Installed SDK file-only continuation plan"
+    ]
+  },
+  "reviewed_files": {
+    "tools/recover_hand_final.py": "4f6e17700c454d12aa8debc73cb4d55563cc313ff4b8e58545d86259d2ee3072",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/recover_hand_sectors.py": "3837d39434f24dff9e828fdea63df05b76d734e616ebb397042c8ec386a0f3ec",
+    "tools/recover_hand_rom.py": "8cd79149cf4fcc24c425f003793d6390ed45e1a40ff58dc3deec502c1fce0889",
+    "tests/hand_final/test_sector_continuation.py": "167f853dd5ece30392a7da1283edc2e8f937844eab71b8584b9f8bd8f72cc7c4",
+    "docs/testing/M10_HAND_FINAL_CONTINUATION_VI.md": "864acf403a024126fa80774e068bb3475d540319955f3c4781348b645bdee420"
+  },
+  "successful_hand_inventory_sha256": "efeed40af77f395992d7dbb9c7198f891f652797de253a81e1993c026e795a9d",
+  "future_session": "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_final_continue_20261221_01 (not created)",
+  "artifact_SHA256": {
+    "hand": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666",
+    "bridge": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "powered": "985030277f65557a6214b7fc8eaf59e1b1e40e58b08bb2e7e928085aa35531c1"
+  },
+  "rollback_archive": {
+    "path": "archives/m10_hand_final_20261221_01/candidate_and_rollback.tar.gz",
+    "bytes": 11285270,
+    "sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+    "unchanged": true
+  },
+  "remaining": "Actual Bridge/STM full identity PASS, then existing VM-OFF calibration/persistence/TripleClick/zeroSTART; powered approval separate"
+}

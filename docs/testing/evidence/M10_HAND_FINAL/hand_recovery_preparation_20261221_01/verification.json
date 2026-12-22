@@ -1,0 +1,79 @@
+{
+  "classification": "OFFLINE PREPARATION PASS; RECOVERY/CONTINUATION REQUIRE OPERATOR APPROVAL",
+  "hardware_operations": 0,
+  "firmware_changes": 0,
+  "builds": 0,
+  "original_failure": {
+    "ABORT_preserved": true,
+    "inventory_files": 12,
+    "stage": "APP_WRITE_ONCE",
+    "actual_exit": 1,
+    "actual_prewrite_baud": 38400,
+    "readback_started": false,
+    "requested_erase_range": [
+      "0x10000",
+      "0xCEFFF"
+    ],
+    "application_byte_range": [
+      "0x10000",
+      "0xCE92F"
+    ],
+    "last_progress": "0x25225 (9%); not a verified prefix",
+    "bridge": "USB preflight only",
+    "stm32": "USB preflight only",
+    "physical_root_cause": "NOT ESTABLISHED"
+  },
+  "recovery": {
+    "board": "hand",
+    "baud_all_phases": 19200,
+    "format": "8N1/no flowcontrol",
+    "application_bytes": 780592,
+    "application_SHA256": "56f487f3eaeb4a6e5269da16d2c342df7d044b6436c6b5736c6bf59751ba7666",
+    "bootloader_transfer_timeout_s": 25,
+    "board_budget_s": 1200,
+    "control_deadlines": "UNCHANGED",
+    "one_attempt": true,
+    "application_reset": "Only after full byte/SHA256 readback PASS"
+  },
+  "continuation": {
+    "roles": [
+      "bridge",
+      "stm32"
+    ],
+    "hand_IO": false,
+    "retained_hand": "Full new recovery receipt/readback required before IO",
+    "bridge_baud": 38400,
+    "per_board_budget_s": 600
+  },
+  "tests": {
+    "methods": 7,
+    "result": "PASS",
+    "log": "docs/testing/evidence/M10_HAND_FINAL/hand_recovery_preparation_20261221_01/mock_tests_02.log",
+    "sha256": "2dbd735fb1ab9f6c2a78196c037be561afa17bc07b1399901674829caa7a6fc5"
+  },
+  "source_files": {
+    "tools/recover_hand_final.py": "dfffaa6b5a00f176083a8a6ada8bdcecf7e8820f777f6ba611f4077a55e9767c",
+    "tools/deploy_m10_hand_final.py": "338e9b89b4e2f3b65244d76d8380cea3f3f1fc7fd4baada418ad358269f15d43",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tests/hand_final/test_recovery_preparation.py": "4f3c0e22b8e65074cbc0da2073b3e6d329f0d96134447fd1d8ea44e2135b0fd5",
+    "docs/testing/M10_HAND_FINAL_RECOVERY_VI.md": "413bb9d216564f94416e094fc5bdb26bed583bc8251cacea72d540d1755b0e7d",
+    "docs/testing/M10_HAND_FINAL_HW_RUNBOOK_VI.md": "48e0c5bde79a815eafe8a0809de4639dda3c9481cda5faf9cd786c3044867a27",
+    "docs/testing/evidence/M10_HAND_FINAL/hand_recovery_preparation_20261221_01/failed_attempt_inventory.json": "4e1ce430de403f01ca87fd9a8d57c598cf06e59b01120d681e271abd0e0470c9",
+    "docs/testing/evidence/M10_HAND_FINAL/hand_recovery_preparation_20261221_01/before_deploy_m10_hand_final.py": "a48fbe5447d148ed5b0f1cad6483a1fe4146900b6d4de53f88369002ac35c2ce"
+  },
+  "installed_esptool": {
+    "version": "4.13.0",
+    "sources": {
+      "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+      "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab",
+      "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/targets/esp32.py": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5"
+    }
+  },
+  "rollback_archive": {
+    "path": "archives/m10_hand_final_20261221_01/candidate_and_rollback.tar.gz",
+    "bytes": 11285270,
+    "sha256": "d81d4748889be9154fa2ac5b250da600a621b8a5fa1cbcfac85b0a364aade952",
+    "unchanged": true
+  },
+  "current_deployment": "ORIGINAL HAND APPLICATION INCOMPLETE; Bridge/STM untouched by failed attempt; new sessions not executed"
+}
