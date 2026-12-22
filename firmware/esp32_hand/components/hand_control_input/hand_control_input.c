@@ -7,6 +7,7 @@ hc_snapshot_t hc_capture(const hand_gesture_t *g, bool have, uint32_t at)
 {
     hc_snapshot_t s={.state=HG_INVALID,.acquired_ms=at,.have_sample=have};
     if (g) {
+        s.reference_valid=g->initialized && g->calibrated;
         s.state=g->state; s.stale_ms=g->config.stale_ms;
         s.ready=have && g->initialized && g->calibrated && !g->need_neutral &&
             g->config.mapping_verified && g->state>=HG_NEUTRAL && g->state<=HG_RIGHT;

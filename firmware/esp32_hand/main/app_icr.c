@@ -80,6 +80,9 @@ void app_main(void)
     hm_hand_t mode_control={0};
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
     uint32_t cal_generation=0,cal_started=0;uint8_t cal_action=HC_CAL_NONE;
+    uint64_t cal_epoch=0,cal_bridge=0;
+    uint32_t cal_last_low=0;
+    bool cal_hold=false,cal_last_high=true,cal_cancelled=false,cal_denied=false,cal_candidate_started=false;
 #endif
 #endif
     for(;;){
@@ -92,6 +95,14 @@ void app_main(void)
                 if(p.type==HR_MODE_RESULT){
                     if(hm_hand_result(&mode_control,&p,id)){
                         icr_hand_init(&hand,id); /* ACK is never movement credit. */
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+                        /* Only actual MODE success proves the central stationary
+                         * gate + revocation. QUERY/refusal/cache is not this grant.
+                         * PC Voice must be closed before this operator workflow. */
+                        cal_epoch=p.flags==HM_CONFIRMED && p.command==ICR_VOICE?p.session:0;
+                        cal_bridge=cal_epoch?p.bridge:0;
+                        cal_action=HC_CAL_CANCEL;
+#endif
                         ESP_LOGI("hand_mode","RESULT gesture=%lu attempt=%lu outcome=%u known=%u actual=%u epoch=%016llx",
                             (unsigned long)p.seq,(unsigned long)p.intent,p.flags,mode_control.known?1u:0u,
                             p.command,(unsigned long long)p.session);
@@ -106,6 +117,7 @@ void app_main(void)
                     (void)tc_init(&clicks,&click_config);
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
                     cal_action=HC_CAL_CANCEL;
+                    cal_epoch=cal_bridge=0;
 #endif
                     mode_control.assembling=mode_control.waiting=mode_control.known=false;
                     mode_control.uncertain=mode_control.serial!=0; /* Reconcile only prior mode work; ordinary boot recovery is unchanged. */
@@ -131,9 +143,47 @@ void app_main(void)
          * released-Neutral proof needed by the separate F-01/K0 path. */
         bool control_hold=control_busy || (mode_control.uncertain && (!high || !valid || command));
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
+        if(cal_hold && high && !clicks.clicks && !clicks.pending_release && !clicks.manual_reserved &&
+           (uint32_t)(now-cal_last_low)>clicks.config.gap_max_ms)cal_hold=false;
+        bool raw_physical=link && available && s.have_sample && s.raw_valid &&
+            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS;
+        bool cal_voice=cal_epoch && cal_bridge==rf.challenge.bridge &&
+            cal_epoch==rf.challenge.session && cal_epoch==hand.context.session &&
+            mode_control.known && !mode_control.uncertain && !control_busy &&
+            mode_control.actual_mode==ICR_VOICE && hand.context.state==HR_OUTPUT_OFF;
+        bool cal_admitted=raw_physical && !hand.moved && hand.context.state==HR_OUTPUT_OFF &&
+            (!s.reference_valid || cal_voice);
+        /* Reserve BEFORE the first raw LOW can qualify an ordinary press.
+         * First-ever calibration is safe because no calibrated direction exists.
+         * Replacement uses the epoch-bound stationary VOICE selection above. */
+        if(cal_admitted && !high && !cal_last_high && !cal_hold) {
+            /* A LOW already held when admission arrives is never a fresh edge. */
+            cal_admitted=false;
+        }
+        if(cal_admitted && !high && cal_last_high && !cal_hold){
+            cal_hold=true;cal_cancelled=false;cal_denied=false;cal_candidate_started=false;
+            ESP_LOGI("manual_cal","ADMITTED %s; HAND reserved from first edge; VM must be disconnected, PC Voice closed",
+                     s.reference_valid?"REPLACE_VOICE":"FIRST_REFERENCE");
+        }
+        if(cal_hold && !high)cal_last_low=now;
+        /* Reserving input must not swallow a real release STOP. */
+        if(cal_hold && high && !cal_last_high)hand.stop_pending=true;
+        bool cal_stored=cal_candidate_started && s.calibration_generation==cal_generation && s.calibration_result==2;
+        if(cal_hold && cal_candidate_started && s.calibration_generation==cal_generation && s.calibration_result==3){
+            cal_cancelled=true;cal_action=HC_CAL_CANCEL; /* Never resume a failed candidate while held. */
+        }
+        if(cal_hold && !cal_admitted && !cal_cancelled){
+            cal_cancelled=true;cal_action=HC_CAL_CANCEL;
+            if(!cal_stored)ESP_LOGW("manual_cal","REJECT %s; current reference retained; release required",
+                !link?"RF_NOT_FRESH":!available?"MAILBOX_MISSING":!s.have_sample?"IMU_SAMPLE_MISSING":
+                !s.raw_valid?"RAW_IMU_INVALID":(uint32_t)(now-s.acquired_ms)>ICR_SAMPLE_MS?"IMU_SAMPLE_STALE":
+                hand.context.state!=HR_OUTPUT_OFF?"CENTRAL_OUTPUT_NOT_OFF":
+                !cal_voice && s.reference_valid?"VOICE_EPOCH_OR_MODE_PROOF_LOST":"HAND_ALREADY_MOVED");
+        }
+        cal_last_high=high;
         /* Two completed short clicks reserve press3 BEFORE deadman processing.
          * A normal press without that prefix has no additional movement delay. */
-        control_hold=control_hold || clicks.clicks>=2 || clicks.manual_reserved;
+        control_hold=control_hold || cal_hold || clicks.clicks>=2 || clicks.manual_reserved;
 #endif
         uint8_t hand_db_before=(uint8_t)hand.button.state;bool active_before=hand.active;
         (void)hand_db_before;(void)active_before; /* Host SDK shims may discard log arguments. */
@@ -149,18 +199,29 @@ void app_main(void)
         (void)hand_db_after;(void)active_after;(void)click_db_before;
         bool neutral=link && valid && !s.transitioning && !command;
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
-        bool physical=link && available && s.have_sample && s.raw_valid &&
-            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS && !hand.moved;
-        bool cal_safe=physical && hand.context.state==HR_OUTPUT_OFF;
+        bool physical=raw_physical && !hand.moved;
+        bool cal_safe=cal_hold && cal_admitted && !cal_cancelled;
         /* Reserve the third press even on an old/non-idle Bridge. It must not
          * fall through to ordinary motion just because calibration is denied. */
-        bool mode_gesture=tc_manual_step(&clicks,high,neutral,physical,now);
-        if(clicks.manual_prepare){
-            if(cal_generation!=UINT32_MAX){++cal_generation;cal_started=now;cal_action=HC_CAL_PREPARE;}
-            else cal_action=HC_CAL_CANCEL;
+        bool mode_gesture;
+        if(cal_hold || cal_admitted)
+            mode_gesture=tc_manual_step(&clicks,high,neutral,cal_admitted && (!cal_hold || !cal_cancelled),now);
+        else mode_gesture=tc_manual_step(&clicks,high,neutral,physical,now);
+        if(!cal_hold && !cal_denied && clicks.clicks==2 && clicks.button.state==MB_HELD &&
+           (uint32_t)(now-clicks.press_low)>clicks.config.press_max_ms){
+            cal_denied=true;
+            ESP_LOGW("manual_cal","REJECT REPLACEMENT_REQUIRES_CONFIRMED_STATIONARY_VOICE; old reference retained");
         }
-        if(clicks.manual_commit){cal_action=HC_CAL_FINISH;icr_hand_input(&hand,high,false,false,0,now,now);}
+        if(high && !clicks.clicks && !clicks.pending_release && !clicks.cooldown)cal_denied=false;
+        if(clicks.manual_prepare){
+            if(!cal_safe)cal_action=HC_CAL_CANCEL;
+            else if(cal_generation!=UINT32_MAX){++cal_generation;cal_started=now;cal_action=HC_CAL_PREPARE;cal_candidate_started=true;}
+            else {cal_action=HC_CAL_CANCEL;cal_cancelled=true;
+                ESP_LOGW("manual_cal","REJECT GENERATION_EXHAUSTED; reference retained");}
+        }
+        if(clicks.manual_commit){cal_action=cal_safe?HC_CAL_FINISH:HC_CAL_CANCEL;icr_hand_input(&hand,high,false,false,0,now,now);}
         if(clicks.manual_cancel || !physical)cal_action=HC_CAL_CANCEL;
+        if(mode_gesture){cal_action=HC_CAL_CANCEL;cal_cancelled=true;}
         mpu6050_calibration_control(cal_generation,cal_action,cal_safe,cal_started,now);
 #else
         bool mode_gesture=tc_step(&clicks,high,neutral,now);
@@ -183,7 +244,11 @@ void app_main(void)
             (!control_busy && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
             if(hand.stop_pending || (sensor && hr_hand_sample(&rf,s.acquired_ms,now))){
                 icr_packet_t p;hr_packet_t report;uint8_t raw[HR_BYTES];publish_at=now;
-                if(icr_hand_take(&hand,now,s.acquired_ms,valid,&p)){
+                bool publish_valid=valid;
+#ifdef CONFIG_HAND_MANUAL_CALIBRATION
+                publish_valid=publish_valid && !cal_hold; /* No fabricated released/Neutral proof during calibration reservation. */
+#endif
+                if(icr_hand_take(&hand,now,s.acquired_ms,publish_valid,&p)){
                     p.hand=id;
                     if(hr_hand_report(&rf,&p,s.acquired_ms,ms(),sensor,&report) && hr_encode(&report,raw))
                         (void)rl_send_latest(raw,sizeof raw,ms());

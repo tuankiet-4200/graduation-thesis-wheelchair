@@ -20,6 +20,8 @@ int gpio_get_level(int);
 static void info_log(const char *,const char *,...) __attribute__((format(printf,2,3)));
 #undef ESP_LOGI
 #define ESP_LOGI(...) info_log(__VA_ARGS__)
+#undef ESP_LOGW
+#define ESP_LOGW(...) info_log(__VA_ARGS__)
 #include "../../firmware/esp32_hand/main/app_icr.c"
 #include "hand_mode_bridge.h"
 static hmb_t coordinator;static vbl_t vm;
@@ -38,6 +40,8 @@ static hc_icr_diag_t diagnostic;
 static hr_bridge_t gateway;
 static hr_packet_t last_challenge;
 static icr_runtime_t central;
+static bool is(const char *s);
+static bool recal_case(void){return !strncmp(which,"recal_",6);}
 volatile rl_status_t g_rf_link_status;
 #define C(x) do{++checks;if(!(x)){fprintf(stderr,"FAIL Hand RF %s t=%u line%d %s\n",which,tick,__LINE__,#x);assert(x);}}while(0)
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
@@ -62,6 +66,11 @@ static bool high(void)
      * At458 it is only a9ms candidate, not a completed short press.
      * Remaining synthetic presses complete a903ms eligible baseline. */
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    if(recal_case())return !((tick>=100 && tick<250)||(tick>=400 && tick<550)||(tick>=700 && tick<850)||
+        (tick>=2000 && tick<2150)||(tick>=2300 && tick<2450)||
+        (tick>=2600 && tick<(is("recal_short3")?2750u:is("recal_rearm")?6100u:5700u))||
+        (is("recal_retry_failed") && ((tick>=7000 && tick<7150)||(tick>=7300 && tick<7450)||(tick>=7600 && tick<10700)))||
+        (is("recal_rearm") && tick>=7100 && tick<7500));
     if(!strncmp(which,"manual_",7))return !((tick>=100 && tick<250)||(tick>=400 && tick<550)||(tick>=700 && tick<3800));
 #endif
     if(eligibility_case())return !((tick>=100 && tick<286)||(tick>=449 && tick<636)||(tick>=816 && tick<983));
@@ -76,7 +85,17 @@ static bool high(void)
     if(tick>=1942 && tick<2150)return false;
     return true;
 }
-static uint8_t gesture(void){return !eligibility_case() && tick>=1942 && tick<2150?1u:0u;}
+static uint8_t gesture(void)
+{
+    if(recal_case()){
+        if(is("recal_short3"))return 0;
+        if(is("recal_rearm") && tick>=6100)return tick>=7145 && tick<7500?1u:0u;
+        return tick>=(is("recal_transition")?2045u:1600u)?1u:0u;
+    }
+    if(is("manual_recal_outside"))return tick>=60?1u:0u;
+    if(is("manual_recal_prefix_motion"))return tick>=145?1u:0u;
+    return !eligibility_case() && tick>=1942 && tick<2150?1u:0u;
+}
 bool rl_idle(void){return true;}
 int64_t esp_timer_get_time(void){return (int64_t)tick*1000;}
 void bootloader_random_enable(void){}
@@ -95,7 +114,15 @@ bool mpu6050_control_read(hc_snapshot_t *s)
     *s=(hc_snapshot_t){.state=(hg_state_t)(HG_NEUTRAL+gesture()),.ready=true,.have_sample=true,.acquired_ms=tick-1};
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
     s->raw_valid=true;
+    s->reference_valid=strncmp(which,"manual_",7)!=0 || !strncmp(which,"manual_recal_",13);
     if(is("manual_noref")){s->ready=false;s->state=HG_INVALID;}
+    if(is("recal_raw") && tick==3200)s->raw_valid=false;
+    if(is("recal_stale") && tick==3200)s->acquired_ms=tick-ICR_SAMPLE_MS-1u;
+    if(recal_case()){
+        s->calibration_generation=observed_cal_generation;
+        if(cal_commits)s->calibration_result=2;
+        if((is("recal_candidate_failed") || is("recal_retry_failed")) && tick>=3200 && observed_cal_generation==1)s->calibration_result=3;
+    }
 #endif
     if(inject("_ready"))s->ready=false;
     if(inject("_sample"))s->have_sample=false;
@@ -118,9 +145,13 @@ void rl_poll(uint32_t now){(void)now;}
 bool rl_healthy(void){return !inject("_radio");}
 bool rl_event(rl_event_t *e,uint32_t now)
 {
+    if(is("recal_rf") && tick>=3100 && tick<3400)return false;
     if(eligibility_case() && !rl_healthy())return false;
     if(!emitted && coordinator.ready && !is("lost_ack")){
         emitted=true;coordinator.ready=false;*e=(rl_event_t){.at_ms=now,.length=HR_BYTES};
+        if(is("recal_query_only"))coordinator.reply.flags=HM_STATUS;
+        if(is("recal_refused"))coordinator.reply.flags=HM_REFUSED;
+        if(is("recal_ack_epoch"))--coordinator.reply.session;
         C(hr_encode(&coordinator.reply,e->raw));return true;
     }
     if(emitted || (tick!=1 && tick%40u && !(eligibility_case() && strstr(which,"_rf") && tick==338)))return false;
@@ -128,10 +159,13 @@ bool rl_event(rl_event_t *e,uint32_t now)
     emitted=true;if(is("challenge_loss") && tick>=180 && tick<800)return false;
     icr_packet_t s=icr_status(&central,now);hr_packet_t c;
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
-    s.state=is("manual_old_bridge")?ICR_IDLE:(is("manual_running")||(is("manual_active_late")&&tick>=1800))?ICR_RUNNING:HR_OUTPUT_OFF;
+    if(recal_case() || !strncmp(which,"manual_recal_",13))
+        s.state=s.state==ICR_RUNNING?ICR_RUNNING:HR_OUTPUT_OFF; /* Real deployed Bridge projection. */
+    else s.state=is("manual_old_bridge")?ICR_IDLE:(is("manual_running")||(is("manual_active_late")&&tick>=1800))?ICR_RUNNING:HR_OUTPUT_OFF;
 #endif
     if(eligibility_case()){s.state=ICR_IDLE;s.intent=0;} /* Actual Bridge binding projection. */
     if(is("fault_query_recovery")){s.state=ICR_IDLE;s.intent=0;}
+    if(is("recal_running") && tick>=3200)s.state=ICR_RUNNING;
     C(hr_bridge_challenge(&gateway,&s,now,&c));
     if(is("duplicate") && tick>=180 && tick<800)c=last_challenge;
     else if(is("reorder") && tick%80u==0 && tick>40){c=last_challenge;}
@@ -141,6 +175,8 @@ bool rl_event(rl_event_t *e,uint32_t now)
 bool rl_send_latest(const uint8_t *raw,size_t n,uint32_t now)
 {
     ++packets;hr_packet_t p;C(hr_decode(raw,n,&p)==1);
+    if(recal_case() && tick>=2000 && (!is("recal_rearm") || tick<6800) && p.type==HR_REPORT)
+        C(!(p.flags&ICR_ENABLE) && !p.command); /* Entire admitted prefix, not just press3. */
     if(p.type==HR_STOP && expect_release_stop){expect_release_stop=false;++verified_release_stops;}
     if((is("loss") || is("lost_stop")) && tick>=180 && tick<800)return false;
     if(is("pressure") && ((tick>=150 && tick<175) || (tick>=700 && tick<725)))return false;
@@ -172,7 +208,12 @@ void vTaskDelay(unsigned n)
         if(result.type){hmb_result(&coordinator,&vm,&result,tick);vbl_result(&vm,&result);}
     }
     icr_packet_t status=icr_status(&central,tick);vbl_status(&vm,&status,tick);hmb_tick(&coordinator,&vm,tick);
-    icr_tick(&central,tick);C(!central.starts && !central.authorized);
+    icr_tick(&central,tick);
+    if(!is("manual_recal_prefix_motion") && !(is("recal_rearm") && tick>=7145))C(!central.starts && !central.authorized);
+    if(recal_case() && tick>=2000 && (!is("recal_rearm") || tick<6800))C(!hand.active && !hand.command);
+    if(is("recal_epoch") && tick==3200)icr_mode(&central,ICR_HAND);
+    if(is("recal_bridge") && tick==3200){hr_bridge_init(&gateway,21);hr_bridge_context(&gateway,central.session);}
+    if(is("recal_rearm") && tick==5800)icr_mode(&central,ICR_HAND); /* Held through epoch/mode change cannot restart. */
     if(is("fault_query_recovery") && tick==800){
         icr_packet_t mode={.type=ICR_MODE,.source=ICR_BRIDGE,.bridge=20,.session=central.session,.beacon=tick,.seq=1,.command=ICR_HAND};
         icr_packet_t result=icr_recovery_mode_hand(&central,&mode,true,tick);C(result.flags==ICR_R_MODE && central.fault==ICR_MOTION);
@@ -181,12 +222,15 @@ void vTaskDelay(unsigned n)
         C(central.source_released);C(icr_recover(&central,true,true,tick));C(!central.authorized);
     }
     if(tick==1100 && strncmp(which,"manual_",7) && !is("fault_query_recovery") && !is("natural") && !eligibility_case())C(central.selected==ICR_VOICE && mode_requests==1);
-    if(tick==2190 && strncmp(which,"manual_",7) && !eligibility_case())C(central.selected==(is("lost_ack")||is("natural")?ICR_VOICE:ICR_HAND));
-    ++tick;emitted=false;if(tick>=(!strncmp(which,"manual_",7)?4200u:eligibility_case()?1200u:2200u))longjmp(done,1);
+    if(tick==2190 && strncmp(which,"manual_",7) && !recal_case() && !eligibility_case())C(central.selected==(is("lost_ack")||is("natural")?ICR_VOICE:ICR_HAND));
+    ++tick;emitted=false;if(tick>=(recal_case()?(is("recal_retry_failed")?11500u:is("recal_rearm")?8200u:6500u):!strncmp(which,"manual_",7)?4200u:eligibility_case()?1200u:2200u))longjmp(done,1);
 }
 void mock_log(const char *tag,const char *fmt,...){(void)tag;(void)fmt;C(false);}
 static void info_log(const char *tag,const char *fmt,...)
 {
+    if(!strcmp(tag,"manual_cal") && recal_case()){
+        va_list ap;va_start(ap,fmt);printf("t=%u ",tick);vprintf(fmt,ap);putchar('\n');va_end(ap);return;
+    }
     if(strcmp(tag,"hand_mode"))return;
     if(!strncmp(fmt,"REQUEST ",8)){++request_logs;C(complete_logs==request_logs && release_logs==3*request_logs);return;}
     if(strncmp(fmt,"CLICK ",6))return;
@@ -223,7 +267,29 @@ int main(int argc,char **argv)
     if(is("fault_query_recovery")){icr_mode(&central,ICR_VOICE);icr_fault(&central,ICR_MOTION);}
     if(setjmp(done)==0)app_main();
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    if(recal_case()){
+        bool good=is("recal_outside") || is("recal_transition") || is("recal_rearm") || is("recal_retry_failed");
+        printf("RESULT %s preview=%u commit=%u START=%u MODE=%u\n",which,cal_previews,cal_commits,central.starts,mode_requests);
+        C(cal_previews==((is("recal_query_only")||is("recal_refused")||is("recal_ack_epoch"))?0u:is("recal_retry_failed")?2u:1u) && cal_commits==(good?1u:0u));
+        C(mode_requests==(is("recal_short3")?2u:1u));
+        C(central.starts==(is("recal_rearm")?1u:0u) && !central.authorized);
+        if(is("recal_rearm"))C(verified_release_stops>=1);
+        printf("PASS actual Hand %s preview=%u commit=%u START=%u; admitted prefix has no ENABLE/authority\n",which,cal_previews,cal_commits,central.starts);return 0;
+    }
     if(!strncmp(which,"manual_",7)){
+        if(is("manual_recal_outside")){
+            C(!cal_previews && !cal_commits && !central.starts && !mode_requests);
+            puts("PASS replacement denied in HAND; existing reference not treated as missing");return 0;
+        }
+        if(is("manual_recal_prefix_motion")){
+            /* Outside approved replacement workflow: ordinary HAND remains
+             * responsive. A press/tilt is movement, not admitted calibration. */
+            C(central.starts>0 && directions>0 && !cal_previews && !cal_commits);
+            C(!central.authorized && !mode_requests && !control_requests);
+            C(verified_release_stops>=1); /* Ordinary first-HIGH STOP still wins. */
+            printf("PASS ordinary HAND responsiveness START=%u/release STOP; replacement denied outside VOICE workflow\n",central.starts);
+            return 0;
+        }
         C(cal_previews==((is("manual_old_bridge")||is("manual_running"))?0u:1u) && cal_commits==((is("manual_old_bridge")||is("manual_running")||is("manual_active_late"))?0u:1u) && !control_requests && !mode_requests && !directions && !central.starts);
         printf("PASS actual Hand manual prefix %s no movement; previews=%u commits=%u mode_requests=0\n",which,cal_previews,cal_commits);return 0;
     }

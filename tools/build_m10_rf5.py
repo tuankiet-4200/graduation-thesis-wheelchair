@@ -10,11 +10,19 @@ ap.add_argument('--hand-demo-ms',type=int,choices=range(4000,30001,1000),default
 ap.add_argument('--hand-interactive-v2',action='store_true',default=True,help='Explicit paired Hand/STM32 natural transition candidate; Bridge image retained')
 ap.add_argument("--voice-path-diag",action="store_true",help="Approved diagnostic STM32/Bridge only; record dirty source snapshot")
 ap.add_argument("--hand-final",action="store_true",help="Approved manual Neutral/NVS + HAND continuous candidate; Hand or STM32 only")
+ap.add_argument('--hand-recalibration',action='store_true',help='Hand-only reviewed dirty-source snapshot; no commit required')
 a=ap.parse_args()
 if a.hand_final:assert a.stage in ("hand","powered","bridge"), "Affected boards only"
 if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
 # The synchronized RF5 candidate requires V2 on BOTH ESPs and STM32.
-if a.voice_path_diag:
+if a.hand_recalibration:
+ assert a.stage=='hand' and a.hand_final and not a.voice_path_diag, 'Recalibration builds Hand only with retained final config'
+ review=R/'docs/testing/evidence/M10_HAND_FINAL/recalibration_correction_20261222_01/receipt.json'
+ approved=json.loads(review.read_text())['source_SHA256']
+ firmware={n:h for n,h in approved.items() if n.startswith('firmware/')}
+ assert len(firmware)==6 and all(n.startswith('firmware/esp32_hand/') and sha(R/n)==h for n,h in firmware.items()), 'Reviewed firmware snapshot changed'
+ assert set(subprocess.check_output(['git','diff','HEAD','--name-only','--','firmware'],cwd=R,text=True).splitlines())==set(firmware), 'Unexpected firmware delta'
+elif a.voice_path_diag:
  assert a.stage in ['powered','bridge'], 'No Hand build in diagnostic task'
 else:
  assert not subprocess.check_output(['git','diff','HEAD','--','firmware'],cwd=R), 'Firmware differs from checkpoint'
@@ -33,6 +41,8 @@ if status.exists():
  hist=D/('checkpoint_'+str(len(list(D.glob('checkpoint_*.json')))).zfill(2)+'.json');shutil.copyfile(status,hist)
 v['status']='IN PROGRESS';v.pop('error',None)
 v['resources_before']=resources();assert v['resources_before']['MemAvailable']>=1500*1024**2,'Wait for RAM; no OS/swap changes'
+if a.hand_recalibration:
+ v['reviewed_dirty_source_snapshot']=True;v['review_receipt']=str(review.relative_to(R));v['review_receipt_sha256']=sha(review)
 assert v['resources_before']['disk_free']>=3*1024**3,'Insufficient disk; do not delete evidence'
 # Wrappers force even nested tool invocations to one worker, without touching OS tools.
 B=O/'serial_bin';B.mkdir(exist_ok=True)

@@ -19,6 +19,8 @@ def message(e):
     if kind=='READY':return ('LOCAL MOCK — NO UDP / NO MOTOR\n' if e.get('offline') else 'B_LITE_DEVICE — actual central acceptance required\n')+'VOICE READY — Listening\nSay Forward / Go back / Left / Right / Stop.'
     if kind=='PENDING_CONFIRMATION':return f'Heard: {e["text"]!r}\nCommand: {e["command"]["intent"]}\n{e["prompt"]} or /cancel —10s, no automatic confirmation.'
     if kind=='CONFIRM_RESULT':
+        if e.get('unconfirmed_operation')=='ARM':
+            return 'BLOCKED — ARM not confirmed; no START sent. CUT VM; review before a new session.'
         if e.get('offline'):return 'CONFIRMED LOCAL ONLY — no UDP / no motor. Listening.'
         r=e.get('response') or {}
         if e.get('mode_wait'):

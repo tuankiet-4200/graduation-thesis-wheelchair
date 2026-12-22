@@ -11,6 +11,7 @@ typedef struct {
     bool ready, have_sample;
     bool transitioning; /* Calibrated AMBIGUOUS only; no movement eligibility. */
     bool raw_valid; /* Physical validity, independent of old Neutral. */
+    bool reference_valid; /* Restored/calibrated reference, even when not ready/Neutral. */
     uint32_t calibration_generation;
     uint8_t calibration_result;
 } hc_snapshot_t;

@@ -43,13 +43,25 @@ bool hm_raw_valid(const hg_sample_t *s)
 void hm_cal_begin(hm_cal_t *c,hg_config_t config,uint32_t now)
 {
     *c=(hm_cal_t){.started=now,.active=true};
-    if(!hg_init(&c->candidate,config)||!hg_begin_calibration(&c->candidate,now)){c->failed=true;c->active=false;}
+    if(!hg_init(&c->candidate,config)||!hg_begin_calibration(&c->candidate,now)){c->failed=true;c->active=false;c->reason=HM_CAL_CLASSIFIER;}
+}
+static void fail(hm_cal_t *c,hm_cal_reason_t reason){c->failed=true;c->reason=reason;}
+const char *hm_cal_reason_name(hm_cal_reason_t r)
+{
+    switch(r){case HM_CAL_OK:return "OK";case HM_CAL_RAW:return "RAW_IMU";
+    case HM_CAL_TIMEOUT:return "DEADLINE";case HM_CAL_STALE:return "STALE_SAMPLE";
+    case HM_CAL_SAMPLE_ORDER:return "SAMPLE_ORDER";case HM_CAL_GYRO:return "GYRO";
+    case HM_CAL_EXCURSION:return "GYRO_EXCURSION";case HM_CAL_SPREAD:return "ACCEL_SPREAD";
+    case HM_CAL_RMS:return "ACCEL_RMS";case HM_CAL_CLASSIFIER:return "CLASSIFIER";
+    case HM_CAL_INCOMPLETE:return "INCOMPLETE_HOLD_OR_WINDOW";}return "UNKNOWN";
 }
 void hm_cal_sample(hm_cal_t *c,const hg_sample_t *s,uint32_t at,uint32_t now)
 {
     if(!c||!c->active||c->failed)return;
-    if((uint32_t)(now-c->started)>=4000u||!hm_raw_valid(s)||(uint32_t)(now-at)>=c->candidate.config.stale_ms||
-       (c->count && (!((uint32_t)(at-c->last_sample)>0 && (uint32_t)(at-c->last_sample)<c->candidate.config.stale_ms)))){c->failed=true;return;}
+    if((uint32_t)(now-c->started)>=4000u){fail(c,HM_CAL_TIMEOUT);return;}
+    if(!hm_raw_valid(s)){fail(c,HM_CAL_RAW);return;}
+    if((uint32_t)(now-at)>=c->candidate.config.stale_ms){fail(c,HM_CAL_STALE);return;}
+    if(c->count && (!((uint32_t)(at-c->last_sample)>0 && (uint32_t)(at-c->last_sample)<c->candidate.config.stale_ms))){fail(c,HM_CAL_SAMPLE_ORDER);return;}
     uint32_t dt=c->count?at-c->last_sample:0;
     float norm=0,gyro=0,spread=0,mean2=0,excursion=0;
     for(unsigned i=0;i<3;++i){norm+=s->accel_g[i]*s->accel_g[i];gyro+=s->gyro_dps[i]*s->gyro_dps[i];}
@@ -65,17 +77,19 @@ void hm_cal_sample(hm_cal_t *c,const hg_sample_t *s,uint32_t at,uint32_t now)
         float span=c->high[i]-c->low[i];spread+=span*span;c->sum[i]+=u;
         float mean=c->sum[i]/(float)c->count;mean2+=mean*mean;}
     hg_config_t *cfg=&c->candidate.config;
-    if(sqrtf(excursion)>cfg->cal_gyro_excursion_deg||sqrtf(gyro)>cfg->cal_mean_gyro_dps||sqrtf(spread)*57.2957795f>cfg->cal_spread_deg||
-       sqrtf(fmaxf(0,1-mean2))*57.2957795f>cfg->cal_rms_deg){c->failed=true;return;}
+    if(sqrtf(excursion)>cfg->cal_gyro_excursion_deg){fail(c,HM_CAL_EXCURSION);return;}
+    if(sqrtf(gyro)>cfg->cal_mean_gyro_dps){fail(c,HM_CAL_GYRO);return;}
+    if(sqrtf(spread)*57.2957795f>cfg->cal_spread_deg){fail(c,HM_CAL_SPREAD);return;}
+    if(sqrtf(fmaxf(0,1-mean2))*57.2957795f>cfg->cal_rms_deg){fail(c,HM_CAL_RMS);return;}
     (void)hg_update(&c->candidate,s,at,now);
-    if(c->candidate.cal_restarts || (!c->candidate.calibrating && !c->candidate.calibrated))c->failed=true;
+    if(c->candidate.cal_restarts || (!c->candidate.calibrating && !c->candidate.calibrated))fail(c,HM_CAL_CLASSIFIER);
 }
 bool hm_cal_finish(hm_cal_t *c,uint32_t now,float *p,float *r)
 {
     bool ok=c&&c->active&&!c->failed&&c->candidate.calibrated&&c->count>=50&&
         (uint32_t)(now-c->started)>=3000u && (uint32_t)(now-c->started)<4000u &&
         (uint32_t)(now-c->last_sample)<c->candidate.config.stale_ms;
-    if(c)c->active=false;
+    if(c){c->active=false;if(!ok && c->reason==HM_CAL_OK)c->reason=HM_CAL_INCOMPLETE;}
     if(!ok||!p||!r)return false;
     *p=c->candidate.reference_pitch_deg;*r=c->candidate.reference_roll_deg;return true;
 }

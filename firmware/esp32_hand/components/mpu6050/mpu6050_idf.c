@@ -93,7 +93,8 @@ static void manual_sample(const hg_sample_t *sample,uint32_t acquired,uint32_t n
               (uint32_t)(now-c.at)<=ICR_SAMPLE_MS && raw_good;
     if(!safe || c.action==HC_CAL_CANCEL || c.action==HC_CAL_NONE){
         if(manual_candidate.active){manual_candidate.active=false;cal_result=3;
-            ESP_LOGW("manual_cal","CANCELLED; reference retained, fresh rearm required");}
+            ESP_LOGW("manual_cal","CANCELLED %s; reference retained, fresh rearm required",
+                !safe?"PROOF_OR_SAMPLE_NOT_FRESH":"RELEASE_OR_GESTURE_CANCELLED");}
         return;
     }
     if(c.generation==cal_done)return;
@@ -107,15 +108,18 @@ static void manual_sample(const hg_sample_t *sample,uint32_t acquired,uint32_t n
     hm_cal_sample(&manual_candidate,sample,acquired,now);
     if(manual_candidate.failed){
         manual_candidate.active=false;cal_done=c.generation;cal_result=3;
-        ESP_LOGW("manual_cal","FAILED invalid/unstable IMU; reference retained");return;
+        ESP_LOGW("manual_cal","FAILED %s; reference retained",hm_cal_reason_name(manual_candidate.reason));return;
     }
     if(c.action==HC_CAL_FINISH){
         float p,r;cal_done=c.generation;
         bool ok=hm_cal_finish(&manual_candidate,now,&p,&r);
-        if(ok)ok=reference_save(p,r);
+        bool stored=ok && reference_save(p,r);
+        const char *reason=ok?"NVS_WRITE_OR_VERIFY":hm_cal_reason_name(manual_candidate.reason);
+        ok=stored;
         if(ok){(void)hm_ref_apply(&gesture,p,r);cal_result=2;}
         else {hg_invalidate(&gesture,HG_CAL_REQUIRED);cal_result=3;}
-        ESP_LOGI("manual_cal","%s; release, Neutral, fresh press required",ok?"SUCCESS STORED":"FAILED; previous reference retained");
+        if(ok)ESP_LOGI("manual_cal","SUCCESS STORED refP=%.1f refR=%.1f; release, NEW Neutral, fresh press required",(double)p,(double)r);
+        else ESP_LOGW("manual_cal","FAILED %s; previous reference retained; release/Neutral/new press required",reason);
     }
 }
 #endif

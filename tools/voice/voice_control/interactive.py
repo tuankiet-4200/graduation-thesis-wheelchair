@@ -381,8 +381,17 @@ class Interactive:
                 self.retire('HAND-mode ARM refusal; no START sent, no authority acquired')
                 self.report(dict(event='MODE_WAIT', instruction='Switch stationary to VOICE; new speech and manual confirmation, no /resume needed'))
                 return
+            # Diagnostic phase only. An ARM timeout can leave unknown authority,
+            # but cannot be reported as a transmitted START. Restrictive handling
+            # below is identical; this never makes the failure MODE_WAIT/safe.
+            trace=[] if self.client is None else self.client.request_trace
+            arm_unconfirmed=(self.client is not None and not self.client.trace_dropped and
+                any(t.get('type')=='ARM' and 'receive_monotonic_s' in t and
+                    t['receive_monotonic_s'] is None for t in trace) and
+                not any(t.get('type')=='START' for t in trace))
             self.report(dict(event='CONFIRM_RESULT', offline=self.offline,state=self.session.state, error=self.session.error,
-                response=None if self.client is None else self.client.last_response))
+                response=None if self.client is None else self.client.last_response,
+                unconfirmed_operation='ARM' if arm_unconfirmed else None))
             if self.offline:
                 self.session.cancel();self.signals.voice_since.value=self.clock()
             elif self.client is None or not self.client.active:
@@ -392,7 +401,7 @@ class Interactive:
                     self.client.best_effort_stop()
                 self.blocked = True
                 self.mode_wait = False
-                self.retire('START not confirmed; no replay')
+                self.retire('ARM not confirmed; START not sent; no replay' if arm_unconfirmed else 'START not confirmed; no replay')
             elif self.keyboard_stop_only:
                 self.signals.enabled.clear()
                 self.report(dict(event='KEYBOARD_STOP_ONLY_ACTIVE', instruction='/stop; no spoken STOP while active in fallback'))

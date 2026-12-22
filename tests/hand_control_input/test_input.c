@@ -174,13 +174,13 @@ static void classifier_to_report(void)
         hand_gesture_t g; hg_config_t c=hg_default_config();
         c.mapping_verified=true; c.forward_axis=1; c.forward_sign=-1; c.left_sign=-1;
         c.enter_deg=12; c.neutral_deg=6;
-        C(hg_init(&g,c)); C(hg_begin_calibration(&g,0));
+        C(hg_init(&g,c)); C(!hc_capture(&g,true,0).reference_valid); C(hg_begin_calibration(&g,0));
         uint32_t now=0;
         for (unsigned k=0;k<70;++k,now+=20u) {
             hg_sample_t x=pose(0,70); (void)hg_update(&g,&x,now,now);
         }
         C(g.state==HG_NEUTRAL && g.calibrated && !g.need_neutral);
-        hc_snapshot_t s=hc_capture(&g,true,now-20u); C(s.ready && s.state==HG_NEUTRAL);
+        hc_snapshot_t s=hc_capture(&g,true,now-20u); C(s.ready && s.reference_valid && s.state==HG_NEUTRAL);
         for (unsigned k=1;k<=30;++k,now+=20u) {
             float fraction=(float)k/30.0f;
             hg_sample_t x=pose(p[direction]*fraction,70+r[direction]*fraction);
@@ -194,7 +194,7 @@ static void classifier_to_report(void)
         fixture_t f=armed(s.acquired_ms-61u);
         hc_step(&f.i,&f.h,&s,(hc_operator_t){.enable=true},s.acquired_ms);
         report(&f,s.acquired_ms,commands[direction],PROTO_ENABLE_HELD);
-        hg_invalidate(&g,HG_IO); s=hc_capture(&g,false,0); C(!s.ready);
+        hg_invalidate(&g,HG_IO); s=hc_capture(&g,false,0); C(!s.ready && s.reference_valid);
         hc_step(&f.i,&f.h,&s,(hc_operator_t){.enable=true},now);
         C(take(&f,now).type==PROTO_STOP_REQUEST);
         g.need_neutral=false; g.calibrated=true; g.config.mapping_verified=false;

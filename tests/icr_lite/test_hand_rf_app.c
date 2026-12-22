@@ -47,7 +47,8 @@ int gpio_get_level(int pin){C(pin==27);return high();}
 void mpu6050_bringup_start(void){}
 bool mpu6050_control_read(hc_snapshot_t *s)
 {
-    *s=(hc_snapshot_t){.state=(hg_state_t)(HG_NEUTRAL+gesture()),.ready=true,.have_sample=true,.acquired_ms=tick-1};
+    *s=(hc_snapshot_t){.state=(hg_state_t)(HG_NEUTRAL+gesture()),.ready=true,.have_sample=true,
+        .reference_valid=true,.raw_valid=true,.acquired_ms=tick-1};
     if(is("sample_before") && tick>=180 && tick<800)s->acquired_ms=tick-60;
     if(is("transition") && tick>=300 && tick<350){s->ready=false;s->state=HG_AMBIGUOUS;s->transitioning=true;}
     return true;

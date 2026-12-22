@@ -112,8 +112,28 @@ class Tests(unittest.TestCase):
     def test_START_timeout_after_wait_is_genuine_BLOCKED_never_mode_wait(self):
         self.mismatch();self.backend.mode='VOICE';self.backend.start_timeout=True
         self.speech();self.confirm();self.assertEqual(self.kinds().count('START'),1)
+        end=next(e for e in reversed(self.reports) if e['event']=='TRANSPORT_END')
+        self.assertEqual(end['reason'],'START not confirmed; no replay')
+        result=next(e for e in reversed(self.reports) if e['event']=='CONFIRM_RESULT')
+        self.assertIsNone(result.get('unconfirmed_operation'))
         self.assertTrue(self.app.blocked);self.assertFalse(self.app.mode_wait)
         self.speech();self.confirm();self.assertEqual(self.kinds().count('START'),1)
+    def test_ARM_timeout_is_labeled_before_START_and_remains_BLOCKED(self):
+        p=R/'docs/testing/evidence/B_LITE/hardware/m10_rf5/voice_normal_PNLyMW/voice_events.jsonl'
+        retained=next(e for e in map(json.loads,p.read_text().splitlines())
+                      if e['event']=='TRANSPORT_END' and e['state']=='UNCERTAIN')
+        self.assertEqual([t['type'] for t in retained['request_trace']],['ARM'])
+        self.assertIsNone(retained['request_trace'][0]['receive_monotonic_s'])
+        self.backend.mode='VOICE';self.backend.arm_timeout=True
+        self.speech();self.confirm()
+        self.assertTrue(self.app.blocked);self.assertFalse(self.app.mode_wait)
+        self.assertNotIn('START',self.kinds());self.assertIn('STOP',self.kinds())
+        result=next(e for e in reversed(self.reports) if e['event']=='CONFIRM_RESULT')
+        end=next(e for e in reversed(self.reports) if e['event']=='TRANSPORT_END')
+        self.assertEqual(result['unconfirmed_operation'],'ARM')
+        self.assertIn('ARM not confirmed; no START sent',message(result))
+        self.assertEqual(end['reason'],'ARM not confirmed; START not sent; no replay')
+        self.speech();self.confirm();self.assertEqual(self.kinds().count('ARM'),1)
     def test_STOP_or_bad_health_with_HAND_rejection_not_a_recoverable_mode_wait(self):
         for fail in ('STOP','worker','timeout','token'):
             with self.subTest(fail=fail):
@@ -138,6 +158,23 @@ class Tests(unittest.TestCase):
         self.app.stop('explicit operator stop');self.assertTrue(self.app.blocked)
         self.backend.mode='VOICE';self.clock.advance(1);self.app.poll();self.speech();self.confirm()
         self.assertTrue(self.app.blocked);self.assertEqual(self.kinds().count('START'),1)
+    def test_post_HAND_final_retained_feedback_gaps_still_trip_unchanged_guard(self):
+        for name in ('voice_normal_9V9oMf','voice_normal_KhQm4F'):
+            with self.subTest(name=name):
+                self.setUp();self.backend.mode='VOICE';self.speech();self.confirm()
+                p=R/'docs/testing/evidence/B_LITE/hardware/m10_rf5'/name/'voice_events.jsonl'
+                e=next(v for v in map(json.loads,p.read_text().splitlines())
+                       if v['event']=='TRANSPORT_END' and 'central feedback silence' in v['reason'])
+                clock=e['feedback_clock'];device=self.app.client.device
+                self.clock.now=clock['last_check_monotonic_s']
+                device.last_now=self.clock();device.health_received=clock['last_accepted_monotonic_s']
+                device.arm_received=device.arm_sent=self.clock()
+                self.backend.sockets[-1].recv=lambda n:(_ for _ in ()).throw(BlockingIOError())
+                self.app.poll()
+                self.assertTrue(self.app.blocked);self.assertFalse(self.app.mode_wait)
+                self.assertTrue(any(v.get('event')=='UNCERTAIN' and 'central feedback silence' in v['reason'] for v in self.reports))
+                starts=self.kinds().count('START');self.speech();self.confirm()
+                self.assertEqual(self.kinds().count('START'),starts)
     def test_explicit_STOP_in_mode_wait_is_allowed_but_no_background_STOP(self):
         self.mismatch();self.app.stop('explicit operator STOP')
         self.assertEqual(self.kinds(),['ARM','STOP','CLOSE']);self.assertTrue(self.app.mode_wait)
