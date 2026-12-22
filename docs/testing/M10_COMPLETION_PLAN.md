@@ -1,3 +1,34 @@
+**22 December — M11 PC automatic voice + offline Android SOFTWARE-VERIFIED/BUILT, NOT DEPLOYED.**
+M11 source checkpoint: `4278ef70`; paired deployment and phone validation remain pending.
+Baseline checkpoints: `1fedeb6d` source and `65c4f691` documentation/evidence;
+verified18139-file archive and75 historical payloads preserved. Latest Neutral4.3/−1.9
+is operator-reported; historical raw calibration and all ABORTs retain original labels.
+[Implementation, commands and short validation](M11_ANDROID_AUTO_VOICE_VI.md),
+[exact candidate/rollback manifest](evidence/M11/software_20261222_01/candidate_manifest.json).
+Normal PC mic now starts PAUSED, explicit `/listen`, fresh final utterance auto-dispatches
+through unchanged ARM/START/KEEP/STOP. No per-command `/confirm`/manual-auto UI.
+Offline arm64/API26+ Kotlin Wheelchair Control APK bundles pinned tiny.en/whisper.cpp,
+actual central query/mode UI, independent UDP/audio/inference, fixed red STOP and
+foreground-only listening. Query is non-actuating; actual mode ACK, stationary/off,
+source qualification and single Voice ownership remain. Mode/epoch boundaries discard
+old audio; genuine UNCERTAIN/fault remains restrictive. No automatic restart.
+Bridge818288/72e4c6b7… and STM39788/61bf144c… require paired operator deployment approval;
+Hand783168/3e8efccb… and its NVS/calibration/TripleClick unchanged. STM obstacle0,
+continuous HAND and all existing motor/STOP/authority/freshness deadlines retained.
+216 PC tests,11 Android owner tests,28 new native control executions with sanitizer,
+existing Voice/Hand/output regressions,3 deployment mock tests PASS. Linux JNI retained
+Forward/cache/cancellation smoke PASS; Android phone/AudioRecord/performance/network
+and new firmware are NOT hardware-tested. Target builds complete; warning dispositions
+retained in test_results.json. APK signature/bundled model/ARM ABI verified.
+Manual-confirmation removal is an explicit original-assignment deviation pending
+supervisor acceptance, limited to riderless prototype. Intermittent ACTIVE feedback
+silence, startup/network reliability and prior incomplete fault scopes remain open;
+YMRL6R and older successes do not prove those defects resolved. No new hardware
+execution, reset/flash/readback, powered test, obstacle work or push by Codex.
+Next: review paired deployment, then short VM-OFF actual status/mode/STOP and separate
+approved raised-wheel speech-auto/STOP/lifecycle check. No START with VM disconnected.
+Obstacle integration follows necessary M11 hardware validation, not this software build.
+
 **22 December — HAND/VOICE scoped baseline checkpoint approved; M11 Android/auto-VOICE work begins afterward.**
 [Honest hardware scope and operator addendum](M10_HAND_VOICE_BASELINE_FOR_M11_VI.md).
 Hand783168/3e8efccb… full readback accepted in session03. Recalibration/NVS and actual

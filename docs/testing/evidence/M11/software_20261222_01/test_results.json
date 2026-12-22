@@ -1,0 +1,122 @@
+{
+  "classification": "HOST/SOFTWARE ONLY; no hardware access",
+  "pc_unittest": {
+    "expected": 216,
+    "log": "pc_final.log"
+  },
+  "android": {
+    "tests": 11,
+    "errors": 0,
+    "failures": 0,
+    "log": "android_host_tests.xml"
+  },
+  "deployment_mock": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "log": "deployment_mocks.log"
+  },
+  "native": {
+    "m11_executions": 28,
+    "normal_and_sanitized": true,
+    "profiles": [
+      0,
+      1
+    ],
+    "log": "native_regression.log",
+    "pass_lines": [
+      "PASS M11 control read profile0 checks11125",
+      "PASS M11 control mode profile0 checks11717",
+      "PASS M11 control busy profile0 checks4469",
+      "PASS M11 control active profile0 checks5488",
+      "PASS M11 control timeout profile0 checks5422",
+      "PASS M11 control preempt profile0 checks4466",
+      "PASS M11 control schema profile0 checks4014",
+      "PASS M11 control read profile1 checks11125",
+      "PASS M11 control mode profile1 checks11717",
+      "PASS M11 control busy profile1 checks4469",
+      "PASS M11 control active profile1 checks5498",
+      "PASS M11 control timeout profile1 checks5422",
+      "PASS M11 control preempt profile1 checks4466",
+      "PASS M11 control schema profile1 checks4014",
+      "PASS M11 control read profile0 checks11125",
+      "PASS M11 control mode profile0 checks11717",
+      "PASS M11 control busy profile0 checks4469",
+      "PASS M11 control active profile0 checks5488",
+      "PASS M11 control timeout profile0 checks5422",
+      "PASS M11 control preempt profile0 checks4466",
+      "PASS M11 control schema profile0 checks4014",
+      "PASS M11 control read profile1 checks11125",
+      "PASS M11 control mode profile1 checks11717",
+      "PASS M11 control busy profile1 checks4469",
+      "PASS M11 control active profile1 checks5498",
+      "PASS M11 control timeout profile1 checks5422",
+      "PASS M11 control preempt profile1 checks4466",
+      "PASS M11 control schema profile1 checks4014",
+      "PASS B-Lite core: 13 cases/5328 checks; host fixtures only",
+      "PASS B-Lite core: 13 cases/5328 checks; host fixtures only",
+      "PASS Voice session native profile=0 arm: 11273 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 run: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 results: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 wrap: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 loss: 6865 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 uart: 5674 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 replay: 5980 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 future: 5440 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 arm: 11273 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 run: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 results: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 wrap: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 loss: 6907 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 uart: 5692 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 replay: 5986 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 future: 5446 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 arm: 11273 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 run: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 results: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 wrap: 12150 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 loss: 6865 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 uart: 5674 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 replay: 5980 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=0 future: 5440 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 arm: 11273 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 run: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 results: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 wrap: 12248 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 loss: 6907 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 uart: 5692 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 replay: 5986 checks; production UART/Bridge, fake IO",
+      "PASS Voice session native profile=1 future: 5446 checks; production UART/Bridge, fake IO",
+      "PASS M9.2 actual UART/output gate profile=0: 24838 checks; peripherals fake",
+      "PASS M9.2 actual UART/output gate profile=1: 24730 checks; peripherals fake",
+      "PASS HAND V2 actual core: 11 cases/3571 checks, wire unchanged, no500ms Neutral wait",
+      "PASS actual classifier/HAND V2 four successive held gestures: 296 checks;20ms samples/120ms dwell unchanged"
+    ]
+  },
+  "jni": {
+    "backend": "Linux x86_64 cached model",
+    "recognized": "forward.",
+    "elapsed_s": 1.150750513,
+    "stale_silent_short_and_inflight_cancel": "PASS",
+    "phone_ASR": "NOT TESTED"
+  },
+  "apk": {
+    "signature_v2": "PASS",
+    "bundled_model_sha256": "PASS",
+    "native_arch": "AArch64 verified by readelf",
+    "hardware": "NOT INSTALLED/NOT TESTED"
+  },
+  "warnings": [
+    "ESP-IDF retained BT Kconfig visible-if warning; no Bridge C compiler errors/warnings",
+    "Whisper cross-CMake feature probe lacks target in its standalone invocation and warns unknown ARM CPU on host; actual NDK compiler command and ELF are AArch64/armv8-a baseline; no upstream source patched",
+    "Initial STM32 preparation was blocked by resource preflight before any compilation; sequential build afterward PASS",
+    "First generic PC test invocation lacked PYTHONPATH/loopback permissions; final correctly configured execution PASS",
+    "Legacy manual-UI tests were revised for explicit-listening automatic normal app; historical results preserved in Git and logs"
+  ],
+  "triple_click": {
+    "normal": "64 groups/664 checks PASS",
+    "sanitizer": "64 groups/664 checks PASS",
+    "hardware": "NOT RUN",
+    "log": "triple_click_final.log"
+  }
+}
