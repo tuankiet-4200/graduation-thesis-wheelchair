@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
+#include "speech_output.h"
 
 static std::atomic<jlong> generation{0};
 static std::mutex model_mutex;
@@ -25,6 +26,10 @@ static bool aborted(void * data) {
 }
 static jstring fail(JNIEnv * env, const char * message) {
     env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), message);
+    return nullptr;
+}
+static jstring reject_speech(JNIEnv * env, const char * message) {
+    env->ThrowNew(env->FindClass("org/thesis/voice/NativeWhisper$UnrecognizedSpeechException"), message);
     return nullptr;
 }
 extern "C" JNIEXPORT void JNICALL
@@ -57,6 +62,10 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
         // Complete input is <=2 seconds: 256 encoder tokens span5.12s, not the
         // default1500 tokens/30s. No input truncation and no deadline extension.
         params.audio_ctx = 256;
+        // Short complete English commands only. Cap repetitive decoder output,
+        // but NEVER authorize from a truncated prefix: require a natural EOT below.
+        params.single_segment = true;
+        params.max_tokens = speech_output::max_tokens;
         params.greedy.best_of = 1;
         params.temperature = 0.0f;
         params.temperature_inc = 0.0f; // one deterministic decode, no fallback sampling
@@ -72,21 +81,32 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
         const auto infer_start=Clock::now();
         const int code=whisper_full(context.get(), params, pcm.data(), count);
         const auto * timing=whisper_get_timings(context.get());
+        const int segments=whisper_full_n_segments(context.get());
+        int output_tokens=0;
+        bool complete=false;
+        for(int i=0;i<segments;++i){
+            const int n=whisper_full_n_tokens(context.get(),i);output_tokens+=n;
+            if(i==segments-1 && n>0)complete=whisper_full_get_token_id(context.get(),i,n-1)==whisper_token_eot(context.get());
+        }
         std::ostringstream metric;
         metric << "{\"samples\":" << count << ",\"threads\":" << params.n_threads
-               << ",\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":" << code
+               << ",\"audio_ctx\":256,\"strategy\":\"greedy1\",\"max_tokens\":" << params.max_tokens
+               << ",\"single_segment\":true,\"segments\":" << segments << ",\"output_tokens\":" << output_tokens
+               << ",\"natural_eot\":" << (complete?"true":"false") << ",\"code\":" << code
                << ",\"wall_ms\":" << std::chrono::duration<double,std::milli>(Clock::now()-infer_start).count()
                << ",\"encode_ms\":" << timing->encode_ms << ",\"decode_ms\":" << timing->decode_ms
                << ",\"prompt_ms\":" << timing->prompt_ms << ",\"batch_ms\":" << timing->batchd_ms
                << ",\"cancelled\":" << (generation.load()!=token?"true":"false") << "}";
         save_metrics(metric.str());
         if (code != 0 || aborted(&request)) return fail(env, "inference failed, cancelled or timed out");
+        if(!speech_output::complete(segments,output_tokens,complete))
+            return reject_speech(env,"Incomplete/repetitive speech; no complete command");
         std::string text;
         for (int i = 0; i < whisper_full_n_segments(context.get()); ++i) {
             text += whisper_full_get_segment_text(context.get(), i);
-            if (text.size() > 160) return fail(env, "oversized transcript");
+            if (text.size() > 160) return reject_speech(env, "oversized transcript");
         }
-        if (text.empty()) return fail(env, "empty transcript");
+        if (text.empty()) return reject_speech(env, "empty transcript");
         return env->NewStringUTF(text.c_str());
     } catch (const std::exception & exc) { return fail(env, exc.what()); }
 }

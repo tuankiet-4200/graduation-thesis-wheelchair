@@ -143,7 +143,7 @@ class MainActivity : Activity() {
         }catch(ex:Exception){socket?.close();socket=null;network=null;ui.post{result.text="Connection failed: ${ex.message}"}}
     }
     private fun render(){val c=controller?:return
-        val conn=c.connected;val m=c.mode;val st=c.centralState;val app=c.state;val hand=if(m=="HAND")if(c.handReleased)" · Hand released proof OK" else " · release deadman / Neutral proof missing" else "";val t=c.transcript;val on=audioOn.get()
+        val conn=c.connected;val m=c.mode;val st=c.centralState;val app=c.state;val hand=if(m=="HAND")if(c.handReleased)" · Hand released proof OK" else " · release deadman proof missing (Neutral only for movement)" else "";val t=c.transcript;val on=audioOn.get()
         ui.post{connection.text=if(conn)"Connected · actual central feedback" else "Connecting / STALE · wheelchair-b-lite, no Internet needed";status.text="Mode $m · $st\n$app$hand";listen.text=if(on)"Stop Listening" else "Start Listening";recover.visibility=if(c.localAudioError)View.VISIBLE else View.GONE;if(t.isNotEmpty())transcript.text=t}
     }
     override fun onStart(){super.onStart();foreground=true;cm.registerNetworkCallback(NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(),callback)}
@@ -261,6 +261,13 @@ class MainActivity : Activity() {
                             val finished=clock
                             record("ASR_END","sequence=$seq; elapsed_ms=${finished-inferAt}; result_age_ms=${finished-ended}; native=${NativeWhisper.metrics()}")
                             actor.execute{if(generation.get()==g&&audioOn.get())controller?.recognition(text,seq,started,ended,true,clock)}
+                        }catch(ex:NativeWhisper.UnrecognizedSpeechException){
+                            val finished=clock
+                            record("ASR_REJECTED","sequence=$seq; elapsed_ms=${finished-inferAt}; result_age_ms=${finished-ended}; reason=${ex.message}; native=${NativeWhisper.metrics()}")
+                            if(generation.get()==g&&audioOn.get())actor.execute{if(generation.get()==g&&audioOn.get()){
+                                if(clock-ended>=2000){stopAudio();controller?.localAudioFailure(clock,"Stale rejected ASR job; original2s freshness guard")}
+                                else controller?.unrecognizedSpeech(clock,seq,ex.message?:"Unusable speech")
+                            }}
                         }catch(ex:Exception){
                             record("ASR_END","sequence=$seq; elapsed_ms=${clock-inferAt}; error=${ex.message}; native=${NativeWhisper.metrics()}")
                             if(generation.get()==g&&audioOn.get())actor.execute{if(generation.get()==g){stopAudio();controller?.localAudioFailure(clock,"ASR failed/timed out: ${ex.message}")}}

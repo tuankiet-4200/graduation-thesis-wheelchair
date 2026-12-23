@@ -57,4 +57,19 @@ public class DeviceControllerTest {
     @Test public void rejectedForeignOwnerDoesNotProduceSTART()throws Exception{
         c.startListening(10);c.recognition("Forward",1,20,50,true,60);c.receive(reply("REJECTED","VOICE",0,0).put("status","REJECT").put("reason","BUSY").toString(),70);assertEquals(0,count("START"));assertEquals("BLOCKED",c.state);
     }
+    @Test public void modeAtAnyOrientationNeedsOnlyActualReleasedProofBothDirections()throws Exception{
+        // Protocol has no pose/Neutral field: central witness is released-only.
+        for(String from:Arrays.asList("HAND","VOICE")){
+            setup();ready(from,600);int before=count("MODE_REQUEST");
+            c.mode(from.equals("HAND")?"VOICE":"HAND",610);
+            assertEquals(before+1,count("MODE_REQUEST"));assertEquals(0,count("ARM"));assertEquals(0,count("START"));
+        }
+    }
+    @Test public void heldProofBlocksModeBothDirectionsWithoutSTOPOrSTART()throws Exception{
+        for(String from:Arrays.asList("HAND","VOICE")){
+            setup();c.tick(600);c.receive(control(last(),from).put("hand_released",false).toString(),601);
+            c.mode(from.equals("HAND")?"VOICE":"HAND",610);
+            assertEquals(0,count("MODE_REQUEST"));assertEquals(0,count("START"));assertEquals(0,count("STOP"));
+        }
+    }
 }

@@ -1,6 +1,10 @@
 package org.thesis.voice;
 
 public final class NativeWhisper {
+    /** A completed decode that is not one complete usable utterance, not a worker/transport failure. */
+    public static final class UnrecognizedSpeechException extends RuntimeException {
+        public UnrecognizedSpeechException(String reason) { super(reason); }
+    }
     static { System.loadLibrary("voice_whisper"); }
     public static void ensureLoaded() { }
     public static native void prepare(String modelPath);

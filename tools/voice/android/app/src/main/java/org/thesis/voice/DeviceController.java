@@ -61,6 +61,19 @@ public final class DeviceController {
         else if(pending==0){clear();state="ASR_ERROR";}
         event("ASR_ERROR",reason+"; listening OFF, no replay; explicit recovery after fresh central off proof");
     }
+    /** Reject one completed but unusable utterance; never converts a prefix to movement.
+     * Owned motion still gets STOP. Ambiguous authorization/transport remains protected.
+     * Healthy idle listening needs no worker recovery because no worker failed. */
+    public void unrecognizedSpeech(long now,long sequence,String reason){
+        if(sequence<=lastSequence)return;lastSequence=sequence;
+        boundary(now);transcript=command="";
+        if(safetyBlocked||fault||!listening){event("SPEECH_REJECTED",reason+"; protected/paused state retained");return;}
+        if(pending!=0&&!operation.equals("STOP")){
+            failure(now,"Unusable speech with outstanding "+operation+"; authority ambiguous");return;
+        }
+        if(active!=0||!token.isEmpty())stop(now,"unrecognized speech: "+reason);
+        event("SPEECH_REJECTED",reason+"; discarded, NEW complete speech only; no replay");
+    }
     /** Explicit UI request only; caller invalidates generation and drains old jobs first. */
     public boolean recoverLocalAudio(long now,boolean workersDrained){
         if(!localAudioError||safetyBlocked||fault||!workersDrained||listening||active!=0||pending!=0||!token.isEmpty()||
@@ -84,8 +97,8 @@ public final class DeviceController {
             event("REJECT","Mode: fresh stationary/output-off and no authority required");return;
         }
         if(target.equals(mode)){state=localAudioError?"ASR_ERROR":"IDLE";event("MODE_VERIFIED",mode+" already selected by central");return;}
-        if(mode.equals("HAND")&&!handReleased){
-            event("REJECT","Mode: release deadman, return Hand to calibrated Neutral; actual fresh released-Hand proof missing");return;
+        if(!handReleased){
+            event("REJECT","Mode: release deadman; actual fresh released-Hand proof missing (Neutral is only required for HAND movement)");return;
         }
         try{JSONObject j=base("MODE_REQUEST",true).put("mode",target);send(j);ctlPending=ctlRequest;ctlOperation="MODE_REQUEST";ctlDeadline=now+150;ctlSentAt=now;state="MODE_PENDING";}
         catch(Exception ex){unavailable(now,ex.toString());}
