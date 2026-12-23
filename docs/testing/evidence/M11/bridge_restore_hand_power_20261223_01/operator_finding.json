@@ -1,0 +1,24 @@
+{
+  "classification": "OPERATOR-REPRODUCED HAND POWER/SOFTAP AVAILABILITY DEPENDENCY; internal driver mechanism unproven",
+  "operator_observation": [
+    "Hand unpowered:wheelchair-b-lite not visible",
+    "Hand powered:SSID returns",
+    "Reproduces with Hand independently powered, not only laptop USB",
+    "Observed with M10 and M11"
+  ],
+  "count": "Operator did not provide timed repetition count; do not invent",
+  "preceding_admissions": "Historical Hand power state was not consistently captured; do not rewrite all old outcomes as a unique proven cause",
+  "source_review": {
+    "channel": 6,
+    "Hand_mode": "STA only; no CONFIG_B_LITE_VOICE in accepted build config",
+    "Bridge_mode": "APSTA",
+    "Bridge_powersave": "WIFI_PS_NONE",
+    "peer_channel": "fixed6 on both; RX validates channel6; no Hand-driven channel-following code",
+    "TX": "Bridge publishes genuine STATUS challenges every40ms when central proof/guards permit, including when Hand absent; latest-policy SDK send, callback failure counts; no local freshness fabrication",
+    "AP_gate": "No application esp_wifi_stop/deinit/mode-off on missing Hand; proof expiry/STOP affects authority and UDP availability, not an explicit SoftAP shutdown",
+    "hypothesis": "Shared ESP-NOW/SoftAP radio and Wi-Fi task/driver queues/retries/airtime; not established by firmware counter capture",
+    "hardware_defect": "NOT ESTABLISHED; no NVS erase, RF hardware replacement or repeat diagnostics justified"
+  },
+  "decision": "Retain runtime unchanged. Require Hand continuously powered before Bridge/network readiness and throughout PC/Android operation. Treat standalone voice without Hand as unsupported operational limitation for now.",
+  "hardware_by_Codex": false
+}

@@ -1,3 +1,18 @@
+**23December — assembled prototype/PWM candidate scope.**
+Operator đã chạy HAND trên mô hình assembled/ground; configurationB dùng pin2S trực
+VM motor qua fuse3A/cutoff, logicdebugUSBBridge→STM32, LM2596OUT+ rời logicrail.
+ĐoDCBridge5V=4.70V,3V3=EN=3.21V; không phải waveform hoặc đo tạiVM/TB từngmotor.
+Motor hiện tạiN20 **12V**; không dùng số liệu winding6V cũ để suy ra dòngstall.
+[Review PWM30/40/50% và driverlimits](../testing/M11_PWM_CANDIDATE_REVIEW_VI.md).
+Default/deployed20% giữ nguyên; candidate tăng trầnPI chứ không épduty, startupA20%
+không đổi. Datasheet TB6612 operating1.0A ởVM≥4.5V, absolute1.2A/channel/peak3.2A single
+10ms không phải budget chạy liên tục. Motor/PCB current/thermal thực tế chưa có;
+người vận hành yêu cầu candidate50%, chưa phải powered50% acceptance. Khôngstall
+intentional, khôngnớiMonitor/fault hoặc suyfuse3A làcurrentlimiter. VM rời lúcdebug/
+install/flash; currentthermal/readiness và phê duyệt riêng trước powered mức mới.
+Handphải luôn cónguồn choavailabilitySoftAP; chưa có RFhardwaredefect được chứng minh.
+Các record bên dưới giữ phạm vi lịch sử, không ghi đè bằng outcome mới.
+
 **19December — cập nhật operator: hai motor hiện tại định mức12V.**
 Li-ion2S7.4V2000mAh, LM2596 đang chỉnh5V, fuse3A được xác nhận. B rewiring từng bước
 được yêu cầu; bước1 mới hướng dẫn tách buck OUT+ khỏi motor cutoff khi mọi nguồn

@@ -1,0 +1,31 @@
+{
+  "classification": "OPERATOR DEPLOYMENT PREPARED; SOFTWARE/MOCK PASS ONLY",
+  "approved_scope": "One M10 Bridge application B; no Hand/STM32 access or automatic M11 restore",
+  "command": "cd /home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01 && /home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python -B -u tools/deploy_m11_softap_ab.py deploy",
+  "manifest_sha256": "d5f0f09487ac739a5a6e5d2d8604bd9c945a65ea696a2693ab1279a499ad8f4a",
+  "host_tests": {
+    "exact_launcher_tests": 6,
+    "retained_connector_tests": 4,
+    "all_pass": true,
+    "exercised": [
+      "Bridge-only image816880 at0x10000; write+fullreadback then appreset",
+      "wrongMAC before stub/write",
+      "write error and truncated/corrupt readback no reset/retry/restore",
+      "missingUSB before ROM",
+      "existing session rejected before IO",
+      "EOF before physical attestation no session/devices",
+      "115200 chipmagic/MAC then38400/MAC",
+      "wrongchip/MAC/connection error blocked before write",
+      "Hand/STM32 preflight forbidden"
+    ]
+  },
+  "actual_deployment_session": "docs/testing/evidence/B_LITE/hardware/m11/softap_ab_m10_deploy_20261223_01",
+  "actual_session_not_yet_created": true,
+  "hardware_executed_by_Codex": false,
+  "firmware_builds": 0,
+  "file_pins": {
+    "tools/deploy_m11_softap_ab.py": "8f03cac87df0dfa6b94363220dfeca5c23727810b65fee560b4bbfd78c0c1cbf",
+    "tests/m11/test_softap_ab_deploy.py": "d06907f99fd439acae68efc2bec3dcb05f7c85672779f968b3d723333eb2a6f2",
+    "tests/m11/test_bridge_rom.py": "ebddd2f6c2206e9938cedeaa2863324c64804b9c7967911eaed547a52bb7a2b3"
+  }
+}

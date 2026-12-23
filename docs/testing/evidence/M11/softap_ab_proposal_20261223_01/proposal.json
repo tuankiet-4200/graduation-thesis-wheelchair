@@ -1,0 +1,101 @@
+{
+  "status": "PROPOSAL_ONLY; operator approval required before any flash/reset",
+  "classification": "One bounded application A/B, not a three-board rollback",
+  "A": {
+    "label": "Current accepted M11 Bridge; SoftAP absence already observed",
+    "path": "docs/testing/evidence/M11/build_20261222_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 818288,
+    "sha256": "72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+    "offset": "0x10000",
+    "image_last_address": "0xd7c6f",
+    "sector_erase_begin": "0x10000",
+    "sector_erase_end_exclusive": "0xd8000"
+  },
+  "B": {
+    "label": "Retained M10 HAND-final Bridge; practical VOICE YMRL6R baseline",
+    "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 816880,
+    "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "offset": "0x10000",
+    "image_last_address": "0xd76ef",
+    "sector_erase_begin": "0x10000",
+    "sector_erase_end_exclusive": "0xd8000"
+  },
+  "retained_STM32": {
+    "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+    "bytes": 39788,
+    "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+    "offset": "0x08000000"
+  },
+  "untouched_Hand": {
+    "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783168,
+    "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9",
+    "offset": "0x10000"
+  },
+  "device": {
+    "MAC": "38:3e:51:cb:11:dc",
+    "AP_BSSID": "38:3e:51:cb:11:dd",
+    "by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0"
+  },
+  "protection": {
+    "VM": "physically disconnected throughout",
+    "START": 0,
+    "ARM": 0,
+    "K0": 0,
+    "microphone": false,
+    "Hand_IO": false,
+    "STM32_programming": false,
+    "no_erase_all": true,
+    "app_offset": "0x10000",
+    "NVS_write_by_deployment": false,
+    "bootloader_write": false,
+    "partition_table_write": false,
+    "automatic_retry": false,
+    "automatic_restore": false,
+    "firmware_rebuild": false
+  },
+  "transfer": {
+    "method": "Reuse reviewed M11 manual known ESP32 ROM115200->38400 connector and app-only writer/full-readback",
+    "verification": "Actual chip magic + MAC before write; built-in write verification then full application byte/SHA256 readback; boot only after identity PASS",
+    "reused_code": [
+      "tools/deploy_m11_candidate.py:Hardware.connect",
+      "tools/deploy_m10_hand_final.py:esp"
+    ],
+    "operator_command": "Not issued until explicit A/B approval; do NOT run paired M11 deploy launcher for this purpose"
+  },
+  "minimum_scope": "Phone Wi-Fi settings only: SSID/BSSID visibility then one association/DHCP192.168.4.x. PCVoice/Android control app/console/debugger remain closed; no further general scan/capture.",
+  "compatibility": {
+    "level": "Source-reviewed legacy wire compatibility; not mixed-version hardware acceptance",
+    "ICR_wire": 3,
+    "UDP_legacy": 2,
+    "existing_enum_values_unchanged": true,
+    "M11_adds_query_and_mode_values": true,
+    "old_Bridge_does_not_request_new_STATUS_result": true,
+    "Android12_with_BridgeM10": "Unsupported QUERY_STATUS/software MODE_REQUEST API; do not use app during B",
+    "AP_initialization": "Same M10/M11 source; M10 failure would not prove damaged hardware, since NVS/SDK/radio/power remain shared"
+  },
+  "outcomes": {
+    "B_AP_absent": "Stop firmware A/B; do not roll back STM32 or eraseNVS. Firmware-specific cause not established. Review RF/shared state/electrical branch without repeating scans.",
+    "B_AP_usable": "Working M10 application baseline recovered, not proof of exact M11 code defect. Review then explicitly authorize one M11 restore/recheck to return supported paired M11 before Android12ASR.",
+    "transfer_failure": "Stop and retain ABORT/write/readback state; no automatic retry/rollback or other-board deployment"
+  },
+  "directed_scan_review": {
+    "iw_exit": 0,
+    "only_BSSID": "20:be:b4:46:11:68",
+    "only_frequency_MHz": 5320,
+    "channel6_effective_coverage": "NOT ESTABLISHED",
+    "filter_error": "Operator rg unavailable; fallback absence message invalid as a scan verdict; manual grep/raw confirms no target but coverage still insufficient",
+    "files": {
+      "scan.txt": {
+        "bytes": 6302,
+        "sha256": "60e94c7aa82fd587ab87f6ed77380d432ffbd25a1f78cc79fd5520d281bf9099"
+      },
+      "result.txt": {
+        "bytes": 177,
+        "sha256": "82c4beb18d6770e9b5835dde526a024fb40f868622f211ec450726c73d26ebe8"
+      }
+    }
+  },
+  "hardware_by_Codex": false
+}

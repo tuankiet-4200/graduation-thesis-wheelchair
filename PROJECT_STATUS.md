@@ -1,3 +1,173 @@
+**23 December — M11 Android/PWM: đã checkpoint source, chưa deploy candidate.**
+Android `716c989f`; PWM `72cebfab`. APK1.3 và STM32 cap30/40/50% đã build;
+50 JUnit executions và 34 host helper checks PASS trong đúng IDF Python env.
+[Hướng dẫn cài/deploy và kiểm tra ngắn](docs/testing/M11_FINAL_ANDROID_PWM_RUNBOOK_VI.md).
+Bridge/Hand giữ nguyên; STM32 target30RPM, PI gains, startup200permille và các guard
+không đổi. Chưa có số đo dòng/nhiệt đúng motor nên chưa xác nhận powered50%.
+Raw evidence/rollback ở nguyên đường dẫn; archive mới78,244,055bytes,184files,
+actual extract+rehash PASS, originals184/184 còn khớp. Metadata được giữ trong Git;
+payload local ignored, không phải remote backup. FAULT thực tế sau START463ms cần
+đọc first-cause trước flash; không quy lỗi cho VM rời. Chưa install/flash bởi Codex.
+
+**23 December — M11 final software candidates ready; hardware validation pending.**
+[Complete install/deploy/practical steps](docs/testing/M11_FINAL_ANDROID_PWM_RUNBOOK_VI.md). Local commits716c989f Android,
+72cebfab PWM. Android1.3:continuous mic after normalSTOPPED/COMPLETED/LIMIT, NEWoffproof
+beforefreshARM; serializes explicitmode behindQUERY, shows missingreleased-Hand proof,
+prioritySTOP invalidates oldquery route; actualcentralFAULT withadvancedepoch now
+classifiedFAULT/latch, notgenericinvalidtransport. PCautomaticexecution unchanged.
+Phonefollowup15files pulledread-only:3spokenSTOPACK32/36/34ms;2softwareVOICE→HANDACK,
+44MODErefusalswithprecedingHANDreleasedprooffalse. ForwardARM/STARTaccepted thenreal
+CENTRAL_FAULT after463centralms/464hostms; maxactivefeedbackgap88ms, notfeedbacksilence.
+Operator statesVMON; subtypeUNKNOWN untilretainedRAMfirstcauseread, noVMoff assumption.
+APK13 fullSHA7eea3a1c…f4f51,50JUnitexecutions/28uniquecasesPASS. Three39788byteSTM32
+builds30/40/50% no warnings; default20% oldimage61bf144c… retained. PI cap only;
+startupA200permille/Kp4/Ki10/30RPM/440msMonitor/STOP/deadman/deadlines/90deg unchanged.
+20freshcandidate-nativeexecutions +PI/B2/startup/control regressions +3deploymentmocks
+PASS. NoBridge/Hand change/build. STM32tool saveslatchedRAMfault beforewrite, strict
+STLinkSN/UID/fullreadback; noESPaccess/autoretry. Notyetflashed orpoweredaccepted.
+Motorcurrent/stall/thermaldata unknown; userrequests50% candidate, notproof ofpowered
+suitability. VMoffinitialvalidation; securedriderlessraised-wheel30→40→50 onlyafter
+current/thermalreadiness andseparateapproval. No newfaultthreshold/PI tuning.
+Handalwayspowered operationalcondition accepted; internalWiFirootcause andintermittent
+feedbacksilence remainlimitations. Android1.2had2/7localASRexpiry;2s guard retained.
+Next:preserveoldfirstfault, normalAndroid13VMoffmode/Stop/continuouslistening; minimal
+approvedpoweredcompatibility afterfault/currentreview; closeM11 thenVL53front/rear.
+No obstacleactivation now; independentCPUhangwatchdog/ground90deg measurements remain
+deferred/limited perprojectdecision. CodexonlyADBdevice-list/logpull; noinstall,
+boardaccess/reset/flash/microphone/motion, nopush. AlloldrawFAIL/ABORT retained.
+
+**23 December — Operator reproduces Hand-power/SoftAP dependency; M11 restore ready.**
+[One Bridge restore command and Android1.2 VM-OFF procedure](docs/testing/M11_HAND_POWER_RESTORE_ANDROID_VI.md). HandOFF hidesAP;
+HandON restoresit includingindependentpower, observedinM10/M11. Shared fixedchannel6
+ESP-NOW/SoftAP; noexplicitAP-off gate found. Unicastchallenge/retry/sharedradio driver
+is plausible, not provenmechanism; noRFhardwaredefect/NVSerase or firmwarefixclaim.
+AcceptcontinuousHandpower asoperationalprecondition; stopfurtherdiagnosticcampaigns.
+M10ABactualwrite/full816880readback/exit0 rehashedoffline; unchangedHand/STM32 remain.
+Newrestore818288/72e4c6b7… usesretainedROM115200→38400/MAC+fullbytereadback, Bridgeonly.
+5focusedmock testsPASS/offlineplanPASS, notyetdeployed. Noautretry/otherrollback/build.
+Afteroperatorrestore, keepHandpowered andVMrời foractualmode/rebind/idleSTOP then
+Android1.2profile/READY/spokenStoplogs. NoARM/START/poweredtest; intermittentVOICE
+feedbacklimitation retained. M11closeout/checkpoint thenobstacles, notbeforephonePASS.
+
+**23 December — Approved Bridge-only M10 SoftAP B deployment prepared, not executed.**
+[One operator command and phone-only AP/DHCP check](docs/testing/M11_SOFTAP_AB_OPERATOR_VI.md). Newfixed launcher reuses
+successfulknownESP32 ROM115200→38400/MAC and app-onlywrite/fullreadback; pinsM10
+816880/9885f881… only. NoHand/STM32deviceaccess, NVS/boot/partitionwrites orautomatic
+M11restore.6assembledlauncher+4connector focusedmocktests PASS, offlineplanPASS;
+freshsoftap_ab_m10_deploy_20261223_01 notcreatedyet. VMmustremainrời, Android/PCVoice
+closed. ObserveSSID+onephoneassociation/DHCP only; review outcome before anynext
+change. M11artifacts/checkpoints/rawABORT preserved; nohardware/build/push byCodex.
+
+**23 December — Stop repetitive SoftAP diagnostics; one Bridge-only A/B proposed.**
+[Concrete recovery proposal, awaiting explicit approval](docs/testing/M11_SOFTAP_AB_RECOVERY_PROPOSAL_VI.md). Directedscan
+uFB9r1 exit0 returned only associated5320MHzBSS, not effectivechannel6 coverage;
+operator rg-filter missing, manualgrep/raw noBridge but RFabsence not established.
+No further scans/restarts/captures proposed. A=currentM11 alreadyobserved; B=one
+retainedM10 Bridge816880/9885f881… app-only substitution, MAC/fullidentity verified,
+VMrời. STM32M11/Hand/NVS untouched; nofirmwarebuild/eraseNVS/autorollback. Legacywire
+source-compatible forAP-only test; AndroidM11 QUERY/mode unsupported onM10 so app
+closed duringB. Check ordinarySSID+onephoneassociation/DHCP, thenreview; no automatic
+restoreM11 or poweredmovement. Artifactpins/plan preserved; hardware not accessed.
+
+**23 December — Bridge DC measurements do not demonstrate a supply/EN fault.**
+Operator reports5V4.70V,3V3=EN=3.21V; EN HIGH and3V3 in operating range at measurement.
+Transient not ruled out. Keep wiring/firmware unchanged; no more blind reset/serial
+capture. [One directed channel6 kernel probe, if operator proceeds](docs/testing/M11_SOFTAP_CORRELATED_REVIEW_VI.md) can
+separate NM result/cache visibility from AP RF unavailability, with no boardaccess,
+UDP,ARM/START or profile change. Syntax/help checked only; scan not executed byCodex.
+VM remains disconnected; AndroidASR/powered readiness still pending AP recovery.
+
+**23 December — Correlated SoftAP capture reviewed; no repeat capture/restart.**
+[Exact timings and next electrical check](docs/testing/M11_SOFTAP_CORRELATED_REVIEW_VI.md). o_kcg9pw hashes/RX reconstruction
+PASS:4914 clean bytes, one boot2286e14d139fd3d9. POWERON line+23.7ms afterserialopen;
+BT_READY+803.2ms. Strong open-associated boot evidence, electrical trigger unmeasured.
+No more RX/reset/panic throughclose20.018s. APSSID/BSSID missing beforeopen, during
+held-open scan6.019–10.824s, and afterclose22.019–26.825s. Thusclose alone cannot
+explain absence; no sustained corrupt/reset storm reproduced. Boundary remains AP
+init reported but RF discovery absent; runtime/power/EN not uniquely isolated.
+Do not rebuild/reflash/eraseNVS or reset again. Request only accessible Bridge5V,
+3V3 andEN DC readings withVMrời and no serial; normalDC would not exclude transients.
+Raw results/deployment identities/M11 APK remain intact. AndroidASR/powered admission
+paused until actual link/binding/off readiness. No hardware execution byCodex.
+
+**23 December — SoftAP recovery unsuccessful; no further blind restart.**
+[One correlated Bridge RX/Wi-Fi observation](docs/testing/M11_SOFTAP_FAILURE_OBSERVATION_VI.md). Operator EN then USB reconnect
+failed to restore SSID. USB Bridge also supplies STM32, so STM32 may have power-cycled.
+Reported POWERON_RESET fragments then complete AP/DHCP/ESP-NOW/BT_READY startup do not
+prove brownout, sustained resets, or continued AP operation. Operator supplied decoded terminal paste: one complete startup/boot571801eefcb4af98
+through761ms, matching pinned M11 ELF prefix/build/segments; AP BSSID38:3e:51:cb:11:dd.
+No original bytes/read timestamps/constructor; reset count and post-close cause
+remain undetermined. Retained scan has no SSID. M10/M11/current AP init and app loop sources byte-identical. No demonstrated
+firmware defect. Prepare only one115200 Bridge RX20s descriptor +before/held/after
+Wi-Fi scans; no baud staging/UART TX/reset/UDP/Hand/SWD.6 focused mocks PASS; actual
+measurement pending. VM stays disconnected; AndroidASR validation paused until link
+and actual central binding/off readiness return. Firmware/APK/evidence unchanged.
+
+**23 December — SoftAP recovery priority; Android1.2 installed/hash operator PASS.**
+[Short non-console recovery and binding/readiness checks](docs/testing/M11_SOFTAP_RECOVERY_VI.md).
+SSID absent on phone/laptop; cause unestablished without new Bridge boot/power logs.
+Preserve M11 deployments/ASR logs; no firmware/app rebuild or flash. Prepare one
+read-only scan, then only if still absent one operator Bridge EN restart, VM rời;
+keep Hand/STM32 powered and untouched (Bridge USB supplies STM32). No serial/SWD or
+USB unplug. AP allows one station: phone only. Actual HAND→VOICE software ACK checks
+fresh released Hand proof/new binding and stationary/noauthority/nofault; explicit
+idle STOP before microphone. Refusal/stale/fault stops before audio/power; no reset
+loop, K0, ARM/START or auto retry. Android1.2 phone ASR pending; feedback limitation
+retained. No new framework or hardware execution by Codex.
+
+**23 December — M11 deployed identities PASS; Android local ASR correction candidate.**
+[Android-only ASR/recovery findings and install/test steps](docs/testing/M11_ANDROID_ASR_RECOVERY_VI.md).
+Sessiondeploy03 Bridge818288/72e4c6b7… +STM39788/61bf144c… full actual readback hashes
+verified offline; Hand unchanged. Operator VM-OFF actualstatus/softwaremode/TripleClick
+sync scoped PASS retained. android_asr_ACoM2F:8sessions,5 ASR2s failures, zeroARM/START;
+actual centralVOICE/IDLE/off/noauthority ACKs continue around each. Old APK lacks
+queue/native metrics; no claimed unique inference/queue cause or phone-speed PASS.
+Android-only1.2 uses short encoder context/greedy, warm local2/4/6-thread selection,
+explicit ASR_ERROR recovery only after worker drain +new central off proof; genuine
+transport ambiguity/fault stays protected. ASR2s/resultage2s and motor/network guards
+unchanged. Updated APK1.2:73818127byte/SHA147b0222…0dff97;33 testexecutions/22 distinct cases
+PASS, JNI safety smoke PASS; phonevalidation pending.
+LaterWiFi-lost/noRX sessions do not explain SSID disappearance: noscan/Bridge logs;
+keepVMoff, noreset/reflash/firmware patch claimed. No powered admission or obstacle
+implementation before actual corrected-phone readiness. Priorintermittentfeedback
+silence remains open. No hardware access or push byCodex; historical evidence intact.
+
+**22 December — M11 session02 stopped at Bridge ROM connect, before programming.**
+[One manual ROM115200→38400 continuation03](docs/testing/M11_BRIDGE_ROM_CONTINUATION_VI.md).
+ST-Link preflight PASS; Bridge write_may_have_occurred=false, no MAC/stub/write;
+STM32 no UID/write. Both flashes unchanged by attempt;21 historical files rehashed.
+Current loader was already ESP32ROM, but its inherited generic chip-ID/security-info
+probe lost the stream then raised StopIteration. New M11-only connector: one manual
+BOOT/EN, SDK sync115200, strict ESP32 magic+MAC, SDK baud38400+MAC, then retained
+stub/app-write/full-readback; no auto detect/reconnect/fallback, security or identity
+bypass.14 focused host tests +offline plan PASS; actual connection pending. No Hand
+access, firmware/runtime change, build, hardware action or push by Codex. Session03
+remains fresh; VM rời. Do not infer physical root cause or deployment PASS from mocks.
+
+**22 December — M11 deployment01 stopped before either board programming.**
+[Actual USB error and one continuation command](docs/testing/M11_STLINK_PREFLIGHT_CONTINUATION_VI.md).
+CubeProgrammer list exit0 contains DEV_USB_COMM_ERR and SN='-'; sysfs SN matches,
+but CLI probe identity unavailable. Secondary Malformed-serial message corrected in
+host classification; no serial normalization/identity relaxation. No Bridge ROM or
+STM UID/write/reset was reached. Original7-file session/ABORT rehashed unchanged.
+10 focused tests PASS; candidate/rollback/manifest/firmware unchanged, no rebuild.
+Fresh operator session02 uses exact reviewed parser pin and same Bridge→STM32 flow.
+Operator reconnects only ST-Link USB once; Hand/Bridge logic power retained, VM rời.
+If probe error persists, stop before programming; no retries/bypass. No hardware
+execution or push by Codex. Practical VM-OFF/phone validation still pending deployment.
+
+**22 December — M11 paired operator deployment approved; hardware results still pending.**
+[One-terminal deployment, APK installation and minimal practical checks](docs/testing/M11_DEPLOY_PRACTICAL_VI.md).
+Rechecked pinned existing Bridge818288/72e4c6b7… and STM39788/61bf144c… plus APK and
+rollback files; offline plan PASS, fresh deployment session available. No rebuild,
+Hand access/reset/flash, console/SWD observation, hardware execution or push by Codex.
+Initial mode/status/STOP/mic checks remain VM physically disconnected, no direction
+utterance/START. Request powered approval only after actual readiness evidence review;
+proposed raised-wheel scope is one PC Forward→spoken STOP and one Android Forward→
+spoken STOP, with separate clients and independent cutoff. Existing feedback-silence
+limitation remains open. Hardware milestone checkpoint and front/rear obstacle work
+follow supported practical hardware results, not preparation alone.
+
 **22 December — M11 PC automatic voice + offline Android SOFTWARE-VERIFIED/BUILT, NOT DEPLOYED.**
 M11 implementation checkpoint: `4278ef70` (software candidate only).
 Baseline checkpoints: `1fedeb6d` source and `65c4f691` documentation/evidence;

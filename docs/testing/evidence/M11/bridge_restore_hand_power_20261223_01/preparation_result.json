@@ -1,0 +1,28 @@
+{
+  "classification": "RESTORE PREPARED; MOCK/OFFLINE PASS, NOT DEPLOYED",
+  "current_Bridge": "M10 fullapplication readback accepted from softap_ab_m10_deploy_20261223_01; verified offline",
+  "restore_target": "Existing M11 Bridge818288/72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+  "Hand_availability": "Operator-reproduced precondition; continuous power required; no new mechanism-level firmware claim",
+  "software_tests": {
+    "exact_restore_launcher": 5,
+    "all_pass": true,
+    "branches": [
+      "one M11 application and full byte readback then appboot",
+      "wrongMAC",
+      "writeerror",
+      "truncated/corrupt readback",
+      "missingUSB",
+      "consumed session",
+      "initialEOF",
+      "mock M10 source denied"
+    ],
+    "reused_connector": "Unchanged ROM115200->38400 validated in preceding4 connector tests; not rerun unnecessarily"
+  },
+  "hardware_by_Codex": false,
+  "firmware_builds": 0,
+  "source_M10_files_still_unchanged": true,
+  "file_pins": {
+    "tools/restore_m11_bridge.py": "8a4501da93a917c13be0a694b22017d2c20382f5a73d5828fce3ac9e19f35208",
+    "tests/m11/test_bridge_restore.py": "fd86c30f9c58b07cf4f6f52535363965d946edbfba5247f5bc6f1fa2caa07782"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-22T16:20:18.476491+00:00",
+  "scope": "OFFLINE ONLY; no hardware access",
+  "historical_files_unchanged": 21,
+  "Bridge_flash_modified": false,
+  "STM32_flash_modified": false,
+  "Hand_access": false,
+  "normalization_fix_retained": true,
+  "loader": "explicit ESP32ROM (also used in failed connector)",
+  "initial_baud": 115200,
+  "bulk_baud": 38400,
+  "method": "One manual BOOT/EN; SDK sync detecting=True; exact ESP32 magic/MAC; supported SDK change_baud and repeated MAC",
+  "identity": {
+    "chip_magic_address": "0x40001000",
+    "expected_chip_magic": "0x00f01d83",
+    "expected_MAC": "38:3e:51:cb:11:dc",
+    "STLink_SN": "37FF71064E57343643E71443",
+    "STM32_UID": [
+      "0053004F",
+      "30395119",
+      "35353239"
+    ]
+  },
+  "security": "No flash security/eFuse/force/erase-all/verification policy change",
+  "source_sha256": {
+    "tools/deploy_m11_candidate.py": "1c3ebe864747de0d78488e6814b0beda91ef1a7bd825559fb69c58df39b76e92",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/loader.py": "f1207cbe7cdd35d918e85c5d21d5afb05e1f757c34ee1a3f89198ceca8f2b503",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/targets/esp32.py": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5",
+    "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/lib/python3.14/site-packages/esptool/cmds.py": "79136977bc03e9c68bdb7921c7ba0c63ab71680aaeac0bde3ac4d0a483362aab"
+  },
+  "tests": {
+    "count": 14,
+    "result": "PASS",
+    "log": "focused_tests.log"
+  },
+  "new_session": "deploy_20261222_03",
+  "runtime_firmware_rebuilt": false,
+  "unknown": "Physical cause of stopped serial stream and new hardware connection success remain unproven"
+}

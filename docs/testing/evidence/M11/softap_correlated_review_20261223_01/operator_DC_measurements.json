@@ -1,0 +1,10 @@
+{
+  "source": "Operator reply,23December2026; DC multimeter readings, not oscilloscope trace",
+  "VM": "remains physically disconnected per task",
+  "Bridge_5V_to_GND_V": 4.7,
+  "Bridge_3V3_to_GND_V": 3.21,
+  "Bridge_EN_to_GND_V": 3.21,
+  "interpretation": "3V3 is within ESP32 supply operating range; EN high relative to3V3, not held in reset at measurement time.4.7V at nominal5V node alone is not proof of power failure. Does not exclude short transient/dynamic droop.",
+  "decision": "Do not change power wiring, reflash, eraseNVS or repeat serial capture from these measurements. Narrow remaining check can be one directed channel6 kernel scan, independent of NetworkManager scan-result formatting/cache.",
+  "hardware_by_Codex": false
+}

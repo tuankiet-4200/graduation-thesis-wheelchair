@@ -1,0 +1,66 @@
+{
+  "scope": "OBSERVATION ONLY; no readiness/safety PASS",
+  "UART_TX_bytes": 0,
+  "explicit_resets": 0,
+  "USB": {
+    "expected_by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+    "resolved": "/dev/ttyUSB0",
+    "STLink_SN": null,
+    "fuser_exit": 1,
+    "tty_sysfs": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0/ttyUSB0",
+    "USB_metadata": [
+      {
+        "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1/1-2",
+        "idVendor": "10c4",
+        "idProduct": "ea60",
+        "manufacturer": "Silicon Labs",
+        "product": "CP2102 USB to UART Bridge Controller",
+        "serial_raw_hex": "303030310a"
+      },
+      {
+        "path": "/sys/devices/pci0000:00/0000:00:14.0/usb1",
+        "idVendor": "1d6b",
+        "idProduct": "0002",
+        "manufacturer": "Linux 7.0.0-48-generic xhci-hcd",
+        "product": "xHCI Host Controller",
+        "serial_raw_hex": "303030303a30303a31342e300a"
+      }
+    ],
+    "driver": "/sys/bus/usb-serial/drivers/cp210x"
+  },
+  "interface": "wlo1",
+  "before_open": {
+    "exit": 0,
+    "timed_out": false,
+    "ssid_seen": false,
+    "expected_BSSID": "38:3E:51:CB:11:DD",
+    "bssid_seen": false,
+    "ap_rows": []
+  },
+  "port_held_open": {
+    "exit": 0,
+    "timed_out": false,
+    "ssid_seen": false,
+    "expected_BSSID": "38:3E:51:CB:11:DD",
+    "bssid_seen": false,
+    "ap_rows": []
+  },
+  "after_close": {
+    "exit": 0,
+    "timed_out": false,
+    "ssid_seen": false,
+    "expected_BSSID": "38:3E:51:CB:11:DD",
+    "bssid_seen": false,
+    "ap_rows": []
+  },
+  "status": "CAPTURE_COMPLETE",
+  "received_bytes": 4914,
+  "files": {
+    "bridge.bin": "1474024e4fc066f1135e50c5cc6470c82ba4b5d81852b06ac4c325aacbc02f78",
+    "events.jsonl": "955d04248770ddde1a30ea12368a0c918a4ca6867bd1eb1d6683d5bb5deee9d3",
+    "before_open.txt": "bd3bd135678806bf16ad50ba05d02a13fbb44e52bda94bd4c9d4ccb35d8039e7",
+    "port_held_open.txt": "6dd55e8d1be70ab8f0087214e9b2cb97fb3ae8c116f6c180afeb997aa969b0d1",
+    "tool.json": "7751a12ccd3510876d65e8951d17f9a1399266946ab02b55c38a3dffa1b5dd62",
+    "after_close.txt": "56a925ca5c23b50cbb17a7ee13ccb12288283e39b8c2156e537d730cdbbeb492"
+  }
+}

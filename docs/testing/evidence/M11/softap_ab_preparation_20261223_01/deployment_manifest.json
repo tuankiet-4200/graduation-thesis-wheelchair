@@ -1,0 +1,59 @@
+{
+  "scope": "APPROVED_OPERATOR_ONLY_M10_BRIDGE_SOFTAP_AB_B",
+  "proposal": "docs/testing/evidence/M11/softap_ab_proposal_20261223_01/proposal.json",
+  "proposal_sha256": "6514ff5fcac6a2c3746063a7b2399c2771fa3c8ebad38b58fb16b731c6e708d4",
+  "approved_image": {
+    "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 816880,
+    "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "offset": "0x10000"
+  },
+  "retained_M11": {
+    "label": "Current accepted M11 Bridge; SoftAP absence already observed",
+    "path": "docs/testing/evidence/M11/build_20261222_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 818288,
+    "sha256": "72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+    "offset": "0x10000",
+    "image_last_address": "0xd7c6f",
+    "sector_erase_begin": "0x10000",
+    "sector_erase_end_exclusive": "0xd8000"
+  },
+  "retained_STM32": {
+    "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+    "bytes": 39788,
+    "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+    "offset": "0x08000000"
+  },
+  "untouched_Hand": {
+    "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783168,
+    "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9",
+    "offset": "0x10000"
+  },
+  "roles": [
+    "bridge"
+  ],
+  "expected_MAC": "38:3e:51:cb:11:dc",
+  "by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+  "erase_sector_span": [
+    "0x10000",
+    "0xd8000"
+  ],
+  "no_whole_erase": true,
+  "no_bootloader_partition_NVS_write": true,
+  "no_Hand_STM32_IO": true,
+  "automatic_retry": false,
+  "automatic_restore": false,
+  "ROM_baud": 115200,
+  "transfer_baud": 38400,
+  "verification": "Write verification AND full application byte/SHA256 readback before application reset",
+  "runtime_stimulus": "NONE: no MODE/ARM/START/K0/UDP/microphone; phone Wi-Fi visibility and one association/DHCP only",
+  "dependencies": {
+    "tools/deploy_m11_candidate.py": "1c3ebe864747de0d78488e6814b0beda91ef1a7bd825559fb69c58df39b76e92",
+    "tools/deploy_m10_hand_final.py": "747bce6dde462133c3ca03055573e368626593fd8b2cb4e49912a01577f4a7c1",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_fresh_identity.py": "858393b95fa3b78ec0413d7801f4ab2ef0f6c74fdbd21e3bc5c8c89b99ab63c8",
+    "tools/voice_diag_bridge_recovery.cfg": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "APPROVED_OPERATOR_BRIDGE_ONLY_RESTORE_VERIFIED_M11",
+  "image": {
+    "path": "docs/testing/evidence/M11/build_20261222_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 818288,
+    "sha256": "72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+    "offset": "0x10000"
+  },
+  "retained_M10": {
+    "path": "docs/testing/evidence/M10_HAND_FINAL/build_20261221_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 816880,
+    "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7",
+    "offset": "0x10000"
+  },
+  "retained_STM32": {
+    "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+    "bytes": 39788,
+    "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+    "offset": "0x08000000"
+  },
+  "untouched_Hand": {
+    "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783168,
+    "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9",
+    "offset": "0x10000"
+  },
+  "source_M10_session": "docs/testing/evidence/B_LITE/hardware/m11/softap_ab_m10_deploy_20261223_01",
+  "source_inventory": {
+    "pins.json": {
+      "bytes": 586,
+      "sha256": "a4c6c4c699851ea463376dc769532103192ca8059a4e2fca0171cc166514414f"
+    },
+    "deployment.log": {
+      "bytes": 7082,
+      "sha256": "b5ac83b40a6482ea1bdb3d26860509446cccdc9ff6dbd8b7bc562dc0d7d604f4"
+    },
+    "exit.json": {
+      "bytes": 23,
+      "sha256": "00a6ab75d3511f4faafa1cc6d5ad878181b9432f51773078c272dd1302fba53c"
+    },
+    "result.json": {
+      "bytes": 445,
+      "sha256": "d71727e71a3ffe04d55576a3e337cc09f53d24d4ff88bd9623e7c31790f205fb"
+    },
+    "deployment.once": {
+      "bytes": 62,
+      "sha256": "ae1da6bee5048d8a5346ce95bad9e737008991f972cf0966c57bcc916301f25c"
+    },
+    "bridge/usb_preflight.json": {
+      "bytes": 153,
+      "sha256": "d396f6bd238dc154926b0d0548f37646e3b363b8573d01ee1b8306a5096e0b9c"
+    },
+    "bridge/operations.jsonl": {
+      "bytes": 790,
+      "sha256": "fb3b41806364a30f9fcd4449e5a63fe3257e3ee9ca8c386aea4a0d23e1503d18"
+    },
+    "bridge/result.json": {
+      "bytes": 1870,
+      "sha256": "2980a5d11af2c4e53f314672b579552339415e24b13c7ceaa6566e68d73381ec"
+    },
+    "bridge/write.once": {
+      "bytes": 43,
+      "sha256": "bea4c12985109dd53ef45a7a980ba90e65f4448bbfe68b8f72a3d7df14b85297"
+    },
+    "bridge/application_readback.bin": {
+      "bytes": 816880,
+      "sha256": "9885f88142926d362188123d69a996db16786d651da1ef976a00ef0eb688efb7"
+    },
+    "bridge/connection.json": {
+      "bytes": 1006,
+      "sha256": "bed7261947bd579df48d607bc96cfe0ab6dd941682c58151cf6b5f1d31e04b31"
+    }
+  },
+  "operator_finding": "docs/testing/evidence/M11/bridge_restore_hand_power_20261223_01/operator_finding.json",
+  "operator_finding_sha256": "08bf71615994907b4a4d047e61be59f5a06ac34c80434c9bb7ff6ce701dfef86",
+  "roles": [
+    "bridge"
+  ],
+  "MAC": "38:3e:51:cb:11:dc",
+  "by_path": "/dev/serial/by-path/pci-0000:00:14.0-usb-0:2:1.0-port0",
+  "ROM_baud": 115200,
+  "transfer_baud": 38400,
+  "required_environment": "VM disconnected/cutoffOFF; Hand continuously powered; Android/PCVoice/console/debugger closed during deployment",
+  "no_erase_NVS": true,
+  "no_boot_partition_write": true,
+  "erase_sector_span": [
+    "0x10000",
+    "0xd8000"
+  ],
+  "Hand_STM32_hardware_access": false,
+  "automatic_retry": false,
+  "automatic_other_rollback": false,
+  "firmware_rebuild": false,
+  "dependencies": {
+    "tools/deploy_m11_softap_ab.py": "8f03cac87df0dfa6b94363220dfeca5c23727810b65fee560b4bbfd78c0c1cbf",
+    "tools/deploy_m11_candidate.py": "1c3ebe864747de0d78488e6814b0beda91ef1a7bd825559fb69c58df39b76e92",
+    "tools/deploy_m10_hand_final.py": "747bce6dde462133c3ca03055573e368626593fd8b2cb4e49912a01577f4a7c1",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_fresh_identity.py": "858393b95fa3b78ec0413d7801f4ab2ef0f6c74fdbd21e3bc5c8c89b99ab63c8",
+    "tools/voice_diag_bridge_recovery.cfg": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343"
+  }
+}

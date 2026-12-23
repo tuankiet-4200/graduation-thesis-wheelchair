@@ -1,0 +1,256 @@
+{
+  "classification": "VALID CORRELATED OBSERVATION; AP NOT DETECTED; NO CONTROL/READINESS ACCEPTANCE",
+  "raw_session": "docs/testing/evidence/B_LITE/hardware/m11/softap_correlated_o_kcg9pw",
+  "files": {
+    "bridge.bin": {
+      "bytes": 4914,
+      "sha256": "1474024e4fc066f1135e50c5cc6470c82ba4b5d81852b06ac4c325aacbc02f78"
+    },
+    "result.json": {
+      "bytes": 2165,
+      "sha256": "a10fe0f686c79a1becc88335d3a1b1882653de00937139f07c2f8022a459b478"
+    },
+    "events.jsonl": {
+      "bytes": 30787,
+      "sha256": "955d04248770ddde1a30ea12368a0c918a4ca6867bd1eb1d6683d5bb5deee9d3"
+    },
+    "before_open.txt": {
+      "bytes": 1638,
+      "sha256": "bd3bd135678806bf16ad50ba05d02a13fbb44e52bda94bd4c9d4ccb35d8039e7"
+    },
+    "port_held_open.txt": {
+      "bytes": 1953,
+      "sha256": "6dd55e8d1be70ab8f0087214e9b2cb97fb3ae8c116f6c180afeb997aa969b0d1"
+    },
+    "tool.json": {
+      "bytes": 223,
+      "sha256": "7751a12ccd3510876d65e8951d17f9a1399266946ab02b55c38a3dffa1b5dd62"
+    },
+    "after_close.txt": {
+      "bytes": 2142,
+      "sha256": "56a925ca5c23b50cbb17a7ee13ccb12288283e39b8c2156e537d730cdbbeb492"
+    }
+  },
+  "tool_identity_matches": true,
+  "raw_RX_reconstruction_matches": true,
+  "raw_bytes": 4914,
+  "raw_chunks": 26,
+  "bad_bytes": 0,
+  "reset_lines": [
+    "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)"
+  ],
+  "boot_ids": [
+    "2286e14d139fd3d9"
+  ],
+  "last_RX_since_open_begin_s": 0.8031217440002365,
+  "serial_settings_samples": 4,
+  "settings_constant_115200_8N1_no_flow": true,
+  "USB_presence_samples": [
+    {
+      "monotonic_s": 15488.491210356,
+      "wall_ns": 1797961180470609128,
+      "kind": "USB_presence",
+      "expected_by_path": true,
+      "resolved": true
+    }
+  ],
+  "scans": {
+    "before_open": {
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    },
+    "port_held_open": {
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    },
+    "after_close": {
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    }
+  },
+  "timeline": [
+    {
+      "since_open_begin_s": -4.790501490000679,
+      "utc": "2026-12-22T17:39:35.677083+00:00",
+      "kind": "scan_start",
+      "name": "before_open",
+      "argv": [
+        "nmcli",
+        "--wait",
+        "8",
+        "--escape",
+        "no",
+        "-f",
+        "IN-USE,SSID,BSSID,CHAN,SIGNAL",
+        "device",
+        "wifi",
+        "list",
+        "ifname",
+        "wlo1",
+        "--rescan",
+        "yes"
+      ]
+    },
+    {
+      "since_open_begin_s": -0.00010499299969524145,
+      "utc": "2026-12-22T17:39:40.467479+00:00",
+      "kind": "scan_end",
+      "name": "before_open",
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    },
+    {
+      "since_open_begin_s": 0.0,
+      "utc": "2026-12-22T17:39:40.467584+00:00",
+      "kind": "serial_open_begin"
+    },
+    {
+      "since_open_begin_s": 0.002767923000646988,
+      "utc": "2026-12-22T17:39:40.470352+00:00",
+      "kind": "serial_open_end"
+    },
+    {
+      "since_open_begin_s": 0.023659970000153407,
+      "utc": "2026-12-22T17:39:40.491244+00:00",
+      "kind": "line",
+      "text": "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)"
+    },
+    {
+      "since_open_begin_s": 0.7411197010005708,
+      "utc": "2026-12-22T17:39:41.208704+00:00",
+      "kind": "line",
+      "text": "I (715) wifi:mode : sta (38:3e:51:cb:11:dc) + softAP (38:3e:51:cb:11:dd)"
+    },
+    {
+      "since_open_begin_s": 0.7618552900003124,
+      "utc": "2026-12-22T17:39:41.229439+00:00",
+      "kind": "line",
+      "text": "I (729) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1"
+    },
+    {
+      "since_open_begin_s": 0.7824949719997676,
+      "utc": "2026-12-22T17:39:41.250079+00:00",
+      "kind": "line",
+      "text": "I (742) rf_m42b: ready local=38:3e:51:cb:11:dc peer=38:18:2b:2e:e9:d4 channel=6"
+    },
+    {
+      "since_open_begin_s": 0.7826442929999757,
+      "utc": "2026-12-22T17:39:41.250228+00:00",
+      "kind": "line",
+      "text": "I (760) b_lite_bridge: B_LITE_BRIDGE wire3 boot=2286e14d139fd3d9"
+    },
+    {
+      "since_open_begin_s": 0.8032217439995293,
+      "utc": "2026-12-22T17:39:41.270806+00:00",
+      "kind": "line",
+      "text": "I (766) bridge_trace: BT_READY export=1 version=42540101 words=114"
+    },
+    {
+      "since_open_begin_s": 6.018714869000178,
+      "utc": "2026-12-22T17:39:46.486299+00:00",
+      "kind": "scan_start",
+      "name": "port_held_open",
+      "argv": [
+        "nmcli",
+        "--wait",
+        "8",
+        "--escape",
+        "no",
+        "-f",
+        "IN-USE,SSID,BSSID,CHAN,SIGNAL",
+        "device",
+        "wifi",
+        "list",
+        "ifname",
+        "wlo1",
+        "--rescan",
+        "yes"
+      ]
+    },
+    {
+      "since_open_begin_s": 10.8244276610003,
+      "utc": "2026-12-22T17:39:51.292012+00:00",
+      "kind": "scan_end",
+      "name": "port_held_open",
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    },
+    {
+      "since_open_begin_s": 20.017656746000284,
+      "utc": "2026-12-22T17:40:00.485241+00:00",
+      "kind": "serial_close_begin"
+    },
+    {
+      "since_open_begin_s": 20.018671682000786,
+      "utc": "2026-12-22T17:40:00.486256+00:00",
+      "kind": "serial_close_end"
+    },
+    {
+      "since_open_begin_s": 22.01895121599955,
+      "utc": "2026-12-22T17:40:02.486536+00:00",
+      "kind": "scan_start",
+      "name": "after_close",
+      "argv": [
+        "nmcli",
+        "--wait",
+        "8",
+        "--escape",
+        "no",
+        "-f",
+        "IN-USE,SSID,BSSID,CHAN,SIGNAL",
+        "device",
+        "wifi",
+        "list",
+        "ifname",
+        "wlo1",
+        "--rescan",
+        "yes"
+      ]
+    },
+    {
+      "since_open_begin_s": 26.824531898000714,
+      "utc": "2026-12-22T17:40:07.292116+00:00",
+      "kind": "scan_end",
+      "name": "after_close",
+      "exit": 0,
+      "timed_out": false,
+      "ssid_seen": false,
+      "expected_BSSID": "38:3E:51:CB:11:DD",
+      "bssid_seen": false,
+      "ap_rows": []
+    }
+  ],
+  "findings": [
+    "Single complete POWERON_RESET/app boot closely associated with serial open, not a sustained corrupt/reset storm in this capture. Boot log pacing and device uptimes match a fresh boot, but physical EN vs power edge not instrumented.",
+    "All4914 RX bytes clean; old garbled decoded terminal output is not reproduced by this115200 single-descriptor capture.",
+    "AP BSSID and SSID absent before open, during held-open scan >5s after BT_READY, and after close. Close-induced reset is not necessary to explain AP absence.",
+    "Other channel6 APs detected during held-open scan, so this is not a general inability of the laptop scan to see channel6.",
+    "Confirmed boundary: driver reports AP/PHY/DHCP/ESP-NOW init, but over-air AP discovery is unverified/negative. No evidence localizes this uniquely to antenna/RF, supply/EN or post-init task/driver state.",
+    "No panic/watchdog/fault log or second ROM boot observed; quiet UART does not prove main loop/Wi-Fi alive. USB presence unchanged in sampled observations does not exclude EN reset or ESP32 power droop.",
+    "Known PHY calibration fallback/save line is not proof of NVS corruption. No erase/reflash/rollback is justified."
+  ],
+  "next_action": "Do not repeat serial/Wi-Fi capture or blind restart. Ask accessible Bridge5V,3V3,EN DC measurements relativeGND under unchanged load and no serial open. Low EN/supply identifies an electrical branch; normal DC does not exclude fast transients or prove firmware cause.",
+  "hardware_by_Codex": false,
+  "firmware_changes": false,
+  "VM": "operator attested disconnected"
+}

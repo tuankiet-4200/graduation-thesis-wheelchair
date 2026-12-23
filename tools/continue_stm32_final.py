@@ -57,9 +57,15 @@ def inputs(allow_mock=False):
 
 def listed_expected_probe(text):
     text=re.sub(r'\x1b\[[0-9;]*[A-Za-z]','',text)
-    values=re.findall(r'(?im)^\s*(?:ST[- ]?LINK\s+SN|Serial\s+number)\s*:\s*([^\r\n]+)',text)
+    # CubeProgrammer can exit0 while USB probe communication failed and SN='-'.
+    # That is unavailable identity, never an alternative serial representation.
+    error=re.search(r'(?im)^[ \t]*ST[- ]?LINK[ \t]+error[ \t]*(?:\(([^)\r\n]+)\))?',text)
+    d.need(error is None,'ST-Link USB/probe communication failed ('+
+           ((error.group(1) or 'unspecified') if error else '')+'); no target access')
+    values=re.findall(r'(?im)^[ \t]*(?:ST[- ]?LINK[ \t]+SN|Serial[ \t]+number)[ \t]*:[ \t]*([^\r\n]*)',text)
     serials=[]
     for value in values:
+        d.need(value.strip() not in ('','-'),'ST-Link serial unavailable in CLI listing; no target access')
         try:serials.append(d.normalize_stlink_serial(value.strip().encode('utf-8')))
         except (ValueError,UnicodeError):raise RuntimeError('Malformed CLI probe identity; no target access')
     d.need(serials.count(d.SN)==1,'CubeProgrammer does not uniquely enumerate expected ST-Link; stop before UID/write')

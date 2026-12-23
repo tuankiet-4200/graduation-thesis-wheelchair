@@ -1,0 +1,94 @@
+{
+  "scope": "OFFLINE REVIEW AND MOCK PREPARATION ONLY",
+  "source_comparison": {
+    "firmware/esp32_components/espnow_link/espnow_link.c": {
+      "M10_sha256": "690a1c7b6f0a0412e40d1f73474484d140863501cd2173a09ab7c43454ec0aac",
+      "M11_sha256": "690a1c7b6f0a0412e40d1f73474484d140863501cd2173a09ab7c43454ec0aac",
+      "current_sha256": "690a1c7b6f0a0412e40d1f73474484d140863501cd2173a09ab7c43454ec0aac",
+      "identical": true
+    },
+    "firmware/esp32_bridge/main/app_b_lite.c": {
+      "M10_sha256": "db07b8f3deed160894289110d9edd75fa47e7c68ea15cf63d236e703393508b5",
+      "M11_sha256": "db07b8f3deed160894289110d9edd75fa47e7c68ea15cf63d236e703393508b5",
+      "current_sha256": "db07b8f3deed160894289110d9edd75fa47e7c68ea15cf63d236e703393508b5",
+      "identical": true
+    },
+    "firmware/esp32_bridge/main/CMakeLists.txt": {
+      "M10_sha256": "315eccba5ebf7972ebf4e363a819442927efaa795de0c5d2ef50c8479f1fa9de",
+      "M11_sha256": "315eccba5ebf7972ebf4e363a819442927efaa795de0c5d2ef50c8479f1fa9de",
+      "current_sha256": "315eccba5ebf7972ebf4e363a819442927efaa795de0c5d2ef50c8479f1fa9de",
+      "identical": true
+    }
+  },
+  "retained_scan": {
+    "path": "docs/testing/evidence/B_LITE/hardware/m11/softap_restore_E0fhMA/scan.txt",
+    "sha256": "ca5cec85d5da816bf86fd8bb4c7f9febd935f078f7fe28cf8ffe95bfc1e0b933",
+    "SSID_present": false,
+    "correlation_limit": "No accompanying 20s serial raw file or open/close timestamps found; user summary only"
+  },
+  "operator_report": "One EN plus later USB power-cycle unsuccessful. Truncated POWERON_RESET lines, then one full application startup including AP/DHCP/ESP-NOW/BT_READY, later scan absent. Not independently decoded raw evidence.",
+  "new_observation": {
+    "serial_RX_seconds": 20,
+    "overall_deadline_seconds": 55,
+    "opens": 1,
+    "baud": 115200,
+    "baud_edge": false,
+    "UART_TX_bytes": 0,
+    "reset_commands": 0,
+    "WiFi_scans": [
+      "before_open",
+      "port_held_open",
+      "after_close"
+    ],
+    "limitation": "Electrical DTR/RTS glitch or EN reset on open/close not excluded. No reset/retry by tool. Raw receipt times not original generation times."
+  },
+  "focused_tests": {
+    "command": "python3 -m unittest discover -s tests/m11 -p test_softap_observe.py -v",
+    "passed": 6,
+    "hardware_access": false
+  },
+  "files": {
+    "tools/observe_m11_softap_once.py": "048183c8476a0c7f5853065bacc984ea619bcb89f9f1d44605e500a683450684",
+    "tests/m11/test_softap_observe.py": "c40397e63705ee8d3d76f5a77fede867a3dc7072142113318b35daddb795bbff"
+  },
+  "operator_terminal_followup": {
+    "source": "User text reply in this conversation; lossy decoded terminal paste, not original byte capture",
+    "raw_bytes_available": false,
+    "per_read_timestamps_available": false,
+    "serial_constructor_and_settings_available": false,
+    "ROM_build_timestamp": "ets Jul 29 2019 12:21:46 (constant ROM build stamp, not observation time)",
+    "readable_complete_app_startups": 1,
+    "actual_reset_count": "UNDETERMINED; repeated truncated ROM text is not counted as physical resets",
+    "app_boot_id": "571801eefcb4af98",
+    "last_readable_log_uptime_ms": 761,
+    "STA_MAC": "38:3e:51:cb:11:dc",
+    "AP_BSSID": "38:3e:51:cb:11:dd",
+    "events_uptime_ms": {
+      "app_loaded": 398,
+      "app_main_called": 508,
+      "wifi_APSTA": 710,
+      "DHCP_192_168_4_1": 725,
+      "ESP_NOW_init": 726,
+      "RF_ready": 737,
+      "SoftAP_banner": 748,
+      "Bridge_boot_ID": 755,
+      "BT_READY": 761
+    },
+    "app_build": "Dec 22 2026 17:17:08",
+    "ELF_SHA_prefix": "aebff89da",
+    "pinned_ELF_SHA256": "aebff89dae82149a34ae948d9966bc6b1efd0dd72d73c5cc0ca811cb2e124a33",
+    "image_segment_lengths_match_pinned_image": [
+      110684,
+      28,
+      16352,
+      3976,
+      591164,
+      95972
+    ],
+    "interpretation": "Consistent with accepted M11 image; M9.2 banner/historical project name do not indicate rollback. Does not replace full flash identity verification.",
+    "PHY_log": "Saving new calibration data due to checksum failure or outdated calibration data, mode(0)",
+    "PHY_interpretation": "Successful recovery/save informational log followed by Wi-Fi/ESP-NOW success. Does not establish RF/NVS/power defect; no NVS erase proposed.",
+    "reset_or_panic_after_BT_READY_in_paste": false,
+    "limitation": "No further RX after761ms in paste cannot distinguish quiet healthy app from later hang/reset or close-triggered reset. Last scan missing AP was operator-reported after port close."
+  }
+}
