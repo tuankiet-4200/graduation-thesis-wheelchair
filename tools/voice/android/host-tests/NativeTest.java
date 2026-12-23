@@ -32,7 +32,7 @@ public final class NativeTest {
         ExecutorService pool=Executors.newSingleThreadExecutor();
         try {
             Future<String> future=pool.submit(() -> NativeWhisper.transcribe(args[0], pcm, 1));
-            Thread.sleep(100);
+            Thread.sleep(10);
             NativeWhisper.setGeneration(2);
             try { future.get(10, TimeUnit.SECONDS); throw new AssertionError("cancellation ignored"); }
             catch (ExecutionException expected) {

@@ -1,3 +1,15 @@
+# Android1.2 ASR/local recovery update
+
+Current candidate is Android-only: bounded short-context inference with measured
+on-device thread selection; explicit Recover speech after worker drain and new
+central off/no-authority proof. No communication/motion deadline change. See
+[findings, measurements and install command](../../../docs/testing/M11_ANDROID_ASR_RECOVERY_VI.md).
+The deployed M11 Bridge/STM32 and Hand remain unchanged. Previous1.1 APK/artifacts,
+logs and their source snapshot are retained. Details below describe the1.1 baseline
+where superseded (beam5/default context and permanently blocked local failure).
+
+---
+
 # Wheelchair Control — M11 software candidate
 
 Native Kotlin foreground application, arm64-v8a, Android 8/API26 or newer (target35).
@@ -84,3 +96,11 @@ Events (TX/RX, central status, transcript, origin, terminal/failure) are stored 
 by default. ADB/file-manager export is operator-only; no phone has been accessed here.
 
 See the [M11 operator and deployment review](../../../docs/testing/M11_ANDROID_AUTO_VOICE_VI.md).
+
+Android1.3 keeps capture/listening after normal STOPPED/COMPLETED/RUN_LIMIT, but
+requires a new actual off/stationary query before any fresh ARM. It never replays
+speech. Mode buttons serialize behind one pending query and show missing released
+Hand proof; actual central FAULT stays latched. STOP retires old query routing;
+red STOP does not require restarting the microphone after a normal STOP ACK.
+See `docs/testing/M11_ANDROID13_CLOSEOUT_VI.md` and the final Android/PWM runbook.
+Hand must remain powered for the currently observed SoftAP availability condition.

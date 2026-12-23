@@ -1,0 +1,125 @@
+{
+  "classification": "Android1.2 phone evidence; real central FAULT, no active feedback-silence claim",
+  "phone_files": 15,
+  "bytes": 1603585,
+  "primary_session": "docs/testing/evidence/B_LITE/hardware/m11/android_followup_20261223_01/sessions/1797965928931/events.jsonl",
+  "spoken_STOP_ACKs": [
+    {
+      "send_ms": 67926578,
+      "ack_ms": 67926610,
+      "rtt_ms": 32,
+      "mode": "HAND",
+      "state": "IDLE",
+      "active": 0,
+      "token_empty": true,
+      "origin": "spoken STOP; correlated STOP_ORIGIN event retained"
+    },
+    {
+      "send_ms": 68133622,
+      "ack_ms": 68133658,
+      "rtt_ms": 36,
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token_empty": true,
+      "origin": "spoken STOP; correlated STOP_ORIGIN event retained"
+    },
+    {
+      "send_ms": 68154949,
+      "ack_ms": 68154983,
+      "rtt_ms": 34,
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token_empty": true,
+      "origin": "spoken STOP; correlated STOP_ORIGIN event retained"
+    },
+    {
+      "send_ms": 68182530,
+      "ack_ms": 68182603,
+      "rtt_ms": 73,
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token_empty": true,
+      "origin": "spoken STOP; correlated STOP_ORIGIN event retained"
+    }
+  ],
+  "software_MODE_requests": 46,
+  "preceding_hand_released_false": 44,
+  "mode_refusal": "Actual quick central REJECT packets; preceding QUERY reports released-Hand proof false. Do not bypass gate or attribute all to packet loss. In-flight query rejection is a separate source-level UX defect.",
+  "ASR_selected": [
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus",
+    "threads=4; measured_ms=331; local_only=true; no ARM/START/STOP stimulus"
+  ],
+  "ASR_jobs": [
+    "sequence=1; elapsed_ms=380; result_age_ms=386; native={\"samples\":8000,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":0,\"wall_ms\":379.584,\"encode_ms\":293.078,\"decode_ms\":23.911,\"prompt_ms\":0,\"batch_ms\":13.8955,\"cancelled\":false}",
+    "sequence=2; elapsed_ms=2019; error=inference failed, cancelled or timed out; native={\"samples\":8320,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":-9,\"wall_ms\":2018.43,\"encode_ms\":274.032,\"decode_ms\":22.7072,\"prompt_ms\":0,\"batch_ms\":15.726,\"cancelled\":true}",
+    "sequence=3; elapsed_ms=347; result_age_ms=355; native={\"samples\":8320,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":0,\"wall_ms\":345.888,\"encode_ms\":266.293,\"decode_ms\":24.3735,\"prompt_ms\":0,\"batch_ms\":8.1805,\"cancelled\":false}",
+    "sequence=4; elapsed_ms=2009; error=inference failed, cancelled or timed out; native={\"samples\":7680,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":-9,\"wall_ms\":2008.66,\"encode_ms\":281.279,\"decode_ms\":22.4992,\"prompt_ms\":0,\"batch_ms\":13.12,\"cancelled\":false}",
+    "sequence=5; elapsed_ms=372; result_age_ms=377; native={\"samples\":7680,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":0,\"wall_ms\":372.232,\"encode_ms\":299.007,\"decode_ms\":22.985,\"prompt_ms\":0,\"batch_ms\":9.2215,\"cancelled\":false}",
+    "sequence=6; elapsed_ms=445; result_age_ms=451; native={\"samples\":4160,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":0,\"wall_ms\":444.959,\"encode_ms\":287.476,\"decode_ms\":24.1156,\"prompt_ms\":0,\"batch_ms\":14.234,\"cancelled\":false}",
+    "sequence=7; elapsed_ms=349; result_age_ms=354; native={\"samples\":7680,\"threads\":4,\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":0,\"wall_ms\":349.394,\"encode_ms\":283.394,\"decode_ms\":26.551,\"prompt_ms\":0,\"batch_ms\":15.84,\"cancelled\":false}"
+  ],
+  "ASR_summary": "7 jobs:5 completed inference (3Stop,1blank grammar reject,1Forward),2local2s expiries; selected4threads331ms localprobe. No raw phone PCM to uniquely diagnose two timeouts.",
+  "START_ACCEPTED": {
+    "at_ms": 68182065,
+    "packet": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "00bf7dd588e1bd73652a5aca05987056",
+      "request": 2,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "ACCEPTED",
+      "reason": "OK",
+      "mode": "VOICE",
+      "state": "ACTIVE",
+      "active": 2,
+      "token": "e6bc382dac3530c0e6bc382dac35331f",
+      "epoch": "e5b6fe0fff63245f",
+      "elapsed": 25,
+      "report": 1298335
+    }
+  },
+  "FAULT": {
+    "at_ms": 68182529,
+    "packet": {
+      "v": 2,
+      "kind": "B_LITE_DEVICE",
+      "bridge": "RECEIVED",
+      "session": "00bf7dd588e1bd73652a5aca05987056",
+      "request": 10,
+      "source": "VOICE",
+      "status": "ACK",
+      "authority": "FAULT",
+      "reason": "CENTRAL_FAULT",
+      "mode": "VOICE",
+      "state": "IDLE",
+      "active": 0,
+      "token": "",
+      "epoch": "e5b6fe0fff632460",
+      "elapsed": 0,
+      "report": 1298798
+    }
+  },
+  "central_report_delta_ms": 463,
+  "host_ACCEPTED_to_FAULT_ms": 464,
+  "max_active_feedback_interarrival_ms": 88,
+  "VM_state": "Operator explicitly states VM ON for Forward; never infer VM OFF cause",
+  "fault_subtype": "UNKNOWN: Android protocol does not export first_monitor_reason/origin.463ms fits startup window but is not proof.",
+  "PC_classification_defect": "Central fault advances epoch; oldAndroid terminal equality check mislabeled realFAULT as invalid/uncertain transport. Keep genuine fault latch, classify actualFAULT.",
+  "continuous_defect": "statusAt=-10000 on normalterminal led tick to mark connected=false before offquery andMainActivity tore down mic; newpostterminal offproof must blocknewARM without stopping capture.",
+  "next": "Collect existing latched RAMfirstcause once before any STM32candidateflash, no reproducingSTART; preserve with deployment receipt.",
+  "hardware_actions_by_Codex": "Authorized Android device-list/pull only; no boards/mode/microphone/flash/reset",
+  "software_MODE_ACKs": 2,
+  "software_MODE_REJECTs": 44,
+  "software_MODE_ACK_scope": "Actual VOICE->HAND ACK twice; HAND->VOICE refusals require released-Hand proof, not a Bridge regression"
+}

@@ -1,0 +1,37 @@
+{
+  "classification": "ANDROID1.3 SOFTWARE TESTED/BUILT; phone validation pending",
+  "apk": {
+    "path": "docs/testing/evidence/M11/final_android_pwm_20261223_01/artifacts/Wheelchair-Control-M11-1.3.apk",
+    "bytes": 73818123,
+    "sha256": "7eea3a1c5b217911c71ac03ff6632772b99ec9eef64c74423b0cf37d996f4f51",
+    "versionCode": 13,
+    "versionName": "1.3-continuous-voice"
+  },
+  "test_executions": 50,
+  "unique_cases": 28,
+  "source_files": {
+    "tools/voice/android/app/src/main/AndroidManifest.xml": "f5ca1c82ceb1aad5dc96d2182831743ff4423e33772fafbac06c78439e72ec2f",
+    "tools/voice/android/app/src/test/java/org/thesis/voice/ContinuousListeningTest.java": "f4e573924a7ed6a438618e42c5b55e17859cad4f645f9ac5cf82399eec93dd48",
+    "tools/voice/android/app/src/test/java/org/thesis/voice/DeviceControllerTest.java": "21d51997c2b1e5ef3ae7844149fd49228686e4d525f85407f526ec031df4ba72",
+    "tools/voice/android/app/src/test/java/org/thesis/voice/AudioRecoveryTest.java": "6512e003c3ac07130ae3f5698cedf731405f19554d3cc514da8ed025b2b4aa4d",
+    "tools/voice/android/app/src/main/assets/asr_probe.wav": "8aed5491177399b1cafaf7f17916970e0e2be2527ccfec2c692992073d05b4a4",
+    "tools/voice/android/app/src/main/assets/asr_probe.sha256": "192e3fc7f061d0fd51614d0267fc73f900247661c8ef9293138fb85b0cca914e",
+    "tools/voice/android/app/src/main/cpp/voice_jni.cpp": "aaa4a6868e8cc5ea8ae6802272f200a39a1a2ccdba85fcc990419b8215c5f073",
+    "tools/voice/android/app/src/main/cpp/CMakeLists.txt": "ffc0052418560c49ff03e3f3c1172d4e18db1cd9759dc88ffb912fab3b8ed163",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/VoiceCore.java": "4d9d615e5edca9ed9dbdf01b3c8cb97a537b8c545c9316da7715e9e1b817d81a",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/MainActivity.kt": "bbc61506cc5408c97a4e9c46df0a920f1386056569eb171eb0804760d03e8b39",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/DeviceController.java": "1e3bb3394e831b344fc085e878e817011443f0e580929c6e7ecc003693f44c46",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/NativeWhisper.java": "2e3e6a5efa219f5942a23e385de886967d16396dbe620ed7aa5aea29e25a26f9",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/AsrProfile.java": "ed2a5298e742060b342eb3ac3e5ddb5ec588a4e098f3615868b7535d0872c40b",
+    "tools/voice/android/app/build.gradle": "670b7302f5ac63ed15661fb257220b7fc8e7163339ace662a8172fc66b9f03ec"
+  },
+  "phone_review": "android_evidence_review.json",
+  "unchanged": [
+    "PC automatic execution",
+    "Bridge firmware",
+    "Hand firmware",
+    "UDP/heartbeat/deadlines"
+  ],
+  "actual_fault": "CentralFAULT473-window: no fault subtype claim; operator statesVMON. NewstatekeepsFAULTprotected.",
+  "remaining": "2/7 retainedphoneASRjobs expired locally;2s guard and explicit recovery retained. IntermittentACTIVEfeedbacksilence unresolved."
+}

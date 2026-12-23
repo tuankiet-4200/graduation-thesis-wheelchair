@@ -7,11 +7,16 @@
 #include <mutex>
 #include <string>
 #include <vector>
+#include <sstream>
 
 static std::atomic<jlong> generation{0};
 static std::mutex model_mutex;
 static std::unique_ptr<whisper_context, decltype(&whisper_free)> context(nullptr, whisper_free);
 static std::string loaded_model;
+static std::atomic<int> threads{4};
+static std::mutex metrics_mutex;
+static std::string metrics="{}";
+static void save_metrics(const std::string & value) { std::lock_guard<std::mutex> lock(metrics_mutex); metrics=value; }
 using Clock = std::chrono::steady_clock;
 struct Request { jlong token; Clock::time_point deadline; };
 static bool aborted(void * data) {
@@ -30,6 +35,7 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring path,
                                             jfloatArray audio, jlong token) {
     try {
+        save_metrics("{\"phase\":\"input_validation\"}");
         if (!path || !audio) return fail(env, "missing model/audio");
         const jsize count = env->GetArrayLength(audio);
         if (count < 4000 || count > 32000) return fail(env, "audio must be 0.25 to 2 seconds");
@@ -48,9 +54,13 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
         if (!context) return fail(env, "model not prepared");
         if (aborted(&request)) return fail(env, "cancelled or timed out");
         auto params = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
-        params.strategy = WHISPER_SAMPLING_BEAM_SEARCH;
-        params.beam_search.beam_size = 5;
-        params.n_threads = 4;
+        // Complete input is <=2 seconds: 256 encoder tokens span5.12s, not the
+        // default1500 tokens/30s. No input truncation and no deadline extension.
+        params.audio_ctx = 256;
+        params.greedy.best_of = 1;
+        params.temperature = 0.0f;
+        params.temperature_inc = 0.0f; // one deterministic decode, no fallback sampling
+        params.n_threads = threads.load();
         params.language = "en";
         params.translate = false;
         params.no_context = true;
@@ -58,8 +68,19 @@ Java_org_thesis_voice_NativeWhisper_transcribe(JNIEnv * env, jclass, jstring pat
         params.print_progress = params.print_realtime = params.print_timestamps = params.print_special = false;
         params.abort_callback = aborted;
         params.abort_callback_user_data = &request;
-        if (whisper_full(context.get(), params, pcm.data(), count) != 0 || aborted(&request))
-            return fail(env, "inference failed, cancelled or timed out");
+        whisper_reset_timings(context.get());
+        const auto infer_start=Clock::now();
+        const int code=whisper_full(context.get(), params, pcm.data(), count);
+        const auto * timing=whisper_get_timings(context.get());
+        std::ostringstream metric;
+        metric << "{\"samples\":" << count << ",\"threads\":" << params.n_threads
+               << ",\"audio_ctx\":256,\"strategy\":\"greedy1\",\"code\":" << code
+               << ",\"wall_ms\":" << std::chrono::duration<double,std::milli>(Clock::now()-infer_start).count()
+               << ",\"encode_ms\":" << timing->encode_ms << ",\"decode_ms\":" << timing->decode_ms
+               << ",\"prompt_ms\":" << timing->prompt_ms << ",\"batch_ms\":" << timing->batchd_ms
+               << ",\"cancelled\":" << (generation.load()!=token?"true":"false") << "}";
+        save_metrics(metric.str());
+        if (code != 0 || aborted(&request)) return fail(env, "inference failed, cancelled or timed out");
         std::string text;
         for (int i = 0; i < whisper_full_n_segments(context.get()); ++i) {
             text += whisper_full_get_segment_text(context.get(), i);
@@ -82,4 +103,14 @@ Java_org_thesis_voice_NativeWhisper_prepare(JNIEnv * env, jclass, jstring path) 
     context.reset(whisper_init_from_file_with_params(model.c_str(), config));
     if (!context) { fail(env, "could not load offline model"); return; }
     loaded_model=model;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_thesis_voice_NativeWhisper_setThreads(JNIEnv * env, jclass, jint count) {
+    if (count!=2 && count!=4 && count!=6) { fail(env,"threads must be2,4,6"); return; }
+    threads.store(count);
+}
+extern "C" JNIEXPORT jstring JNICALL
+Java_org_thesis_voice_NativeWhisper_metrics(JNIEnv * env, jclass) {
+    std::lock_guard<std::mutex> lock(metrics_mutex); return env->NewStringUTF(metrics.c_str());
 }
