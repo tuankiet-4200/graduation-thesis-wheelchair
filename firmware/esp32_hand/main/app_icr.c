@@ -78,7 +78,10 @@ void app_main(void)
     tc_t clicks;tc_config_t click_config;tc_defaults(&click_config);
     if(!tc_init(&clicks,&click_config))return;
     hm_hand_t mode_control={0};
+    momentary_button_t input_button;mb_reset(&input_button);
+
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
+    bool mode_reserved=false;
     uint32_t cal_generation=0,cal_started=0;uint8_t cal_action=HC_CAL_NONE;
     uint64_t cal_epoch=0,cal_bridge=0;
     uint32_t cal_last_low=0;
@@ -139,6 +142,12 @@ void app_main(void)
 #if HAND_MODE_TRIPLE_CLICK
         mode_ui_tick(&mode_control,now);
         bool control_busy=mode_control.assembling || mode_control.waiting;
+        bool control_waiting=mode_control.waiting;
+        bool input_press_edge=!high && input_button.state==MB_RELEASED && !input_button.timing;
+        (void)input_press_edge;
+        (void)mb_poll(&input_button,high,now);
+        bool input_physical=link && available && s.have_sample && s.raw_valid &&
+            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS;
         /* UNKNOWN must never authorize movement, but cannot suppress genuine
          * released-Neutral proof needed by the separate F-01/K0 path. */
         bool control_hold=control_busy || (mode_control.uncertain && (!high || !valid || command));
@@ -170,6 +179,7 @@ void app_main(void)
         if(cal_hold && high && !cal_last_high)hand.stop_pending=true;
         bool cal_stored=cal_candidate_started && s.calibration_generation==cal_generation && s.calibration_result==2;
         if(cal_hold && cal_candidate_started && s.calibration_generation==cal_generation && s.calibration_result==3){
+            if(!cal_cancelled)ESP_LOGW("manual_cal","PREVIEW_REJECTED; long-hold calibration cancelled, short-click eligibility independent");
             cal_cancelled=true;cal_action=HC_CAL_CANCEL; /* Never resume a failed candidate while held. */
         }
         if(cal_hold && !cal_admitted && !cal_cancelled){
@@ -183,12 +193,14 @@ void app_main(void)
         cal_last_high=high;
         /* Two completed short clicks reserve press3 BEFORE deadman processing.
          * A normal press without that prefix has no additional movement delay. */
-        control_hold=control_hold || cal_hold || clicks.clicks>=2 || clicks.manual_reserved;
+        if(high && !clicks.clicks && !clicks.pending_release && !clicks.cooldown && !clicks.manual_reserved)mode_reserved=false;
+        if(input_press_edge && !mode_reserved && raw_physical && (!valid || command))mode_reserved=true;
+        control_hold=control_hold || cal_hold || mode_reserved || clicks.clicks>0 || clicks.manual_reserved;
 #endif
         uint8_t hand_db_before=(uint8_t)hand.button.state;bool active_before=hand.active;
         (void)hand_db_before;(void)active_before; /* Host SDK shims may discard log arguments. */
 #else
-        bool control_busy=false,control_hold=false;
+        bool control_busy=false,control_hold=false,control_waiting=false,input_physical=false;
 #endif
         if(!link || control_hold)icr_hand_input(&hand,high,false,false,0,now,now);
         else icr_hand_input(&hand,high,valid,sensor && s.transitioning,command,s.acquired_ms,now);
@@ -198,15 +210,20 @@ void app_main(void)
         uint8_t click_db_before=(uint8_t)clicks.button.state;
         (void)hand_db_after;(void)active_after;(void)click_db_before;
         bool neutral=link && valid && !s.transitioning && !command;
+        (void)neutral;
+        bool mode_safe=link && available && s.have_sample && s.raw_valid && s.reference_valid &&
+            (uint32_t)(now-s.acquired_ms)<=ICR_SAMPLE_MS && !hand.moved && hand.context.state==HR_OUTPUT_OFF;
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
         bool physical=raw_physical && !hand.moved;
         bool cal_safe=cal_hold && cal_admitted && !cal_cancelled;
         /* Reserve the third press even on an old/non-idle Bridge. It must not
          * fall through to ordinary motion just because calibration is denied. */
         bool mode_gesture;
-        if(cal_hold || cal_admitted)
-            mode_gesture=tc_manual_step(&clicks,high,neutral,cal_admitted && (!cal_hold || !cal_cancelled),now);
-        else mode_gesture=tc_manual_step(&clicks,high,neutral,physical,now);
+        /* Preview begins on press3, before short-click vs long-hold is known.
+         * Its stricter stability failure may cancel CALIBRATION only; it is not
+         * evidence that a fresh/raw-valid short mode gesture became unsafe.
+         * cal_safe still independently gates every PREPARE/FINISH/NVS action. */
+        mode_gesture=tc_manual_step(&clicks,high,mode_safe,physical,now);
         if(!cal_hold && !cal_denied && clicks.clicks==2 && clicks.button.state==MB_HELD &&
            (uint32_t)(now-clicks.press_low)>clicks.config.press_max_ms){
             cal_denied=true;
@@ -229,7 +246,7 @@ void app_main(void)
         if(mode_gesture){
             hm_hand_gesture(&mode_control,rf.challenge.bridge,now);
         }
-        if(mode_control.assembling && (!neutral || !high)){
+        if(mode_control.assembling && (!mode_safe || !high)){
             mode_control.assembling=false;mode_control.uncertain=true;mode_control.outcome=HM_UNKNOWN;
         }
 #endif
@@ -241,8 +258,8 @@ void app_main(void)
 #if ICR_HAND_INTERACTIVE_V2
             hand.restrict_pending ||
 #endif
-            (!control_busy && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
-            if(hand.stop_pending || (sensor && hr_hand_sample(&rf,s.acquired_ms,now))){
+            ((!control_busy || control_waiting) && (uint32_t)(now-publish_at)>=ICR_PERIOD_MS))){
+            if(hand.stop_pending || ((sensor || input_physical) && hr_hand_sample(&rf,s.acquired_ms,now))){
                 icr_packet_t p;hr_packet_t report;uint8_t raw[HR_BYTES];publish_at=now;
                 bool publish_valid=valid;
 #ifdef CONFIG_HAND_MANUAL_CALIBRATION
@@ -250,8 +267,14 @@ void app_main(void)
 #endif
                 if(icr_hand_take(&hand,now,s.acquired_ms,publish_valid,&p)){
                     p.hand=id;
-                    if(hr_hand_report(&rf,&p,s.acquired_ms,ms(),sensor,&report) && hr_encode(&report,raw))
-                        (void)rl_send_latest(raw,sizeof raw,ms());
+                    if(control_busy && p.type==ICR_COMMAND){p.flags=0;p.intent=0;p.command=0;}
+                    if(hr_hand_report(&rf,&p,s.acquired_ms,ms(),sensor || input_physical,&report)){
+#if HAND_MODE_TRIPLE_CLICK
+                        if(input_physical && report.type==HR_REPORT){report.flags|=HR_INPUT_VALID;
+                            if(!high || input_button.state!=MB_RELEASED)report.flags|=HR_INPUT_HELD;}
+#endif
+                        if(hr_encode(&report,raw))(void)rl_send_latest(raw,sizeof raw,ms());
+                    }
                 }
             }
         }
@@ -261,8 +284,11 @@ void app_main(void)
         if(!sent_stop && !hand.stop_pending && rl_idle() &&
            (uint32_t)(now-publish_at)>=ICR_PERIOD_MS){
             hr_packet_t request;uint8_t raw[HR_BYTES];
-            if(hm_hand_packet(&mode_control,&rf,id,s.acquired_ms,now,neutral && high,&request) && hr_encode(&request,raw)){
+            if(hm_hand_packet(&mode_control,&rf,id,s.acquired_ms,now,mode_safe && high && input_button.state==MB_RELEASED,&request) && hr_encode(&request,raw)){
                 bool submitted=rl_send_latest(raw,sizeof raw,now);publish_at=now;
+                ESP_LOGI("hand_mode","SUBMIT gesture=%lu attempt=%lu accepted=%u epoch=%016llx",
+                    (unsigned long)request.seq,(unsigned long)request.intent,submitted?1u:0u,
+                    (unsigned long long)request.session);
                 mode_control.assembling=false;mode_control.waiting=submitted;
                 mode_control.sent_at=now;
                 if(!submitted){mode_control.uncertain=true;mode_control.outcome=HM_UNKNOWN;}
@@ -278,13 +304,14 @@ void app_main(void)
         if(tc_diag_take(&clicks,&click_diag)){
             if(click_diag.reason==TC_ELIGIBILITY_LOST){
                 unsigned eligibility=mode_eligibility_bits(radio_healthy,&rf,available,&s,command,now);(void)eligibility;
-                ESP_LOGI("hand_mode","CLICK REJECT t=%lu p=%lu g=%lu total=%lu n=%u why=ELIGIBILITY_LOST e=%03x ra=%lu sa=%lu st=%u db=%u/%u/%u a=%u/%u hold=%u",
+                ESP_LOGI("hand_mode","CLICK REJECT t=%lu p=%lu g=%lu total=%lu n=%u why=ELIGIBILITY_LOST e=%03x ra=%lu sa=%lu st=%u db=%u/%u/%u a=%u/%u hold=%u raw=%u mode=%u",
                     (unsigned long)click_diag.at_ms,(unsigned long)click_diag.press_ms,
                     (unsigned long)click_diag.gap_ms,(unsigned long)click_diag.total_ms,
                     (unsigned)click_diag.clicks,eligibility,
                     (unsigned long)(now-rf.received_at),(unsigned long)(now-s.acquired_ms),
                     (unsigned)s.state,(unsigned)click_db_before,(unsigned)hand_db_before,(unsigned)hand_db_after,
-                    active_before?1u:0u,active_after?1u:0u,control_hold?1u:0u);
+                    active_before?1u:0u,active_after?1u:0u,control_hold?1u:0u,
+                    s.raw_valid?1u:0u,mode_safe?1u:0u);
             }else
                 ESP_LOGI("hand_mode","CLICK %s t=%lu p=%lu g=%lu total=%lu n=%u why=%s",
                     tc_edge_name(click_diag.edge),(unsigned long)click_diag.at_ms,

@@ -15,7 +15,7 @@ static bool schema(const hr_packet_t *p)
         (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE) && !p->after && !p->age;
 #endif
     if(p->type==HR_STOP)return p->hand && !p->flags && !p->command && !p->after && !p->age;
-    return p->type==HR_REPORT && p->hand && p->seq && p->command<=4 && !(p->flags&~15u) &&
+    return p->type==HR_REPORT && p->hand && p->seq && p->command<=4 && !(p->flags&~63u) && (!(p->flags&HR_INPUT_HELD) || (p->flags&HR_INPUT_VALID)) &&
         (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent)) &&
         (!p->command || (p->flags&ICR_ENABLE));
 }
@@ -50,7 +50,7 @@ void hr_bridge_invalidate(hr_bridge_t *h)
 }
 void hr_bridge_context(hr_bridge_t *h,uint64_t session)
 {
-    if(session!=h->session){hr_bridge_invalidate(h);h->session=session;h->seq=0;}
+    if(session!=h->session){hr_bridge_invalidate(h);h->session=session;h->seq=0;h->input_seen=false;h->input_retired_count=0;}
 }
 bool hr_bridge_challenge(hr_bridge_t *h,const icr_packet_t *s,uint32_t now,hr_packet_t *out)
 {
@@ -87,6 +87,24 @@ unsigned hr_bridge_receive(hr_bridge_t *h,const hr_packet_t *p,uint32_t now,icr_
     *out=(icr_packet_t){.type=ICR_COMMAND,.source=ICR_HAND,.session=p->session,.bridge=h->boot,
         .hand=p->hand,.seq=p->seq,.intent=p->intent,.age=p->age,.flags=(uint8_t)(p->flags&7u),.command=p->command};
     return HR_REPORT;
+}
+bool hr_bridge_input(hr_bridge_t *h,const hr_packet_t *p,uint32_t now,icr_packet_t *out)
+{
+    if(!schema(p) || !out || h->exhausted || p->type!=HR_REPORT ||
+       !(p->flags&HR_INPUT_VALID) || !(p->flags&HR_SAMPLE) || p->bridge!=h->boot ||
+       p->session!=h->session)return false;
+    for(unsigned i=0;i<h->input_retired_count;++i)if(h->input_retired[i]==p->hand)return false;
+    bool changed=h->input_seen && h->input_hand!=p->hand;
+    if(changed && h->input_retired_count==4u)return false;
+    if(h->input_seen && !changed && p->seq<=h->input_seq)return false;
+    hr_challenge_t c=h->history[p->challenge%HR_HISTORY];
+    if(c.id!=p->challenge || (uint32_t)(now-c.at)>=HR_TTL_MS || !p->after ||
+       p->after>=HR_TTL_MS || p->age>ICR_SAMPLE_MS || (uint32_t)p->after+p->age>=HR_TTL_MS)return false;
+    if(changed)h->input_retired[h->input_retired_count++]=h->input_hand;
+    h->input_seen=true;h->input_hand=p->hand;h->input_seq=p->seq;
+    *out=(icr_packet_t){.type=ICR_COMMAND,.source=ICR_HAND,.session=p->session,.bridge=h->boot,
+        .hand=p->hand,.seq=p->seq,.flags=(uint8_t)(ICR_INPUT_VALID|((p->flags&HR_INPUT_HELD)?ICR_INPUT_HELD:0u))};
+    return true;
 }
 bool hr_bridge_pending(const hr_bridge_t *h,const icr_packet_t *p,uint32_t now)
 {

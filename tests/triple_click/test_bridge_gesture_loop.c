@@ -18,8 +18,9 @@ static bool status_allowed(void);
 static const char *which;
 static hr_hand_t sender;
 static uint32_t last_submit;
-static hm_hand_t remote;static unsigned controls,modes,acks,dropped_ack;
+static hm_hand_t remote;static unsigned controls,modes,acks,dropped_ack,mode_inputs;
 static bool named(const char *s){return !strcmp(which,s);}
+static bool motion_input_case(void){return named("motion_metadata");}
 bool rl_use_latest(void){return true;}
 bool rl_send_latest(const uint8_t *raw,size_t n,uint32_t now)
 {
@@ -41,6 +42,21 @@ static bool radio_event(rl_event_t *e,uint32_t now)
         rf_once=true;++controls;remote.assembling=false;remote.waiting=true;remote.sent_at=now;
         *e=(rl_event_t){.at_ms=now,.length=HR_BYTES};CHECK(hr_encode(&report,e->raw));return true;
     }
+    if(!rf_once && sender.have && now%20u==2u){
+        hr_packet_t p={.type=HR_REPORT,.session=sender.challenge.session,.bridge=20,.hand=30,
+            .challenge=sender.challenge.challenge,.seq=now,.flags=HR_SAMPLE|HR_INPUT_VALID,
+            .after=(uint16_t)(now-sender.received_at),.age=0};
+        if(motion_input_case()){
+            p.flags|=ICR_VALID;
+            if(now>=100 && now<450){
+                p.flags|=ICR_PRESS|HR_INPUT_HELD;p.intent=1;
+                if(now<200 || now>=300)p.flags|=ICR_ENABLE;
+                else p.flags=(uint8_t)(HR_SAMPLE|HR_INPUT_VALID|HR_INPUT_HELD|ICR_PRESS);
+                if(now>=300)p.command=1;
+            }
+        }
+        if(p.after && p.after<HR_TTL_MS){rf_once=true;*e=(rl_event_t){.at_ms=now,.length=HR_BYTES};CHECK(hr_encode(&p,e->raw));return true;}
+    }
     return false;
 }
 static bool skip_uart(const icr_packet_t *p)
@@ -48,6 +64,7 @@ static bool skip_uart(const icr_packet_t *p)
 static bool status_allowed(void){return !(named("uart_loss") && tick>=181);}
 static void uart_packet(const icr_packet_t *p)
 {
+    if(p->type==ICR_COMMAND && (p->flags&ICR_INPUT_VALID))++mode_inputs;
     if(p->type==ICR_MODE)++modes;
     if(p->type==ICR_MODE || p->type==ICR_VOICE_REQUEST){
         icr_packet_t result=icr_voice_receive(&controller,p,true,tick);
@@ -57,6 +74,14 @@ static void uart_packet(const icr_packet_t *p)
 }
 static void runtime_tick(void)
 {
+    if(motion_input_case()){
+        if(tick==180)CHECK(controller.hand_control && controller.hand_neutral && !controller.starts);
+        return;
+    }
+    if(named("idle_input_only") || named("armed_input_suppressed")){
+        if(named("armed_input_suppressed")){voice.phase=VBL_ARMED;voice.arm_at=tick;voice.protocol.bound=true;}
+        CHECK(!controller.starts && !controller.authorized);return;
+    }
     hm_hand_tick(&remote,tick);
     /* Retained fake loop ends at650ms: first request early enough to
      * observe the unchanged500ms UI deadline and one later manual query. */
@@ -75,6 +100,15 @@ int main(int argc,char **argv)
     assert(argc==2);which=argv[1];scenario="rf_contract";icr_init(&controller,session);icr_hand_init(&publisher,30);
     if(setjmp(done)==0)app_main();
     CHECK(!bridge.fault && !controller.fault && !controller.authorized);
+    if(motion_input_case()){
+        CHECK(controller.starts==1 && !controller.authorized && !controller.intent);
+        printf("PASS actual Bridge held Neutral/restrict/direction/release metadata START=%u\n",controller.starts);return 0;
+    }
+    if(named("idle_input_only") || named("armed_input_suppressed")){
+        CHECK(!controller.starts && !controls && !modes);
+        CHECK(named("idle_input_only")?mode_inputs>0:mode_inputs==0);
+        printf("PASS actual Bridge %s mode-only UART packets=%u; no START/lease credit\n",which,mode_inputs);return 0;
+    }
     CHECK(!controller.starts && controls==2 && !hmb_busy(&hand_mode_control));
     CHECK(modes==(named("ack_submission_fail")?1u:2u) && acks==(named("ack_submission_fail")?1u:2u));
     if(named("ack_submission_fail"))CHECK(dropped_ack==1 && controller.selected==ICR_VOICE);

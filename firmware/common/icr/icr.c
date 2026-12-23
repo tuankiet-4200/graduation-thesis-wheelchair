@@ -30,7 +30,8 @@ static bool schema(const icr_packet_t *p)
             p->state<=ICR_FAULT &&
             (p->command==0 || p->command==ICR_HAND || p->command==ICR_VOICE);
 #endif
-    case ICR_COMMAND: return p->source==ICR_HAND && (!ICR_LITE || p->hand!=0) && p->state==0 && (p->flags&~7u)==0 &&
+    case ICR_COMMAND: return p->source==ICR_HAND && (!ICR_LITE || p->hand!=0) && p->state==0 && (p->flags&~(ICR_LITE?31u:7u))==0 &&
+        (!(p->flags&ICR_INPUT_HELD) || (p->flags&ICR_INPUT_VALID)) &&
         (!(p->flags&ICR_ENABLE) || ((p->flags&(ICR_VALID|ICR_PRESS))==(ICR_VALID|ICR_PRESS) && p->intent!=0)) &&
         (!p->command || (p->flags&ICR_ENABLE));
     case ICR_HELLO: return (p->source==ICR_HAND || p->source==ICR_BRIDGE) && !p->flags && !p->command && !p->state;

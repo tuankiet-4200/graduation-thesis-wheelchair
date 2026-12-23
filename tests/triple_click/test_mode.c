@@ -82,6 +82,9 @@ static void send_control(hr_packet_t p)
 {++now;hmb_receive(&b,&rf,&v,&p,now);}
 static void pump(bool stationary)
 {
+    icr_packet_t input={.type=ICR_COMMAND,.source=ICR_HAND,.session=central.session,.bridge=20,.hand=30,
+        .seq=now,.beacon=now,.flags=ICR_INPUT_VALID};
+    C(icr_receive(&central,&input,now));hmb_input_forwarded(&b,&input,now);
     icr_packet_t p;
     if(vbl_take(&v,now,&p)){
         if(p.type==ICR_MODE)++mode_requests;

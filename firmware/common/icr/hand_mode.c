@@ -16,10 +16,10 @@ void hm_hand_tick(hm_hand_t *h,uint32_t now)
     if(h->assembling&&(uint32_t)(now-h->gesture_at)>HM_ASSEMBLY_MS){h->assembling=false;h->uncertain=true;h->outcome=HM_UNKNOWN;}
     if(h->waiting&&(uint32_t)(now-h->sent_at)>=HM_UI_MS){h->waiting=false;h->uncertain=true;h->known=false;h->outcome=HM_UNKNOWN;}
 }
-bool hm_hand_packet(hm_hand_t *h,const hr_hand_t *rf,uint64_t hand,uint32_t acquired,uint32_t now,bool neutral,hr_packet_t *p)
+bool hm_hand_packet(hm_hand_t *h,const hr_hand_t *rf,uint64_t hand,uint32_t acquired,uint32_t now,bool eligible,hr_packet_t *p)
 {
     hm_hand_tick(h,now);
-    if(!p||!h->assembling||!neutral||!rf->have||rf->challenge.bridge!=h->bridge||
+    if(!p||!h->assembling||!eligible||!rf->have||rf->challenge.bridge!=h->bridge||
        (uint32_t)(rf->received_at-h->gesture_at)>=UINT32_C(0x80000000)||
        !hr_hand_sample(rf,acquired,now))return false;
     *p=(hr_packet_t){.type=HR_MODE_REQUEST,.session=rf->challenge.session,.bridge=h->bridge,.hand=hand,

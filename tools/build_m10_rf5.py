@@ -13,10 +13,13 @@ ap.add_argument("--hand-final",action="store_true",help="Approved manual Neutral
 ap.add_argument('--hand-recalibration',action='store_true',help='Hand-only reviewed dirty-source snapshot; no commit required')
 ap.add_argument('--m11',action='store_true',help='Reviewed Android/status-mode extension; retained final diagnostic configuration, no Hand build')
 ap.add_argument('--pwm-cap',type=int,choices=(200,300,400,500),help='Explicit M11 STM32 candidate saturation ceiling in permille')
+ap.add_argument('--mode-release',action='store_true',help='Reviewed independent released-button mode witness, affected RF5 boards only')
 a=ap.parse_args()
+if a.mode_release:assert a.hand_final and not a.hand_recalibration, 'Mode-release retains final calibration configuration'
 if a.m11:
  assert a.stage in ('bridge','powered') and a.hand_final and a.voice_path_diag
  allowed={'firmware/stm32_controller/SpeedControl/Inc/pi_speed.h','firmware/stm32_controller/ICRMotion/Src/icr_motion.c','firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c','firmware/common/icr/icr.c','firmware/common/icr/icr.h','firmware/common/icr/icr_lite.c','firmware/esp32_bridge/main/voice_b_lite.c','firmware/esp32_bridge/main/voice_b_lite.h','firmware/esp32_bridge/main/voice_udp_protocol.c','firmware/esp32_bridge/main/voice_udp_protocol.h'}
+ if a.mode_release:allowed|={'firmware/common/icr/hand_mode.c','firmware/common/icr/hand_mode.h','firmware/common/icr/hand_rf.c','firmware/common/icr/hand_rf.h','firmware/common/input/triple_click.h','firmware/esp32_hand/main/app_icr.c','firmware/esp32_bridge/main/app_b_lite.c','firmware/esp32_bridge/main/hand_mode_bridge.c','firmware/esp32_bridge/main/hand_mode_bridge.h'}
  changed=set(subprocess.check_output(['git','diff','HEAD','--name-only','--','firmware'],cwd=R,text=True).splitlines())
  assert changed<=allowed, 'Unexpected firmware changes in M11'
 
@@ -24,7 +27,9 @@ if a.pwm_cap is not None:assert a.stage=='powered' and a.m11 and a.hand_final an
 if a.hand_final:assert a.stage in ("hand","powered","bridge"), "Affected boards only"
 if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
 # The synchronized RF5 candidate requires V2 on BOTH ESPs and STM32.
-if a.hand_recalibration:
+if a.mode_release:
+ assert a.stage in ('hand','bridge','powered'), 'Affected boards only'
+elif a.hand_recalibration:
  assert a.stage=='hand' and a.hand_final and not a.voice_path_diag, 'Recalibration builds Hand only with retained final config'
  review=R/'docs/testing/evidence/M10_HAND_FINAL/recalibration_correction_20261222_01/receipt.json'
  approved=json.loads(review.read_text())['source_SHA256']

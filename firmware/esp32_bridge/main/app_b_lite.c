@@ -230,6 +230,11 @@ static void status_report(const icr_packet_t *p,uint32_t now)
     hr_bridge_context(&hand_rf,p->session);
 #endif
 }
+#ifdef HAND_RF_TWO_STAGE
+static icr_packet_t input_pending;
+static bool have_input_pending;
+static uint32_t input_arrived,input_issued;
+#endif
 static bool released_report(const icr_packet_t *p,uint32_t arrived,uint32_t now)
 {
     return uart_recovery.proof && bridge.have_status &&
@@ -354,6 +359,18 @@ void app_main(void)
                         else ++bridge.rejected;
                         continue;
                     }
+                    icr_packet_t input;
+                    if(!bridge.fault && !uart_recovery.active &&
+                       hr_bridge_input(&hand_rf,&report,ms(),&input)){
+                        /* No added UART traffic in ACTIVE/ARMED VOICE: this witness
+                         * is needed only for idle mode admission, never motion health. */
+                        have_input_pending=bridge.have_status && bridge.status.state!=ICR_RUNNING &&
+                            !bridge.status.command && !bridge.status.intent &&
+                            voice.phase==VBL_IDLE && !voice.protocol.bound;
+                        if(have_input_pending){input_pending=input;input_arrived=event.at_ms;
+                            input_issued=hand_rf.history[report.challenge%HR_HISTORY].at;}
+
+                    }
                     if(hmb_busy(&hand_mode_control) && report.type!=HR_STOP){++bridge.rejected;continue;}
 #endif
 #ifdef CONFIG_B_LITE_VOICE
@@ -369,6 +386,9 @@ void app_main(void)
                     /* Genuine cached STATUS only; never fabricate central time. */
                     if(!bridge.have_status || (uint32_t)(ms()-bridge.status_at)>=ICR_STATUS_MS){++bridge.rejected;continue;}
                     p.beacon=bridge.status.beacon;
+                    if(have_input_pending && input_pending.seq==p.seq && input_pending.session==p.session){
+                        p.flags|=input_pending.flags;have_input_pending=false;
+                    }
                 }
 #else
                 int result=icr_decode_result(event.raw,event.length,&p);
@@ -416,6 +436,18 @@ void app_main(void)
             icr_packet_t p;bool send=false;
             if(bridge.have_stop)send=icr_bridge_take(&bridge,ms(),&p);
 #ifdef CONFIG_B_LITE_VOICE
+            else if((voice.stop_pending || (voice.queued && voice.pending.type==ICR_VOICE_REQUEST && voice.pending.flags==ICR_V_STOP)) && vbl_take(&voice,ms(),&p)){send=true;if(p.type==ICR_STOP)trace_capture(BT_VOICE_STOP,0);}
+#ifdef HAND_RF_TWO_STAGE
+            else if(have_input_pending){
+                p=input_pending;have_input_pending=false;
+                send=!bridge.fault && !uart_recovery.active && bridge.have_status &&
+                    voice.phase==VBL_IDLE && !voice.protocol.bound && bridge.status.state!=ICR_RUNNING &&
+                    p.session==bridge.status.session && p.seq==hand_rf.input_seq &&
+                    (uint32_t)(ms()-input_arrived)<=ICR_QUEUE_MS &&
+                    (uint32_t)(ms()-input_issued)<HR_TTL_MS &&
+                    (uint32_t)(ms()-bridge.status_at)<ICR_STATUS_MS;
+            }
+#endif
             else if(vbl_take(&voice,ms(),&p)){send=true;if(p.type==ICR_STOP)trace_capture(BT_VOICE_STOP,0);}
 #endif
             else if((uint32_t)(ms()-hello_at)>=100u){
@@ -429,7 +461,8 @@ void app_main(void)
                      * Queue/wire time consumes this proof's160ms lifetime. */
                     p.beacon=bridge.status.beacon;
                     if(!bridge.have_status || (uint32_t)(ms()-bridge.status_at)>=ICR_STATUS_MS ||
-                       !hr_bridge_pending(&hand_rf,&p,ms())){++bridge.rejected;vTaskDelay(1);continue;}
+                       (!((p.flags&ICR_INPUT_VALID) && !(p.flags&(ICR_VALID|ICR_ENABLE|ICR_PRESS))) &&
+                        !hr_bridge_pending(&hand_rf,&p,ms()))){++bridge.rejected;vTaskDelay(1);continue;}
                 }
 #endif
                 uint8_t frame[ICR_FRAME_SIZE];size_t length=icr_frame(&p,frame);
@@ -439,6 +472,10 @@ void app_main(void)
                 if(!length || written!=(int)length)fail(6);
                 else if(p.type==ICR_LINK_FAULT)notice_sent=true;
                 else if(p.type==ICR_STOP && uart_recovery.active)uart_recovery.stop_sent=true;
+                else if(p.type==ICR_COMMAND && (p.flags&ICR_INPUT_VALID) &&
+                        !(p.flags&(ICR_VALID|ICR_ENABLE|ICR_PRESS))){
+                    hmb_input_forwarded(&hand_mode_control,&p,ms()); /* Mode-only, no UART recovery credit. */
+                }
                 else if((p.type==ICR_COMMAND
 #ifdef CONFIG_B_LITE_VOICE
                     || (p.type==ICR_VOICE_REQUEST && p.flags==ICR_V_OPEN)

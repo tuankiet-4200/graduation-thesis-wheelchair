@@ -33,3 +33,18 @@ $(O)/session_%: $(SESSION_NATIVE) ../icr_lite/voice_session_fixture.c
 	$(CC) $(FLAGS) $(TRIPLE) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DSTM32_OBSTACLE=0 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_NATIVE) -lm -o $@
 $(O)/session_san_%: $(SESSION_NATIVE) ../icr_lite/voice_session_fixture.c
 	$(CC) $(FLAGS) $(SAN) $(TRIPLE) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DSTM32_OBSTACLE=0 -DB2_ALLOW_VM=$* $(V_INC) $(SESSION_NATIVE) -lm -o $@
+
+# Current Hand manual-calibration build, with released-only mode admission.
+$(O)/mode_hand: test_hand_gesture_loop.c $(HM) $(HMB) $(CORE) $(V_SRC) | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(TRIPLE) -DCONFIG_HAND_MANUAL_CALIBRATION=1 $(APP_INC) -I$(V_APP) -I$(V_JSON) $^ -o $@
+$(O)/mode_hand_san: test_hand_gesture_loop.c $(HM) $(HMB) $(CORE) $(V_SRC) | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(SAN) $(TRIPLE) -DCONFIG_HAND_MANUAL_CALIBRATION=1 $(APP_INC) -I$(V_APP) -I$(V_JSON) $^ -o $@
+$(O)/mode_release: ../m11/test_mode_release.c $(CORE) $(HM)
+	mkdir -p $(O)
+	$(CC) $(FLAGS) $(TRIPLE) $(INC) $^ -o $@
+$(O)/mode_release_san: ../m11/test_mode_release.c $(CORE) $(HM)
+	$(CC) $(FLAGS) $(SAN) $(TRIPLE) $(INC) $^ -o $@
+$(O)/hand_final: test_hand_ordinary.c $(HM) $(CORE) | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(TRIPLE) -DCONFIG_HAND_MANUAL_CALIBRATION=1 $(APP_INC) $^ -o $@
+$(O)/hand_final_san: test_hand_ordinary.c $(HM) $(CORE) | ../icr_hand/build/stubs ../icr_bridge/build/stubs
+	$(CC) $(FLAGS) $(SAN) $(TRIPLE) -DCONFIG_HAND_MANUAL_CALIBRATION=1 $(APP_INC) $^ -o $@

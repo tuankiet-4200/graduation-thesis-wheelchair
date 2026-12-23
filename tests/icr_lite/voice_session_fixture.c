@@ -56,6 +56,14 @@ void vs_tick(uint32_t at)
         if(!bridge_tx_pending && vbl_take(&gateway,now,&bridge_tx)){bridge_tx_pending=true;bridge_tx_at=now+5;}
     }
 }
+static void vs_released_mode_input(void)
+{
+    static uint32_t input_serial;
+    if(g_icr_stm32.runtime.authorized || g_icr_stm32.runtime.fault)return;
+    frame((icr_packet_t){.type=ICR_COMMAND,.source=ICR_HAND,.bridge=33,.hand=55,
+        .session=g_icr_stm32.runtime.session,.seq=++input_serial,.beacon=now,.flags=ICR_INPUT_VALID});
+    for(unsigned i=0;i<5;++i)vs_tick(now+1u);
+}
 void vs_init(uint32_t at)
 {
     CHECK(!initialised++);bridge_online=true;uart_online=true;
@@ -63,7 +71,7 @@ void vs_init(uint32_t at)
     vbl_init(&gateway,33);
     for(unsigned i=0;i<400;++i)vs_tick(now+1u);
     CHECK(g_b2_status.feedback_valid && !g_icr_stm32.runtime.fault);
-    CHECK(vbl_mode(&gateway,ICR_VOICE,now));
+    vs_released_mode_input();CHECK(vbl_mode(&gateway,ICR_VOICE,now));
     for(unsigned i=0;i<80;++i)vs_tick(now+1u);
     CHECK(gateway.mode==ICR_VOICE && !g_icr_stm32.runtime.authorized);
     CHECK(gateway.status.session==g_icr_stm32.runtime.session);
@@ -81,7 +89,7 @@ void vs_hold_tx(unsigned value){hold_uart=value!=0;}
 void vs_encoder_hold(unsigned value){encoder_hold=value!=0;}
 void vs_service_period(unsigned value){CHECK(value>=1 && value<=20);stm_period=value;stm_at=now;}
 void vs_hand_stop(void){frame((icr_packet_t){.type=ICR_STOP,.source=ICR_HAND});}
-void vs_mode(unsigned mode){CHECK(vbl_mode(&gateway,(uint8_t)mode,now));}
+void vs_mode(unsigned mode){vs_released_mode_input();CHECK(vbl_mode(&gateway,(uint8_t)mode,now));}
 uint32_t vs_time(void){return now;}
 uint32_t vs_authorized(void){return g_icr_stm32.runtime.authorized?1u:0u;}
 uint32_t vs_starts(void){return g_b2_status.starts;}

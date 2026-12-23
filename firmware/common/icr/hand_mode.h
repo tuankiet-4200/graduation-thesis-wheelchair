@@ -14,7 +14,7 @@ typedef struct {
 } hm_hand_t;
 void hm_hand_gesture(hm_hand_t *,uint64_t bridge,uint32_t now);
 void hm_hand_tick(hm_hand_t *,uint32_t now);
-bool hm_hand_packet(hm_hand_t *,const hr_hand_t *,uint64_t hand,uint32_t acquired,uint32_t now,bool neutral_released,hr_packet_t *);
+bool hm_hand_packet(hm_hand_t *,const hr_hand_t *,uint64_t hand,uint32_t acquired,uint32_t now,bool eligible_released,hr_packet_t *);
 bool hm_hand_result(hm_hand_t *,const hr_packet_t *,uint64_t hand);
 /* Control freshness only; never touches the RF motion lease or release gate. */
 bool hm_request_fresh(const hr_bridge_t *,const hr_packet_t *,uint32_t now);

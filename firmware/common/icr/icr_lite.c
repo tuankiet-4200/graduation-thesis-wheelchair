@@ -19,7 +19,7 @@ static void revoke(icr_runtime_t *r)
         r->voice_outcome=r->fault?ICR_R_FAULT:ICR_R_REVOKED;
     r->authorized=false;r->command=0;r->released=false;r->have_seq=false;r->have_rx=false;
     r->intent=0;r->floor=0;r->output_inhibited=true;
-    r->source_released=false;
+    r->source_released=false;r->input_seen=r->input_released=false;
 #if ICR_HAND_INTERACTIVE_V2
     r->hand_control=false;r->hand_neutral=false;
 #endif
@@ -110,6 +110,12 @@ bool icr_hand_complete(icr_runtime_t *r)
     hand_pause(r);r->hand_neutral=false;return true;
 }
 #endif
+static bool mode_released(const icr_runtime_t *r,uint64_t bridge,uint32_t now)
+{
+    return r->input_seen && r->input_released && r->input_bridge==bridge &&
+        (uint32_t)(now-r->input_rx)<ICR_TIMEOUT_MS &&
+        (uint32_t)(now-r->input_beacon)<ICR_BEACON_MS;
+}
 static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool stationary,bool recovery_hand,uint32_t now)
 {
     icr_tick(r,now);
@@ -117,7 +123,11 @@ static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool st
     if(!p || !icr_encode(p,raw))return (icr_packet_t){0};
     if(p->type==ICR_MODE){
         if(p->session==r->session && (uint32_t)(now-p->beacon)<=ICR_BEACON_MS &&
-           (r->mode_bridge!=p->bridge || p->seq>r->mode_seq)){
+           (r->mode_bridge!=p->bridge || p->seq>r->mode_seq) &&
+           ((p->command==0) || /* Existing restrictive OFF may revoke even held/active. */
+            (stationary && r->output_inhibited && !r->authorized && !r->intent && !r->fault &&
+             !(r->selected==ICR_VOICE && r->released && r->voice_outcome==ICR_R_AUTHORIZED) && mode_released(r,p->bridge,now)) ||
+            (recovery_hand && r->fault && p->command==ICR_HAND))){
             r->mode_bridge=p->bridge;r->mode_seq=p->seq;r->bridge=p->bridge;
             /* Restrictive even when physical settling prevents selection. */
             revoke(r);
@@ -130,9 +140,7 @@ static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool st
         bool query_context=p->session==r->session && (uint32_t)(now-p->beacon)<=ICR_BEACON_MS;
         bool arm_authority=r->selected==ICR_VOICE && r->released && r->have_rx &&
                            r->voice_outcome==ICR_R_AUTHORIZED;
-        bool released_hand=r->selected==ICR_HAND && r->source_released && r->have_rx &&
-                           (uint32_t)(now-r->last_rx)<ICR_TIMEOUT_MS &&
-                           (uint32_t)(now-r->beacon)<ICR_DEADLINE_MS;
+        bool released_hand=mode_released(r,p->bridge,now);
         if(p->flags==ICR_V_QUERY && query_context){
             /* Read-only: no accepted/seq/proof/epoch/authority mutation. */
             uint16_t bits=(uint16_t)((stationary?ICR_Q_STATIONARY:0u)|
@@ -144,7 +152,7 @@ static icr_packet_t voice_receive(icr_runtime_t *r,const icr_packet_t *p,bool st
                 .beacon=now,.command=r->selected,.state=r->state,.age=bits};
         }else if((p->flags==ICR_V_MODE_HAND || p->flags==ICR_V_MODE_VOICE) && query_context &&
                   stationary && !r->authorized && !arm_authority && !r->intent && !r->fault &&
-                  (r->selected!=ICR_HAND || released_hand)){
+                  r->output_inhibited && released_hand){
             /* Same actual MODE gate/revocation/replay policy as physical control. */
             icr_packet_t mode={.type=ICR_MODE,.source=ICR_BRIDGE,.bridge=p->bridge,
                 .session=p->session,.seq=p->seq,.beacon=p->beacon,
@@ -212,6 +220,23 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
     if(p->type==ICR_LINK_FAULT){icr_fault(r,ICR_TRANSPORT);return true;}
     /* HELLO is diagnostic/liveness, never a required binding or an authority. */
     if(p->type==ICR_HELLO)return true;
+    if(p->type==ICR_COMMAND && p->source==ICR_HAND && (p->flags&ICR_INPUT_VALID)){
+        if(!p->hand || !p->bridge || p->session!=r->session || !p->session ||
+           (uint32_t)(now-p->beacon)>ICR_BEACON_MS){++r->rejected;return false;}
+        if(r->input_seen && (r->input_hand!=p->hand || r->input_bridge!=p->bridge)){
+            /* Input identity is separate from motion binding. An idle peer
+             * reboot retires the epoch, never grants motion. Inactive HAND
+             * cannot retire an owned VOICE session. */
+            bool voice_owned=r->selected==ICR_VOICE && (r->authorized || r->intent ||
+                (r->released && r->voice_outcome==ICR_R_AUTHORIZED));
+            if(!voice_owned)revoke(r);
+            ++r->rejected;return false;
+        }
+        if(r->input_seen && p->seq<=r->input_seq){++r->rejected;return false;}
+        r->input_seen=true;r->input_hand=p->hand;r->input_bridge=p->bridge;r->input_seq=p->seq;
+        r->input_rx=now;r->input_beacon=p->beacon;r->input_released=!(p->flags&ICR_INPUT_HELD);
+        if(!(p->flags&(ICR_VALID|ICR_ENABLE|ICR_PRESS)) && !p->intent && !p->command)return true;
+    }
     if(p->type!=ICR_COMMAND || p->source!=ICR_HAND || r->selected!=ICR_HAND || !p->hand || !p->bridge ||
        !p->session || p->session!=r->session || (uint32_t)(now-p->beacon)>ICR_BEACON_MS){++r->rejected;return false;}
     if((r->bridge && p->bridge!=r->bridge) || (r->hand && p->hand!=r->hand)){
@@ -229,7 +254,10 @@ bool icr_receive(icr_runtime_t *r,const icr_packet_t *p,uint32_t now)
     /* A fresh publisher transition is restrictive, never a Neutral proof or
      * permission. A true input failure/release publishes global STOP instead.
      * Keep an already established Neutral only before its first direction. */
-    if(p->flags==ICR_PRESS && p->intent && r->hand_control && p->intent==r->intent) {
+    /* Released-input metadata is orthogonal to the existing held restriction.
+     * It cannot turn a real dwell/transitional PRESS into an invalid release. */
+    if((p->flags&(ICR_VALID|ICR_ENABLE|ICR_PRESS))==ICR_PRESS &&
+       p->intent && r->hand_control && p->intent==r->intent) {
         hand_pause(r);return true;
     }
 #endif

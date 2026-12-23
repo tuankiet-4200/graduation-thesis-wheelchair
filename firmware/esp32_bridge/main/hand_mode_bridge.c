@@ -1,6 +1,11 @@
 #include "hand_mode_bridge.h"
 #if HAND_MODE_TRIPLE_CLICK
 #include <string.h>
+void hmb_input_forwarded(hmb_t *h,const icr_packet_t *p,uint32_t now)
+{
+    if(p->type!=ICR_COMMAND || !(p->flags&ICR_INPUT_VALID))return;
+    h->release_epoch=p->session;h->release_at=now;h->released=!(p->flags&ICR_INPUT_HELD);
+}
 bool hmb_busy(const hmb_t *h){return h->state!=HMB_IDLE;}
 static void finish(hmb_t *h,vbl_t *v,uint8_t outcome,const icr_packet_t *p)
 {
@@ -72,6 +77,10 @@ void hmb_tick(hmb_t *h,vbl_t *v,uint32_t now)
         if((uint32_t)(v->status.beacon-h->epoch_beacon)>=UINT32_C(0x80000000))return;
         if(v->status.session!=h->stopped_epoch || v->status.state==ICR_FAULT ||
            v->status.command || v->status.intent){hmb_cancel(h,v);return;}
+        /* STOP may retire the epoch. Wait for real released input from the NEW
+         * challenge/session, already submitted before MODE on this UART. */
+        if(!h->released || h->release_epoch!=h->stopped_epoch ||
+           (uint32_t)(now-h->release_at)>=HR_TTL_MS)return;
         if(!vbl_mode(v,h->target,now)){hmb_cancel(h,v);return;}
         h->wire=v->pending.seq;h->wire_type=v->pending.type;h->state=HMB_MODE;
     }else if(!(v->queued||v->awaiting)||v->pending.seq!=h->wire||v->pending.type!=h->wire_type)hmb_cancel(h,v);

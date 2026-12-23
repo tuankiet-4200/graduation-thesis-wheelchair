@@ -31,6 +31,9 @@
 #define ICR_VALID 1u
 #define ICR_ENABLE 2u
 #define ICR_PRESS 4u
+/* RF5 mode-only raw input witness; NEVER Neutral or motion authority. */
+#define ICR_INPUT_VALID 8u
+#define ICR_INPUT_HELD 16u
 enum { ICR_HELLO=1, ICR_COMMAND, ICR_STOP, ICR_STATUS, ICR_LINK_FAULT, ICR_MODE, ICR_VOICE_REQUEST, ICR_RESULT };
 enum { ICR_HAND=1, ICR_BRIDGE, ICR_STM32, ICR_VOICE };
 enum { ICR_IDLE, ICR_READY, ICR_RUNNING, ICR_FAULT };
@@ -73,7 +76,10 @@ typedef struct {
     uint32_t voice_seq, voice_active, mode_seq;
     uint64_t mode_bridge;
     uint8_t voice_outcome;
-    bool source_released; /* Latest fresh VALID/Neutral/debounced-release report. */
+    bool source_released; /* Existing motion/recovery release semantics unchanged. */
+    uint64_t input_hand,input_bridge;
+    uint32_t input_seq,input_rx,input_beacon;
+    bool input_seen,input_released; /* Mode-only, independent from Neutral and motion RX. */
     bool comm_incident; /* Count/revoke once until genuine fresh-source resync. */
 #if ICR_HAND_INTERACTIVE_V2
     bool hand_control, hand_neutral; /* Control hold is not motor permission. */

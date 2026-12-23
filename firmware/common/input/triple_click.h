@@ -25,9 +25,10 @@ void tc_defaults(tc_config_t *);
 /* Observer only. No IO or dead-man mutation. neutral_fresh must be true on EVERY
  * observation; ordinary dead-man processing/release STOP precedes this call. */
 bool tc_step(tc_t *,bool high,bool neutral_fresh,uint32_t now);
-/* Same short-click timing; third hold is reserved for manual calibration.
+/* mode_eligible is independent of old Neutral; cal_safe still controls the
+ * separate calibration hold path. Same short-click timing; third hold is reserved for manual calibration.
  * cal_safe is fresh valid raw IMU + nonmoving central state, NOT old Neutral. */
-bool tc_manual_step(tc_t *,bool high,bool neutral_fresh,bool cal_safe,uint32_t now);
+bool tc_manual_step(tc_t *,bool high,bool mode_eligible,bool cal_safe,uint32_t now);
 /* At most one diagnostic per step; read after ordinary STOP/report publication.
  * PRESS/RELEASE are emitted only after20ms stable qualification. Durations use
  * first observed LOW/HIGH candidates; total ends at third qualified release. */

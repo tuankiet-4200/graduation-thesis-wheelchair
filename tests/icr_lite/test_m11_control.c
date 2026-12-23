@@ -17,10 +17,11 @@ int main(int argc,char **argv)
         CHECK(g_icr_stm32.runtime.last_rx==saved_rx && g_icr_stm32.runtime.voice_seq==saved_seq && !vs_starts() && !vs_authorized());
         for(unsigned i=0;i<8;++i){run_ms(50);control("QUERY_STATUS",NULL);}CHECK(!vs_starts() && !vs_authorized());
     }else if(!strcmp(c,"mode")){
+        vs_released_mode_input();
         control("MODE_REQUEST","HAND");CHECK(strstr(last_json,"\"status\":\"ACK\"") && gateway.mode==ICR_HAND);
         control("MODE_REQUEST","VOICE");CHECK(strstr(last_json,"\"status\":\"REJECT\"")); /* no fresh released HAND proof */
         icr_packet_t hand={.type=ICR_COMMAND,.source=ICR_HAND,.session=g_icr_stm32.runtime.session,
-            .bridge=33,.hand=55,.seq=1,.beacon=now,.flags=ICR_VALID};frame(hand);run_ms(5);
+            .bridge=33,.hand=55,.seq=1,.beacon=now,.flags=ICR_INPUT_VALID};frame(hand);run_ms(5);
         for(unsigned k=0;k<7;++k){hand.seq++;hand.beacon=now;frame(hand);run_ms(30);}
         control("MODE_REQUEST","VOICE");CHECK(strstr(last_json,"\"status\":\"ACK\"") && gateway.mode==ICR_VOICE);
         CHECK(!vs_starts() && !vs_authorized());
