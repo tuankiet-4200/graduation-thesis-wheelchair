@@ -1,0 +1,175 @@
+{
+  "classification": "SOFTWARE_VERIFIED_BUILT_NOT_DEPLOYED",
+  "baseline_HEAD": "defc22b372e2dab3d8735706ca3f3cccd30af581",
+  "root_causes": {
+    "Triple": "Calibration preview GYRO failure cancels short Triple after physical confirmed VOICE; 7 hardware events + actual Hand-loop reproducer",
+    "HAND": "Deployed central exact PRESS flags equality ignores orthogonal input-witness metadata; restrictive frame28 revokes epoch; central and actual Bridge-loop baseline fail/candidate PASS",
+    "Android": "UNDETERMINED: new APK1.4 powered session logs not available locally; grammar already supports left/right; no ASR or deadline change"
+  },
+  "hardware_causality_limits": "HAND last powered failure lacks post-trial snapshot; no claim that candidate is hardware verified or intermittent VOICE silence fixed",
+  "source_delta_from_deployed": [
+    "firmware/common/icr/icr_lite.c",
+    "firmware/esp32_hand/main/app_icr.c"
+  ],
+  "reviewed_files_sha256": {
+    "firmware/common/icr/icr_lite.c": "bc95a69c2a561842fc28a6663942914755788deeb06b58aa754a118b4db5ccbe",
+    "firmware/esp32_hand/main/app_icr.c": "8004d98d7afb2bc3af4d5670fa29cffe1d6fbae50706f2c60c85ee38a2859ed0",
+    "tests/m11/test_mode_release.c": "2663b459cef5fcfcaab8b65d20f86e46d62a47c552b52cda53c376f0cd9dd508",
+    "tests/triple_click/test_hand_gesture_loop.c": "9f9f3652fe6522724335551de9a8ce6634e08ea89d03a4f971a94d0873059c63",
+    "tests/triple_click/test_bridge_gesture_loop.c": "6270511485580e007cdfdf106f266f29717a8ca02282756b43b83f050dd4801d",
+    "tests/triple_click/Makefile": "93ed86b709c9c12ac55a2789f9130983bfe76908fe3739cf64499005120a5c33",
+    "tests/m11/test_final_regression_deploy.py": "01c0a0c38fedfb5f21e1790afc9efb1659d3ac6cc5b1ee4ee360193a8d211648",
+    "tools/deploy_m11_final_regression.py": "d7cadd5e7535ec6e8f7f8918e604f47e1b497ed430cbf179608b8e497003eb78",
+    "tools/read_m11_deployed_current.py": "8156b2e80f80b182e1457ab4020a3de2a9a9eab3bfcea67f0b77c2ce2b7a00e3"
+  },
+  "native_new_executions_PASS": 80,
+  "manual_NVS_new_executions_PASS": 2,
+  "deployment_mock_test_methods_PASS": 6,
+  "baseline_expected_failures": [
+    {
+      "name": "hand_preview_gyro",
+      "exit": -6,
+      "expected": "FAIL before correction"
+    },
+    {
+      "name": "central_metadata",
+      "exit": -6,
+      "expected": "FAIL before correction"
+    },
+    {
+      "name": "bridge_motion",
+      "exit": -6,
+      "expected": "FAIL before correction"
+    }
+  ],
+  "builds": [
+    {
+      "command": [
+        "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+        "-B",
+        "tools/build_m10_rf5.py",
+        "powered",
+        "--out",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/final_regression_20261223_01/cap30",
+        "--hand-final",
+        "--m11",
+        "--voice-path-diag",
+        "--mode-release",
+        "--pwm-cap",
+        "300"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M11/final_regression_20261223_01/build_candidate_0.txt"
+    },
+    {
+      "command": [
+        "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+        "-B",
+        "tools/build_m10_rf5.py",
+        "powered",
+        "--out",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/final_regression_20261223_01/cap40",
+        "--hand-final",
+        "--m11",
+        "--voice-path-diag",
+        "--mode-release",
+        "--pwm-cap",
+        "400"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M11/final_regression_20261223_01/build_candidate_1.txt"
+    },
+    {
+      "command": [
+        "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+        "-B",
+        "tools/build_m10_rf5.py",
+        "powered",
+        "--out",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/final_regression_20261223_01/cap50",
+        "--hand-final",
+        "--m11",
+        "--voice-path-diag",
+        "--mode-release",
+        "--pwm-cap",
+        "500"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M11/final_regression_20261223_01/build_candidate_2.txt"
+    },
+    {
+      "command": [
+        "/home/kietnt/.espressif/python_env/idf5.4_py3.14_env/bin/python",
+        "-B",
+        "tools/build_m10_rf5.py",
+        "hand",
+        "--out",
+        "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/final_regression_20261223_01/hand_build",
+        "--hand-final",
+        "--mode-release"
+      ],
+      "actual_exit": 0,
+      "log": "docs/testing/evidence/M11/final_regression_20261223_01/build_candidate_3.txt"
+    }
+  ],
+  "candidate_manifest_sha256": "aa42c9ad6dbc78919f7d587aef964f5e7aaaff441ce02d4199480ed333465b53",
+  "raw_inventory_sha256": "f946e8f0fb66e951560369c68d27d036273a19ca040eb5eae1d28efbfd247cf3",
+  "raw_log_review": {
+    "bytes": 69980,
+    "lines": 679,
+    "GYRO_preview_failures": 7,
+    "eligibility_rejections": 8,
+    "REQUEST": 3,
+    "RESULT": 2,
+    "RAW_IMU_INVALID": "Correct safety rejection, exact numeric failing sample not saved by500ms MPU logs",
+    "e36f_set_bits": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9
+    ]
+  },
+  "preservation": {
+    "retained_raw_files": 26,
+    "all_rehashed": true,
+    "Bridge_image_unchanged": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 819472,
+      "sha256": "2a948daf74f36ca015079d9e6c4f748bd6e8976fd28aa805c3e0ac269fcf148f",
+      "offset": "0x10000"
+    },
+    "APK_unchanged": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/artifacts/Wheelchair-Control-M11-1.4.apk",
+      "bytes": 73818123,
+      "sha256": "9e2c48c9c7305bef5dbf8f526f47f6b489c7ad7b789cdbd143c62817415c5af4"
+    },
+    "rollback": {
+      "hand": {
+        "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/artifacts/wheelchair_hand_m4_2a.bin",
+        "bytes": 783824,
+        "sha256": "1d1458abf60489c2f10a4ff8af80596956d0e12fca73214b1bedbd402e2b0585",
+        "offset": "0x10000"
+      },
+      "stm32": {
+        "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+        "bytes": 40188,
+        "sha256": "3e9563f0517e72c958be300f71fe86098d1be7ebfbf0cc5e7923cf99664a5939",
+        "offset": "0x08000000"
+      }
+    }
+  },
+  "hardware_execution": false,
+  "reset_or_flash": false,
+  "push": false,
+  "remaining": [
+    "Review current STM32 RAM before deployment/reset",
+    "Pull existing APK1.4 session logs; classify local-ASR vs transport vs central faults",
+    "Operator review/approval then affected STM32+Hand application deployment only",
+    "VM-OFF functional review then separately approved poweredcap30 validation",
+    "PWM40/50 only after current/thermal readiness; M12 after M11 acceptance"
+  ]
+}

@@ -1,3 +1,221 @@
+**24 December — checkpoint HAND/VOICE now; no higher-speed implementation.**
+Operator chooses to retain30RPM/cap30%/Kp4/Ki10 and defer obstacle integration.
+Preserve deployment identity PASS, scoped operator HAND/mode/VOICE/ground results
+and all old failures. [Checkpoint](docs/testing/M11_HAND_VOICE_CHECKPOINT_VI.md) describes
+exact images, measured-vs-observed scope and remaining reliability/current/thermal/
+ground-angle limits. Verified local archive6541members/463059514bytes,30prior archives
+and75historical payloads intact; narrow ignores leave manifests/PASS/ABORT reviewable.
+No firmware/build/flash/device action or push in checkpoint. Next M12 only when user
+starts it; do not resume speed/PWM tuning or repetitive acceptance campaigns.
+
+**24 December — ground cap30 observed working better; requested more speed, design pending.**
+Operator crossed small uneven floor features and found modest speed improvement;
+no new RPM/duty/current/thermal measurement. [Report](docs/testing/evidence/M11/final_regression_20261223_01/operator_ground_cap30_20261224.json).
+Exact current target30RPM/cap30%, Kp4/Ki10, nominal20ms PI; nominal43mm wheel at30RPM
+is0.0675m/s, not a measured ground speed. Existing cap40/50 builds still target30.
+Motion/Monitor reject target above30; review those contracts before any higher-RPM
+candidate. No approved new target/cap/gain values, no implementation/build/flash.
+
+**24 December — latest operator functionality report; next is cap30 ground readiness.**
+HAND movement and both stationary HAND/VOICE transitions now work per operator;
+VOICE recognition works. [Report/scope](docs/testing/evidence/M11/final_regression_20261223_01/operator_functional_update_20261224.json).
+Do not claim all directions, measured release STOP, fresh instrumented ACKs or
+powered VOICE/ACTIVE spoken STOP from this brief report. Earlier idle proof absence
+is historical measured data, not contradicted/rewritten by later movement report.
+No further flash needed. Reuse electrical/mechanical/cutoff checks; confirm essential
+release STOP before short controlled riderless level-ground HAND cap30 test. VOICE
+execution/STOP and ground measurements only within actual evidenced scope. Keep
+current/thermal and intermittent VOICE limitations; no40/50 escalation, commit/push
+or obstacle integration from this operator update.
+
+**24 December — corrective deployment complete; do not reflash any board.**
+STM32cap30 `final_regression_deploy_20261223_01` full live40196byte identity PASS;
+Hand `final_regression_hand_20261224_10` full784128byte identity PASS. SHA256
+`98f1ba93…56b0527` / `df235263…7d1c9`; Bridge unchanged. Final Hand verification
+assembles198 retained SDK post-write chunks +11fresh; full856064byte desired-span
+comparison preserves boot/partition/NVS/tail. Final session read-only; application
+reset requested after PASS. [Acceptance/receipt inventory](docs/testing/evidence/M11/final_regression_20261223_01/deployment_acceptance_20261224.json).
+All11previous Hand ABORTs/partial writes and rollback retained. Do not use old40188byte
+deployed ELF layout: `deploy_m11_final_regression.py idle` now needs corrected cap30
+layout and Hand session10, see latest `M11_FINAL_REGRESSION_CLOSEOUT_VI.md` preface.
+Stop on fault; no automatic K0/reset. Reverse short3/HAND movement hardware retest
+pending, identity PASS does not authorize powered motion. Keep scoped Android VOICE
+operator success and reliability/current/thermal limitations; no commit/push or M12.
+Older deployment-pending advice below is historical.
+
+**23 December — Android powered logs analyzed; output-only ASR defect corrected, APK1.5 built NOT INSTALLED.**
+22pulled files/7008177bytes preserved and rehashed. Main session1798039213090 has28
+actual START ACCEPTED (12STOPPED/7COMPLETED/9RUN_LIMIT);10active spokenSTOP and2ASR-
+triggered STOP. Max app-logged active feedback gap96ms/KEEP79ms; no ACTIVE feedback
+silence or central fault in that session.99ASR jobs:65normal (median252ms),34JNI
+oversized transcripts (median1219.5ms/code0), queue0–4ms;2additional startup-noise
+errors. Not a2s inference timeout in this main session. Raw clips/text unavailable,
+so exact acoustic/repetition cause not uniquely proven. [Analysis/APK/install/test](docs/testing/M11_ANDROID_BOUNDED_SPEECH_VI.md):
+bounded16token/single-segment decode with natural EOT mandatory; NEVER authorize a
+truncated command prefix. Completed unusable speech is rejected without idle worker
+recovery; ACTIVE still STOP, ambiguous ARM/START/transport/FAULT/real worker failures
+stay protected. All deadlines/manual-free automatic execution/continuous listening/
+strict grammar unchanged.73JUnit executions +exact JNI boundary mocks +native safety
+PASS; retained PCM6/7matches (Left Lars safely rejected), no phone performance claim.
+APK1.5 arm64/same cert/model/grammar,73818839bytes SHA f6bb42fa…f3073e28, not installed
+or hardware-verified. Existing Hand/STM32 corrective builds unchanged, no Bridge or
+further firmware rebuild. Separate redSTOP timeout followed176773ms absent host RX;
+retain genuine BLOCKED and unresolved communication limitation. M11/physical/PWM50
+acceptance pending; no automatic deployment/hardware/commit/push, M12 remains deferred.
+
+**23 December — new deployed current RAM capture healthy; Android log export not yet connected.**
+`mode_postdeploy_fault_50_hgfib`: actual HAND/READY1, ICR/backend/Monitor0,
+output inhibited/authority/STBY/CCR/PI/permit0, START/icr_starts0. Released accepted
+Hand flags9=VALID+mode-input, fresh20/39ms/current epoch; accepted+35/RX+2086,
+no new UART/parser/overflow/comm/recovery errors. No K0/reset needed. Uptime182823ms,
+recoveries0/peer IDs differ from prior K0 capture: do not call this same-boot
+continuity or proof of original hard-fault cause. Normal-source candidate corrections
+still BUILT/NOT DEPLOYED; no powered validation from idle proof. Android ADB pull
+reported no devices found; empty android_final_review_gfnDz9 retained, no phone logs
+collected or analyzed. Next connect/unlock phone with USB debugging/authorization,
+pull existing sessions only; no app reinstall/board reset/rebuild. Current raw/ABORT
+preserved and reviewed under final_regression_20261223_01/current_readiness_review.json.
+No hardware action, commit or push by Codex.
+
+**23 December — final M11 regressions reproduced/corrected; Hand+STM32 candidates built, NOT DEPLOYED.**
+Full Hand RX69980bytes/679lines:7 VOICE press3 PREVIEW→FAILED GYRO→click eligibility
+cancellations before any reverse REQUEST. Calibration stability failure incorrectly
+cancelled a raw-valid short mode gesture. Hand now separates short-mode eligibility
+from failed calibration candidate; raw-invalid/identity/freshness/STOP/NVS guards
+unchanged. Actual central+Bridge-loop reproducer also proves flags28 (PRESS plus
+new input metadata) missed old exact flags4 transitional-pause branch and revoked
+HAND intent before START. Central now masks only3motion bits while retaining intent/
+current-control checks. Last HAND powered failure has no post-trial snapshot yet;
+do not claim physical root cause uniquely established or hardware correction PASS.
+Only2firmware files differ deployed Mode Release. [Findings/artifacts/operator steps](docs/testing/M11_FINAL_REGRESSION_CLOSEOUT_VI.md)
+and final_regression_20261223_01 manifest retain prior raw/ABORT/rollback.80fresh
+native normal/sanitizer +2manual/NVS executions and6deployment mock methods PASS;
+3baseline reproducers fail as expected. Built Hand784128/df235263…, STM3240196,
+cap30/40/50 variants; default remains30. Bridge819472/2a948daf… and APK1.4 unchanged,
+no Bridge build/deploy. Android powered Left/Right failure cause still unknown:
+new APK1.4 session logs/current RAM requested, not yet supplied; no speculative ASR/
+grammar/deadline patch. Known VOICE feedback limitation remains. No hardware/reset/
+flash/commit/push by Codex. VM disconnected; M11 still pending physical regression
+and Android review, M12/sensors deferred; PWM50 requires current/thermal readiness.
+
+**23 December — mode-release K0 recovery hardware PASS; reverse physical Triple under investigation.**
+Retained recovery02 rechecked: actual READY/fault0, recovery+1, output OFF,
+START/icr_starts0, fresh released proof18/48ms and mode witness observed. Operator
+reports Android outside-Neutral switching both ways and held refusal/released retry
+PASS; physical HAND→VOICE PASS, VOICE→HAND fails. Keep these scoped operator results
+separate from instrumented recovery and preserve all prior ABORTs. [One short Hand
+RX command/source review](docs/testing/M11_TRIPLE_VOICE_HAND_RX_VI.md): mode_safe has no
+pose-Neutral check; mode cache/calibration admission,600ms cooldown and query-only
+UNKNOWN recovery need actual trace. REQUEST log is intent, not proven RF TX. No
+firmware defect/cause established; no firmware edit/build/flash/reset by Codex.
+2focused RX evidence mocks PASS, not reverse-mode hardware PASS. VM stays rời;
+no movement or powered approval, no commit/push. Obstacle work remains deferred.
+
+**23 December — K0 session01 aborted before ACTION due to historical epoch guard; continuation02 reviewed.**
+No physical K0/reset, no operator-K0 receipt. New RAM still HAND/ICR_TRANSPORT2,
+backend/Monitor0, output OFF, current released proof1/23ms and binding IDs unchanged.
+Uptime+500511ms, sample/RX counters continue; epoch4e501dff6795a427→…a436 (+15)
+exactly matches ICR STOP39→54 (+15), recovery0/START0/error counters unchanged.
+No immutable central boot-ID is exposed; mutable session epoch is not boot identity.
+Evidence supports same boot with authority retirement, not STM32 reset. Original
+hard-latch cause remains unknown. [New baseline/one K0 continuation](docs/testing/M11_K0_EPOCH_CONTINUATION_VI.md)
+preserves original verifier/ABORT; checks current UID/peer IDs/accepted proof and
+counter continuity, only permits explained STOP epoch progression. If current healthy
+IDLE/READY, no K0; otherwise one explicit manual press and existing post-checks.
+3focused regression/mock methods PASS; not hardware recovery PASS. Both captures
+hash-inventoried intact; no firmware/build/flash/reset/hardware/commit/push by Codex.
+VM remains disconnected and powered admission closed.
+
+**23 December — current mode-release transport latch captured; one manual K0 recovery prepared.**
+`mode_postdeploy_fault_yjepajbe`: actual HAND/FAULT, ICR_TRANSPORT2, backend/Monitor0,
+output OFF, starts/icr_starts0, recoveries0. Fresh accepted released Hand proof is
+healthy (RX8–18ms/beacon52–60ms/current epoch, accepted+36); UART2807/parse39/hard1
+are cumulative and unchanged during capture. First downstream record0 does not
+exclude a historical ICR transport fault or establish its time/provenance. Mode
+witness absent during FAULT matches Bridge's fault guard; K0 uses separate ordinary
+released/source proof. [One operator K0/PE4 command and checks](docs/testing/M11_K0_POSTDEPLOY_RECOVERY_VI.md)
+prepared: fresh precheck, exactly one manual press, post-read recovery+1/epoch retired/
+FAULT0/output-off/zero START/fresh released proof; no automatic retry/reset/movement.
+4focused software/mock tests PASS, not hardware recovery PASS. All raw fault/deploy/
+ABORT receipts retained; no firmware edit, build, flash, device access, commit or
+push by Codex. VM stays physically disconnected; powered admission remains closed.
+
+**23 December — M11 mode-release3-board deployment accepted; current HAND/FAULT needs preserved RAM review.**
+Offline verified full bytes/SHA: Hand session11, STM32 PWM30 and Bridge paired03;
+Hand783824/1d1458ab…, Bridge819472/2a948daf…, STM3240188/3e9563f0…. APK1.4 installed
+per operator. FAULT appeared at app open before any movement/mode request; later
+VOICE REJECT is a guard response, not demonstrated fault origin. Deadman released,
+Hand powered. No live numeric first-fault/Monitor/binding proof received yet; do not
+assume harmless deployment stale state or a firmware regression. [RAM-only command
+and recovery policy](docs/testing/M11_MODE_POSTDEPLOY_FAULT_VI.md): existing HOTPLUG
+reader/current ELF, save first cause before any K0/reset, separate mode-input release
+witness from K0 released/Neutral proof.3focused host/mock tests PASS; no actual target
+read or recovery by Codex. No source firmware edit, build, reflash, reset, commit/push;
+all prior ABORTs retained. VM physically disconnected, powered operation blocked
+pending fault review/recovery/current readiness. Existing STOP/fault guards unchanged.
+
+**23 December — Hand06/07 ROM connection ABORT preserved; manual-only continuation08 ready.**
+Both attempts stopped at READ_FIRST_ROM_MAC with write_may_have_occurred=false,
+written_sectors=[] and zero new durable chunks. No flash erase/write established.
+[Operator BOOT/EN command](docs/testing/M11_HAND_MANUAL_SESSION08_VI.md) uses manual
+Hand-only ROM115200/no_reset/MAC → supported19200 at EVERY connection, including
+16chunk read groups and read→write handoff; no automatic reset fallback/retry.
+110chunks/450560bytes from04→05 retained; first unread0x6e000. Frozen sector/phase
+helpers, full byte/SHA256, SDK digest/parser, NVS/boot/partition preservation and
+post-write READ-ONLY resume unchanged.5focused software/mock tests PASS; not hardware
+PASS. STM32/Bridge accepted receipts reused without IO; no firmware build, device
+access, commit or push by Codex. VM physically disconnected throughout continuation.
+
+**23 December — Hand session05 pre-write ABORT; phase-aware resume06 ready.**
+Validated110chunks/450560bytes (04+05), first missing0x6e000; no Hand erase/write.
+[One continuation command](docs/testing/M11_HAND_PHASE_RESUME_SESSION06_VI.md) uses16fresh
+4KiB reads per planned ROM connection in both read phases. Post-write transport
+resume now verification-only after ALL prior sector ROM digest proofs; original
+preservation baseline retained, no repeated writes. Full byte/SHA/NVS/boot/partition
+checks unchanged.5focused mocks PASS including two consecutive post-write resumes;
+not hardware PASS or proven transport root-cause fix. Prior helpers/evidence/ABORT
+unchanged; no STM32/Bridge IO, firmware build, hardware execution or push by Codex.
+VM stays disconnected; no powered approval.
+
+**23 December — Hand session04 pre-write ABORT;83durable regions verified, resume05 prepared.**
+83×4096=339968bytes through0x52000 validated; first missing0x53000. Hand erase/write
+still false. Original session04 inventory178files and original helper SHA retained.
+[One Hand-only resume command](docs/testing/M11_HAND_RESUME_SESSION05_VI.md) reuses scoped
+STM32/Bridge PASS receipts; no other board IO/reflash/reset. Fresh ROM115200→19200,
+then at most64new successful4KiB reads per planned read-only connection. Parser,
+full-byte/SHA and NVS/neighbor checks unchanged; error still ABORT/no automatic retry.
+4focused software/mock tests PASS; grouping is a mitigation, not a proven root-cause
+fix. No new firmware build or hardware action/push by Codex; VM stays disconnected.
+
+**23 December — M11 mode-release STM32/Bridge accepted; Hand-only continuation ready.**
+Operator session03 has full application readback PASS for STM32 cap30 and Bridge.
+Hand ROM115200→19200/stub passed, then whole-span read failed with4096/16byte
+transport error; written_sectors=[]/write_may_have_occurred=false, no Hand erase/write.
+Session01/03 ABORTs retained,64files rehashed unchanged. [Hand-only command](docs/testing/M11_HAND_ONLY_CHUNK_CONTINUATION_VI.md)
+uses existing scoped PASS receipts despite overall Hand ABORT; no STM32/Bridge IO,
+reset or reflash. Existing sector algorithm/ROM connector retained; SDK4KiB reads
+with durable per-region digest/size/SHA receipts, full span/byte/SHA acceptance and
+NVS/boot/partition preservation unchanged.8focused mocks PASS, not hardware PASS.
+No firmware source change/build or hardware action/push by Codex. Hand target still
+783824/1d1458ab…; VM remains physically disconnected. No mode/ARM/START/K0 stimulus.
+
+**23 December — M11 released-only mode change candidate; hardware deployment pending.**
+Operator confirms APK1.3 installed and original STM32 PWM30% full identity PASS at
+`docs/testing/evidence/B_LITE/hardware/m11/pwm30_deploy_20261223_01/`; saved pre-flash
+first-fault valid/origin/monitor_reason/tick=0. Bridge/Hand remain prior accepted images.
+[Review and exact VM-OFF deployment steps](docs/testing/M11_RELEASED_MODE_CHANGE_VI.md).
+New candidate removes pose/Neutral from stationary mode admission, both physical
+short3 and Android; fresh debounced-release proof is independent of motion/Neutral.
+Central still requires physical stationary/output-off/no authority/no fault; HAND
+still needs release→Neutral→fresh press after switch. No calibration/NVS/mapping,
+PI/PWM/target/deadline changes. Source-only extension affects Hand, Bridge and STM32;
+retain30/40/50 variants, default30 as deployed. New firmware/APK1.4 NOT DEPLOYED by
+Codex. Reuse STM32→Bridge→Hand app-only identity/readback and existing Hand selective
+sector method; no NVS erase or hardware campaign. Current source is uncommitted for
+review; all historical PASS/FAIL/ABORT and rollback artifacts remain. VOICE intermittent
+feedback limitation/Hand-powered SoftAP precondition unchanged. No powered approval,
+obstacle integration, reset/flash/device access or push in this offline task.
+
 **23 December — M11 Android/PWM: đã checkpoint source, chưa deploy candidate.**
 Android `716c989f`; PWM `72cebfab`. APK1.3 và STM32 cap30/40/50% đã build;
 50 JUnit executions và 34 host helper checks PASS trong đúng IDF Python env.

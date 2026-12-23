@@ -1,0 +1,21 @@
+{
+  "purpose": "Single Hand ROM identity only; capture boot bytes before esptool SYNC buffer flush; operator holds BOOT through SYNC",
+  "host_tests": {
+    "command": "python -B -m unittest discover -s tests/m11 -p test_hand_rom_identity.py -v",
+    "passed": 5
+  },
+  "hardware_executed": false,
+  "firmware_changed": false,
+  "flash_IO": false,
+  "retained_cache": {
+    "source": "docs/testing/evidence/B_LITE/hardware/m11/final_regression_hand_20261224_01",
+    "verified_4KiB_regions": 59,
+    "bytes": 241664,
+    "next_address": "0x3b000"
+  },
+  "sources": {
+    "tools/probe_m11_hand_boot_once.py": "738096b8c8f6a72cc4eaf9f9da1e984a1262b5246de681612027e76c3cb7cdea",
+    "tests/m11/test_hand_rom_identity.py": "106814429ca7a5608ce2cba6c4bc7f99ca7a9627d04567bfb74f7954464f1a87"
+  },
+  "known_uncertainty": "0x0A alone does not establish incorrect boot mode versus serial corruption. No cause inferred."
+}

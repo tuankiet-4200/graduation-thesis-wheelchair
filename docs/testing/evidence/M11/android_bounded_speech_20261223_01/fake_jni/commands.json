@@ -1,0 +1,35 @@
+{
+  "JNI_compile": [
+    "g++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-shared",
+    "-fPIC",
+    "-pthread",
+    "-I/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/include",
+    "-I/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/ggml/include",
+    "-I/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.jre.linux64_3.4.300.202604201452/jre/include",
+    "-I/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.jre.linux64_3.4.300.202604201452/jre/include/linux",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tools/voice/android/app/src/main/cpp/voice_jni.cpp",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tests/m11/speech_whisper_stub.cpp",
+    "-o",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/android_bounded_speech_20261223_01/fake_jni/libvoice_whisper.so"
+  ],
+  "policy_compile": [
+    "g++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-pie",
+    "-no-pie",
+    "tests/m11/test_speech_output.cpp",
+    "-o",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/android_bounded_speech_20261223_01/fake_jni/output_policy"
+  ],
+  "scope": "Synthetic decoder results and exact production JNI, no actual model/hardware"
+}

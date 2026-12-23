@@ -1,0 +1,145 @@
+{
+  "status": "DEPLOYED_APPLICATION_IDENTITIES_PASS_FUNCTIONAL_RETEST_PENDING",
+  "operator_only_hardware_execution": true,
+  "agent_hardware_execution": false,
+  "manifest": "docs/testing/evidence/M11/final_regression_20261223_01/deployment_manifest.json",
+  "manifest_sha256": "aa42c9ad6dbc78919f7d587aef964f5e7aaaff441ce02d4199480ed333465b53",
+  "hand": {
+    "image": {
+      "path": "docs/testing/evidence/M11/final_regression_20261223_01/hand_build/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 784128,
+      "sha256": "df235263be185433faa99c855f2792eef259de373293fb480999791ec9e7d1c9",
+      "offset": "0x10000"
+    },
+    "source": "docs/testing/evidence/B_LITE/hardware/m11/final_regression_hand_20261224_10",
+    "MAC": "38:18:2b:2e:e9:d4",
+    "method": "FULL_BYTE_SHA256_ASSEMBLED_SDK_VERIFIED_READBACK",
+    "readback_sha256": "df235263be185433faa99c855f2792eef259de373293fb480999791ec9e7d1c9",
+    "span_bytes": 856064,
+    "span_sha256": "ee5e152279026e76aa9810720f4db6d658c66909340deb668da7abf22f76b57e",
+    "SDK_verified_4KiB_regions": 209,
+    "reused_postwrite_regions": 198,
+    "fresh_regions_in_final_session": 11,
+    "preserved_bootloader_partition_NVS_and_tail": true,
+    "final_session_readonly_no_sector_writes": true,
+    "application_reset_requested_after_PASS": true
+  },
+  "stm32": {
+    "image": {
+      "path": "docs/testing/evidence/M11/final_regression_20261223_01/cap30/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40196,
+      "sha256": "98f1ba93072f155f41c660fbf1ad4ad3137214407a9e8f998969b3fed56b0527",
+      "offset": "0x08000000"
+    },
+    "source": "docs/testing/evidence/B_LITE/hardware/m11/final_regression_deploy_20261223_01",
+    "method": "ALL_LIVE_FULL_BYTE_SHA256_READBACK",
+    "UID_words": [
+      "0x53004f",
+      "0x30395119",
+      "0x35353239"
+    ],
+    "PWM_cap_percent": 30
+  },
+  "bridge": {
+    "image": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 819472,
+      "sha256": "2a948daf74f36ca015079d9e6c4f748bd6e8976fd28aa805c3e0ac269fcf148f",
+      "offset": "0x10000"
+    },
+    "status": "RETAINED_UNCHANGED_NOT_REFLASHED_DURING_CORRECTIVE_DEPLOY"
+  },
+  "rollback_artifacts": {
+    "hand": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 783824,
+      "sha256": "1d1458abf60489c2f10a4ff8af80596956d0e12fca73214b1bedbd402e2b0585",
+      "offset": "0x10000"
+    },
+    "stm32": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40188,
+      "sha256": "3e9563f0517e72c958be300f71fe86098d1be7ebfbf0cc5e7923cf99664a5939",
+      "offset": "0x08000000"
+    }
+  },
+  "historical_attempt_receipt_sha256": {
+    "final_regression_hand_20261223_01": {
+      "pins.json": "a5a0ccdcaa7c96966e7f865d098759e179c3bf25521afe84355f28a8e6ab7f1b",
+      "ABORT.json": "5ea79f58d26c6c3b42e0c2f5ea8e72d94bbe72d491dfbc86d9db87388a6760f3",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "d1dd8eedfe66eb3174784f427230da1e58d984bcf2e6afba3df90827bde7cedd"
+    },
+    "final_regression_hand_20261223_02": {
+      "pins.json": "a5a0ccdcaa7c96966e7f865d098759e179c3bf25521afe84355f28a8e6ab7f1b",
+      "ABORT.json": "540c802692832e25108e36bb7696069eeca6b9026311d4886377c8cf1be57e3b",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b64fc143610703c78140252474292c7568d1e5424a8329a83d5aa855224154df"
+    },
+    "final_regression_hand_20261224_01": {
+      "pins.json": "2ed435a4b3c45f0e576091ac1c69672fe65e2972faaafdf3c13e658746e24f8c",
+      "ABORT.json": "ea715e7100495dea40b25434e5ad4b788d5f479ed5033d07270f86dec0bf0707",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b64fc143610703c78140252474292c7568d1e5424a8329a83d5aa855224154df"
+    },
+    "final_regression_hand_20261224_02": {
+      "pins.json": "35c4230878366694e8f5fb76259229aa1fc80cf3ac3b8a29ccc7382fe9e4040d",
+      "ABORT.json": "14836465443a41981645ab8152c85eabbf2066a231d57e7c39426d34475e3e9e",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "d1dd8eedfe66eb3174784f427230da1e58d984bcf2e6afba3df90827bde7cedd"
+    },
+    "final_regression_hand_20261224_03": {
+      "pins.json": "35c4230878366694e8f5fb76259229aa1fc80cf3ac3b8a29ccc7382fe9e4040d",
+      "ABORT.json": "2190613a8e837272904f1e0505930f11784dc2265460841760c8270459a6bc00",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "d1dd8eedfe66eb3174784f427230da1e58d984bcf2e6afba3df90827bde7cedd"
+    },
+    "final_regression_hand_20261224_04": {
+      "pins.json": "35c4230878366694e8f5fb76259229aa1fc80cf3ac3b8a29ccc7382fe9e4040d",
+      "ABORT.json": "4dcb75ccedd24a446dd14febd61abb8e7e1317310e02c1087c572409929def48",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b64fc143610703c78140252474292c7568d1e5424a8329a83d5aa855224154df"
+    },
+    "final_regression_hand_20261224_05": {
+      "pins.json": "e65a4279a3f7252b712194ba205ed791acd91776e7efbed147086720355a44aa",
+      "ABORT.json": "0d42d487a4cf61ba0d1f954f6e5507106f797a3d4a8cc1ff89262f389bee6309",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b64fc143610703c78140252474292c7568d1e5424a8329a83d5aa855224154df"
+    },
+    "final_regression_hand_20261224_06": {
+      "pins.json": "97987de8edba928833e160520c649492283221582cf37043a72d41c1da7272f1",
+      "ABORT.json": "f374650d8139f8f294c2e636a34fc21757b7c58c24ec93ffd20247788d5d2eb4",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b64fc143610703c78140252474292c7568d1e5424a8329a83d5aa855224154df"
+    },
+    "final_regression_hand_20261224_07": {
+      "pins.json": "a36c32a768516d1fa4db183b079c296a0fc52e00969fc94fefefc265f276909d",
+      "ABORT.json": "25c9d17f6a4fea84bff32590b0333bdf0130d13f60a6ff567cdf0ff659ca2bfa",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "b24f39c5c7c0962aff8fc0c76166cc4487fef799f74e35214358f6caa9afe6f5"
+    },
+    "final_regression_hand_20261224_08": {
+      "pins.json": "e62235663630f68eb6c9659edb532f45b6b8ee4feca73956153ab92929aba563",
+      "ABORT.json": "6787918faedb0ab1ac5f9cef9ac26c90f5d44bf5918a4cd8576a2a65d3da6ea8",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "62a848d7dc9b94fac15e3791bffa52a2756bf4f78770f1578bd91e1335da4fd1"
+    },
+    "final_regression_hand_20261224_09": {
+      "pins.json": "e82500993c18a0c5bcb8354ee3b8f320b0da2de7eb8c7cbb6be12e15a0e8a19c",
+      "ABORT.json": "535cac3cd328cadef79333d35da78ba16ab0b5551fa0ccb41755ff542a6e348f",
+      "exit.json": "481fba223260245cdc5a18865cf346a37fc09261fe8ffd2fd8fd62ae881bd3e1",
+      "hand_stage/hand/result.json": "3e646cfcf79edc8fef0331fe6fa1fb80ada6e8db1045c82813d0e4583ce4cdcc"
+    },
+    "final_regression_hand_20261224_10": {
+      "pins.json": "c94a30da14940e42c3c8c20ed3fc0353dbb001c27afe4ab14f99d0d859b6ec59",
+      "exit.json": "00a6ab75d3511f4faafa1cc6d5ad878181b9432f51773078c272dd1302fba53c",
+      "hand_stage/hand/result.json": "01e2ab7fb0292db68b353df8d16f1355d8ac97e86b94fe82bd3e00d8e01fb405"
+    }
+  },
+  "functional_scope": "Deployment identity only. Corrected HAND movement and reverse Triple hardware retest pending. No powered motion authorized by identity PASS.",
+  "known_limitations_retained": [
+    "Intermittent VOICE feedback silence/communication uncertainty",
+    "No new current/thermal qualification for increased PWM",
+    "M12 obstacle integration deferred until M11 functional closeout"
+  ]
+}

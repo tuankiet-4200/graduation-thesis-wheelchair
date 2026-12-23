@@ -1,0 +1,44 @@
+{
+  "status": "DEPLOYMENT_IDENTITIES_VERIFIED_RUNTIME_FAULT_PENDING_LIVE_CAPTURE",
+  "Hand_source": "docs/testing/evidence/B_LITE/hardware/m11/mode_release_hand_manual_20261223_11",
+  "paired_source": "docs/testing/evidence/B_LITE/hardware/m11/mode_release_deploy_20261223_03",
+  "images": {
+    "hand": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 783824,
+      "sha256": "1d1458abf60489c2f10a4ff8af80596956d0e12fca73214b1bedbd402e2b0585",
+      "offset": "0x10000"
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 819472,
+      "sha256": "2a948daf74f36ca015079d9e6c4f748bd6e8976fd28aa805c3e0ac269fcf148f",
+      "offset": "0x10000"
+    },
+    "stm32_30": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40188,
+      "sha256": "3e9563f0517e72c958be300f71fe86098d1be7ebfbf0cc5e7923cf99664a5939",
+      "offset": "0x08000000"
+    }
+  },
+  "operator_observation": {
+    "APK": "1.4 installed",
+    "mode": "HAND",
+    "state": "FAULT on application open before MODE request",
+    "deadman": "RELEASED",
+    "Hand_powered": true,
+    "prior_movement_or_mode_request": false
+  },
+  "known_finding": "MODE rejection followed existing FAULT; no numeric live fault available yet",
+  "root_cause": "UNDETERMINED; not assumed stale runtime or firmware regression",
+  "hardware_operations_by_Codex": false,
+  "firmware_changes_or_builds": false,
+  "focused_mock_test_methods": 3,
+  "mock_tests_sha256": "d12502da8a4a74a6307a89fb2d8d8ff4a6f60941280d13193c96e23cb638d92e",
+  "source_receipt_sha256": {
+    "docs/testing/evidence/B_LITE/hardware/m11/mode_release_hand_manual_20261223_11/acceptance.json": "d76e35a963359a0184b8bf84b1a29080a1abcc604c1aefc8081d1b775e1d3f50",
+    "docs/testing/evidence/B_LITE/hardware/m11/mode_release_hand_manual_20261223_11/exit.json": "00a6ab75d3511f4faafa1cc6d5ad878181b9432f51773078c272dd1302fba53c",
+    "docs/testing/evidence/B_LITE/hardware/m11/mode_release_hand_manual_20261223_11/hand_stage/hand/result.json": "7d44d29068fb93acf5a66de41578ab0d8d89d19b7149206b8a8d68379933d5ad"
+  }
+}

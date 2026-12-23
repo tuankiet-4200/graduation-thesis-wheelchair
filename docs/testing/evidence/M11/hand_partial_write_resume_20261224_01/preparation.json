@@ -1,0 +1,32 @@
+{
+  "status": "SOFTWARE_MOCK_VERIFIED_PENDING_OPERATOR_DEPLOYMENT",
+  "hardware_executed_by_agent": false,
+  "firmware_rebuilt_or_modified": false,
+  "partial_write_source": "docs/testing/evidence/B_LITE/hardware/m11/final_regression_hand_20261224_07",
+  "confirmed_sector_count": 73,
+  "last_confirmed_sector": "0x5a000",
+  "ambiguous_sector": "0x5b000",
+  "failure": "ROM checksum0107 afterseq3; no ROM MD5 for ambiguous sector",
+  "original_dirty_plan_sectors": 190,
+  "remaining_upper_bound": 117,
+  "method": "Fresh Hand-only ROM MAC115200 to19200, explicit BOOT release; current ROM MD5 of original190-sector plan, never rewrite73 previously confirmed sectors, abort if any of those changed; explicitly authorize only still mismatching original sectors; full SDK4KiB readback/cache +whole-byte/SHA256 and exact original preservation comparison. Reset app only after full PASS.",
+  "focused_host_tests_passed": 7,
+  "tests_include": [
+    "actual retained73-sector prefix +117writes",
+    "ambiguous sector already matches skips erase",
+    "exact0107 checksum atseq3 and fresh-session resume",
+    "postwrite read failure then read-only resume",
+    "confirmed sector changed rejects before erase",
+    "wrongMAC +preserved-neighbor mismatch block PASS/reset",
+    "denied authorization and offline plan noIO"
+  ],
+  "next_session": "docs/testing/evidence/B_LITE/hardware/m11/final_regression_hand_20261224_08",
+  "source_sha256": {
+    "tools/resume_m11_final_hand_write.py": "eadeb49bd09dc2913230d33b09e42d1c3c1be2bf685255397c4bf0e14771a063",
+    "tests/m11/test_final_hand_write_resume.py": "938650fe7f0d20c8ed79f68ab45153530885810eedd01623504ffa7f05e00a37",
+    "tools/continue_m11_final_hand_hold.py": "7d1ea8f6a95058ed60cc43814e73c0d7f7d0b25ec52eb82b786cfacd05f87e5d",
+    "tools/deploy_m11_final_regression.py": "6042160a39ecd338844e17b0b22d13f43a384327489ec7448180dc51beb24efd",
+    "tools/resume_m11_hand_manual.py": "406497183c8296c12723a8fb05bb4ae29ae5ea270ed807a392b112310afdf45c",
+    "tools/resume_m11_hand_phase.py": "8152258ba471aa3b0fd456d552d667155247cb08e6b25232315b6652a6e094ad"
+  }
+}

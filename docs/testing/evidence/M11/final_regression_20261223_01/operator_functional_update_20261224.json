@@ -1,0 +1,21 @@
+{
+  "evidence_type": "OPERATOR_REPORT_IN_CONVERSATION",
+  "deployment_acceptance": "docs/testing/evidence/M11/final_regression_20261223_01/deployment_acceptance_20261224.json",
+  "deployment_acceptance_sha256": "0cffb808989f91ab3cda769fd2349b743e1cc898bd6b8b2369208a5fbde5f7f9",
+  "operator_report": {
+    "HAND_movement": "WORKED; exact directions, duration, fixture and release-STOP timing not supplied",
+    "stationary_HAND_to_VOICE_and_VOICE_to_HAND": "WORKED_BOTH_DIRECTIONS; no new correlated raw ACK log supplied",
+    "VOICE_command_recognition": "WORKED; this statement alone does not establish powered actuation or ACTIVE spoken STOP"
+  },
+  "classification": "SCOPED_OPERATOR_OBSERVED_FUNCTIONAL_SUCCESS; not new instrumented acceptance",
+  "prior_idle_proof_limitation": "idle_3dl8oolx shows output-off/zero START but accepted_live=0; later operator observations do not rewrite that snapshot",
+  "next_scope": "Review readiness then short controlled riderless level-ground HAND operation on unchanged STM32 cap30, release-STOP; practical VOICE actuation/STOP scope where still missing. No automatic cap40/50 escalation.",
+  "not_claimed": [
+    "Ground traction/performance PASS on corrective firmware",
+    "Physical90degree accuracy",
+    "Current/thermal/stall qualification",
+    "Intermittent VOICE reliability eliminated",
+    "Obstacle protection operational"
+  ],
+  "agent_hardware_execution": false
+}

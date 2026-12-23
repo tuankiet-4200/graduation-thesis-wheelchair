@@ -1,0 +1,92 @@
+{
+  "status": "SOFTWARE_TESTED_BUILT_NOT_INSTALLED_OR_HARDWARE_VERIFIED",
+  "scope": "Android-only; no further firmware changes/builds/deployment",
+  "apk": {
+    "path": "docs/testing/evidence/M11/android_bounded_speech_20261223_01/artifacts/Wheelchair-Control-M11-1.5.apk",
+    "bytes": 73818839,
+    "sha256": "f6bb42fa2ca7f767a7008d96dc56c76d47ae3bbcdef1dff919bda5f4f3073e28",
+    "versionCode": 15,
+    "versionName": "1.5-bounded-speech",
+    "ABI": "arm64-v8a",
+    "native_library_sha256": "2e41022752e762c71ec71848fea0fa86171ea02f16053650150468cf439dc9fc"
+  },
+  "rollback_apk": {
+    "path": "docs/testing/evidence/M11/mode_release_20261223_01/artifacts/Wheelchair-Control-M11-1.4.apk",
+    "bytes": 73818123,
+    "sha256": "9e2c48c9c7305bef5dbf8f526f47f6b489c7ad7b789cdbd143c62817415c5af4"
+  },
+  "same_signing_certificate_sha256": "c44366de3b5cb2cb2c3f7b1c322bebea2d89c2fc6854d27d8282bb8c788c8694",
+  "source_sha256": {
+    "tools/voice/android/app/src/main/cpp/voice_jni.cpp": "24c921f25f92fa53b61a0bcc6c8255d4f9bafaa9dd49e1a2193d00dd7ab95a18",
+    "tools/voice/android/app/src/main/cpp/speech_output.h": "bacc60e111b252670639514f61c56bdc8bb75c9641df0229de8a2fe2b83a0e74",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/NativeWhisper.java": "cb38008cd98044cf34f3bf7b2de81b69f178d1ad9f22b34f7c412d8b2ffbfe55",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/MainActivity.kt": "9af28d89051f31eed8693dd0659f05104e0940ff3589d9a15ed36c8e9e23c3b4",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/DeviceController.java": "2135d9f780800caaed95fa9dfe974c489fc108a08ac7dfd6efae8bc11109b7d9",
+    "tools/voice/android/app/build.gradle": "50a6b5491f87763b1b3b9171994053b371df84b5377ffee4f5eb12276cfc2602",
+    "tools/voice/android/app/src/test/java/org/thesis/voice/SpeechRejectionTest.java": "9db88845c706066bd0d637a69b3d64b5fd07ac73b4f89c247bfdf26769faf806",
+    "tools/voice/android/host-tests/SpeechOutputTest.java": "c90c3c1b16615ca6e89b961b6ee30d97af82a0aca3c34523fa7965f0591824ed",
+    "tests/m11/test_speech_output.cpp": "b61369825f76f2fe97634c7f6f5e7c0fbd7b1af28063db5cbe6c7c74f519c96b",
+    "tests/m11/speech_whisper_stub.cpp": "32a468494c28f84139a5d452e97ada82fed41ec11c67ed2de708fea7eb135e7f"
+  },
+  "tests": {
+    "JUnit": [
+      {
+        "name": "org.thesis.voice.AudioRecoveryTest",
+        "tests": "24",
+        "failures": "0",
+        "errors": "0"
+      },
+      {
+        "name": "org.thesis.voice.ContinuousListeningTest",
+        "tests": "19",
+        "failures": "0",
+        "errors": "0"
+      },
+      {
+        "name": "org.thesis.voice.DeviceControllerTest",
+        "tests": "13",
+        "failures": "0",
+        "errors": "0"
+      },
+      {
+        "name": "org.thesis.voice.SpeechRejectionTest",
+        "tests": "17",
+        "failures": "0",
+        "errors": "0"
+      }
+    ],
+    "executions": 73,
+    "exact_JNI_synthetic_output_policy": "PASS",
+    "native_stale_silence_short_inflight_cancel": "PASS",
+    "retained_PCM": "6/7 grammar matches; all3 STOP; Left Lars safely rejected as before; Linux timing not phone"
+  },
+  "timing_contract": {
+    "ASR_job_ms": 2000,
+    "native_abort_ms": 2000,
+    "result_freshness_ms": 2000,
+    "RPC_ms": 150,
+    "feedback_silence_ms": 148,
+    "KEEP_ms": 50,
+    "changed": false
+  },
+  "output_policy": {
+    "single_segment": true,
+    "max_tokens": 16,
+    "natural_EOT_required": true,
+    "token_capped_prefix_never_authorizes": true,
+    "no_grammar_forcing": true,
+    "grammar_aliases_changed": false
+  },
+  "rejection_policy": "Completed unusable output is discarded; no idle ASR recovery. Owned motion still STOP; outstanding ARM/START uncertainty/fault or real worker error still protected.",
+  "firmware_correction_manifest": {
+    "path": "docs/testing/evidence/M11/final_regression_20261223_01/deployment_manifest.json",
+    "sha256": "aa42c9ad6dbc78919f7d587aef964f5e7aaaff441ce02d4199480ed333465b53"
+  },
+  "known_limitations": [
+    "No phone recording of oversized ASR clips; exact acoustic trigger not established",
+    "Updated decoder/rejection UX requires VM-OFF phone validation",
+    "Genuine STOP timeout with loss of host RX remains a transport reliability limitation, unchanged",
+    "HAND/Triple firmware corrective candidates not deployed; original deployed identities preserved"
+  ],
+  "hardware_access_by_Codex": false
+}

@@ -1,0 +1,31 @@
+{
+  "evidence_type": "OPERATOR_REPORT_IN_CONVERSATION",
+  "operator_observation": "Current cap30 prototype moves somewhat faster and crosses small uneven floor features that it previously could not; operator still finds speed slow.",
+  "not_measured": [
+    "Actual wheel RPM and PWM saturation under ground load",
+    "Ground linear speed",
+    "Motor current/temperature and stall behavior"
+  ],
+  "deployed_configuration_verified_offline": {
+    "target_wheel_RPM": 30,
+    "PWM_cap_percent": 30,
+    "Kp_permille_per_RPM": 4.0,
+    "Ki_permille_per_RPM_second": 10.0,
+    "PI_nominal_period_ms": 20,
+    "outer_control_gap_guard_ms": 50,
+    "nominal_wheel_diameter_m": 0.043,
+    "nominal_linear_speed_m_per_s": 0.06754424205218054,
+    "configuration_allowed_target_RPM": [
+      20,
+      30
+    ],
+    "monitor_allowed_nonzero_target_RPM": [
+      20,
+      30
+    ]
+  },
+  "interpretation": "Higher cap may improve target tracking under load; observation alone does not show whether actual RPM reaches30 or the PI output saturates. Raising cap alone does not raise the closed-loop target.",
+  "proposed_next_design_not_approved_or_implemented": "Keep Kp/Ki. Review modest higher speed candidate separately from cap-only40/50 builds; target increase above30 requires coordinated Motion/Monitor contract review. Reuse current/thermal readiness requirements.",
+  "firmware_changed_built_flashed_by_agent": false,
+  "ground_acceptance": "Scoped observed traction improvement only; not measured speed/angle/current/thermal acceptance"
+}

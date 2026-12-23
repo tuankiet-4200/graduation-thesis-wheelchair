@@ -1,0 +1,69 @@
+{
+  "status": "ANDROID_OUTPUT_CORRECTION_SOFTWARE_VERIFIED_BUILT_NOT_INSTALLED",
+  "raw_files": 22,
+  "raw_bytes": 7008177,
+  "all_original_raw_rehashed": true,
+  "main_session": "1798039213090",
+  "accepted": 28,
+  "terminals": {
+    "STOPPED": 12,
+    "COMPLETED": 7,
+    "RUN_LIMIT": 9
+  },
+  "active_STOP_origins": {
+    "spoken": 10,
+    "ASR_oversized": 2
+  },
+  "ASR_jobs": 99,
+  "ASR_success": 65,
+  "ASR_oversized": 34,
+  "ASR_startup_noise": 2,
+  "ASR_queue_ms": {
+    "min": 0,
+    "median": 2,
+    "max": 4
+  },
+  "ASR_success_ms": {
+    "median": 252,
+    "max": 274
+  },
+  "ASR_oversized_ms": {
+    "median": 1219.5,
+    "max": 1329
+  },
+  "max_logged_feedback_gap_ms": 96,
+  "max_KEEP_gap_ms": 79,
+  "main_session_active_uncertain": 0,
+  "main_session_central_fault_reports": 0,
+  "separate_genuine_STOP_failure": {
+    "origin": "red STOP button",
+    "timeout_observed_ms": 171,
+    "unchanged_deadline_ms": 150,
+    "last_RX_age_at_BLOCKED_ms": 176773,
+    "root_boundary": "host RX absent; hop unresolved",
+    "protected": true
+  },
+  "exact_audio_cause": "No raw clip/text for oversized jobs; repetitive decoding is a supported source risk, not acoustically proven Left/Right cause",
+  "software_correction": "Bound16tokens, natural EOT/full utterance; separate completed unusable speech from worker error; STOP on owned motion, ambiguous authority protected",
+  "tests": {
+    "JUnit_executions": 73,
+    "JNI_fake_output": "PASS",
+    "ASan_UBSan_output_policy": "PASS",
+    "real_Linux_JNI_safety": "PASS",
+    "retained_PCM_matches": 6,
+    "retained_PCM_total": 7,
+    "all3STOP_match": true,
+    "phone_validation": "PENDING"
+  },
+  "apk": {
+    "path": "docs/testing/evidence/M11/android_bounded_speech_20261223_01/artifacts/Wheelchair-Control-M11-1.5.apk",
+    "bytes": 73818839,
+    "sha256": "f6bb42fa2ca7f767a7008d96dc56c76d47ae3bbcdef1dff919bda5f4f3073e28",
+    "versionCode": 15,
+    "versionName": "1.5-bounded-speech",
+    "ABI": "arm64-v8a",
+    "native_library_sha256": "2e41022752e762c71ec71848fea0fa86171ea02f16053650150468cf439dc9fc"
+  },
+  "hardware_by_Codex": false,
+  "firmware_rebuild_this_followup": false
+}

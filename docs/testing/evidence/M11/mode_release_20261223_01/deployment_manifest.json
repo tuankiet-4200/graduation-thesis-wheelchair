@@ -1,0 +1,184 @@
+{
+  "classification": "SOFTWARE VERIFIED / BUILT / NOT DEPLOYED",
+  "baseline_HEAD": "defc22b372e2dab3d8735706ca3f3cccd30af581",
+  "hand": {
+    "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/artifacts/wheelchair_hand_m4_2a.bin",
+    "bytes": 783824,
+    "sha256": "1d1458abf60489c2f10a4ff8af80596956d0e12fca73214b1bedbd402e2b0585",
+    "offset": "0x10000"
+  },
+  "bridge": {
+    "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+    "bytes": 819472,
+    "sha256": "2a948daf74f36ca015079d9e6c4f748bd6e8976fd28aa805c3e0ac269fcf148f",
+    "offset": "0x10000"
+  },
+  "stm32": {
+    "30": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40188,
+      "sha256": "3e9563f0517e72c958be300f71fe86098d1be7ebfbf0cc5e7923cf99664a5939",
+      "offset": "0x08000000"
+    },
+    "40": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish40/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40188,
+      "sha256": "786ab0a5c4d6574bf963f7aa73c7beec01d229f8ef941f3df7d9dc5176308d47",
+      "offset": "0x08000000"
+    },
+    "50": {
+      "path": "docs/testing/evidence/M11/mode_release_20261223_01/publish50/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 40188,
+      "sha256": "b3bd869d058e5518c2198f07c6a0b9f18d7598b335399a9a02193f238d3f53c9",
+      "offset": "0x08000000"
+    }
+  },
+  "apk": {
+    "path": "docs/testing/evidence/M11/mode_release_20261223_01/artifacts/Wheelchair-Control-M11-1.4.apk",
+    "bytes": 73818123,
+    "sha256": "9e2c48c9c7305bef5dbf8f526f47f6b489c7ad7b789cdbd143c62817415c5af4"
+  },
+  "rollback": {
+    "stm32": {
+      "path": "docs/testing/evidence/M11/pwm30_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "05ebca07d0b65e3dadc2bf0b874fd604adb8a0d2e5b4fb36c98205b4b9bcf54a",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 300
+    },
+    "bridge": {
+      "path": "docs/testing/evidence/M11/build_20261222_01/bridge/artifacts/wheelchair_bridge_m4_1.bin",
+      "bytes": 818288,
+      "sha256": "72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+      "offset": "0x10000"
+    },
+    "hand": {
+      "path": "docs/testing/evidence/M10_HAND_RECAL/build_20261222_01/hand/artifacts/wheelchair_hand_m4_2a.bin",
+      "bytes": 783168,
+      "sha256": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9",
+      "offset": "0x10000"
+    }
+  },
+  "retained_prior_PWM": {
+    "20": {
+      "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+      "offset": "0x08000000"
+    },
+    "30": {
+      "path": "docs/testing/evidence/M11/pwm30_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "05ebca07d0b65e3dadc2bf0b874fd604adb8a0d2e5b4fb36c98205b4b9bcf54a",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 300
+    },
+    "40": {
+      "path": "docs/testing/evidence/M11/pwm40_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "fc650a2ebc7e16453c788dbb1611291114deb8ab9046ed5cf26ed68b41701623",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 400
+    },
+    "50": {
+      "path": "docs/testing/evidence/M11/pwm50_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "da645f4759de93d19327d3259137375784a48536be89a25eb3d1a2e77117285b",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 500
+    }
+  },
+  "dependencies": {
+    "tools/deploy_m10_hand_final.py": "747bce6dde462133c3ca03055573e368626593fd8b2cb4e49912a01577f4a7c1",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095",
+    "tools/m10_rf5_fresh_identity.py": "858393b95fa3b78ec0413d7801f4ab2ef0f6c74fdbd21e3bc5c8c89b99ab63c8",
+    "tools/deploy_m11_candidate.py": "1c3ebe864747de0d78488e6814b0beda91ef1a7bd825559fb69c58df39b76e92",
+    "tools/continue_stm32_final.py": "dd637a211d3c61e68cc7118a6629514673688ee6918d7452cff7cc8f2268a218",
+    "tools/deploy_hand_recalibration.py": "45a1a96690b9c8feea420685994441f70de2d2f9942e17bf84ed33f4769a0092",
+    "tools/continue_hand_recalibration.py": "61c542402e3c95a783d5560715e3e7a037a85e4d62791ccdc572b7dfd35a052d",
+    "tools/recover_hand_rom.py": "8cd79149cf4fcc24c425f003793d6390ed45e1a40ff58dc3deec502c1fce0889",
+    "tools/recover_hand_final.py": "2e5842f74b4a2a9bad530d4b0be78f37cb585a9432a5cc39b8a75a34017cb9d2",
+    "tools/voice_diag_bridge_recovery.cfg": "d8bdd5350918bc1f2e7a80e65b92579aa14e2027647a992fe98ab5ad1dae4343",
+    "tools/hand_final_recovery.cfg": "258f2993598f0570db2faeb99a78a85ea3e98e4ea56ccef51ee671dbc23a1c69",
+    "tools/observe_hand_final_powered.py": "5060395e2647c4b8e84f4f655358ba8524c525e5294e259fcad5e1c4d7fae9db"
+  },
+  "baseline_receipts": {
+    "docs/testing/evidence/B_LITE/hardware/m11/pwm30_deploy_20261223_01/result.json": "b24444fea36864c7cf83f030d69586d0ff0d47b5fc964ed7360059c648e9eebc",
+    "docs/testing/evidence/B_LITE/hardware/m11/pwm30_deploy_20261223_01/stm32/result.json": "31e1a639203cc378f9ac83ef967f9da2bc5ab502b793cbc7c939921b5243fd2c",
+    "docs/testing/evidence/B_LITE/hardware/m11/pwm30_deploy_20261223_01/stm32/before_flash_status.json": "113706d42a1870a32711a2c8228335537a9fe44f22f6073106496b3279a9c6c8",
+    "docs/testing/evidence/B_LITE/hardware/m11/bridge_restore_m11_20261223_01/bridge/result.json": "e86252681508baa64de041296df9d92e36050b974afdbb0dd4fe4c5b758257e9",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_recalibration_20261222_03/hand/result.json": "318dfbc7d4aa6824ea5f076af7f21d34f238472423de40e98772d01cbaa1c48e",
+    "docs/testing/evidence/B_LITE/hardware/m11/pwm30_deploy_20261223_01/stm32/stm32_0x08000000_readback.bin": "05ebca07d0b65e3dadc2bf0b874fd604adb8a0d2e5b4fb36c98205b4b9bcf54a",
+    "docs/testing/evidence/B_LITE/hardware/m11/bridge_restore_m11_20261223_01/bridge/application_readback.bin": "72e4c6b770b184b885d8754cb32f4e77af9023395c2ffc12d6b2fabc593e5a9f",
+    "docs/testing/evidence/B_LITE/hardware/m10_rf5/hand_recalibration_20261222_03/hand/application_readback.bin": "3e8efccb416ac3da8e8026c6e5e3bb1d74bcc0ec48e949b843bdb2e8b0301ac9"
+  },
+  "builds": {
+    "hand": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/verification.json",
+    "bridge": "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/verification.json",
+    "stm32": {
+      "30": "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/verification.json",
+      "40": "docs/testing/evidence/M11/mode_release_20261223_01/publish40/powered/verification.json",
+      "50": "docs/testing/evidence/M11/mode_release_20261223_01/publish50/powered/verification.json"
+    }
+  },
+  "configuration": {
+    "default_cap": 30,
+    "STM32_OBSTACLE": 0,
+    "targets_RPM": 30,
+    "PI_gains": [
+      4,
+      10
+    ],
+    "startup_permille": 200,
+    "RF5_input_marker": [
+      16,
+      32
+    ],
+    "UART_wire3_input_marker": [
+      8,
+      16
+    ],
+    "deadline_changes": false,
+    "calibration_NVS_mapping_changes": false,
+    "paired_update_required": true,
+    "order": [
+      "stm32",
+      "bridge",
+      "hand"
+    ],
+    "no_added_ACTIVE_VOICE_UART_input_traffic": true
+  },
+  "excluded_build": "All paired/bridge_final/pwm*/final*/release_pair intermediates retained, excluded. Only publish_pair and publish30/40/50 listed here are deployable.",
+  "limitations": [
+    "Intermittent VOICE feedback silence remains open",
+    "Hand must remain powered for SoftAP",
+    "PWM current/thermal acceptance pending; baseline30 identity only",
+    "New released-mode behavior pending physical validation"
+  ],
+  "build_verification_sha256": {
+    "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/hand/verification.json": "2e1e050f05d7058dfbc9823c9a2db1c9db2914d641dc413fd257570440b844ef",
+    "docs/testing/evidence/M11/mode_release_20261223_01/publish_pair/bridge/verification.json": "956f1fd318a6076fefe51b97efd50fcc35b120504adab88496040ebd8d539803",
+    "docs/testing/evidence/M11/mode_release_20261223_01/publish30/powered/verification.json": "6c6b4875467e567e488eda7d1f326a5cd72dc80c33a3e93c411b9674c54383b9",
+    "docs/testing/evidence/M11/mode_release_20261223_01/publish40/powered/verification.json": "42e07ff6badd02756c77e0124dfc25e55def9e7119dda9cae73c02910ee75e00",
+    "docs/testing/evidence/M11/mode_release_20261223_01/publish50/powered/verification.json": "5ae8fe7dce870784de4eb249c6392742c9128adde895629e02c7e91daf7e0e0e"
+  },
+  "source_sha256": {
+    "firmware/common/icr/hand_mode.c": "fd5c485c63fc9df67a7030470e50ea88e8195d0161da2e2fd8c7cb629e8e03b5",
+    "firmware/common/icr/hand_mode.h": "119dc78289577cde39620ee613fc861f27d7ed27e4256ef567e43cc17a19e309",
+    "firmware/common/icr/hand_rf.c": "0988237bfe2965300062719b6b58f9ce9efc8541beb8f0ff5fe61ad3c3bd833b",
+    "firmware/common/icr/hand_rf.h": "4077aa7b1777aafbd9b23e34e354e57339ad82941546657aead02cc485da30e7",
+    "firmware/common/icr/icr.c": "7f1625fff6d26807ff00beb6e7529b8cd342591fd5b58de15b29ae7304e3b669",
+    "firmware/common/icr/icr.h": "1607415708c38b1824296e9bd7a3ee96bbf20a9a9cb67e31668ba331e9053833",
+    "firmware/common/icr/icr_lite.c": "0f13ca3c3ef8b99fd5eef9b17d8f09d8f7c1e2c775cb9c620284324796e3851b",
+    "firmware/common/input/triple_click.h": "f21adece163ccae5d404aeffbf2f58367c8d7fa697c9916557d1f41953610415",
+    "firmware/esp32_bridge/main/app_b_lite.c": "bb3de412dab21b833f7d40a9793c1c25a2a96c8b00e9c06eec1c3110f3c5da54",
+    "firmware/esp32_bridge/main/hand_mode_bridge.c": "060c58cee1cd2aa2488e137d81208fcfdc08b020f20c40effed660222ff67c37",
+    "firmware/esp32_bridge/main/hand_mode_bridge.h": "3febd469da09d2f64c535ac1ae297ce724c335771ec81dd97eae9b4726094afb",
+    "firmware/esp32_hand/main/app_icr.c": "f99ec11c19e84ca3d3690f1a1432f3e18661aafc79a2d7037569748b16376fc7",
+    "tools/voice/android/app/build.gradle": "b3952a2478a2c028471c881794282915933427dc5b8e0a6357622935b4d1663f",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/DeviceController.java": "f1b681eb5f5ea5b7d6500f4fcb7667f2447ed9b2e7b521fde3510e20f716bd1f",
+    "tools/voice/android/app/src/main/java/org/thesis/voice/MainActivity.kt": "494bbdd2584f645d66885559330ab5a1dbfe29c461f11054b973b062f16d290d",
+    "tools/voice/android/app/src/test/java/org/thesis/voice/DeviceControllerTest.java": "d0ed90ff3443b81bd924f4cedfc3b3dcb72b1275a94bce08c8bce824776b31eb"
+  },
+  "source_identity_note": "defc22b3 +exact reviewed dirty source hashes; each publish build verifies ALL copied source identities at exit. No commit/flash in this task."
+}

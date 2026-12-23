@@ -1,0 +1,21 @@
+{
+  "compile": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "-shared",
+    "-fPIC",
+    "-pthread",
+    "-I/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/include",
+    "-I/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/ggml/include",
+    "-I/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.jre.linux64_3.4.300.202604201452/jre/include",
+    "-I/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.jre.linux64_3.4.300.202604201452/jre/include/linux",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/tools/voice/android/app/src/main/cpp/voice_jni.cpp",
+    "-L/home/kietnt/Projects/voice-whisper-deps/whisper.cpp/build/src",
+    "-lwhisper",
+    "-o",
+    "/home/kietnt/Projects/graduation-thesis-wheelchair/.integration-worktrees/develop_20261217_01/docs/testing/evidence/M11/android_bounded_speech_20261223_01/native/libvoice_whisper.so"
+  ],
+  "performance_exit": 0,
+  "scope": "Linux retained PCM only; not Android measured performance"
+}
