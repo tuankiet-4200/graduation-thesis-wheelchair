@@ -244,3 +244,12 @@ build/m11_control_san_%: $(M11_CONTROL) voice_session_fixture.c test_voice_sessi
 	$(CC) $(FLAGS) $(SAN) -DHAND_MODE_TRIPLE_CLICK=1 -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=$* $(V_INC) $(M11_CONTROL) -lm -o $@
 m11_control: build/m11_control_0 build/m11_control_1 build/m11_control_san_0 build/m11_control_san_1
 	for exe in build/m11_control_0 build/m11_control_1 build/m11_control_san_0 build/m11_control_san_1; do for c in read mode busy active timeout preempt schema; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 $$exe $$c || exit 1; done; done
+
+# Explicit reviewed PI ceilings; retained bench default stays200.
+PWM_PLATFORM = test_pwm_candidate.c $(filter-out test_platform.c $(FW)/ICRMotion/Src/icr_motion_hw.c,$(PLATFORM))
+build/pwm_%: $(PWM_PLATFORM) ../icr_motion/test_platform.c $(FW)/SpeedControl/Inc/pi_speed.h
+	$(CC) $(FLAGS) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 -DB2_PWM_CAP_PERMILLE=$* $(V_INC) $(PWM_PLATFORM) -lm -o $@
+build/pwm_san_%: $(PWM_PLATFORM) ../icr_motion/test_platform.c $(FW)/SpeedControl/Inc/pi_speed.h
+	$(CC) $(FLAGS) $(SAN) -DSTM32_ICR_MOTION=1 -DSTM32_ICR_RUNTIME=1 -DB2_ALLOW_VM=1 -DB2_PWM_CAP_PERMILLE=$* $(V_INC) $(PWM_PLATFORM) -lm -o $@
+pwm_candidates: build/pwm_200 build/pwm_300 build/pwm_400 build/pwm_500 build/pwm_san_500
+	for exe in build/pwm_200 build/pwm_300 build/pwm_400 build/pwm_500 build/pwm_san_500; do for c in positive negative overcap assist; do ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 $$exe $$c || exit 1; done; done

@@ -4,7 +4,15 @@
 #include <stdint.h>
 
 /* M7.2A software limits only, not experimentally validated control settings. */
-#define PI_SPEED_DUTY_CAP UINT32_C(200)
+/* Default preserves accepted20% firmware. Explicit candidates select only these
+ * reviewed ceilings; this is PI saturation, not an open-loop requested duty. */
+#ifndef B2_PWM_CAP_PERMILLE
+#define B2_PWM_CAP_PERMILLE 200
+#endif
+#if B2_PWM_CAP_PERMILLE != 200 && B2_PWM_CAP_PERMILLE != 300 && B2_PWM_CAP_PERMILLE != 400 && B2_PWM_CAP_PERMILLE != 500
+#error "B2 PWM cap must be200,300,400 or500 permille"
+#endif
+#define PI_SPEED_DUTY_CAP ((uint32_t)B2_PWM_CAP_PERMILLE)
 #define PI_SPEED_MAX_DT_MS UINT32_C(100)
 typedef enum {
     PI_OK, PI_UNINITIALIZED, PI_BAD_CONFIG, PI_DISABLED, PI_ENABLED,
@@ -16,7 +24,7 @@ typedef enum { PI_SAT_NONE, PI_SAT_LOWER, PI_SAT_UPPER } pi_speed_saturation_t;
 typedef struct {
     float kp; /* permille/RPM, finite >=0 */
     float ki; /* permille/(RPM*s), finite >=0; no hardware default gains */
-    uint32_t max_duty_permille; /* 1..200 */
+    uint32_t max_duty_permille; /* 1..PI_SPEED_DUTY_CAP */
     uint32_t max_dt_ms; /* 1..100, provisional; nominal update20ms */
 } pi_speed_config_t;
 typedef struct {

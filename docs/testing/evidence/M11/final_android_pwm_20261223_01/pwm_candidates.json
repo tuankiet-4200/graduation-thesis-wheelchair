@@ -1,0 +1,61 @@
+{
+  "classification": "STM32CAP CANDIDATES BUILT/SOFTWARE-TESTED; notflashed/notpoweredaccepted",
+  "images": {
+    "20": {
+      "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+      "offset": "0x08000000"
+    },
+    "30": {
+      "path": "docs/testing/evidence/M11/pwm30_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "05ebca07d0b65e3dadc2bf0b874fd604adb8a0d2e5b4fb36c98205b4b9bcf54a",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 300
+    },
+    "40": {
+      "path": "docs/testing/evidence/M11/pwm40_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "fc650a2ebc7e16453c788dbb1611291114deb8ab9046ed5cf26ed68b41701623",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 400
+    },
+    "50": {
+      "path": "docs/testing/evidence/M11/pwm50_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "da645f4759de93d19327d3259137375784a48536be89a25eb3d1a2e77117285b",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 500
+    }
+  },
+  "source_files": {
+    "firmware/stm32_controller/SpeedControl/Inc/pi_speed.h": "300f676c7dc4ba03948c4002f99b7a49fadf5a08dafe0feb2caaa09cc26da826",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion.c": "f1b03e6d3b0a00598863b5909c43089716281fd2dcab97f04efed9326c3e3d61",
+    "firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c": "ff25cd74ad774db95116f681ac92bccb05e9a182d506eeefb4ab2b6e5c797c98"
+  },
+  "compiled_base_commit": "2ad9a980",
+  "build_evidence": [
+    {
+      "cap": 30,
+      "verification": "docs/testing/evidence/M11/pwm30_candidate_20261223_01/powered/verification.json",
+      "verification_sha256": "80188fac52152b1d51a418ce8fe279ca021d7ecc8230cce363e8a9e0705455f1",
+      "warnings": []
+    },
+    {
+      "cap": 40,
+      "verification": "docs/testing/evidence/M11/pwm40_candidate_20261223_01/powered/verification.json",
+      "verification_sha256": "6ac38a0e97b3a430d116634d133acfce38beffc55ce6a0d29fee66a2c9f7ca04",
+      "warnings": []
+    },
+    {
+      "cap": 50,
+      "verification": "docs/testing/evidence/M11/pwm50_candidate_20261223_01/powered/verification.json",
+      "verification_sha256": "1fdea201fac2e4dd67788f22d2936d6794ecc1f95271315c0b66624b8ef6565d",
+      "warnings": []
+    }
+  ],
+  "defaults": "20% unchanged unless explicitB2_PWM_CAP_PERMILLE=300/400/500",
+  "retained": "Kp4 Ki10 targets30RPM startupA200permille PI20ms Monitor440ms allauthority/deadlines/geometry unchanged",
+  "thermal_current": "Unknown exact motorstall/current. Candidate compilation is not powered50% acceptance."
+}

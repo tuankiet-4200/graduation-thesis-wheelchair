@@ -1,6 +1,7 @@
 /* Actual UART owner + B2 adapter + drivers/estimators/PI/Motion/Monitor;
  * only peripheral registers and HAL are fake. Not hardware acceptance. */
 #include "icr_motion_hw.h"
+#include "pi_speed.h"
 #include "dual_hw.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,7 +37,7 @@ void HAL_GPIO_WritePin(GPIO_TypeDef *p,uint16_t pins,GPIO_PinState state)
     CHECK(p==GPIOD);
     if(state==GPIO_PIN_SET) {
         CHECK(B2_ALLOW_VM==1);
-        if(pins&GPIO_PIN_2) { CHECK(mask==1);CHECK(TIM4->CCR1<=160 && TIM4->CCR2<=160);++releases; }
+        if(pins&GPIO_PIN_2) { CHECK(mask==1);CHECK(TIM4->CCR1<=TB_PWM_COUNTS*PI_SPEED_DUTY_CAP/1000u && TIM4->CCR2<=TB_PWM_COUNTS*PI_SPEED_DUTY_CAP/1000u);++releases; }
         else CHECK(!(p->output&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2);
         p->output|=pins;
     } else p->output&=~(uint32_t)pins;
@@ -90,7 +91,7 @@ static void tick(unsigned count,int32_t a,int32_t b,uint8_t c,bool enabled)
         clock_countdown=clock_phase;
         now+=10;TIM2->CNT+=(uint32_t)(-(int64_t)a);TIM3->CNT=(TIM3->CNT+(uint32_t)b)&UINT16_MAX;
         if(now-last_command>=20u) command(c,enabled);else icr_stm32_step();
-        CHECK(!mask && TIM4->CCR1<=160 && TIM4->CCR2<=160);
+        CHECK(!mask && TIM4->CCR1<=TB_PWM_COUNTS*PI_SPEED_DUTY_CAP/1000u && TIM4->CCR2<=TB_PWM_COUNTS*PI_SPEED_DUTY_CAP/1000u);
         if(!B2_ALLOW_VM) CHECK(!(GPIOD->output&GPIO_PIN_2) && !TIM4->CCR1 && !TIM4->CCR2);
     }
 }

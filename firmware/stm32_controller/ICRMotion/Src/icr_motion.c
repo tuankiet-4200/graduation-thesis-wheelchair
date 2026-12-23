@@ -97,7 +97,7 @@ bool b2_init(b2_motion_t *b,const dd_geometry_t *geometry,const b2_io_t *io)
     mc.bounded_demo=true;mc.max_run_ms=B2_HAND_DEMO_MS;
     mc.max_authorization_ms=B2_HAND_DEMO_MS+1000u;
 #endif
-    pi_speed_config_t pc={4.0f,10.0f,200,100};
+    pi_speed_config_t pc={4.0f,10.0f,PI_SPEED_DUTY_CAP,100};
     bool ok=io->off && io->begin && io->apply && io->now;
     ok=motion_init(&b->motion,&mc) && ok;
     ok=mm_init(&b->monitor,&mm) && ok;
@@ -274,7 +274,7 @@ void b2_step(b2_motion_t *b,icr_runtime_t *r,const motion_inputs_t *feedback,uin
             pi_speed_update(&b->pi[i],target,&fb,elapsed);
         if(result!=PI_OK) { b2_trip(b,r,B2_PI);return; }
         b->duty[i]=b->pi[i].result.signed_duty_permille;
-        if(i==0u && b->startup_assist_a) b->duty[i]=(int32_t)PI_SPEED_DUTY_CAP;
+        if(i==0u && b->startup_assist_a) b->duty[i]=200; /* Retained A-only startup assist; never scale with PI ceiling. */
     }
     /* Time can advance during floating-point control. Revalidate actual clock
      * and backend BEFORE apply; hardware callback also checks ISR error under IRQ lock. */

@@ -12,13 +12,15 @@ ap.add_argument("--voice-path-diag",action="store_true",help="Approved diagnosti
 ap.add_argument("--hand-final",action="store_true",help="Approved manual Neutral/NVS + HAND continuous candidate; Hand or STM32 only")
 ap.add_argument('--hand-recalibration',action='store_true',help='Hand-only reviewed dirty-source snapshot; no commit required')
 ap.add_argument('--m11',action='store_true',help='Reviewed Android/status-mode extension; retained final diagnostic configuration, no Hand build')
+ap.add_argument('--pwm-cap',type=int,choices=(200,300,400,500),help='Explicit M11 STM32 candidate saturation ceiling in permille')
 a=ap.parse_args()
 if a.m11:
  assert a.stage in ('bridge','powered') and a.hand_final and a.voice_path_diag
- allowed={'firmware/common/icr/icr.c','firmware/common/icr/icr.h','firmware/common/icr/icr_lite.c','firmware/esp32_bridge/main/voice_b_lite.c','firmware/esp32_bridge/main/voice_b_lite.h','firmware/esp32_bridge/main/voice_udp_protocol.c','firmware/esp32_bridge/main/voice_udp_protocol.h'}
+ allowed={'firmware/stm32_controller/SpeedControl/Inc/pi_speed.h','firmware/stm32_controller/ICRMotion/Src/icr_motion.c','firmware/stm32_controller/ICRMotion/Src/icr_motion_hw.c','firmware/common/icr/icr.c','firmware/common/icr/icr.h','firmware/common/icr/icr_lite.c','firmware/esp32_bridge/main/voice_b_lite.c','firmware/esp32_bridge/main/voice_b_lite.h','firmware/esp32_bridge/main/voice_udp_protocol.c','firmware/esp32_bridge/main/voice_udp_protocol.h'}
  changed=set(subprocess.check_output(['git','diff','HEAD','--name-only','--','firmware'],cwd=R,text=True).splitlines())
  assert changed<=allowed, 'Unexpected firmware changes in M11'
 
+if a.pwm_cap is not None:assert a.stage=='powered' and a.m11 and a.hand_final and a.voice_path_diag, 'PWM build only in retained M11 powered configuration'
 if a.hand_final:assert a.stage in ("hand","powered","bridge"), "Affected boards only"
 if a.hand_demo_ms!=4000 and a.stage!='powered':ap.error('Extended HAND demo duration is powered-STM32-only')
 # The synchronized RF5 candidate requires V2 on BOTH ESPs and STM32.
@@ -101,6 +103,7 @@ try:
    config=(P/'.cproject').read_text();assert '<?fileVersion 4.0.0?>' in config
    config=config.replace('parallelizationNumber="optimal"','parallelizationNumber="1"');assert config.count('value="STM32_ICR_MOTION=1"/>')==6
    extra='<listOptionValue builtIn="false" value="ICR_LITE=1"/><listOptionValue builtIn="false" value="STM32_OBSTACLE=0"/>'
+   if a.pwm_cap is not None:extra+='<listOptionValue builtIn="false" value="B2_PWM_CAP_PERMILLE='+str(a.pwm_cap)+'"/>';v['pwm_cap_permille']=a.pwm_cap
    if a.hand_final:extra+='<listOptionValue builtIn="false" value="B2_HAND_CONTINUOUS=1"/>'
    if a.voice_path_diag:extra+='<listOptionValue builtIn="false" value="VPD_ENABLED=1"/>'
    if a.hand_interactive_v2:extra+='<listOptionValue builtIn="false" value="ICR_HAND_INTERACTIVE_V2=1"/>'
@@ -111,6 +114,7 @@ try:
    v['isolated_cproject_sha256']=sha(P/'.cproject');v['configuration_note']='Isolated clone: jobs1, ICR_LITE=1, explicitly selected HAND demo duration; original config untouched'
    (W/'prepared.json').write_text(json.dumps(v['source_sha256'],indent=2)+'\n');save()
   assert all(sha(R/n)==h for n,h in v['source_sha256'].items()),'Source changed; preserve work and use new recovery stage'
+  assert v.get('pwm_cap_permille')==a.pwm_cap,'Prepared PWM cap differs; use a new namespace'
   assert v.get('hand_demo_ms',4000)==a.hand_demo_ms,'Prepared HAND duration differs; preserve work/use new namespace'
   assert v.get('hand_interactive_v2',False)==a.hand_interactive_v2,'Prepared HAND behavior differs; preserve work/use new namespace'
   profile='ICR_Motion_VMOff' if a.stage=='vmoff' else 'ICR_Motion_Powered';v['profile']=profile;save()

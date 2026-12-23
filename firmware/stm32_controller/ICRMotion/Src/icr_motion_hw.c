@@ -51,7 +51,7 @@ static bool output_apply(void *context,int32_t right,int32_t left)
         hw.motor.allow_output==(B2_ALLOW_VM!=0) && hw.control.active &&
         !hw.control.faults && hw.control.motion.output.drive_permit && !hw.control.monitor.output.inhibit;
     int32_t duty[2]={right,left};
-    for(unsigned i=0;i<2;++i) ok=ok && duty[i]>=-200 && duty[i]<=200 &&
+    for(unsigned i=0;i<2;++i) ok=ok && duty[i]>=-(int32_t)PI_SPEED_DUTY_CAP && duty[i]<=(int32_t)PI_SPEED_DUTY_CAP &&
         (duty[i]==0 || (duty[i]>0?1:-1)==hw.direction[i]);
     if(ok && B2_ALLOW_VM) {
         uint32_t a=(uint32_t)(right<0?-right:right),b=(uint32_t)(left<0?-left:left);

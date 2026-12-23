@@ -1,0 +1,50 @@
+{
+  "scope": "OPERATOR_PREPARATION_ONLY_STM32_PWM_CANDIDATES",
+  "images": {
+    "20": {
+      "path": "docs/testing/evidence/M11/build_20261222_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "61bf144cb808afb4a57a4a6abdcf109deb4f2fed8c87db9b6019f1d2e5ee39b7",
+      "offset": "0x08000000"
+    },
+    "30": {
+      "path": "docs/testing/evidence/M11/pwm30_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "05ebca07d0b65e3dadc2bf0b874fd604adb8a0d2e5b4fb36c98205b4b9bcf54a",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 300
+    },
+    "40": {
+      "path": "docs/testing/evidence/M11/pwm40_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "fc650a2ebc7e16453c788dbb1611291114deb8ab9046ed5cf26ed68b41701623",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 400
+    },
+    "50": {
+      "path": "docs/testing/evidence/M11/pwm50_candidate_20261223_01/powered/artifacts/STM32_GPIO_Register_ICR_Motion_Powered.bin",
+      "bytes": 39788,
+      "sha256": "da645f4759de93d19327d3259137375784a48536be89a25eb3d1a2e77117285b",
+      "offset": "0x08000000",
+      "pwm_cap_permille": 500
+    }
+  },
+  "expected_UID": [
+    5439567,
+    809062681,
+    892678713
+  ],
+  "expected_STLink": "37FF71064E57343643E71443",
+  "source_deployed_layout": "docs/testing/evidence/M11/final_android_pwm_20261223_01/deployed_fault_layout.json",
+  "source_deployed_layout_sha256": "4bd2962c3da3ba67fc2dc23f9fe8455136b99de24afc159497d19939d75af178",
+  "retained_Bridge_receipt": "docs/testing/evidence/B_LITE/hardware/m11/bridge_restore_m11_20261223_01/bridge/result.json",
+  "retained_Bridge_receipt_sha256": "e86252681508baa64de041296df9d92e36050b974afdbb0dd4fe4c5b758257e9",
+  "dependencies": {
+    "tools/deploy_m10_hand_final.py": "747bce6dde462133c3ca03055573e368626593fd8b2cb4e49912a01577f4a7c1",
+    "tools/continue_stm32_final.py": "dd637a211d3c61e68cc7118a6629514673688ee6918d7452cff7cc8f2268a218",
+    "tools/m10_rf5_deploy.py": "14ad60f82efb95bc809bc68a5c60c813bae881650f8105cdee39fa482bb27095"
+  },
+  "policy": "VM disconnected,Hand continuouslypowered; preserve existing RAMfirstcause beforewrite; no MODE/ARM/START/K0,ESP access,automaticretry orrollback",
+  "powered_approval": "NOT GRANTED BY SOFTWARE BUILD; exact motorcurrent/thermal data missing",
+  "default_first_candidate_percent": 30
+}
